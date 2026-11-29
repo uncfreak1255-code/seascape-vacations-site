@@ -19,7 +19,7 @@
 - guardrail event: average position for that query and `guide_book_direct_click` on this route
 - entry criteria: Gate 0 filled; content gate passed; `npm run lint:content` and `npm run verify:release` green
 - readback window: first 7 complete days after production publish, then the 28-day settle window in `docs/status/page-ledger.json`
-- decision rule: keep if the snippet no longer says luxury beach homes and position does not worsen by more than 5 places over 7 complete days; revert the title/H1 if position is worse than 50 or CTR stays at 0 with impressions still flowing; never restore the unsourced stats strip; no booking lift is claimed
+- decision rule: keep if the snippet no longer says luxury beach homes and page position does not worsen by more than 5 places from the frozen 9.7 (worse than 14.7) over 7 complete days; revert the title/H1 if CTR stays at 0 with impressions still flowing; never restore the unsourced stats strip; no booking lift is claimed
 
 ## Why This Batch
 
@@ -36,7 +36,7 @@
 | Current Seascape URL | `/guides/anna-maria-island-area-guide/` |
 | SERP observed date | 2026-11-29 |
 | SERP stale after | 2026-12-06 |
-| Current proof | origin/main `1433bc77` title still says Luxury Beach Homes. Property truth: managed homes are Bradenton and Sarasota, none on AMI. Search Console was not readable this session (Google Analytics MCP needs auth). |
+| Current proof | origin/main `1433bc77` title still says Luxury Beach Homes. Property truth: managed homes are Bradenton and Sarasota, none on AMI. Frozen Search Console page row for this URL, 2026-10-25 to 2026-11-21 (OpenSEO result `d60302d8-0227-4ffa-bc75-ead53856f0a0`, recorded in `docs/briefs/2026-11-guide-faq-markup-parity.md`): 1 click, 1,831 impressions, position 9.7. Live Search Console was not readable this session (Google Analytics MCP needs auth). |
 | Top visible competitors | AnnaMariaIsland.com island inventory; AMI Locals luxury on-island homes; Once Upon A Beach AMI rentals; Anna Maria Vacations on-island homes |
 | Competitor angle | On-island cottages, gulf-front homes, Holmes Beach / Bradenton Beach / Anna Maria City inventory, luxury and beach-walk framing |
 | Visual/format gap | Competitors lead with on-island photos and named island inventory. Seascape already has a near-island aside and property cards. Stats strip is unsourced; do not replace it. |
@@ -69,6 +69,9 @@
 - `docs/status/page-ledger.json`
 - `docs/status/page-ledger-live-checks.json`
 - `scripts/enforcement/ami-area-guide-truth.test.js`
+- `scripts/recovery/assert-live-smoke.js`
+- `scripts/recovery/validate-ami-area-guide-smoke.js`
+- `scripts/enforcement/recovery-smoke-ami-area-guide.test.js`
 
 ## Not In Scope
 

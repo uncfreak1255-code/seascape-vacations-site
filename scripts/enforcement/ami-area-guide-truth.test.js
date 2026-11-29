@@ -107,6 +107,10 @@ test("AMI area guide has a ranking-intended page-ledger entry", () => {
   assert.equal(entry.targetQuery, "anna maria island vacation rentals");
   assert.equal(entry.brief, "docs/briefs/2026-11-ami-area-guide-truth.md");
   assert.equal(entry.kind, "search-text");
+  assert.match(entry.baseline, /1 click/);
+  assert.match(entry.baseline, /1,831 impressions/);
+  assert.match(entry.baseline, /position 9\.7/);
+  assert.match(entry.note, /worse than 14\.7/);
 });
 
 test("empty snippet strings fail the AMI truth contract", () => {
