@@ -6,7 +6,7 @@ const { HEADERS, planImport } = require('../owner-intelligence/mapping');
 const { COMMERCIAL_HEADERS, trackerHeaders } = require('../owner-intelligence/schema');
 const { readSource, batchForPlan, applyPlan } = require('../owner-intelligence/sync');
 const { now, contact, reviews, policy, fakeProvider } = require('./owner-intelligence-test-provider');
-const fields = { referrer: '', utm_source: '', utm_medium: '', utm_campaign: '' };
+const fields = { referrer: '', utm_source: '', utm_medium: '', utm_campaign: '', ref: '' };
 const capture = data => buildOwnerLeadContact({ form_name: OWNER_LEAD_FORM_NAME, id: 'synthetic-1',
   created_at: contact().createdAt, data: {name:'Synthetic Owner',email:'owner@example.invalid',property_address:'Synthetic Property A',...data} });
 const sourceFor = async (f, touch, blobTouch) => {
@@ -36,6 +36,47 @@ test('attribution keeps only safe host and bounded non-contact campaign tokens',
     {...fields,referrer:'www.perplexity.ai'});
 });
 
+test('server firstTouch validates ref letter codes and leaves utm fields unchanged', () => {
+  for (const [raw, expected] of [
+    ['abc234', 'abc234'],
+    ['  AbC234 ', 'abc234'],
+    ['ab12', 'ab12'],
+    ['abcd1234ef56', 'abcd1234ef56'],
+    ['123456', '123456'],
+  ]) {
+    assert.deepEqual(
+      capture({...fields, utm_source: 'letter', utm_campaign: 'batch2', ref: raw}).firstTouch,
+      {...fields, utm_source: 'letter', utm_campaign: 'batch2', ref: expected}
+    );
+  }
+
+  for (const bad of [
+    'abc',
+    'abcdef1234567',
+    'abc-234',
+    'abc_234',
+    'abc.234',
+    'abc 234',
+    'owner@example.invalid',
+    '941-555-0100',
+    '9415550100',
+    '12345678',
+    '=SUM(A1)',
+    'abc234\nBcc:evil',
+    123456,
+    { ref: 'abc234' },
+  ]) {
+    const touch = capture({...fields, utm_source: 'letter', utm_campaign: 'batch2', ref: bad}).firstTouch;
+    assert.equal(touch.ref, '', `expected ref stripped for ${JSON.stringify(bad)}`);
+    assert.equal(touch.utm_source, 'letter');
+    assert.equal(touch.utm_campaign, 'batch2');
+    assert.equal(Object.hasOwn(touch, 'sourceRejected'), false);
+  }
+
+  // A ref-only submission still records firstTouch.
+  assert.deepEqual(capture({ ref: 'abc234' }).firstTouch, { ...fields, ref: 'abc234' });
+});
+
 test('only supported original origins populate Came from; form, delivery and generic referrals cannot supply it', () => {
   const cases = [
     [{referrer:'www.google.com'},'Google'],[{utm_source:'google',utm_medium:'cpc'},'Google'],
@@ -43,6 +84,7 @@ test('only supported original origins populate Came from; form, delivery and gen
     [{referrer:'claude.ai'},'AI answer'],[{referrer:'google.com.evil.invalid'},''],
     [{utm_source:'google.evil'},''],[{utm_source:'newsletter',referrer:'google.com'},''],
     [{utm_source:'google',referrer:'perplexity.ai'},''],[{utm_source:'gretter',utm_medium:'referral'},''],
+    [{utm_source:'letter',utm_campaign:'batch2',ref:'abc234'},''],[{utm_source:'google',ref:'abc234'},'Google'],
     [{utm_source:'website form'},''],[{referrer:'outlook.office.com'},''],[{},'']
   ];
   for (const [touch,expected] of cases) {

@@ -1,6 +1,6 @@
 "use strict";
 
-const FIELDS = ["referrer", "utm_source", "utm_medium", "utm_campaign"];
+const FIELDS = ["referrer", "utm_source", "utm_medium", "utm_campaign", "ref"];
 
 function token(value) {
   if (typeof value !== "string") return "";
@@ -9,6 +9,12 @@ function token(value) {
   // details, email addresses, phone numbers, controls or spreadsheet expressions.
   return text.length <= 100 && /^[a-z0-9][a-z0-9_.-]*$/.test(text) &&
     !/\d[\d\s().+-]{6,}\d/.test(text) ? text : "";
+}
+
+function refCode(value) {
+  if (typeof value !== "string") return "";
+  const text = value.trim().toLowerCase();
+  return /^[a-z0-9]{4,12}$/.test(text) && !/\d[\d\s().+-]{6,}\d/.test(text) ? text : "";
 }
 
 function host(value) {
@@ -26,10 +32,11 @@ function host(value) {
 function firstTouch(data) {
   // Missing legacy evidence differs from an explicitly blank session first touch.
   // Neither may be filled from delivery metadata or a later campaign/capture.
-  if (!FIELDS.some(key => Object.hasOwn(data, key))) return undefined;
+  if (!data || typeof data !== "object" || !FIELDS.some(key => Object.hasOwn(data, key))) return undefined;
   const source = token(data.utm_source);
   return { referrer: host(data.referrer), utm_source: source,
     utm_medium: token(data.utm_medium), utm_campaign: token(data.utm_campaign),
+    ref: refCode(data.ref),
     ...(sourceRejected(data.utm_source, source) ? { sourceRejected: true } : {}) };
 }
 
@@ -54,4 +61,4 @@ function sourceCategory(touch) {
   return hostCategory;
 }
 
-module.exports = { firstTouch, sourceCategory };
+module.exports = { firstTouch, sourceCategory, refCode };
