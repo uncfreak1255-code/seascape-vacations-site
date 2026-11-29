@@ -3,10 +3,12 @@
 // trailer. Rankings take weeks to respond, so a second edit inside the window
 // makes the first one impossible to evaluate. The ledger is read at the range
 // base, so the PR that ships a change and adds its entry is not blocked.
+// Fact-fix liveChecks live in LIVE_CHECKS_PATH; this gate does not read them.
 const { spawnSync } = require("child_process");
 const { logRangeFor } = require("./assertion-removal-gate");
 
 const LEDGER_PATH = "docs/status/page-ledger.json";
+const LIVE_CHECKS_PATH = "docs/status/page-ledger-live-checks.json";
 const TRAILER_PATTERN = /^Settle-Override:\s*\S.*$/im;
 const DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -119,6 +121,7 @@ function assertNoSettlingPageEdits({
 
 module.exports = {
   LEDGER_PATH,
+  LIVE_CHECKS_PATH,
   assertNoSettlingPageEdits,
   baseRevsFor,
   settlingEntries,

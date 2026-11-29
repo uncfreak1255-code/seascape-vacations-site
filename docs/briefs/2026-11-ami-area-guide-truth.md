@@ -67,6 +67,7 @@
 - `src/guides/anna-maria-island-area-guide/index.html`
 - `src/llms.txt`
 - `docs/status/page-ledger.json`
+- `docs/status/page-ledger-live-checks.json`
 - `scripts/enforcement/ami-area-guide-truth.test.js`
 
 ## Not In Scope

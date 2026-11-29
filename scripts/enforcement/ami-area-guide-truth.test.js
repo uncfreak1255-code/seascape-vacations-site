@@ -12,6 +12,7 @@ const source = fs.readFileSync(
 );
 const llms = fs.readFileSync(path.join(root, "src", "llms.txt"), "utf8");
 const fallback = require("../../src/_data/properties-fallback.json");
+const ledger = require("../../docs/status/page-ledger.json");
 
 const TITLE = "Anna Maria Island Vacation Rentals | Nearby Pool Homes";
 
@@ -95,6 +96,17 @@ test("llms.txt AMI book-direct blurb matches the no-fixed-saving framing", () =>
   assert.ok(line, "AMI book-direct stays line is present");
   assertFeeSavingBlurbFailsEmpty();
   assertNoFeeSavingBlurb(line);
+});
+
+test("AMI area guide has a ranking-intended page-ledger entry", () => {
+  const entry = ledger.pages.find((page) => page.route === "/guides/anna-maria-island-area-guide/");
+  assert.ok(entry, "page-ledger.json must include the AMI area-guide route");
+  assert.deepEqual(entry.sources, ["src/guides/anna-maria-island-area-guide/index.html"]);
+  assert.equal(entry.pr, 1106);
+  assert.equal(entry.shipped, null);
+  assert.equal(entry.targetQuery, "anna maria island vacation rentals");
+  assert.equal(entry.brief, "docs/briefs/2026-11-ami-area-guide-truth.md");
+  assert.equal(entry.kind, "search-text");
 });
 
 test("empty snippet strings fail the AMI truth contract", () => {
