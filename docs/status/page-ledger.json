@@ -40,7 +40,9 @@
       "baseline": "2026-10-18 to 2026-11-14: URL 7,855 impressions / 5 clicks; 'anna maria island vs siesta key' 74 impressions / 0 clicks at position 9.6; the comparison family about 150 impressions (brief)",
       "verdictDue": "2026-11-30",
       "finalVerdictDue": "2026-12-21",
-      "verdict": null,
+      "verdict": "keep-no-lift",
+      "verdictDate": "2026-11-29",
+      "verdictNote": "Nov 20-26 vs Oct 18-Nov 14 baseline. Comparison family (9 both-destination queries): 1 click / 97 impr (1.0% CTR), pos 9.1 vs 0 clicks at pos 9.6. Broad 'siesta key' off this URL; page 2 clicks / 636 impr, pos 7.6. No harm: clicks > 0, position not 3+ worse. One click is too little to call lift; 28-day final decides.",
       "note": "Held guide (AGENTS.md): a harm verdict goes to Sawyer as a proposal, no automatic revert. keep-no-lift (2026-11-20 rule) supersedes the brief's 28-day revert on insufficient evidence."
     },
     {
@@ -68,7 +70,9 @@
       "baseline": "Position about 42 for 'sarasota vacation rentals'; no CTR recorded before the change (brief, PR #996 body)",
       "verdictDue": "2026-11-30",
       "finalVerdictDue": "2026-12-21",
-      "verdict": null
+      "verdict": "keep-no-lift",
+      "verdictDate": "2026-11-29",
+      "verdictNote": "Nov 20-26 vs Nov 12-18. 'sarasota vacation rentals': 0 clicks / 20 impr, pos 49.9 vs 0 / 18, pos 42.1. Page 0 / 119 impr, pos 31.8 vs 0 / 137, pos 39.0. Revert limit (worse than 50) not crossed; CTR was already 0 before. Watch the 50 line at the final."
     },
     {
       "route": "/property-management/airbnb-management-services-sarasota/",
@@ -95,7 +99,9 @@
       "baseline": "Family (13 'best time' query rows): Oct 25-31 about 108 impressions / 6 clicks at position about 1-2; Nov 1-7 about 99 impressions / 2 clicks at position about 3. Page: Nov 1-7 11 clicks, 1,166 impressions, position 4.5-5.6 (brief)",
       "verdictDue": "2026-11-30",
       "finalVerdictDue": "2026-12-21",
-      "verdict": null,
+      "verdict": "keep-no-lift",
+      "verdictDate": "2026-11-29",
+      "verdictNote": "Nov 18-24 vs Nov 10-16. 'best time' family (10 queries): 1 click / 58 impr, pos 2.0 vs about 2 clicks, pos about 3 (brief). Page 13 clicks / 1,080 impr, 1.2% CTR, pos 4.5 vs 19 / 1,238, 1.5%, pos 5.1. Revert limit (pos > 4) not crossed; keep needs 6 family clicks.",
       "note": "Held guide (AGENTS.md): a harm verdict goes to Sawyer as a proposal, no automatic revert."
     },
     {
@@ -112,7 +118,9 @@
       "baseline": "9,109 impressions, 17 clicks, 0.2% CTR before the change (PR #998 body)",
       "verdictDue": "2026-11-30",
       "finalVerdictDue": "2026-12-21",
-      "verdict": null,
+      "verdict": "keep-no-lift",
+      "verdictDate": "2026-11-29",
+      "verdictNote": "Nov 20-26 vs Nov 12-18. 'weather by month': 0 / 17 impr, pos 10.9 vs 0 / 38, pos 10.9. Page 1 click / 1,058 impr, 0.09% CTR, pos 8.7 vs 8 / 2,486, 0.32%, pos 8.1. Not top 3 before the change either; position held, so no harm, no lift.",
       "note": "Held guide (AGENTS.md): a harm verdict goes to Sawyer as a proposal, no automatic revert."
     },
     {
