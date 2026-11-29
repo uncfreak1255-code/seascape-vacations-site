@@ -31,6 +31,14 @@ test("Bradenton owner page names verified homes and omits unproven claims", () =
     false,
     "Bradenton live copy should not narrate publishing restrictions"
   );
+  const switchFaq = bradentonPage.faqs.find((faq) => /switch managers/i.test(faq.q));
+  assert.ok(switchFaq, "Bradenton FAQ should cover switching managers");
+  assert.match(switchFaq.a, /plan the switch around live reservations/i);
+  assert.equal(
+    /honored|stay booked/i.test(switchFaq.a),
+    false,
+    "Bradenton switch FAQ should not promise unconfirmed booking transfers"
+  );
   assert.equal(
     bradentonPage.faqs.some((faq) => /Anna Maria Island/i.test(faq.q) && /Not yet/i.test(faq.a)),
     true,
