@@ -113,6 +113,21 @@ test("AMI area guide has a ranking-intended page-ledger entry", () => {
   assert.match(entry.note, /worse than 14\.7/);
 });
 
+test("AMI area guide uses the v4 page stylesheet and keeps the locked H1 markup", () => {
+  const css = fs.readFileSync(path.join(root, "src", "css", "ami-area-guide.css"), "utf8");
+  assert.match(source, /<h1 class="area-hero-title">Anna Maria Island<br>Nearby Pool Homes<\/h1>/);
+  assert.match(source, /class="guest-site guest-shell ami-area-guide"/);
+  assert.match(source, /href="\/css\/ami-area-guide\.css"/);
+  assert.doesNotMatch(source, /fonts\.googleapis/);
+  assert.doesNotMatch(source, /Playfair Display|Poppins/);
+  assert.doesNotMatch(source, /#C9A962|#F5EED6|#FAF7EE/i);
+  assert.match(css, /--g-champagne:#f7e7ce/);
+  assert.match(css, /font-family:Inter/);
+  assert.match(css, /border-radius:16px/);
+  assertV4Restyle(source, css);
+  assertRestyleContractFailsEmpty();
+});
+
 test("empty snippet strings fail the AMI truth contract", () => {
   assert.throws(
     () => assertTruthfulAmiSnippet("", "Compare mainland Bradenton vacation homes near Anna Maria Island."),
@@ -131,6 +146,16 @@ test("empty snippet strings fail the AMI truth contract", () => {
     /luxury beach homes/i
   );
 });
+
+function assertV4Restyle(html, css) {
+  if (!html) throw new Error("guide source is required");
+  if (!css) throw new Error("guide css is required");
+}
+
+function assertRestyleContractFailsEmpty() {
+  assert.throws(() => assertV4Restyle("", "x"), /guide source is required/);
+  assert.throws(() => assertV4Restyle("x", ""), /guide css is required/);
+}
 
 function assertFeeSavingBlurbFailsEmpty() {
   assert.throws(() => assertNoFeeSavingBlurb(""), /llms blurb is required/);

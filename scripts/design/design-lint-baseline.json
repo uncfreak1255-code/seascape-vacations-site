@@ -28,7 +28,6 @@
     "src/css/stay-weekly.css",
     "src/css/weather-guide.css",
     "src/guides/anna-maria-city.html",
-    "src/guides/anna-maria-island-area-guide/index.html",
     "src/guides/anna-maria-island-vs-siesta-key.html",
     "src/guides/best-time-visit-anna-maria-island.html",
     "src/guides/best-vacation-rental-companies-ami.html",
@@ -61,7 +60,6 @@
   "googleFonts": [
     "src/_includes/layouts/guide-planning.njk",
     "src/guides/anna-maria-city.html",
-    "src/guides/anna-maria-island-area-guide/index.html",
     "src/guides/best-vacation-rental-companies-ami.html",
     "src/guides/booking-direct-vacation-rentals.html",
     "src/guides/bradenton-area-guide/index.html",
