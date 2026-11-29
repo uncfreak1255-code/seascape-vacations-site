@@ -145,7 +145,9 @@ PR, shipped date once published, target query). For 28 days after `shipped`,
 `npm run verify:release` fails any range that edits those sources unless a
 commit carries `Settle-Override: <reason>`; use the override only for a real
 break or a rescue the readback supports, and name it in the PR body. Remove the
-entry after its window ends and the readback is recorded.
+entry after its window ends and the readback is recorded. Fact-fix liveChecks
+go in `docs/status/page-ledger-live-checks.json`; the settle gate does not read
+them.
 
 Record source merge, publication and deployed behavior separately. Production
 activation uses the existing approved consolidated release lane and runtime

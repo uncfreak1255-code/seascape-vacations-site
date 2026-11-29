@@ -1,4 +1,5 @@
 const validateIncludedPoolHeat = require("./validate-included-pool-heat");
+const validateAmiAreaGuideSmoke = require("./validate-ami-area-guide-smoke");
 const {
   request,
   validateLiveAvailabilityMarkup,
@@ -96,6 +97,7 @@ function validateTargetResponse(target, response) {
     requireExcludes(target.path, response.body, ["One dog under 30 lb may stay", "Ask us to confirm pet approval", "Dog approval, boat size", 'value="pet approval"']);
   }
   validateIncludedPoolHeat(target.path, response.body, requireIncludes, requireExcludes);
+  validateAmiAreaGuideSmoke(target.path, response.body, requireIncludes, requireExcludes);
 
   if (target.path === "/") {
     requireIncludes(target.path, response.body, ['Private-Pool Vacation Homes in Bradenton &amp; Sarasota | Seascape Vacations', 'Private-pool vacation homes in Bradenton and Sarasota.', 'Private-pool vacation homes in Bradenton &amp; Sarasota.']);

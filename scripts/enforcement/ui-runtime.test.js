@@ -165,14 +165,14 @@ test("property booking panels provide native controls and hide their mobile shor
 });
 
 test("Anna Maria mobile sticky CTAs reserve safe-area bottom space", () => {
+  const css = readSource("src", "css", "ami-area-guide.css");
   const guide = readSource("src", "guides", "anna-maria-island-area-guide", "index.html");
 
-  assert.match(guide, /\.mobile-cta-bar\{[^}]*padding:12px 16px calc\(12px \+ env\(safe-area-inset-bottom\)\)/);
-  assert.match(guide, /body\{padding-bottom:calc\(70px \+ env\(safe-area-inset-bottom\)\)\}/);
-  assert.match(
-    guide,
-    /<div style="[^"]*padding:12px 20px calc\(12px \+ env\(safe-area-inset-bottom\)\)[^"]*" id="sticky-book-bar"/
-  );
+  assert.match(guide, /id="sticky-book-bar"/);
+  assert.match(guide, /class="mobile-cta-bar"/);
+  assert.match(css, /\.mobile-cta-bar\{[^}]*padding:12px 16px calc\(12px \+ env\(safe-area-inset-bottom\)\)/);
+  assert.match(css, /#sticky-book-bar\{[^}]*padding:12px 20px calc\(12px \+ env\(safe-area-inset-bottom\)\)/);
+  assert.match(css, /\.ami-area-guide\{padding-bottom:calc\(88px \+ env\(safe-area-inset-bottom\)\)\}/);
 });
 
 test("homepage does not present weather or cached openings as live booking evidence", () => {

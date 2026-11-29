@@ -92,6 +92,99 @@ test("next-batch warns near the staged-file size limit", (t) => {
   }
 });
 
+function assertPageLedgerSplit(ledger, liveChecks, ledgerBytes, liveBytes, maxBytes) {
+  if (!ledger || typeof ledger !== "object") {
+    throw new Error("page-ledger.json is required");
+  }
+  if (!liveChecks || typeof liveChecks !== "object") {
+    throw new Error("page-ledger-live-checks.json is required");
+  }
+  if (!ledger.liveChecksFile) {
+    throw new Error("liveChecksFile is required");
+  }
+  if (Object.prototype.hasOwnProperty.call(ledger, "liveChecks")) {
+    throw new Error("liveChecks must not live in page-ledger.json");
+  }
+  if (!Array.isArray(liveChecks.liveChecks) || liveChecks.liveChecks.length === 0) {
+    throw new Error("liveChecks array is required");
+  }
+  if (!(ledgerBytes > 0) || ledgerBytes > maxBytes) {
+    throw new Error(`page-ledger.json is ${ledgerBytes} bytes; limit is ${maxBytes}`);
+  }
+  if (!(liveBytes > 0) || liveBytes > maxBytes) {
+    throw new Error(`page-ledger-live-checks.json is ${liveBytes} bytes; limit is ${maxBytes}`);
+  }
+}
+
+test("page-ledger keeps ranking pages and liveChecks in separate files under the size limit", () => {
+  const ledgerPath = path.join(projectRoot, "docs/status/page-ledger.json");
+  const livePath = path.join(projectRoot, "docs/status/page-ledger-live-checks.json");
+  const ledger = JSON.parse(fs.readFileSync(ledgerPath, "utf8"));
+  const liveChecks = JSON.parse(fs.readFileSync(livePath, "utf8"));
+  assertPageLedgerSplit(
+    ledger,
+    liveChecks,
+    fs.statSync(ledgerPath).size,
+    fs.statSync(livePath).size,
+    MAX_BYTES
+  );
+  assert.equal(ledger.liveChecksFile, "docs/status/page-ledger-live-checks.json");
+  assert.ok(Array.isArray(ledger.pages) && ledger.pages.length > 0);
+});
+
+test("an empty or merged page-ledger split fails closed", () => {
+  assert.throws(() => assertPageLedgerSplit(null, { liveChecks: [{}] }, 1, 1, MAX_BYTES), /page-ledger.json is required/);
+  assert.throws(() => assertPageLedgerSplit({}, null, 1, 1, MAX_BYTES), /page-ledger-live-checks.json is required/);
+  assert.throws(
+    () => assertPageLedgerSplit({ pages: [] }, { liveChecks: [{}] }, 1, 1, MAX_BYTES),
+    /liveChecksFile is required/
+  );
+  assert.throws(
+    () =>
+      assertPageLedgerSplit(
+        { liveChecksFile: "docs/status/page-ledger-live-checks.json", liveChecks: [] },
+        { liveChecks: [{}] },
+        1,
+        1,
+        MAX_BYTES
+      ),
+    /liveChecks must not live in page-ledger.json/
+  );
+  assert.throws(
+    () =>
+      assertPageLedgerSplit(
+        { liveChecksFile: "docs/status/page-ledger-live-checks.json" },
+        { liveChecks: [] },
+        1,
+        1,
+        MAX_BYTES
+      ),
+    /liveChecks array is required/
+  );
+  assert.throws(
+    () =>
+      assertPageLedgerSplit(
+        { liveChecksFile: "docs/status/page-ledger-live-checks.json" },
+        { liveChecks: [{}] },
+        MAX_BYTES + 1,
+        1,
+        MAX_BYTES
+      ),
+    /page-ledger.json is \d+ bytes/
+  );
+  assert.throws(
+    () =>
+      assertPageLedgerSplit(
+        { liveChecksFile: "docs/status/page-ledger-live-checks.json" },
+        { liveChecks: [{}] },
+        0,
+        1,
+        MAX_BYTES
+      ),
+    /page-ledger.json is 0 bytes/
+  );
+});
+
 test("current-state defers volatile reread detail to next-batch", () => {
   const currentState = read(path.join("docs", "status", "current-state.md"));
 
