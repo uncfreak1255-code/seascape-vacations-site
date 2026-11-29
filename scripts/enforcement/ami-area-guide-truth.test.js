@@ -1,0 +1,125 @@
+"use strict";
+
+const fs = require("node:fs");
+const path = require("node:path");
+const test = require("node:test");
+const assert = require("node:assert/strict");
+
+const root = path.resolve(__dirname, "..", "..");
+const source = fs.readFileSync(
+  path.join(root, "src", "guides", "anna-maria-island-area-guide", "index.html"),
+  "utf8"
+);
+const llms = fs.readFileSync(path.join(root, "src", "llms.txt"), "utf8");
+const fallback = require("../../src/_data/properties-fallback.json");
+
+const TITLE = "Anna Maria Island Vacation Rentals | Nearby Pool Homes";
+
+function assertTruthfulAmiSnippet(title, description) {
+  if (!title) {
+    throw new Error("title is required");
+  }
+  if (!description) {
+    throw new Error("meta description is required");
+  }
+  assert.doesNotMatch(title, /luxury beach homes/i);
+  assert.doesNotMatch(title, /on-island/i);
+  assert.match(title, /^Anna Maria Island/i);
+  assert.match(title, /nearby pool homes/i);
+  assert.match(description, /mainland Bradenton/i);
+  assert.match(description, /near Anna Maria Island/i);
+  assert.doesNotMatch(description, /luxury beach homes/i);
+  assert.doesNotMatch(description, /\d+\s*%/);
+}
+
+function assertNoFeeSavingBlurb(text) {
+  if (!text) {
+    throw new Error("llms blurb is required");
+  }
+  assert.doesNotMatch(text, /lower-fee|lower fee|save \d|platform fees/i);
+  assert.match(text, /local team/i);
+  assert.match(text, /complete checkout total/i);
+  assert.match(text, /There is no fixed saving/);
+}
+
+test("AMI area-guide snippet names nearby pool homes, not luxury beach homes", () => {
+  const title = source.match(/<title>([^<]*)<\/title>/);
+  const description = source.match(/<meta name="description" content="([^"]*)">/);
+  const ogTitle = source.match(/property="og:title" content="([^"]*)"/);
+  const twitterTitle = source.match(/name="twitter:title" content="([^"]*)"/);
+  const h1 = source.match(/<h1 class="area-hero-title">([\s\S]*?)<\/h1>/);
+  assert.ok(title, "title tag is present");
+  assert.ok(description, "meta description is present");
+  assert.ok(ogTitle, "og:title is present");
+  assert.ok(twitterTitle, "twitter:title is present");
+  assert.ok(h1, "H1 is present");
+
+  assert.equal(title[1], TITLE);
+  assert.equal(ogTitle[1], TITLE);
+  assert.equal(twitterTitle[1], TITLE);
+  assert.match(h1[1], /Anna Maria Island/);
+  assert.match(h1[1], /Nearby Pool Homes/);
+  assertTruthfulAmiSnippet(title[1], description[1]);
+  assert.ok(title[1].length <= 60, `title is ${title[1].length} characters`);
+  assert.ok(description[1].length <= 160, `meta description is ${description[1].length} characters`);
+  assert.ok(description[1].length >= 120, `meta description is ${description[1].length} characters`);
+
+  const cities = new Set(fallback.map((item) => item.city));
+  assert.ok(cities.has("Bradenton"));
+  assert.ok(cities.has("Sarasota"));
+  assert.equal(cities.has("Anna Maria Island"), false);
+});
+
+test("AMI area guide drops the unsourced stats strip and keeps the CTA sentinel", () => {
+  assert.doesNotMatch(source, /US Beach Destination/);
+  assert.doesNotMatch(source, /Daily[\s\S]{0,40}Dolphin Sightings/);
+  assert.doesNotMatch(source, /Global Shelling/);
+  assert.doesNotMatch(source, /Cond[eé] Nast Winner/);
+  assert.match(source, /<div class="quick-stats" aria-hidden="true"><\/div>/);
+});
+
+test("AMI area guide body links book-direct and a stays page", () => {
+  assert.match(
+    source,
+    /href="\/guides\/booking-direct-vacation-rentals\/">book direct<\/a>/
+  );
+  assert.match(source, /href="\/stays\/anna-maria-island-vacation-rentals\/"/);
+  assert.match(source, /compare the complete checkout total/);
+});
+
+test("llms.txt AMI book-direct blurb matches the no-fixed-saving framing", () => {
+  const block = llms.split("## Book Direct")[1]?.split("## Property Management")[0] || "";
+  const line = block
+    .split("\n")
+    .find((row) => row.includes("/stays/book-direct-anna-maria-island/"));
+  assert.ok(line, "AMI book-direct stays line is present");
+  assertFeeSavingBlurbFailsEmpty();
+  assertNoFeeSavingBlurb(line);
+});
+
+test("empty snippet strings fail the AMI truth contract", () => {
+  assert.throws(
+    () => assertTruthfulAmiSnippet("", "Compare mainland Bradenton vacation homes near Anna Maria Island."),
+    /title is required/
+  );
+  assert.throws(
+    () => assertTruthfulAmiSnippet(TITLE, ""),
+    /meta description is required/
+  );
+  assert.throws(
+    () =>
+      assertTruthfulAmiSnippet(
+        "Anna Maria Island Vacation Rentals | Luxury Beach Homes",
+        "Book luxury beach homes."
+      ),
+    /luxury beach homes/i
+  );
+});
+
+function assertFeeSavingBlurbFailsEmpty() {
+  assert.throws(() => assertNoFeeSavingBlurb(""), /llms blurb is required/);
+  assert.throws(
+    () => assertNoFeeSavingBlurb("Pool homes with lower-fee direct-booking paths instead of marketplace checkout"),
+    /lower-fee|lower fee/i
+  );
+}
