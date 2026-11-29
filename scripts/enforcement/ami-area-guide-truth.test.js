@@ -127,6 +127,7 @@ test("AMI area guide uses the v4 page stylesheet and keeps the locked H1 markup"
   assert.match(css, /\.area-hero\{[^}]*padding:0/);
   assert.doesNotMatch(css, /border-left:\s*\d+px\s+solid/);
   assertV4Restyle(source, css);
+  assertAmiPolish(css);
   assertRestyleContractFailsEmpty();
 });
 
@@ -160,11 +161,28 @@ function assertV4Restyle(html, css) {
   assertNoCream(css);
 }
 
+function assertAmiPolish(css) {
+  if (!css) throw new Error("guide css is required");
+  assert.match(css, /clamp\(44px,5vw,72px\)\/1\.08/);
+  assert.match(css, /\.section\{padding:60px 40px/);
+  assert.match(css, /\.section\{padding:36px 20px\}/);
+  assert.match(css, /hero-cta\{[^}]*border-radius:4px/);
+  assert.match(css, /@media\(hover:hover\) and \(pointer:fine\)/);
+  assert.match(css, /@media\(hover:hover\) and \(pointer:fine\) and \(prefers-reduced-motion:no-preference\)/);
+  assert.match(css, /transform:scale\(var\(--g-press-scale,\.97\)\)/);
+  assert.match(css, /transform:scale\(1\.03\)/);
+  assert.match(css, /@media\(prefers-reduced-motion:reduce\)/);
+  assert.doesNotMatch(css, /transition:\s*all/);
+  assert.doesNotMatch(css, /#d6eb85|#c9a962|#f7e7ce|#f5eed6|#faf7ee|#f6f3eb|#ebe4cc/i);
+}
+
 function assertRestyleContractFailsEmpty() {
   assert.throws(() => assertV4Restyle("", "x"), /guide source is required/);
   assert.throws(() => assertV4Restyle("x", ""), /guide css is required/);
   assert.throws(() => assertNoCream(""), /guide css is required/);
   assert.throws(() => assertNoCream(".x{background:#f7e7ce}"), /champagne|#f7e7ce/i);
+  assert.throws(() => assertAmiPolish(""), /guide css is required/);
+  assert.throws(() => assertAmiPolish(".x{color:red}"), /44px,5vw,72px/);
 }
 
 function assertFeeSavingBlurbFailsEmpty() {
