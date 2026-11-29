@@ -63,7 +63,11 @@ test("dirty-tree default ignores commits main made after the branch split", () =
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "verify-release-mb-"));
   const env = Object.fromEntries(Object.entries(process.env).filter(([k]) => !k.startsWith("GIT_")));
   const git = (...args) =>
-    execFileSync("git", ["-c", "user.name=t", "-c", "user.email=t@t", ...args], { cwd: dir, env, encoding: "utf8" });
+    execFileSync(
+      "git",
+      ["-c", "user.name=t", "-c", "user.email=t@t", "-c", "commit.gpgsign=false", ...args],
+      { cwd: dir, env, encoding: "utf8" }
+    );
   try {
     git("init", "-q", "-b", "main");
     fs.writeFileSync(path.join(dir, "keep.txt"), "one\n");
