@@ -8,6 +8,7 @@ const {
   missingGraphConfigReason,
   sendMailViaGraph
 } = require("./_owner-lead-mail");
+const { refCode } = require("./_owner-first-touch");
 
 function normalizeText(value) {
   if (typeof value !== "string") return "";
@@ -62,6 +63,7 @@ function buildInternalOwnerLeadNotifyEmail(contact, env = process.env) {
   const from = (config && config.from) || DEFAULT_FROM;
   const internalTo = (config && config.internalTo) || from;
   const submissionId = normalizeText(contact && contact.submissionId) || "unknown";
+  const letterCode = refCode(contact && contact.firstTouch && contact.firstTouch.ref);
 
   const lines = [
     "A new owner-revenue-teardown submission needs a human follow-up within 48 hours.",
@@ -75,6 +77,7 @@ function buildInternalOwnerLeadNotifyEmail(contact, env = process.env) {
     `What feels off: ${normalizeText(contact && contact.whatFeelsOff) || "(none)"}`,
     `Heard about us: ${normalizeText(contact && contact.heardAbout) || "(none)"}`,
     `What they asked: ${normalizeText(contact && contact.heardAboutPrompt) || "(none)"}`,
+    `Letter code: ${letterCode || "(none)"}`,
     `Source page: ${normalizeText(contact && contact.sourcePageSlug) || "(none)"}`,
     `Market: ${normalizeText(contact && contact.market) || "(none)"}`,
     `Submission ID: ${submissionId}`,

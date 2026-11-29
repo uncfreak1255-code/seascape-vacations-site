@@ -425,11 +425,29 @@ test("owner confirmation copy matches the thank-you page promise", () => {
 });
 
 test("internal notify email carries lead detail for info@ and stays off public pages", () => {
-  const message = buildInternalOwnerLeadNotifyEmail(ownerContact());
+  const message = buildInternalOwnerLeadNotifyEmail(ownerContact({
+    firstTouch: { referrer: "", utm_source: "letter", utm_medium: "", utm_campaign: "batch2", ref: "abc234" }
+  }));
   assert.equal(message.to, "info@seascape-vacations.com");
   assert.match(message.text, /pat@example.com/);
   assert.match(message.text, /941-555-0100/);
+  assert.match(message.text, /Letter code: abc234/);
   assert.match(message.text, /founder-gated/i);
+
+  const withoutRef = buildInternalOwnerLeadNotifyEmail(ownerContact());
+  assert.match(withoutRef.text, /Letter code: \(none\)/);
+
+  const junkRef = buildInternalOwnerLeadNotifyEmail(ownerContact({
+    firstTouch: { referrer: "", utm_source: "letter", utm_medium: "", utm_campaign: "batch2", ref: "owner@example.com\nBcc:evil" }
+  }));
+  assert.match(junkRef.text, /Letter code: \(none\)/);
+  assert.equal(junkRef.text.includes("Bcc:evil"), false);
+
+  const ownerAck = buildOwnerConfirmationEmail(ownerContact({
+    firstTouch: { referrer: "", utm_source: "letter", utm_medium: "", utm_campaign: "batch2", ref: "abc234" }
+  }));
+  assert.equal(ownerAck.text.includes("abc234"), false);
+  assert.equal(ownerAck.text.includes("Letter code"), false);
 
   const thankYou = fs.readFileSync(
     path.join(__dirname, "../../src/property-management/revenue-review-requested.njk"),
