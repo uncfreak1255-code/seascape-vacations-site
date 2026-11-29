@@ -27,6 +27,11 @@ test("Bradenton owner page names verified homes and omits unproven claims", () =
   assert.equal(/\bPatrick\b/.test(pageText), false, "Bradenton page should not name the business partner");
   assert.equal(/\[NEEDS PROOF\]/.test(pageText), false, "Bradenton live copy should not ship NEEDS PROOF markers");
   assert.equal(
+    /We do not publish/i.test(pageText),
+    false,
+    "Bradenton live copy should not narrate publishing restrictions"
+  );
+  assert.equal(
     bradentonPage.faqs.some((faq) => /Anna Maria Island/i.test(faq.q) && /Not yet/i.test(faq.a)),
     true,
     "Bradenton FAQ should say we do not manage Anna Maria Island homes yet"

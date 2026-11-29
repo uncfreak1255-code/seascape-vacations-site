@@ -150,7 +150,7 @@ Keep every `[NEEDS PROOF]` marker until the named person supplies the fact. Do n
 ## Voice, release, and done
 
 - Voice risks: brochure "we handle everything"; selling a fee number; island-operator voice; "full-service", "maximize", "booming market"
-- Copy PR checks: named homes match property truth; every `[NEEDS PROOF]` stays in this brief, never in live copy; no partner name (say “we”); no fee percentage, range or minimum; FAQPage matches visible FAQ; title/H1 and form/tracking unchanged
+- Copy PR checks: named homes match property truth; every `[NEEDS PROOF]` stays in this brief, never in live copy; no partner name (say “we”); no fee percentage, range or minimum; no “we do not publish…” sourcing asides in live copy (keep those here); FAQPage matches visible FAQ; title/H1 and form/tracking unchanged
 - Commands: `npm run check:brief -- docs/briefs/2026-11-bradenton-owner-page-refresh.md --gate0`; `npm run lint:content`; `npm run verify:release`
 - AEO (advisory): answer in first 40 words; question-led sections; 2 named homes; unverified items omitted from live copy
 - This PR is done when live Bradenton copy matches this contract, ledger row exists, and checks are green. Do not merge until Sawyer says so.
