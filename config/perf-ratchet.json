@@ -1,27 +1,27 @@
 {
   "routes": {
     "/": {
-      "script": 93431,
-      "stylesheet": 104920
+      "script": 93620,
+      "stylesheet": 104968
     },
     "/properties/": {
-      "script": 107888,
-      "stylesheet": 88628
+      "script": 108332,
+      "stylesheet": 88693
     },
     "/property-management/": {
-      "script": 95475,
+      "script": 95474,
       "stylesheet": 67320
     },
     "/property-management/vacation-rental-licensing-florida/": {
-      "script": 65307,
+      "script": 65306,
       "stylesheet": 79267
     },
     "/property-management/vacation-rental-management-fees-florida/": {
-      "script": 65307,
+      "script": 65306,
       "stylesheet": 79267
     },
     "/property-management/vrbo-management-services-florida/": {
-      "script": 65307,
+      "script": 65306,
       "stylesheet": 79267
     },
     "/stays/anna-maria-island-beachfront-rentals/": {
@@ -2024,6 +2024,38 @@
       "from": 56762,
       "to": 56849,
       "reason": "PR 2 polish: shell-v4 touch/tap tokens (+126) minus motion.css citron-to-accent shortening (-39) on shared guest.css. Lighthouse timing/transfer ceilings unchanged.",
+      "date": "2026-11-29"
+    },
+    {
+      "route": "/",
+      "metric": "script",
+      "from": 93431,
+      "to": 93620,
+      "reason": "#1104 phone homepage signup moved after the home cards plus its placement tag in shared trip-sheet.js/css (+48 to +444 bytes)",
+      "date": "2026-11-29"
+    },
+    {
+      "route": "/",
+      "metric": "stylesheet",
+      "from": 104920,
+      "to": 104968,
+      "reason": "#1104 phone homepage signup moved after the home cards plus its placement tag in shared trip-sheet.js/css (+48 to +444 bytes)",
+      "date": "2026-11-29"
+    },
+    {
+      "route": "/properties/",
+      "metric": "script",
+      "from": 107888,
+      "to": 108332,
+      "reason": "#1104 phone homepage signup moved after the home cards plus its placement tag in shared trip-sheet.js/css (+48 to +444 bytes)",
+      "date": "2026-11-29"
+    },
+    {
+      "route": "/properties/",
+      "metric": "stylesheet",
+      "from": 88628,
+      "to": 88693,
+      "reason": "#1104 phone homepage signup moved after the home cards plus its placement tag in shared trip-sheet.js/css (+48 to +444 bytes)",
       "date": "2026-11-29"
     }
   ]
