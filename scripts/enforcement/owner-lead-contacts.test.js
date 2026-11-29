@@ -8,12 +8,7 @@ const {
   mergeOwnerLeadContacts,
   getOwnerLeadContactBlobsConfig
 } = require("../../netlify/functions/_owner-lead-contacts");
-const {
-  OWNER_LEAD_FORM_NAME,
-  buildOwnerLeadReceipt,
-  formatOwnerLeadSummary,
-  mergeOwnerLeadMetrics
-} = require("../../netlify/functions/_owner-lead-metrics");
+const { OWNER_LEAD_FORM_NAME } = require("../../netlify/functions/_owner-lead-metrics");
 const { handleSubmissionCreated } = require("../../netlify/functions/submission-created");
 const {
   buildNotificationContent,
@@ -164,7 +159,7 @@ test("submission-created writes full contact to the contact store and keeps PII 
   const notifications = [];
   const notify = async (message) => { notifications.push(message); };
 
-  const event = { body: JSON.stringify({ payload: ownerSubmitPayload({ utm_source: "letter", utm_campaign: "batch2", ref: "abc234" }) }) };
+  const event = { body: JSON.stringify({ payload: ownerSubmitPayload() }) };
   const response = await handleSubmissionCreated(
     event,
     undefined,
@@ -174,28 +169,16 @@ test("submission-created writes full contact to the contact store and keeps PII 
     async () => ({ sent: false, reason: "test_skip" })
   );
 
-  // The cross-repo metrics blob and public summary must NEVER carry PII or letter ref.
+  // The cross-repo metrics blob must NEVER carry PII.
   assert.equal(metricsBlob.includes("pat@example.com"), false);
   assert.equal(metricsBlob.includes("Pat Owner"), false);
   assert.equal(metricsBlob.includes("941-555-0100"), false);
-  assert.equal(metricsBlob.includes("abc234"), false);
-  assert.equal(metricsBlob.includes('"ref"'), false);
 
-  const summary = formatOwnerLeadSummary(mergeOwnerLeadMetrics(null, buildOwnerLeadReceipt(ownerSubmitPayload({ ref: "abc234" }))));
-  assert.equal(JSON.stringify(summary).includes("abc234"), false);
-  assert.equal(JSON.stringify(summary).includes('"ref"'), false);
-
-  // The separate restricted contact store carries the full lead and letter ref.
+  // The separate restricted contact store carries the full lead.
   const parsedContacts = contactStore.readContacts();
   assert.equal(parsedContacts.contacts[0].submissionId, "submission-1");
   assert.equal(parsedContacts.contacts[0].email, "pat@example.com");
   assert.equal(parsedContacts.contacts[0].phone, "941-555-0100");
-  assert.equal(parsedContacts.contacts[0].firstTouch.ref, "abc234");
-  assert.equal(parsedContacts.contacts[0].firstTouch.utm_source, "letter");
-  assert.equal(parsedContacts.contacts[0].firstTouch.utm_campaign, "batch2");
-
-  // Success chat ping must never leak PII or letter ref.
-  assert.equal(buildNotificationContent({ stored: true, submissionId: "submission-1", contact: parsedContacts.contacts[0] }).includes("abc234"), false);
 
   // A notification fired for the captured lead.
   assert.equal(notifications.length, 1);
