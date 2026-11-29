@@ -149,8 +149,8 @@ system:
 - Phone property page: Airbnb listing pattern with a sticky “Check dates” bar.
 - Fonts and accent: Inter headings and body (ALL-SANS, Sawyer 2026-11-28 6:57 AM ET), `#173D42` accent. Instrument Serif stays on the wordmark only.
 
-## This PR (tokens only)
-PR 1 lands the law, CSS custom properties, Inter, and the lint palette. It does **not** restyle header, homepage, property, owner or guide layouts. Live type sizes, radii and section padding stay until later PRs consume the v4 scale. Visual baselines will change at every step; refresh them on a `codex/*` or `claude/*` branch (Mac-only workflow).
+## This PR (shell + desktop homepage)
+PR 1 shipped the law, CSS custom properties, Inter, and the lint palette. This PR restyles the shared header and footer, and the desktop homepage (manual inset hero, search pill, chips, 4-across cards, owner split). Phone homepage keeps its live layout. Property, owner and guide page layouts stay for later PRs. Visual baselines will change; refresh them on a `codex/*` or `claude/*` branch (Mac-only workflow).
 
 ## Diagnosis
 v3 (and Waterline) had title-slide sections, too many colors, skeuomorphic gimmicks (the booklet is now an intentional exception), extreme type contrast with Poppins, the legacy guide template, and inconsistent radii and spacing.
@@ -162,7 +162,7 @@ The wordmark, the real-photography-only rule, the named pictured home, the F1–
 Help a group choose one of the real homes, understand the details that could change its choice, and arrive at Hostaway with dates and guest count intact. Seascape is a small, owner-operated collection in Bradenton and Sarasota. Do not make it look like an island-wide resort or an unlimited marketplace.
 
 ## Live layouts until later PRs
-Current routes still use the guest theme in `src/css/guest.css`, `src/css/motion.css`, `src/css/arrival.css` and `src/css/about.css`. Stay collections, homepage controls, cards, planning/comparison/activity guides, iconography and figures keep their existing contracts until their migration step:
+Header, footer and the desktop homepage consume v4 in `src/css/shell-v4.css` and `src/css/home-desktop.css`. Other routes still use the guest theme in `src/css/guest.css`, `src/css/motion.css`, `src/css/arrival.css` and `src/css/about.css`. Stay collections, property pages, planning/comparison/activity guides, iconography and figures keep their existing contracts until their migration step:
 
 [homepage controls](docs/design/homepage-controls.md) · [home deck](docs/design/home-focused-deck.md) · [cards](docs/design/cards-and-phone-surfaces.md) · [stay collections](docs/design/stay-collections.md) · [planning guides](docs/design/planning-guides.md) · [activity guides](docs/design/activity-guides.md) · [component patterns](docs/design/component-patterns.md) · [iconography](docs/design/iconography.md) · [guide figures](docs/design/guide-figures.md) · [chart patterns](docs/design/chart-patterns.md)
 
@@ -209,10 +209,10 @@ This file records current choices, not proof they are good. How to revise it liv
 Do not build with citron, clay, gold, cream canvas, tinted section bands, tilted postcard decks, two-tone or italic headlines, uppercase tracked eyebrows, decorative clay numerals, centered hero badge/stats strips, or native `mm/dd/yyyy` placeholders (show “Add date” in a styled field). Gold CTA replacements for leftover legacy routes: `docs/design/legacy-gold-ctas.md`. Weekly photo-card exception: [rule](docs/design/weekly-photo-card.md).
 
 ## Migration order (later, approved PRs only)
-1. Tokens in `guest-fonts.css` / `guest.css` and the design-lint palette (this PR).
-2. Shell.
-3. Phone home token pass.
-4. Desktop homepage.
+1. Tokens in `guest-fonts.css` / `guest.css` and the design-lint palette (PR 1, shipped).
+2. Shell (this PR).
+3. Phone home token pass (layout unchanged; live list).
+4. Desktop homepage (this PR).
 5. Property pages: desktop booklet restyle and phone listing pattern.
 6. Owner pages and forms.
 7. Guides, one at a time.

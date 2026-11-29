@@ -111,11 +111,12 @@ test("animateDurations reads every Web Animations duration", () => {
 test("homepage scene switch animates in 300ms or less with the shared ease-out curve", () => {
   const js = read("src/assets/js/home-scenes.js");
   const durations = animateDurations(js);
-  assert.equal(durations.length, 2, "photo and caption animations");
+  assert.equal(durations.length, 1, "manual photo crossfade only");
   for (const { duration, easing } of durations) {
     assert.ok(duration <= 300, `scene animation ${duration}ms exceeds 300ms`);
-    assert.equal(easing, "cubic-bezier(.23,1,.32,1)", "every scene animation uses the shared ease-out curve");
+    assert.equal(easing, "cubic-bezier(.2,0,0,1)", "scene crossfade uses the v4 ease");
   }
+  assert.doesNotMatch(js, /setInterval|setTimeout/);
 });
 
 test("area-guide mobile booking bar enters at 250ms and leaves at 150ms on ease-out", () => {

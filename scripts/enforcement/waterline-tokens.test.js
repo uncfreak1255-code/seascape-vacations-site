@@ -69,6 +69,8 @@ test('the DESIGN.md system block defines every scale', () => {
 const CEILINGS = {
   'src/css/guest.css': { color: 9, shadow: 1, breakpoint: 5 },
   'src/css/arrival.css': { color: 24, breakpoint: 4 },
+  'src/css/shell-v4.css': {},
+  'src/css/home-desktop.css': {},
   'src/css/catalog.css': { color: 4, duration: 1, shadow: 2, breakpoint: 2 },
   'src/css/catalog-card.css': { breakpoint: 1 },
   'src/css/property-gallery.css': { breakpoint: 1 },

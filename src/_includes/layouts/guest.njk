@@ -21,6 +21,7 @@
   <link rel="icon" href="/logo-optimized.png" type="image/png">
   <link rel="preload" href="/assets/fonts/guest/inter-latin-wght-3100e775e861.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/guest/instrument-serif-core-107d55de3480.woff2" as="font" type="font/woff2" crossorigin>
+  {% if guestHome %}<link rel="preload" as="image" href="/images/homes/the-oasis/hero-clarity.webp" type="image/webp" fetchpriority="high" media="not all and (max-width: 700px)">{% endif %}
   {% if (pageScript and 'trip-sheet.js' in pageScript) or (headExtra and 'trip-sheet.js' in headExtra) %}{% include "partials/trip-sheet-early.njk" %}{% endif %}
   {% include "partials/organization-schema.njk" %}
   <link rel="stylesheet" href="/css/base.css">
@@ -29,7 +30,7 @@
   {% if guestHome %}<link rel="stylesheet" href="/css/arrival.css?v=waterline-v5">{% endif %}
   {# Page sheets load after guest.css so their equal-specificity rules win the cascade. #}
   {% if pageStylesheet %}<link rel="stylesheet" href="{{ pageStylesheet }}">{% elif propertySlug %}<link rel="stylesheet" href="/css/property-gallery.css">{% endif %}
-  {% if guestHome %}<link rel="stylesheet" href="/css/home-deck.css">{% endif %}
+  {% if guestHome %}<link rel="stylesheet" href="/css/home-deck.css"><link rel="stylesheet" href="/css/home-desktop.css">{% endif %}
   {% if propertySlug and metaProperty.guestFacts.reviews.length >= 2 and metaProperty.guestFacts.sourceUrl and metaProperty.guestFacts.verifiedAt %}<link rel="stylesheet" href="/css/property-reviews.css">{% endif %}
   {% if propertySlug and stayStories[propertySlug] %}<link rel="stylesheet" href="/css/stay-story.css">{% endif %}
 </head>

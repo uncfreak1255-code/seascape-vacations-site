@@ -1,6 +1,6 @@
 # v4 component specs
 
-Authority: root `DESIGN.md`. This file holds the Airbnb-pattern component catalog so `DESIGN.md` stays under the file-size gate. Do not build a new surface from a retired pattern. PR 1 does not restyle these components; later PRs consume the tokens.
+Authority: root `DESIGN.md`. This file holds the Airbnb-pattern component catalog so `DESIGN.md` stays under the file-size gate. Do not build a new surface from a retired pattern. PR 2 restyles the shared header/footer and the desktop homepage; later PRs consume the rest.
 
 Default pattern source: Airbnb. Copy Airbnb’s pattern, behavior and proportions first, then apply Seascape tokens. Deviate only where this file names an exception.
 
@@ -16,7 +16,7 @@ Restyle around it (later PR): band behind the book = surface `#F7F7F7`. Controls
 Not allowed: no booklet on phones, owner pages, guides or homepage. Phones use the Airbnb full-bleed swipe photo.
 
 ### Phone homepage list
-Homepage at `<=600px`. Keep the live layout exactly: “Dates and guests / Flexible dates” search pill, wordmark row with phone button / Owners / Menu, horizontal filter chips, the count line, full-width home cards (photo with dots, location · guests, serif name, ★ rating (count), tagline, “Explore this home”).
+Homepage at `<=600px`. Keep the live layout exactly: “Dates and guests / Flexible dates” search pill, wordmark row with phone button / Owners / Menu, horizontal filter chips, the count line, full-width home cards (photo with dots, location · guests, Inter name, ★ rating (count), tagline, “Explore this home”).
 
 Change (later token pass): body text Inter, ink `#1E2324`, selected chip ink fill with white text. No layout, spacing or order change.
 
@@ -30,7 +30,7 @@ Hero (desktop home): Inset 16px-radius photo of a named home, white Inter 600 H1
 
 Chips: 40px pills, 1px line, 14/500, horizontal scroll on phone (no wrap). Selected = ink fill, white text.
 
-Listing card: Airbnb card: photo (20:19 desktop grid, live ratio on phone), 12px radius, no frame or shadow; name 16/600 (serif on the phone list as live) + “★ 5.0 (113)” right; “Bradenton · Up to 12 guests” and tagline in 15 muted. Desktop 4 columns.
+Listing card: Airbnb card: photo (20:19 desktop grid, live ratio on phone), 12px radius, no frame or shadow; name 16/600 Inter + “★ 5.0 (113)” right; “Bradenton · Up to 12 guests” and tagline in 15 muted. Desktop 4 columns.
 
 Listing layout desktop: Breadcrumb → serif H1 + one meta line (★ rating · review count · city · facts) with text links right → booklet (exception) → `1fr + 380px`: content column and sticky booking card.
 

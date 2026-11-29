@@ -177,7 +177,7 @@ test('deck controls are manual, scoped and progressively enhanced', () => {
   assert.match(js, /prefers-reduced-motion/);
   assert.match(js, /ts-filtered/);
   assert.match(js, /ResizeObserver/);
-  assert.match(js, /function showingList\(\) \{ return phone\.matches \|\| open; \}/);
+  assert.match(js, /function showingList\(\) \{ return true; \}/);
   assert.match(js, /var listMode = showingList\(\);\s*root\.classList\.toggle\('hd-open', listMode\);/);
   assert.match(js, /root\.classList\.add\('hd-ready'\)/);
 });
