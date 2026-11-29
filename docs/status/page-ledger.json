@@ -286,7 +286,7 @@
         "src/guides/anna-maria-island-area-guide/index.html"
       ],
       "change": "Replaced 'Luxury Beach Homes' title/H1 with nearby pool-home snippet; removed unsourced stats strip; added book-direct in-text link",
-      "pr": null,
+      "pr": 1106,
       "shipped": null,
       "targetQuery": "anna maria island vacation rentals",
       "brief": "docs/briefs/2026-11-ami-area-guide-truth.md",
