@@ -24,7 +24,7 @@ test("shell-v4.css is the 80px white header and light footer", () => {
   assert.match(css, /text-decoration-thickness:2px/);
   assert.match(css, /\.g-footer\{background:var\(--g-bg\);color:var\(--g-ink\);border-top:1px solid var\(--g-line\)/);
   assert.match(css, /grid-template-columns:1fr auto 1fr/);
-  assert.doesNotMatch(css, /#d6eb85|#c9a962|#a4533e/i);
+  assert.doesNotMatch(css, /#d6eb85|#c9a962|#a4533e|#f6f3eb|#fffcf4|#f5eed6/i);
 });
 
 test("home-desktop.css keeps the grid visible and never autoplays", () => {
@@ -44,6 +44,30 @@ test("home-desktop.css keeps the grid visible and never autoplays", () => {
   assert.match(visualDeck, /keeps the full home grid visible without flip-through controls/);
   assert.doesNotMatch(visualDeck, /See all homes', exact: true \}\)\.click\(/);
   assert.doesNotMatch(transitions, /See all homes/);
+});
+
+test("empty polish CSS fails cream, hover-gate and reduced-motion contracts", () => {
+  assert.equal(/#fffcf4/.test(""), false);
+  assert.equal(/@media\(hover:hover\) and \(pointer:fine\)/.test(""), false);
+  assert.equal(/prefers-reduced-motion:reduce/.test("transition:transform 400ms"), false);
+  assert.equal(/scale\(var\(--g-press-scale/.test(""), false);
+});
+
+test("homepage polish is a white canvas with gated hover, press, and instant reduced motion", () => {
+  const css = read("src/css/home-desktop.css");
+  const arrival = read("src/css/arrival.css");
+  const layout = read("src/_includes/layouts/guest.njk");
+  assert.match(css, /clamp\(44px,5vw,72px\)/);
+  assert.match(css, /@media\(hover:hover\) and \(pointer:fine\)/);
+  assert.match(css, /prefers-reduced-motion:reduce/);
+  assert.match(css, /scale\(var\(--g-press-scale,\.97\)\)/);
+  assert.match(css, /ts-chip\[aria-pressed=true\]::before\{background:var\(--g-ink\)/);
+  assert.doesNotMatch(css, /#d6eb85|#f6f3eb|#fffcf4|#f5eed6|--g-citron/i);
+  assert.doesNotMatch(arrival, /#fffcf4|#f6f3eb|#f5eed6/i);
+  assert.doesNotMatch(arrival, /translateY\(-24px\) rotate\(0deg\) scale\(1\.05\)/);
+  assert.match(arrival, /\.g-postcard\{[^}]*background:var\(--g-bg\)/);
+  assert.match(layout, /theme-color" content="#ffffff"/);
+  assert.doesNotMatch(css, /transition:\s*all/);
 });
 
 test("homepage keeps Hostaway trip search, real photos, and owner links without fee numbers", () => {

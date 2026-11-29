@@ -18,7 +18,7 @@ Not allowed: no booklet on phones, owner pages, guides or homepage. Phones use t
 ### Phone homepage list
 Homepage at `<=600px`. Keep the live layout exactly: “Dates and guests / Flexible dates” search pill, wordmark row with phone button / Owners / Menu, horizontal filter chips, the count line, full-width home cards (photo with dots, location · guests, Inter name, ★ rating (count), tagline, “Explore this home”).
 
-Change (later token pass): body text Inter, ink `#1E2324`, selected chip ink fill with white text. No layout, spacing or order change.
+Change (this PR token pass): body text Inter, ink `#1E2324`, selected chip ink fill with white text. No layout, spacing or order change. No cream or citron on the homepage canvas.
 
 ## Components
 

@@ -7,7 +7,7 @@
     {% if metaProperty.bedrooms and metaProperty.bathrooms %}{% set pageDescription = metaProperty.name + " in " + metaProperty.city + ": " + metaProperty.bedrooms + " bedrooms, " + metaProperty.bathrooms + " bathrooms, up to " + metaProperty.guests + " guests. " + metaProperty.guestFacts.tagline + " Compare the full total and book direct." %}{% else %}{% set pageDescription = metaProperty.name + " in " + metaProperty.city + ": up to " + metaProperty.guests + " guests. " + metaProperty.guestFacts.tagline + " Compare the full total and book direct." %}{% endif %}
     {% set pageImage = site.url + metaProperty.photography.photos[0].src %}
   {% endif %}
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#ffffff">
   {# Opt in before external CSS loads: Chromium can reveal the destination before its stylesheet opt-in is available. #}
   <style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
   <title>{{ pageTitle | seoTitle }}</title><meta name="description" content="{{ pageDescription | seoDescription }}">

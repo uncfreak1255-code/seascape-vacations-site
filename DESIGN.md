@@ -211,7 +211,7 @@ Do not build with citron, clay, gold, cream canvas, tinted section bands, tilted
 ## Migration order (later, approved PRs only)
 1. Tokens in `guest-fonts.css` / `guest.css` and the design-lint palette (PR 1, shipped).
 2. Shell (this PR).
-3. Phone home token pass (layout unchanged; live list).
+3. Phone home token pass (this PR; layout unchanged; live list; ink selected chips; no cream).
 4. Desktop homepage (this PR).
 5. Property pages: desktop booklet restyle and phone listing pattern.
 6. Owner pages and forms.

@@ -1,5 +1,6 @@
 /* PR 2: shared desktop header + Airbnb footer. Phone header stays the live layout. */
 .g-footer{background:var(--g-bg);color:var(--g-ink);border-top:1px solid var(--g-line);padding:48px 0 20px}
+.g-footer a,.g-header .g-nav a,.g-header-actions .g-button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .g-footer .g-wordmark{color:var(--g-accent);font-size:32px}
 .g-footer .g-label{color:var(--g-ink);font:600 13px/1.4 Inter,sans-serif;letter-spacing:0;text-transform:none;margin:0 0 12px}
 .g-footer-grid p{color:var(--g-muted)}
