@@ -21,7 +21,6 @@ system:
     error: "#B42318"
     rating-star: "#1E2324"
     booklet-paper: "#F6F3EB"
-    champagne: "#F7E7CE"
     paper: "#FFFFFF"
     rule: "#E6E6E6"
     soft: "#F7F7F7"
