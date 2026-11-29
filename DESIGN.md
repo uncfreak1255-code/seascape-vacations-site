@@ -145,7 +145,7 @@ system:
 ## What changed from v3 (Sawyer, 2026-11-27 9:51 and 9:54 AM ET)
 - Desktop homepage: v3 layout with Inter 600 display headings. “Flip through homes” becomes a manual hero scene control (prev/next, “1 of 8”, 250ms crossfade). The homes grid stays visible.
 - Desktop property page: keep the booklet. Everything around it follows the Airbnb listing pattern.
-- Phone homepage: live layout, token harmony only.
+- Phone homepage: live layout, token harmony only. The email signup sits right after the home cards (Sawyer picked this on 2026-11-29, #1104).
 - Phone property page: Airbnb listing pattern with a sticky “Check dates” bar.
 - Fonts and accent: Inter headings and body (ALL-SANS, Sawyer 2026-11-28 6:57 AM ET), `#173D42` accent. Instrument Serif stays on the wordmark only.
 

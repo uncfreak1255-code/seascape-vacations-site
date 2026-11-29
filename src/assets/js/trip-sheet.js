@@ -142,4 +142,11 @@
       });
     });
   }
+  // On phones the homepage signup sits right after the home cards (trip-sheet.css), so its sign-ups get their own placement tag (#1104).
+  var homeSignup = document.querySelector('#email-signup [data-form-placement="home_inline"]');
+  if (homeSignup) {
+    var syncSignupPlacement = function () { homeSignup.setAttribute('data-form-placement', phone.matches ? 'home_inline_mobile' : 'home_inline'); };
+    syncSignupPlacement();
+    if (phone.addEventListener) phone.addEventListener('change', syncSignupPlacement);
+  }
 })();
