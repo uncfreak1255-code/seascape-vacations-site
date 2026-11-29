@@ -142,4 +142,10 @@
       });
     });
   }
+  var homeSignup = document.querySelector('#email-signup [data-form-placement="home_inline"]');
+  if (homeSignup) {
+    var syncSignupPlacement = function () { homeSignup.setAttribute('data-form-placement', phone.matches ? 'home_inline_mobile' : 'home_inline'); };
+    syncSignupPlacement();
+    if (phone.addEventListener) phone.addEventListener('change', syncSignupPlacement); else phone.addListener(syncSignupPlacement);
+  }
 })();

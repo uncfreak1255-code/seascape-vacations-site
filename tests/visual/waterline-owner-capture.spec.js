@@ -47,7 +47,7 @@ test('owners have a navigation path and a homepage path to the existing review f
   await expect(form.locator('[name="what_feels_off"]')).toBeVisible();
 });
 
-test('phone owner band sits after the stacked homes and before reviews, guides and signup', async ({ page, isMobile }) => {
+test('phone signup follows the stacked homes, then the owner band, before reviews and guides (#1104)', async ({ page, isMobile }) => {
   test.skip(!isMobile, 'phone order');
   await visit(page);
   const cards = page.locator('.g-postcard');
@@ -59,10 +59,10 @@ test('phone owner band sits after the stacked homes and before reviews, guides a
   const guides = await page.locator('.g-local').boundingBox();
   const signup = await page.locator('.g-home-signup').boundingBox();
   expect(compare.y).toBeGreaterThan(lastCard.y);
-  expect(owners.y).toBeGreaterThan(compare.y);
+  expect(signup.y).toBeGreaterThan(compare.y);
+  expect(owners.y).toBeGreaterThan(signup.y);
   expect(reviews.y).toBeGreaterThan(owners.y);
   expect(guides.y).toBeGreaterThan(owners.y);
-  expect(signup.y).toBeGreaterThan(owners.y);
 });
 
 test('owner hub keeps Revenue Review and does not duplicate Owners in the header', async ({ page, isMobile }) => {
@@ -148,7 +148,7 @@ test('generated owner pages require the same submitter authority before the revi
   expect(await form.evaluate((el) => el.checkValidity())).toBe(true);
 });
 
-test('signup posts once, carries consent context, and reveals SAVE50 only after completion', async ({ page }) => {
+test('signup posts once, carries consent context, and reveals SAVE50 only after completion', async ({ page, isMobile }) => {
   await visit(page);
   expect(await page.locator('#email-signup').innerText()).not.toContain('SAVE50');
   const submitted = [];
@@ -167,7 +167,7 @@ test('signup posts once, carries consent context, and reveals SAVE50 only after 
   expect(await page.locator('#email-signup').innerText()).not.toContain('SAVE50');
   expect(submitted).toHaveLength(1);
   expect(await page.evaluate(() => (window.dataLayer || []).filter(entry => entry.event === 'email_capture_submit').length)).toBe(1);
-  expect(submitted[0]).toMatchObject({ name: 'Test Guest', email: 'waterline-test@example.com', formName: 'email_capture', pagePath: '/', pageSlug: 'home', placement: 'home_inline', deliveryChannel: 'email', consentBasis: 'guest_requested_email_followup' });
+  expect(submitted[0]).toMatchObject({ name: 'Test Guest', email: 'waterline-test@example.com', formName: 'email_capture', pagePath: '/', pageSlug: 'home', placement: isMobile ? 'home_inline_mobile' : 'home_inline', deliveryChannel: 'email', consentBasis: 'guest_requested_email_followup' });
   expect(submitted[0].submissionId).toBeTruthy();
   finish();
   const success = page.locator('#email-signup [data-email-capture-success]');
