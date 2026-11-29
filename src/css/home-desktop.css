@@ -13,7 +13,7 @@ html .guest-site.g-homepage .ts-chip:active{transform:scale(var(--g-press-scale,
 html .guest-site.g-homepage,html .guest-site .g-home{background:var(--g-bg)}
 html .guest-site.g-homepage .g-header{position:relative;inset:auto;color:var(--g-ink);background:var(--g-bg);border-color:var(--g-line)}
 html .guest-site.g-homepage .g-header .g-wordmark{color:var(--g-accent)}
-html .guest-site.g-homepage .g-nav a,html .guest-site.g-homepage .g-header-phone{color:var(--g-ink)}
+html .guest-site.g-homepage .g-nav a,html .guest-site.g-homepage .g-header-phone,html .guest-site.g-homepage .g-menu-button{color:var(--g-ink)}
 html .guest-site.g-homepage .g-header-actions .g-button,html .guest-site.g-homepage .g-header-actions .g-header-guest-cta{display:inline-flex;background:var(--g-accent);color:var(--g-bg);border-color:var(--g-accent)}
 html .guest-site .g-home{display:block}
 html .guest-site .g-home>.g-wrap{display:block}

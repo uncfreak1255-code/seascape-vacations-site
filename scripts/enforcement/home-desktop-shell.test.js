@@ -51,6 +51,7 @@ test("empty polish CSS fails cream, hover-gate and reduced-motion contracts", ()
   assert.equal(/@media\(hover:hover\) and \(pointer:fine\)/.test(""), false);
   assert.equal(/prefers-reduced-motion:reduce/.test("transition:transform 400ms"), false);
   assert.equal(/scale\(var\(--g-press-scale/.test(""), false);
+  assert.equal(/g-menu-button\{color:var\(--g-ink\)/.test(""), false);
 });
 
 test("homepage polish is a white canvas with gated hover, press, and instant reduced motion", () => {
@@ -62,6 +63,7 @@ test("homepage polish is a white canvas with gated hover, press, and instant red
   assert.match(css, /prefers-reduced-motion:reduce/);
   assert.match(css, /scale\(var\(--g-press-scale,\.97\)\)/);
   assert.match(css, /ts-chip\[aria-pressed=true\]::before\{background:var\(--g-ink\)/);
+  assert.match(css, /g-menu-button\{color:var\(--g-ink\)/);
   assert.doesNotMatch(css, /#d6eb85|#f6f3eb|#fffcf4|#f5eed6|--g-citron/i);
   assert.doesNotMatch(arrival, /#fffcf4|#f6f3eb|#f5eed6/i);
   assert.doesNotMatch(arrival, /translateY\(-24px\) rotate\(0deg\) scale\(1\.05\)/);

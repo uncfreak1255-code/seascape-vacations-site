@@ -2,7 +2,7 @@
   "routes": {
     "/": {
       "script": 93431,
-      "stylesheet": 104860
+      "stylesheet": 104920
     },
     "/properties/": {
       "script": 107888,
@@ -1966,8 +1966,8 @@
       "route": "/",
       "metric": "stylesheet",
       "from": 102380,
-      "to": 104860,
-      "reason": "PR 2 polish: white canvas, DESIGN.md type/space scale, gated hover/press and reduced-motion on homepage CSS (home-desktop.css +2610, arrival.css -217, shell-v4.css +126, motion.css -39). Lighthouse timing/transfer ceilings unchanged.",
+      "to": 104920,
+      "reason": "PR 2 polish: white canvas, DESIGN.md type/space scale, gated hover/press and reduced-motion on homepage CSS (home-desktop.css +2610, arrival.css -217, shell-v4.css +126, motion.css -39), plus tablet menu ink color (+43). Lighthouse timing/transfer ceilings unchanged.",
       "date": "2026-11-29"
     },
     {
