@@ -13,12 +13,12 @@ html .guest-site .g-home>.g-arrival .g-scenes{display:block}
 html .guest-site .g-home>.g-scene-picker{display:grid}
 .g-scene-picker[hidden]{display:none}
 .g-scene::after{background:linear-gradient(90deg,#1e2324c7 0%,#1e232466 38%,transparent 68%),linear-gradient(0deg,#1e2324e0 0%,#1e232473 36%,transparent 62%)}
-.g-arrival-copy{top:auto;bottom:56px;left:40px;right:auto;z-index:2}
+.g-arrival-copy{top:auto;bottom:72px;left:40px;right:auto;z-index:2}
 .g-arrival-copy .g-label,.g-arrival-copy>p:last-child{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .g-arrival-copy h1{font-size:clamp(40px,4.6vw,64px);line-height:1.02;letter-spacing:-.03em;color:var(--g-bg);max-width:12ch}
 .g-arrival-copy h1 em{color:var(--g-bg);margin-left:0;display:inline}
 .g-arrival-seal{display:none}
-.g-scene-caption{left:auto;right:32px;bottom:28px;border:0;padding:0;width:min(320px,42%);display:flex;flex-direction:column;align-items:flex-end;gap:12px;text-align:right}
+.g-scene-caption{left:auto;right:32px;bottom:72px;border:0;padding:0;width:min(280px,36%);display:flex;flex-direction:column;align-items:flex-end;gap:12px;text-align:right}
 .g-scene-caption .g-label{display:none}
 .g-scene-caption h2{font:600 18px/1.2 Inter,sans-serif;color:var(--g-bg);letter-spacing:-.02em}
 .g-scene-caption p:last-child{font:400 15px/1.4 Inter,sans-serif;color:var(--g-bg);margin:0}
@@ -46,6 +46,7 @@ html .guest-site .g-home .ts-chip{flex:none;height:40px;min-height:40px;padding:
 html .guest-site .g-home .ts-chip[aria-pressed=true]{background:var(--g-ink);color:var(--g-bg);border-color:var(--g-ink)}
 html .guest-site .g-home .ts-status{display:block;margin:0 0 20px;font:400 15px/1.4 Inter,sans-serif;color:var(--g-muted)}
 html .guest-site .g-home .ts-status br{display:none}
+html .guest-site .g-home .ts-status [data-ts-status]::before{content:" "}
 .g-collection{padding:36px 0 24px}
 .g-collection .g-section-heading{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .g-home .g-card-source{margin:0 0 16px}
@@ -64,10 +65,10 @@ html .guest-site .g-home .g-card-name{margin:4px 0 0;align-items:baseline}
 html .guest-site .g-home .g-card-name h3,html .guest-site .g-home .hd-ready .g-card-name h3,html .guest-site .g-home .hd-open .g-card-name h3{font:600 16px/1.25 Inter,sans-serif;letter-spacing:-.02em;margin:0}
 html .guest-site .g-home .g-card-rating{font:500 15px/1.3 Inter,sans-serif;margin-left:auto}
 html .guest-site .g-home .g-postcard>p{margin:4px 0 0;font:400 15px/1.45 Inter,sans-serif;color:var(--g-muted);max-width:none}
-.g-home .hd-explore{display:none}
+html .guest-site .g-home .hd-explore,html .guest-site .g-home .hd-ready .g-postcard>.hd-explore{display:none}
 .g-home .hd-controls,.g-home .hd-names,.g-home .hd-back{display:none}
 .g-collection-end{margin-top:36px}
-html .guest-site .g-home-owners{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;border-top:1px solid var(--g-line);padding:64px 0}
+html .guest-site .g-home-owners{display:grid;grid-template-columns:1fr 1fr;gap:12px 64px;align-items:start;border-top:1px solid var(--g-line);padding:64px 0}
 .g-home-owners .g-label{font:500 15px/1.4 Inter,sans-serif;letter-spacing:0;text-transform:none;color:var(--g-muted)}
 .g-home-owners h2{font:600 42px/1.08 Inter,sans-serif;letter-spacing:-.03em;margin:8px 0 12px}
 .g-home-owners>div:first-child{grid-column:1;grid-row:1}
@@ -84,7 +85,8 @@ html .guest-site .g-home-owners{display:grid;grid-template-columns:1fr 1fr;gap:6
 html .guest-site .g-home>.g-arrival{margin:12px 24px 0;height:min(58svh,520px)}
 html .guest-site .g-home>.g-wrap>*{width:calc(100% - 48px)}
 html .guest-site .g-home>.g-wrap>.g-home-trip{width:min(920px,calc(100% - 48px))}
-.g-arrival-copy{left:24px;bottom:48px}
+.g-arrival-copy{left:24px;bottom:64px}
+.g-scene-caption{right:20px;bottom:64px}
 .g-arrival-copy h1{font-size:clamp(32px,5vw,48px)}
 html .guest-site .g-home .hd-deck .g-postcards,html .guest-site .g-home .hd-ready .g-postcards,html .guest-site .g-home .hd-open .g-postcards{grid-template-columns:repeat(2,minmax(0,1fr))}
 html .guest-site .g-home-owners{gap:36px;grid-template-columns:1fr}
