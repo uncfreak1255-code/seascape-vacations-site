@@ -14,7 +14,7 @@ function loadSmokeModule() {
 
 const CURRENT_BODY = `
   <title>Anna Maria Island Vacation Rentals | Nearby Pool Homes</title>
-  <h1>Anna Maria Island Nearby Pool Homes</h1>
+  <h1 class="area-hero-title">Anna Maria Island<br>Nearby Pool Homes</h1>
   <p>Compare mainland Bradenton vacation homes near Anna Maria Island.</p>
 `;
 
@@ -33,6 +33,23 @@ test("live smoke rejects an empty AMI area-guide body", () => {
   assert.throws(
     () => smoke.validateTargetResponse(target, { statusCode: 200, location: null, body: "" }),
     /missing current live marker/
+  );
+});
+
+test("live smoke rejects a new title when the H1 is missing", () => {
+  const smoke = loadSmokeModule();
+  const target = smoke.targets.find((entry) => entry.path === "/guides/anna-maria-island-area-guide/");
+  assert.throws(
+    () =>
+      smoke.validateTargetResponse(target, {
+        statusCode: 200,
+        location: null,
+        body: `
+          <title>Anna Maria Island Vacation Rentals | Nearby Pool Homes</title>
+          <p>Compare mainland Bradenton vacation homes near Anna Maria Island.</p>
+        `
+      }),
+    /area-hero-title/
   );
 });
 

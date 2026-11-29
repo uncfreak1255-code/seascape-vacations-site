@@ -6,7 +6,7 @@ function validateAmiAreaGuideSmoke(path, body, requireIncludes, requireExcludes)
   }
   requireIncludes(path, body, [
     "<title>Anna Maria Island Vacation Rentals | Nearby Pool Homes</title>",
-    "Nearby Pool Homes",
+    '<h1 class="area-hero-title">Anna Maria Island<br>Nearby Pool Homes</h1>',
     "mainland Bradenton vacation homes near Anna Maria Island"
   ]);
   requireExcludes(path, body, [
