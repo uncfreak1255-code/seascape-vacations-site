@@ -172,6 +172,10 @@ function assertAmiPolish(css) {
   assert.match(css, /transform:scale\(var\(--g-press-scale,\.97\)\)/);
   assert.match(css, /transform:scale\(1\.03\)/);
   assert.match(css, /@media\(prefers-reduced-motion:reduce\)/);
+  assert.match(
+    css,
+    /@media\(max-width:768px\)\{[\s\S]*?\.area-hero\{[^}]*height:auto;min-height:min\(52svh,440px\)/
+  );
   assert.doesNotMatch(css, /transition:\s*all/);
   assert.doesNotMatch(css, /#d6eb85|#c9a962|#f7e7ce|#f5eed6|#faf7ee|#f6f3eb|#ebe4cc/i);
 }
@@ -183,6 +187,13 @@ function assertRestyleContractFailsEmpty() {
   assert.throws(() => assertNoCream(".x{background:#f7e7ce}"), /champagne|#f7e7ce/i);
   assert.throws(() => assertAmiPolish(""), /guide css is required/);
   assert.throws(() => assertAmiPolish(".x{color:red}"), /44px,5vw,72px/);
+  assert.throws(
+    () =>
+      assertAmiPolish(
+        ".x{font:600 clamp(44px,5vw,72px)/1.08}.section{padding:60px 40px}.section{padding:36px 20px}hero-cta{border-radius:4px}@media(hover:hover) and (pointer:fine){}@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){transform:scale(1.03)}transform:scale(var(--g-press-scale,.97))@media(prefers-reduced-motion:reduce){}@media(max-width:768px){.area-hero{height:min(52svh,440px)}}"
+      ),
+    /height:auto/
+  );
 }
 
 function assertFeeSavingBlurbFailsEmpty() {

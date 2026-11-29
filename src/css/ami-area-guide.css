@@ -91,7 +91,7 @@ html body.guest-site.guest-shell.ami-area-guide .area-hero .hero-cta:hover,html 
 html body.guest-site.guest-shell.ami-area-guide .area-hero .hero-cta:active:not(:focus-visible),html body.guest-site.guest-shell.ami-area-guide .cta-section .cta-btn:active:not(:focus-visible),html body.guest-site.guest-shell.ami-area-guide #sticky-book-bar a:active:not(:focus-visible),html body.guest-site.guest-shell.ami-area-guide .mobile-cta-bar .btn-gold:active:not(:focus-visible),html body.guest-site.guest-shell.ami-area-guide .area-hero .hero-cta[data-pressed],html body.guest-site.guest-shell.ami-area-guide .cta-section .cta-btn[data-pressed],html body.guest-site.guest-shell.ami-area-guide #sticky-book-bar a[data-pressed],html body.guest-site.guest-shell.ami-area-guide .mobile-cta-bar .btn-gold[data-pressed],.ami-area-guide .property-card:active:not(:focus-visible){transform:scale(var(--g-press-scale,.97))}
 }
 @media(max-width:1050px){
-.ami-area-guide .area-hero{margin:12px 24px 0;height:min(58svh,520px)}
+.ami-area-guide .area-hero{margin:12px 24px 0;height:auto;min-height:min(58svh,520px)}
 .ami-area-guide .area-hero-content{padding:0 0 36px 24px}
 .ami-area-guide .ami-crumb,.ami-area-guide .section,html body.guest-site.guest-shell.ami-area-guide .cta-section{padding-left:24px;padding-right:24px}
 .ami-area-guide .area-intro{grid-template-columns:1fr;gap:36px}
@@ -100,9 +100,9 @@ html body.guest-site.guest-shell.ami-area-guide .area-hero .hero-cta:active:not(
 .ami-area-guide .ami-glance,.ami-area-guide .ami-more{padding-left:24px;padding-right:24px}
 }
 @media(max-width:768px){
-.ami-area-guide .area-hero{margin:12px 16px 0;height:min(52svh,440px);padding:0}
+.ami-area-guide .area-hero{margin:12px 16px 0;height:auto;min-height:min(52svh,440px);padding:0}
 .ami-area-guide .area-hero-bg,.ami-area-guide .area-hero-overlay{inset:0;border-radius:16px}
-.ami-area-guide .area-hero-content{max-width:none;padding:0 16px 28px}
+.ami-area-guide .area-hero-content{max-width:none;padding:24px 16px 28px}
 .ami-area-guide .section{padding:36px 20px}
 .ami-area-guide .highlights-grid,.ami-area-guide .neighborhoods-grid,.ami-area-guide .properties-preview{grid-template-columns:1fr}
 html body.guest-site.guest-shell.ami-area-guide .cta-section{padding:36px 20px}
