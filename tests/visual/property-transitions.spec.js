@@ -23,7 +23,6 @@ for (const motion of [null, 'no-preference', 'reduce']) {
 
       for (const slug of ['dockside-dreams', 'relaxing-oasis']) {
         await page.goto('/?sv_developer=1');
-        if (!isMobile) await page.getByRole('button', { name: 'See all homes', exact: true }).click();
         const link = page.locator(`.g-postcard a[href="/properties/${slug}/"]:not([data-deck-explore])`);
         await link.scrollIntoViewIfNeeded();
         await link.click();

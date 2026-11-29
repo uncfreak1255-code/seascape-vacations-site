@@ -2,35 +2,35 @@
   "routes": {
     "/": {
       "script": 93431,
-      "stylesheet": 89468
+      "stylesheet": 104920
     },
     "/properties/": {
       "script": 107888,
-      "stylesheet": 85515
+      "stylesheet": 88628
     },
     "/property-management/": {
       "script": 95475,
-      "stylesheet": 64235
+      "stylesheet": 67320
     },
     "/property-management/vacation-rental-licensing-florida/": {
       "script": 65307,
-      "stylesheet": 76011
+      "stylesheet": 79267
     },
     "/property-management/vacation-rental-management-fees-florida/": {
       "script": 65307,
-      "stylesheet": 76011
+      "stylesheet": 79267
     },
     "/property-management/vrbo-management-services-florida/": {
       "script": 65307,
-      "stylesheet": 76011
+      "stylesheet": 79267
     },
     "/stays/anna-maria-island-beachfront-rentals/": {
       "script": 58629,
-      "stylesheet": 53614
+      "stylesheet": 56849
     },
     "/stays/anna-maria-island-vacation-rentals/": {
       "script": 58629,
-      "stylesheet": 53614
+      "stylesheet": 56849
     }
   },
   "raises": [
@@ -1897,6 +1897,134 @@
       "to": 76011,
       "reason": "Direction A owner-form restyle (Sawyer 2026-11-27): Inter latin @font-face + floating-label/grouped-field CSS; heard-about character counter. Lighthouse ceilings unchanged.",
       "date": "2026-11-27"
+    },
+    {
+      "route": "/",
+      "metric": "stylesheet",
+      "from": 89468,
+      "to": 102380,
+      "reason": "PR 2 Sawyer-directed v4 desktop homepage and shared header/footer: shell-v4.css on every guest route plus homepage-only home-desktop.css. Measured by performance-budget run 46212255395 at 6434e227. Lighthouse timing/transfer ceilings passed unchanged.",
+      "date": "2026-11-29"
+    },
+    {
+      "route": "/properties/",
+      "metric": "stylesheet",
+      "from": 85515,
+      "to": 88541,
+      "reason": "PR 2 Sawyer-directed v4 desktop homepage and shared header/footer: shell-v4.css on every guest route plus homepage-only home-desktop.css. Measured by performance-budget run 46212255395 at 6434e227. Lighthouse timing/transfer ceilings passed unchanged.",
+      "date": "2026-11-29"
+    },
+    {
+      "route": "/property-management/",
+      "metric": "stylesheet",
+      "from": 64235,
+      "to": 67233,
+      "reason": "PR 2 Sawyer-directed v4 desktop homepage and shared header/footer: shell-v4.css on every guest route plus homepage-only home-desktop.css. Measured by performance-budget run 46212255395 at 6434e227. Lighthouse timing/transfer ceilings passed unchanged.",
+      "date": "2026-11-29"
+    },
+    {
+      "route": "/property-management/vacation-rental-management-fees-florida/",
+      "metric": "stylesheet",
+      "from": 76011,
+      "to": 79180,
+      "reason": "PR 2 Sawyer-directed v4 desktop homepage and shared header/footer: shell-v4.css on every guest route plus homepage-only home-desktop.css. Measured by performance-budget run 46212255395 at 6434e227. Lighthouse timing/transfer ceilings passed unchanged.",
+      "date": "2026-11-29"
+    },
+    {
+      "route": "/property-management/vacation-rental-licensing-florida/",
+      "metric": "stylesheet",
+      "from": 76011,
+      "to": 79180,
+      "reason": "PR 2 Sawyer-directed v4 desktop homepage and shared header/footer: shell-v4.css on every guest route plus homepage-only home-desktop.css. Measured by performance-budget run 46212255395 at 6434e227. Lighthouse timing/transfer ceilings passed unchanged.",
+      "date": "2026-11-29"
+    },
+    {
+      "route": "/property-management/vrbo-management-services-florida/",
+      "metric": "stylesheet",
+      "from": 76011,
+      "to": 79180,
+      "reason": "PR 2 Sawyer-directed v4 desktop homepage and shared header/footer: shell-v4.css on every guest route plus homepage-only home-desktop.css. Measured by performance-budget run 46212255395 at 6434e227. Lighthouse timing/transfer ceilings passed unchanged.",
+      "date": "2026-11-29"
+    },
+    {
+      "route": "/stays/anna-maria-island-vacation-rentals/",
+      "metric": "stylesheet",
+      "from": 53614,
+      "to": 56762,
+      "reason": "PR 2 Sawyer-directed v4 desktop homepage and shared header/footer: shell-v4.css on every guest route plus homepage-only home-desktop.css. Measured by performance-budget run 46212255395 at 6434e227. Lighthouse timing/transfer ceilings passed unchanged.",
+      "date": "2026-11-29"
+    },
+    {
+      "route": "/stays/anna-maria-island-beachfront-rentals/",
+      "metric": "stylesheet",
+      "from": 53614,
+      "to": 56762,
+      "reason": "PR 2 Sawyer-directed v4 desktop homepage and shared header/footer: shell-v4.css on every guest route plus homepage-only home-desktop.css. Measured by performance-budget run 46212255395 at 6434e227. Lighthouse timing/transfer ceilings passed unchanged.",
+      "date": "2026-11-29"
+    },
+    {
+      "route": "/",
+      "metric": "stylesheet",
+      "from": 102380,
+      "to": 104920,
+      "reason": "PR 2 polish: white canvas, DESIGN.md type/space scale, gated hover/press and reduced-motion on homepage CSS (home-desktop.css +2610, arrival.css -217, shell-v4.css +126, motion.css -39), plus tablet menu ink color (+43). Lighthouse timing/transfer ceilings unchanged.",
+      "date": "2026-11-29"
+    },
+    {
+      "route": "/properties/",
+      "metric": "stylesheet",
+      "from": 88541,
+      "to": 88628,
+      "reason": "PR 2 polish: shell-v4 touch/tap tokens (+126) minus motion.css citron-to-accent shortening (-39) on shared guest.css. Lighthouse timing/transfer ceilings unchanged.",
+      "date": "2026-11-29"
+    },
+    {
+      "route": "/property-management/",
+      "metric": "stylesheet",
+      "from": 67233,
+      "to": 67320,
+      "reason": "PR 2 polish: shell-v4 touch/tap tokens (+126) minus motion.css citron-to-accent shortening (-39) on shared guest.css. Lighthouse timing/transfer ceilings unchanged.",
+      "date": "2026-11-29"
+    },
+    {
+      "route": "/property-management/vacation-rental-management-fees-florida/",
+      "metric": "stylesheet",
+      "from": 79180,
+      "to": 79267,
+      "reason": "PR 2 polish: shell-v4 touch/tap tokens (+126) minus motion.css citron-to-accent shortening (-39) on shared guest.css. Lighthouse timing/transfer ceilings unchanged.",
+      "date": "2026-11-29"
+    },
+    {
+      "route": "/property-management/vacation-rental-licensing-florida/",
+      "metric": "stylesheet",
+      "from": 79180,
+      "to": 79267,
+      "reason": "PR 2 polish: shell-v4 touch/tap tokens (+126) minus motion.css citron-to-accent shortening (-39) on shared guest.css. Lighthouse timing/transfer ceilings unchanged.",
+      "date": "2026-11-29"
+    },
+    {
+      "route": "/property-management/vrbo-management-services-florida/",
+      "metric": "stylesheet",
+      "from": 79180,
+      "to": 79267,
+      "reason": "PR 2 polish: shell-v4 touch/tap tokens (+126) minus motion.css citron-to-accent shortening (-39) on shared guest.css. Lighthouse timing/transfer ceilings unchanged.",
+      "date": "2026-11-29"
+    },
+    {
+      "route": "/stays/anna-maria-island-vacation-rentals/",
+      "metric": "stylesheet",
+      "from": 56762,
+      "to": 56849,
+      "reason": "PR 2 polish: shell-v4 touch/tap tokens (+126) minus motion.css citron-to-accent shortening (-39) on shared guest.css. Lighthouse timing/transfer ceilings unchanged.",
+      "date": "2026-11-29"
+    },
+    {
+      "route": "/stays/anna-maria-island-beachfront-rentals/",
+      "metric": "stylesheet",
+      "from": 56762,
+      "to": 56849,
+      "reason": "PR 2 polish: shell-v4 touch/tap tokens (+126) minus motion.css citron-to-accent shortening (-39) on shared guest.css. Lighthouse timing/transfer ceilings unchanged.",
+      "date": "2026-11-29"
     }
   ]
 }
