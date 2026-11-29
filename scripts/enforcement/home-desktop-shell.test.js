@@ -11,6 +11,9 @@ const read = (rel) => fs.readFileSync(path.join(root, rel), "utf8");
 test("empty shell CSS fails the desktop header and footer contracts", () => {
   assert.equal(/height:80px/.test(""), false);
   assert.equal(/border-top:1px solid var\(--g-line\)/.test(""), false);
+  assert.equal(/keeps the full home grid visible without flip-through controls/.test(""), false);
+  assert.equal(/See all homes', exact: true \}\)\.click\(/.test("await expect(root.getByRole('button', { name: 'See all homes', exact: true })).toBeHidden();"), false);
+  assert.equal(/See all homes', exact: true \}\)\.click\(/.test("await root.getByRole('button', { name: 'See all homes', exact: true }).click();"), true);
 });
 
 test("shell-v4.css is the 80px white header and light footer", () => {
@@ -28,6 +31,8 @@ test("home-desktop.css keeps the grid visible and never autoplays", () => {
   const css = read("src/css/home-desktop.css");
   const js = read("src/assets/js/home-scenes.js");
   const deck = read("src/assets/js/home-deck.js");
+  const visualDeck = read("tests/visual/home-focused-deck.spec.js");
+  const transitions = read("tests/visual/property-transitions.spec.js");
   assert.match(css, /grid-template-columns:repeat\(4,minmax\(0,1fr\)\)/);
   assert.match(css, /margin:-44px auto 0/);
   assert.match(css, /height:76px/);
@@ -36,6 +41,9 @@ test("home-desktop.css keeps the grid visible and never autoplays", () => {
   assert.doesNotMatch(js, /setInterval|setTimeout/);
   assert.match(js, /duration:250/);
   assert.match(deck, /function showingList\(\) \{ return true; \}/);
+  assert.match(visualDeck, /keeps the full home grid visible without flip-through controls/);
+  assert.doesNotMatch(visualDeck, /See all homes', exact: true \}\)\.click\(/);
+  assert.doesNotMatch(transitions, /See all homes/);
 });
 
 test("homepage keeps Hostaway trip search, real photos, and owner links without fee numbers", () => {
