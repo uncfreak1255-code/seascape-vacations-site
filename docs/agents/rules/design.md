@@ -46,6 +46,14 @@ Claude loads it when it reads a file matching `paths:` above, through the
   alternatives and recommend one.
   Read the relevant Emil design, animation and mobile guidance; record what was
   actually used. A donor scan or installed skill is not evidence of invocation.
+- For a new or substantially redesigned guide component, try the chosen design
+  with content that could break it. For example, preview a beach comparison on
+  a narrow phone with the longest place name and a missing optional photo.
+  Use Emil’s `break-ui` guide for that check. Keep fixtures outside publishable
+  `src/` and verify that the name, comparison and next action still work.
+  In implementation, fix observed breaks before using `review-animations`
+  on the final interaction. Skip the motion review for a static component.
+  [Emil Kowalski’s component workflow](https://aiforui.dev/build-something-new)
 - Keep UI lean: cut marketing filler and repeated labels; keep accessible
   names, essential instructions, errors, and required disclosures.
 - Treat any edit to a shared header, footer or nav partial as an SEO change as
