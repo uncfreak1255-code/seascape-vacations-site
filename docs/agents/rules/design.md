@@ -46,9 +46,9 @@ Claude loads it when it reads a file matching `paths:` above, through the
   alternatives and recommend one.
   Read the relevant Emil design, animation and mobile guidance; record what was
   actually used. A donor scan or installed skill is not evidence of invocation.
-- For a new or substantially redesigned guide component, use an isolated preview
-  to try content that could break the chosen design. For example, test a beach comparison on
-  a narrow phone with the longest place name and a missing optional photo.
+- For a new or materially changed guide component (including changes to the fields it displays),
+  test difficult content in an isolated preview. Skip this step for routine copy edits.
+  For a beach comparison, try the longest place name and a missing optional photo on a narrow phone.
   Use Emil’s `break-ui` guide for that check. Keep fixtures outside publishable
   `src/` and verify that the name, comparison and next action still work.
   In implementation, fix observed breaks before using `review-animations`
