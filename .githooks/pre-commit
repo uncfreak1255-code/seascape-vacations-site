@@ -9,6 +9,18 @@ node scripts/enforcement/pre-commit.js
 node scripts/enforcement/check-staged-file-size.js
 
 # keel proof-gate (fail-open: no-op when keel-core or .keel/verify is absent)
-KEEL_CORE="/Users/sawbeck/.keel/bin/keel-core.sh"
-[ -f "$KEEL_CORE" ] && { . "$KEEL_CORE"; keel_run_proof || exit $?; }
+KEEL_CORE="${KEEL_CORE:-/Users/sawbeck/.keel/bin/keel-core.sh}"
+if [ -f "$KEEL_CORE" ]; then
+  . "$KEEL_CORE"
+  keel_run_proof || {
+    rc=$?
+    # keel prints only the log path; show the cause (wrong Node, a held build lock).
+    log="$(ls -t "$repo_root"/.keel/receipts/*.log 2>/dev/null | head -n 1)"
+    if [ -n "$log" ]; then
+      echo "pre-commit: last lines of the proof output:" >&2
+      tail -n 15 "$log" | sed 's/^/  | /' >&2
+    fi
+    exit "$rc"
+  }
+fi
 exit 0
