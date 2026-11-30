@@ -28,9 +28,7 @@
     },
     {
       "route": "/guides/anna-maria-island-vs-siesta-key/",
-      "sources": [
-        "src/guides/anna-maria-island-vs-siesta-key.html"
-      ],
+      "sources": ["src/guides/anna-maria-island-vs-siesta-key.html"],
       "change": "Rewrote the search description for comparison-query CTR; title and body unchanged",
       "pr": 984,
       "shipped": "2026-11-19",
@@ -58,9 +56,7 @@
     },
     {
       "route": "/guides/sarasota-area-guide/",
-      "sources": [
-        "src/guides/sarasota-area-guide/index.html"
-      ],
+      "sources": ["src/guides/sarasota-area-guide/index.html"],
       "change": "Replaced 'Luxury Beach Homes' title/meta with downtown private-pool snippet",
       "pr": 996,
       "shipped": "2026-11-19",
@@ -77,9 +73,7 @@
     {"route":"/property-management/airbnb-management-services-sarasota/","sources":["src/_data/seoPages.json"],"change":"Replaced template copy with approved owner claims; new title and meta description (Gate 0 rescue)","pr":918,"shipped":null,"targetQuery":"airbnb management sarasota","brief":"docs/briefs/2026-11-sarasota-airbnb-management-rescue.md","kind":"search-text","baseline":"2026-10-11..11-07 GSC: four brief queries, 0 clicks / 107 impressions. Head position 6.1.","verdictDue":"2026-12-07","verdict":null,"note":"Follow the brief and #1121. If the Dec 1 OpenSEO results or finalized post-recrawl GSC days are pending, leave the verdict null for the next weekly run."},
     {
       "route": "/guides/best-time-visit-anna-maria-island/",
-      "sources": [
-        "src/guides/best-time-visit-anna-maria-island.html"
-      ],
+      "sources": ["src/guides/best-time-visit-anna-maria-island.html"],
       "change": "Corrected the visible and Article freshness date; title and descriptions now state the existing month answer (Gate 0 rescue)",
       "pr": 985,
       "shipped": "2026-11-17",
@@ -96,9 +90,7 @@
     },
     {
       "route": "/guides/anna-maria-island-weather/",
-      "sources": [
-        "src/guides/anna-maria-island-weather.html"
-      ],
+      "sources": ["src/guides/anna-maria-island-weather.html"],
       "change": "Rewrote title/meta to name NOAA monthly air, rain, water, and milder Nov–April (CTR repair)",
       "pr": 998,
       "shipped": "2026-11-19",
@@ -296,9 +288,7 @@
     },
     {
       "route": "/guides/anna-maria-island-area-guide/",
-      "sources": [
-        "src/guides/anna-maria-island-area-guide/index.html"
-      ],
+      "sources": ["src/guides/anna-maria-island-area-guide/index.html"],
       "change": "Replaced 'Luxury Beach Homes' title/H1 with nearby pool-home snippet; removed unsourced stats strip; added book-direct in-text link",
       "pr": 1106,
       "shipped": null,
