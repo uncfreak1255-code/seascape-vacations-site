@@ -120,7 +120,7 @@ M6.
    opening photograph and no "Related Guides" block.
 2. The "Short Answer" label is dropped; the box text becomes the first intro
    paragraph, followed by the other paragraphs above the first heading.
-3. Neighborhood cards (three in step 02, five in step 03): the card boxes are
+3. Neighborhood cards (four in step 02, four in step 03): the card boxes are
    removed. Each name stays an `h3`; its tag ("On-Island · North End") and price
    line ("Check your dates") join as one label line separated by " · "; the
    description and "Best for" line stay as paragraphs. Same words.
