@@ -60,9 +60,9 @@ it and the expansion gate continues to hold.
     `keep-no-lift` on 2026-11-29 in `#1110`, final verdict due 2026-12-21)
   - `/guides/anna-maria-island-vs-siesta-key/` (PR `#984`, shipped 2026-11-19;
     `keep-no-lift` on 2026-11-29 in `#1110`, final verdict due 2026-12-21)
-  - `/guides/shelling-guide-florida/` (PR `#806`, merged 2026-10-27, first
-    `production` publish `9fee5560` on 2026-10-28 UTC / 2026-10-27 ET; verdict
-    due 2026-11-30, post-restore readback unverified in repo history)
+  - `/guides/shelling-guide-florida/` (PR `#806`, shipped 2026-10-27;
+    `keep-no-lift` on 2026-11-30. Final GSC recorded 16 clicks after publication
+    versus 18 before. All 13 listed controls changed. The guide stays held.)
 - Verified merges since 2026-11-09 (git history):
   - Published to `production` on 2026-11-29 (09:05 UTC daily run, tip
     `1433bc77`): `#1099` (`159ceef1`, existing-page GSC content-gap hygiene),
@@ -184,9 +184,9 @@ replaces it.
 
 For held-guide measurement and alternate evidence, **seascape-vacations-site**
 owns existing-page fixes on non-held pages and scheduled verdict passes in
-`docs/status/page-ledger.json` (**2026-11-30** for shelling `#806` readback;
-**2026-12-21** final 28-day verdicts for best-time `#985`, weather `#998`, and
-AMI vs Siesta `#984`), and **seascape-hub** owns real permissioned owner-intake
+`docs/status/page-ledger.json` (shelling `#806` recorded `keep-no-lift` on
+**2026-11-30**, guide stays held; **2026-12-21** final 28-day verdicts for
+best-time `#985`, weather `#998`, and AMI vs Siesta `#984`), and **seascape-hub** owns real permissioned owner-intake
 signals meeting the existing validation standard. Qualification, test forms,
 outreach and impressions are not owner demand or bookings. New live experiments
 and guest or owner sends require Sawyer’s approval. Ranked proposals and
