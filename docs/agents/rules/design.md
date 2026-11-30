@@ -34,7 +34,7 @@ Claude loads it when it reads a file matching `paths:` above, through the
   or responsive reason.
 - Sawyer cannot steer design by describing it. For any visible design change,
   show two or three rendered variants (deploy-preview links or screenshots),
-  each anchored to a named reference site from `npm run design:donors`, and ask
+  each anchored to a named reference site you inspected, and ask
   only "which one" or "keep X, lose Y".
 - Choose by task. In assigned visual work, name the reader's job in each
   section you design (compare, narrow a set, read numbers, open detail, follow

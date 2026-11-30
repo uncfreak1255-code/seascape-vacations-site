@@ -43,8 +43,8 @@ permission receipt, fit note, contact channel, or contact detail here.
 For required Emil craft and the Site specialist, critic and rendered QA,
 follow `docs/agents/rules/design.md`; `DESIGN.md` remains the visual authority.
 
-The repo design launcher may scan locally cached Codex and Claude plugin skill
-frontmatter to find task-specific donor capabilities. That scan is read-only,
+The design studio's optional donor scan reads locally cached Codex and Claude
+plugin skill frontmatter for task-specific capabilities. That scan is read-only,
 metadata-only, and does not make a cached skill authoritative or callable. It
 must not install, copy, globally load, or promote a donor. This keeps the local
 design pair stable while allowing guide families to borrow stronger interface,

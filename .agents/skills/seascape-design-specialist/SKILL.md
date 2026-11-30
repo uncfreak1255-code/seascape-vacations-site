@@ -15,12 +15,11 @@ Use `docs/process/seascape-design-studio.md` for the intake and output packet,
 including source/route, audience and goal, current visual evidence, factual copy
 and assets, responsive requirements, and implementation constraints.
 
-Run `npm run design:donors -- "<task>"` for page-family classification and local
-metadata discovery unless the design launcher already ran it for this task.
-The scan is read-only: it does not install, copy, invoke, or promote donors.
+Classify the task using the launcher's family route or the studio's Guide Design
+Families. When a task needs an outside capability, see the studio's
+Local Donor Discovery section for the optional `npm run design:donors -- "<task>"` command.
 Use a donor only when the session exposes it and its capability helps the task.
-Figma remains optional. For choosing among donor capabilities, use the studio's
-Local Donor Discovery section; all output returns under Seascape source truth.
+Figma remains optional.
 
 Run `seascape-design-critic` on the current route, mockup, or initial concept
 before selecting a direction. A `Reject` or `Needs another pass` verdict requires
@@ -36,7 +35,7 @@ it to default grids, badges, serif fonts, or gold decoration.
 
 Sawyer cannot steer design from prose. For any visible change, return 2–3
 rendered variants (screenshots or preview links), each anchored to a named
-reference site from `npm run design:donors`. Ask only "which one" or "keep X,
+reference site you inspected. Ask only "which one" or "keep X,
 lose Y". An `Approved` critic verdict does not remove this; it only removes the
 rule that a `Reject` or `Needs another pass` verdict requires 2–3 directions.
 If rendering is impossible, ship the directions as provisional and name the

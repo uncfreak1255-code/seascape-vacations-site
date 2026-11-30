@@ -93,36 +93,15 @@ test("invalid guide families fail before lane creation has side effects", () => 
   assert.equal(createLaneCalled, false);
 });
 
-test("design lane prompt wires the repo-local skills and proof contract", () => {
-  const designRoute = donorRouter.routeDesignTask("Sarasota vs Anna Maria guide", {
-    requestedFamily: "comparison",
-    discovery: {
-      roots: [],
-      scannedSkillFiles: 2,
-      candidates: [
-        {
-          name: "frontend-design",
-          description: "Distinctive web design",
-          path: "/plugins/frontend-design/SKILL.md",
-          source: "codex-plugin-cache",
-          sourcePriority: 30,
-          capabilities: ["interface-direction"],
-          baseScore: 65,
-          explicitOnly: false,
-        },
-        {
-          name: "visualize",
-          description: "Maps and comparison artifacts",
-          path: "/plugins/visualize/SKILL.md",
-          source: "codex-plugin-cache",
-          sourcePriority: 30,
-          capabilities: ["visual-artifact"],
-          baseScore: 100,
-          explicitOnly: false,
-        },
-      ],
-    },
+test("design lane routes the task and preserves visual proof without scanning plugins", (t) => {
+  t.mock.method(os, "homedir", () => {
+    assert.fail("a normal design lane must not discover local plugin roots");
   });
+  const { options, taskText } = designLane.parseArgs(["Sarasota vs Anna Maria guide"]);
+  const { designRoute } = designLane.prepareLane("/repo", taskText, options, () => ({}));
+  assert.equal(designRoute.scannedSkillFiles, 0);
+  assert.deepEqual(designRoute.selectedDonors, []);
+
   const prompt = designLane.buildPrompt({
     repoRoot: "/repo",
     taskText: "refresh the owner hero layout",
@@ -135,10 +114,9 @@ test("design lane prompt wires the repo-local skills and proof contract", () => 
   assert.match(prompt, /seascape-design-specialist/);
   assert.match(prompt, /seascape-design-critic/);
   assert.match(prompt, /Comparison guide/);
-  assert.match(prompt, /frontend-design/);
-  assert.match(prompt, /visualize/);
-  assert.match(prompt, /Never install, copy, globally load, or promote a donor/);
+  assert.doesNotMatch(prompt, /Local plugin donor scan/);
   assert.match(prompt, /npm run test:visual/);
+  assert.match(prompt, /fresh desktop\/mobile proof with `npm run proof:visual`/);
   assert.match(prompt, /Figma is optional/);
   assert.match(prompt, /\n3\. DESIGN\.md\n4\. docs\/agents\/rules\/design\.md\n/);
 });
