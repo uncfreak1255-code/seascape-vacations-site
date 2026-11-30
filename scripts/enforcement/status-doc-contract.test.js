@@ -92,6 +92,202 @@ test("next-batch warns near the staged-file size limit", (t) => {
   }
 });
 
+function assertPageLedgerSplit(ledger, liveChecks, ledgerBytes, liveBytes, maxBytes) {
+  if (!ledger || typeof ledger !== "object") {
+    throw new Error("page-ledger.json is required");
+  }
+  if (!liveChecks || typeof liveChecks !== "object") {
+    throw new Error("page-ledger-live-checks.json is required");
+  }
+  if (!ledger.liveChecksFile) {
+    throw new Error("liveChecksFile is required");
+  }
+  if (Object.prototype.hasOwnProperty.call(ledger, "liveChecks")) {
+    throw new Error("liveChecks must not live in page-ledger.json");
+  }
+  if (!Array.isArray(liveChecks.liveChecks) || liveChecks.liveChecks.length === 0) {
+    throw new Error("liveChecks array is required");
+  }
+  if (!(ledgerBytes > 0) || ledgerBytes > maxBytes) {
+    throw new Error(`page-ledger.json is ${ledgerBytes} bytes; limit is ${maxBytes}`);
+  }
+  if (!(liveBytes > 0) || liveBytes > maxBytes) {
+    throw new Error(`page-ledger-live-checks.json is ${liveBytes} bytes; limit is ${maxBytes}`);
+  }
+}
+
+test("page-ledger keeps ranking pages and liveChecks in separate files under the size limit", () => {
+  const ledgerPath = path.join(projectRoot, "docs/status/page-ledger.json");
+  const livePath = path.join(projectRoot, "docs/status/page-ledger-live-checks.json");
+  const ledger = JSON.parse(fs.readFileSync(ledgerPath, "utf8"));
+  const liveChecks = JSON.parse(fs.readFileSync(livePath, "utf8"));
+  assertPageLedgerSplit(
+    ledger,
+    liveChecks,
+    fs.statSync(ledgerPath).size,
+    fs.statSync(livePath).size,
+    MAX_BYTES
+  );
+  assert.equal(ledger.liveChecksFile, "docs/status/page-ledger-live-checks.json");
+  assert.ok(Array.isArray(ledger.pages) && ledger.pages.length > 0);
+});
+
+test("an empty or merged page-ledger split fails closed", () => {
+  assert.throws(() => assertPageLedgerSplit(null, { liveChecks: [{}] }, 1, 1, MAX_BYTES), /page-ledger.json is required/);
+  assert.throws(() => assertPageLedgerSplit({}, null, 1, 1, MAX_BYTES), /page-ledger-live-checks.json is required/);
+  assert.throws(
+    () => assertPageLedgerSplit({ pages: [] }, { liveChecks: [{}] }, 1, 1, MAX_BYTES),
+    /liveChecksFile is required/
+  );
+  assert.throws(
+    () =>
+      assertPageLedgerSplit(
+        { liveChecksFile: "docs/status/page-ledger-live-checks.json", liveChecks: [] },
+        { liveChecks: [{}] },
+        1,
+        1,
+        MAX_BYTES
+      ),
+    /liveChecks must not live in page-ledger.json/
+  );
+  assert.throws(
+    () =>
+      assertPageLedgerSplit(
+        { liveChecksFile: "docs/status/page-ledger-live-checks.json" },
+        { liveChecks: [] },
+        1,
+        1,
+        MAX_BYTES
+      ),
+    /liveChecks array is required/
+  );
+  assert.throws(
+    () =>
+      assertPageLedgerSplit(
+        { liveChecksFile: "docs/status/page-ledger-live-checks.json" },
+        { liveChecks: [{}] },
+        MAX_BYTES + 1,
+        1,
+        MAX_BYTES
+      ),
+    /page-ledger.json is \d+ bytes/
+  );
+  assert.throws(
+    () =>
+      assertPageLedgerSplit(
+        { liveChecksFile: "docs/status/page-ledger-live-checks.json" },
+        { liveChecks: [{}] },
+        0,
+        1,
+        MAX_BYTES
+      ),
+    /page-ledger.json is 0 bytes/
+  );
+});
+
+const HELD_GUIDES = [
+  {
+    route: "/guides/best-time-visit-anna-maria-island/",
+    source: "src/guides/best-time-visit-anna-maria-island.html"
+  },
+  {
+    route: "/guides/anna-maria-island-weather/",
+    source: "src/guides/anna-maria-island-weather.html"
+  },
+  {
+    route: "/guides/anna-maria-island-vs-siesta-key/",
+    source: "src/guides/anna-maria-island-vs-siesta-key.html"
+  },
+  {
+    route: "/guides/shelling-guide-florida/",
+    source: "src/guides/shelling-guide-florida.html"
+  }
+];
+
+function assertHeldGuidesTrackedInLedger(ledger, requiredGuides) {
+  if (!ledger || !Array.isArray(ledger.pages) || ledger.pages.length === 0) {
+    throw new Error("page-ledger.json pages array is required");
+  }
+  if (!Array.isArray(requiredGuides) || requiredGuides.length === 0) {
+    throw new Error("required held guides list is required");
+  }
+  for (const guide of requiredGuides) {
+    const entry = ledger.pages.find((page) => page && page.route === guide.route);
+    if (!entry) {
+      throw new Error(`page-ledger.json is missing held guide ${guide.route}`);
+    }
+    if (!Array.isArray(entry.sources) || !entry.sources.includes(guide.source)) {
+      throw new Error(`held guide ${guide.route} must include source ${guide.source}`);
+    }
+    for (const field of ["change", "targetQuery", "brief", "kind", "baseline", "verdictDue"]) {
+      if (typeof entry[field] !== "string" || !entry[field].trim()) {
+        throw new Error(`held guide ${guide.route} is missing required field ${field}`);
+      }
+    }
+    if (typeof entry.note !== "string" || !/Held guide \(AGENTS\.md\)/i.test(entry.note)) {
+      throw new Error(`held guide ${guide.route} must note its AGENTS.md hold status`);
+    }
+  }
+}
+
+test("page-ledger tracks all four held guides from AGENTS.md including shelling", () => {
+  const ledger = JSON.parse(read("docs/status/page-ledger.json"));
+  assertHeldGuidesTrackedInLedger(ledger, HELD_GUIDES);
+  const shelling = ledger.pages.find((page) => page.route === "/guides/shelling-guide-florida/");
+  assert.equal(shelling.pr, 806);
+  assert.equal(shelling.shipped, "2026-10-27");
+  assert.equal(shelling.brief, "docs/briefs/2026-10-shelling-guide-rescue.md");
+  assert.equal(shelling.verdict, "keep-no-lift");
+  assert.equal(shelling.verdictDate, "2026-11-30");
+  const receipt = JSON.parse(read(shelling.readbackFile));
+  assert.equal(receipt.route, shelling.route);
+  assert.deepEqual(receipt.gscReadback, {
+    dataState: "final",
+    before: { start: "2026-09-30", end: "2026-10-27", clicks: 18, impressions: 1855, position: 7.7 },
+    after: { start: "2026-10-28", end: "2026-11-24", clicks: 16, impressions: 2012, position: 7.3 }
+  });
+  assert.match(shelling.note, /Held guide \(AGENTS\.md\)/i);
+  assert.match(shelling.note, /remains held/i);
+});
+
+test("held-guide ledger guard fails closed on empty input or missing shelling row", () => {
+  assert.throws(
+    () => assertHeldGuidesTrackedInLedger(null, HELD_GUIDES),
+    /pages array is required/
+  );
+  assert.throws(
+    () => assertHeldGuidesTrackedInLedger({ pages: [] }, HELD_GUIDES),
+    /pages array is required/
+  );
+  assert.throws(
+    () => assertHeldGuidesTrackedInLedger({ pages: [{ route: "/guides/a/" }] }, []),
+    /required held guides list is required/
+  );
+  const ledger = JSON.parse(read("docs/status/page-ledger.json"));
+  const withoutShelling = {
+    ...ledger,
+    pages: ledger.pages.filter((page) => page.route !== "/guides/shelling-guide-florida/")
+  };
+  assert.throws(
+    () => assertHeldGuidesTrackedInLedger(withoutShelling, HELD_GUIDES),
+    /missing held guide \/guides\/shelling-guide-florida\//
+  );
+});
+
+test("next-batch current-state refresh tracks all four held guides and guides-to-bookings focus", () => {
+  const nextBatch = read("docs/status/next-batch.md");
+  assert.match(nextBatch, /^## Current State — 2026-11-29$/m);
+  assert.match(nextBatch, /guides to bookings/i);
+  assert.match(nextBatch, /no new guest pages while\s+the gate holds/i);
+  for (const guide of HELD_GUIDES) {
+    assert.equal(
+      nextBatch.includes(guide.route),
+      true,
+      `next-batch.md should name held guide ${guide.route}`
+    );
+  }
+});
+
 test("current-state defers volatile reread detail to next-batch", () => {
   const currentState = read(path.join("docs", "status", "current-state.md"));
 

@@ -1,8 +1,8 @@
-// Owner-form first-touch source (#826): external referrer host + utm_*; no contact details.
+// Owner first-touch (#826): external referrer host, utm_*, ref; no contact details.
 (function () {
   "use strict";
   var KEY = "sv_owner_first_touch";
-  var FIELDS = ["referrer", "utm_source", "utm_medium", "utm_campaign"];
+  var FIELDS = ["referrer", "utm_source", "utm_medium", "utm_campaign", "ref"];
 
   function clean(value) {
     var text = String(value || "").trim().toLowerCase().slice(0, 100);

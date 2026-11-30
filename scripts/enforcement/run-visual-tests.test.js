@@ -18,7 +18,7 @@ function fixture(t, options = {}) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "visual-run-lock-"));
   const scripts = path.join(root, "scripts/enforcement");
   fs.mkdirSync(scripts, { recursive: true });
-  for (const file of ["run-visual-tests.js", "worktree-lock.js", "serve-static.js"]) {
+  for (const file of ["run-visual-tests.js", "worktree-lock.js", "serve-static.js", "visual-failure-summary.js"]) {
     fs.copyFileSync(path.join(__dirname, file), path.join(scripts, file));
   }
   fs.writeFileSync(path.join(scripts, "build-site.js"), `
@@ -43,6 +43,10 @@ function fixture(t, options = {}) {
       const url = process.env.PLAYWRIGHT_VISUAL_BASE_URL;
       const response = await fetch(url);
       if (await response.text() !== "visual fixture") throw new Error("wrong build");
+      if (process.env.STRAY_FILE) {
+        fs.mkdirSync(require("node:path").dirname(process.env.STRAY_FILE), { recursive: true });
+        fs.writeFileSync(process.env.STRAY_FILE, "test output");
+      }
       fs.writeFileSync("browser-ready", JSON.stringify({ url, pid: process.pid }));
       while (!fs.existsSync("finish-browser")) await delay(20);
       const after = await fetch(url);
@@ -50,6 +54,11 @@ function fixture(t, options = {}) {
       process.exitCode = Number(process.env.BROWSER_EXIT || 0);
     })().catch(error => { console.error(error); process.exitCode = 1; });
   `);
+  if (options.git) {
+    fs.writeFileSync(path.join(root, ".gitignore"),
+      ["_site/", ".tmp/", "node_modules/", "browser-ready", "finish-browser", "child-stopped", ""].join("\n"));
+    assert.equal(spawnSync("git", ["init", "-q"], { cwd: root }).status, 0);
+  }
   const env = { ...process.env, ...options };
   // The fixture represents a separate worktree, even inside verify:release.
   delete env.SEASCAPE_WORKTREE_LOCK_REPO_BUILD;
@@ -120,3 +129,18 @@ test("visual runner releases its lock and preserves a failed build exit code", {
   assert.equal(fs.existsSync(path.join(f.root, "browser-ready")), false);
   assert.equal(fs.existsSync(path.join(f.root, ".tmp/worktree-locks/repo-build.lock")), false);
 });
+
+for (const [label, strayFile, expectedCode] of [
+  ["fails a passing run that leaves an untracked file", "experiments/proof/home.png", 1],
+  ["allows new baselines under the screenshot folder", "tests/visual/__screenshots__/mobile-chromium/home.png", 0],
+]) {
+  test(`visual runner ${label}`, { timeout: 15000 }, async t => {
+    const f = fixture(t, { git: "1", STRAY_FILE: strayFile });
+    await waitUntil(() => fs.existsSync(path.join(f.root, "browser-ready")) || f.child.exitCode !== null,
+      "browser did not start");
+    fs.writeFileSync(path.join(f.root, "finish-browser"), "");
+    const result = await f.ended;
+    assert.equal(result.code, expectedCode, f.output());
+    if (expectedCode === 1) assert.match(f.output(), /untracked file\(s\)[\s\S]*experiments\/proof\/home\.png/);
+  });
+}

@@ -13,10 +13,14 @@ This project is **generated from the repository**, not authored here. Synced {{S
 | Repo file | Role |
 | --- | --- |
 | `DESIGN.md` (copied to `waterline/DESIGN.md`) | The visual law: tokens, product promise, photography rules, floors F1 to F6, button treatments, direction decisions |
-| `src/css/base.css`, `src/css/guest.css`, `src/css/motion.css`, `src/css/arrival.css`, `src/css/catalog.css`, `src/css/catalog-card.css`, `src/css/about.css`, `src/css/property-gallery.css`, `src/css/owner.css`, `src/css/planning-guide.css`, `src/css/comparison-guide.css`, `src/css/activity-guide.css`, `src/css/trip-sheet.css` + `src/css/trip-sheet-cards.css` (copied to `waterline/`; the two trip-sheet files join into `trip-sheet.css` as the site ships them) | The live stylesheets the guest routes, owner pages and converted guides ship; `trip-sheet.css` holds the phone rules (700px and narrower) |
+| `src/css/base.css`, `src/css/guest.css`, `src/css/motion.css`, `src/css/arrival.css`, `src/css/catalog.css`, `src/css/catalog-card.css`, `src/css/about.css`, `src/css/property-gallery.css`, `src/css/owner.css`, `src/css/planning-guide.css`, `src/css/comparison-guide.css`, `src/css/activity-guide.css`, `src/css/trip-sheet.css` + `src/css/trip-sheet-cards.css`, `src/css/shell-v4.css`, `src/css/home-desktop.css` (copied to `waterline/`; the two trip-sheet files join into `trip-sheet.css` as the site ships them) | The live stylesheets the guest routes, owner pages and converted guides ship; `trip-sheet.css` holds the phone rules (700px and narrower); `shell-v4.css` is concatenated into `/css/guest.css` |
 | `src/_includes/partials/guest-*.njk`, `src/_includes/layouts/guest.njk` | The shared shell and guest components; the cards use their built output |
+| `src/css/island-locator.css` (copied to `waterline/`), `src/_includes/partials/island-locator.njk` | A catalog piece no page uses yet; its cards render the partial with sample places. Rules: "Island locator" in `waterline/component-patterns.md` |
+| `src/css/fact-strip.css` (copied to `waterline/`), `src/_includes/partials/fact-strip.njk` | A catalog piece no page uses yet; its cards render the partial with sample facts. Rules: "Fact strip" in `waterline/component-patterns.md` |
+| `src/css/disclosure.css` (copied to `waterline/`), `src/_includes/partials/disclosure.njk` | A catalog piece no page uses yet; its cards render the partial with sample prose. Rules: "Disclosure" in `waterline/component-patterns.md` |
+| `src/css/photo-lightbox.css` (copied to `waterline/`), `src/_includes/partials/photo-lightbox.njk`, `src/assets/js/photo-lightbox.js` | A catalog piece no page uses yet; its cards render the partial with sample rooms and run the real script. Rules: `waterline/photo-lightbox.md` |
 | `src/assets/fonts/` (copied to `waterline/fonts/`) | Self-hosted Poppins and Instrument Serif (SIL OFL) |
-| `docs/design/*.md` linked from `DESIGN.md` (copied to `waterline/`) | The rules `DESIGN.md` points to, including `cards-and-phone-surfaces.md` (phones, 700px and narrower) |
+| `docs/design/*.md` linked from `DESIGN.md`, and the docs beside them that those link (copied to `waterline/`) | The rules `DESIGN.md` points to, including `cards-and-phone-surfaces.md` (phones, 700px and narrower) |
 | `docs/process/design-review-workflow.md` | How a design becomes a change on the site |
 | `docs/style/writing-style-guide.md` | Editorial entry point; companion `voice.md`, `banned-patterns.md`, and `approved-examples.md` are copied beside it |
 
@@ -33,9 +37,9 @@ This project is **generated from the repository**, not authored here. Synced {{S
 │   ├── fonts.css, fonts/        self-hosted faces
 │   ├── base.css, guest.css, motion.css, arrival.css, catalog.css, catalog-card.css,
 │   │   about.css, property-gallery.css, owner.css, planning-guide.css, comparison-guide.css, activity-guide.css,
-│   │   trip-sheet.css (phone rules, 700px and narrower)
+│   │   trip-sheet.css (phone rules, 700px and narrower), island-locator.css, fact-strip.css, disclosure.css and photo-lightbox.css (pieces no page uses yet)
 │   ├── shell.html               the real shared header + footer markup
-│   ├── cards-and-phone-surfaces.md and every other docs/design rule DESIGN.md links
+│   ├── cards-and-phone-surfaces.md and every other docs/design rule DESIGN.md links, plus the docs those link (photo-lightbox.md)
 │   ├── design-review-workflow.md
 │   ├── design-rules.md          the repo's Design rules (variants, lean UI, shell-edit link floor)
 │   ├── writing-style-guide.md
@@ -45,6 +49,10 @@ This project is **generated from the repository**, not authored here. Synced {{S
 │   ├── type-display, type-body
 │   ├── buttons, nav, nav-mobile, form-fields, booking-panel, sticky-cta, phone-surfaces
 │   ├── property-card, postcard-collection, scene-hero, footer
+│   ├── island-locator, island-locator-phone   (catalog piece, not on any page)
+│   ├── fact-strip, fact-strip-phone, fact-panel, fact-panel-phone   (catalog piece, not on any page)
+│   ├── disclosure, disclosure-phone   (catalog piece, not on any page)
+│   ├── photo-lightbox, photo-lightbox-mid, photo-lightbox-phone   (catalog piece, not on any page)
 │   ├── logo, radii, spacing, rules-floors
 │   └── voice, iconography       (unchanged from before; still valid)
 ├── assets/                      PNG logos and site photography for email, slides, PDF
@@ -61,7 +69,7 @@ The pre-Waterline layers that used to live here (v1 `colors_and_type.css`, v2 `d
 
 **Colour.** Paper `#F6F3EB` canvas. Ink `#173D42` text and primary controls. Muted `#52676A` supporting text. Clay `#A4533E` accent, italic emphasis, active nav, focus ring. Citron `#D6EB85` selected scene and CTA over photos or dark surfaces, never small text on paper. Rule `#CAD4CF`. Soft `#F0F3EE` quiet panels. The old teal, gold and cream are retired and survive only as non-clickable accents on unmigrated legacy routes.
 
-**Type.** Instrument Serif 400 for display, set large and tight (h1 `clamp(44px,5vw,72px)`, -0.03em, 1.08; the homepage arrival reaches 166px). Poppins for body 15/1.55, labels 12px uppercase .13em, controls 500 14px. Floor F1: nothing below 12px.
+**Type.** Inter 600 for display headings and the hero, tight tracking, one color, no italics (h1 `clamp(44px,5vw,72px)`, -0.03em, 1.08; the homepage arrival reaches 166px). Inter for body 15/1.55, labels 12px uppercase .13em, controls 500 14px. Instrument Serif remains only on the wordmark. Floor F1: nothing below 12px.
 
 **Shape and space.** 4px radius on controls, never a pill. Photos are rectangles. Rules separate; shadows do not. Content reaches 1280px; sections breathe 60px (36px mobile); header 92px (76px mobile). Controls are at least 44px tall on mobile and buttons 48px elsewhere.
 
@@ -69,7 +77,7 @@ The pre-Waterline layers that used to live here (v1 `colors_and_type.css`, v2 `d
 
 **Photography is evidence.** Only an actual photograph of the named property may illustrate it. A destination scene may illustrate a clearly named destination. No generated, retouched or substituted rooms. A missing image shows a neutral named unavailable state, never another home.
 
-**Motion.** Three jobs only: identify a newly selected home, give the collection tactile depth, connect a photo to its detail page. Browser-native, progressive, never required, never auto-rotating. Reduced-motion and no-JavaScript paths stay complete.
+**Motion.** Three jobs by default: identify a newly selected home, give the collection tactile depth, connect a photo to its detail page. A catalog pattern Sawyer selected adds only the motion its catalog entry records (`waterline/pattern-motion.md`). Browser-native, progressive, never required, never auto-rotating. Reduced-motion and no-JavaScript paths stay complete.
 
 **Trust.** Facts from canonical property data; unknown is not false. No universal savings, flexible-cancellation, rating or response-time claims without evidence. Capacity matching is not availability. Bradenton mainland is not Anna Maria Island; only Dockside Dreams has the dock.
 

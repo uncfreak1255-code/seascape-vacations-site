@@ -167,6 +167,13 @@ Open a PR when:
 - the branch is meant to land in `main`
 - the user has reviewed any visible site changes first
 
+When a PR needs another PR that has not merged yet, branch it from that PR's
+branch and set its base to that branch, or branch from `origin/main` and have
+its new test name the first PR's items as pending until it merges. Otherwise
+its checks fail on work it does not contain: on 2026-11-25 the #1068 FAQ test
+failed on #1067's thirteen guides until #1067 landed. Retarget the base to
+`main` once the first PR merges.
+
 ## Hard stop conditions
 
 Stop and fix workflow first if:
@@ -195,7 +202,7 @@ For this repo, the safe default is:
 4. Make source changes
 5. Use `npm run git:safe-commit -- --stage-source -m "<message>"` for checkpoint commits
 6. Run `npm run git:merge-check`
-7. Let the user review visible changes
+7. Check visible changes on desktop and a simulated phone; Sawyer reviews only what `AGENTS.md` -> Business Priorities And Experiments or `docs/process/design-review-workflow.md` leaves to him
 8. Push the branch
 9. Open a PR
 10. Merge only after checks pass

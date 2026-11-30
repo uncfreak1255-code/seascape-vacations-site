@@ -8,6 +8,7 @@ const {
   missingGraphConfigReason,
   sendMailViaGraph
 } = require("./_owner-lead-mail");
+const { refCode } = require("./_owner-first-touch");
 
 function normalizeText(value) {
   if (typeof value !== "string") return "";
@@ -37,7 +38,7 @@ function buildOwnerConfirmationEmail(contact, env = process.env) {
   const text = [
     greeting,
     "",
-    "Thanks for sending your revenue review request. A real person at Seascape will follow up within 48 hours.",
+    "Thanks for sending your revenue review request. A real person at Seascape will follow up, usually within 48 hours.",
     "",
     "If you still need to add a listing link or property address, or a sentence about what feels off, reply to this email.",
     "",
@@ -62,6 +63,7 @@ function buildInternalOwnerLeadNotifyEmail(contact, env = process.env) {
   const from = (config && config.from) || DEFAULT_FROM;
   const internalTo = (config && config.internalTo) || from;
   const submissionId = normalizeText(contact && contact.submissionId) || "unknown";
+  const letterCode = refCode(contact && contact.firstTouch && contact.firstTouch.ref);
 
   const lines = [
     "A new owner-revenue-teardown submission needs a human follow-up within 48 hours.",
@@ -73,6 +75,9 @@ function buildInternalOwnerLeadNotifyEmail(contact, env = process.env) {
     `Listing URL: ${normalizeText(contact && contact.listingUrl) || "(none)"}`,
     `Current manager: ${normalizeText(contact && contact.currentManager) || "(none)"}`,
     `What feels off: ${normalizeText(contact && contact.whatFeelsOff) || "(none)"}`,
+    `Heard about us: ${normalizeText(contact && contact.heardAbout) || "(none)"}`,
+    `What they asked: ${normalizeText(contact && contact.heardAboutPrompt) || "(none)"}`,
+    `Letter code: ${letterCode || "(none)"}`,
     `Source page: ${normalizeText(contact && contact.sourcePageSlug) || "(none)"}`,
     `Market: ${normalizeText(contact && contact.market) || "(none)"}`,
     `Submission ID: ${submissionId}`,

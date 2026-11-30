@@ -197,6 +197,37 @@ test("owner revenue review validates authority and posts only to the intercepted
   expect(network.blockedExternalRequests).toEqual([]);
 });
 
+test("owner hub form captures letter ref and utm fields in the submitted payload", async ({ app, browser, screen, network }) => {
+  await app.open("/property-management/?utm_source=letter&utm_campaign=batch2&ref=abc234");
+  await completeOwnerReview(browser);
+
+  await expect(screen.getByRole("heading", "Mock owner request received")).toBeVisible();
+  expect(network.ownerPosts).toHaveLength(1);
+  const fields = parseMultipartFormFields(network.ownerPosts[0].body);
+  expect(fields.utm_source).toBe("letter");
+  expect(fields.utm_campaign).toBe("batch2");
+  expect(fields.ref).toBe("abc234");
+  expect(network.blockedExternalRequests).toEqual([]);
+});
+
+test("shared owner evaluation form captures letter ref and utm fields in the submitted payload", async ({ app, browser, screen, network }) => {
+  await app.open("/property-management/airbnb-management-services-sarasota/?utm_source=letter&utm_campaign=batch2&ref=abc234");
+  const form = browser.locator('#owner-cta form[name="owner-revenue-teardown"]');
+  await form.getByLabel("Your Name").fill("Test Owner");
+  await form.getByLabel("Email").fill("owner@example.test");
+  await browser.locator('#owner-cta form[name="owner-revenue-teardown"] [name="property_address"]').fill("4250 Palm Ave, Sarasota");
+  await browser.locator('#owner-cta form[name="owner-revenue-teardown"] [name="submitter_authority"]').check();
+  await form.getByRole("button", "Send My Review Request").tap();
+
+  await expect(screen.getByRole("heading", "Mock owner request received")).toBeVisible();
+  expect(network.ownerPosts).toHaveLength(1);
+  const fields = parseMultipartFormFields(network.ownerPosts[0].body);
+  expect(fields.utm_source).toBe("letter");
+  expect(fields.utm_campaign).toBe("batch2");
+  expect(fields.ref).toBe("abc234");
+  expect(network.blockedExternalRequests).toEqual([]);
+});
+
 test("an owner request that cannot be saved can be retried after returning to the form", async ({ app, browser, screen, network }) => {
   network.ownerPostStatuses.push(503, 200);
   await app.open("/property-management/#owner-cta");
@@ -284,4 +315,18 @@ async function completeOwnerReview(browser: Browser) {
   await expect(browser.locator('form[name="owner-revenue-teardown"] [data-confirm-authority]')).toHaveText("Confirmed");
   await expect(browser.locator('form[name="owner-revenue-teardown"] [data-confirm-url]')).toHaveText("4250 Palm Ave, Sarasota");
   await form.getByRole("button", "Send my review request").tap();
+}
+
+function parseMultipartFormFields(body: string): Record<string, string> {
+  const fields: Record<string, string> = {};
+  const match = /^(--[^\r\n]+)/.exec(body);
+  if (!match) return fields;
+  const parts = body.split(match[1]);
+  for (const part of parts) {
+    const headerMatch = /Content-Disposition:\s*form-data;\s*name="([^"]+)"[^\r\n]*(?:\r?\n[^\r\n]+)*\r?\n\r?\n([\s\S]*?)\r?\n?$/i.exec(part);
+    if (headerMatch) {
+      fields[headerMatch[1]] = headerMatch[2];
+    }
+  }
+  return fields;
 }

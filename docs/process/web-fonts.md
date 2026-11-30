@@ -4,8 +4,8 @@ The fonts are committed build inputs. The Site build never runs FontTools,
 subsets a font, hashes a font, downloads a font, or installs Python dependencies.
 It only resolves committed HTML asset references from `references.json`, leaving
 page source timestamps unchanged, and versions the existing font-bearing CSS URLs. Its existing
-CSS assembly concatenates `guest-fonts.css`, `guest.css` and `motion.css` into
-the same public `/css/guest.css` request. Design Sync reads the committed
+CSS assembly concatenates `guest-fonts.css`, `guest.css`, `motion.css` and
+`shell-v4.css` into the same public `/css/guest.css` request. Design Sync reads the committed
 manifest and copies the same fonts; it does not regenerate them.
 
 Run from a guarded Site task worktree. Preserve a baseline **before** changing

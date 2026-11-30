@@ -16,7 +16,10 @@ truth the task needs.
    question more directly.
 4. **Keep receipts.** Store proof in local artifacts, CI artifacts, PR checks,
    logs, or concise closeout notes. Paste screenshots into chat only when the
-   visual decision is subjective, surprising, or requested.
+   visual decision is subjective, surprising, or requested. When Sawyer must
+   see one, put it in the PR description and link the deploy preview; a file
+   send from a Claude Code session outside a claude.ai project thread fails
+   ("not on a project thread", 2026-11-23).
 
 ## Tool Router
 
@@ -79,7 +82,11 @@ QA suppression discards the pending entry. A middle-click on the property card
 adds its guide click ID before the browser opens the new tab and dispatches
 from the guide.
 
-Run `node --test scripts/enforcement/guide-card-handoff.test.js` and
+The initial guide event and property handoff must carry the same
+`guide_direct_click_id` as the destination URL's `sv_guide_click_id`. A
+URL-only ID cannot join the initial event to a later handoff.
+
+Run `node --test scripts/enforcement/guide-card-handoff.test.js scripts/enforcement/guide-funnel-lineage.test.js` and
 `npx playwright test tests/visual/guide-card-tracking.spec.js`. The browser
 fixture reproduces tag processing that calls back before its network batch and
 intercepts every request. A queued event or a callback alone does not prove a

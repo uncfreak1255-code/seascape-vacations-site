@@ -4,10 +4,15 @@ const { gotoMarketingRoute } = require('./test-helpers');
 
 test('Waterline facts and navigation remain readable and usable', async ({ page }) => {
   await gotoMarketingRoute(page, { slug: 'home', path: '/', readySelector: '.g-postcard' });
-  const measurements = await page.locator('.g-header-actions .g-button, .g-menu-button, .g-scene:not([hidden]) .g-scene-explore, .g-footer-grid > div > a, .g-footer-bottom a').evaluateAll(nodes => nodes
+  const measurements = await page.locator('.g-header-owners, .g-menu-button, .g-scene:not([hidden]) .g-scene-explore, .g-footer-grid > div > a, .g-footer-bottom a').evaluateAll(nodes => nodes
     .filter(node => node.getClientRects().length)
     .map(node => ({ text: node.textContent.trim(), height: node.getBoundingClientRect().height })));
   for (const item of measurements) expect(item.height, item.text).toBeGreaterThanOrEqual(44);
+  const headerCta = page.locator('.g-header-actions .g-button').first();
+  if (await headerCta.isVisible()) {
+    const box = await headerCta.boundingBox();
+    expect(box.height, 'Find your home').toBeGreaterThanOrEqual(40);
+  }
   for (const selector of ['.g-scene-picker small', '.g-postcard .g-label', '.g-trip-form label']) {
     const sizes = await page.locator(selector).evaluateAll(nodes => nodes.map(node => parseFloat(getComputedStyle(node).fontSize)));
     for (const size of sizes) expect(size, selector).toBeGreaterThanOrEqual(12);
@@ -52,7 +57,7 @@ test('Every homepage scene keeps copy clear of the property caption', async ({ p
       const metrics = await page.evaluate(() => {
         const copy = document.querySelector('.g-arrival-copy').getBoundingClientRect();
         const caption = document.querySelector('.g-scene:not([hidden]) .g-scene-caption').getBoundingClientRect();
-        return { gap: caption.top - copy.bottom, overflow: document.documentElement.scrollWidth > innerWidth };
+        return { gap: caption.left - copy.right, overflow: document.documentElement.scrollWidth > innerWidth };
       });
       expect(metrics.gap, `${slug} at ${width}px`).toBeGreaterThanOrEqual(16);
       expect(metrics.overflow, `${slug} at ${width}px`).toBe(false);

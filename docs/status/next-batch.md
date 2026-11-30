@@ -41,6 +41,45 @@ tracks acknowledgement, source/release evidence and evaluation separately.
   stop bounded rescue work for a confirmed winner or money-page regression under
   `docs/process/ranking-regression-rescue.md`.
 
+## Current State — 2026-11-29
+
+State refreshed: 2026-11-29 (Sawyer-approved housekeeping; gate policy
+unchanged). No newer commit-pinned `seascape-analytics` next-batch decision
+receipt has been synced, so the archived 2026-11-09 `Latest Execution Read`
+below stays verbatim until `sync-next-batch-from-analytics-receipt.js` replaces
+it and the expansion gate continues to hold.
+
+- 90-day focus: guides to bookings on existing pages; no new guest pages while
+  the gate holds.
+- Held guides under measurement (all four tracked in
+  `docs/status/page-ledger.json`; do not edit held page copy until measurement
+  ends):
+  - `/guides/best-time-visit-anna-maria-island/` (PR `#985`, shipped 2026-11-17;
+    `keep-no-lift` on 2026-11-29 in `#1110`, final verdict due 2026-12-21)
+  - `/guides/anna-maria-island-weather/` (PR `#998`, shipped 2026-11-19;
+    `keep-no-lift` on 2026-11-29 in `#1110`, final verdict due 2026-12-21)
+  - `/guides/anna-maria-island-vs-siesta-key/` (PR `#984`, shipped 2026-11-19;
+    `keep-no-lift` on 2026-11-29 in `#1110`, final verdict due 2026-12-21)
+  - `/guides/shelling-guide-florida/` (PR `#806`, shipped 2026-10-27;
+    `keep-no-lift` on 2026-11-30. Final GSC recorded 16 clicks after publication
+    versus 18 before. All 13 listed controls changed. The guide stays held.)
+- Verified merges since 2026-11-09 (git history):
+  - Published to `production` on 2026-11-29 (09:05 UTC daily run, tip
+    `1433bc77`): `#1099` (`159ceef1`, existing-page GSC content-gap hygiene),
+    `#1101` (`63e43703`, v4 design tokens, Inter, and `DESIGN.md`), `#1105`
+    (`2eba5337`, guest-email domain check), and `#1097` (`1433bc77`, owner
+    heard-about field and Direction A form restyle). Earlier post-Nov 9 SEO and
+    truth merges already on `production` are recorded in
+    `docs/status/page-ledger.json` and `docs/status/page-ledger-live-checks.json`.
+  - Merged 2026-11-29 on `main`, queued to publish 2026-11-30 at 09:05 UTC:
+    `#1095` (`ece1f8be`, Bradenton vacation rental management live copy),
+    `#1108` (`32a921ec`, owner-form `?ref=` letter-code capture), `#1107`
+    (`fab2c3a7`, desktop homepage and shared header/footer on v4 tokens),
+    `#1106` (`7bd7948a`, AMI area-guide snippet truth fix), plus `#1109`
+    (`64470cb1`, phone homepage inline email sign-up), `#1110` (`a203e481`,
+    2026-11-29 SEO verdicts), and `#1111` (`70f38e47`, owner-page unsupported
+    claim fixes).
+
 ## Latest Execution Read
 
 Run date: 2026-11-09.
@@ -93,11 +132,11 @@ expansion gate for opening and shipping an expansion batch. Ranked ideas,
 experiment proposals and evidence-backed existing-page drafts may proceed
 while that gate holds.
 
-1. default next action this window (Nov 1-7): money-guide rescue via
-   `docs/process/ranking-regression-rescue.md`, draft PRs only, ahead of
-   expansion thresholds. Primary: Best-time AMI (30%+ click-decline trigger);
-   secondary: AMI vs Siesta Key CTR (weak-CTR trigger). Confirm the
-   digest figures in Gate 0. Later windows use this lane when a rank read
+1. default next action (2026-11-29): focus the 90-day lane on guides-to-bookings
+   conversion on existing non-held pages; no new guest pages while the gate
+   holds. Keep the four held guides (best-time, weather, AMI vs Siesta,
+   shelling) untouched while under measurement in `docs/status/page-ledger.json`.
+   Use `docs/process/ranking-regression-rescue.md` when a fresh rank read
    confirms a winner or money-page regression
 2. rerun the targeted operator read on the five tracked money pages after more recrawl time using the last 7 complete days:
    - `/property-management/vacation-rental-management-fees-florida/`
@@ -134,20 +173,24 @@ both for zero stay or book-direct clicks.
 
 ## Hold follow-up requirements
 
-For the dated November 9 hold above, the next review is **2026-11-14**, owned by
-**seascape-analytics** for the source readback. Missing observation: reverified
-complete GSC/GA4 coverage and branch-qualified evidence. Clearance threshold:
-the Analytics receipt must cover the requested window and explicitly say
-`open next batch` for expansion; a numeric impression threshold alone is
-insufficient. Keep the current dated read until a verified receipt replaces it.
+As of **2026-11-29**, the expansion gate remains held under the existing policy.
+**seascape-analytics** owns delivering a commit-pinned `next_batch_decision`
+receipt to replace the archived 2026-11-09 `Latest Execution Read`. Missing
+observation: verified current GSC/GA4 coverage and branch-qualified evidence.
+Clearance threshold: the Analytics receipt must cover the requested window and
+explicitly say `open next batch` for expansion; a numeric impression threshold
+alone is insufficient. Keep the current dated read until a verified receipt
+replaces it.
 
-For alternate evidence, **seascape-hub** owns a real permissioned owner-intake
-signal meeting the existing validation standard; **seascape-vacations-site**
-owns existing-page fixes supported by the rescue/defect route. Both report their
-missing observation and acceptance threshold at the **2026-11-14** review.
-Qualification, test forms, outreach and impressions are not owner demand or
-bookings. New live experiments and guest or owner sends require Sawyer’s
-approval. Ranked proposals and evidence-backed existing-page drafts can proceed.
+For held-guide measurement and alternate evidence, **seascape-vacations-site**
+owns existing-page fixes on non-held pages and scheduled verdict passes in
+`docs/status/page-ledger.json` (shelling `#806` recorded `keep-no-lift` on
+**2026-11-30**, guide stays held; **2026-12-21** final 28-day verdicts for
+best-time `#985`, weather `#998`, and AMI vs Siesta `#984`), and **seascape-hub** owns real permissioned owner-intake
+signals meeting the existing validation standard. Qualification, test forms,
+outreach and impressions are not owner demand or bookings. New live experiments
+and guest or owner sends require Sawyer’s approval. Ranked proposals and
+evidence-backed existing-page drafts can proceed.
 
 ## Owner-Direct Intake Escalation
 
@@ -188,6 +231,15 @@ reread. The synced next-move line points here when the owner cluster is
 sub-gate; this section does not restate it, and it adds no second reread-status
 or next-move line of its own.
 
+## Founder Exception — Bradenton Head Term
+
+Sawyer approved 2026-11-17 9:04 PM ET: ship `/stays/bradenton-vacation-rentals/`
+for `bradenton vacation rentals`. Other expansion URLs stay held.
+
+## Founder Exception — Bradenton Owner Page Refresh
+
+Sawyer approved 2026-11-26 9:04 AM ET: activate `docs/briefs/2026-11-bradenton-owner-page-refresh.md` for `/property-management/vacation-rental-management-bradenton/`. Gate stays held. Service-area brief parked.
+
 ## Corrected SEO Decision Notes
 
 - Authority order for this dispute: enforcement tests, rendered build output, live GSC/analytics, then agent opinion. `scripts/enforcement/owner-proof-clean.test.js` settles the AMI income guide: keep `src/guides/vacation-rental-income-anna-maria.html` noindexed and keep owner-income intent routed to `/research/owner-fee-revenue-leak-benchmark-2026/`.
@@ -195,45 +247,9 @@ or next-move line of its own.
 - `/guides/bradenton-vs-sarasota/` remains the defensible winner-defense target because the June 3 rank tracker recorded a #1 to #5 drop on the existing page. That supports a narrow rescue of the current page, not a new comparison page or broad expansion batch.
 - `/stays/summer-vacation-rentals-florida-gulf-coast/` is resolved for now: keep it served but suppressed. Current source still puts it in `seoGovernance.staysNoindexSlugs`, `docs/portfolio/pseo-inventory-triage.md` classifies it as `noindex`, and `docs/portfolio/stay-money-pages.md` gives the stay winner lane to `/stays/anna-maria-island-vacation-rentals/` and `/stays/anna-maria-island-beachfront-rentals/`, not this seasonal slug. Retire it from the near-term July refresh queue unless a separate GSC + SERP proof pack and a defined money destination justify a rebuild.
 
-## Planned Later: Real Stay Alerts
+## Planned Later: Real Stay Alerts & Stays Page A/B Test
 
-The shared guide conversion kit now uses a simpler `Direct Booking List`
-offer because repo evidence only proves Mailchimp signup plus
-`email_capture_submit` tracking. Do not treat the capture as a real alert
-product yet.
-
-Keep the idea, but build it deliberately after the current proof-clean,
-owner-benchmark, and chart-pack work:
-
-- keep visible copy on the simpler direct-booking list unless the real alert
-  workflow exists
-- collect actual trip intent fields: travel month or date range, area,
-  guest count, and needs such as pool, dock, pet-friendly, or large group
-- pass guide/page context and trip-intent fields to the email/CRM destination,
-  not only GA4
-- prove the downstream workflow: tag/segment creation, first email, owner of
-  follow-up, unsubscribe path, and test submission evidence
-- only then use language like `Stay Alerts`, `matching homes`, or
-  `date alerts`
-
-## Planned Later: Stays Page A/B Test
-
-Keep the A/B test as a separate CRO build task. Do not let it block bounded SEO
-regression rescue work, and do not run it on the low-volume owner page first.
-
-Open the test only after the next joined read confirms which stays URL has
-enough traffic to conclude cleanly. The current candidate is
-`/stays/anna-maria-island-vacation-rentals/`, but use the highest-impression
-direct-booking stays page if the read points elsewhere.
-
-Before implementation, write a short experiment brief with:
-
-- hypothesis, control, and one headline variant
-- primary metric tied to direct-booking action, not vanity page views
-- secondary and guardrail metrics
-- estimated sample-size or duration check from the current traffic
-- implementation path: Netlify split testing or a lightweight client-side
-  variant with sticky assignment and no layout flicker
+Deferred build notes moved to [`docs/status/next-batch-history.md`](next-batch-history.md). Keep visible guide-capture copy on `Direct Booking List` until a real alert workflow exists, and hold any stays-page A/B test behind a separate experiment brief and traffic check.
 
 ## Do Not Start With
 
@@ -248,24 +264,10 @@ Before implementation, write a short experiment brief with:
 
 ## Index Finding And Target Searches — November 14, 2026
 
-- `/stays/anna-maria-island-homes-with-pool/` read `Discovered - currently not
-  indexed` with no crawl date on Nov 14 (Search Console URL inspection through
-  local OpenSEO `inspect_urls`). Sawyer requested indexing that day; the same
-  read then returned `Submitted and indexed`, last crawl 2026-11-14T20:19Z. A
-  source search ruled out missing internal links. Indexed is not ranked; no
-  position is claimed.
-- Rechecks are Claude scheduled tasks: `pool-lander-index-recheck-2026-11-21`
-  (once) and `weekly-index-coverage-check` (Mondays; inspects every sitemap
-  stay and guide page and files an `Index check:` issue here for any page not
-  indexed). Its first run is not yet observed.
-- Five target searches are saved in OpenSEO under the tag
-  `reverse-engineer-seo`; evidence and proposed moves are in OpenSEO report
-  `06315225-b08e-46b5-8f4d-7d493b88d84a`. They are proposals: they open no
-  batch and are not ranked opportunities under the Reread Contract.
-- One ChatGPT run is noise: Seascape was cited in 0 of 19 answers on Nov 14
-  and 4 of 19 on Nov 9 with no site change between (OpenSEO report
-  `4dfd4da9-f54d-4526-809c-188bd1b8083d`). Judge a page change on two or more
-  consecutive checks.
+Moved to [`docs/status/next-batch-history.md`](next-batch-history.md). Summary
+kept here: `/stays/anna-maria-island-homes-with-pool/` was requested for
+indexing on Nov 14 (`Submitted and indexed`); the five saved OpenSEO target
+searches are proposals only and open no batch.
 
 ## Bounded Attack Check — October 2, 2026
 
@@ -275,11 +277,7 @@ rewrite, expansion or redirect repair was authorized by it.
 
 ## Confirmed Regressions — October 20, 2026
 
-Proof (GSC domain property, all page rows, 2026-08-21–2026-09-17 vs 2026-09-18–2026-10-15):
-- Money pages: the supplied group had clicks 14 → 7 and impressions 675 → 370. The claim that it contains seven observed GSC URLs is **(unverified — needs receipt)**; attach the exact URL list and aggregation method. The source scope is eight routes: seven property-detail routes plus the `/properties/` catalogue; do not assign these totals to all eight without that receipt. The Oasis 197 → 41 impressions; Sarasota Luxe 198 → 45.
-- Winner guide: `/guides/anna-maria-island-vs-siesta-key/` (all variants) clicks 51 → 29, impressions 6,712 → 5,002 (≥30% click decline trigger).
-- Site overall rose (400 → 428 clicks; guides 327 → 363), so the decline is concentrated.
-Rescue briefs: `docs/briefs/2026-10-property-pages-rescue.md`, `docs/briefs/2026-10-ami-vs-siesta-key-rescue.md`. Both remain research until actual SERP competitors and inspected URLs are recorded and every Gate 0 field, including the nine attack fields, is complete. A SERP read alone does not complete the gate.
+Moved to [`docs/status/next-batch-history.md`](next-batch-history.md).
 
 ## Truth Remediation Before Expansion — Pool Heat
 
@@ -287,9 +285,8 @@ Expansion stays closed until policy proof in `docs/plans/2026-11-content-priorit
 
 ## Workflow Validation Outcome
 
-| Date | Owner surface | Result | Exact remaining proof |
-|---|---|---|---|
-| 2026-10-02 | Site next-batch handoff; Analytics receipt above | Current existing-runtime read retrieved; exact guide variant already 301s. Fixture-built desktop/mobile homepage → owner form navigation passed; fresh pixels inspected with no blocking issue in those states, no submission. | GSC trailing day; approved OpenSEO project and two saved-tracker reads; required current-head source checks/review before source-only publication. No runtime or impact claim. |
+Moved to [`docs/status/next-batch-history.md`](next-batch-history.md) (dated
+2026-10-02).
 
 ## Historical September 13 Receipt
 

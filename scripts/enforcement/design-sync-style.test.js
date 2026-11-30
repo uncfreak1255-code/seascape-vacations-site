@@ -46,6 +46,48 @@ test('every docs/design doc DESIGN.md links, including the phone rules, ships ve
   assert.equal(exported('design-rules.md'), source('docs/agents/rules/design.md'), 'waterline/design-rules.md drifted from docs/agents/rules/design.md');
 });
 
+test('a design doc that an exported design doc links beside itself ships too, such as the photo lightbox', () => {
+  assert.equal(result.status, 0, result.stderr || result.stdout);
+  assert.match(source('docs/design/component-patterns.md'), /\]\(photo-lightbox\.md\)/, 'the catalog no longer links photo-lightbox.md');
+  assert.equal(exported('photo-lightbox.md'), source('docs/design/photo-lightbox.md'));
+  const shipped = fs.readdirSync(path.join(root, out, 'waterline')).filter((name) => name.endsWith('.md') && fs.existsSync(path.join(root, 'docs/design', name)));
+  assert.ok(shipped.length > 10);
+  for (const name of shipped) {
+    for (const [, sibling] of exported(name).matchAll(/\]\(([a-z0-9-]+\.md)(?:#[^)]*)?\)/g)) {
+      assert.ok(shipped.includes(sibling), `waterline/${name} links ${sibling}, which the export lacks`);
+    }
+  }
+  // A dead link stops the export with the doc that holds it, not a bare ENOENT.
+  const copyReferenceDocuments = require('../design/design-sync/copy-reference-documents');
+  assert.throws(
+    () => copyReferenceDocuments(() => {}, 'docs/design/cards-and-phone-surfaces.md docs/design/no-such-doc.md'),
+    /^Error: DESIGN\.md links docs\/design\/no-such-doc\.md, which does not exist$/
+  );
+});
+
+// Text checks: they catch the pattern route losing its link or its gate wording, and a motion ban
+// being reworded or moved out of DESIGN.md. They cannot prove an agent reads the rule the right way.
+test('the motion law links the pattern route beside its unchanged bans, and the export README points at the same file', () => {
+  assert.equal(result.status, 0, result.stderr || result.stdout);
+  const design = source('DESIGN.md');
+  const law = design.split('\n').find((line) => line.includes('(docs/design/pattern-motion.md)'));
+  assert.ok(law, 'DESIGN.md no longer links docs/design/pattern-motion.md');
+  for (const sentence of [
+    'Motion has three jobs:',
+    'a catalog pattern Sawyer selected adds',
+    'No loader, scroll hijacking, autoplay, custom cursor, or required animation library.',
+    'The static reduced-motion and no-JavaScript paths remain complete.'
+  ]) assert.ok(law.includes(sentence), `DESIGN.md's motion bullet no longer says: ${sentence}`);
+  assert.ok(design.includes('No animation may delay booking or be required to reveal essential information.'), 'DESIGN.md lost the booking limit');
+  const rule = source('docs/design/pattern-motion.md');
+  assert.match(rule, /Sawyer selected the pattern/);
+  assert.match(rule, /`reference` or `explored` pattern[^.]*stay in a labeled exploration\./);
+  assert.match(rule, /\]\(component-patterns\.md\)/);
+  const readme = fs.readFileSync(path.join(root, out, 'README.md'), 'utf8');
+  assert.doesNotMatch(readme, /Three jobs only/);
+  assert.match(readme, /catalog pattern Sawyer selected[^.]*`waterline\/pattern-motion\.md`/);
+});
+
 test('the phone surfaces card carries the live phone CSS', () => {
   assert.equal(result.status, 0, result.stderr || result.stdout);
   const card = fs.readFileSync(path.join(root, out, 'preview', 'phone-surfaces.html'), 'utf8');

@@ -1,4 +1,5 @@
 const path = require("path");
+const fs = require("node:fs");
 const test = require("node:test");
 const assert = require("node:assert/strict");
 
@@ -10,12 +11,15 @@ function loadSmokeModule() {
   return require(smokeScriptPath);
 }
 
-test("live smoke rejects stale pet approval at Oasis and River House", () => {
+test("live smoke rejects stale pet approval at Oasis, River House, Dockside Dreams and Sarasota Luxe", () => {
   const smoke = loadSmokeModule();
-  for (const route of ["/properties/the-oasis/", "/properties/river-house/"]) {
+  for (const route of ["/properties/the-oasis/", "/properties/river-house/", "/properties/dockside-dreams/", "/properties/sarasota-luxe/"]) {
     const target = smoke.targets.find(entry => entry.path === route);
     assert.ok(target);
-    const body = "Pets are not permitted at this home. Service animals are welcome without a pet fee";
+    const poolHeat = route === "/properties/dockside-dreams/"
+      ? " $40 per night, capped at $280 per stay. There is no charge for pool heat at The Coastal. Approved long-stay flat rates still apply."
+      : "";
+    const body = "Pets are not permitted at this home. Service animals are welcome without a pet fee" + poolHeat;
     assert.doesNotThrow(() => smoke.validateTargetResponse(target, { statusCode: 200, body }));
     assert.throws(() => smoke.validateTargetResponse(target, { statusCode: 200, body: "Ask us to confirm pet approval" }), /missing current live marker/);
     assert.throws(() => smoke.validateTargetResponse(target, { statusCode: 200, body: body + ' <option value="pet approval">Bringing a dog</option>' }), /stale live marker/);
@@ -36,14 +40,28 @@ test("live smoke script exposes reusable helpers for unit coverage", () => {
 test("pool-heat smoke requires the cap in page copy, not just FAQ schema", () => {
   const smoke = loadSmokeModule();
   const cap = "$40 per night, capped at $280 per stay";
-  const exceptions = "There is no charge for pool heat at The Coastal. Approved long-stay flat rates still apply.";
+  const exceptions = "There is no charge for pool heat at The Coastal. At Relaxing Oasis, pool heat comes with every stay at no extra charge. Approved long-stay flat rates still apply.";
   for (const route of ["/properties/dockside-dreams/", "/stays/vacation-rentals-with-pool-and-hot-tub/"]) {
     const target = smoke.targets.find((entry) => entry.path === route);
     assert.ok(target);
-    assert.doesNotThrow(() => smoke.validateTargetResponse(target, { statusCode: 200, body: `<p>${cap}. ${exceptions}</p>` }));
+    const pets = route === "/properties/dockside-dreams/" ? "<p>Pets are not permitted at this home. Service animals are welcome without a pet fee.</p>" : "";
+    assert.doesNotThrow(() => smoke.validateTargetResponse(target, { statusCode: 200, body: `${pets}<p>${cap}. ${exceptions}</p>` }));
     assert.throws(() => smoke.validateTargetResponse(target, {
-      statusCode: 200, body: `<script type="application/ld+json">"${cap}"</script><p>${exceptions}</p>`
+      statusCode: 200, body: `${pets}<script type="application/ld+json">"${cap}"</script><p>${exceptions}</p>`
     }), /missing current live marker/);
+  }
+});
+
+test("Relaxing Oasis smoke rejects stale charges and inclusion confined to schema", () => {
+  const smoke = loadSmokeModule();
+  const target = smoke.targets.find((entry) => entry.path === "/properties/relaxing-oasis/");
+  assert.ok(target);
+  const policy = "Pool heat is included with every stay at Relaxing Oasis, at no extra charge. Water temperature depends on the weather and is not guaranteed.";
+  const validate = (body) => smoke.validateTargetResponse(target, { statusCode: 200, body });
+  assert.doesNotThrow(() => validate(`<p>${policy}</p>`));
+  assert.throws(() => validate(`<script type="application/ld+json">${JSON.stringify(policy)}</script>`), /missing current live marker/);
+  for (const stale of ["$40", "$280", "For new bookings", "Already-confirmed heat-included", "Optional extras, such as pool heat"]) {
+    assert.throws(() => validate(`<p>${policy}</p><p>${stale}</p>`), /stale live marker/);
   }
 });
 
@@ -53,26 +71,7 @@ test("properties smoke checks durable property detail hrefs instead of old CTA c
 
   assert.notEqual(target, undefined, "expected /properties/ to stay in the smoke target list");
 
-  const currentPropertiesBody = `
-    <main data-catalog-version="waterline-v3">
-      <h1>Find the house.<br>Bring your people.</h1>
-      <form id="catalog-trip-form"></form><dialog id="catalog-comparison"></dialog>
-      <button type="button" data-trip-sheet-open>Dates and guests</button>
-      <p class="g-card-source">Ratings from Airbnb</p>
-      <button id="reset-filter" type="button">Show all stays</button>
-      <span class="g-card-rating" aria-hidden="true">★ 5.0 (112)</span>
-      <p>Full price, fees and cancellation terms on the booking page.</p>
-      <article><a href="/properties/dockside-dreams/">Dockside Dreams</a></article>
-      <article><a href="/properties/the-oasis/">The Oasis</a></article>
-      <article><a href="/properties/sarasota-luxe/">Sarasota Luxe</a></article>
-      <article><a href="/properties/river-house/">River House</a></article>
-      <article><a href="/properties/bradenton-pool-home/">Bradenton Pool Home</a></article>
-      <article data-property="blue-house" data-max-guests="11"><a href="/properties/blue-house/">Pickleball Pool Home Retreat</a><p>Up to 11 guests</p></article>
-      <article><a href="/properties/coastal-stay/">The Coastal</a></article>
-      <article><a href="/properties/relaxing-oasis/">Relaxing Oasis</a></article>
-      <a class="catalog-check-dates" href="https://book.seascape-vacations.com">Check dates</a>
-    </main>
-  `;
+  const currentPropertiesBody = fs.readFileSync(path.join(projectRoot, "_site/properties/index.html"), "utf8");
 
   assert.doesNotThrow(() => {
     smoke.validateTargetResponse(target, {
@@ -85,13 +84,34 @@ test("properties smoke checks durable property detail hrefs instead of old CTA c
   assert.throws(() => smoke.validateTargetResponse(target, {
     statusCode: 200,
     location: null,
+    body: currentPropertiesBody.replace("Boat size, trailer parking, or who sleeps where.", "Boat size, a dog coming along, or who sleeps where.")
+  }), /missing current live marker\(s\): Boat size, trailer parking, or who sleeps where\./);
+  assert.throws(() => smoke.validateTargetResponse(target, {
+    statusCode: 200,
+    location: null,
+    body: currentPropertiesBody.replace("</main>", "<p>Boat size, a dog coming along, or who sleeps where.</p></main>")
+  }), /still serving stale live marker\(s\): a dog coming along/);
+  assert.throws(() => smoke.validateTargetResponse(target, {
+    statusCode: 200,
+    location: null,
+    body: currentPropertiesBody.replace("</main>", '<button class="catalog-filter" type="button" data-filter="pet-friendly">Ask about pets</button></main>')
+  }), /still serving stale live marker\(s\): Ask about pets, data-filter="pet-friendly"/);
+
+  assert.throws(() => smoke.validateTargetResponse(target, {
+    statusCode: 200,
+    location: null,
     body: currentPropertiesBody.replace('<p class="g-card-source">Ratings from Airbnb</p>', "")
   }), /missing current live marker\(s\): <p class="g-card-source">Ratings from Airbnb<\/p>/);
+  assert.throws(() => smoke.validateTargetResponse(target, {
+    statusCode: 200,
+    location: null,
+    body: currentPropertiesBody.replace('class="g-header-owners"', 'class="g-header-x"')
+  }), /g-header-owners/);
   assert.equal(currentPropertiesBody.includes("View Details"), false);
   assert.throws(() => smoke.validateTargetResponse(target, {
     statusCode: 200,
     location: null,
-    body: currentPropertiesBody.replace('<article><a href="/properties/coastal-stay/">The Coastal</a></article>', "")
+    body: currentPropertiesBody.replaceAll("/properties/coastal-stay/", "/missing/")
   }), /properties page is missing stable property detail links/);
   for (const staleBody of [
     currentPropertiesBody.replace('data-max-guests="11"', 'data-max-guests="10"'),
@@ -116,10 +136,12 @@ test("properties smoke rejects missing stable property detail hrefs", () => {
           <button type="button" data-trip-sheet-open>Dates and guests</button>
           <p class="g-card-source">Ratings from Airbnb</p>
           <button id="reset-filter" type="button">Show all stays</button>
+          <p>Boat size, trailer parking, or who sleeps where.</p>
           <span class="g-card-rating" aria-hidden="true">★ 5.0 (112)</span>
           <article>Dockside Dreams</article>
           <article>The Oasis</article>
           <a class="catalog-check-dates" href="https://book.seascape-vacations.com">Check dates</a>
+          <a class="g-header-owners" href="/property-management/">Owners</a>
         </main>
       `
     });
@@ -218,9 +240,11 @@ test("stays smoke locks the customer-facing stay-collection hub", () => {
       <section>
         <h2>Destination collections</h2>
         <a href="/stays/anna-maria-island-vacation-rentals/">Anna Maria Island Vacation Rentals</a>
+        <a href="/stays/bradenton-vacation-rentals/">Bradenton Vacation Rentals</a>
         <a href="/stays/bradenton-vacation-rentals-near-beaches/">Bradenton Vacation Rentals Near Beaches</a>
       </section>
       <a href="/properties/">Browse Direct-Book Homes</a>
+      <a href="/guides/booking-direct-vacation-rentals/">Book direct with a local Bradenton and Sarasota manager</a>
     </main>
   `;
 
@@ -245,6 +269,7 @@ test("Sarasota pool stay smoke locks resolved occupancy and heat copy", () => {
       <p>St. Armands Circle is also reached by car</p>
       <p>are reached by car from Sarasota Luxe</p>
       <p>plus a hot tub (confirm heat terms when booking).</p>
+      <a href="/properties/sarasota-luxe/#booking">Check dates at Sarasota Luxe</a>
     </main>
   `;
 
@@ -255,6 +280,26 @@ test("Sarasota pool stay smoke locks resolved occupancy and heat copy", () => {
       body: currentSarasotaStayBody
     });
   });
+});
+
+test("Sarasota pool stay smoke rejects an intro without the date-panel link", () => {
+  const smoke = loadSmokeModule();
+  const target = smoke.targets.find((entry) => entry.path === "/stays/sarasota-vacation-rentals-with-pool/");
+
+  assert.throws(() => {
+    smoke.validateTargetResponse(target, {
+      statusCode: 200,
+      location: null,
+      body: `
+        <main>
+          <h2>Private pool, sleeps 12</h2>
+          <p>St. Armands Circle is also reached by car</p>
+          <p>are reached by car from Sarasota Luxe</p>
+          <p>plus a hot tub (confirm heat terms when booking).</p>
+        </main>
+      `
+    });
+  }, /missing current live marker/);
 });
 
 test("Sarasota pool stay smoke rejects stale included-heat copy", () => {
@@ -271,6 +316,7 @@ test("Sarasota pool stay smoke rejects stale included-heat copy", () => {
           <p>St. Armands Circle is also reached by car</p>
           <p>are reached by car from Sarasota Luxe</p>
           <p>plus a hot tub included all year.</p>
+          <a href="/properties/sarasota-luxe/#booking">Check dates at Sarasota Luxe</a>
         </main>
       `
     });
@@ -292,13 +338,41 @@ test("stays smoke rejects leaked internal hub copy", () => {
           <section>
             <h2>Destination collections</h2>
             <a href="/stays/anna-maria-island-vacation-rentals/">Anna Maria Island Vacation Rentals</a>
+            <a href="/stays/bradenton-vacation-rentals/">Bradenton Vacation Rentals</a>
             <a href="/stays/bradenton-vacation-rentals-near-beaches/">Bradenton Vacation Rentals Near Beaches</a>
           </section>
           <a href="/properties/">Browse Direct-Book Homes</a>
+          <a href="/guides/booking-direct-vacation-rentals/">See why booking direct changes the total trip cost</a>
         </main>
       `
     });
-  }, /stale live marker|missing the live stay-collection hub surface/);
+  }, /stale live marker|missing the live stay-collection hub surface|missing current live marker/);
+});
+
+test("stays smoke rejects the retired book-direct trip-cost link copy", () => {
+  const smoke = loadSmokeModule();
+  const target = smoke.targets.find((entry) => entry.path === "/stays/");
+
+  assert.throws(() => {
+    smoke.validateTargetResponse(target, {
+      statusCode: 200,
+      location: null,
+      body: `
+        <main>
+          <p>Stay Collections</p>
+          <h1>Compare Gulf Coast private-pool homes by area, group size, and trip priorities</h1>
+          <section>
+            <h2>Destination collections</h2>
+            <a href="/stays/anna-maria-island-vacation-rentals/">Anna Maria Island Vacation Rentals</a>
+            <a href="/stays/bradenton-vacation-rentals/">Bradenton Vacation Rentals</a>
+            <a href="/stays/bradenton-vacation-rentals-near-beaches/">Bradenton Vacation Rentals Near Beaches</a>
+          </section>
+          <a href="/properties/">Browse Direct-Book Homes</a>
+          <a href="/guides/booking-direct-vacation-rentals/">See why booking direct changes the total trip cost</a>
+        </main>
+      `
+    });
+  }, /missing current live marker|stale live marker/);
 });
 
 test("live smoke locks the refreshed AMI vs Siesta SEO markers", () => {
@@ -344,44 +418,6 @@ test("live smoke rejects stale AMI vs Siesta proof and rate copy", () => {
   }, /missing current live marker/);
 });
 
-test("live smoke locks the refreshed AMI rental companies markers", () => {
-  const smoke = loadSmokeModule();
-  const target = smoke.targets.find((entry) => entry.path === "/guides/best-vacation-rental-companies-ami/");
-
-  assert.notEqual(target, undefined, "expected AMI rental companies guide to stay in the smoke target list");
-
-  assert.doesNotThrow(() => {
-    smoke.validateTargetResponse(target, {
-      statusCode: 200,
-      location: null,
-      body: `
-        <main>
-          <p>Reviewed June 20, 2026 using public company pages, vacation-rental category pages, owner-service pages, and the Anna Maria Island Chamber vacation-rental directory.</p>
-          <p>It is who gives guests a clear all-in price, local support when something breaks, and a direct-booking option that does not bury the value under platform fees.</p>
-          <p>This guide is for two different decisions. Those are not the same job, and bad guides blur them together.</p>
-        </main>
-      `
-    });
-  });
-});
-
-test("live smoke rejects stale AMI rental companies proof copy", () => {
-  const smoke = loadSmokeModule();
-  const target = smoke.targets.find((entry) => entry.path === "/guides/best-vacation-rental-companies-ami/");
-
-  assert.throws(() => {
-    smoke.validateTargetResponse(target, {
-      statusCode: 200,
-      location: null,
-      body: `
-        <main>
-          <p>March 2026 walkthroughs of public booking flows, cancellation language, and how quickly each company surfaces the real total.</p>
-        </main>
-      `
-    });
-  }, /missing current live marker/);
-});
-
 test("live smoke locks the refreshed SRQ airport guide markers", () => {
   const smoke = loadSmokeModule();
   const target = smoke.targets.find((entry) => entry.path === "/guides/srq-airport-to-anna-maria-island/");
@@ -420,8 +456,9 @@ test("live smoke rejects stale SRQ airport freshness copy", () => {
 });
 
 test("homepage smoke validates the rendered home journey and rejects missing trip controls", () => {
-  const fs=require("fs");const smoke=loadSmokeModule();const target=smoke.targets.find(entry=>entry.path==="/");
+  const smoke=loadSmokeModule();const target=smoke.targets.find(entry=>entry.path==="/");
   const body=fs.readFileSync(path.join(projectRoot,"_site/index.html"),"utf8");
   assert.doesNotThrow(()=>smoke.validateTargetResponse(target,{statusCode:200,body}));
   assert.throws(()=>smoke.validateTargetResponse(target,{statusCode:200,body:body.replace(/data-guest-trip-form/g,"removed-control")}));
+  assert.throws(()=>smoke.validateTargetResponse(target,{statusCode:200,body:body.replace(/g-header-owners/g,"g-header-x")}), /g-header-owners/);
 });

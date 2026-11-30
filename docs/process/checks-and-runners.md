@@ -1,8 +1,8 @@
 # Checks And Runners
 
 Read this when a PR check is red, a self-hosted job is queued, or a visual
-baseline needs refreshing. Moved from `AGENTS.md` on 2026-10-24; the required
-checks and test gates stay in `AGENTS.md` -> Testing.
+baseline needs refreshing. Moved from `AGENTS.md` on 2026-10-24; the test
+gates stay in `AGENTS.md` -> Testing; the required checks are listed below.
 
 Which local command proves what, and which CI job repeats it. Run the local
 column before pushing; read the CI column when a PR check is red.
@@ -11,7 +11,7 @@ column before pushing; read the CI column when a PR check is red.
 | --- | --- | --- |
 | `npm run build` | Eleventy build under the worktree lock plus availability-output validation | inside `release-safety`, `performance-budget`, `preview-surface` |
 | `npm test` (`test:unit`) | `node --test` over `scripts/enforcement`, `scripts/recovery`, `scripts/evals` and `scripts/perf` tests, after a fresh build | inside `release-safety` via `verify:release` |
-| `node --test scripts/enforcement/<name>.test.js` | one gate from the Repo Truth table, without rebuilding | same |
+| `node --test scripts/enforcement/<name>.test.js` | one gate from the `docs/status/current-state.md` -> Code map table, without rebuilding | same |
 | `npm run lint:content` | `content-voice.test.js` and sourced-claim enforcement against the fresh build | inside `release-safety` via `verify:release` |
 | `npm run verify:release` | build, full suite and release checks under one lock | `release-safety` |
 | `npm run audit:deps` | `npm audit` at moderate on production dependencies | `release-safety` |
@@ -20,7 +20,7 @@ column before pushing; read the CI column when a PR check is red.
 | `npm run test:visual` | Playwright screenshot diffs against `tests/visual/__screenshots__/` plus the axe spec | `visual-regression` |
 | `npm run perf:budget` / `npm run perf:ratchet` | Lighthouse budgets in `lighthouserc.js` and the byte-size ratchet | `performance-budget` |
 | `npm run verify:preview-surface -- <url>` | homepage, property and booking-handoff assertions against a served `_site` | `preview-surface` |
-| post-deploy smoke trio in `AGENTS.md` -> Deploy | the live production site | `live-smoke` |
+| post-deploy smoke trio in `docs/process/post-merge-runtime-proof-checklist.md` | the live production site | `live-smoke` |
 
 The visual runner holds the existing `repo-build` lock through its build,
 browser run and server shutdown. A competing build or safe-commit proof in
@@ -32,6 +32,9 @@ and then `npm run perf:ratchet` against the fresh reports from that same source.
 `verify:release` does not include these performance checks. Inspect byte growth;
 use `perf:ratchet:update -- --allow-raise "<reason>"` only for an intentional,
 measured increase. The existing commands and required CI check own this proof.
+Lighthouse collects the performance category on all eight configured routes,
+with three samples per route. The visual and dependency lanes own the separate
+axe accessibility checks.
 
 Dependency-manifest and release-workflow changes also install locked Chromium and run the complete existing accessibility spec inside `release-safety`. A failed browser result fails that required job; optional or cancelled visual results do not substitute for it. The dependency comparison fails when its Git range cannot be read.
 
@@ -42,8 +45,14 @@ reduced median full-suite time from 934.9s to 470.4s (49.7%) with identical
 tolerances stayed fixed. Local defaults remain one worker; use `--workers=2`
 to reproduce the measured concurrency. CI uploads the native JSON results as
 `visual-results` for seven days on success or failure, alongside the existing
-failure reports. Full Git history remains unchanged: the blobless checkout
-trial did not establish a repeatable benefit.
+failure reports. The visual workflow retains its existing checkout because its
+blobless trial did not establish a repeatable benefit.
+
+The hosted release and performance jobs keep full commit history for range
+checks and page dates. They defer historical file contents during checkout and
+fetch the versions Eleventy needs for per-page dates in one batch before a
+build. Documentation-only performance runs use the commit comparison without
+that extra fetch.
 
 GitHub rulesets on `main` require exactly three status checks: `build`,
 `release-safety` and `performance-budget`. Every other job is informational
@@ -74,7 +83,19 @@ that the check failed; it does not fall back to GitHub-hosted compute.
   asking Sawyer when the screenshot change is intended; use only your own PR
   branch and report the run ID and the pushed commit. Never use it to clear a
   diff you did not intend; that is a regression to fix.
-- The post-deploy smoke trio (`AGENTS.md` -> Deploy) also runs daily via `.github/workflows/live-smoke.yml`
+- `visual-regression` is not a required check, so content PRs can merge with
+  stale baselines. On 2026-11-23 it failed on every PR for that reason (42
+  routes, reproduced locally on the runner Mac). Before refreshing, run
+  `npm run test:visual` on `main`; if the failing routes match merged intended
+  changes, refresh them in one PR. A failure that is not a screenshot diff is a
+  stale test, not a baseline: fix the test.
+- Each `npm run test:visual` (and the CI job summary) ends with "Visual
+  failures: new vs inherited", which compares the run with
+  `tests/visual/known-failures.json`, the failures `main` already had. Only
+  "New" ones can come from your PR. The exit code is unchanged. A PR that
+  refreshes baselines or fixes a listed test removes those entries in the same
+  PR; the summary lists known failures that now pass.
+- The post-deploy smoke trio (`docs/process/post-merge-runtime-proof-checklist.md`) also runs daily via `.github/workflows/live-smoke.yml`
   (dispatchable manually); a red scheduled run means production drift or stale
   smoke assertions, not necessarily an outage. A scheduled run that does not
   pass opens a `Daily live smoke failed` issue, or comments on the open one.

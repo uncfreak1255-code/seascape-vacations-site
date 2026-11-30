@@ -1,12 +1,32 @@
 #!/usr/bin/env node
 
 const path = require("node:path");
-const { spawn } = require("node:child_process");
+const { spawn, spawnSync } = require("node:child_process");
 const { closeServer, startStaticServer } = require("./serve-static");
 const { withWorktreeLock } = require("./worktree-lock");
+const { writeVisualSummary } = require("./visual-failure-summary");
 
 const projectRoot = path.resolve(__dirname, "..", "..");
 const playwrightCli = require.resolve("@playwright/test/cli");
+
+// Baseline updates add files here on purpose; any other new untracked file
+// would block verify:release, which refuses to run with untracked files.
+const EXPECTED_NEW_PATHS = ["tests/visual/__screenshots__/"];
+
+function untrackedPaths(cwd) {
+  const result = spawnSync("git", ["ls-files", "--others", "--exclude-standard", "-z"], {
+    cwd,
+    encoding: "utf8",
+  });
+  return result.status === 0 ? new Set(result.stdout.split("\0").filter(Boolean)) : null;
+}
+
+function strayWrites(before, after) {
+  if (!before || !after) return [];
+  return [...after].filter(
+    (file) => !before.has(file) && !EXPECTED_NEW_PATHS.some((dir) => file.startsWith(dir))
+  );
+}
 
 function spawnChild(command, args, options) {
   return spawn(command, args, {
@@ -97,10 +117,26 @@ async function main() {
           });
           if (interruptedExitCode !== undefined) return interruptedExitCode;
 
+          const untrackedBefore = untrackedPaths(projectRoot);
+          const playwrightStartedMs = Date.now();
           const result = await runPlaywright(started.url, process.argv.slice(2), (child) => {
             activeChild = child;
           });
-          return interruptedExitCode ?? (result.signal ? 1 : result.code);
+          const stray = strayWrites(untrackedBefore, untrackedPaths(projectRoot));
+          if (stray.length > 0) {
+            console.error(
+              `Visual tests left ${stray.length} untracked file(s) outside gitignored paths; ` +
+                "write test output with testInfo.outputPath() instead:\n" +
+                stray.slice(0, 10).map((file) => `  ${file}`).join("\n")
+            );
+          }
+          try {
+            writeVisualSummary(projectRoot, playwrightStartedMs);
+          } catch (error) {
+            console.error(`visual failure summary skipped: ${error.message}`);
+          }
+          const exitCode = result.signal ? 1 : result.code;
+          return interruptedExitCode ?? (exitCode === 0 && stray.length > 0 ? 1 : exitCode);
         } finally {
           if (started) await closeServer(started.server);
         }

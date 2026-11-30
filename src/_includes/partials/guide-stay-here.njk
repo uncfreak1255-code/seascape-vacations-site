@@ -1,8 +1,68 @@
 {#- Mid-article "stay here" box for travel guides. Set `stayHereGuide` (a key in
     src/_data/guideStayHere.json) before including. Home facts (name, specs,
     photo) come from the `properties` data; only the heading and fit line are
-    authored per guide. -#}
+    authored per guide. Entries with `homes[]` render a v4 white-canvas grid;
+    single-home entries keep their existing layout untouched. -#}
 {%- set stayHereCfg = guideStayHere[stayHereGuide] -%}
+{%- if stayHereCfg and stayHereCfg.homes and stayHereCfg.homes.length -%}
+{%- set stayHereSlugs = [] -%}
+<style>
+  aside.guide-stay-here--pair{display:block;margin:32px 0;padding:28px;background:#FFFFFF;border:1px solid #E6E6E6;border-radius:12px;color:#1E2324;font-family:Inter,system-ui,-apple-system,sans-serif}
+  aside.guide-stay-here--pair .guide-stay-here__header{margin:0 0 22px;padding-bottom:14px;border-bottom:1px solid #E6E6E6}
+  aside.guide-stay-here--pair .guide-stay-here__eyebrow{margin:0;font-family:Inter,system-ui,-apple-system,sans-serif;font-size:14px;font-weight:600;line-height:1.4;letter-spacing:0;text-transform:none;color:#6B7072}
+  aside.guide-stay-here--pair .guide-stay-here__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+  aside.guide-stay-here--pair .guide-stay-here__card{display:flex;flex-direction:column;min-width:0;background:#FFFFFF}
+  aside.guide-stay-here--pair .guide-stay-here__media{aspect-ratio:3/2;min-height:0;background:#F7F7F7;border-radius:12px;overflow:hidden}
+  aside.guide-stay-here--pair .guide-stay-here__media img{display:block;width:100%;height:100%;min-height:0;object-fit:cover}
+  aside.guide-stay-here--pair .guide-stay-here__body{display:flex;flex-direction:column;flex:1 1 auto;padding:16px 0 0}
+  aside.guide-stay-here--pair .guide-stay-here__card-title{margin:0 0 4px;font-family:Inter,system-ui,-apple-system,sans-serif;font-size:20px;font-weight:600;font-style:normal;line-height:1.25;letter-spacing:-0.02em;color:#1E2324}
+  aside.guide-stay-here--pair .guide-stay-here__specs{margin:0 0 12px;font-size:14px;font-weight:500;line-height:1.45;color:#6B7072}
+  aside.guide-stay-here--pair .guide-stay-here__fit{margin:0 0 20px;font-size:15px;font-weight:400;line-height:1.58;color:#1E2324}
+  aside.guide-stay-here--pair .guide-stay-here__actions{margin-top:auto;display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+  aside.guide-stay-here--pair .guide-stay-here__btn{display:inline-flex;align-items:center;justify-content:center;width:100%;min-height:48px;padding:13px 20px;border-radius:8px;background:#173D42;color:#FFFFFF !important;font-family:Inter,system-ui,-apple-system,sans-serif;font-size:15px;font-weight:600;line-height:1.3;text-align:center;text-decoration:none !important;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;transition:background-color 150ms ease,transform 120ms cubic-bezier(.23,1,.32,1)}
+  aside.guide-stay-here--pair .guide-stay-here__footer{margin-top:24px;padding-top:16px;border-top:1px solid #E6E6E6;display:flex;align-items:center}
+  aside.guide-stay-here--pair .guide-stay-here__link{display:inline-flex;align-items:center;min-height:44px;color:#173D42 !important;font-family:Inter,system-ui,-apple-system,sans-serif;font-size:14px;font-weight:600;line-height:1.4;text-decoration:underline;text-underline-offset:4px;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:color 150ms ease}
+  aside.guide-stay-here--pair .guide-stay-here__btn:focus-visible,aside.guide-stay-here--pair .guide-stay-here__link:focus-visible{outline:2px solid #173D42;outline-offset:3px}
+  @media(hover:hover) and (pointer:fine){aside.guide-stay-here--pair .guide-stay-here__btn:hover{background:#0F2E32}aside.guide-stay-here--pair .guide-stay-here__link:hover{color:#0F2E32 !important}}
+  @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){aside.guide-stay-here--pair .guide-stay-here__media img{transition:transform 200ms cubic-bezier(.23,1,.32,1)}aside.guide-stay-here--pair .guide-stay-here__card:hover .guide-stay-here__media img{transform:scale(1.02)}}
+  @media(prefers-reduced-motion:no-preference){aside.guide-stay-here--pair .guide-stay-here__btn:active:not(:focus-visible){transform:scale(0.97)}}
+  @media(prefers-reduced-motion:reduce){aside.guide-stay-here--pair .guide-stay-here__btn,aside.guide-stay-here--pair .guide-stay-here__link,aside.guide-stay-here--pair .guide-stay-here__media img{transition:none;transform:none}}
+  @media(max-width:760px){aside.guide-stay-here--pair{padding:20px}aside.guide-stay-here--pair .guide-stay-here__grid{grid-template-columns:1fr;gap:0}aside.guide-stay-here--pair .guide-stay-here__card+.guide-stay-here__card{margin-top:24px;padding-top:24px;border-top:1px solid #E6E6E6}}
+</style>
+<aside class="guide-stay-here guide-stay-here--pair" data-guide-stay-here="{% for item in stayHereCfg.homes %}{{ item.home }}{% if not loop.last %},{% endif %}{% endfor %}" aria-labelledby="stay-here-title-{{ stayHereGuide }}">
+  <div class="guide-stay-here__header">
+    <p class="guide-stay-here__eyebrow" id="stay-here-title-{{ stayHereGuide }}">{{ stayHereCfg.eyebrow or "Where to stay" }}</p>
+  </div>
+  <div class="guide-stay-here__grid">
+    {%- for itemCfg in stayHereCfg.homes -%}
+    {%- set itemHome = null -%}
+    {%- for p in properties -%}{%- if p.slug == itemCfg.home -%}{%- set itemHome = p -%}{%- endif -%}{%- endfor -%}
+    {%- if itemHome -%}
+    {%- set itemPhoto = itemHome.photography.photos[0] if (itemHome.photography and itemHome.photography.photos and itemHome.photography.photos.length) else null -%}
+    {%- if itemCfg.photo and itemHome.photography -%}
+    {%- for photo in itemHome.photography.photos -%}{%- if photo.src == itemCfg.photo -%}{%- set itemPhoto = photo -%}{%- endif -%}{%- endfor -%}
+    {%- endif %}
+    <article class="guide-stay-here__card" data-guide-stay-here-card="{{ itemHome.slug }}">
+      {%- if itemPhoto %}
+      <div class="guide-stay-here__media"><img src="{{ itemPhoto.src }}" alt="{{ itemPhoto.alt }}" width="{{ itemPhoto.width }}" height="{{ itemPhoto.height }}" loading="lazy" decoding="async"></div>
+      {%- endif %}
+      <div class="guide-stay-here__body">
+        <h3 class="guide-stay-here__card-title">{{ itemCfg.heading }}</h3>
+        <p class="guide-stay-here__specs">{{ itemHome.city }} · {{ itemHome.specs }}</p>
+        <p class="guide-stay-here__fit">{{ itemCfg.fit }}</p>
+        <div class="guide-stay-here__actions">
+          <a class="guide-stay-here__btn" href="/properties/{{ itemHome.slug }}/#check-availability" data-track-event="guide_property_check_dates_click" data-guide-slug="{{ stayHereGuide }}" data-property-slug="{{ itemHome.slug }}" data-placement="guide_stay_here" data-track-label="Check dates at {{ itemHome.name }}">Check dates at {{ itemHome.name }}</a>
+        </div>
+      </div>
+    </article>
+    {%- endif -%}
+    {%- endfor %}
+  </div>
+  <div class="guide-stay-here__footer">
+    <a class="guide-stay-here__link" href="/properties/" data-track-event="guide_stay_click" data-guide-slug="{{ stayHereGuide }}" data-placement="guide_stay_here" data-track-label="Compare all Seascape homes">Compare all Seascape homes</a>
+  </div>
+</aside>
+{%- else -%}
 {%- set stayHereHome = null -%}
 {%- if stayHereCfg -%}
 {%- for p in properties -%}{%- if p.slug == stayHereCfg.home -%}
@@ -45,4 +105,5 @@
     </div>
   </div>
 </aside>
+{%- endif %}
 {%- endif %}

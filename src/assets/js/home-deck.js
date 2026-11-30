@@ -15,7 +15,7 @@
   var reduce = matchMedia('(prefers-reduced-motion:reduce)');
   var namesGroup = root.querySelector('[data-deck-names]');
   var active = cards[0], open = false, wasPhone = phone.matches;
-  function showingList() { return phone.matches || open; }
+  function showingList() { return true; }
   function visible() { return cards.filter(function (c) { return !c.classList.contains('ts-filtered'); }); }
   function height() {
     stage.style.height = !showingList() && active ? Math.max(512, active.offsetHeight + 36) + 'px' : '';

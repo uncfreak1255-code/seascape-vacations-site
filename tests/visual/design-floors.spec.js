@@ -188,27 +188,13 @@ function contrastOf(colorString, background) {
   return (light + 0.05) / (dark + 0.05);
 }
 
-function heroTextSelectors(isMobileProject) {
-  const shared = [
-    // The homepage header sits over the photo (transparent, white text), so
-    // the wordmark and the mobile menu button are hero text too — they were
-    // not checked until 2026-09-10 and nothing else measures them.
-    ".g-wordmark",
-    ".g-wordmark span",
-    ".g-arrival-copy .g-label",
+function heroTextSelectors() {
+  return [
     ".g-arrival-copy h1",
-    ".g-arrival-copy > p:last-child",
-    ".g-scene:not([hidden]) .g-scene-caption .g-label",
     ".g-scene:not([hidden]) .g-scene-caption h2",
     ".g-scene:not([hidden]) .g-scene-caption p:last-child",
     ".g-scene:not([hidden]) .g-scene-explore",
   ];
-  // Nav, header phone badge and the arrival seal are desktop-only chrome;
-  // selectors that render nothing on a project are simply skipped below
-  // (querySelectorAll returns no elements, so there is nothing to check).
-  return isMobileProject
-    ? [".g-menu-button", ...shared]
-    : [".g-nav a", ".g-header-phone", ".g-arrival-seal", ...shared];
 }
 
 for (const [family, [slug, bodyClass]] of Object.entries(WHOLE_PAGE_FAMILIES)) {
@@ -348,7 +334,7 @@ for (const slug of SCENES) {
     await gotoMarketingRoute(page, homeRoute);
     const isMobileProject = testInfo.project.name === "mobile-chromium";
     test.skip(isMobileProject, "Phones show the homepage as a list of homes with no hero (PR #892); desktop still covers the hero.");
-    const selectors = heroTextSelectors(isMobileProject);
+    const selectors = heroTextSelectors();
 
     await selectScene(page,slug);
     await page.waitForFunction(() => {

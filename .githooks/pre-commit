@@ -8,7 +8,18 @@ cd "$repo_root"
 node scripts/enforcement/pre-commit.js
 node scripts/enforcement/check-staged-file-size.js
 
-# keel proof-gate (fail-open: no-op when keel-core or .keel/verify is absent)
-KEEL_CORE="/Users/sawbeck/.keel/bin/keel-core.sh"
-[ -f "$KEEL_CORE" ] && { . "$KEEL_CORE"; keel_run_proof || exit $?; }
+# Proof command: .keel/verify holds one shell command. The file keeps its old
+# name (proof-gate.js reads it too); the keel tool itself is retired.
+# Quiet on success; on failure, show the end of the output and keep the exit code.
+proof_file=".keel/verify"
+if [ -f "$proof_file" ] && grep -q '[^[:space:]]' "$proof_file"; then
+  proof="$(cat "$proof_file")"
+  rc=0
+  out="$(bash -c "$proof" 2>&1)" || rc=$?
+  if [ "$rc" -ne 0 ]; then
+    echo "pre-commit: proof command failed (exit $rc): $proof" >&2
+    printf '%s\n' "$out" | tail -n 30 | sed 's/^/  | /' >&2
+    exit "$rc"
+  fi
+fi
 exit 0

@@ -11,11 +11,17 @@
   select(buttons.find(button => button.getAttribute('aria-pressed') === 'true') || buttons[0]);
   choices.hidden = false;
 
-  const dates = document.querySelector('.guide-stay-here .guide-stay-here__btn');
+  const stayBtns = [...document.querySelectorAll('.guide-stay-here .guide-stay-here__btn')];
   const bar = document.querySelector('#sticky-book-bar');
-  if (dates && bar && 'IntersectionObserver' in window) {
-    new IntersectionObserver(([entry]) => {
-      bar.hidden = entry.isIntersecting && entry.intersectionRatio >= 0.75;
-    }, {threshold:[0, 0.75, 1]}).observe(dates);
+  if (stayBtns.length && bar && 'IntersectionObserver' in window) {
+    const visibleBtns = new Set();
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting && entry.intersectionRatio >= 0.75) visibleBtns.add(entry.target);
+        else visibleBtns.delete(entry.target);
+      }
+      bar.hidden = visibleBtns.size > 0;
+    }, {threshold:[0, 0.75, 1]});
+    for (const btn of stayBtns) observer.observe(btn);
   }
 })();

@@ -86,7 +86,7 @@ test("winner guide metadata and conversion markers stay decision-forward", () =>
   assert.equal(amiContract.head.title, "Anna Maria Island vs Siesta Key: Where to Stay");
   assert.equal(
     amiContract.head.description,
-    "Compare AMI, Bradenton near AMI beaches, and Siesta Key area stays after choosing between quieter beach days and famous quartz sand."
+    "Anna Maria Island or Siesta Key? Compare quieter Old Florida beaches with Siesta's famous quartz sand, plus Bradenton homes near AMI."
   );
   assert.equal(amiContract.head.ogTitle, amiContract.head.title);
   assert.equal(amiContract.head.ogDescription, amiContract.head.description);
@@ -208,10 +208,11 @@ test("priority owner money-page metadata stays non-empty and query-aligned", () 
   assert.equal(feePage.title, "Florida Vacation Rental Management Fees: What Owners Keep");
   assert.equal(
     feePage.description,
-    "See Florida vacation rental management fees, marketplace booking costs, and when a lower percentage still leaves owners with less income."
+    "Seascape charges a share of your home's net rent, with a lower rate for homes that earn more. We quote each owner after looking at the home."
   );
-  assert.match(feePage.description, /marketplace booking costs/i);
-  assert.match(feePage.description, /less income/i);
+  assert.match(feePage.description, /share of your home's net rent/i);
+  assert.doesNotMatch(feePage.description, /monthly minimum|admin(?:istrative)? fee/i);
+  assert.equal(/\d+\s*%|\$\d|headline fee|Patrick/i.test(feePage.description), false);
 
   assert.match(licensingPage.title, /DBPR/i);
   assert.equal(licensingPage.title, "Florida Vacation Rental License Rules: DBPR + County Risk");

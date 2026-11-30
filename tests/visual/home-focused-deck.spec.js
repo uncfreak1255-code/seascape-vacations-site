@@ -1,30 +1,25 @@
 const { test, expect } = require('@playwright/test');
 const { registerStableNetwork } = require('./test-helpers');
 
-test('focused A wraps, supports immediate keyboard and restores the collection', async ({ page, isMobile }) => {
-  test.skip(isMobile, 'desktop deck controls');
+test('desktop homepage keeps the full home grid visible without flip-through controls', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'desktop grid');
   await registerStableNetwork(page);
   const errors = []; page.on('pageerror', e => errors.push(e.message));
   await page.goto('/?guests=6');
   const root = page.locator('[data-home-deck]');
   await expect(root).toHaveClass(/hd-ready/);
-  const next = root.getByRole('button', { name: 'Next home', exact: true });
-  await expect(root.locator('[data-deck-position]')).toHaveText('1 / 8');
-  await next.press('End');
-  await expect(root.locator('[data-deck-position]')).toHaveText('8 / 8');
-  await next.press('Enter');
-  await expect(root.locator('[data-deck-position]')).toHaveText('1 / 8');
-  await expect(next).toBeFocused();
-  for (let i = 0; i < 8; i++) {
-    await next.press('ArrowRight');
-    await expect(root.locator('.g-postcard[data-active="true"] [data-deck-explore]')).toBeVisible();
-  }
-  await root.getByRole('button', { name: 'See all homes', exact: true }).click();
   await expect(root).toHaveClass(/hd-open/);
-  await expect(root.locator('.g-postcard[aria-hidden="false"]')).toHaveCount(8);
-  await expect(root.getByRole('button', { name: 'Back to focused deck' })).toBeFocused();
-  await root.getByRole('button', { name: 'Back to focused deck' }).click();
-  await expect(root.getByRole('button', { name: 'See all homes', exact: true })).toBeFocused();
+  await expect(root.getByRole('button', { name: 'Next home', exact: true })).toBeHidden();
+  await expect(root.getByRole('button', { name: 'See all homes', exact: true })).toBeHidden();
+  await expect(root.getByRole('button', { name: 'Back to focused deck' })).toBeHidden();
+  const cards = root.locator('.g-postcard[aria-hidden="false"]');
+  await expect(cards).toHaveCount(8);
+  const first = await cards.nth(0).boundingBox();
+  const second = await cards.nth(1).boundingBox();
+  const fifth = await cards.nth(4).boundingBox();
+  expect(second.y).toBeCloseTo(first.y, 0);
+  expect(second.x).toBeGreaterThan(first.x + first.width - 8);
+  expect(fifth.y).toBeGreaterThan(first.y + first.height - 8);
   expect(errors).toEqual([]);
 });
 
@@ -69,33 +64,32 @@ test('deck survives narrow resize, broken photos and rapid selection without pag
   const root = page.locator('[data-home-deck]');
   for (const width of [375, 390, 700, 701, 768, 1051, 1440]) {
     await page.setViewportSize({ width, height: 900 });
-    const next = root.getByRole('button', { name: 'Next home', exact: true });
-    if (width <= 700) {
-      await expect(next).toBeHidden();
-      await expect(root.locator('.g-postcard[aria-hidden="false"]')).toHaveCount(8);
-    } else {
-      await next.press('End');
-      await next.press('Home');
-      await expect(root.locator('[data-deck-position]')).toHaveText('1 / 8');
-      await expect(root.locator('.g-postcard[data-active="true"] [data-deck-explore]')).toBeVisible();
-    }
+    await expect(root.getByRole('button', { name: 'Next home', exact: true })).toBeHidden();
+    await expect(root.locator('.g-postcard[aria-hidden="false"]')).toHaveCount(8);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   }
 });
 
-test('keyboard selection from the active home never strands focus on hidden content', async ({ page, isMobile }) => {
-  test.skip(isMobile, 'desktop deck controls');
+test('keyboard focus on a listing card never hides the rest of the grid', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'desktop grid');
   await registerStableNetwork(page); await page.goto('/');
   const root = page.locator('[data-home-deck]');
-  await root.locator('.g-postcard[data-active="true"] [data-deck-explore]').press('ArrowRight');
-  await expect(root.locator('.g-postcard[data-active="true"] [data-deck-explore]')).toBeFocused();
-  await expect(root.locator('[data-deck-position]')).toHaveText('2 / 8');
+  const cards = root.locator('.g-postcard[aria-hidden="false"]');
+  await expect(cards).toHaveCount(8);
+  const link = cards.nth(1).locator('a').first();
+  await link.focus();
+  await expect(link).toBeFocused();
+  await expect(cards).toHaveCount(8);
 });
 
-test('home card keeps its CTA arrow aligned', async ({ page }) => {
+test('home card keeps its CTA arrow aligned', async ({ page, isMobile }) => {
   await registerStableNetwork(page); await page.goto('/');
   const root = page.locator('[data-home-deck]');
   const link = root.locator('.g-postcard[data-active="true"] [data-deck-explore]');
+  if (!isMobile) {
+    await expect(link).toBeHidden();
+    return;
+  }
   await expect(link).toHaveCSS('display', 'flex');
   const box = await link.boundingBox();
   const arrow = await link.locator(':scope > span').boundingBox();

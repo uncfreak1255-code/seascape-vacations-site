@@ -115,6 +115,7 @@ test("guide lineage survives guide, stay, property, and explicit booking-engine 
     const guideUrl = new URL(guideLink.href);
     const clickId = guideUrl.searchParams.get("sv_guide_click_id");
     assert.match(clickId, /^svg_/);
+    assert.equal(window.dataLayer[0].payload.guide_direct_click_id, clickId);
     assert.equal(guideUrl.searchParams.get("utm_source"), "google");
 
     setLocation(window, guideUrl.toString());
@@ -182,8 +183,41 @@ test("same-page catalog links do not create false booking handoffs", () => {
   });
 });
 
-test("direct guide-to-property links start guide lineage", () => {
+test("direct guide checkout to the booking engine starts lineage", () => {
+  withTrackingRuntime(({ click, window }) => {
+    setLocation(window, "https://seascape-vacations.com/guides/booking-direct-vacation-rentals/");
+    const checkout = trackedLink(
+      "guide_book_direct_click",
+      "https://book.seascape-vacations.com/listings/487798"
+    );
+    checkout.dataset.guideSlug = "booking-direct-vacation-rentals";
+    checkout.dataset.pageSlug = "bradenton-pool-home";
+    checkout.dataset.placement = "guide_home_checkout";
+
+    click(checkout);
+
+    const bookingUrl = new URL(checkout.href);
+    const clickId = bookingUrl.searchParams.get("sv_guide_click_id");
+    assert.match(clickId, /^svg_/);
+    assert.deepEqual(
+      window.dataLayer.map((entry) => entry.event),
+      ["guide_book_direct_click", "booking_engine_handoff"]
+    );
+    assert.equal(window.dataLayer[0].payload.guide_direct_click_id, clickId);
+    assert.equal(window.dataLayer[1].payload.guide_direct_click_id, clickId);
+  });
+});
+
+test("non-booking external links do not receive guide lineage", () => {
   withTrackingRuntime(({ click }) => {
+    const offsite = trackedLink("guide_book_direct_click", "https://www.airbnb.com/rooms/1");
+    click(offsite);
+    assert.equal(new URL(offsite.href).searchParams.get("sv_guide_click_id"), null);
+  });
+});
+
+test("direct guide-to-property links start guide lineage", () => {
+  withTrackingRuntime(({ click, window }) => {
     const propertyLink = trackedLink(
       "guide_property_check_dates_click",
       "/properties/sarasota-luxe/#check-availability"
@@ -193,6 +227,14 @@ test("direct guide-to-property links start guide lineage", () => {
     const propertyUrl = new URL(propertyLink.href);
     assert.match(propertyUrl.searchParams.get("sv_guide_click_id"), /^svg_/);
     assert.equal(propertyUrl.hash, "#check-availability");
+    const clickId = propertyUrl.searchParams.get("sv_guide_click_id");
+    assert.equal(window.dataLayer[0].payload.guide_direct_click_id, clickId);
+    setLocation(window, propertyUrl.toString());
+    const bookingLink = trackedLink("property_booking_page_click", "https://book.seascape-vacations.com/listings/135881");
+    click(bookingLink);
+    const handoff = window.dataLayer.find((entry) => entry.event === "property_booking_page_click");
+    assert.equal(handoff.payload.guide_direct_click_id, clickId);
+    assert.equal(new URL(bookingLink.href).searchParams.get("sv_guide_click_id"), clickId);
   });
 });
 

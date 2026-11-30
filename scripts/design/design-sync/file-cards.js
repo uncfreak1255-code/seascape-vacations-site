@@ -16,11 +16,23 @@
  *     --live  a folder holding the published project's components/<Name>/preview.html
  *             (read them back from the artifact first)
  *     --dest  where changed cards are written, as components/<Name>/preview.html
- *   Prints which cards changed, which were unchanged and which bundle cards are not filed.
+ *     --site  the built site (default _site) that holds the photos the cards show
+ *     --new   also file mapped cards the artifact does not have yet; each gets a header
+ *             built from its bundle @dsCard line (group, subtitle, viewport size).
+ *             Without it a missing live copy is an error, so a forgotten read-back
+ *             never looks like a new card.
+ *   The artifact's preview frame loads no image from another site, so photos the bundle
+ *   links on seascape-vacations.com/images/ are rewritten to ../../images/ and copied from
+ *   the built site to <dest>/images/, to be published beside the cards.
+ *   Prints which cards changed, which were created, which were unchanged and which
+ *   bundle cards are not filed.
  */
 
 const fs = require("fs");
 const path = require("path");
+const { LIVE } = require("./markup");
+
+const LIVE_IMAGES = `${LIVE}/images/`;
 
 // Bundle card file stem -> published component name.
 const CARD_MAP = Object.freeze({
@@ -39,6 +51,18 @@ const CARD_MAP = Object.freeze({
   "booking-panel": "BookingPanel",
   iconography: "Iconography",
   voice: "Voice",
+  // Catalog patterns no page uses yet (#1041 item 3), one component per viewport.
+  "island-locator": "IslandLocator",
+  "island-locator-phone": "IslandLocatorPhone",
+  "fact-strip": "FactStrip",
+  "fact-strip-phone": "FactStripPhone",
+  "fact-panel": "FactPanel",
+  "fact-panel-phone": "FactPanelPhone",
+  disclosure: "Disclosure",
+  "disclosure-phone": "DisclosurePhone",
+  "photo-lightbox": "PhotoLightbox",
+  "photo-lightbox-mid": "PhotoLightboxMid",
+  "photo-lightbox-phone": "PhotoLightboxPhone",
 });
 
 // Bundle cards with no published component (the published system keeps them under
@@ -69,7 +93,22 @@ function fileCard(bundleHtml, publishedHeader) {
   if (kept.length !== lines.length - 1) {
     throw new Error(`Bundle card must carry exactly one @dsCard line; found ${lines.length - kept.length}`);
   }
-  return [publishedHeader, ...kept].join("\n").replace(/(?<!\.\.\/)\.\.\/waterline\//g, "../../waterline/");
+  return [publishedHeader, ...kept]
+    .join("\n")
+    .replace(/(?<!\.\.\/)\.\.\/waterline\//g, "../../waterline/")
+    .split(LIVE_IMAGES)
+    .join("../../images/");
+}
+
+// Site-relative paths (images/...) of the photos a filed card shows.
+function cardImages(html) {
+  const found = new Set();
+  for (const m of html.matchAll(/\.\.\/\.\.\/(images\/[^"'\s),?#&]+)/g)) {
+    // A photo is copied from the built site; a ".." segment would reach outside it.
+    if (m[1].split("/").includes("..")) throw new Error(`Photo path leaves images/: ${m[1]}`);
+    found.add(m[1]);
+  }
+  return [...found].sort();
 }
 
 // The opening-synced stamp changes on every build; a card with no other change is not republished.
@@ -81,10 +120,28 @@ function differsOnlyBySyncStamp(a, b) {
   return a !== b && stripSyncStamp(a) === stripSyncStamp(b);
 }
 
+// A card the artifact does not have yet: build its published header from the bundle's
+// @dsCard line. The bundle's viewport ("WxH") becomes the artifact's width and height.
+function headerForNewCard(bundleHtml) {
+  const line = bundleHtml.split("\n").find((l) => /^<!--\s*@dsCard\b/.test(l));
+  if (!line) throw new Error("Bundle card has no @dsCard line");
+  const attr = (key) => {
+    const m = new RegExp(`\\b${key}="([^"]*)"`).exec(line);
+    return m ? m[1] : undefined;
+  };
+  const viewport = /^(\d+)x(\d+)$/.exec(attr("viewport") || "");
+  if (!viewport) throw new Error(`Bundle @dsCard line has no WxH viewport: ${line.slice(0, 120)}`);
+  const parts = [`group="${attr("group") || "Components"}"`, `height=${viewport[2]}`, `width=${viewport[1]}`];
+  const subtitle = attr("subtitle");
+  if (subtitle) parts.push(`subtitle="${subtitle}"`);
+  return `<!-- @dsCard ${parts.join(" ")} -->`;
+}
+
 // Pure planning step: what to write, given bundle and live contents.
 // bundle: { stem: html }, live: { componentPath: html }.
-function planFiling(bundle, live) {
-  const result = { changed: [], unchanged: [], notFiled: [] };
+// allowNew files a mapped card with no live copy as created instead of failing.
+function planFiling(bundle, live, { allowNew = false } = {}) {
+  const result = { changed: [], created: [], unchanged: [], notFiled: [] };
   for (const stem of Object.keys(bundle).sort()) {
     if (NOT_FILED.includes(stem)) {
       result.notFiled.push(stem);
@@ -96,7 +153,11 @@ function planFiling(bundle, live) {
     const target = publishedPath(stem);
     const current = live[target];
     if (current === undefined) {
-      throw new Error(`Live copy of ${target} is missing; read it back from the artifact first`);
+      if (!allowNew) {
+        throw new Error(`Live copy of ${target} is missing; read it back from the artifact first, or pass --new for a component the artifact does not have yet`);
+      }
+      result.created.push({ path: target, html: fileCard(bundle[stem], headerForNewCard(bundle[stem])) });
+      continue;
     }
     const filed = fileCard(bundle[stem], current.split("\n")[0]);
     if (filed === current || differsOnlyBySyncStamp(filed, current)) {
@@ -117,8 +178,9 @@ function main(argv) {
   const out = path.resolve(root, value("--out") || ".design-sync/out");
   const liveDir = value("--live");
   const dest = value("--dest");
+  const site = path.resolve(root, value("--site") || "_site");
   if (!liveDir || !dest) {
-    throw new Error("Usage: file-cards.js --live <dir> --dest <dir> [--out .design-sync/out]");
+    throw new Error("Usage: file-cards.js --live <dir> --dest <dir> [--out .design-sync/out] [--site _site] [--new]");
   }
   // A leftover card from an earlier run would be published as if it had changed.
   if (fs.existsSync(dest) && fs.readdirSync(dest).length > 0) {
@@ -135,13 +197,31 @@ function main(argv) {
     const file = path.join(liveDir, target);
     if (fs.existsSync(file)) live[target] = fs.readFileSync(file, "utf8");
   }
-  const plan = planFiling(bundle, live);
-  for (const { path: rel, html } of plan.changed) {
+  // The artifact always has published cards, so an empty --live is a wrong or missing
+  // read-back; with --new it would otherwise refile every card with a bundle header.
+  if (Object.keys(live).length === 0) {
+    throw new Error(`--live ${liveDir} holds no components/<Name>/preview.html; read the cards back from the artifact first`);
+  }
+  const plan = planFiling(bundle, live, { allowNew: argv.includes("--new") });
+  const written = [...plan.changed, ...plan.created];
+  const images = [...new Set(written.flatMap(({ html }) => cardImages(html)))].sort();
+  const missing = images.filter((rel) => !fs.existsSync(path.join(site, rel)));
+  if (missing.length > 0) {
+    throw new Error(`Photos missing from ${site} (run npm run build first): ${missing.join(", ")}`);
+  }
+  for (const { path: rel, html } of written) {
     const file = path.join(dest, rel);
     fs.mkdirSync(path.dirname(file), { recursive: true });
     fs.writeFileSync(file, html);
   }
+  for (const rel of images) {
+    fs.mkdirSync(path.dirname(path.join(dest, rel)), { recursive: true });
+    fs.copyFileSync(path.join(site, rel), path.join(dest, rel));
+  }
+  plan.images = images;
   console.log(`Changed (written to ${dest}): ${plan.changed.map((c) => c.path).join(", ") || "none"}`);
+  console.log(`Created (new components, written to ${dest}): ${plan.created.map((c) => c.path).join(", ") || "none"}`);
+  console.log(`Photos copied to ${path.join(dest, "images")}: ${images.length}`);
   console.log(`Unchanged: ${plan.unchanged.length}`);
   console.log(`Not filed (no published component): ${plan.notFiled.join(", ") || "none"}`);
   return plan;
@@ -156,4 +236,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { CARD_MAP, NOT_FILED, publishedPath, fileCard, differsOnlyBySyncStamp, planFiling, main };
+module.exports = { CARD_MAP, NOT_FILED, publishedPath, fileCard, cardImages, headerForNewCard, differsOnlyBySyncStamp, planFiling, main };

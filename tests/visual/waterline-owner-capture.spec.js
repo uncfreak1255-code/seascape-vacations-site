@@ -14,11 +14,21 @@ async function fillSignup(page) {
 
 test('owners have a navigation path and a homepage path to the existing review form', async ({ page, isMobile }) => {
   await visit(page);
+  const headerOwners = page.locator('.g-header-owners');
   if (isMobile) {
+    await expect(headerOwners).toBeVisible();
+    await expect(headerOwners).toHaveAttribute('href', '/property-management/');
+    const phone = await page.locator('.g-header-phone').boundingBox();
+    const owners = await headerOwners.boundingBox();
+    const menu = await page.getByRole('button', { name: 'Open menu', exact: true }).boundingBox();
+    expect(owners.x).toBeGreaterThan(phone.x + phone.width);
+    expect(menu.x).toBeGreaterThan(owners.x + owners.width - 1);
+    expect(owners.height).toBeGreaterThanOrEqual(44);
     await page.getByRole('button', { name: 'Open menu', exact: true }).click();
     await expect(page.locator('#guest-menu a[href="/property-management/"]')).toBeVisible();
     await expect(page.locator('#guest-menu a[href="/property-management/"]')).toHaveAttribute('data-track-event', 'owner_primary_cta_click');
   } else {
+    await expect(headerOwners).toBeHidden();
     await expect(page.locator('.g-nav a[href="/property-management/"]')).toBeVisible();
   }
   const owner = page.locator('.g-home-owners');
@@ -29,12 +39,54 @@ test('owners have a navigation path and a homepage path to the existing review f
   await expect(form).toBeVisible();
   await expect(form).toHaveAttribute('method', /post/i);
   await expect(form).toHaveAttribute('action', '/property-management/revenue-review-requested/');
-  for (const name of ['property_address', 'owner_statement', 'what_feels_off', 'name', 'email', 'phone']) {
+  for (const name of ['property_address', 'owner_statement', 'what_feels_off', 'name', 'email', 'phone', 'heard_about', 'heard_about_prompt']) {
     await expect(form.locator('[name="' + name + '"]')).toHaveCount(1);
   }
   // The existing first step is the listing field; retain the flow into the owner context step.
   await form.getByRole('button', { name: 'Get my review', exact: true }).click();
   await expect(form.locator('[name="what_feels_off"]')).toBeVisible();
+});
+
+test('phone signup follows the stacked homes, then the owner band, before reviews and guides (#1104)', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'phone order');
+  await visit(page);
+  const cards = page.locator('.g-postcard');
+  await expect(cards).toHaveCount(8);
+  const lastCard = await cards.last().boundingBox();
+  const compare = await page.locator('.g-collection-end').boundingBox();
+  const owners = await page.locator('.g-home-owners').boundingBox();
+  const reviews = await page.locator('.g-home-reviews').boundingBox();
+  const guides = await page.locator('.g-local').boundingBox();
+  const signup = await page.locator('.g-home-signup').boundingBox();
+  expect(compare.y).toBeGreaterThan(lastCard.y);
+  expect(signup.y).toBeGreaterThan(compare.y);
+  expect(owners.y).toBeGreaterThan(signup.y);
+  expect(reviews.y).toBeGreaterThan(owners.y);
+  expect(guides.y).toBeGreaterThan(owners.y);
+});
+
+test('owner hub keeps Revenue Review and does not duplicate Owners in the header', async ({ page, isMobile }) => {
+  await registerStableNetwork(page);
+  await page.goto('/property-management/', { waitUntil: 'networkidle' });
+  await expect(page.locator('.g-header-owners')).toHaveCount(0);
+  const headerCta = page.locator('.g-header-actions a.g-button');
+  if (isMobile) {
+    await expect(headerCta).toBeVisible();
+    await expect(headerCta).toContainText('Revenue Review');
+  }
+});
+
+test('phone catalog keeps Owners next to Menu without sideways overflow', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'phone header');
+  await registerStableNetwork(page);
+  await page.goto('/properties/', { waitUntil: 'networkidle' });
+  const headerOwners = page.locator('.g-header-owners');
+  await expect(headerOwners).toBeVisible();
+  await expect(page.locator('.g-header-actions a.g-button')).toBeHidden();
+  const menu = await page.getByRole('button', { name: 'Open menu', exact: true }).boundingBox();
+  const viewport = page.viewportSize();
+  expect(menu.x + menu.width).toBeLessThanOrEqual(viewport.width);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 
 test('owner intake requires and records submitter authority while keeping the statement upload optional', async ({ page }) => {
@@ -81,6 +133,9 @@ test('generated owner pages require the same submitter authority before the revi
   await expect(authority).toHaveAttribute('required', '');
   await expect(authority).toHaveAttribute('value', 'owner_or_authorized_representative');
   await expect(form.locator('[name="owner_statement"]')).not.toHaveAttribute('required', '');
+  await expect(form.locator('[name="heard_about"]')).toHaveCount(1);
+  await expect(form.locator('[name="heard_about_prompt"]')).toHaveCount(1);
+  await expect(form.locator('[name="heard_about"]')).not.toHaveAttribute('required', '');
 
   await form.locator('[name="name"]').fill('Test Owner');
   await form.locator('[name="email"]').fill('test-owner@example.com');
@@ -93,7 +148,7 @@ test('generated owner pages require the same submitter authority before the revi
   expect(await form.evaluate((el) => el.checkValidity())).toBe(true);
 });
 
-test('signup posts once, carries consent context, and reveals SAVE50 only after completion', async ({ page }) => {
+test('signup posts once, carries consent context, and reveals SAVE50 only after completion', async ({ page, isMobile }) => {
   await visit(page);
   expect(await page.locator('#email-signup').innerText()).not.toContain('SAVE50');
   const submitted = [];
@@ -112,7 +167,7 @@ test('signup posts once, carries consent context, and reveals SAVE50 only after 
   expect(await page.locator('#email-signup').innerText()).not.toContain('SAVE50');
   expect(submitted).toHaveLength(1);
   expect(await page.evaluate(() => (window.dataLayer || []).filter(entry => entry.event === 'email_capture_submit').length)).toBe(1);
-  expect(submitted[0]).toMatchObject({ name: 'Test Guest', email: 'waterline-test@example.com', formName: 'email_capture', pagePath: '/', pageSlug: 'home', placement: 'home_inline', deliveryChannel: 'email', consentBasis: 'guest_requested_email_followup' });
+  expect(submitted[0]).toMatchObject({ name: 'Test Guest', email: 'waterline-test@example.com', formName: 'email_capture', pagePath: '/', pageSlug: 'home', placement: isMobile ? 'home_inline_mobile' : 'home_inline', deliveryChannel: 'email', consentBasis: 'guest_requested_email_followup' });
   expect(submitted[0].submissionId).toBeTruthy();
   finish();
   const success = page.locator('#email-signup [data-email-capture-success]');

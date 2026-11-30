@@ -45,6 +45,11 @@ That includes:
   `components/<Name>/preview.html` files back and run
   `npm run design:sync:file -- --live <dir> --dest <dir>`: it converts the
   bundle cards to the published layout and writes only the cards that changed.
+  A card newly added to `CARD_MAP` in `file-cards.js` has no live copy yet; add
+  `--new` to file it as a new component, with its header taken from the bundle card.
+  The artifact's preview blocks images from other sites, so the script points
+  the cards' live-site photos at `images/` and copies those photos from the built
+  `_site` into `--dest`; run `npm run build` first and publish `images/` with the cards.
   Re-sync after any PR that touches `DESIGN.md`,
   a stylesheet listed in `scripts/design/design-sync/stylesheets.js`
   (including `trip-sheet.css`, which holds the phone rules, and
@@ -57,8 +62,10 @@ That includes:
   the Playwright proof.
 - The design launcher classifies the page or guide family and scans local Codex
   and Claude plugin-cache skill metadata for relevant donor capabilities.
-  `frontend-design`-style donors are preferred for distinctive interface
-  direction; `visualize`-style donors are preferred for maps, charts,
+  Interface direction starts from the component catalog and the Emil craft
+  skill, chosen by task (step 4 below); the launcher holds no built-in
+  preference for an outside interface skill and ranks each from its name and
+  description. `visualize`-style donors are preferred for maps, charts,
   comparisons, and interactive artifacts. The scan is read-only and never
   installs, copies, globally loads, or promotes a donor. Invoke a donor only
   when it is available in the current session, and rewrite useful output into
@@ -86,7 +93,16 @@ That includes:
    - responsive, accessibility, performance, and implementation risks
    Use `docs/process/seascape-design-studio.md` when the task needs a fuller
    reusable intake and output packet before implementation.
-4. For meaningful visual changes, run the repo-local
+4. Choose by task, as `docs/agents/rules/design.md` sets out: the reader's job
+   in each section picks the pattern from the catalog in
+   `docs/design/component-patterns.md`, and the packet says why. Name what
+   feels weak, and use relevant Emil guidance before rendering. Report the
+   actual skill and references read, not just those discovered. Show distinct
+   alternatives with one recommendation and desktop/mobile behavior; preserve
+   the existing specialist/critic gates.
+   Exploration is not selection or permission to migrate other pages.
+
+   For meaningful visual changes, run the repo-local
    `seascape-design-specialist` skill before implementation. It should run
    `seascape-design-critic` and return a reviewable direction set or approved
    implementation brief, not just verbal styling advice.

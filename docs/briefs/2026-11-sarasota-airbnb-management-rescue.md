@@ -2,7 +2,7 @@
 
 - lifecycle: active
 - task scope: rewrite the search snippet and reader copy of the existing owner page `/property-management/airbnb-management-services-sarasota/` (one `seoPages.owner` entry). No new URL, no layout, CSS, template, form, tracking or redirect change. Requested by Sawyer on 2026-11-10: "Set the best outcome and achieve it in this session", with the goal stated as more direct bookings and more owners under management, and up to $20 of paid OpenSEO lookups approved. Follow-on, same day: after seeing the page Sawyer said "God that is the old design legacy template", then approved moving the shared owner-lander template onto the Waterline owner design ("Yes push the design further though if needed"). That follow-on changes the template and one new stylesheet for every generated owner lander; it adds no claim and keeps the form, tracking and routes.
-- completion or successor: draft PR only. `docs/status/next-batch.md` (2026-11-09 read) allows evidence-backed fixes to existing pages as draft PRs while expansion is held; merge needs review of the final head and Sawyer's decision.
+- completion or successor: the Sarasota rewrite and later fact corrections are live. The weekly Site verdict run carries the #1121 follow-up under the current standing existing-page SEO authority.
 
 ## Content Gate Inputs
 
@@ -28,8 +28,15 @@
 - primary event: `owner_primary_cta_click` on this route
 - guardrail event: owner evaluation form submits on this route, plus average position for "airbnb management sarasota" in Search Console
 - entry criteria: Gate 0 filled (below); copy contains only claims approved in owner-offer section 7 or published third-party facts with their source; voice pass approved; `npm run verify:release` green
-- readback window: first 7 complete days after production publish for a safety read, then the 28-day settle window in `docs/status/page-ledger.json`
-- decision rule: at 7 days, revert with a plain revert commit if the page is deindexed or "airbnb management sarasota" falls 3 or more positions below 6.1. At 28 days, keep if the four queries together show at least 1 click or impressions hold within 30% with position no worse than 2 places lower; revert the title only if position fell 3 or more places while the sibling `/property-management/vacation-rental-management-sarasota/` held; otherwise record `insufficient evidence` and leave the copy, because the removed claims were excluded claims regardless of traffic.
+- readback window: for #1121, URL Inspection must show a canonical crawl after the production publish that included the latest Sarasota content change. Use the first 7 complete, finalized Pacific dates after that crawl and the saved Dec 1 OpenSEO results. Leave the verdict null for the next weekly run while either source is pending. Use 28 complete finalized days for a final effect read if the early signal is inconclusive, or after a supported change.
+- decision rule: investigate deindexing or a loss of 3 or more average positions on the lead query against the matching baseline. Check the daily rows, the same U.S. devices and the Sarasota management sibling before treating a weekly average as sustained harm. If the evidence identifies a snippet or citation gap, carry one supported repair through the existing Site SEO workflow and freeze its baseline. Preserve approved service-area and offer facts. If both sources are available and neither supports a repair, record the measured verdict and close #1121 with evidence.
+
+### Nov 30 follow-up baselines
+
+- Search Console: final web data for this exact canonical and the four query strings in Why This Batch. Use Nov 1–7 for the 7-day baseline and Oct 11–Nov 7 for the 28-day baseline. The seven-day rows were 13 impressions at position 4.8, 10 at 5.2, 5 at 6.0 and 7 at 12.0, in the same query order, with zero clicks on all four. Report query rows separately and leave unreported rows unknown. Use `owner_primary_cta_click` as supporting context. Attribute commercial outcomes only from verified Analytics receipts.
+- On Nov 22–28 the lead term averaged 35.6 on 13 U.S. impressions. Desktop and mobile both fell, but the drop was concentrated on Nov 22 and 25. The other three days with impressions averaged 5–6.5. Google last recorded crawling this URL on Nov 21, before the latest FAQ revision. This is a triage read for the earlier indexed version.
+- Local OpenSEO: use saved Dec 1 results and Nov 24 scheduled run `938ebf67-ff54-4cc2-99c5-ead830084f4f`. Compare the same unbranded owner prompt, engine and market combinations. Record answered coverage, mentions and owned citations separately. Read the sources behind a Sarasota-specific gap before using it to justify an edit. Use the existing local project and saved reads.
+
 
 ## Gate 0 Search And Attack Receipt
 
@@ -81,8 +88,16 @@ Evidence receipts (dated; raw JSON not committed): OpenSEO `get_serp_results`, U
 
 - src/property-management/property-management.njk: /property-management/, /property-management/vacation-rental-management-fees-florida/, /property-management/switch-vacation-rental-management-company/
 
+- src/property-management/revenue-review-requested.njk: /property-management/, /property-management/vacation-rental-management-fees-florida/
+
 ## Boundary Proof
 
 Must not break: the route, canonical, form fields and tracking on the page; the unchanged Superhost FAQ; FAQ markup parity; every other `seoPages` entry (the diff touches one entry). Must not appear: any claim owner-offer section 7 excludes. Check from a source other than the new copy: `OWNER_EXCLUDED_CLAIM_PATTERNS` in `scripts/enforcement/content-voice.test.js`, which encodes section 7. Observed failing against a wrong variant on 2026-11-10: with "hands-off management" added to this entry's intro, `node --test scripts/enforcement/content-voice.test.js` failed with `airbnb-management-services-sarasota: owner copy makes an excluded performance claim ("hands-off")`; with the shipped copy it passes.
 
 Voice and specificity pass (2026-11-10): an independent Voice Editor read the entry three times. Round one asked for eight changes (city-rule detail that read as legal advice, an implied overnight-coverage promise, "every" in the proof title, a guaranteed-sounding 48 hours, an earnings implication, tone in the intro); round two asked for two more (the 48-hour wording beside the form, a repeated sentence). All were applied except the Patrick pricing sentence, which is the wording already published on `/property-management/`. Round three returned `Approved`.
+
+## Waterline inquiry follow-up (#932)
+
+Sawyer approved four draft changes after the Waterline comparison. Keep the approved photo hero and the existing titles, descriptions, URLs, schema types and tracking. Shorten the Sarasota hero intro and strengthen the shared lander scrim. Name the actual managed home and city before the island-page headline when the photo shows a nearby market. Use monthly owner statements and the approved one-page review with the usual 48-hour timing. The lander form shows one listing-or-address field, with optional inputs clearly identified. The receipt remains the success state; the form name, field names and attribution stay stable. The historical rescue boundaries above describe the original copy PR.
+
+Changed source: `src/_data/seoPages.json`, `src/property-management/property-management.njk`, `src/property-management/revenue-review-requested.njk`, `src/_includes/partials/owner-evaluation-form.njk`, and `src/css/owner-lander.css`. The recorded Sarasota search baseline still governs readback. This follow-up uses the shared template to correct inquiry clarity and verified claims, without a new ranking experiment or a second search brief.

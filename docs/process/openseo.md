@@ -18,7 +18,7 @@ The committed allowlist contains the original saved-state reads:
 - `whoami`
 - `list_projects`
 - `list_saved_keywords`
-- `get_rank_tracker`
+- `get_rank_tracker`, `get_rank_history`, and `estimate_rank_tracker_cost`
 - `get_search_console_performance`
 - `inspect_urls`
 
@@ -89,6 +89,10 @@ source work; they may not use hosted OpenSEO or an alternate paid provider as
 a silent fallback. No public tunnel, Google reconnect or authentication change
 is part of this rollout. Regular cloud chat/Cowork connections are not local
 Code sessions and do not acquire this Mac's endpoint from these settings.
+
+For direct bookings, owner acquisition and outreach, use the existing
+[Growth Decision gate](seo-competitor-operating-loop.md#growth-decision-one-move-per-run)
+before any page edit.
 
 ## Local Authentication Boundary
 
@@ -253,9 +257,10 @@ current symlinks deliberately reuse the already-installed release.
 4. Treat the tracker result as triage, not the final decision. Record the
    observation time, query, current and prior position, and landing URL. Then
    use live SERP evidence and the owning analytics receipt required for the
-   proposed action. If the tracker is stale or lacks the target query, stop and
-   report the evidence gap. Do not open DataForSEO; a separately approved paid
-   run is required.
+   proposed action. If the tracker is stale or lacks the target query, fill the
+   gap with a paid OpenSEO lookup under the Cost Boundary below, or report it
+   when the Cost Boundary does not cover the lookup. The direct DataForSEO
+   connection still needs a specifically approved capability gap.
 5. Use `get_search_console_performance` and `inspect_urls` only as read-only
    confirmation for the exact site, query, page, country, device, and date
    window under review. Do not connect or reconnect Search Console, and do not

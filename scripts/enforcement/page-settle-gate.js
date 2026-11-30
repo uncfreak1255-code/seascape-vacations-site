@@ -3,10 +3,12 @@
 // trailer. Rankings take weeks to respond, so a second edit inside the window
 // makes the first one impossible to evaluate. The ledger is read at the range
 // base, so the PR that ships a change and adds its entry is not blocked.
+// Fact-fix liveChecks live in LIVE_CHECKS_PATH; this gate does not read them.
 const { spawnSync } = require("child_process");
 const { logRangeFor } = require("./assertion-removal-gate");
 
 const LEDGER_PATH = "docs/status/page-ledger.json";
+const LIVE_CHECKS_PATH = "docs/status/page-ledger-live-checks.json";
 const TRAILER_PATTERN = /^Settle-Override:\s*\S.*$/im;
 const DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -64,13 +66,21 @@ function settlingEntries(ledger, now) {
     .filter((entry) => now < entry.until);
 }
 
-function assertNoSettlingPageEdits({ range, cwd = process.cwd(), env = process.env, now = new Date() } = {}) {
+// ledgerRevs: extra revisions whose ledger holds also apply, such as the target
+// branch when range starts at an older merge base.
+function assertNoSettlingPageEdits({
+  range,
+  ledgerRevs = [],
+  cwd = process.cwd(),
+  env = process.env,
+  now = new Date()
+} = {}) {
   if (!range) {
     throw new Error("page settle gate requires a non-empty range");
   }
 
   const seen = new Set();
-  const settling = baseRevsFor(range, cwd, env)
+  const settling = [...new Set([...baseRevsFor(range, cwd, env), ...ledgerRevs])]
     .flatMap((rev) => settlingEntries(readLedgerAt(rev, cwd, env), now))
     .filter((entry) => {
       const key = `${entry.route}|${entry.shipped}`;
@@ -111,6 +121,7 @@ function assertNoSettlingPageEdits({ range, cwd = process.cwd(), env = process.e
 
 module.exports = {
   LEDGER_PATH,
+  LIVE_CHECKS_PATH,
   assertNoSettlingPageEdits,
   baseRevsFor,
   settlingEntries,

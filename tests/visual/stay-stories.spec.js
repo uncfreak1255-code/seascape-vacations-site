@@ -1,8 +1,6 @@
 const { test, expect } = require('@playwright/test');
 const path = require('node:path');
 const fs = require('node:fs');
-const proof = path.resolve(__dirname, '../../experiments/hyperframes/collection/proof');
-fs.mkdirSync(proof, { recursive: true });
 const stories = require('../../src/_data/stayStories.json');
 
 for (const [slug, story] of Object.entries(stories)) {
@@ -18,7 +16,7 @@ for (const [slug, story] of Object.entries(stories)) {
     await film.scrollIntoViewIfNeeded();
     await expect(film).toHaveAttribute('poster', `/assets/media/${story.mediaDir}/${mobile ? 'portrait' : 'cinema'}-poster.jpg`);
     await expect.poll(() => requests.some(url => url.endsWith('.mp4'))).toBe(true);
-    await page.screenshot({ path: path.join(proof, `${slug}-${testInfo.project.name}.png`) });
+    await page.screenshot({ path: testInfo.outputPath(`${slug}.png`) });
     await page.getByRole('button', { name: 'Play stay story', exact: true }).click();
     await expect.poll(() => film.evaluate(v => !v.paused && v.currentTime > 0)).toBe(true);
     await expect(film).toHaveAttribute('src', `/assets/media/${story.mediaDir}/stay-story-${mobile ? 'portrait-mobile' : 'cinema-web'}.mp4`);
