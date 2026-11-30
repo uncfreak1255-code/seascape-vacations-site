@@ -2,7 +2,7 @@
 
 - lifecycle: active
 - task scope: existing-page truth repair on `/guides/anna-maria-island-area-guide/` (hold-and-reread; not the SEO-batch slot). Rewrite the ranking snippet and H1 so they no longer call Seascape homes luxury beach homes on the island. Remove the unsourced stats strip. Add one in-text book-direct link. Align the `llms.txt` book-direct AMI stays blurb with the book-direct guide (no fee saving). No new pages.
-- completion or successor: not complete until this title/H1/stats repair merges.
+- completion or successor: the title/H1/stats repair merged in #1106. Record the live check and final measurement verdict in `docs/status/page-ledger.json`.
 
 ## Content Gate Inputs
 
@@ -15,11 +15,22 @@
 - CTA target: existing area-guide property cards and `/stays/vacation-rentals-near-anna-maria-island/`; no new CTA
 - anti-claims: no on-island inventory, beachfront, walkable-to-beach, luxury-as-a-standalone, fee %, fee range, fee minimum, or fixed saving; no replacement stats for the removed strip
 - hypothesis: a truthful nearby-pool-home snippet earns clicks from "anna maria island vacation rentals" without mismatch bounce; ranking or booking lift is unproven
-- primary event: Search Console clicks for "anna maria island vacation rentals" on this URL
-- guardrail event: average position for that query and `guide_book_direct_click` on this route
+- primary event: Search Console CTR for the canonical guide across all queries, reported with clicks and impressions
+- guardrail event: average Search Console position across all queries for this same page. Record `guide_book_direct_click` on the route as supporting context.
 - entry criteria: Gate 0 filled; content gate passed; `npm run lint:content` and `npm run verify:release` green
-- readback window: first 7 complete days after production publish, then the 28-day settle window in `docs/status/page-ledger.json`
-- decision rule: keep if the snippet no longer says luxury beach homes and page position does not worsen by more than 5 places from the frozen 9.7 (worse than 14.7) over 7 complete days; revert the title/H1 if CTR stays at 0 with impressions still flowing; never restore the unsourced stats strip; no booking lift is claimed
+- readback window: use the first 7 and 28 complete, finalized Search Console days after both the new title is live and URL Inspection confirms Google recrawled the published page. Use the Monday verdict check once the 28-day window is finalized.
+- decision rule: confirm the rendered title/H1 and sampled Google title are truthful. Treat the 7-day comparison as an early read. At 28 days, investigate if average page position is worse than 14.7. If the matching-window evidence confirms harm from the change, revise the title/H1 within the approved property facts. Zero CTR alone is inconclusive with these baselines. Preserve the truth repair and record `keep-no-lift` when lift remains unproven. Leave the verdict open if the recrawl or finalized window is still missing. Never restore the old claim or the unsourced stats. Booking lift requires separate evidence.
+
+## Search Console Readback
+
+Use final web search data, the same exact canonical page filter, and the `page` dimension across all countries and devices for both periods. Search Console dates are Pacific Time.
+
+| Window | Pre-change dates | Clicks | Impressions | CTR | Avg. position |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 7-day early read | 2026-11-15 to 2026-11-21 | 0 | 400 | 0% | 11.4 |
+| 28-day verdict | 2026-10-25 to 2026-11-21 | 1 | 1,831 | 0.05% | 9.7 |
+
+OpenSEO Search Console read on 2026-11-29, property `sc-domain:seascape-vacations.com`, canonical URL `https://seascape-vacations.com/guides/anna-maria-island-area-guide/`. The exact query `anna maria island vacation rentals` with this page returned no reportable row for the frozen 28-day window. If the exact query becomes reportable, record its own metrics separately. A query-level change requires reportable query-and-page rows in both compared periods.
 
 ## Why This Batch
 
@@ -36,7 +47,7 @@
 | Current Seascape URL | `/guides/anna-maria-island-area-guide/` |
 | SERP observed date | 2026-11-29 |
 | SERP stale after | 2026-12-06 |
-| Current proof | origin/main `1433bc77` title still says Luxury Beach Homes. Property truth: managed homes are Bradenton and Sarasota, none on AMI. Frozen Search Console page row for this URL, 2026-10-25 to 2026-11-21 (OpenSEO result `d60302d8-0227-4ffa-bc75-ead53856f0a0`, recorded in `docs/briefs/2026-11-guide-faq-markup-parity.md`): 1 click, 1,831 impressions, position 9.7. Live Search Console was not readable this session (Google Analytics MCP needs auth). |
+| Current proof | Pre-change production `1433bc77` used Luxury Beach Homes in the title. Seascape manages homes in Bradenton and Sarasota. The frozen all-query page baseline from `docs/briefs/2026-11-guide-faq-markup-parity.md` was rechecked in OpenSEO Search Console. See Search Console Readback for the matching windows and exact-query coverage. |
 | Top visible competitors | AnnaMariaIsland.com island inventory; AMI Locals luxury on-island homes; Once Upon A Beach AMI rentals; Anna Maria Vacations on-island homes |
 | Competitor angle | On-island cottages, gulf-front homes, Holmes Beach / Bradenton Beach / Anna Maria City inventory, luxury and beach-walk framing |
 | Visual/format gap | Competitors lead with on-island photos and named island inventory. Seascape already has a near-island aside and property cards. Stats strip is unsourced; do not replace it. |
