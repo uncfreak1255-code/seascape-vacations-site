@@ -2,7 +2,7 @@
 
 - lifecycle: active
 - task scope: rewrite the search snippet and reader copy of the existing owner page `/property-management/airbnb-management-services-sarasota/` (one `seoPages.owner` entry). No new URL, no layout, CSS, template, form, tracking or redirect change. Requested by Sawyer on 2026-11-10: "Set the best outcome and achieve it in this session", with the goal stated as more direct bookings and more owners under management, and up to $20 of paid OpenSEO lookups approved. Follow-on, same day: after seeing the page Sawyer said "God that is the old design legacy template", then approved moving the shared owner-lander template onto the Waterline owner design ("Yes push the design further though if needed"). That follow-on changes the template and one new stylesheet for every generated owner lander; it adds no claim and keeps the form, tracking and routes.
-- completion or successor: draft PR only. `docs/status/next-batch.md` (2026-11-09 read) allows evidence-backed fixes to existing pages as draft PRs while expansion is held; merge needs review of the final head and Sawyer's decision.
+- completion or successor: the Sarasota rewrite and later fact corrections are live. The weekly Site verdict run carries the #1121 follow-up under the current standing existing-page SEO authority.
 
 ## Content Gate Inputs
 
@@ -28,8 +28,15 @@
 - primary event: `owner_primary_cta_click` on this route
 - guardrail event: owner evaluation form submits on this route, plus average position for "airbnb management sarasota" in Search Console
 - entry criteria: Gate 0 filled (below); copy contains only claims approved in owner-offer section 7 or published third-party facts with their source; voice pass approved; `npm run verify:release` green
-- readback window: first 7 complete days after production publish for a safety read, then the 28-day settle window in `docs/status/page-ledger.json`
-- decision rule: at 7 days, revert with a plain revert commit if the page is deindexed or "airbnb management sarasota" falls 3 or more positions below 6.1. At 28 days, keep if the four queries together show at least 1 click or impressions hold within 30% with position no worse than 2 places lower; revert the title only if position fell 3 or more places while the sibling `/property-management/vacation-rental-management-sarasota/` held; otherwise record `insufficient evidence` and leave the copy, because the removed claims were excluded claims regardless of traffic.
+- readback window: for #1121, URL Inspection must show a canonical crawl after the production publish that included the latest Sarasota content change. Use the first 7 complete, finalized Pacific dates after that crawl and the saved Dec 1 OpenSEO results. Leave the verdict null for the next weekly run while either source is pending. Use 28 complete finalized days for a final effect read if the early signal is inconclusive, or after a supported change.
+- decision rule: investigate deindexing or a loss of 3 or more average positions on the lead query against the matching baseline. Check the daily rows, the same U.S. devices and the Sarasota management sibling before treating a weekly average as sustained harm. If the evidence identifies a snippet or citation gap, carry one supported repair through the existing Site SEO workflow and freeze its baseline. Preserve approved service-area and offer facts. If both sources are available and neither supports a repair, record the measured verdict and close #1121 with evidence.
+
+### Nov 30 follow-up baselines
+
+- Search Console: final web data for this exact canonical and the four query strings in Why This Batch. Use Nov 1–7 for the 7-day baseline and Oct 11–Nov 7 for the 28-day baseline. The seven-day rows were 13 impressions at position 4.8, 10 at 5.2, 5 at 6.0 and 7 at 12.0, in the same query order, with zero clicks on all four. Report query rows separately and leave unreported rows unknown. Use `owner_primary_cta_click` as supporting context. Attribute commercial outcomes only from verified Analytics receipts.
+- On Nov 22–28 the lead term averaged 35.6 on 13 U.S. impressions. Desktop and mobile both fell, but the drop was concentrated on Nov 22 and 25. The other three days with impressions averaged 5–6.5. Google last recorded crawling this URL on Nov 21, before the latest FAQ revision. This is a triage read for the earlier indexed version.
+- Local OpenSEO: use saved Dec 1 results and Nov 24 scheduled run `938ebf67-ff54-4cc2-99c5-ead830084f4f`. Compare the same unbranded owner prompt, engine and market combinations. Record answered coverage, mentions and owned citations separately. Read the sources behind a Sarasota-specific gap before using it to justify an edit. Use the existing local project and saved reads.
+
 
 ## Gate 0 Search And Attack Receipt
 
