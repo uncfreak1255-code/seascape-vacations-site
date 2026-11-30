@@ -13,7 +13,7 @@ module.exports = defineConfig({
   workers: 1,
   reporter: isCI
     ? [["github"], ["html", { open: "never" }], ["json", { outputFile: "artifacts/visual-results.json" }]]
-    : [["list"], ["html", { open: "never" }]],
+    : [["list"], ["html", { open: "never" }], ["json", { outputFile: "artifacts/visual-results.json" }]],
   expect: {
     timeout: 10_000,
     toHaveScreenshot: {

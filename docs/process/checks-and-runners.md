@@ -89,6 +89,12 @@ that the check failed; it does not fall back to GitHub-hosted compute.
   `npm run test:visual` on `main`; if the failing routes match merged intended
   changes, refresh them in one PR. A failure that is not a screenshot diff is a
   stale test, not a baseline: fix the test.
+- Each `npm run test:visual` (and the CI job summary) ends with "Visual
+  failures: new vs inherited", which compares the run with
+  `tests/visual/known-failures.json`, the failures `main` already had. Only
+  "New" ones can come from your PR. The exit code is unchanged. A PR that
+  refreshes baselines or fixes a listed test removes those entries in the same
+  PR; the summary lists known failures that now pass.
 - The post-deploy smoke trio (`docs/process/post-merge-runtime-proof-checklist.md`) also runs daily via `.github/workflows/live-smoke.yml`
   (dispatchable manually); a red scheduled run means production drift or stale
   smoke assertions, not necessarily an outage. A scheduled run that does not

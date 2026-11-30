@@ -4,6 +4,7 @@ const path = require("node:path");
 const { spawn, spawnSync } = require("node:child_process");
 const { closeServer, startStaticServer } = require("./serve-static");
 const { withWorktreeLock } = require("./worktree-lock");
+const { writeVisualSummary } = require("./visual-failure-summary");
 
 const projectRoot = path.resolve(__dirname, "..", "..");
 const playwrightCli = require.resolve("@playwright/test/cli");
@@ -117,6 +118,7 @@ async function main() {
           if (interruptedExitCode !== undefined) return interruptedExitCode;
 
           const untrackedBefore = untrackedPaths(projectRoot);
+          const playwrightStartedMs = Date.now();
           const result = await runPlaywright(started.url, process.argv.slice(2), (child) => {
             activeChild = child;
           });
@@ -127,6 +129,11 @@ async function main() {
                 "write test output with testInfo.outputPath() instead:\n" +
                 stray.slice(0, 10).map((file) => `  ${file}`).join("\n")
             );
+          }
+          try {
+            writeVisualSummary(projectRoot, playwrightStartedMs);
+          } catch (error) {
+            console.error(`visual failure summary skipped: ${error.message}`);
           }
           const exitCode = result.signal ? 1 : result.code;
           return interruptedExitCode ?? (exitCode === 0 && stray.length > 0 ? 1 : exitCode);

@@ -18,7 +18,7 @@ function fixture(t, options = {}) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "visual-run-lock-"));
   const scripts = path.join(root, "scripts/enforcement");
   fs.mkdirSync(scripts, { recursive: true });
-  for (const file of ["run-visual-tests.js", "worktree-lock.js", "serve-static.js"]) {
+  for (const file of ["run-visual-tests.js", "worktree-lock.js", "serve-static.js", "visual-failure-summary.js"]) {
     fs.copyFileSync(path.join(__dirname, file), path.join(scripts, file));
   }
   fs.writeFileSync(path.join(scripts, "build-site.js"), `
