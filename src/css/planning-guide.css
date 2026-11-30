@@ -109,7 +109,7 @@ body.planning-guide main .guide-cta-btn:hover { color: var(--pg-paper); }
 
 /* Pick cards (waterfront restaurants): one card per named place. A card may open with a real photo of that place; without one it is text only. */
 .pick-grid { display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr); margin-top: 26px; }
-.pick-card { display: flex; flex-direction: column; background: #F0F3EE; border: 1px solid var(--pg-rule); padding: 22px 22px 20px; }
+.pick-card { display: flex; flex-direction: column; background: var(--g-surface, #F7F7F7); border: 1px solid var(--pg-rule); padding: 22px 22px 20px; }
 .pick-card:has(.pick-photo) { border: 0; box-shadow: 0 20px 40px #173D421F; }
 .pick-photo { position: relative; margin: -22px -22px 20px; background: var(--pg-rule); }
 .pick-photo img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
