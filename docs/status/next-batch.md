@@ -61,8 +61,8 @@ it and the expansion gate continues to hold.
   - `/guides/anna-maria-island-vs-siesta-key/` (PR `#984`, shipped 2026-11-19;
     `keep-no-lift` on 2026-11-29 in `#1110`, final verdict due 2026-12-21)
   - `/guides/shelling-guide-florida/` (PR `#806`, shipped 2026-10-27;
-    `keep-no-lift` on 2026-11-30, 28-day GSC clicks 19 vs 18 at baseline, rank
-    steady; guide stays held)
+    `keep-no-lift` on 2026-11-30. Final GSC recorded 16 clicks after publication
+    versus 18 before. All 13 listed controls changed. The guide stays held.)
 - Verified merges since 2026-11-09 (git history):
   - Published to `production` on 2026-11-29 (09:05 UTC daily run, tip
     `1433bc77`): `#1099` (`159ceef1`, existing-page GSC content-gap hygiene),

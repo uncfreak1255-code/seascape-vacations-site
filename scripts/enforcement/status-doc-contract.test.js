@@ -239,8 +239,13 @@ test("page-ledger tracks all four held guides from AGENTS.md including shelling"
   assert.equal(shelling.brief, "docs/briefs/2026-10-shelling-guide-rescue.md");
   assert.equal(shelling.verdict, "keep-no-lift");
   assert.equal(shelling.verdictDate, "2026-11-30");
-  assert.match(shelling.verdictNote, /19 vs 18/);
-  assert.match(shelling.verdictNote, /SEO & AEO Desk weekly check, 2026-11-30/);
+  const receipt = JSON.parse(read(shelling.readbackFile));
+  assert.equal(receipt.route, shelling.route);
+  assert.deepEqual(receipt.gscReadback, {
+    dataState: "final",
+    before: { start: "2026-09-30", end: "2026-10-27", clicks: 18, impressions: 1855, position: 7.7 },
+    after: { start: "2026-10-28", end: "2026-11-24", clicks: 16, impressions: 2012, position: 7.3 }
+  });
   assert.match(shelling.note, /Held guide \(AGENTS\.md\)/i);
   assert.match(shelling.note, /remains held/i);
 });

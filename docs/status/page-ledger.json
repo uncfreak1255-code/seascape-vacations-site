@@ -46,17 +46,6 @@
       "note": "Held guide (AGENTS.md): a harm verdict goes to Sawyer as a proposal, no automatic revert. keep-no-lift (2026-11-20 rule) supersedes the brief's 28-day revert on insufficient evidence."
     },
     {
-      "route": "/stays/family-vacation-rentals-anna-maria-island/",
-      "sources": [
-        "src/_data/seoPages.json"
-      ],
-      "change": "Verified Bradenton family pool-home comparison and property links; unsupported safety/equipment assurances removed",
-      "pr": 839,
-      "shipped": null,
-      "targetQuery": "family friendly pool home rental in Bradenton Florida",
-      "brief": "docs/briefs/2026-10-family-pool-comparison.md"
-    },
-    {
       "route": "/guides/sarasota-area-guide/",
       "sources": [
         "src/guides/sarasota-area-guide/index.html"
@@ -74,17 +63,7 @@
       "verdictDate": "2026-11-29",
       "verdictNote": "Nov 20-26 vs Nov 12-18. 'sarasota vacation rentals': 0 clicks / 20 impr, pos 49.9 vs 0 / 18, pos 42.1. Page 0 / 119 impr, pos 31.8 vs 0 / 137, pos 39.0. Revert limit (worse than 50) not crossed; CTR was already 0 before. Watch the 50 line at the final."
     },
-    {
-      "route": "/property-management/airbnb-management-services-sarasota/",
-      "sources": [
-        "src/_data/seoPages.json"
-      ],
-      "change": "Replaced template copy with approved owner claims; new title and meta description (Gate 0 rescue)",
-      "pr": 918,
-      "shipped": null,
-      "targetQuery": "airbnb management sarasota",
-      "brief": "docs/briefs/2026-11-sarasota-airbnb-management-rescue.md"
-    },
+    {"route":"/property-management/airbnb-management-services-sarasota/","sources":["src/_data/seoPages.json"],"change":"Replaced template copy with approved owner claims; new title and meta description (Gate 0 rescue)","pr":918,"shipped":null,"targetQuery":"airbnb management sarasota","brief":"docs/briefs/2026-11-sarasota-airbnb-management-rescue.md","kind":"search-text","baseline":"2026-10-11..11-07 GSC: four brief queries, 0 clicks / 107 impressions. Head position 6.1.","verdictDue":"2026-12-07","verdict":null,"note":"Follow the brief and #1121. If the Dec 1 OpenSEO results or finalized post-recrawl GSC days are pending, leave the verdict null for the next weekly run."},
     {
       "route": "/guides/best-time-visit-anna-maria-island/",
       "sources": [
@@ -134,12 +113,13 @@
       "targetQuery": "anna maria island shelling",
       "brief": "docs/briefs/2026-10-shelling-guide-rescue.md",
       "kind": "search-text",
-      "baseline": "2026-09-24 to 2026-10-21 (vs 2026-08-26 to 2026-09-22): URL 1,821 impressions / 19 clicks at position 7.5 (vs 2,072 / 30 at 7.0); 'anna maria island shelling' 66 impressions / 0 clicks at position 4.7 (vs 98 / 4 at 2.4) (brief; GA4 guide events unverified before readback)",
+      "baseline": "Sep 30–Oct 27: 18 clicks, 1,855 impressions, position 7.7. The brief retains the earlier rescue baseline.",
       "verdictDue": "2026-11-30",
       "verdict": "keep-no-lift",
       "verdictDate": "2026-11-30",
-      "verdictNote": "28-day GSC clicks 19 vs 18 at baseline; rank steady (SEO & AEO Desk weekly check, 2026-11-30).",
-      "note": "Held guide (AGENTS.md): a harm verdict goes to Sawyer as a proposal, no automatic revert. Shipped date is America/New_York date of publish-production run 40609063791 (2026-10-28T00:29Z); guide remains held."
+      "readbackFile": "docs/status/shelling-2026-11-30-readback.json",
+      "verdictNote": "16 clicks after publication. All 13 listed controls changed.",
+      "note": "Held guide (AGENTS.md). Publish run 40609063791 at 2026-10-28T00:29Z. Guide remains held."
     },
     {
       "route": "/guides/anna-maria-island-beaches/",
@@ -339,6 +319,23 @@
       "verdictDue": "2026-12-28",
       "verdict": null,
       "note": "shipped null: shared seoPages.json. Revert intro and FAQ only if impressions drop 30%+ while the site does not; keep named-home and mainland-vs-island truth."
+    },
+    {
+      "route": "/guides/rainy-day-activities-bradenton-sarasota/",
+      "sources": [
+        "src/guides/rainy-day-activities-bradenton-sarasota.html"
+      ],
+      "change": "Added Sarasota Luxe beside The Coastal in the Where to stay box on a white v4 canvas",
+      "pr": 1119,
+      "shipped": null,
+      "targetQuery": "rainy day activities sarasota bradenton",
+      "brief": "docs/briefs/2026-11-rainy-day-c.md",
+      "kind": "content",
+      "live": null,
+      "baseline": "28-day GSC: 80 clicks, about position 8; 17 clicks week of Nov 23-29 (SEO & AEO Desk weekly check, 2026-11-30)",
+      "verdictDue": "2026-12-28",
+      "finalVerdictDue": "2027-02-22",
+      "verdict": null
     }
   ],
   "liveChecksFile": "docs/status/page-ledger-live-checks.json"

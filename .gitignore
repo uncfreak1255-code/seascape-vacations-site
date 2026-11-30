@@ -19,8 +19,6 @@ Thumbs.db
 
 # Logs
 *.log
-.keel/last-receipt.json
-.keel/receipts/
 .skills
 .worktrees/
 playwright-report/
@@ -42,8 +40,9 @@ artifacts/
 .codex/*
 !.codex/config.toml
 
-# keel proof-gate (local receipts + proof config, never committed)
-.keel/
+# Old keel receipts stay local; .keel/verify (the pre-commit proof command) is tracked
+.keel/*
+!.keel/verify
 .superpowers/
 .gstack/
 lh-live-baseline.report.html
