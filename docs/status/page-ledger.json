@@ -74,17 +74,7 @@
       "verdictDate": "2026-11-29",
       "verdictNote": "Nov 20-26 vs Nov 12-18. 'sarasota vacation rentals': 0 clicks / 20 impr, pos 49.9 vs 0 / 18, pos 42.1. Page 0 / 119 impr, pos 31.8 vs 0 / 137, pos 39.0. Revert limit (worse than 50) not crossed; CTR was already 0 before. Watch the 50 line at the final."
     },
-    {
-      "route": "/property-management/airbnb-management-services-sarasota/",
-      "sources": [
-        "src/_data/seoPages.json"
-      ],
-      "change": "Replaced template copy with approved owner claims; new title and meta description (Gate 0 rescue)",
-      "pr": 918,
-      "shipped": null,
-      "targetQuery": "airbnb management sarasota",
-      "brief": "docs/briefs/2026-11-sarasota-airbnb-management-rescue.md"
-    },
+    {"route":"/property-management/airbnb-management-services-sarasota/","sources":["src/_data/seoPages.json"],"change":"Replaced template copy with approved owner claims; new title and meta description (Gate 0 rescue)","pr":918,"shipped":null,"targetQuery":"airbnb management sarasota","brief":"docs/briefs/2026-11-sarasota-airbnb-management-rescue.md","kind":"search-text","baseline":"2026-10-11..11-07 GSC: four brief queries, 0 clicks / 107 impressions. Head position 6.1.","verdictDue":"2026-12-07","verdict":null,"note":"Follow #1121. Use the saved Dec 1 OpenSEO run and seven finalized days after Google recrawls the latest revision. While either is pending, leave verdict null and move to the next Monday."},
     {
       "route": "/guides/best-time-visit-anna-maria-island/",
       "sources": [
