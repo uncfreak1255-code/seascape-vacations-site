@@ -108,8 +108,8 @@ That includes:
    implementation brief, not just verbal styling advice.
 5. Start a fresh lane with `npm run design:lane -- "<task>"` or
    `./scripts/design/codex-seascape-design "<task>"` when you want the
-   specialist, critic, guide-family route, and local donor scan prewired in one
-   command. Use `npm run design:donors -- "<task>"` for a read-only route report.
+   specialist, critic, and guide-family route prewired in one command. Use the
+   studio's optional donor scan when the task needs an outside capability.
 6. Wait for Sawyer approval when the design output changes layout,
    hierarchy, art direction, or component treatment. Do not implement a
    materially different visual direction after approval.

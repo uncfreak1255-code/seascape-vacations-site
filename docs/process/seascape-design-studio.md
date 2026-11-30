@@ -32,8 +32,6 @@ prewired:
 
 - `npm run design:lane -- "<task>"`
 - `./scripts/design/codex-seascape-design "<task>"`
-- `npm run design:donors -- "<task>"` to inspect the family route and local
-  donor matches without opening a worktree
 - add `--family comparison|field-journal|planning|destination-overview|site-page`
   when automatic family detection needs an explicit override
 - add `--prepare` to create or inspect the lane without launching Codex
@@ -77,10 +75,11 @@ structure, and the memorable moment change when the guide job calls for it.
 
 ## Local Donor Discovery
 
-The launcher scans locally cached Codex and Claude marketplace/plugin skill
-frontmatter on every run. This lets the lane discover a strong interface,
-product-design, imagery, map, chart, comparison, or interactive-artifact donor
-without Sawyer maintaining a global bundle.
+The launcher classifies the task using the guide families above. When a task
+needs an outside capability such as imagery or an interactive map, run
+`npm run design:donors -- "<task>"` to scan locally cached Codex and Claude
+plugin skill frontmatter. The report lists skill candidates and the family route
+without opening a worktree. Inspect reference sites separately.
 
 The scan is metadata-only and read-only. A discovered path is not proof that a
 skill is installed, callable, safe, or authoritative. Invoke a donor only when
