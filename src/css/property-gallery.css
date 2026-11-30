@@ -30,3 +30,4 @@
 .g-gallery-frame:not(.has-booklet)::before{content:"Explore the home";display:flex;align-items:center;height:56px;font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--g-muted)}
 .g-gallery-frame:not(.has-booklet)::after{content:"";display:block;height:116px}
 }
+.g-booking{--g-muted:var(--g-ink)}

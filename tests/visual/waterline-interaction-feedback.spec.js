@@ -34,8 +34,9 @@ test('keyboard card focus stays visible without lifting or enlarging the card', 
   await card.scrollIntoViewIfNeeded();
   await page.mouse.move(1, 1);
   const resting = await card.evaluate(node => getComputedStyle(node).transform);
-  // Both the photo link and the explicit A CTA must preserve a static focus state.
-  for (const link of await card.locator('a').all()) {
+  // Every visible card link must preserve a static focus state. The v4 grid hides the
+  // old explicit Explore link, so a hidden link has no focus state to check.
+  for (const link of await card.locator('a:visible').all()) {
     await link.focus();
     await expect.poll(() => card.evaluate(node => getComputedStyle(node).transform)).toBe(resting);
     expect(await link.evaluate(node => getComputedStyle(node).outlineStyle)).not.toBe('none');

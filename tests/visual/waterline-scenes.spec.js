@@ -27,7 +27,8 @@ test('every manual scene keeps its identity, own photo, facts and trip link', as
     expect(url.pathname).toBe('/properties/'+home.slug+'/');
     expect(url.searchParams.get('arrive')).toBe('2026-11-07');expect(url.searchParams.get('guests')).toBe('8');
   }
-  await page.locator('.g-scene:visible a').click();
+  // The v4 desktop home hides the scene's own Explore link; the card grid is the visible way in.
+  await page.locator('.g-postcard>a[data-trip-link]:not(.hd-explore)[href*="/properties/'+homes[homes.length - 1].slug+'/"]').click();
   await expect(page.getByRole('heading',{level:1})).toHaveText(homes[homes.length - 1].name);
   await expect(page.getByLabel('Arrival',{exact:true})).toHaveValue('2026-11-07');
 });
@@ -92,7 +93,7 @@ test('editing the homepage trip carries it into a home even before search is sub
   await closeTripSheet(page);
   await selectScene(page,'dockside-dreams');
   await expect(page.locator('.g-scene:visible')).toHaveAttribute('data-scene','dockside-dreams');
-  await page.locator('.g-scene:visible a').click();
+  await page.locator('.g-postcard>a[data-trip-link]:not(.hd-explore)[href*="/properties/dockside-dreams/"]').click();
   await expect(page).toHaveURL(/\/properties\/dockside-dreams\/\?/);
   await expect(page.getByLabel('Arrival',{exact:true})).toHaveValue('2026-12-05');
   await expect(page.getByLabel('Departure',{exact:true})).toHaveValue('2026-12-12');
