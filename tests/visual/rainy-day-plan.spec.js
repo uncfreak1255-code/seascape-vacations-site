@@ -13,13 +13,20 @@ test('Rainy Day plans select one result by mouse and keyboard', async ({page}) =
     await expect(page.locator('[data-plan-panel]:visible')).toHaveCount(1);
     await expect(page.locator(`[data-plan-panel="${key}"]`)).toBeVisible();
   }
-  const dates=page.locator('.guide-stay-here__btn');
-  await dates.scrollIntoViewIfNeeded();
+  const coastalCard = page.locator('[data-guide-stay-here-card="coastal-stay"]');
+  const sarasotaCard = page.locator('[data-guide-stay-here-card="sarasota-luxe"]');
+  const coastalDates = coastalCard.locator('.guide-stay-here__btn');
+  const sarasotaDates = sarasotaCard.locator('.guide-stay-here__btn');
+  await coastalDates.scrollIntoViewIfNeeded();
   await expect(page.locator('#sticky-book-bar')).toBeHidden();
-  await expect(dates).toHaveAttribute('href','/properties/coastal-stay/#check-availability');
-  const photo=page.locator('.guide-stay-here__media img');
-  await expect(photo).toHaveAttribute('src','/images/homes/coastal-stay/08.webp');
-  await expect(photo).toHaveJSProperty('naturalWidth',1400);
+  await expect(coastalDates).toHaveAttribute('href','/properties/coastal-stay/#check-availability');
+  await expect(sarasotaDates).toHaveAttribute('href','/properties/sarasota-luxe/#check-availability');
+  const coastalPhoto = coastalCard.locator('.guide-stay-here__media img');
+  const sarasotaPhoto = sarasotaCard.locator('.guide-stay-here__media img');
+  await expect(coastalPhoto).toHaveAttribute('src','/images/homes/coastal-stay/08.webp');
+  await expect(coastalPhoto).toHaveJSProperty('naturalWidth',1400);
+  await expect(sarasotaPhoto).toHaveAttribute('src','/images/homes/sarasota-luxe/03.webp');
+  await expect(sarasotaPhoto).toHaveJSProperty('naturalWidth',1400);
 });
 
 test('Rainy Day keeps suggestions and the complete comparison without JavaScript', async ({browser,baseURL}) => {
@@ -31,6 +38,7 @@ test('Rainy Day keeps suggestions and the complete comparison without JavaScript
   await page.locator('.fx-full-comparison summary').click();
   await expect(page.locator('.ag-table tbody tr')).toHaveCount(6);
   await expect(page.locator('.ag-table')).toBeVisible();
-  await expect(page.locator('.guide-stay-here__btn')).toHaveAttribute('href','/properties/coastal-stay/#check-availability');
+  await expect(page.locator('[data-guide-stay-here-card="coastal-stay"] .guide-stay-here__btn')).toHaveAttribute('href','/properties/coastal-stay/#check-availability');
+  await expect(page.locator('[data-guide-stay-here-card="sarasota-luxe"] .guide-stay-here__btn')).toHaveAttribute('href','/properties/sarasota-luxe/#check-availability');
   await context.close();
 });

@@ -46,17 +46,6 @@
       "note": "Held guide (AGENTS.md): a harm verdict goes to Sawyer as a proposal, no automatic revert. keep-no-lift (2026-11-20 rule) supersedes the brief's 28-day revert on insufficient evidence."
     },
     {
-      "route": "/stays/family-vacation-rentals-anna-maria-island/",
-      "sources": [
-        "src/_data/seoPages.json"
-      ],
-      "change": "Verified Bradenton family pool-home comparison and property links; unsupported safety/equipment assurances removed",
-      "pr": 839,
-      "shipped": null,
-      "targetQuery": "family friendly pool home rental in Bradenton Florida",
-      "brief": "docs/briefs/2026-10-family-pool-comparison.md"
-    },
-    {
       "route": "/guides/sarasota-area-guide/",
       "sources": [
         "src/guides/sarasota-area-guide/index.html"
@@ -337,6 +326,23 @@
       "verdictDue": "2026-12-28",
       "verdict": null,
       "note": "shipped null: shared seoPages.json. Revert intro and FAQ only if impressions drop 30%+ while the site does not; keep named-home and mainland-vs-island truth."
+    },
+    {
+      "route": "/guides/rainy-day-activities-bradenton-sarasota/",
+      "sources": [
+        "src/guides/rainy-day-activities-bradenton-sarasota.html"
+      ],
+      "change": "Added Sarasota Luxe beside The Coastal in the Where to stay box on a white v4 canvas",
+      "pr": null,
+      "shipped": null,
+      "targetQuery": "rainy day activities sarasota bradenton",
+      "brief": "docs/briefs/2026-11-rainy-day-c.md",
+      "kind": "content",
+      "live": null,
+      "baseline": "28-day GSC: 80 clicks, about position 8; 17 clicks week of Nov 23-29 (SEO & AEO Desk weekly check, 2026-11-30)",
+      "verdictDue": "2026-12-28",
+      "finalVerdictDue": "2027-02-22",
+      "verdict": null
     }
   ],
   "liveChecksFile": "docs/status/page-ledger-live-checks.json"
