@@ -333,7 +333,7 @@
         "src/guides/rainy-day-activities-bradenton-sarasota.html"
       ],
       "change": "Added Sarasota Luxe beside The Coastal in the Where to stay box on a white v4 canvas",
-      "pr": null,
+      "pr": 1119,
       "shipped": null,
       "targetQuery": "rainy day activities sarasota bradenton",
       "brief": "docs/briefs/2026-11-rainy-day-c.md",
