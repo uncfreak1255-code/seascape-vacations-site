@@ -8,8 +8,8 @@
   family guide and asked for every old-design guide to move. M1 moves the family
   guide. M2 moves the beaches, restaurants and fishing guides. M3 moves the noise
   rules, Siesta Key beach and snowbird guides. M4 moves the waterfront
-  restaurants and Bradenton vs Tampa guides. Later moves are added to this
-  brief with their own swap list.
+  restaurants and Bradenton vs Tampa guides. M6 moves the where-to-stay guide.
+  Later moves are added to this brief with their own swap list.
 
 ## Content Gate Inputs
 
@@ -217,3 +217,51 @@ content gate reads every active brief.
   caption failure. SRQ failure reproduced on unchanged main with a byte-identical
   desktop image; tracked separately in #987. No full-visual-green or merge-ready
   claim. Final photo assets, spec review, current-head review and landing remain.
+
+## M6 where-to-stay guide
+
+- Source: `src/guides/where-to-stay-near-anna-maria-island/index.html`.
+- Why this one: it still renders the legacy sub-shell design, and no open
+  measurement window or hold names it (the held guides are weather, best time
+  to visit, Anna Maria vs Siesta Key and shelling).
+- Same rules as M2 and M4: type-led opening with no image, same words. The
+  "Short Answer" box is handled like M4's "Quick Answer": its text becomes the
+  first intro paragraph and the label is dropped.
+- The eight neighborhood cards become sub-headings inside steps 02 and 03:
+  each keeps its name as the `h3`, its tag and price line become one
+  `pg-label` line, and its description and "Best for" line stay as paragraphs.
+- Swap list: `docs/plans/2026-11-14-old-design-guide-swaps.md` -> "L10 swaps
+  (where to stay)".
+- Proof: head fields and the three JSON-LD blocks match main (the FAQ markup is
+  main's current version after #1068); a word-level diff of the rendered body
+  shows only the listed swaps. `p0-booking-evidence.test.js` now reads this
+  guide's FAQ markup from its `guideJsonLd` front matter, as it already does
+  for other moved guides.
+
+## Gate 0 Search And Attack Receipt (M6 where-to-stay guide)
+
+| Field | Required answer |
+| --- | --- |
+| Target query family | where to stay near anna maria island; best area to stay anna maria island |
+| Searcher intent | Informational: a visitor choosing a town or neighborhood before booking a stay |
+| Current Seascape URL | https://seascape-vacations.com/guides/where-to-stay-near-anna-maria-island/ |
+| SERP observed date | 2026-11-30 |
+| SERP stale after | 2026-12-30 |
+| Current proof | 2026-11-30 web search for "where to stay near Anna Maria Island best area" (US). It lists result pages and is not a rank read: no Seascape position is claimed |
+| Top visible competitors | wander.com, expedia.com, misstourist.com, girlonazebra.com, booking.com, tripadvisor |
+| Competitor angle | From result titles only: hotel and area roundups ("Top 10 Hotels & Areas", "Best Places to Stay") and booking-site lists |
+| Visual/format gap | Not assessed: the search gives titles, not page layouts; no format claim is made |
+| Seascape gap | None claimed for the layout move; any content change belongs to a later copy-lane brief |
+| Search fit | The title names the query and the page compares towns, then on-island and mainland areas, then a decision guide and FAQ; unchanged here |
+| Local/GBP proof | Not applicable: layout-only move with no local-pack or Google Business change |
+| AEO/readback note | The JSON-LD blocks match main. Read tracker positions before and about four weeks after publish |
+| Recommendation | Keep title, meta, H1, body copy and JSON-LD unchanged; ship the layout move |
+| Attack status | completed |
+| Query variants inspected | where to stay near Anna Maria Island best area |
+| SERP source | Web search, observed 2026-11-30 (titles and URLs only) |
+| Competitor URLs inspected | https://www.wander.com/article/best-places-to-stay-anna-maria-beach; https://misstourist.com/where-to-stay-in-anna-maria-island-florida-usa/ |
+| Content gap and Seascape answer | Not assessed beyond titles; the page's content is unchanged here |
+| Design/format strategy | Shared planning frame, type-led opening, no image; same words, numbered steps, rail and booking kit |
+| Seascape proof available | Current source and the main-versus-head build diff |
+| Tools/plugins used | Web search, node build diff, Playwright render |
+| Decision and reason | Hold search-facing output unchanged: this is a layout move; ranking work waits for the tracker read and the SEO gate |

@@ -108,3 +108,26 @@ variant C on 2026-11-16.
    paragraph with a line break. Same words.
 5. Steps 01 to 03 no longer use the long-read list styles (`pg-prose`); the
    cards carry their own spacing. Not visible as a text change.
+
+## L10 swaps (where to stay)
+
+Source: `src/guides/where-to-stay-near-anna-maria-island/index.html`. Brief
+M6.
+
+1. Breadcrumb ("›" becomes ">"), rail, tag kicker, CTA block, "Related
+   Vacation Rentals", sticky bar, fonts and analytics: as L6 swaps 1, 5, 7 and
+   10. The date stamp removed is "Updated March 2026 ·". The page has no
+   opening photograph and no "Related Guides" block.
+2. The "Short Answer" label is dropped; the box text becomes the first intro
+   paragraph, followed by the other paragraphs above the first heading.
+3. Neighborhood cards (three in step 02, five in step 03): the card boxes are
+   removed. Each name stays an `h3`; its tag ("On-Island · North End") and price
+   line ("Check your dates") join as one label line separated by " · "; the
+   description and "Best for" line stay as paragraphs. Same words.
+4. The comparison table (step 01, five columns) uses `cost-table stack-table`
+   with `data-label` cells so a phone shows each row with its column labels.
+   Cell text unchanged.
+5. The kit shows its default labels ("Book Direct Math", "Check Direct
+   Availability") as in L6 swap 5. The page has no inline reading links, so no
+   repeat-link row is shown.
+
