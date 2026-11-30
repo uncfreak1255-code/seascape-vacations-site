@@ -185,6 +185,101 @@ test("an empty or merged page-ledger split fails closed", () => {
   );
 });
 
+const HELD_GUIDES = [
+  {
+    route: "/guides/best-time-visit-anna-maria-island/",
+    source: "src/guides/best-time-visit-anna-maria-island.html"
+  },
+  {
+    route: "/guides/anna-maria-island-weather/",
+    source: "src/guides/anna-maria-island-weather.html"
+  },
+  {
+    route: "/guides/anna-maria-island-vs-siesta-key/",
+    source: "src/guides/anna-maria-island-vs-siesta-key.html"
+  },
+  {
+    route: "/guides/shelling-guide-florida/",
+    source: "src/guides/shelling-guide-florida.html"
+  }
+];
+
+function assertHeldGuidesTrackedInLedger(ledger, requiredGuides) {
+  if (!ledger || !Array.isArray(ledger.pages) || ledger.pages.length === 0) {
+    throw new Error("page-ledger.json pages array is required");
+  }
+  if (!Array.isArray(requiredGuides) || requiredGuides.length === 0) {
+    throw new Error("required held guides list is required");
+  }
+  for (const guide of requiredGuides) {
+    const entry = ledger.pages.find((page) => page && page.route === guide.route);
+    if (!entry) {
+      throw new Error(`page-ledger.json is missing held guide ${guide.route}`);
+    }
+    if (!Array.isArray(entry.sources) || !entry.sources.includes(guide.source)) {
+      throw new Error(`held guide ${guide.route} must include source ${guide.source}`);
+    }
+    for (const field of ["change", "targetQuery", "brief", "kind", "baseline", "verdictDue"]) {
+      if (typeof entry[field] !== "string" || !entry[field].trim()) {
+        throw new Error(`held guide ${guide.route} is missing required field ${field}`);
+      }
+    }
+    if (typeof entry.note !== "string" || !/Held guide \(AGENTS\.md\)/i.test(entry.note)) {
+      throw new Error(`held guide ${guide.route} must note its AGENTS.md hold status`);
+    }
+  }
+}
+
+test("page-ledger tracks all four held guides from AGENTS.md including shelling", () => {
+  const ledger = JSON.parse(read("docs/status/page-ledger.json"));
+  assertHeldGuidesTrackedInLedger(ledger, HELD_GUIDES);
+  const shelling = ledger.pages.find((page) => page.route === "/guides/shelling-guide-florida/");
+  assert.equal(shelling.pr, 806);
+  assert.equal(shelling.shipped, "2026-10-27");
+  assert.equal(shelling.brief, "docs/briefs/2026-10-shelling-guide-rescue.md");
+  assert.equal(shelling.verdict, null);
+  assert.match(shelling.note, /under measurement/i);
+  assert.match(shelling.note, /unverified/i);
+});
+
+test("held-guide ledger guard fails closed on empty input or missing shelling row", () => {
+  assert.throws(
+    () => assertHeldGuidesTrackedInLedger(null, HELD_GUIDES),
+    /pages array is required/
+  );
+  assert.throws(
+    () => assertHeldGuidesTrackedInLedger({ pages: [] }, HELD_GUIDES),
+    /pages array is required/
+  );
+  assert.throws(
+    () => assertHeldGuidesTrackedInLedger({ pages: [{ route: "/guides/a/" }] }, []),
+    /required held guides list is required/
+  );
+  const ledger = JSON.parse(read("docs/status/page-ledger.json"));
+  const withoutShelling = {
+    ...ledger,
+    pages: ledger.pages.filter((page) => page.route !== "/guides/shelling-guide-florida/")
+  };
+  assert.throws(
+    () => assertHeldGuidesTrackedInLedger(withoutShelling, HELD_GUIDES),
+    /missing held guide \/guides\/shelling-guide-florida\//
+  );
+});
+
+test("next-batch current-state refresh tracks all four held guides and guides-to-bookings focus", () => {
+  const nextBatch = read("docs/status/next-batch.md");
+  assert.match(nextBatch, /^## Current State — 2026-11-29$/m);
+  assert.match(nextBatch, /guides to bookings/i);
+  assert.match(nextBatch, /no new guest pages while\s+the gate holds/i);
+  for (const guide of HELD_GUIDES) {
+    assert.equal(
+      nextBatch.includes(guide.route),
+      true,
+      `next-batch.md should name held guide ${guide.route}`
+    );
+  }
+});
+
 test("current-state defers volatile reread detail to next-batch", () => {
   const currentState = read(path.join("docs", "status", "current-state.md"));
 
