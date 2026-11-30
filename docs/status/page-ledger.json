@@ -316,10 +316,10 @@
       "brief": "docs/briefs/2026-11-ami-area-guide-truth.md",
       "kind": "search-text",
       "live": null,
-      "baseline": "GSC pages 2026-10-25..11-21 (OpenSEO result d60302d8-0227-4ffa-bc75-ead53856f0a0, frozen in docs/briefs/2026-11-guide-faq-markup-parity.md): 1 click, 1,831 impressions, position 9.7. Live Search Console was not readable this session (Google Analytics MCP needs auth). origin/main 1433bc77 title 'Anna Maria Island Vacation Rentals | Luxury Beach Homes'.",
+      "baseline": "Final GSC web data for the canonical page across all queries. 7 days (2026-11-15 to 2026-11-21): 0 clicks, 400 impressions, 0% CTR, position 11.4. 28 days (2026-10-25 to 2026-11-21): 1 click, 1,831 impressions, 0.05% CTR, position 9.7. The exact target query had no reportable row for the 28-day window. See brief for the query and readback method.",
       "verdictDue": "2026-12-28",
       "verdict": null,
-      "note": "shipped is the merge-date placeholder (null until the first production publish). verdictDue assumes that publish lands by 2026-11-30; move it to the Monday on or after live + 28 days if it lands later. Revert the title/H1 if page position worsens by more than 5 places from 9.7 (worse than 14.7) after 7 complete days, or if CTR stays at 0 while impressions still flow; never restore Luxury Beach Homes or the unsourced stats strip."
+      "note": "Set shipped and live from the first production publish containing #1106. The verdictDue date is provisional. Use the Monday check once 28 complete post-recrawl GSC days are finalized. Compare the first 7 and 28 complete, finalized days after publication and confirmed recrawl to the matching page-level CTR and position baselines in the brief. The 7-day read is an early check. Investigate a 28-day page position worse than 14.7 and revise with truthful wording if harm is confirmed. Zero CTR alone does not trigger a change. Preserve the property facts and keep the stats strip removed."
     },
     {"route":"/guides/things-to-do-bradenton-fl/","sources":["src/guides/things-to-do-bradenton-fl.html"],"change":"H1 linebreak","pr":null,"shipped":null,"targetQuery":"things to do in Bradenton","brief":"docs/briefs/2026-11-gsc-content-gap-hygiene.md"},
     {"route":"/guides/pet-friendly-anna-maria-island/","sources":["src/guides/pet-friendly-anna-maria-island.html"],"change":"Dog-friendly H2","pr":null,"shipped":null,"targetQuery":"is Anna Maria Island dog friendly","brief":"docs/briefs/2026-11-gsc-content-gap-hygiene.md"},
