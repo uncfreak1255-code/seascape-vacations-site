@@ -5,9 +5,9 @@ Starting revision `534c5614`, 2026-12-01. The normal build wrote 173 pages and v
 | Work | Evidence and disposition |
 | --- | --- |
 | Catalog and availability identity | Eight ordered pairs were duplicated. The availability response and build now derive from the same projection. A synthetic ID change failed on base and passed after migration. The build helper retains its tested zero-argument, fresh-file interface. See [the decision](../adr/0001-catalog-owned-listing-identity.md). |
-| Projection settings and freshness | The cache validator and Eleventy data loader spell the path setting and 36-hour window separately. Preserve failure diagnostics, the age override, and the seven-home projection contract. |
+| Projection settings and freshness | The cache validator and Eleventy data loader share the projection path and freshness rule. See the calendar round below. |
 | Legacy Hostaway normalizers | Removed the raw-sync listing mapper after tracing its last production caller to the retired functions in `2a3e2975`. The only remaining Site caller was a bathroom invariant. It now checks the older field names against the supported migration-diff adapter; the existing adapter test covers newer field names. The rollback CLI and snapshot format remain covered by the producer suite. |
-| Module dependencies | Trace executable imports and template composition, identify cycles and runtime-only relationships, and link the existing flow and state maps. |
+| Module dependencies | The [architecture map](site.md) links the module graph, flow and state owners. The unit suite checks for cycles and build-only dependencies reachable from deployed functions. |
 | External delivery | Guest retry, owner confirmation, proof labels and metrics have different effects and persistence contracts. Inspect the state owners before considering any shared writer. |
 
 ## Calendar and projection round
@@ -23,3 +23,26 @@ The built entity-schema check owned its own route list and parser. It omitted th
 Four release, search, design and push callers now share Git change discovery. The release gate still rejects an empty range; callers that explicitly allow an empty selection still receive one. The separate brief CLI also reads untracked briefs and trims each path. The content-voice checker combines committed, staged and unstaged paths. Their selection rules differ.
 
 Link, schema, recovery and internal-link checks use the existing rendered-route module to enumerate built pages. Raw JSON validation gets the exact script bytes; route inspection keeps its trimmed blocks. Asset tests include upper-case extensions and shell checks exclude symlinks, so those inventories keep their own selection rules.
+
+## Remaining candidates and differences to preserve
+
+A scan of top-level JavaScript functions outside tests and design studies found these additional matching bodies. Source resemblance alone cannot establish that two callers have the same contract.
+
+| Candidate | Disposition and evidence needed for the next change |
+| --- | --- |
+| Git diff discovery in pre-push, release, search and Figma checks | Completed for the four release callers. The separate brief CLI also reads untracked paths and trims each line; the content-voice check combines three inventories. Their error and selection policies remain separate. |
+| Form submission envelopes and stored JSON decoding | Matching bodies in guest metrics, owner metrics, contacts and intake. Stored contact history, metrics snapshots and malformed-body recovery have different failure consequences. Before sharing a decoder, exercise raw and wrapped payloads and legacy stored records at every consuming handler with fake stores. |
+| Blob store resolution, bearer token decoding and proof labels | Guest create/relabel and owner intake/relabel share some setup. Store names, fallback credentials, write eligibility and idempotent delivery belong to different contracts. Any migration needs an exact write-boundary spec and independent review. |
+| Normalizing strings in auth, contact and mail paths | The same trim expression serves secret handling, user input and provider content. A common sanitization policy would couple unrelated changes. |
+| Browser runner child processes, hooks, SEO markdown escaping | Matching short helpers in visual runner/proof capture, hook installer/pre-push and SEO reports. Each pair is local to one tool. Share only when the behavior must evolve together. |
+| Hostaway image URLs | Import, property projection and Eleventy filter have different defaults for empty input, width, quality and query retention on non-Hostaway URLs. Capture all three contracts before sharing URL rewriting. |
+| HTML discovery and schema parsing | The four same-semantics built-output callers now share discovery. Case-insensitive asset scans and regular-file-only shell scans have separate contracts. The live schema smoke accepts script attributes before type and skips empty blocks; release validation reports empty JSON as a failure. |
+| Required homes in the safe projection | The build explicitly tests seven projected homes while eight homes participate in the public availability catalog. Confirm the Ops projection service obligation before changing the required set. |
+| UI and browser state | Existing shell and guide migrations have visible consequences, ongoing work and visual review gates. The guest trip, tracking and checkout link share query fields; the browser suites establish compatibility. A new client state framework or site-wide layout migration needs a separate design decision. |
+| Build-time stay facts | `src/_data/stayFacts.js` imports the stay-number baseline and home-count checks under `scripts/enforcement/`. The render path uses those checks to stop unsupported claims before output. Moving them to a lint-only stage would weaken that behavior. |
+
+## Dependency check
+
+The initial task branch inventory covered 2,116 tracked paths after the migrations. The scanner recorded 756 source or command entries and 1,272 local edges. It reported computed references in 33 files, no unresolved literal imports and no parse failures. The recorded graph had no cycle. These figures describe this revision; regenerate the graph after a source change.
+
+A fixture first exposed a macOS path-alias bug: the scanner missed a deliberate transitive cycle when the temporary checkout had two filesystem names. Resolving the checkout root to its real path made the test reject the cycle and accept a shared leaf. The graph's parser was already locked in the Eleventy development dependency tree; declaring it directly changed two manifest lines and added no installed package.

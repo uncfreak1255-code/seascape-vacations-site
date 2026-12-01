@@ -66,6 +66,8 @@ source-backed proof.
 
 ## Code map
 
+For cross-module changes, use the [architecture and state ownership map](../architecture/site.md).
+
 Homepage `src/index.njk`; owner pages `src/property-management/`; guides
 `src/guides/`; stay landers `src/stays/stays.njk` plus `src/_data/seoPages.json`;
 redirects `src/_redirects`; generated output `_site/`. Voice: `docs/style/`;
