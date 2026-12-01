@@ -9,12 +9,12 @@
 - persona: a guest or owner googling or asking ChatGPT "Seascape Vacations reviews", and an answer engine that currently cites a Whidbey Island, Washington rental
 - primary keyword: Seascape Vacations reviews
 - secondary keywords: Is Seascape Vacations legit; Seascape Vacations Bradenton; Seascape Vacations Sarasota
-- audience pattern: branded trust and entity disambiguation; the page must be quoteable as the Florida manager in the first 40 words
+- audience pattern: branded trust and entity disambiguation; visible intro is consumer review copy (Sawyer 2026-12-01). Florida identity and Miramar Beach stay in title/meta, FAQ, and JSON-LD; the H1 does not open as a disclaimer
 - proof source: first-party `guestFacts.reviews` in `src/_data/properties-fallback.json` (verifiedAt 2026-09-04 on the four quoted homes); Treg ChatGPT check 2026-11-21 (q06 wrong-company, q07 Florida entity); GSC brand windows in this brief's Gate 0; Sunbiz entity-name search 2026-11-21 for B&T Rental Group LLC L22000510885 Active
 - required internal links: /reviews/, /, /about-us/, /properties/, /properties/the-oasis/, /properties/dockside-dreams/, /properties/sarasota-luxe/, /properties/river-house/, /guides/booking-direct-vacation-rentals/, /property-management/
 - CTA target: `/properties/` and `https://book.seascape-vacations.com`; owner paragraph points to `/property-management/`
 - anti-claims: no invented reviews, ratings, addresses, distances, fee figures, or savings; no company-wide star rating; no LocalBusiness `aggregateRating`; no Google review count or Google review quotes; no Vrbo quotes; no street address; never name Patrick; no Washington/Delaware/North Carolina/30A/Miramar Beach place names in title, H1, or meta
-- hypothesis: a human-visible Florida reviews URL, plus Whidbey/Miramar Beach disambiguation in copy, schema, `llms.txt`, and `/ai/summary.json`, gives ChatGPT a citable page for "Seascape Vacations reviews" that cannot be the Washington rental. Citation lift is unproven.
+- hypothesis: a human-visible Florida reviews URL, plus Whidbey in lower copy and FAQ, Miramar Beach in schema/`llms.txt`/`/ai/summary.json`, gives ChatGPT a citable page for "Seascape Vacations reviews" that cannot be the Washington rental. Citation lift is unproven.
 - primary event: ChatGPT (or the next identical frozen-prompt rerun owned by Analytics) names the Bradenton/Sarasota manager on "Seascape Vacations reviews" and cites seascape-vacations.com
 - guardrail event: invented review text, a company `aggregateRating`, a street address, a Google review-count claim, or a revert of the stacked phone homepage
 - entry criteria: Sawyer approved this citation-gap page on 2026-11-21; live `/reviews/` 404; ChatGPT q06 cited expedia.ca for a Whidbey Island rental
@@ -49,7 +49,7 @@
 | Query variants inspected | Seascape Vacations reviews; Is Seascape Vacations legit; seascape property management reviews |
 | SERP source | Treg ChatGPT check 2026-11-21 7:13–7:22 AM ET; free GSC pull 2026-11-21 (windows ended 2026-11-18); live URL check that `/reviews/` 404s |
 | Competitor URLs inspected | https://www.expedia.ca/ (ChatGPT q06 citation for the Whidbey Island rental); https://seascape-vacations.com/about-us/; https://seascape-vacations.com/reviews/ (404 on 2026-11-21) |
-| Content gap and Seascape answer | A Florida-only reviews page with first-party guest quotes and an explicit not-the-Washington-rental paragraph |
+| Content gap and Seascape answer | A Florida-only reviews page with first-party guest quotes, consumer intro copy, and a lower Whidbey Island note. Miramar Beach stays in schema. |
 | Design/format strategy | Guest layout following `/about-us/`. Reuse homepage review-grid typography. One text link on the homepage reviews intro. No stacked-phone homepage CSS. |
 | Seascape proof available | Twelve first-party quotes in `properties-fallback.json` already shown on property pages and (shortest quote) the homepage. Sunbiz search 2026-11-21: B&T Rental Group LLC L22000510885 Active. Eight published managed homes in the fallback catalog. |
 | Tools/plugins used | Live booking-page fetch 2026-11-21; Sunbiz entity-name search via WebFetch; repo source. No paid OpenSEO. Compound Writing `cw-draft` / `cw-line-edit` is not installed in this Cursor cloud session; native prose edit against `docs/style/`. |
@@ -125,9 +125,11 @@
 
 - Compound Writing `cw-draft` / `cw-line-edit` is not installed in this Cursor cloud session. Native prose edit against `docs/style/voice.md`, `docs/style/banned-patterns.md`, and `docs/style/approved-examples.md`. Capability gap recorded here and in the PR.
 
+Visible intro (Sawyer 2026-12-01): H1 “What guests say after they stay”; subhead “Real reviews from guests at four of our homes in Bradenton and Sarasota.”; source line under the quotes “From guest reviews on our booking listings, September 2026.” No visible “locally owned…” identity sentence, no visible “12 guest reviews…” count, no Miramar Beach in visible copy (schema only).
+
 ## Done When
 
-- `/reviews/` is indexable with the specified title, meta, H1, Florida identity statement, first-party quotes, FAQ parity, and no `aggregateRating`
+- `/reviews/` is indexable with the specified title, meta, consumer H1, first-party quotes immediately after the subhead, FAQ parity, and no `aggregateRating`
 - inbound links exist from the homepage reviews intro, footer, and About Us
 - `llms.txt` and `/ai/summary.json` point at `/reviews/` for the Whidbey Island disambiguation
 - content lint, JSON-LD, link check, and release verification pass on the committed head

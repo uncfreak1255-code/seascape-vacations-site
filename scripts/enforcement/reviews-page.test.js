@@ -46,11 +46,13 @@ test("reviews page source is a guest-layout indexable /reviews/ route", () => {
     source,
     /pageDescription:\s*"Guest reviews of Seascape Vacations, the local vacation rental manager in Bradenton and Sarasota, Florida\. Read verified stay reviews and book a home direct\."/
   );
-  assert.match(source, /<h1>Seascape Vacations reviews<\/h1>/);
+  assert.match(source, /<h1 id="reviews-heading">What guests say after they stay<\/h1>/);
   assert.match(
     source,
-    /g-reviews-identity">Seascape Vacations is the locally owned vacation rental manager in Bradenton and Sarasota, Florida\./
+    /g-reviews-subhead">Real reviews from guests at four of our homes in Bradenton and Sarasota\./
   );
+  assert.equal(source.includes("g-reviews-identity"), false);
+  assert.equal(source.includes("12 guest reviews quoted here"), false);
   assert.equal(source.includes("aggregateRating"), false);
   assert.equal(/\bPatrick\b/.test(source), false);
   assert.equal(source.includes("6103 Riverview"), false);
@@ -84,7 +86,8 @@ test("reviews page quotes only the first-party fallback reviews for four homes",
     assert.equal(home.guestFacts.reviews.length, 0, `${home.slug} must stay unquoted`);
   }
   assert.match(source, /Read reviews on the booking page/);
-  assert.match(source, /12 guest reviews quoted here from 4 of our homes/);
+  assert.match(source, /From guest reviews on our booking listings, September 2026\./);
+  assert.equal(source.includes("12 guest reviews quoted here"), false);
 });
 
 test("inbound reviews links land on homepage intro, footer, and About Us", () => {
@@ -149,15 +152,20 @@ test("built reviews page is indexable, quotes first-party reviews, and omits agg
 
   assert.match(html, /<link rel="canonical" href="https:\/\/seascape-vacations\.com\/reviews\/">/);
   assert.match(html, /content="index, follow"/);
-  assert.match(pageCopy, /<h1>Seascape Vacations reviews<\/h1>/);
-  assert.match(
-    pageCopy,
-    /Seascape Vacations is the locally owned vacation rental manager in Bradenton and Sarasota, Florida\./
-  );
-  assert.match(pageCopy, /12 guest reviews quoted here from 4 of our homes/);
-  assert.match(pageCopy, /Quoted from our booking listings/);
-  assert.match(pageCopy, /Checked September 4, 2026/);
+  assert.match(pageCopy, /<h1 id="reviews-heading">What guests say after they stay<\/h1>/);
+  assert.match(pageCopy, /Real reviews from guests at four of our homes in Bradenton and Sarasota\./);
+  assert.match(pageCopy, /From guest reviews on our booking listings, September 2026\./);
+  assert.equal(pageCopy.includes("Seascape Vacations is the locally owned vacation rental manager"), false);
+  assert.equal(pageCopy.includes("12 guest reviews quoted here"), false);
+  assert.equal(pageCopy.includes("Miramar Beach"), false);
+  assert.match(html, /Seascape Resort in Miramar Beach/);
   assert.match(pageCopy, /Stayed at Dockside Dreams, Bradenton/);
+  const headingAt = pageCopy.indexOf("What guests say after they stay");
+  const subheadAt = pageCopy.indexOf("Real reviews from guests at four of our homes");
+  const featuredAt = pageCopy.indexOf("Tracy Bunce");
+  const sourceAt = pageCopy.indexOf("From guest reviews on our booking listings, September 2026.");
+  const homesAt = pageCopy.indexOf("Open a home, or read more reviews");
+  assert.ok(headingAt > -1 && subheadAt > headingAt && featuredAt > subheadAt && sourceAt > featuredAt && homesAt > sourceAt, "reviews must follow the headline before homes and legal copy");
   assert.match(html, /g-reviews-wall/);
   assert.match(html, /g-reviews-marquee/);
   assert.match(html, /g-reviews-card--featured/);
@@ -273,6 +281,8 @@ test("reviews layout is guest-voices-first with no filter chips or sideways quot
   assert.doesNotMatch(card, /\binert\b/);
   assert.match(card, /if duplicate %}\s*tabindex="-1"/);
   assert.match(source, /Pause scrolling reviews/);
+  assert.match(css, /g-reviews-mask-phone/);
+  assert.match(css, /scroll-snap-align:start/);
   assert.doesNotMatch(css, /ts-chip/);
 });
 

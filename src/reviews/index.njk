@@ -5,18 +5,18 @@ pageTitle: "Seascape Vacations Reviews | Bradenton & Sarasota, Florida"
 pageDescription: "Guest reviews of Seascape Vacations, the local vacation rental manager in Bradenton and Sarasota, Florida. Read verified stay reviews and book a home direct."
 pageAuthor: "Seascape Vacations Team"
 pageImage: "https://seascape-vacations.com/images/seascape-og-default.jpg"
-pageUpdated: "2026-12-01T14:50:00-05:00"
-pageStylesheet: "/css/reviews.css?v=guest-voices-marquee"
+pageUpdated: "2026-12-01T15:42:00-05:00"
+pageStylesheet: "/css/reviews.css?v=guest-voices-copy"
 ---
 {% from "partials/reviews-quote-card.njk" import reviewsQuoteCard, reviewsMarqueeSet %}
 {% set faqIdentityQ = "Is Seascape Vacations the Bradenton, Florida company?" %}
-{% set faqIdentityA = "Yes. Seascape Vacations is the locally owned vacation rental manager in Bradenton and Sarasota, Florida. It is a different business from similarly named rentals and managers, including a vacation rental on Whidbey Island, Washington." %}
+{% set faqIdentityA = "Yes. We manage vacation rentals in Bradenton and Sarasota, Florida. A rental on Whidbey Island, Washington, uses a similar name and is a different company." %}
 {% set faqWhereQ = "Where can I read guest reviews?" %}
-{% set faqWhereA = "On this page, on each home's page, and on the booking page linked from the home. Reviews quoted here are from our booking listings, in the guests' own words." %}
+{% set faqWhereA = "Here, on each home's page, and on the booking page linked from the home. The quotes on this page are the guests' own words from those listings." %}
 {% set faqBookQ = "How do I book a Seascape home?" %}
-{% set faqBookA = "Compare dates on the home's page at seascape-vacations.com and complete checkout on our direct booking site, or book the same home through Airbnb or Vrbo after you compare the complete checkout total." %}
+{% set faqBookA = "Compare dates on the home's page at seascape-vacations.com, then book on our direct booking site. You can also book the same home on Airbnb or Vrbo. Compare the full checkout total before you pay." %}
 {% set faqLegalQ = "Who is the legal company behind Seascape Vacations?" %}
-{% set faqLegalA = "Seascape Vacations is a fictitious name of B&T Rental Group LLC, a Florida LLC. You can look the entity up on Sunbiz. Sunbiz document L22000510885 was listed Active on the official entity-name search on November 21, 2026." %}
+{% set faqLegalA = "Seascape Vacations is the Florida name of B&T Rental Group LLC. Sunbiz listed that company Active on November 21, 2026 (document L22000510885). You can look it up on Sunbiz." %}
 {% set featuredAuthor = "Tracy Bunce" %}
 {% set featuredDate = "2025-08-10" %}
 
@@ -25,25 +25,8 @@ pageStylesheet: "/css/reviews.css?v=guest-voices-marquee"
   <nav class="g-breadcrumb g-reviews-crumb" aria-label="Breadcrumb"><a href="/" data-trip-link>Home</a><span>/</span><span aria-current="page">Reviews</span></nav>
 
   <header class="g-reviews-hero">
-    <div class="g-reviews-hero-copy">
-      <h1>Seascape Vacations reviews</h1>
-      <p class="g-lede g-reviews-identity">Seascape Vacations is the locally owned vacation rental manager in Bradenton and Sarasota, Florida.</p>
-      <p class="g-reviews-summary">12 guest reviews quoted here from 4 of our homes. Quoted from our booking listings. Checked September 4, 2026.</p>
-      <div class="g-reviews-hero-actions">
-        <a class="g-button btn-brand" href="/properties/" data-trip-link>Browse our homes</a>
-        <a class="g-reviews-btn-secondary" href="#guest-reviews">Read the reviews</a>
-      </div>
-    </div>
-    <div class="g-reviews-hero-feature">
-      {%- for home in properties -%}
-        {%- set facts = home.guestFacts or {} -%}
-        {%- for review in facts.reviews or [] -%}
-          {%- if review.author == featuredAuthor and review.date == featuredDate -%}
-            {{ reviewsQuoteCard(home, review, true) }}
-          {%- endif -%}
-        {%- endfor -%}
-      {%- endfor -%}
-    </div>
+    <h1 id="reviews-heading">What guests say after they stay</h1>
+    <p class="g-lede g-reviews-subhead">Real reviews from guests at four of our homes in Bradenton and Sarasota.</p>
   </header>
 
   {%- set wallReviews = [] -%}
@@ -65,18 +48,24 @@ pageStylesheet: "/css/reviews.css?v=guest-voices-marquee"
     {%- endif -%}
   {%- endfor -%}
 
-  <section class="g-reviews-wall-section" id="guest-reviews" aria-labelledby="reviews-quotes-heading">
+  <section class="g-reviews-wall-section" id="guest-reviews" aria-labelledby="reviews-heading">
+    <div class="g-reviews-hero-feature">
+      {%- for home in properties -%}
+        {%- set facts = home.guestFacts or {} -%}
+        {%- for review in facts.reviews or [] -%}
+          {%- if review.author == featuredAuthor and review.date == featuredDate -%}
+            {{ reviewsQuoteCard(home, review, true) }}
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endfor -%}
+    </div>
     <div class="g-reviews-quotes">
       <input type="checkbox" id="reviews-pause" class="g-reviews-pause-input">
-      <div class="g-reviews-section-intro">
-        <div class="g-reviews-section-heading">
-          <h2 id="reviews-quotes-heading">Guest reviews of our homes</h2>
-          <label for="reviews-pause" class="g-reviews-pause">
-            <span class="g-reviews-pause-running">Pause scrolling reviews</span>
-            <span class="g-reviews-pause-paused">Play scrolling reviews</span>
-          </label>
-        </div>
-        <p>Real reviews from the booking listings, in the guests' own words.</p>
+      <div class="g-reviews-marquee-toolbar">
+        <label for="reviews-pause" class="g-reviews-pause">
+          <span class="g-reviews-pause-running">Pause scrolling reviews</span>
+          <span class="g-reviews-pause-paused">Play scrolling reviews</span>
+        </label>
       </div>
       <div class="g-reviews-wall g-reviews-marquee">
         <div class="g-reviews-marquee-row">
@@ -92,13 +81,14 @@ pageStylesheet: "/css/reviews.css?v=guest-voices-marquee"
           </div>
         </div>
       </div>
+      <p class="g-reviews-source-note">From guest reviews on our booking listings, September 2026.</p>
     </div>
   </section>
 
   <section class="g-reviews-homes" aria-labelledby="reviews-homes-heading">
     <div class="g-reviews-section-intro">
       <h2 id="reviews-homes-heading">Our homes</h2>
-      <p>See the home, or read the reviews on its booking listing.</p>
+      <p>Open a home, or read more reviews on its booking page.</p>
     </div>
     <ul class="g-reviews-home-list">
       {% for home in properties %}
@@ -127,34 +117,34 @@ pageStylesheet: "/css/reviews.css?v=guest-voices-marquee"
   </section>
 
   <section class="g-reviews-about">
-    <p>The reviews on this page are from guests who stayed in our homes. This is a different business from similarly named rentals and managers in other states.</p>
-    <p>Seascape Vacations operates as a fictitious name of B&amp;T Rental Group LLC, a Florida limited liability company. Sunbiz document L22000510885 was listed Active on the official entity-name search on November 21, 2026. Look the company up on Sunbiz.</p>
+    <p>These are from guests who stayed in our Bradenton and Sarasota homes.</p>
+    <p>Seascape Vacations is the Florida name of B&amp;T Rental Group LLC. Sunbiz listed that company Active on November 21, 2026 (document L22000510885). You can look it up on Sunbiz.</p>
   </section>
 
   <section class="g-reviews-disambiguation" aria-labelledby="reviews-disambiguation-heading">
-    <h2 id="reviews-disambiguation-heading">A different business with a similar name</h2>
-    <p>We are not the vacation rental on Whidbey Island, Washington. We are also a different business from Seascape Property Management in Lewes, Delaware; Sea Scape Properties in North Carolina; Seascapes Vacation Rentals; 30A Seascapes; and Seascape Resort in Miramar Beach, Florida. Those companies have appeared in answer-engine mix-ups. This page does not describe their businesses or quote their reviews.</p>
-    <p>Read more about the Florida team on our <a href="/about-us/">About Us</a> page, or go back to the <a href="/" data-trip-link>home page</a>.</p>
+    <h2 id="reviews-disambiguation-heading">If you saw another Seascape</h2>
+    <p>If you landed here looking for a Seascape rental on Whidbey Island, that is a different company. We are the Bradenton and Sarasota team.</p>
+    <p>Read about the Florida team on <a href="/about-us/">About Us</a>, or <a href="/" data-trip-link>go back home</a>.</p>
   </section>
 
   <section class="g-reviews-cta" aria-labelledby="reviews-book-heading">
-    <h2 id="reviews-book-heading">How to book or get in touch</h2>
-    <p>Compare dates on <a href="/properties/" data-trip-link>our homes</a>, then complete checkout on our <a href="https://book.seascape-vacations.com" data-track-event="booking_engine_handoff" data-page-slug="reviews" data-placement="reviews_page">direct booking site</a>. You can also book the same homes on Airbnb or Vrbo; compare the complete checkout total before you pay. For the fee math behind that comparison, see <a href="/guides/booking-direct-vacation-rentals/" data-trip-link>why guests book direct</a>.</p>
+    <h2 id="reviews-book-heading">Book a stay</h2>
+    <p>Compare dates on <a href="/properties/" data-trip-link>our homes</a>, then book on our <a href="https://book.seascape-vacations.com" data-track-event="booking_engine_handoff" data-page-slug="reviews" data-placement="reviews_page">direct booking site</a>. The same homes are on Airbnb and Vrbo. Compare the full checkout total before you pay. <a href="/guides/booking-direct-vacation-rentals/" data-trip-link>Why guests book direct</a> explains the fee math.</p>
     <div class="g-reviews-actions">
       <a class="g-button btn-brand" href="/properties/" data-trip-link>Browse our homes</a>
       <a class="g-reviews-text-action" href="tel:9417048545">Call (941) 704-8545</a>
       <a class="g-reviews-text-action" href="mailto:info@seascape-vacations.com">info@seascape-vacations.com</a>
     </div>
-    <p class="g-reviews-gbp">Find our <a href="{{ site.businessProfiles.googleBusinessProfile }}">Google Business Profile</a>. This page does not quote Google reviews or state a Google review count.</p>
+    <p class="g-reviews-gbp">Find us on <a href="{{ site.businessProfiles.googleBusinessProfile }}">Google</a>.</p>
   </section>
 
   <section class="g-reviews-owners" aria-labelledby="reviews-owners-heading">
-    <h2 id="reviews-owners-heading">If you own a vacation rental</h2>
-    <p>If you want a local team to run a Bradenton or Sarasota home, start on our <a href="/property-management/">property management</a> page. <a href="/about-us/">About Us</a> is the short version of who we are.</p>
+    <h2 id="reviews-owners-heading">Have a home here?</h2>
+    <p>Want a local team for a Bradenton or Sarasota home? Start on our <a href="/property-management/">property management</a> page. <a href="/about-us/">About Us</a> is the short version of who we are.</p>
   </section>
 
   <section class="g-reviews-faq" aria-labelledby="reviews-faq-heading">
-    <h2 id="reviews-faq-heading">Reviews FAQ</h2>
+    <h2 id="reviews-faq-heading">Questions</h2>
     <div class="g-faqs">
       <details>
         <summary>{{ faqIdentityQ }}</summary>
