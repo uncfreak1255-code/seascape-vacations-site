@@ -38,3 +38,21 @@ test('other property pages do not load Dockside story assets', async ({ page }) 
   await page.waitForLoadState('networkidle');
   expect(requests.filter(url => /dockside-story|assets\/media\/dockside/.test(url))).toEqual([]);
 });
+
+test('story play click is tracked with the home and placement', async ({ page }) => {
+  await page.goto('/properties/dockside-dreams/');
+  await page.waitForLoadState('networkidle');
+  await page.evaluate(() => {
+    window.__events = [];
+    window.seascapeTrackEvent = (name, payload) => window.__events.push([name, payload]);
+  });
+  await page.getByRole('button', { name: 'Play stay story', exact: true }).click();
+  const hit = await page.evaluate(() => window.__events.find(entry => entry[0] === 'property_story_play_click'));
+  expect(hit && hit[1]).toMatchObject({ page_slug: 'dockside-dreams', placement: 'stay_story' });
+});
+
+test('rating row matches the home cards: one decimal and the full review total', async ({ page }) => {
+  await page.goto('/properties/dockside-dreams/');
+  await expect(page.locator('.g-rating-row')).toHaveText(/5\.0\s*114 guest reviews/);
+  await expect(page.locator('.g-rating-row')).toHaveAttribute('href', '#reviews');
+});

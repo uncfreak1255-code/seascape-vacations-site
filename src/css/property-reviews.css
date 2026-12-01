@@ -23,3 +23,11 @@
 #reviews.review-swipe>.g-inline-link{display:inline-flex;align-items:center;min-height:44px;border-top:1px solid #CAD4CF;padding-top:22px;width:100%}
 .review-track.dragging{scroll-snap-type:none;cursor:grabbing;user-select:none}
 @media(max-width:700px){#reviews .review-track figure{flex-basis:89%;padding:24px 20px}#reviews .review-track blockquote p{font-size:28px}.review-track{gap:14px}.review-intro{font-size:14px;margin-bottom:24px}.review-controls{margin-bottom:24px}}
+/* Phone: Airbnb review cards, Inter only, white with a thin border (option A). */
+@media(max-width:700px){
+#reviews .review-track figure{background:var(--g-bg,#fff);border:1px solid var(--g-line,#E6E6E6);border-radius:12px;box-shadow:none;padding:20px}
+#reviews .review-track blockquote p{font:400 15px/1.55 Inter,sans-serif;letter-spacing:0}
+#reviews .review-track figcaption{margin-top:16px;padding-top:0;color:var(--g-muted,#6B7072)}
+.review-intro{display:none}
+#reviews.review-swipe>.g-inline-link{border-top:0;padding-top:0;width:auto}
+}

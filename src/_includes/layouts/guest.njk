@@ -29,7 +29,7 @@
   <link rel="stylesheet" href="/css/guest.css?v=waterline-v3">
   {% if guestHome %}<link rel="stylesheet" href="/css/arrival.css?v=waterline-v5">{% endif %}
   {# Page sheets load after guest.css so their equal-specificity rules win the cascade. #}
-  {% if pageStylesheet %}<link rel="stylesheet" href="{{ pageStylesheet }}">{% elif propertySlug %}<link rel="stylesheet" href="/css/property-gallery.css">{% endif %}
+  {% if pageStylesheet %}<link rel="stylesheet" href="{{ pageStylesheet }}">{% elif propertySlug %}<link rel="stylesheet" href="/css/property-gallery.css">{% endif %}{% if propertySlug %}<link rel="stylesheet" href="/css/property-phone.css">{% endif %}
   {% if guestHome %}<link rel="stylesheet" href="/css/home-deck.css"><link rel="stylesheet" href="/css/home-desktop.css">{% endif %}
   {% if propertySlug and metaProperty.guestFacts.reviews.length >= 2 and metaProperty.guestFacts.sourceUrl and metaProperty.guestFacts.verifiedAt %}<link rel="stylesheet" href="/css/property-reviews.css">{% endif %}
   {% if propertySlug and stayStories[propertySlug] %}<link rel="stylesheet" href="/css/stay-story.css">{% endif %}
@@ -42,7 +42,7 @@
   {% include "partials/analytics-ga4.njk" %}
   <script defer src="/assets/js/guest.js?v=waterline-v5"></script>
   {% if guestHome %}<script defer src="/assets/js/home-scenes.js"></script>{% endif %}
-  {% if pageScript %}<script defer src="{{ pageScript }}"></script>{% elif propertySlug %}<script defer src="/assets/js/property-gallery.js"></script>{% endif %}
+  {% if pageScript %}<script defer src="{{ pageScript }}"></script>{% elif propertySlug %}<script defer src="/assets/js/property-gallery.js"></script>{% endif %}{% if propertySlug %}<script defer src="/assets/js/property-photo-tap.js"></script>{% endif %}
   {% if propertySlug %}<script type="module">
     const desktop = matchMedia('(min-width:900px)');
     let requested = false;
