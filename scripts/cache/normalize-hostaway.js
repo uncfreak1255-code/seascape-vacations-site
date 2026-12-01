@@ -2,7 +2,6 @@ const { BUSINESS_TIME_ZONE, addDays, businessDateStamp, calendarFlagIsSet, dateF
 const HOSTAWAY_PREFIX = "https://hostaway-platform.s3.us-west-2.amazonaws.com/";
 const CDN_PREFIX = "https://bookingenginecdn.hostaway.com/";
 const AVAILABILITY_MAX_AGE_MS = 36 * 60 * 60 * 1000;
-const PLACEHOLDER_IMAGE = "/images/seascape-og-default.jpg";
 const MONTH_FORMATTER = new Intl.DateTimeFormat("en-US", { month: "short", timeZone: "UTC" });
 const CARD_DATE_FORMATTER = new Intl.DateTimeFormat("en-US", { month: "short", day: "2-digit", timeZone: "UTC" });
 
@@ -41,17 +40,6 @@ function isCurrentAvailabilityRange(nextAvailable, options = {}) {
 function normalizeNumber(value) {
   const numeric = Number(value);
   return Number.isFinite(numeric) ? numeric : null;
-}
-
-function normalizeBathroomCount(listing) {
-  const fullBathrooms = normalizeNumber(listing.bathrooms ?? listing.bathroomsNumber);
-  const guestBathrooms = normalizeNumber(listing.guestBathrooms);
-
-  if (fullBathrooms !== null || guestBathrooms !== null) {
-    return (fullBathrooms || 0) + (guestBathrooms || 0);
-  }
-
-  return 0;
 }
 
 function normalizeCalendarDay(day) {
@@ -216,51 +204,12 @@ function hostawayStarRating(listing) {
   return Math.round((tenPoint / 2) * 100) / 100;
 }
 
-function normalizeListing(listing, slugMap = {}) {
-  const images = (listing.listingImages || [])
-    .map((img) => normalizeImage(img.url))
-    .filter(Boolean);
-  const hero = images[0] || PLACEHOLDER_IMAGE;
-  const gallery = images.length ? images.slice(0, 10) : [hero];
-  const name = listing.name || "Seascape Vacation Rental";
-  const slug =
-    slugMap[name] ||
-    name
-      .toLowerCase()
-      .replace(/[^a-z0-9]+/g, "-")
-      .replace(/(^-|-$)/g, "");
-
-  return {
-    id: String(listing.id),
-    slug,
-    name,
-    city: listing.city || "Bradenton",
-    destination: (listing.city || "bradenton").toLowerCase().replace(/\s+/g, "-"),
-    bedrooms: listing.bedroomsNumber ?? listing.bedrooms ?? 0,
-    bathrooms: normalizeBathroomCount(listing),
-    guests: listing.personCapacity ?? listing.guests ?? 0,
-    rating: hostawayStarRating(listing),
-    price: { amount: listing.listingPrice || 0, currency: "USD", unit: "night" },
-    description: listing.description || "",
-    highlights: [],
-    amenities: [],
-    specs: "",
-    bookingUrl: listing.listingUrl || "",
-    heroImage: hero,
-    gallery,
-    status: listing.status || "active",
-    updatedAt: listing.updatedAt || new Date().toISOString()
-  };
-}
-
 module.exports = {
   availabilityFreshness,
   BUSINESS_TIME_ZONE,
   businessDateStamp,
   isCurrentAvailabilityRange,
   hostawayStarRating,
-  normalizeListing,
   normalizeImage,
-  normalizeAvailability,
-  normalizeBathroomCount
+  normalizeAvailability
 };

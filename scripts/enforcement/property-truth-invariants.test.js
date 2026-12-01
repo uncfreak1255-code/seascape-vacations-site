@@ -6,7 +6,7 @@ const assert = require("node:assert/strict");
 const projectRoot = path.resolve(__dirname, "..", "..");
 const fallbackProperties = require("../../src/_data/properties-fallback.json");
 const seoPages = require("../../src/_data/seoPages.json");
-const { normalizeListing } = require("../../scripts/cache/normalize-hostaway");
+const { normalizeHostawayListing } = require("../pull-property-truth");
 const {
   renderPropertySummary,
   renderSchemaAmenityLabels
@@ -49,12 +49,12 @@ function readBuilt(relativePath) {
 }
 
 test("Hostaway listing normalization sums full and guest bathroom fields", () => {
-  const normalized = normalizeListing({
+  const normalized = normalizeHostawayListing({
     id: 487798,
     name: "Bradenton Pool Home",
     city: "Bradenton",
-    bedrooms: 3,
-    bathrooms: 3,
+    bedroomsNumber: 3,
+    bathroomsNumber: 3,
     guestBathrooms: 0.5,
     personCapacity: 10,
     listingPrice: 250
