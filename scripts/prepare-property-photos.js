@@ -19,6 +19,11 @@ async function main() {
       const bytes = await sharp(input).resize({ width: 800, withoutEnlargement: true }).webp({ quality: 82 }).toBuffer();
       await fs.writeFile(output, bytes);
     }
+    // The first photo fills phone-width cards at 2x to 3x density; a 1200px
+    // rendition keeps those from falling back to the 1400-1920px original.
+    const lead = path.join(__dirname, "..", property.photography.photos[0].src);
+    const mid = await sharp(lead).resize({ width: 1200, withoutEnlargement: true }).webp({ quality: 80 }).toBuffer();
+    await fs.writeFile(lead.replace(/\.webp$/, "-1200.webp"), mid);
     console.log(`${property.slug}: ${property.photography.photos.length} smaller photo renditions`);
   }
 }

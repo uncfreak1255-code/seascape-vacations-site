@@ -2,7 +2,7 @@
   <img
     {% if property.photography.photos[0].src %}
     src="{{ property.photography.photos[0].src | replace('.webp', '-800.webp') }}"
-    srcset="{{ property.photography.photos[0].src | replace('.webp', '-800.webp') }} 800w, {{ property.photography.photos[0].src }} 1400w"
+    srcset="{{ property.photography.photos[0].src | replace('.webp', '-800.webp') }} 800w, {{ property.photography.photos[0].src | replace('.webp', '-1200.webp') }} 1200w, {{ property.photography.photos[0].src }} 1400w"
     {% else %}
     src="{{ property.image | imgProxy(800) }}"
     srcset="{{ property.image | imgProxy(400) }} 400w, {{ property.image | imgProxy(800) }} 800w, {{ property.image | imgProxy(1200) }} 1200w"
