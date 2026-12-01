@@ -34,7 +34,9 @@
 .g-faqs summary{min-height:44px;padding:14px 0;font:600 15px Inter,sans-serif}
 .g-faqs details p{font-size:14px;color:var(--g-muted)}
 .g-booking{margin:0 0 28px;padding:20px;background:var(--g-bg);border:1px solid var(--g-line);border-radius:16px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 6px 20px rgba(0,0,0,.10)}
-.g-booking>.g-label,.g-booking>.g-small,.g-booking .property-trip-context{display:none}
+.g-booking>.g-label,.g-booking>.g-small{display:none}
+.g-booking .property-trip-context{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px;margin:0 0 14px;padding:0;border:0;font-size:14px}
+.g-booking .property-trip-context p{margin:0;color:var(--g-muted)}
 .g-booking .g-trip-form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0}
 .g-booking .g-trip-form input,.g-booking .g-trip-form select{min-width:0}
 .g-booking .g-trip-form>div{padding:8px 12px;border:1px solid var(--g-line-strong)}

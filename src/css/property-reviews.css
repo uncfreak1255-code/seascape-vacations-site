@@ -28,6 +28,6 @@
 #reviews .review-track figure{background:var(--g-bg,#fff);border:1px solid var(--g-line,#E6E6E6);border-radius:12px;box-shadow:none;padding:20px}
 #reviews .review-track blockquote p{font:400 15px/1.55 Inter,sans-serif;letter-spacing:0}
 #reviews .review-track figcaption{margin-top:16px;padding-top:0;color:var(--g-muted,#6B7072)}
-.review-intro,.review-controls{display:none}
+.review-intro{display:none}
 #reviews.review-swipe>.g-inline-link{border-top:0;padding-top:0;width:auto}
 }
