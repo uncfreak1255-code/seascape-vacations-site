@@ -10,7 +10,7 @@
   {%- endfor -%}
 </span>
 {%- endmacro -%}
-{%- macro reviewsQuoteCard(home, review, featured) -%}
+{%- macro reviewsQuoteCard(home, review, featured, duplicate) -%}
 {%- set photo = home.photography.photos[0] if home.photography and home.photography.photos and home.photography.photos.length else none -%}
 {%- set bookingHref = home.guestFacts.sourceUrl or home.bookingUrl -%}
 {%- set thumbSrc = photo.src | replace(".webp", "-800.webp") if photo else home.image -%}
@@ -41,9 +41,9 @@
       <img class="g-reviews-thumb" src="{{ thumbSrc }}" width="48" height="48" alt="" loading="lazy" decoding="async">
       {% endif %}
       <div class="g-reviews-home-meta-copy">
-        <a class="g-reviews-home-name" href="{{ home.pageUrl }}#reviews" data-trip-link>{{ home.name }}</a>
+        <a class="g-reviews-home-name" href="{{ home.pageUrl }}#reviews" data-trip-link{% if duplicate %} tabindex="-1"{% endif %}>{{ home.name }}</a>
         {% if bookingHref %}
-        <a class="g-reviews-source" href="{{ bookingHref }}" target="_blank" rel="noopener noreferrer">Quoted from the booking listing</a>
+        <a class="g-reviews-source" href="{{ bookingHref }}" target="_blank" rel="noopener noreferrer"{% if duplicate %} tabindex="-1"{% endif %}>Quoted from the booking listing</a>
         {% endif %}
       </div>
     </footer>
@@ -52,9 +52,9 @@
 </article>
 {%- endmacro -%}
 {%- macro reviewsMarqueeSet(items, duplicate) -%}
-<div class="g-reviews-marquee-set"{% if duplicate %} aria-hidden="true" inert{% endif %}>
+<div class="g-reviews-marquee-set"{% if duplicate %} aria-hidden="true"{% endif %}>
 {%- for item in items -%}
-{{ reviewsQuoteCard(item.home, item.review, false) }}
+{{ reviewsQuoteCard(item.home, item.review, false, duplicate) }}
 {%- endfor -%}
 </div>
 {%- endmacro -%}

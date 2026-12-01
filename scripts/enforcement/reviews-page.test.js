@@ -161,7 +161,13 @@ test("built reviews page is indexable, quotes first-party reviews, and omits agg
   assert.match(html, /g-reviews-wall/);
   assert.match(html, /g-reviews-marquee/);
   assert.match(html, /g-reviews-card--featured/);
-  assert.match(html, /aria-hidden="true" inert/);
+  assert.match(html, /g-reviews-marquee-set" aria-hidden="true"/);
+  assert.doesNotMatch(html, /\binert\b/);
+  assert.match(html, /g-reviews-home-name"[^>]*tabindex="-1"/);
+  assert.match(html, /g-reviews-source"[^>]*tabindex="-1"/);
+  const uniqueSet = html.match(/g-reviews-marquee-set">[\s\S]*?class="g-reviews-home-name"[^>]*>/);
+  assert.ok(uniqueSet, "first marquee set must render unique cards");
+  assert.equal(uniqueSet[0].includes('tabindex="-1"'), false, "unique marquee cards must stay keyboard-reachable");
   assert.match(html, /id="reviews-pause"/);
   assert.doesNotMatch(html, /ts-chip|g-reviews-filters/);
   assert.match(pageCopy, /Tracy Bunce/);
@@ -253,7 +259,9 @@ test("reviews layout is guest-voices-first with no filter chips or sideways quot
   const card = read("src", "_includes", "partials", "reviews-quote-card.njk");
   assert.match(source, /id="reviews-pause"/);
   assert.match(source, /reviewsMarqueeSet\(rowA, true\)/);
-  assert.match(card, /aria-hidden="true" inert/);
+  assert.match(card, /aria-hidden="true"/);
+  assert.doesNotMatch(card, /\binert\b/);
+  assert.match(card, /if duplicate %}\s*tabindex="-1"/);
   assert.match(source, /Pause scrolling reviews/);
   assert.doesNotMatch(css, /ts-chip/);
 });
