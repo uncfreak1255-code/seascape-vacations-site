@@ -1,7 +1,8 @@
 {
-  "about": "Settling SEO pages. Field rules: docs/status/page-ledger.md. Gate: scripts/enforcement/page-settle-gate.js. Fact-fix liveChecks live in liveChecksFile; the gate does not read them.",
+  "about": "Settling SEO pages. See page-ledger.md.",
   "settleDays": 28,
   "pages": [
+    {"route":"/reviews/","sources":["src/reviews/index.njk"],"change":"New /reviews/ page","shipped":null,"targetQuery":"Seascape Vacations reviews","brief":"docs/briefs/2026-11-21-seascape-vacations-reviews.md","kind":"new-page","baseline":"No /reviews/ URL","verdictDue":"2026-12-21","verdict":null},
     {
       "route": "/stays/bradenton-vacation-rentals/",
       "sources": ["src/_data/seoPages.json"],
