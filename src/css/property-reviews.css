@@ -23,7 +23,8 @@
 #reviews .review-track figure,
 #reviews.g-reviews figure.g-review-card{
   box-sizing:border-box;
-  flex:0 0 min(300px,82%);
+  /* Desktop: one primary card + peek so scroll steps reach every review. Phone: 300px peek row. */
+  flex:0 0 84%;
   min-width:0;
   margin:0;
   padding:20px;
@@ -176,4 +177,8 @@
   #reviews.g-reviews figure.g-review-card{flex-basis:min(300px,85%);padding:18px}
   .review-track{gap:12px;padding-right:20px}
   .review-controls{margin-bottom:20px}
+}
+@media(min-width:701px){
+  #reviews .review-track figure,
+  #reviews.g-reviews figure.g-review-card{flex-basis:84%;max-width:560px}
 }

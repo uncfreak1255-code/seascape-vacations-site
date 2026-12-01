@@ -37,9 +37,17 @@ addEventListener('DOMContentLoaded', () => {
   const reduce = matchMedia('(prefers-reduced-motion:reduce)');
   let active = 0, target = 0, drag = null;
   const clamp = index => Math.max(0, Math.min(total - 1, index));
-  const step = () => cards[1].offsetLeft - cards[0].offsetLeft;
+  const step = () => Math.max(1, cards[1].offsetLeft - cards[0].offsetLeft);
+  const maxScroll = () => Math.max(0, track.scrollWidth - track.clientWidth);
+  function indexFromScroll() {
+    const distance = step();
+    const max = maxScroll();
+    if (max <= 0) return 0;
+    if (track.scrollLeft >= max - 1) return total - 1;
+    return clamp(Math.round(track.scrollLeft / distance));
+  }
   function update() {
-    active = clamp(Math.round(track.scrollLeft / step()));
+    active = indexFromScroll();
     prev.disabled = active === 0;
     next.disabled = active === total - 1;
     count.textContent = `${number(active + 1)} / ${number(total)}`;
@@ -47,7 +55,8 @@ addEventListener('DOMContentLoaded', () => {
   }
   function go(index) {
     target = clamp(index);
-    track.scrollTo({ left: target * step(), behavior: reduce.matches ? 'instant' : 'smooth' });
+    const left = target === total - 1 ? maxScroll() : target * step();
+    track.scrollTo({ left, behavior: reduce.matches ? 'instant' : 'smooth' });
   }
   prev.addEventListener('click', () => go(target - 1));
   next.addEventListener('click', () => go(target + 1));

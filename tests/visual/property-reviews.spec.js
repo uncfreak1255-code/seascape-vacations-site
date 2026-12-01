@@ -21,8 +21,10 @@ for (const property of eligible) {
     await page.getByRole('button', { name: 'Next review', exact: true }).click();
     await expect(page.locator('.review-count')).toHaveText(`02 / ${String(reviews.length).padStart(2, '0')}`);
     await track.press('End');
+    await expect(page.locator('.review-count')).toHaveText(`${String(reviews.length).padStart(2, '0')} / ${String(reviews.length).padStart(2, '0')}`);
     await expect(page.getByRole('button', { name: 'Next review', exact: true })).toBeDisabled();
     await track.press('Home');
+    await expect(page.locator('.review-count')).toHaveText(`01 / ${String(reviews.length).padStart(2, '0')}`);
     await expect(page.getByRole('button', { name: 'Previous review', exact: true })).toBeDisabled();
     if (testInfo.project.name.includes('mobile')) {
       const box = await track.boundingBox();
