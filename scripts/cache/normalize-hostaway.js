@@ -1,21 +1,8 @@
 const { BUSINESS_TIME_ZONE, addDays, businessDateStamp, calendarFlagIsSet, dateFromStamp, isDateStamp } = require("../booking/calendar-day");
-const HOSTAWAY_PREFIX = "https://hostaway-platform.s3.us-west-2.amazonaws.com/";
-const CDN_PREFIX = "https://bookingenginecdn.hostaway.com/";
+const { importedImage: normalizeImage } = require("./hostaway-images");
 const AVAILABILITY_MAX_AGE_MS = 36 * 60 * 60 * 1000;
 const MONTH_FORMATTER = new Intl.DateTimeFormat("en-US", { month: "short", timeZone: "UTC" });
 const CARD_DATE_FORMATTER = new Intl.DateTimeFormat("en-US", { month: "short", day: "2-digit", timeZone: "UTC" });
-
-function normalizeImage(url, width = 1600) {
-  if (!url || typeof url !== "string") return null;
-  const cleanUrl = url.split("?")[0];
-  if (cleanUrl.startsWith(CDN_PREFIX)) {
-    return `${cleanUrl}?width=${width}&quality=80&format=webp&v=2`;
-  }
-  if (cleanUrl.startsWith(HOSTAWAY_PREFIX)) {
-    return `${CDN_PREFIX}${cleanUrl.slice(HOSTAWAY_PREFIX.length)}?width=${width}&quality=80&format=webp&v=2`;
-  }
-  return cleanUrl;
-}
 
 function parseDateStamp(value) {
   if (!value || typeof value !== "string") return null;

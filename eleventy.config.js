@@ -2,6 +2,7 @@ const fs = require("fs");
 const path = require("path");
 const { execFileSync } = require("child_process");
 const { renderAnalyticsTrafficScript } = require("./scripts/enforcement/analytics-traffic");
+const { templateImage } = require("./scripts/cache/hostaway-images");
 
 function formatDateLabel(isoString) {
   if (!isoString) return null;
@@ -10,25 +11,6 @@ function formatDateLabel(isoString) {
     day: "numeric",
     year: "numeric",
   }).format(new Date(isoString));
-}
-
-function toHostawayCdn(url, width = 800, quality = 82) {
-  const value = String(url || "").trim();
-  if (!value) return value;
-
-  const cleanValue = value.split("?")[0];
-
-  if (cleanValue.includes("bookingenginecdn.hostaway.com/")) {
-    return `${cleanValue}?width=${width}&quality=${quality}&format=webp&v=2`;
-  }
-
-  const hostawayPrefix = "https://hostaway-platform.s3.us-west-2.amazonaws.com/";
-  if (cleanValue.startsWith(hostawayPrefix)) {
-    const assetPath = cleanValue.slice(hostawayPrefix.length);
-    return `https://bookingenginecdn.hostaway.com/${assetPath}?width=${width}&quality=${quality}&format=webp&v=2`;
-  }
-
-  return value;
 }
 
 const ENTITY_COVERAGE_OUTPUT_PATHS = new Set([
@@ -296,9 +278,7 @@ module.exports = function(eleventyConfig) {
     return JSON.stringify(input || null);
   });
 
-  eleventyConfig.addFilter("imgProxy", function(url, width = 800) {
-    return toHostawayCdn(url, width, 82);
-  });
+  eleventyConfig.addFilter("imgProxy", templateImage);
 
   // Appends the sharp rendition (scripts/prepare-hd-property-photos.js) to a
   // srcset when one exists for this photo; otherwise adds nothing.

@@ -1,6 +1,7 @@
 const fs = require("fs");
 const path = require("path");
 const { fetchBookingEngineCalendar } = require("../../scripts/cache/booking-engine-calendar");
+const { catalogImage: toHostawayCdn } = require("../../scripts/cache/hostaway-images");
 const {
   availabilityFreshness,
   isCurrentAvailabilityRange,
@@ -10,8 +11,6 @@ const { listingIdBySlug } = require("../../scripts/booking/listing-catalog");
 
 const FALLBACK_PATH = path.join(__dirname, "properties-fallback.json");
 const VISUAL_TEST_AVAILABILITY_PATH = path.join(__dirname, "..", "..", "tests", "visual", "fixtures", "properties-availability.json");
-const HOSTAWAY_PREFIX = "https://hostaway-platform.s3.us-west-2.amazonaws.com/";
-const CDN_PREFIX = "https://bookingenginecdn.hostaway.com/";
 const BOOKING_ENGINE_PREFIX = "https://book.seascape-vacations.com/listings/";
 const LISTING_ID_BY_SLUG = listingIdBySlug(require("./properties-fallback.json"));
 const STATIC_PROPERTY_SCHEMA_FACTS_BY_SLUG = {
@@ -332,18 +331,6 @@ function loadSafePropertyProjection(projectionPath = safePropertyProjectionPath(
   const records = projectionRecords(payload);
   if (!records.length) return null;
   return normalizeProperties(mergeSafePropertyProjection(JSON.parse(fs.readFileSync(FALLBACK_PATH, "utf8")), records));
-}
-
-function toHostawayCdn(url, width = 1600) {
-  if (!url || typeof url !== "string") return url;
-  const clean = url.split("?")[0];
-  if (clean.includes("bookingenginecdn.hostaway.com/")) {
-    return `${clean}?width=${width}&quality=80&format=webp&v=2`;
-  }
-  if (clean.startsWith(HOSTAWAY_PREFIX)) {
-    return `${CDN_PREFIX}${clean.slice(HOSTAWAY_PREFIX.length)}?width=${width}&quality=80&format=webp&v=2`;
-  }
-  return clean;
 }
 
 function normalizeProperties(list) {
