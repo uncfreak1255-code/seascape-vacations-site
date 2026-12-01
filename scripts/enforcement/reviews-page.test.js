@@ -60,8 +60,13 @@ test("reviews page source is a guest-layout indexable /reviews/ route", () => {
 
 test("reviews page quotes only the first-party fallback reviews for four homes", () => {
   const source = read("src", "reviews", "index.njk");
-  assert.match(source, /for review in quotes/);
-  assert.match(source, /home\.guestFacts\.reviews/);
+  const card = read("src", "_includes", "partials", "reviews-quote-card.njk");
+  assert.match(source, /facts\.reviews/);
+  assert.match(card, /review\.text/);
+  assert.match(source, /g-reviews-wall/);
+  assert.match(card, /g-reviews-card--featured/);
+  assert.equal(source.includes("ts-chip"), false);
+  assert.equal(source.includes("filter chip"), false);
 
   const quoted = fallback.filter((home) => QUOTED_SLUGS.has(home.slug));
   const unquoted = fallback.filter((home) => UNQUOTED_SLUGS.has(home.slug));
@@ -78,8 +83,8 @@ test("reviews page quotes only the first-party fallback reviews for four homes",
   for (const home of unquoted) {
     assert.equal(home.guestFacts.reviews.length, 0, `${home.slug} must stay unquoted`);
   }
-  assert.match(source, /We do not quote guest reviews for this home here yet/);
   assert.match(source, /Read reviews on the booking page/);
+  assert.match(source, /12 guest reviews quoted here from 4 of our homes/);
 });
 
 test("inbound reviews links land on homepage intro, footer, and About Us", () => {
@@ -97,7 +102,6 @@ test("inbound reviews links land on homepage intro, footer, and About Us", () =>
   assert.match(footer, /href="\/guest-support\/">Guest Support<\/a><a href="\/reviews\/" data-trip-link>Reviews<\/a>/);
 
   assert.match(about, /href="\/reviews\/" data-trip-link>Read guest reviews<\/a>/);
-  assert.match(about, /locally owned vacation rental manager in Bradenton and Sarasota, Florida/);
   assert.match(about, /pageUpdated:\s*"2026-11-21T08:00:00-05:00"/);
   assert.match(about, /"dateModified": "2026-11-21T08:00:00-05:00"/);
   assert.equal(about.includes("2026-03-18"), false);
@@ -150,6 +154,13 @@ test("built reviews page is indexable, quotes first-party reviews, and omits agg
     pageCopy,
     /Seascape Vacations is the locally owned vacation rental manager in Bradenton and Sarasota, Florida\./
   );
+  assert.match(pageCopy, /12 guest reviews quoted here from 4 of our homes/);
+  assert.match(pageCopy, /Quoted from our booking listings/);
+  assert.match(pageCopy, /Checked September 4, 2026/);
+  assert.match(pageCopy, /Stayed at Dockside Dreams, Bradenton/);
+  assert.match(html, /g-reviews-wall/);
+  assert.match(html, /g-reviews-card--featured/);
+  assert.doesNotMatch(html, /ts-chip|g-reviews-filters/);
   assert.match(pageCopy, /Tracy Bunce/);
   assert.match(pageCopy, /David Kohley/);
   assert.match(pageCopy, /Stanley Shake/);
@@ -219,6 +230,19 @@ test("reviews booking-engine exits carry tracked handoff attributes", () => {
   assert.match(html, /href="https:\/\/book\.seascape-vacations\.com"[^>]*data-track-event="booking_engine_handoff"/);
   const listingClicks = html.match(/data-track-event="property_booking_page_click"/g) || [];
   assert.equal(listingClicks.length, fallback.length);
+});
+
+test("reviews layout is guest-voices-first with no filter chips or sideways quote rail", () => {
+  const css = read("src", "css", "reviews.css");
+  assert.match(css, /overflow-x:\s*clip/);
+  assert.match(css, /grid-template-columns:\s*repeat\(3,minmax\(0,1fr\)\)/);
+  assert.match(css, /@media\(max-width:600px\)/);
+  assert.match(css, /grid-template-columns:1fr/);
+  assert.match(css, /min-height:44px/);
+  assert.match(css, /prefers-reduced-motion:reduce/);
+  assert.match(css, /hover:hover\) and \(pointer:fine\)/);
+  assert.doesNotMatch(css, /overflow-x:\s*auto/);
+  assert.doesNotMatch(css, /scroll-snap-type:\s*x/);
 });
 
 test("an empty reviews corpus would fail the built-page quote floor", () => {

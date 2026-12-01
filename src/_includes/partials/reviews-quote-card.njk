@@ -1,0 +1,53 @@
+{%- from "partials/ui-icon.njk" import uiIcon -%}
+{%- macro reviewsInitials(name) -%}
+{%- set parts = name.split(" ") -%}
+{{- (parts | first)[0] -}}{%- if parts.length > 1 -%}{{- (parts | last)[0] -}}{%- endif -%}
+{%- endmacro -%}
+{%- macro reviewsStars(rating) -%}
+<span class="g-reviews-stars" aria-label="{{ rating }} out of 5 stars">
+  {%- for i in range(0, 5) -%}
+  <span class="g-reviews-star{% if i < rating %} is-on{% endif %}" aria-hidden="true">{{ uiIcon("star") }}</span>
+  {%- endfor -%}
+</span>
+{%- endmacro -%}
+{%- macro reviewsQuoteCard(home, review, featured) -%}
+{%- set photo = home.photography.photos[0] if home.photography and home.photography.photos and home.photography.photos.length else none -%}
+{%- set bookingHref = home.guestFacts.sourceUrl or home.bookingUrl -%}
+{%- set thumbSrc = photo.src | replace(".webp", "-800.webp") if photo else home.image -%}
+{%- set thumbAlt = photo.alt if photo else home.name -%}
+<article class="g-reviews-card{% if featured %} g-reviews-card--featured{% endif %}">
+  {% if featured and photo %}
+  <div class="g-reviews-card-photo">
+    <img src="{{ photo.src }}" srcset="{{ photo.src | replace('.webp', '-800.webp') }} 800w, {{ photo.src }} 1400w" sizes="(min-width: 1025px) 420px, calc(100vw - 40px)" width="{{ photo.width }}" height="{{ photo.height }}" alt="{{ photo.alt }}" fetchpriority="high" decoding="async">
+  </div>
+  {% endif %}
+  <div class="g-reviews-card-body">
+    <header class="g-reviews-person">
+      <span class="g-reviews-avatar" aria-hidden="true">{{ reviewsInitials(review.author) }}</span>
+      <div class="g-reviews-person-copy">
+        <p class="g-reviews-name">{{ review.author }}</p>
+        <p class="g-reviews-date">{{ review.date | monthYear }}</p>
+      </div>
+    </header>
+    {{ reviewsStars(review.rating) }}
+    <blockquote class="g-reviews-quote">
+      <p>“{{ review.text }}”</p>
+    </blockquote>
+    {% if featured %}
+    <p class="g-reviews-stayed">Stayed at {{ home.name }}, {{ home.city }}</p>
+    {% else %}
+    <footer class="g-reviews-home-meta">
+      {% if photo %}
+      <img class="g-reviews-thumb" src="{{ thumbSrc }}" width="48" height="48" alt="" loading="lazy" decoding="async">
+      {% endif %}
+      <div class="g-reviews-home-meta-copy">
+        <a class="g-reviews-home-name" href="{{ home.pageUrl }}#reviews" data-trip-link>{{ home.name }}</a>
+        {% if bookingHref %}
+        <a class="g-reviews-source" href="{{ bookingHref }}" target="_blank" rel="noopener noreferrer">Quoted from the booking listing</a>
+        {% endif %}
+      </div>
+    </footer>
+    {% endif %}
+  </div>
+</article>
+{%- endmacro -%}
