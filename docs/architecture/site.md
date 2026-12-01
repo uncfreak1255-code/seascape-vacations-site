@@ -4,7 +4,7 @@ Start with the [flow-to-source and test map](../status/current-state.md#code-map
 
 ```mermaid
 flowchart TD
-  ops[Ops safe projection] --> catalog[Eleventy property data]
+  ops[Optional Ops-format projection file] -.-> catalog[Eleventy property data]
   truth[Curated property JSON] --> catalog
   truth --> ids[Booking listing identities]
   ids --> calendar[Availability endpoint]
@@ -33,7 +33,7 @@ flowchart TD
 
 | Change | Authority and public interface | State, change boundary and verification |
 | --- | --- | --- |
-| Home identity, capacity, amenities | `src/_data/properties-fallback.json` and `properties.js` project approved facts for templates. `scripts/booking/listing-catalog.js` supplies ordered booking IDs. | The Site owns its curated seed. Ops owns the input projection. The Eleventy loader overlays allowed fields and memoizes its promise for the process. Change facts at the seed and use `property:truth:check` for derived surfaces. |
+| Home identity, capacity, amenities | `src/_data/properties-fallback.json` and `properties.js` project approved facts for templates. `scripts/booking/listing-catalog.js` supplies ordered booking IDs. | The Site owns its curated seed. A configured file may supply an Ops-format projection. Its producer is unverified. The Eleventy loader overlays allowed fields and memoizes its promise for the process. Change facts at the seed and use `property:truth:check` for derived surfaces. |
 | Stay availability | `netlify/functions/booking-availability.js` accepts arrival and departure. `scripts/booking/stay-availability.js` owns coverage, restrictions and reason codes. `scripts/cache/booking-engine-calendar.js` translates the provider response. | In-process calendar cache has a three-minute lifetime and a version guard against older in-flight loads. An incomplete calendar produces an unavailable response. The build's suggested openings use their own freshness and price-summary contract. Verify with the availability and cache suites. |
 | Trip selection, shortlist, booking handoff | `src/assets/js/conversion-tracking.js`, `catalog.js`, `guest.js` and `trip-sheet.js` bind the guest flow. URL parameters and browser storage carry trip and tracking state. | The browser owns selection and handoff lineage. Hosted checkout owns price, terms and reservation. Preserve URL and event consumers, script order, and DOM attributes. Trip-continuity, booking-handoff and browser journey tests exercise these seams. |
 | Layout, visual language and assets | `DESIGN.md`, `src/css/`, `src/_includes/layouts/` and `partials/` own the shared shell and page families. `eleventy.config.js` registers filters, transforms and asset passthrough. | Eleventy renders `src/` into `_site/`. Browser modules also communicate via globals, DOM events and attributes. Some standalone HTML pages include shared partials directly. Design fixtures and experiments under `docs/` are a separate dependency surface. |
