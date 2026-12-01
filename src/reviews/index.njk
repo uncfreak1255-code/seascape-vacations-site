@@ -1,0 +1,257 @@
+---
+layout: layouts/guest.njk
+permalink: "/reviews/"
+pageTitle: "Seascape Vacations Reviews | Bradenton & Sarasota, Florida"
+pageDescription: "Guest reviews of Seascape Vacations, the local vacation rental manager in Bradenton and Sarasota, Florida. Read verified stay reviews and book a home direct."
+pageAuthor: "Seascape Vacations Team"
+pageImage: "https://seascape-vacations.com/images/seascape-og-default.jpg"
+pageUpdated: "2026-12-01T15:42:00-05:00"
+pageStylesheet: "/css/reviews.css?v=guest-voices-copy"
+---
+{% from "partials/reviews-quote-card.njk" import reviewsQuoteCard, reviewsMarqueeSet %}
+{% set faqIdentityQ = "Is Seascape Vacations the Bradenton, Florida company?" %}
+{% set faqIdentityA = "Yes. We manage vacation rentals in Bradenton and Sarasota, Florida. A rental on Whidbey Island, Washington, uses a similar name and is a different company." %}
+{% set faqWhereQ = "Where can I read guest reviews?" %}
+{% set faqWhereA = "Here, on each home's page, and on the booking page linked from the home. The quotes on this page are the guests' own words from those listings." %}
+{% set faqBookQ = "How do I book a Seascape home?" %}
+{% set faqBookA = "Compare dates on the home's page at seascape-vacations.com, then book on our direct booking site. You can also book the same home on Airbnb or Vrbo. Compare the full checkout total before you pay." %}
+{% set faqLegalQ = "Who is the legal company behind Seascape Vacations?" %}
+{% set faqLegalA = "Seascape Vacations is the Florida name of B&T Rental Group LLC. Sunbiz listed that company Active on November 21, 2026 (document L22000510885). You can look it up on Sunbiz." %}
+{% set featuredAuthor = "Tracy Bunce" %}
+{% set featuredDate = "2025-08-10" %}
+
+<div class="g-reviews-page">
+<div class="g-wrap">
+  <nav class="g-breadcrumb g-reviews-crumb" aria-label="Breadcrumb"><a href="/" data-trip-link>Home</a><span>/</span><span aria-current="page">Reviews</span></nav>
+
+  <header class="g-reviews-hero">
+    <h1 id="reviews-heading">What guests say after they stay</h1>
+    <p class="g-lede g-reviews-subhead">Real reviews from guests at four of our homes in Bradenton and Sarasota.</p>
+  </header>
+
+  {%- set wallReviews = [] -%}
+  {%- for home in properties -%}
+    {%- set facts = home.guestFacts or {} -%}
+    {%- for review in facts.reviews or [] -%}
+      {%- if review.author != featuredAuthor or review.date != featuredDate -%}
+        {%- set _ = wallReviews.push({home: home, review: review}) -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endfor -%}
+  {%- set rowA = [] -%}
+  {%- set rowB = [] -%}
+  {%- for item in wallReviews -%}
+    {%- if loop.index0 % 2 == 0 -%}
+      {%- set _ = rowA.push(item) -%}
+    {%- else -%}
+      {%- set _ = rowB.push(item) -%}
+    {%- endif -%}
+  {%- endfor -%}
+
+  <section class="g-reviews-wall-section" id="guest-reviews" aria-labelledby="reviews-heading">
+    <div class="g-reviews-hero-feature">
+      {%- for home in properties -%}
+        {%- set facts = home.guestFacts or {} -%}
+        {%- for review in facts.reviews or [] -%}
+          {%- if review.author == featuredAuthor and review.date == featuredDate -%}
+            {{ reviewsQuoteCard(home, review, true) }}
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endfor -%}
+    </div>
+    <div class="g-reviews-quotes">
+      <input type="checkbox" id="reviews-pause" class="g-reviews-pause-input">
+      <div class="g-reviews-marquee-toolbar">
+        <label for="reviews-pause" class="g-reviews-pause">
+          <span class="g-reviews-pause-running">Pause scrolling reviews</span>
+          <span class="g-reviews-pause-paused">Play scrolling reviews</span>
+        </label>
+      </div>
+      <div class="g-reviews-wall g-reviews-marquee">
+        <div class="g-reviews-marquee-row">
+          <div class="g-reviews-marquee-track g-reviews-marquee-track--forward">
+            {{ reviewsMarqueeSet(rowA, false) }}
+            {{ reviewsMarqueeSet(rowA, true) }}
+          </div>
+        </div>
+        <div class="g-reviews-marquee-row">
+          <div class="g-reviews-marquee-track g-reviews-marquee-track--reverse">
+            {{ reviewsMarqueeSet(rowB, false) }}
+            {{ reviewsMarqueeSet(rowB, true) }}
+          </div>
+        </div>
+      </div>
+      <p class="g-reviews-source-note">From guest reviews on our booking listings, September 2026.</p>
+    </div>
+  </section>
+
+  <section class="g-reviews-homes" aria-labelledby="reviews-homes-heading">
+    <div class="g-reviews-section-intro">
+      <h2 id="reviews-homes-heading">Our homes</h2>
+      <p>Open a home, or read more reviews on its booking page.</p>
+    </div>
+    <ul class="g-reviews-home-list">
+      {% for home in properties %}
+      {% set facts = home.guestFacts or {} %}
+      {% set photo = home.photography.photos[0] if home.photography and home.photography.photos and home.photography.photos.length else none %}
+      {% set bookingHref = facts.sourceUrl or home.bookingUrl %}
+      <li class="g-reviews-home-item">
+        {% if photo %}
+        <a class="g-reviews-home-photo" href="{{ home.pageUrl }}" data-trip-link>
+          <img src="{{ photo.src | replace('.webp', '-800.webp') }}" srcset="{{ photo.src | replace('.webp', '-800.webp') }} 800w, {{ photo.src }} 1400w" sizes="(min-width: 1025px) 280px, calc(100vw - 40px)" width="{{ photo.width }}" height="{{ photo.height }}" alt="{{ photo.alt }}" loading="lazy" decoding="async">
+        </a>
+        {% endif %}
+        <div class="g-reviews-home-copy">
+          <h3><a href="{{ home.pageUrl }}" data-trip-link>{{ home.cardName or home.name }}</a></h3>
+          <p class="g-reviews-home-place">{{ home.city }}, Florida</p>
+          <div class="g-reviews-home-links">
+            <a class="g-reviews-home-link" href="{{ home.pageUrl }}" data-trip-link>See {{ home.name }}</a>
+            {% if bookingHref %}
+            <a class="g-reviews-home-link" href="{{ bookingHref }}" data-property-slug="{{ home.slug }}" data-property-booking-link data-track-event="property_booking_page_click" data-page-slug="{{ home.slug }}" data-placement="reviews_page" target="_blank" rel="noopener noreferrer">Read reviews on the booking page</a>
+            {% endif %}
+          </div>
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section class="g-reviews-about">
+    <p>These are from guests who stayed in our Bradenton and Sarasota homes.</p>
+    <p>Seascape Vacations is the Florida name of B&amp;T Rental Group LLC. Sunbiz listed that company Active on November 21, 2026 (document L22000510885). You can look it up on Sunbiz.</p>
+  </section>
+
+  <section class="g-reviews-disambiguation" aria-labelledby="reviews-disambiguation-heading">
+    <h2 id="reviews-disambiguation-heading">If you saw another Seascape</h2>
+    <p>If you landed here looking for a Seascape rental on Whidbey Island, that is a different company. We are the Bradenton and Sarasota team.</p>
+    <p>Read about the Florida team on <a href="/about-us/">About Us</a>, or <a href="/" data-trip-link>go back home</a>.</p>
+  </section>
+
+  <section class="g-reviews-cta" aria-labelledby="reviews-book-heading">
+    <h2 id="reviews-book-heading">Book a stay</h2>
+    <p>Compare dates on <a href="/properties/" data-trip-link>our homes</a>, then book on our <a href="https://book.seascape-vacations.com" data-track-event="booking_engine_handoff" data-page-slug="reviews" data-placement="reviews_page">direct booking site</a>. The same homes are on Airbnb and Vrbo. Compare the full checkout total before you pay. <a href="/guides/booking-direct-vacation-rentals/" data-trip-link>Why guests book direct</a> explains the fee math.</p>
+    <div class="g-reviews-actions">
+      <a class="g-button btn-brand" href="/properties/" data-trip-link>Browse our homes</a>
+      <a class="g-reviews-text-action" href="tel:9417048545">Call (941) 704-8545</a>
+      <a class="g-reviews-text-action" href="mailto:info@seascape-vacations.com">info@seascape-vacations.com</a>
+    </div>
+    <p class="g-reviews-gbp">Find us on <a href="{{ site.businessProfiles.googleBusinessProfile }}">Google</a>.</p>
+  </section>
+
+  <section class="g-reviews-owners" aria-labelledby="reviews-owners-heading">
+    <h2 id="reviews-owners-heading">Have a home here?</h2>
+    <p>Want a local team for a Bradenton or Sarasota home? Start on our <a href="/property-management/">property management</a> page. <a href="/about-us/">About Us</a> is the short version of who we are.</p>
+  </section>
+
+  <section class="g-reviews-faq" aria-labelledby="reviews-faq-heading">
+    <h2 id="reviews-faq-heading">Questions</h2>
+    <div class="g-faqs">
+      <details>
+        <summary>{{ faqIdentityQ }}</summary>
+        <p>{{ faqIdentityA }}</p>
+      </details>
+      <details>
+        <summary>{{ faqWhereQ }}</summary>
+        <p>{{ faqWhereA }}</p>
+      </details>
+      <details>
+        <summary>{{ faqBookQ }}</summary>
+        <p>{{ faqBookA }}</p>
+      </details>
+      <details>
+        <summary>{{ faqLegalQ }}</summary>
+        <p>{{ faqLegalA }}</p>
+      </details>
+    </div>
+  </section>
+</div>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "@id": "https://seascape-vacations.com/reviews/#webpage",
+      "name": "Seascape Vacations reviews",
+      "url": "https://seascape-vacations.com/reviews/",
+      "inLanguage": "en-US",
+      "isPartOf": { "@id": "https://seascape-vacations.com/#website" },
+      "about": { "@id": "https://seascape-vacations.com/#organization" }
+    },
+    {
+      "@type": ["LocalBusiness", "Organization"],
+      "@id": "https://seascape-vacations.com/#organization",
+      "name": "Seascape Vacations",
+      "legalName": "B&T Rental Group LLC",
+      "url": "https://seascape-vacations.com",
+      "description": {{ site.description | dump | safe }},
+      "disambiguatingDescription": {{ site.disambiguatingDescription | dump | safe }},
+      "telephone": "+1-941-704-8545",
+      "email": "info@seascape-vacations.com",
+      "areaServed": ["Bradenton, FL", "Sarasota, FL", "Anna Maria Island, FL", "Siesta Key, FL", "Longboat Key, FL"],
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Bradenton",
+        "addressRegion": "FL",
+        "postalCode": "34209",
+        "addressCountry": "US"
+      },
+      "sameAs": [
+        {% for profile in site.sameAsLinks %}
+        {{ profile | dump | safe }}{% if not loop.last %},{% endif %}
+        {% endfor %}
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://seascape-vacations.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Reviews", "item": "https://seascape-vacations.com/reviews/" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": {{ faqIdentityQ | dump | safe }},
+          "acceptedAnswer": { "@type": "Answer", "text": {{ faqIdentityA | dump | safe }} }
+        },
+        {
+          "@type": "Question",
+          "name": {{ faqWhereQ | dump | safe }},
+          "acceptedAnswer": { "@type": "Answer", "text": {{ faqWhereA | dump | safe }} }
+        },
+        {
+          "@type": "Question",
+          "name": {{ faqBookQ | dump | safe }},
+          "acceptedAnswer": { "@type": "Answer", "text": {{ faqBookA | dump | safe }} }
+        },
+        {
+          "@type": "Question",
+          "name": {{ faqLegalQ | dump | safe }},
+          "acceptedAnswer": { "@type": "Answer", "text": {{ faqLegalA | dump | safe }} }
+        }
+      ]
+    }{% for home in properties %}{% if home.guestFacts and home.guestFacts.reviews %}{% for review in home.guestFacts.reviews %}
+    ,{
+      "@type": "Review",
+      "author": { "@type": "Person", "name": {{ review.author | dump | safe }} },
+      "datePublished": {{ review.date | dump | safe }},
+      "reviewBody": {{ review.text | dump | safe }},
+      "reviewRating": {
+        "@type": "Rating",
+        "ratingValue": {{ review.rating }},
+        "bestRating": 5
+      },
+      "itemReviewed": {
+        "@type": "LodgingBusiness",
+        "name": {{ home.name | dump | safe }},
+        "url": "{{ site.url }}{{ home.pageUrl }}"
+      }
+    }{% endfor %}{% endif %}{% endfor %}
+  ]
+}
+</script>
