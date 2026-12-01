@@ -138,7 +138,7 @@ test("legacy buttons and review controls avoid transition:all and slow curves", 
   }
   const reviews = read("src/css/property-reviews.css");
   assert.doesNotMatch(reviews, /240ms/);
-  assert.match(reviews, /background-color var\(--g-hover-duration,200ms\) var\(--g-ease-out,cubic-bezier\(\.23,1,\.32,1\)\)/);
+  assert.match(reviews, /background-color var\(--g-hover-duration,150ms\) var\(--g-ease-out,cubic-bezier\(\.23,1,\.32,1\)\)/);
   assert.match(reviews, /transform var\(--g-press-duration,120ms\) var\(--g-ease-out,cubic-bezier\(\.23,1,\.32,1\)\)/);
 });
 

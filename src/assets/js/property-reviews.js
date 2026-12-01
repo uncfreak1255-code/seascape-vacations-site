@@ -2,7 +2,7 @@
 addEventListener('DOMContentLoaded', () => {
   const section = document.querySelector('[data-review-carousel]');
   if (!section) return;
-  const figures = [...section.querySelectorAll('figure')];
+  const figures = [...section.querySelectorAll('figure.g-review-card, figure')];
   if (figures.length < 2) return;
   const total = figures.length;
   const lead = Math.min(total - 1, Math.max(0, Number(section.dataset.reviewLead) || 0));
@@ -12,13 +12,13 @@ addEventListener('DOMContentLoaded', () => {
   section.classList.add('review-swipe');
   section.setAttribute('aria-label', 'Guest reviews');
   section.setAttribute('aria-roledescription', 'carousel');
-  section.querySelector('.g-label').textContent = 'Notes from the coast';
   const track = document.createElement('div');
   track.className = 'review-track';
   track.id = 'review-track';
   track.tabIndex = 0;
   track.setAttribute('aria-label', 'Guest reviews. Swipe or use left and right arrow keys.');
-  section.querySelector('h2').after(track);
+  const heading = section.querySelector('h2');
+  heading.after(track);
   cards.forEach((card, index) => {
     card.setAttribute('aria-roledescription', 'slide');
     card.setAttribute('aria-label', `Review ${index + 1} of ${total}`);

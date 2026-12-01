@@ -11,7 +11,12 @@ for (const property of eligible) {
     await expect(track.locator('figure')).toHaveCount(reviews.length);
     for (const review of reviews) {
       await expect(track).toContainText(review.text);
-      await expect(track).toContainText(`${review.author} · ${review.date} · ${review.rating}/5`);
+      const monthNames = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+      const [, y, m] = /^(\d{4})-(\d{2})-\d{2}$/.exec(review.date) || [];
+      const humanDate = y ? `${monthNames[Number(m) - 1]} ${y}` : review.date;
+      await expect(track).toContainText(review.author);
+      await expect(track).toContainText(humanDate);
+      await expect(track.locator(`[aria-label="${review.rating} out of 5 stars"]`).first()).toBeVisible();
     }
     await page.getByRole('button', { name: 'Next review', exact: true }).click();
     await expect(page.locator('.review-count')).toHaveText(`02 / ${String(reviews.length).padStart(2, '0')}`);

@@ -354,8 +354,9 @@ test("Blue House publishes verified Hostaway identity, coordinates, and no spa o
   assert.equal(rental.longitude, -82.63215404);
   assert.equal(rental.address.postalCode, "34209");
   assert.ok(rental.image.length >= 8, "blue-house must publish at least 8 rental images");
-  assert.match(html, /Guest capacity confirmed on September 30, 2026\. Other home details checked against the/);
-  assert.match(html, /booking listing<\/a> on September 13, 2026/);
+  assert.match(html, /Guest capacity confirmed on September 30, 2026/);
+  assert.match(html, /booking listing<\/a>, September 2026/);
+  assert.match(html, /You'll see live dates, the full price and cancellation terms before you pay/);
   assert.match(html, /Bedroom 4 also has a separate exterior door/);
   assert.match(html, /https:\/\/book\.seascape-vacations\.com\/listings\/589288/);
 });
