@@ -1,13 +1,5 @@
-const LISTINGS = Object.freeze([
-  { slug: "dockside-dreams", id: "206016" },
-  { slug: "the-oasis", id: "189511" },
-  { slug: "sarasota-luxe", id: "135881" },
-  { slug: "river-house", id: "135880" },
-  { slug: "bradenton-pool-home", id: "487798" },
-  { slug: "blue-house", id: "589288" },
-  { slug: "coastal-stay", id: "599394" },
-  { slug: "relaxing-oasis", id: "607228" }
-]);
+const { catalogListings } = require("./listing-catalog");
+const LISTINGS = Object.freeze(catalogListings(require("../../src/_data/properties-fallback.json")));
 
 const DATE_STAMP = /^\d{4}-\d{2}-\d{2}$/;
 const MAX_NIGHTS = 60;

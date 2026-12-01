@@ -74,6 +74,7 @@ test("calendar string flags follow the established Hostaway normalizer", () => {
 test("booking availability uses the same listing ids as the site catalog", () => {
   const { listingIdBySlug } = require("./listing-id-owned");
   const bySlug = listingIdBySlug();
+  assert.deepEqual(LISTINGS.map(({ slug }) => slug), Object.keys(bySlug));
   assert.equal(LISTINGS.length, Object.keys(bySlug).length);
   for (const listing of LISTINGS) {
     assert.equal(listing.id, bySlug[listing.slug], listing.slug);

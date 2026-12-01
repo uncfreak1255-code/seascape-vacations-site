@@ -1,7 +1,7 @@
 const fs = require("fs");
 const path = require("path");
 
-const OWNER_FILE = "src/_data/properties-fallback.json";
+const { OWNER_FILE, listingIdBySlug: indexListingIds } = require("../booking/listing-catalog");
 const TRACKING_FILE = "src/assets/js/conversion-tracking.js";
 const CLIENT_MAP_SEAM = /var PROPERTY_SLUG_BY_LISTING_ID = (?:null|\{[^}]*\});/;
 const FALLBACK_PATH = path.join(__dirname, "..", "..", "src", "_data", "properties-fallback.json");
@@ -72,26 +72,7 @@ function ensureCatalogListingIds(catalog) {
 }
 
 function listingIdBySlug(catalog = readFallbackCatalog()) {
-  if (!Array.isArray(catalog) || catalog.length === 0) {
-    throw new Error(`${OWNER_FILE} has no catalog rows`);
-  }
-
-  const map = {};
-  for (const row of catalog) {
-    const slug = rowSlug(row);
-    const listingId = row && row.listingId != null ? String(row.listingId).trim() : "";
-    if (!listingId) {
-      throw new Error(`${OWNER_FILE} row ${slug || "(missing slug)"} is missing listingId`);
-    }
-    if (!slug) {
-      throw new Error(`${OWNER_FILE} row is missing slug`);
-    }
-    if (Object.hasOwn(map, slug)) {
-      throw new Error(`${OWNER_FILE} duplicate slug ${slug}`);
-    }
-    map[slug] = listingId;
-  }
-  return map;
+  return indexListingIds(catalog);
 }
 
 function invertListingIdBySlug(bySlug) {
