@@ -43,7 +43,7 @@
       <div class="g-reviews-home-meta-copy">
         <a class="g-reviews-home-name" href="{{ home.pageUrl }}#reviews" data-trip-link{% if duplicate %} tabindex="-1"{% endif %}>{{ home.name }}</a>
         {% if bookingHref %}
-        <a class="g-reviews-source" href="{{ bookingHref }}" target="_blank" rel="noopener noreferrer"{% if duplicate %} tabindex="-1"{% endif %}>Quoted from the booking listing</a>
+        <a class="g-reviews-source" href="{{ bookingHref }}" data-property-slug="{{ home.slug }}" data-property-booking-link data-track-event="property_booking_page_click" data-page-slug="{{ home.slug }}" data-placement="reviews_quote" target="_blank" rel="noopener noreferrer"{% if duplicate %} tabindex="-1"{% endif %}>Quoted from the booking listing</a>
         {% endif %}
       </div>
     </footer>

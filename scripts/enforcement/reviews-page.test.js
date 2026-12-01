@@ -237,8 +237,18 @@ test("reviews booking-engine exits carry tracked handoff attributes", () => {
   assert.match(html, /data-track-event="property_booking_page_click"/);
   assert.match(html, /data-placement="reviews_page"/);
   assert.match(html, /href="https:\/\/book\.seascape-vacations\.com"[^>]*data-track-event="booking_engine_handoff"/);
+  const wallQuotes = fallback
+    .filter((home) => QUOTED_SLUGS.has(home.slug))
+    .reduce((count, home) => count + home.guestFacts.reviews.length, 0) - 1;
+  const quoteClicks = html.match(/data-placement="reviews_quote"/g) || [];
   const listingClicks = html.match(/data-track-event="property_booking_page_click"/g) || [];
-  assert.equal(listingClicks.length, fallback.length);
+  assert.equal(wallQuotes > 0, true, "wall must include sourced quotes besides the featured card");
+  assert.equal(quoteClicks.length, wallQuotes * 2, "unique and cloned quote cards must both track booking-listing exits");
+  assert.equal(listingClicks.length, fallback.length + wallQuotes * 2);
+  const card = read("src", "_includes", "partials", "reviews-quote-card.njk");
+  assert.match(card, /data-track-event="property_booking_page_click"/);
+  assert.match(card, /data-property-booking-link/);
+  assert.match(card, /data-placement="reviews_quote"/);
 });
 
 test("reviews layout is guest-voices-first with no filter chips or sideways quote rail", () => {
