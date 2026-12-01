@@ -34,7 +34,7 @@ Listing card: Airbnb card: photo (20:19 desktop grid, live ratio on phone), 12px
 
 Listing layout desktop: Breadcrumb → serif H1 + one meta line (★ rating · review count · city · facts) with text links right → booklet (exception) → `1fr + 380px`: content column and sticky booking card.
 
-Listing layout phone: Full-bleed swipe photo (≈292px) with round back button and “1 / 13” pill → white sheet with 20px top radius overlapping 20px → centered serif title, subtitle, facts line → rating box (score + stars | review count, “Ratings from Airbnb”) → trust rows → description → Who sleeps where (horizontal tiles) → What this place offers (6 + “Show all N amenities”) → reviews (horizontal cards + button) → Where you’ll be (map) → Things to know (rows) → sticky bottom bar.
+Listing layout phone: Full-bleed swipe photo (tap opens the full gallery) → rating row (★ score · guest review count, same figures as the home cards; links to reviews) → title, facts, short overview → Who sleeps where (tiles) → reviews (white bordered cards) → booking card → Before you book → stay film → Ask about this home. Source: `src/css/property-phone.css`, `src/assets/js/property-photo-tap.js`; page order is set by `order` in that file, not by template order. Page height target about 4,500-4,900px.
 
 Trust row: Icon (24px line, ink) + 16/600 title + 15 muted line; max 3. Only facts already published on the site (local team + phone, full price incl. mandatory fees and taxes before paying, secure Hostaway checkout). No badges, awards or invented counts.
 
