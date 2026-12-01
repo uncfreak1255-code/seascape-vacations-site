@@ -3,9 +3,14 @@
 const fs = require("node:fs");
 const { execFileSync } = require("node:child_process");
 
-function isDocumentation(file) {
+// Only conventional test entry points are exempt. Helpers, workflow files,
+// build inputs and unfamiliar paths still exercise the full performance gate.
+function isPerformanceNeutral(file) {
+  if (/[\r\n]/.test(file)) return false;
+  if (/^scripts\/(?:enforcement|recovery|evals|perf)\/[\w-]+\.test\.js$/.test(file)) return true;
+  if (/^tests\/(?:visual\/[\w-]+\.spec\.js|e2e\/[\w-]+\.e2e\.ts)$/.test(file)) return true;
   return ["AGENTS.md", "CLAUDE.md", "README.md"].includes(file) ||
-    (/^docs\/.+\.md$/.test(file) && !/[\r\n]/.test(file));
+    /^docs\/.+\.md$/.test(file);
 }
 
 function shouldRunLighthouse(eventName, event, cwd = process.cwd()) {
@@ -20,7 +25,7 @@ function shouldRunLighthouse(eventName, event, cwd = process.cwd()) {
   // Disabling rename detection includes the old source path when moved into docs.
   const files = git(["diff", "--no-renames", "--name-only", "-z", base.sha, "HEAD", "--"])
     .split("\0").filter(Boolean);
-  return files.length === 0 || files.some((file) => !isDocumentation(file));
+  return files.length === 0 || files.some((file) => !isPerformanceNeutral(file));
 }
 
 if (require.main === module) {
@@ -31,7 +36,7 @@ if (require.main === module) {
     const run = shouldRunLighthouse(eventName, event);
     if (!process.env.GITHUB_OUTPUT) throw new Error("GITHUB_OUTPUT is required");
     fs.appendFileSync(process.env.GITHUB_OUTPUT, `run_lighthouse=${run}\n`);
-    console.log(run ? "Full Lighthouse and byte-size checks required" : "Documentation-only PR; required performance check reports without Lighthouse");
+    console.log(run ? "Full Lighthouse and byte-size checks required" : "Only documentation or test entries changed; required performance check reports without Lighthouse");
   } catch (error) {
     console.error(error.message);
     process.exitCode = 1;

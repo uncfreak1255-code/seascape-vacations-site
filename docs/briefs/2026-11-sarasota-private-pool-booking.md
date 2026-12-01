@@ -65,7 +65,7 @@
 ## Source Files Changed
 
 - `src/_data/seoPages.json`
-- `scripts/enforcement/sarasota-private-pool.test.js`
+- `scripts/enforcement/private-pool-collections.test.js`
 
 ## Not In Scope
 

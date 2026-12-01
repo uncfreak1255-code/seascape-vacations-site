@@ -5,6 +5,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const { execFileSync } = require("node:child_process");
+const { createHash } = require("node:crypto");
 const sharp = require("sharp");
 
 const projectRoot = path.resolve(__dirname, "..", "..");
@@ -89,11 +90,18 @@ const SAME_SITE_PROTOCOLS = new Set(["http:", "https:"]);
 const META_TAG_RE = /<meta\b[^>]*>/gi;
 const META_ATTRIBUTE_RE = /([:\w-]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+))/gi;
 
+// Each assertion still reads the current bytes. Share the format only after
+// those exact bytes have passed both metadata inspection and full pixel decode.
+const decodedFormats = new Map();
 async function decodeImage(buffer) {
+  const digest = createHash("sha256").update(buffer).digest("hex");
+  if (decodedFormats.has(digest)) return decodedFormats.get(digest);
   try {
     const metadata = await sharp(buffer).metadata();
     await sharp(buffer).raw().toBuffer();
-    return DECODED_FORMATS[metadata.format] || null;
+    const format = DECODED_FORMATS[metadata.format] || null;
+    if (format) decodedFormats.set(digest, format);
+    return format;
   } catch {
     return null;
   }
@@ -357,6 +365,7 @@ test("image validation rejects truncated and magic-prefixed random payloads", as
   const truncated = clean.subarray(0, 512);
   const magicPrefixedRandom = Buffer.concat([clean.subarray(0, 16), Buffer.alloc(4096, 0x41)]);
 
+  assert.equal(await decodeImage(clean), "jpeg", "the intact original must decode");
   assert.equal(await decodeImage(truncated), null, "a retained JPEG header must not make truncation pass");
   assert.equal(await decodeImage(magicPrefixedRandom), null, "a valid header plus random bytes must not pass");
 });

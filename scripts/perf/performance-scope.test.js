@@ -40,8 +40,22 @@ test("the workflow CLI reports docs-only without collecting Lighthouse", (t) => 
   assert.equal(fs.readFileSync(output, "utf8"), "run_lighthouse=false\n");
 });
 
+test("PRs changing only test entries and documentation skip the performance build", (t) => {
+  const f = fixture(t);
+  for (const file of [
+    "scripts/enforcement/schema-truth.test.js", "scripts/recovery/merge-live-state.test.js",
+    "scripts/perf/perf-ratchet.test.js", "scripts/evals/run-lane.test.js",
+    "tests/visual/visual.spec.js", "tests/e2e/guide-handoff.e2e.ts", "docs/guide.md"
+  ]) f.write(file, "test-only change");
+  f.commit();
+  assert.equal(shouldRunLighthouse("pull_request", f.event(), f.root), false);
+  f.write("src/index.html", "public change");
+  f.commit();
+  assert.equal(shouldRunLighthouse("pull_request", f.event(), f.root), true);
+});
+
 test("public source, configuration, mixed and unknown changes always require audits", (t) => {
-  for (const file of ["src/index.html", "src/guide.md", "package.json", ".github/workflows/performance-budget.yml", "scripts/perf/performance-scope.js", "docs/perf.json", "unknown.md"]) {
+  for (const file of ["src/index.html", "src/guide.md", "package.json", ".github/workflows/performance-budget.yml", "scripts/perf/performance-scope.js", "docs/perf.json", "unknown.md", "tests/visual/routes.js", "scripts/perf/money-routes.js", "src/fixture.test.js"]) {
     const f = fixture(t);
     f.write(file, `changed ${file}\n`); f.commit();
     assert.equal(shouldRunLighthouse("pull_request", f.event(), f.root), true, file);
