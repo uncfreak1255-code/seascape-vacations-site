@@ -155,6 +155,25 @@ test('reviews-to-property handoff keeps dates and guests', () => {
   }
 });
 
+test('trip page pattern includes /reviews/ without growing shared JS past main', () => {
+  const trackingSource = fs.readFileSync(path.join(__dirname, '../../src/assets/js/conversion-tracking.js'), 'utf8');
+  const guestSource = fs.readFileSync(path.join(__dirname, '../../src/assets/js/guest.js'), 'utf8');
+  const trackingLine = trackingSource.split('\n').find((line) => line.includes('var TRIP_PAGE_PATTERN ='));
+  assert.ok(trackingLine, 'conversion-tracking.js must declare TRIP_PAGE_PATTERN');
+  const pattern = vm.runInNewContext(trackingLine.replace(/^\s*var TRIP_PAGE_PATTERN = /, '').replace(/;$/, ''));
+  for (const pathname of ['/', '/reviews/', '/reviews', '/properties/dockside-dreams/', '/about-us/', '/guides/', '/stays/anna-maria-island-vacation-rentals/']) {
+    assert.equal(pattern.test(pathname), true, pathname);
+  }
+  for (const pathname of ['/property-management/', '/privacy/', '/cookies/', '/guest-support/']) {
+    assert.equal(pattern.test(pathname), false, pathname);
+  }
+  assert.match(guestSource, /\/\^\\\/\(properties\|guides\|stays\|reviews\|about-us\)\?\(\\\/\|\$\)\//);
+  // Main's files are 45544 and 18504 bytes. Keep both at or below that so
+  // /property-management/ cannot fail the script ratchet for this route.
+  assert.ok(Buffer.byteLength(trackingSource) <= 45544, `conversion-tracking.js is ${Buffer.byteLength(trackingSource)} bytes`);
+  assert.ok(Buffer.byteLength(guestSource) <= 18504, `guest.js is ${Buffer.byteLength(guestSource)} bytes`);
+});
+
 test('owner and other non-guest pages never receive a remembered trip', () => {
   for (const pathname of ['/property-management/', '/property-management/revenue-review/', '/privacy/', '/cookies/']) {
     const page = runtime('', [], { pathname, storage: memory({ ...remembered, saved: Date.now() }) });
