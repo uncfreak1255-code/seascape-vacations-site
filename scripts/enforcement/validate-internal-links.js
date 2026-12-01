@@ -10,6 +10,7 @@
  * Exit 0 = clean, exit 1 = broken links found.
  */
 
+const { listBuiltHtmlFiles } = require("./rendered-route-contract");
 const fs = require("fs");
 const path = require("path");
 
@@ -25,15 +26,6 @@ const SAME_SITE_ORIGINS = [
 // ---------------------------------------------------------------------------
 // Helpers
 // ---------------------------------------------------------------------------
-
-function listHtmlFiles(dir) {
-  if (!fs.existsSync(dir)) return [];
-  return fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
-    const full = path.join(dir, entry.name);
-    if (entry.isDirectory()) return listHtmlFiles(full);
-    return full.endsWith(".html") ? [full] : [];
-  });
-}
 
 function extractInternalLinks(html) {
   const links = [];
@@ -165,7 +157,7 @@ function main() {
     process.exit(1);
   }
 
-  const htmlFiles = listHtmlFiles(SITE_DIR);
+  const htmlFiles = listBuiltHtmlFiles(SITE_DIR);
   const redirects = parseRedirects();
 
   const brokenLinks = [];     // { source, href, reason }

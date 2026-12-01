@@ -8,6 +8,7 @@ const {
   buildRouteContract,
   extractHeadTags,
   extractJsonLdObjects,
+  extractRawJsonLdBlocks,
   extractRoutePathFacts,
   extractTrackedEvents,
   extractVisibleBodyText,
@@ -179,4 +180,11 @@ test("readBuiltRoute builds a route contract after the site is built", () => {
   assertRequiredHeadTags(contract);
   assert.equal(contract.templateLeakMarkers.length, 0);
   assert.equal(contract.standaloneShellMarkers.length, 0);
+});
+
+test("schema release validation sees the original bytes in each selected script", () => {
+  const html = '<script type="application/ld+json">\u00a0{"@type":"Organization"} </script>';
+  const [raw] = extractRawJsonLdBlocks(html);
+  assert.throws(() => JSON.parse(raw), SyntaxError);
+  assert.deepEqual(extractJsonLdObjects(html), [{ "@type": "Organization" }]);
 });

@@ -1,6 +1,7 @@
 "use strict";
 
 const assert = require("node:assert/strict");
+const { listBuiltHtmlFiles } = require("./rendered-route-contract");
 const fs = require("node:fs");
 const path = require("node:path");
 const test = require("node:test");
@@ -46,14 +47,6 @@ const PROTECTED_HUBS = [
 
 const MINIMUM_SHARE_OF_PAGES = 0.7;
 
-function walkHtml(dir) {
-  return fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
-    const full = path.join(dir, entry.name);
-    if (entry.isDirectory()) return walkHtml(full);
-    return entry.name.endsWith(".html") ? [full] : [];
-  });
-}
-
 // Match an anchor whose href is exactly this hub. Deliberately anchors only:
 // a <link rel=...> or a stylesheet href is not internal-link equity, and a
 // prefix match would count /guides/anna-maria-city/ toward /guides/.
@@ -68,7 +61,7 @@ test("shared-shell edits keep internal links distributed to the protected hubs",
     `[internal-link-floor] no build output at ${siteDir} — run \`npm run build\` first`,
   );
 
-  const pages = walkHtml(siteDir);
+  const pages = listBuiltHtmlFiles(siteDir);
   assert.ok(
     pages.length > 0,
     `[internal-link-floor] ${siteDir} contained no .html pages, so this gate would pass vacuously`,

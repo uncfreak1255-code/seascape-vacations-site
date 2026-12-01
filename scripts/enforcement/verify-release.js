@@ -1,3 +1,4 @@
+const { getChangedFiles: changedFilesInRange, gitOutput } = require("./git-changes");
 const fs = require("fs");
 const path = require("path");
 const { spawnSync } = require("child_process");
@@ -41,20 +42,6 @@ function run(command, args, options = {}) {
     status: Number.isInteger(result.status) ? result.status : 1,
     signal: result.signal || "",
   };
-}
-
-function capture(command, args, options = {}) {
-  const result = spawnSync(command, args, {
-    encoding: "utf8",
-    ...options
-  });
-
-  if (result.status !== 0) {
-    const stderr = (result.stderr || "").trim();
-    throw new Error(stderr || `Command failed: ${command} ${args.join(" ")}`);
-  }
-
-  return (result.stdout || "").trim();
 }
 
 function parseArgs(argv) {
@@ -162,12 +149,7 @@ function getChangedFiles(range) {
     throw new Error("getChangedFiles requires a non-empty git range");
   }
 
-  const output = capture("git", ["diff", "--name-only", "--diff-filter=ACMR", range]);
-  return output ? output.split("\n").filter(Boolean) : [];
-}
-
-function currentGitValue(args) {
-  return capture("git", args);
+  return changedFilesInRange(range);
 }
 
 function assertNetlifyBuildTruth() {
@@ -257,8 +239,8 @@ function buildReceipt({ args, pathAssertions, checks }) {
     source: "scripts/enforcement/verify-release.js",
     repo_root: process.cwd(),
     git: {
-      branch: currentGitValue(["branch", "--show-current"]),
-      head: currentGitValue(["rev-parse", "HEAD"]),
+      branch: gitOutput(["branch", "--show-current"]),
+      head: gitOutput(["rev-parse", "HEAD"]),
       range: args.range,
     },
     path_assertions: pathAssertions,

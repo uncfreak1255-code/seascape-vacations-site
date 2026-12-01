@@ -1,3 +1,4 @@
+const { listBuiltHtmlFiles } = require("../enforcement/rendered-route-contract");
 const fs = require("fs");
 const path = require("path");
 const { read, expectContains } = require("./build-output-text");
@@ -119,23 +120,8 @@ function expectNoLeakedFrontMatter(file) {
   }
 }
 
-function listHtmlFiles(dir) {
-  const absolute = path.resolve(dir);
-  if (!fs.existsSync(absolute)) {
-    return [];
-  }
-
-  return fs.readdirSync(absolute, { withFileTypes: true }).flatMap((entry) => {
-    const fullPath = path.join(absolute, entry.name);
-    if (entry.isDirectory()) {
-      return listHtmlFiles(fullPath);
-    }
-    return fullPath.endsWith(".html") ? [fullPath] : [];
-  });
-}
-
 function expectNotContainsInHtml(dir, needle) {
-  const files = listHtmlFiles(dir);
+  const files = listBuiltHtmlFiles(path.resolve(dir));
   for (const file of files) {
     expectNotContains(file, needle);
   }
@@ -256,7 +242,7 @@ if (phase === "guides") {
   expectContains("_site/guides/anna-maria-island-vs-siesta-key/index.html", "<main>");
   expectContains("_site/guides/anna-maria-island-vs-siesta-key/index.html", "Direct answer:");
 
-  const guideFiles = listHtmlFiles("_site/guides");
+  const guideFiles = listBuiltHtmlFiles(path.resolve("_site/guides"));
   for (const file of guideFiles) {
     expectContains(file, '<meta property="og:image"');
     expectContains(file, '<meta name="twitter:image"');

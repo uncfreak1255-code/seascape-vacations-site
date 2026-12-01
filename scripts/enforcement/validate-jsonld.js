@@ -18,6 +18,7 @@
  * Exit 0 = clean, exit 1 = errors found.
  */
 
+const { extractRawJsonLdBlocks, listBuiltHtmlFiles } = require("./rendered-route-contract");
 const fs = require("fs");
 const path = require("path");
 
@@ -79,25 +80,6 @@ const SCHEMA_RULES = {
 // ---------------------------------------------------------------------------
 // Helpers
 // ---------------------------------------------------------------------------
-
-function listHtmlFiles(dir) {
-  if (!fs.existsSync(dir)) return [];
-  return fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
-    const full = path.join(dir, entry.name);
-    if (entry.isDirectory()) return listHtmlFiles(full);
-    return full.endsWith(".html") ? [full] : [];
-  });
-}
-
-function extractJsonLdBlocks(html) {
-  const blocks = [];
-  const pattern = /<script\s+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi;
-  let match;
-  while ((match = pattern.exec(html)) !== null) {
-    blocks.push(match[1]);
-  }
-  return blocks;
-}
 
 function getSchemaType(obj) {
   if (!obj || typeof obj !== "object") return null;
@@ -194,13 +176,13 @@ function main() {
     process.exit(1);
   }
 
-  const htmlFiles = listHtmlFiles(SITE_DIR);
+  const htmlFiles = listBuiltHtmlFiles(SITE_DIR);
   const errors = [];
   let totalBlocks = 0;
 
   for (const file of htmlFiles) {
     const html = fs.readFileSync(file, "utf8");
-    const blocks = extractJsonLdBlocks(html);
+    const blocks = extractRawJsonLdBlocks(html);
     const relativeFile = path.relative(SITE_DIR, file);
 
     for (let i = 0; i < blocks.length; i++) {

@@ -100,16 +100,20 @@ function extractHeadTags(html) {
   };
 }
 
-function extractJsonLdBlocks(html) {
+function extractRawJsonLdBlocks(html) {
   const blocks = [];
   const pattern = /<script\s+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi;
   let match;
 
   while ((match = pattern.exec(String(html || ""))) !== null) {
-    blocks.push(match[1].trim());
+    blocks.push(match[1]);
   }
 
   return blocks;
+}
+
+function extractJsonLdBlocks(html) {
+  return extractRawJsonLdBlocks(html).map((block) => block.trim());
 }
 
 function extractJsonLdObjects(html) {
@@ -216,6 +220,15 @@ function readRouteSource(projectRoot, relativePath) {
   });
 }
 
+function listBuiltHtmlFiles(dir) {
+  if (!fs.existsSync(dir)) return [];
+  return fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) return listBuiltHtmlFiles(full);
+    return full.endsWith(".html") ? [full] : [];
+  });
+}
+
 function readBuiltRoute(projectRoot, routePath) {
   const normalized = normalizeRoutePath(routePath);
   const builtPath = normalized === "/"
@@ -243,9 +256,11 @@ module.exports = {
   extractHeadTags,
   extractVisibleBodyText,
   extractJsonLdBlocks,
+  extractRawJsonLdBlocks,
   extractJsonLdObjects,
   extractRoutePathFacts,
   extractTrackedEvents,
+  listBuiltHtmlFiles,
   readBuiltRoute,
   readRouteSource,
   routePathFromSourcePath

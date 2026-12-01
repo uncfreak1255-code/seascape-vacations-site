@@ -1,6 +1,6 @@
 const fs = require("fs");
 const path = require("path");
-const { spawnSync } = require("child_process");
+const { getChangedFiles } = require("./git-changes");
 
 const SEARCH_DECISION_PATH_PATTERNS = [
   /^src\/guides\/.+\.(html|njk)$/i,
@@ -62,29 +62,6 @@ const REQUIRED_NAMED_CHECKS = [
 ];
 const AUTHORIZED_SOURCE_SECTION_PATTERN =
   /\b(?:source files?\s+(?:likely to change|changed(?:\s+in\s+this\s+batch)?)|changed public source files?)\b/i;
-
-function capture(command, args, options = {}) {
-  const result = spawnSync(command, args, {
-    encoding: "utf8",
-    ...options
-  });
-
-  if (result.status !== 0) {
-    const stderr = (result.stderr || "").trim();
-    throw new Error(stderr || `Command failed: ${command} ${args.join(" ")}`);
-  }
-
-  return (result.stdout || "").trim();
-}
-
-function getChangedFiles(range, cwd = process.cwd()) {
-  if (!range) {
-    return [];
-  }
-
-  const output = capture("git", ["diff", "--name-only", "--diff-filter=ACMR", range], { cwd });
-  return output ? output.split("\n").filter(Boolean) : [];
-}
 
 function findSearchDecisionFiles(changedFiles) {
   return (changedFiles || []).filter((relativePath) =>

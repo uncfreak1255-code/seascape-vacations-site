@@ -1,6 +1,6 @@
 const fs = require("fs");
 const path = require("path");
-const { spawnSync } = require("child_process");
+const { getChangedFiles } = require("./git-changes");
 
 const BRIEFS_DIR = path.join("docs", "briefs");
 const STATE_PATH = path.join(BRIEFS_DIR, "figma-mcp-state.json");
@@ -51,31 +51,6 @@ function parseArgs(argv) {
   }
 
   return parsed;
-}
-
-function capture(command, args, options = {}) {
-  const result = spawnSync(command, args, {
-    encoding: "utf8",
-    ...options
-  });
-
-  if (result.status !== 0) {
-    const stderr = (result.stderr || "").trim();
-    throw new Error(stderr || `Command failed: ${command} ${args.join(" ")}`);
-  }
-
-  return (result.stdout || "").trim();
-}
-
-function getChangedFiles(range, rootDir) {
-  if (!range) {
-    return [];
-  }
-
-  const output = capture("git", ["diff", "--name-only", "--diff-filter=ACMR", range], {
-    cwd: rootDir
-  });
-  return output ? output.split("\n").filter(Boolean) : [];
 }
 
 function extractField(text, label) {

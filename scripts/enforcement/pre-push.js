@@ -1,3 +1,4 @@
+const { getChangedFiles } = require("./git-changes");
 const fs = require("fs");
 const { spawnSync } = require("child_process");
 const { findDeploySensitivePaths, isProtectedPush, parsePushRefs } = require("./lib");
@@ -10,28 +11,6 @@ function run(command, args) {
   if (result.status !== 0) {
     process.exit(result.status || 1);
   }
-}
-
-function capture(command, args) {
-  const result = spawnSync(command, args, {
-    encoding: "utf8"
-  });
-
-  if (result.status !== 0) {
-    const stderr = (result.stderr || "").trim();
-    throw new Error(stderr || `Command failed: ${command} ${args.join(" ")}`);
-  }
-
-  return (result.stdout || "").trim();
-}
-
-function getChangedFiles(range) {
-  if (!range) {
-    return [];
-  }
-
-  const output = capture("git", ["diff", "--name-only", "--diff-filter=ACMR", range]);
-  return output ? output.split("\n").filter(Boolean) : [];
 }
 
 function buildVerificationPlan({ refs, changedFiles, range }) {
