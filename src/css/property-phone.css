@@ -39,12 +39,12 @@
 .g-booking .property-trip-context p{margin:0;color:var(--g-muted)}
 .g-booking .g-trip-form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0}
 .g-booking .g-trip-form input,.g-booking .g-trip-form select{min-width:0}
-.g-booking .g-trip-form>div{padding:8px 12px;border:1px solid var(--g-line-strong)}
+.g-booking .g-trip-form>div{padding:6px 12px;border:1px solid var(--g-line-strong)}
 .g-booking .g-trip-form>div:nth-child(1){border-radius:8px 0 0 0}
 .g-booking .g-trip-form>div:nth-child(2){border-left:0;border-radius:0 8px 0 0}
 .g-booking .g-trip-form>div:nth-child(3){grid-column:1/-1;border-top:0;border-radius:0 0 8px 8px}
-.g-booking .g-trip-form label{font:600 11px Inter,sans-serif;color:var(--g-muted)}
-.g-booking .g-trip-form input,.g-booking .g-trip-form select{height:32px;border:0;font-size:15px}
+.g-booking .g-trip-form label{font:600 12px Inter,sans-serif;color:var(--g-muted)}
+.g-booking .g-trip-form input,.g-booking .g-trip-form select{height:44px;border:0;font-size:15px}
 .g-booking .g-trip-form>button{grid-column:1/-1;margin-top:12px;min-height:52px;border-radius:8px;font:600 16px Inter,sans-serif}
 .g-booking .g-trip-form .g-form-status{grid-column:1/-1;margin:12px 0 0}
 .g-mobile-booking{background:var(--g-bg);border-top:1px solid var(--g-line);box-shadow:none}
