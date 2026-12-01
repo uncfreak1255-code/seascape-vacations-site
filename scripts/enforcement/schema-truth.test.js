@@ -56,3 +56,18 @@ test("site metadata no longer hardcodes a stale global dateUpdated field", () =>
     "src/_data/site.json should not ship a hardcoded global dateUpdated field"
   );
 });
+
+test("organization disambiguatingDescription names Miramar Beach resort before Lewes", () => {
+  const site = JSON.parse(readSource("src", "_data", "site.json"));
+  assert.match(
+    site.disambiguatingDescription,
+    /Seascape Golf, Beach and Tennis Resort in Miramar Beach, Florida/
+  );
+  const miramarIndex = site.disambiguatingDescription.indexOf(
+    "Seascape Golf, Beach and Tennis Resort in Miramar Beach, Florida"
+  );
+  const lewesIndex = site.disambiguatingDescription.indexOf(
+    "Seascape Property Management in Lewes, Delaware"
+  );
+  assert.ok(miramarIndex >= 0 && lewesIndex > miramarIndex);
+});
