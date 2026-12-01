@@ -1,39 +1,73 @@
-const fs = require("fs");
 const path = require("path");
 const test = require("node:test");
 const assert = require("node:assert/strict");
 
-const projectRoot = path.resolve(__dirname, "..", "..");
-const buildRoot = path.join(projectRoot, "_site");
+const fs = require("node:fs");
+const coverage = require("../recovery/assert-live-entity-schema-coverage");
+const { requiredRoutes, analyzeEntityCoverage } = coverage;
 
-const { analyzeEntityCoverage, requiredRoutes } = require("../recovery/assert-live-entity-schema-coverage");
-
-function routeToFile(route) {
-  const normalizedRoute = route.replace(/^\/+/, "").replace(/\/+$/, "");
-  return path.join(buildRoot, normalizedRoute, "index.html");
-}
-
-test("required routes include entity schema coverage", () => {
-  const entityFailures = [];
-  const parseFailures = [];
-
+test("built routes meet the live entity-schema contract", () => {
   for (const route of requiredRoutes) {
-    const filePath = routeToFile(route);
-    assert.equal(fs.existsSync(filePath), true, `Missing built route: ${route}`);
-
-    const html = fs.readFileSync(filePath, "utf8");
-    const analysis = analyzeEntityCoverage(html, route);
-    parseFailures.push(...analysis.parseFailures);
-
-    if (!analysis.hasEntityCoverage) {
-      entityFailures.push(route);
-    }
+    const file = path.join(__dirname, "../../_site", route, "index.html");
+    const result = analyzeEntityCoverage(fs.readFileSync(file, "utf8"), route);
+    assert.deepEqual(result.parseFailures, [], route);
+    assert.ok(result.hasEntityCoverage, `${route} is missing Organization or LocalBusiness schema`);
   }
+});
 
-  assert.deepEqual(parseFailures, [], `JSON-LD parse failures:\n${parseFailures.join("\n")}`);
-  assert.deepEqual(
-    entityFailures,
-    [],
-    `Routes missing Organization/LocalBusiness entity schema:\n${entityFailures.join("\n")}`
-  );
+test("live entity schema coverage script exports reusable helpers", () => {
+  assert.equal(Array.isArray(coverage.requiredRoutes), true);
+  assert.equal(coverage.requiredRoutes.length, 19);
+  assert.equal(typeof coverage.extractJsonLdBlocks, "function");
+  assert.equal(typeof coverage.analyzeEntityCoverage, "function");
+  assert.equal(typeof coverage.run, "function");
+});
+
+test("analyzeEntityCoverage detects valid Organization coverage", () => {
+  const html = `
+    <html>
+      <head>
+        <script type="application/ld+json">
+          {"@context":"https://schema.org","@type":"Organization","name":"Seascape Vacations"}
+        </script>
+      </head>
+      <body>ok</body>
+    </html>
+  `;
+  const result = analyzeEntityCoverage(html, "/guides/example/");
+
+  assert.deepEqual(result.parseFailures, []);
+  assert.equal(result.hasEntityCoverage, true);
+});
+
+test("analyzeEntityCoverage reports missing entity coverage", () => {
+  const html = `
+    <html>
+      <head>
+        <script type="application/ld+json">
+          {"@context":"https://schema.org","@type":"Article","headline":"Example"}
+        </script>
+      </head>
+      <body>ok</body>
+    </html>
+  `;
+  const result = analyzeEntityCoverage(html, "/guides/example/");
+
+  assert.deepEqual(result.parseFailures, []);
+  assert.equal(result.hasEntityCoverage, false);
+});
+
+test("analyzeEntityCoverage reports JSON-LD parse failures", () => {
+  const html = `
+    <html>
+      <head>
+        <script type="application/ld+json">{ "broken": true </script>
+      </head>
+      <body>ok</body>
+    </html>
+  `;
+  const result = analyzeEntityCoverage(html, "/guides/example/");
+
+  assert.equal(result.parseFailures.length, 1);
+  assert.equal(result.hasEntityCoverage, false);
 });

@@ -3,7 +3,7 @@ name: Performance Budget
 on:
   # No paths filter: this job is a required status check on main, and a
   # required check that never reports blocks the PR (adversarial review of
-  # #617, 2026-09-24). Docs-only PRs report this check without Lighthouse.
+  # #617, 2026-09-24). Documentation and test-only PRs still report this check.
   pull_request:
     branches: [main]
   schedule:

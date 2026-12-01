@@ -51,8 +51,11 @@ blobless trial did not establish a repeatable benefit.
 The hosted release and performance jobs keep full commit history for range
 checks and page dates. They defer historical file contents during checkout and
 fetch the versions Eleventy needs for per-page dates in one batch before a
-build. Documentation-only performance runs use the commit comparison without
-that extra fetch.
+build. A PR confined to Markdown documentation or test entry points skips the
+performance build and Lighthouse. The exact file patterns are in
+`scripts/perf/performance-scope.js`. Shared test helpers, site inputs,
+workflow configuration, and unknown paths still trigger the full audit.
+Scheduled and manual runs always audit all configured routes.
 
 GitHub rulesets on `main` require exactly three status checks: `build`,
 `release-safety` and `performance-budget`. Every other job is informational
@@ -61,7 +64,7 @@ and a red one does not block a merge by itself; read it anyway.
 | Workflow | Job (check name) | Runs when | Runner | Required |
 | --- | --- | --- | --- | --- |
 | `release-safety.yml` | `release-safety`, then `build` | every PR to `main` and every push to `main` | `ubuntu-latest` | yes, both |
-| `performance-budget.yml` | `performance-budget` | every PR to `main` (no paths filter, so it always reports), daily 09:17 UTC, manual | `ubuntu-latest` | yes; docs-only PRs report without running Lighthouse |
+| `performance-budget.yml` | `performance-budget` | every PR to `main` (no paths filter, so it always reports), daily 09:17 UTC, manual | `ubuntu-latest` | yes; docs/test-only PRs report without running Lighthouse |
 | `playwright-visual.yml` (Playwright Visual Gate) | `visual-regression` | PRs to `main` that touch `src/**`, `eleventy.config.js`, `playwright.config.js`, `tests/visual/**`, the visual scripts or `package-lock.json`; docs-only PRs skip it | Sawyer's own PRs: self-hosted `mac-sawbeck-seascape-vacations-site`; forks and other authors: `macos-latest` | no |
 | `e2e-flows.yml` (E2E Guest Flows) | `e2e-flows` | PRs to `main` that touch `src/**`, `eleventy.config.js`, `e2e.config.ts`, `tests/e2e/**`, `scripts/enforcement/serve-static.js` or `package*.json` | same rule as `visual-regression` | no |
 | `preview-surface.yml` | `preview-surface` | every PR to `main` | `ubuntu-latest` | no, by design |
