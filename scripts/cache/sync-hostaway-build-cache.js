@@ -1,6 +1,6 @@
-const { loadSafePropertyProjection } = require("../../src/_data/properties");
+const { availabilityFreshness } = require("./normalize-hostaway");
+const { loadSafePropertyProjection, safePropertyProjectionPath } = require("../../src/_data/properties");
 
-const AVAILABILITY_MAX_AGE_MS = 36 * 60 * 60 * 1000;
 const REQUIRED_PROPERTY_SLUGS = [
   "dockside-dreams",
   "the-oasis",
@@ -11,13 +11,8 @@ const REQUIRED_PROPERTY_SLUGS = [
   "coastal-stay"
 ];
 
-function safePropertyProjectionPath(env = process.env) {
-  return env.SEASCAPE_SAFE_PROPERTY_PROJECTION_PATH || "";
-}
-
 function validateHostawayAvailabilityPayload(payload, options = {}) {
   const now = options.now || Date.now();
-  const maxAgeMs = options.maxAgeMs || AVAILABILITY_MAX_AGE_MS;
   const requiredSlugs = options.requiredSlugs || REQUIRED_PROPERTY_SLUGS;
 
   if (!payload || !Array.isArray(payload.properties)) {
@@ -35,18 +30,18 @@ function validateHostawayAvailabilityPayload(payload, options = {}) {
     }
 
     const availability = property.availability;
-    const syncedAtMs = Date.parse(availability?.syncedAt || "");
     if (!availability || !availability.nextAvailable) {
       failures.push(`${slug}: missing next availability`);
       continue;
     }
 
-    if (!Number.isFinite(syncedAtMs)) {
+    const freshness = availabilityFreshness(availability.syncedAt, now, options.maxAgeMs || undefined);
+    if (freshness === "missing") {
       failures.push(`${slug}: missing availability syncedAt`);
       continue;
     }
 
-    if (now - syncedAtMs > maxAgeMs) {
+    if (freshness === "stale") {
       failures.push(`${slug}: stale availability synced at ${availability.syncedAt}`);
     }
   }

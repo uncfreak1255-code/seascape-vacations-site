@@ -1,18 +1,10 @@
+const { businessDateStamp } = require("../../scripts/booking/calendar-day");
 const { fetchBookingEngineCalendar } = require("../../scripts/cache/booking-engine-calendar");
 const { LISTINGS, summarizeStay, validateRange } = require("../../scripts/booking/stay-availability");
 
 const CACHE_MS = 3 * 60 * 1000;
 let cache = null;
 let loadVersion = 0;
-
-function todayStamp(now = new Date()) {
-  return new Intl.DateTimeFormat("en-CA", {
-    timeZone: "America/New_York",
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit"
-  }).format(now);
-}
 
 function json(statusCode, body) {
   return {
@@ -26,7 +18,8 @@ function json(statusCode, body) {
 }
 
 async function loadCalendars(fetchCalendar, now = new Date()) {
-  const startingDate = todayStamp(now);
+  const startingDate = businessDateStamp(now);
+  if (!startingDate) throw new Error("calendar-unavailable");
   if (cache && cache.startingDate === startingDate && now.getTime() - cache.at < CACHE_MS) {
     return cache.calendars;
   }

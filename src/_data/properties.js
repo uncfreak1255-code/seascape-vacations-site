@@ -2,6 +2,7 @@ const fs = require("fs");
 const path = require("path");
 const { fetchBookingEngineCalendar } = require("../../scripts/cache/booking-engine-calendar");
 const {
+  availabilityFreshness,
   isCurrentAvailabilityRange,
   normalizeAvailability
 } = require("../../scripts/cache/normalize-hostaway");
@@ -12,7 +13,6 @@ const VISUAL_TEST_AVAILABILITY_PATH = path.join(__dirname, "..", "..", "tests", 
 const HOSTAWAY_PREFIX = "https://hostaway-platform.s3.us-west-2.amazonaws.com/";
 const CDN_PREFIX = "https://bookingenginecdn.hostaway.com/";
 const BOOKING_ENGINE_PREFIX = "https://book.seascape-vacations.com/listings/";
-const AVAILABILITY_MAX_AGE_MS = 36 * 60 * 60 * 1000;
 const LISTING_ID_BY_SLUG = listingIdBySlug(require("./properties-fallback.json"));
 const STATIC_PROPERTY_SCHEMA_FACTS_BY_SLUG = {
   "dockside-dreams": {
@@ -141,8 +141,7 @@ function normalizeAvailabilitySummary(availability, now = Date.now()) {
   const nextAvailable = availability.nextAvailable;
   if (!nextAvailable || typeof nextAvailable !== "object") return null;
 
-  const syncedAtMs = Date.parse(availability.syncedAt || "");
-  if (!Number.isFinite(syncedAtMs) || now - syncedAtMs > AVAILABILITY_MAX_AGE_MS) {
+  if (availabilityFreshness(availability.syncedAt, now) !== "fresh") {
     return null;
   }
 
@@ -268,8 +267,8 @@ function loadFallback() {
 }
 
 // Keep: the documented outage escape hatch (scripts/README.md) for building from an ops-owned projection file.
-function safeProjectionPath() {
-  return process.env.SEASCAPE_SAFE_PROPERTY_PROJECTION_PATH || "";
+function safePropertyProjectionPath(env = process.env) {
+  return env.SEASCAPE_SAFE_PROPERTY_PROJECTION_PATH || "";
 }
 
 function projectionRecords(payload) {
@@ -325,7 +324,7 @@ function mergeSafePropertyProjection(fallbackProperties, records) {
   });
 }
 
-function loadSafePropertyProjection(projectionPath = safeProjectionPath()) {
+function loadSafePropertyProjection(projectionPath = safePropertyProjectionPath()) {
   if (!projectionPath || !fs.existsSync(projectionPath)) {
     return null;
   }
@@ -432,5 +431,6 @@ module.exports.normalizeProperties = normalizeProperties;
 module.exports.toHostawayCdn = toHostawayCdn;
 module.exports.normalizeAvailabilitySummary = normalizeAvailabilitySummary;
 module.exports.enrichMissingAvailability = enrichMissingAvailability;
+module.exports.safePropertyProjectionPath = safePropertyProjectionPath;
 module.exports.loadSafePropertyProjection = loadSafePropertyProjection;
 module.exports.mergeSafePropertyProjection = mergeSafePropertyProjection;

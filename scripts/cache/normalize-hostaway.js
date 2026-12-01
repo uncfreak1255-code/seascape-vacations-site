@@ -1,9 +1,8 @@
+const { BUSINESS_TIME_ZONE, addDays, businessDateStamp, calendarFlagIsSet, dateFromStamp, isDateStamp } = require("../booking/calendar-day");
 const HOSTAWAY_PREFIX = "https://hostaway-platform.s3.us-west-2.amazonaws.com/";
 const CDN_PREFIX = "https://bookingenginecdn.hostaway.com/";
+const AVAILABILITY_MAX_AGE_MS = 36 * 60 * 60 * 1000;
 const PLACEHOLDER_IMAGE = "/images/seascape-og-default.jpg";
-const DAY_MS = 24 * 60 * 60 * 1000;
-const BUSINESS_TIME_ZONE = "America/New_York";
-const DATE_STAMP_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 const MONTH_FORMATTER = new Intl.DateTimeFormat("en-US", { month: "short", timeZone: "UTC" });
 const CARD_DATE_FORMATTER = new Intl.DateTimeFormat("en-US", { month: "short", day: "2-digit", timeZone: "UTC" });
 
@@ -22,58 +21,21 @@ function normalizeImage(url, width = 1600) {
 function parseDateStamp(value) {
   if (!value || typeof value !== "string") return null;
   const stamp = value.slice(0, 10);
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(stamp)) return null;
-  const parsed = new Date(`${stamp}T00:00:00Z`);
-  return Number.isNaN(parsed.getTime()) || parsed.toISOString().slice(0, 10) !== stamp ? null : stamp;
+  return isDateStamp(stamp) ? stamp : null;
 }
 
-function businessDateStamp(value = Date.now(), timeZone = BUSINESS_TIME_ZONE) {
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return null;
-
-  const parts = new Intl.DateTimeFormat("en-US", {
-    timeZone,
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit"
-  }).formatToParts(date);
-  const byType = Object.fromEntries(parts.map((part) => [part.type, part.value]));
-  return `${byType.year}-${byType.month}-${byType.day}`;
+function availabilityFreshness(syncedAt, now, maxAgeMs = AVAILABILITY_MAX_AGE_MS) {
+  const stamp = Date.parse(syncedAt || "");
+  if (!Number.isFinite(stamp)) return "missing";
+  return now - stamp > maxAgeMs ? "stale" : "fresh";
 }
 
 function isCurrentAvailabilityRange(nextAvailable, options = {}) {
   if (!nextAvailable || typeof nextAvailable !== "object") return false;
-  if (
-    typeof nextAvailable.startDate !== "string" ||
-    typeof nextAvailable.endDate !== "string" ||
-    !DATE_STAMP_PATTERN.test(nextAvailable.startDate) ||
-    !DATE_STAMP_PATTERN.test(nextAvailable.endDate)
-  ) {
-    return false;
-  }
-  const startDate = parseDateStamp(nextAvailable.startDate);
-  const endDate = parseDateStamp(nextAvailable.endDate);
+  const { startDate, endDate } = nextAvailable;
+  if (!isDateStamp(startDate) || !isDateStamp(endDate)) return false;
   const today = businessDateStamp(options.now ?? Date.now(), options.timeZone || BUSINESS_TIME_ZONE);
-
-  return Boolean(startDate && endDate && today && startDate >= today && endDate > startDate);
-}
-
-function dateFromStamp(stamp) {
-  return new Date(`${stamp}T00:00:00Z`);
-}
-
-function toDateStamp(date) {
-  return date.toISOString().slice(0, 10);
-}
-
-function addDays(stamp, days) {
-  return toDateStamp(new Date(dateFromStamp(stamp).getTime() + days * DAY_MS));
-}
-
-function truthyAvailability(value) {
-  if (value === true || value === 1 || value === "1") return true;
-  if (typeof value === "string" && value.toLowerCase() === "true") return true;
-  return false;
+  return Boolean(today && startDate >= today && endDate > startDate);
 }
 
 function normalizeNumber(value) {
@@ -99,7 +61,7 @@ function normalizeCalendarDay(day) {
 
   let isAvailable = null;
   if (day.isAvailable !== undefined && day.isAvailable !== null) {
-    isAvailable = truthyAvailability(day.isAvailable);
+    isAvailable = calendarFlagIsSet(day.isAvailable);
   } else if (day.status && typeof day.status === "string") {
     isAvailable = !["blocked", "reserved", "unavailable"].includes(day.status.toLowerCase());
   }
@@ -118,8 +80,8 @@ function normalizeCalendarDay(day) {
     isAvailable,
     minimumStay: minimumStay && minimumStay > 0 ? Math.ceil(minimumStay) : 1,
     price: price && price > 0 ? Math.round(price) : null,
-    closedOnArrival: truthyAvailability(day.closedOnArrival),
-    closedOnDeparture: truthyAvailability(day.closedOnDeparture)
+    closedOnArrival: calendarFlagIsSet(day.closedOnArrival),
+    closedOnDeparture: calendarFlagIsSet(day.closedOnDeparture)
   };
 }
 
@@ -292,6 +254,7 @@ function normalizeListing(listing, slugMap = {}) {
 }
 
 module.exports = {
+  availabilityFreshness,
   BUSINESS_TIME_ZONE,
   businessDateStamp,
   isCurrentAvailabilityRange,

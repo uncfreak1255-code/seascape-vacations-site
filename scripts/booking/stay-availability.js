@@ -1,33 +1,14 @@
+const { addDays, calendarFlagIsSet, isDateStamp, nightCount } = require("./calendar-day");
 const { catalogListings } = require("./listing-catalog");
 const LISTINGS = Object.freeze(catalogListings(require("../../src/_data/properties-fallback.json")));
 
-const DATE_STAMP = /^\d{4}-\d{2}-\d{2}$/;
 const MAX_NIGHTS = 60;
-
-function parseStamp(value) {
-  if (!DATE_STAMP.test(value || "")) return null;
-  const date = new Date(`${value}T00:00:00Z`);
-  if (Number.isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== value) return null;
-  return date;
-}
-
-function addDays(stamp, days) {
-  return new Date(Date.parse(`${stamp}T00:00:00Z`) + days * 86400000).toISOString().slice(0, 10);
-}
-
-function nightCount(arrive, depart) {
-  return Math.round((Date.parse(`${depart}T00:00:00Z`) - Date.parse(`${arrive}T00:00:00Z`)) / 86400000);
-}
 
 function isOpenDay(day) {
   if (!day) return false;
-  const available = isClosed(day.isAvailable);
+  const available = calendarFlagIsSet(day.isAvailable);
   if (!available) return false;
   return !day.status || day.status === "available";
-}
-
-function isClosed(value) {
-  return value === 1 || value === true || value === "1" || (typeof value === "string" && value.toLowerCase() === "true");
 }
 
 function evaluateStay(days, arrive, depart) {
@@ -51,7 +32,7 @@ function evaluateStay(days, arrive, depart) {
 
   const minimumStay = Number(arrival.minimumStay) || null;
   if (!isOpenDay(arrival)) return { bookable: false, reason: "booked", minimumStay };
-  if (isClosed(arrival.closedOnArrival)) return { bookable: false, reason: "closed-arrival", minimumStay };
+  if (calendarFlagIsSet(arrival.closedOnArrival)) return { bookable: false, reason: "closed-arrival", minimumStay };
 
   for (let offset = 0; offset < nights; offset += 1) {
     const night = byDate.get(addDays(arrive, offset));
@@ -65,7 +46,7 @@ function evaluateStay(days, arrive, depart) {
   }
 
   const departure = byDate.get(depart);
-  if (isClosed(departure.closedOnDeparture)) {
+  if (calendarFlagIsSet(departure.closedOnDeparture)) {
     return { bookable: false, reason: "closed-departure", minimumStay };
   }
 
@@ -73,7 +54,7 @@ function evaluateStay(days, arrive, depart) {
 }
 
 function validateRange(arrive, depart) {
-  if (!parseStamp(arrive) || !parseStamp(depart) || depart <= arrive) {
+  if (!isDateStamp(arrive) || !isDateStamp(depart) || depart <= arrive) {
     return { ok: false, error: "invalid-dates" };
   }
 

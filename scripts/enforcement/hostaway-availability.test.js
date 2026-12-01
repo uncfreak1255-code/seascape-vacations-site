@@ -434,3 +434,17 @@ test("safe property projection fails closed when Blue House availability is miss
     /blue-house: missing listing/
   );
 });
+
+test("projection validation and card rendering agree at the freshness deadline", () => {
+  const { normalizeAvailabilitySummary } = require("../../src/_data/properties");
+  const now = Date.parse("2026-03-01T12:00:00Z");
+  const nextAvailable = { startDate: "2026-03-07", endDate: "2026-03-09", label: "March stay", nights: 2 };
+  const options = { now, requiredSlugs: ["fixture-home"] };
+  const availability = { syncedAt: "2026-02-28T00:00:00Z", nextAvailable };
+  const payload = { properties: [{ slug: "fixture-home", availability }] };
+
+  assert.ok(normalizeAvailabilitySummary(availability, now));
+  assert.deepEqual(validateHostawayAvailabilityPayload(payload, options), { checked: 1 });
+  assert.equal(normalizeAvailabilitySummary(availability, now + 1), null);
+  assert.throws(() => validateHostawayAvailabilityPayload(payload, { ...options, now: now + 1 }), /stale availability/);
+});
