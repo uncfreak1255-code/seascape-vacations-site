@@ -5,10 +5,10 @@ pageTitle: "Seascape Vacations Reviews | Bradenton & Sarasota, Florida"
 pageDescription: "Guest reviews of Seascape Vacations, the local vacation rental manager in Bradenton and Sarasota, Florida. Read verified stay reviews and book a home direct."
 pageAuthor: "Seascape Vacations Team"
 pageImage: "https://seascape-vacations.com/images/seascape-og-default.jpg"
-pageUpdated: "2026-12-01T14:41:00-05:00"
-pageStylesheet: "/css/reviews.css?v=guest-voices-a"
+pageUpdated: "2026-12-01T14:50:00-05:00"
+pageStylesheet: "/css/reviews.css?v=guest-voices-marquee"
 ---
-{% from "partials/reviews-quote-card.njk" import reviewsQuoteCard %}
+{% from "partials/reviews-quote-card.njk" import reviewsQuoteCard, reviewsMarqueeSet %}
 {% set faqIdentityQ = "Is Seascape Vacations the Bradenton, Florida company?" %}
 {% set faqIdentityA = "Yes. Seascape Vacations is the locally owned vacation rental manager in Bradenton and Sarasota, Florida. It is a different business from similarly named rentals and managers, including a vacation rental on Whidbey Island, Washington." %}
 {% set faqWhereQ = "Where can I read guest reviews?" %}
@@ -46,20 +46,52 @@ pageStylesheet: "/css/reviews.css?v=guest-voices-a"
     </div>
   </header>
 
+  {%- set wallReviews = [] -%}
+  {%- for home in properties -%}
+    {%- set facts = home.guestFacts or {} -%}
+    {%- for review in facts.reviews or [] -%}
+      {%- if review.author != featuredAuthor or review.date != featuredDate -%}
+        {%- set _ = wallReviews.push({home: home, review: review}) -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endfor -%}
+  {%- set rowA = [] -%}
+  {%- set rowB = [] -%}
+  {%- for item in wallReviews -%}
+    {%- if loop.index0 % 2 == 0 -%}
+      {%- set _ = rowA.push(item) -%}
+    {%- else -%}
+      {%- set _ = rowB.push(item) -%}
+    {%- endif -%}
+  {%- endfor -%}
+
   <section class="g-reviews-wall-section" id="guest-reviews" aria-labelledby="reviews-quotes-heading">
-    <div class="g-reviews-section-intro">
-      <h2 id="reviews-quotes-heading">Guest reviews of our homes</h2>
-      <p>Real reviews from the booking listings, in the guests' own words.</p>
-    </div>
-    <div class="g-reviews-wall">
-      {%- for home in properties -%}
-        {%- set facts = home.guestFacts or {} -%}
-        {%- for review in facts.reviews or [] -%}
-          {%- if review.author != featuredAuthor or review.date != featuredDate -%}
-            {{ reviewsQuoteCard(home, review, false) }}
-          {%- endif -%}
-        {%- endfor -%}
-      {%- endfor -%}
+    <div class="g-reviews-quotes">
+      <input type="checkbox" id="reviews-pause" class="g-reviews-pause-input">
+      <div class="g-reviews-section-intro">
+        <div class="g-reviews-section-heading">
+          <h2 id="reviews-quotes-heading">Guest reviews of our homes</h2>
+          <label for="reviews-pause" class="g-reviews-pause">
+            <span class="g-reviews-pause-running">Pause scrolling reviews</span>
+            <span class="g-reviews-pause-paused">Play scrolling reviews</span>
+          </label>
+        </div>
+        <p>Real reviews from the booking listings, in the guests' own words.</p>
+      </div>
+      <div class="g-reviews-wall g-reviews-marquee">
+        <div class="g-reviews-marquee-row">
+          <div class="g-reviews-marquee-track g-reviews-marquee-track--forward">
+            {{ reviewsMarqueeSet(rowA, false) }}
+            {{ reviewsMarqueeSet(rowA, true) }}
+          </div>
+        </div>
+        <div class="g-reviews-marquee-row">
+          <div class="g-reviews-marquee-track g-reviews-marquee-track--reverse">
+            {{ reviewsMarqueeSet(rowB, false) }}
+            {{ reviewsMarqueeSet(rowB, true) }}
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 

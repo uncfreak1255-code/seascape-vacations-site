@@ -51,3 +51,10 @@
   </div>
 </article>
 {%- endmacro -%}
+{%- macro reviewsMarqueeSet(items, duplicate) -%}
+<div class="g-reviews-marquee-set"{% if duplicate %} aria-hidden="true" inert{% endif %}>
+{%- for item in items -%}
+{{ reviewsQuoteCard(item.home, item.review, false) }}
+{%- endfor -%}
+</div>
+{%- endmacro -%}

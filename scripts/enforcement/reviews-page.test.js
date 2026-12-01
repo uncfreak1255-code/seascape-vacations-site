@@ -159,7 +159,10 @@ test("built reviews page is indexable, quotes first-party reviews, and omits agg
   assert.match(pageCopy, /Checked September 4, 2026/);
   assert.match(pageCopy, /Stayed at Dockside Dreams, Bradenton/);
   assert.match(html, /g-reviews-wall/);
+  assert.match(html, /g-reviews-marquee/);
   assert.match(html, /g-reviews-card--featured/);
+  assert.match(html, /aria-hidden="true" inert/);
+  assert.match(html, /id="reviews-pause"/);
   assert.doesNotMatch(html, /ts-chip|g-reviews-filters/);
   assert.match(pageCopy, /Tracy Bunce/);
   assert.match(pageCopy, /David Kohley/);
@@ -234,15 +237,25 @@ test("reviews booking-engine exits carry tracked handoff attributes", () => {
 
 test("reviews layout is guest-voices-first with no filter chips or sideways quote rail", () => {
   const css = read("src", "css", "reviews.css");
+  const source = read("src", "reviews", "index.njk");
   assert.match(css, /overflow-x:\s*clip/);
   assert.match(css, /grid-template-columns:\s*repeat\(3,minmax\(0,1fr\)\)/);
   assert.match(css, /@media\(max-width:600px\)/);
   assert.match(css, /grid-template-columns:1fr/);
   assert.match(css, /min-height:44px/);
+  assert.match(css, /\.g-reviews-home-name,\.g-reviews-source\{display:inline-flex;align-items:center;min-height:44px/);
   assert.match(css, /prefers-reduced-motion:reduce/);
   assert.match(css, /hover:hover\) and \(pointer:fine\)/);
-  assert.doesNotMatch(css, /overflow-x:\s*auto/);
-  assert.doesNotMatch(css, /scroll-snap-type:\s*x/);
+  assert.match(css, /@keyframes g-reviews-marquee/);
+  assert.match(css, /animation:g-reviews-marquee var\(--g-reviews-marquee-duration\) linear infinite/);
+  assert.match(css, /animation-play-state:paused/);
+  assert.match(css, /scroll-snap-type:\s*x mandatory/);
+  const card = read("src", "_includes", "partials", "reviews-quote-card.njk");
+  assert.match(source, /id="reviews-pause"/);
+  assert.match(source, /reviewsMarqueeSet\(rowA, true\)/);
+  assert.match(card, /aria-hidden="true" inert/);
+  assert.match(source, /Pause scrolling reviews/);
+  assert.doesNotMatch(css, /ts-chip/);
 });
 
 test("an empty reviews corpus would fail the built-page quote floor", () => {
