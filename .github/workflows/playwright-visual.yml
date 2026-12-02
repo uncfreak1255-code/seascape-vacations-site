@@ -14,16 +14,19 @@ on:
       - "package-lock.json"
       - ".github/workflows/playwright-visual.yml"
 
+permissions:
+  contents: read
+
 concurrency:
   group: playwright-visual-${{ github.event.pull_request.number }}
   cancel-in-progress: true
 
 jobs:
   visual-regression:
-    # Only owner-authored PR commits triggered (or re-run) by Sawyer use the Mac.
-    # Forks and other same-repository branch code stay on hosted macOS.
-    runs-on: ${{ (github.event.pull_request.head.repo.full_name != github.repository || github.event.pull_request.author_association != 'OWNER' || github.actor != 'uncfreak1255-code' || github.triggering_actor != 'uncfreak1255-code') && 'macos-latest' || 'mac-sawbeck-seascape-vacations-site' }}
-    timeout-minutes: 30
+    # Always hosted macOS (free: public repo). Agent PRs carry Sawyer's account, so
+    # routing by actor sent them all to his Mac, where they queued when it was off.
+    runs-on: macos-latest
+    timeout-minutes: 60
 
     steps:
       - uses: actions/checkout@v7
@@ -36,7 +39,7 @@ jobs:
 
       - run: npm ci
       - run: npx --no-install playwright install chromium
-      - run: node scripts/enforcement/run-visual-tests.js --workers=${{ runner.environment == 'self-hosted' && 2 || 1 }}
+      - run: node scripts/enforcement/run-visual-tests.js --workers=2
       - name: Upload visual results
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v7
