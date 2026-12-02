@@ -67,4 +67,34 @@ function propertyAmenityItems(property) {
     });
 }
 
-module.exports = { propertyAmenityItems, AMENITIES };
+// A highlight from property data gets the icon of the first feature it names; the words stay as written.
+const HIGHLIGHT_ICONS = [
+  [/pool/i, "pool"],
+  [/hot tub|spa\b/i, "hot-tub"],
+  [/dock|boat/i, "dock"],
+  [/waterfront|water/i, "waves"],
+  [/pickleball|basketball|court/i, "sports"],
+  [/putting|golf/i, "golf"],
+  [/game/i, "game-room"],
+  [/dining/i, "dining"],
+  [/fence|yard|turf/i, "fence"],
+  [/downtown|near|closest|location/i, "location"]
+];
+function highlightIcon(text) {
+  let best = null;
+  for (const [pattern, icon] of HIGHLIGHT_ICONS) {
+    const at = String(text || "").search(pattern);
+    if (at > -1 && (!best || at < best.at)) best = { at, icon };
+  }
+  return best ? best.icon : "check";
+}
+
+// "Bedroom 1: one king bed" or "Bunk room — Two bunk beds." becomes a room name and its beds.
+function roomParts(text) {
+  const value = String(text || "").trim();
+  const match = value.match(/^(.{1,40}?)(?::\s+|\s+—\s+)(.+)$/);
+  if (!match) return { name: value, beds: "" };
+  return { name: match[1], beds: match[2].replace(/^./, (c) => c.toUpperCase()) };
+}
+
+module.exports = { propertyAmenityItems, highlightIcon, roomParts, AMENITIES };

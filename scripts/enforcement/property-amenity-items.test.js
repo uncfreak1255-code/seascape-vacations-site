@@ -4,7 +4,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const test = require("node:test");
-const { propertyAmenityItems, AMENITIES } = require("../property-amenity-items");
+const { propertyAmenityItems, highlightIcon, roomParts, AMENITIES } = require("../property-amenity-items");
 const { AMENITY_LABELS } = require("../regenerate-property-surfaces");
 
 const root = path.resolve(__dirname, "..", "..");
@@ -53,4 +53,30 @@ test("page rows say what the JSON-LD and llms.txt labels say, except the pool ro
 test("water, pool and spa lead the list and a plain slug keeps its partner's place", () => {
   const items = propertyAmenityItems({ amenities: ["game-room", "pickleball-court", "pool"], marketing_amenities: ["private-heated-pool", "waterfront"] });
   assert.deepEqual(items.map((item) => item.slug), ["waterfront", "private-heated-pool", "game-room", "pickleball-court"]);
+});
+
+test("each highlight gets the icon of the first feature it names, and the icon exists", () => {
+  assert.equal(highlightIcon("Private Pool & Spa"), "pool");
+  assert.equal(highlightIcon("Fenced Turf Yard & Outdoor Dining"), "fence");
+  assert.equal(highlightIcon("Closest Home to IMG Academy"), "location");
+  assert.equal(highlightIcon("Something new"), "check");
+  for (const home of properties) {
+    for (const highlight of home.highlights || []) {
+      const icon = highlightIcon(highlight);
+      assert.match(iconSource, new RegExp(`name == "${icon}"`), `${home.slug}: no icon named ${icon}`);
+    }
+  }
+});
+
+test("each room splits into a name and its beds without losing words", () => {
+  assert.deepEqual(roomParts("Bedroom 1: two twin-over-full bunk beds"), { name: "Bedroom 1", beds: "Two twin-over-full bunk beds" });
+  assert.deepEqual(roomParts("Bunk room — Two bunk beds."), { name: "Bunk room", beds: "Two bunk beds." });
+  assert.deepEqual(roomParts("Loft with a sofa bed"), { name: "Loft with a sofa bed", beds: "" });
+  for (const home of properties) {
+    for (const room of home.guestFacts?.sleeping || []) {
+      const parts = roomParts(room);
+      assert.ok(parts.name && parts.beds, `${home.slug}: "${room}" should name a room and its beds`);
+      assert.equal(room.toLowerCase().replace(/[:—\s]+/g, " "), `${parts.name} ${parts.beds}`.toLowerCase().replace(/[:—\s]+/g, " "));
+    }
+  }
 });
