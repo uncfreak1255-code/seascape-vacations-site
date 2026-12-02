@@ -70,7 +70,7 @@ and a red one does not block a merge by itself; read it anyway.
 | `preview-surface.yml` | `preview-surface` | every PR to `main` | `ubuntu-latest` | no, by design |
 | `live-smoke.yml` | `live-smoke` (`report-failure` on `ubuntu-latest`) | daily 10:17 UTC; manual dispatch by Sawyer's account only | self-hosted `[self-hosted, macOS, arm64]` | not a PR check |
 | `publish-production.yml` | `publish` | daily 09:05 UTC; manual dispatch by Sawyer's account only | `ubuntu-latest` | not a PR check |
-| `update-visual-baselines.yml` | `generate-baselines` | manual dispatch only, by Sawyer's account | self-hosted `[self-hosted, macOS, arm64]` | not a check; see Refreshing visual baselines below |
+| `update-visual-baselines.yml` | `generate-baselines`, `review-baselines`, then `commit-baselines` | manual dispatch by any agent with write access; the commit waits for Sawyer's one tap on the `visual-baselines` environment | `macos-latest`, then `ubuntu-latest` | not a check; see Refreshing visual baselines below |
 
 A self-hosted job that sits in `queued` means the Mac runner is offline, not
 that the check failed; it does not fall back to GitHub-hosted compute.
@@ -78,14 +78,21 @@ that the check failed; it does not fall back to GitHub-hosted compute.
 ## Refreshing visual baselines and live smoke
 
 - Refresh a committed visual baseline only when the screenshot change is
-  intended and you have looked at the new screenshots. Start the
-  `update-visual-baselines.yml` workflow for the task branch with the route
-  slug in `grep`. It runs only for Sawyer's GitHub account, so start it from
-  the Mac session, not from a cloud thread. The bot commit does not start the
-  PR checks again; push your next real commit to start them. Run it without
-  asking Sawyer when the screenshot change is intended; use only your own PR
-  branch and report the run ID and the pushed commit. Never use it to clear a
-  diff you did not intend; that is a regression to fix.
+  intended. Start the `update-visual-baselines.yml` workflow for your task
+  branch (`gh workflow run update-visual-baselines.yml -f branch=<branch>
+  -f grep=<route-slug>`). Any agent may start it from a cloud thread. It
+  regenerates the pictures on a hosted macOS runner and uploads a
+  `baseline-review` artifact (`before/` and `after/` copies of each changed
+  picture). The commit job then waits for Sawyer to approve the
+  `visual-baselines` environment; it accepts only `.png` files under
+  `tests/visual/__screenshots__/`. Do not approve for him. After he approves,
+  the bot commit does not start the PR checks again; push one real commit to
+  run them. Use only your own PR branch and report the run ID and the pushed
+  commit. Never use it to clear a diff you did not intend; that is a
+  regression to fix. One-time setup (Sawyer): Settings -> Environments -> New
+  environment `visual-baselines` -> Required reviewers -> add himself, and
+  Deployment branches -> `main` only, so nobody can run an edited copy of the
+  workflow from another branch.
 - `visual-regression` is not a required check, so content PRs can merge with
   stale baselines. On 2026-11-23 it failed on every PR for that reason (42
   routes, reproduced locally on the runner Mac). Before refreshing, run
