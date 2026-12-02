@@ -79,13 +79,21 @@ test('the calendar greys out booked nights, no-check-in days and stays under the
   await expect(day(21)).toBeDisabled();
   await expect(day(12)).toBeDisabled();
   await expect(day(12)).toHaveClass(/is-short/);
+  await expect(day(12)).toHaveAttribute('aria-label', /, no check-in$/);
   await expect(day(19)).toBeEnabled();
+  // Tapping the chosen arrival again clears it, so a wrong first tap is easy to undo.
+  await day(19).click();
+  await expect(sheet.locator('.g-sheet-title')).toHaveText('Select check-out date');
+  await day(19).click();
+  await expect(sheet.locator('.g-sheet-title')).toHaveText('Select check-in date');
   await day(10).click();
   await expect(sheet.locator('.g-sheet-sub')).toContainText('4-night minimum.');
   for (const n of [11, 12, 13]) await expect(day(n)).toBeDisabled();
+  await expect(day(11)).toHaveAttribute('aria-label', /, under the minimum stay$/);
   await expect(day(14)).toBeEnabled();
   // Check-out may fall on the first booked day; nothing after it can.
   await expect(day(20)).toBeEnabled();
+  await expect(day(20)).toHaveAttribute('aria-label', /, check-out only$/);
   await expect(day(21)).toBeDisabled();
   await expect(day(30)).toBeDisabled();
   await day(20).click();

@@ -12,6 +12,8 @@ test("guest names keep the first name only, in normal case", () => {
   assert.equal(guestFirstName("ANN MARIE GIUDICE"), "Ann");
   assert.equal(guestFirstName("  bryce  Mewhorter "), "Bryce");
   assert.equal(guestFirstName("mary-jo o'neil"), "Mary-Jo");
+  assert.equal(guestFirstName("McDonald Smith"), "McDonald");
+  assert.equal(guestFirstName("DeShawn Lee"), "DeShawn");
   assert.equal(guestFirstName(""), "Guest");
   assert.equal(guestFirstName(undefined), "Guest");
 });

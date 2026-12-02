@@ -70,7 +70,8 @@
   // Dates calendar. Dates are plain YYYY-MM-DD strings; real availability is checked by guest.js after Save.
   var cal = null, start = '', end = '', days = [], avail = null, availAt = 0, loading = false, MAX_NIGHTS = 60;
   var homeEl = doc.querySelector('[data-property-page]'), home = homeEl && homeEl.getAttribute('data-property-page');
-  var today = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+  var nyDate = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' });
+  var today = nyDate.format(new Date());
   var fmt = function (o) { var f = new Intl.DateTimeFormat('en-US', Object.assign({ timeZone: 'UTC' }, o)); return function (s) { return f.format(new Date(s + 'T12:00:00Z')); }; };
   var monthName = fmt({ month: 'long', year: 'numeric' }), longDay = fmt({ weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }), shortDay = fmt({ month: 'short', day: 'numeric' }), fullDay = fmt({ month: 'short', day: 'numeric', year: 'numeric' });
   function nights(a, b) { return Math.round((Date.parse(b + 'T12:00:00Z') - Date.parse(a + 'T12:00:00Z')) / 864e5); }
@@ -87,6 +88,7 @@
         if (!body || body.ok !== true || !Array.isArray(body.days)) throw new Error('calendar');
         avail = {}; body.days.forEach(function (d) { avail[d.date] = d; });
         availAt = Date.now(); loading = false;
+        if (start && !end && !canArrive(start)) start = '';
         if (cal) paint();
       })
       .catch(function () { loading = false; });
@@ -129,7 +131,8 @@
       var b = e.target.closest('.g-cal-day');
       if (!b || b.disabled) return;
       var date = b.getAttribute('data-date');
-      if (!start || end || date <= start) { start = date; end = ''; } else end = date;
+      if (start && !end && date === start) start = '';
+      else if (!start || end || date < start) { start = date; end = ''; } else end = date;
       paint();
     });
     // One tab stop for the whole grid; arrows, Home/End and Page keys move between days.
@@ -169,7 +172,8 @@
       b.classList.toggle('is-in', !!end && date > start && date < end);
       b.classList.toggle('has-end', isStart && !!end);
       b.setAttribute('aria-pressed', isStart || isEnd ? 'true' : 'false');
-      b.setAttribute('aria-label', longDay(date) + (taken ? (rule ? ', booked' : ', check-out only') : ''));
+      var why = rule === 'past' ? '' : taken ? (rule ? ', booked' : picking && date > start ? ', check-out only' : '') : rule === 'short' ? (picking && date > start ? ', under the minimum stay' : ', no check-in') : rule === 'far' ? ', not available' : '';
+      b.setAttribute('aria-label', longDay(date) + why);
     });
     var min = start && avail && avail[start] && avail[start].minimumStay;
     if (!start) { cal.title.textContent = 'Select check-in date'; cal.sub.textContent = 'Add your trip dates.'; }
@@ -197,7 +201,9 @@
     if (!form) return;
     if (!cal) buildCalendar();
     loadAvailability();
+    today = nyDate.format(new Date());
     start = form.querySelector('.g-arrive').value; end = form.querySelector('.g-depart').value;
+    if (start < today) start = '';
     if (!start || end <= start) end = '';
     paint(); cal.el.showModal();
     var from = start && cal.body.querySelector('[data-date="' + start + '"]');
