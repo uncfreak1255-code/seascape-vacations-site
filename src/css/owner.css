@@ -1,8 +1,4 @@
-/* Waterline: owner acquisition page (/property-management/). Loaded after guest.css
-   via the layout's pageStylesheet slot; rules that collide with `.guest-site p` or
-   `.guest-site button` carry the .guest-site prefix to outrank them; tokens come from guest.css. Every control keeps the 44px floor,
-   no text under 12px, rules not shadows. Page chrome stays Waterline; the evaluation
-   form is Direction A on v4 tokens: --g-bg / --g-ink / --g-line-control, accent button and focus, site-wide Inter. */
+/* Owner acquisition page (/property-management/), loaded after guest.css via pageStylesheet. Rules that collide with `.guest-site p` or `.guest-site button` carry the .guest-site prefix. Controls keep the 44px floor, no text under 12px. Evaluation form: v4 tokens (--g-bg, --g-ink, --g-line-control). */
 /* Hero: dusk photo, one field. A real managed home under an ink scrim, paper type,
    and a single search-bar field. Steps 2-4 open as a white card beneath it. */
 .g-owner-hero{position:relative;isolation:isolate;display:grid;align-items:end;min-height:min(760px,calc(100svh - 92px));padding:56px 0 32px;color:var(--g-paper);background:var(--g-ink);border-bottom:1px solid var(--g-rule);overflow:hidden}
