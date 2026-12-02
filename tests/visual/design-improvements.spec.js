@@ -91,7 +91,9 @@ test('comparison keeps close and home names visible while scrolling both axes', 
   await expect(dialog).not.toBeVisible();
 });
 
-test('property facts precede photos and booking on desktop and mobile', async ({ page }, testInfo) => {
+// Desktop puts the facts above the photos; a phone opens on the photo like a booking app, with the facts on the first screen just under it.
+test('property facts sit on the first screen, above the photos on desktop and just under the photo on a phone', async ({ page }, testInfo) => {
+  const mobile = testInfo.project.name.includes('mobile');
   for (const slug of ['dockside-dreams', 'the-oasis', 'sarasota-luxe']) {
     await page.goto(`/properties/${slug}/`, { waitUntil: 'networkidle' });
     await page.evaluate(() => document.fonts.ready);
@@ -99,7 +101,8 @@ test('property facts precede photos and booking on desktop and mobile', async ({
     await expect(facts).toBeInViewport({ ratio: 1 });
     const box = await facts.boundingBox();
     const photo = await page.locator('.g-gallery:visible, .inpage-book:visible').boundingBox();
-    expect(box.y + box.height).toBeLessThanOrEqual(photo.y);
+    if (mobile) expect(box.y).toBeGreaterThanOrEqual(photo.y + photo.height - 24);
+    else expect(box.y + box.height).toBeLessThanOrEqual(photo.y);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     if (slug === 'dockside-dreams') await page.screenshot({ path: testInfo.outputPath('property-facts.png'), scale: 'css' });
   }

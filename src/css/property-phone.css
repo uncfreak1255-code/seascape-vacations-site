@@ -19,7 +19,7 @@
 .g-property-columns{margin-top:0;gap:0}
 .g-property-content{display:contents}
 .g-property-columns>*,.g-property-content>*{min-width:0;max-width:100%}
-#overview{order:1}#sleeping{order:2}#amenities{order:3}#reviews{order:4}.g-booking{order:5}[id=before-booking]{order:6}#stay-story{order:7}#ask-about-home{order:8}
+#overview{order:1}#sleeping{order:2}#amenities{order:3}/* The booking card sits above the reviews, where a booking app puts its dates. */.g-booking{order:4}#reviews{order:5}[id=before-booking]{order:6}#stay-story{order:7}#ask-about-home{order:8}
 .g-detail-section{padding:28px 0;border:0;overflow-x:clip}
 .g-detail-section h2,.g-booking h2{font:600 22px/1.2 Inter,sans-serif;letter-spacing:-.02em;margin:0 0 14px}
 #overview>h2{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}

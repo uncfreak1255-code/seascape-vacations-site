@@ -73,7 +73,7 @@
   var nyDate = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' });
   var today = nyDate.format(new Date());
   var fmt = function (o) { var f = new Intl.DateTimeFormat('en-US', Object.assign({ timeZone: 'UTC' }, o)); return function (s) { return f.format(new Date(s + 'T12:00:00Z')); }; };
-  var monthName = fmt({ month: 'long', year: 'numeric' }), longDay = fmt({ weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }), shortDay = fmt({ month: 'short', day: 'numeric' }), fullDay = fmt({ month: 'short', day: 'numeric', year: 'numeric' });
+  var monthName = fmt({ month: 'long', year: 'numeric' }), longDay = fmt({ weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }), shortDay = fmt({ month: 'short', day: 'numeric' }), dayLabel = fmt({ weekday: 'short', month: 'short', day: 'numeric' }), fullDay = fmt({ month: 'short', day: 'numeric', year: 'numeric' });
   function nights(a, b) { return Math.round((Date.parse(b + 'T12:00:00Z') - Date.parse(a + 'T12:00:00Z')) / 864e5); }
   function pad(n) { return n < 10 ? '0' + n : '' + n; }
   function addDays(s, n) { return new Date(Date.parse(s + 'T12:00:00Z') + n * 864e5).toISOString().slice(0, 10); }
@@ -124,9 +124,12 @@
     cal.body.innerHTML = html;
     days = [].slice.call(cal.body.querySelectorAll('.g-cal-day'));
     cal.title.textContent = 'Select check-in date';
+    // Like a booking app: Close and Clear dates at the top, the trip length beside Save at the bottom.
+    var head = cal.el.querySelector('.g-sheet-head');
+    head.insertAdjacentHTML('beforeend', '<button type="button" class="g-sheet-clear">Clear dates</button>');
     cal.foot.hidden = false;
-    cal.foot.innerHTML = '<button type="button" class="g-sheet-clear">Clear dates</button><button type="button" class="g-button btn-brand g-sheet-save">Save</button>';
-    cal.clear = cal.foot.querySelector('.g-sheet-clear'); cal.save = cal.foot.querySelector('.g-sheet-save');
+    cal.foot.innerHTML = '<p class="g-sheet-trip"></p><button type="button" class="g-button btn-brand g-sheet-save">Save</button>';
+    cal.clear = head.querySelector('.g-sheet-clear'); cal.trip = cal.foot.querySelector('.g-sheet-trip'); cal.save = cal.foot.querySelector('.g-sheet-save');
     cal.body.addEventListener('click', function (e) {
       var b = e.target.closest('.g-cal-day');
       if (!b || b.disabled) return;
@@ -174,15 +177,25 @@
       b.setAttribute('aria-pressed', isStart || isEnd ? 'true' : 'false');
       var why = rule === 'past' ? '' : taken ? (rule ? ', booked' : picking && date > start ? ', check-out only' : '') : rule === 'short' ? (picking && date > start ? ', under the minimum stay' : ', no check-in') : rule === 'far' ? ', not available' : '';
       b.setAttribute('aria-label', longDay(date) + why);
+      b.removeAttribute('data-tag');
     });
     var min = start && avail && avail[start] && avail[start].minimumStay;
+    var startDay = start && days.filter(function (b) { return b.getAttribute('data-date') === start; })[0];
+    // The minimum stay shows as a small tag above the arrival day; the line under the title says it for a screen reader.
+    if (startDay && !end && min > 1) {
+      var col = new Date(start + 'T12:00:00Z').getUTCDay();
+      startDay.setAttribute('data-tag', min + '-night minimum');
+      startDay.classList.toggle('tag-l', col === 0); startDay.classList.toggle('tag-r', col === 6);
+    }
+    var span = !start || !end ? '' : start.slice(0, 4) === end.slice(0, 4) ? dayLabel(start) + ' – ' + dayLabel(end) : fullDay(start) + ' – ' + fullDay(end);
     if (!start) { cal.title.textContent = 'Select check-in date'; cal.sub.textContent = 'Add your trip dates.'; }
-    else if (!end) { cal.title.textContent = 'Select check-out date'; cal.sub.textContent = 'Arriving ' + longDay(start) + '.' + (min > 1 ? ' ' + min + '-night minimum.' : ''); }
+    else if (!end) { cal.title.textContent = 'Select check-out date'; cal.sub.textContent = dayLabel(start) + ' –'; if (min > 1) cal.sub.insertAdjacentHTML('beforeend', '<span class="g-sr-only"> ' + min + '-night minimum.</span>'); }
     else {
       var n = nights(start, end);
       cal.title.textContent = n + (n === 1 ? ' night' : ' nights');
-      cal.sub.textContent = start.slice(0, 4) === end.slice(0, 4) ? shortDay(start) + ' – ' + fullDay(end) : fullDay(start) + ' – ' + fullDay(end);
+      cal.sub.textContent = span;
     }
+    cal.trip.innerHTML = span ? '<strong>' + cal.title.textContent + '</strong><span>' + span + '</span>' : '<span>' + (start ? 'Add a check-out date' : 'Add your dates') + '</span>';
     cal.clear.disabled = !start; cal.save.disabled = !!start && !end;
     var stop = days.filter(function (b) { return b.getAttribute('data-date') === start; })[0] || days.filter(function (b) { return !b.disabled; })[0];
     days.forEach(function (b) { b.tabIndex = b === stop ? 0 : -1; });
@@ -210,13 +223,25 @@
     cal.body.scrollTop = from ? Math.max(0, from.closest('.g-cal-month').offsetTop - cal.body.offsetTop - 8) : 0;
   }
 
+  // On a phone the booking card's date boxes open the calendar and read "Add date" until a date is chosen.
+  var hits = [];
+  function syncHits() {
+    hits.forEach(function (h) {
+      var v = h.input.value, text = v ? dayLabel(v) : 'Add date';
+      h.hit.firstChild.textContent = text; h.hit.classList.toggle('is-set', !!v);
+      h.hit.setAttribute('aria-label', h.name + ': ' + text + '. Choose dates');
+    });
+  }
   if (form) {
     [].slice.call(form.children, 0, 2).forEach(function (cell) {
       var hit = doc.createElement('button');
       hit.type = 'button'; hit.className = 'g-dates-hit'; hit.setAttribute('data-dates-open', ''); hit.setAttribute('aria-haspopup', 'dialog');
-      hit.setAttribute('aria-label', cell.querySelector('label').textContent + ': choose dates');
+      hit.appendChild(doc.createElement('span'));
       cell.appendChild(hit);
+      hits.push({ hit: hit, input: cell.querySelector('input'), name: cell.querySelector('label').textContent });
     });
+    form.addEventListener('input', syncHits); form.addEventListener('change', syncHits);
+    syncHits();
   }
 
   doc.addEventListener('click', function (e) {
@@ -239,6 +264,7 @@
       var span = a.slice(5, 7) === b.slice(5, 7) && a.slice(0, 4) === b.slice(0, 4) ? shortDay(a) + ' – ' + (+b.slice(8)) : shortDay(a) + ' – ' + shortDay(b);
       if (b.slice(0, 4) !== today.slice(0, 4) || a.slice(0, 4) !== b.slice(0, 4)) span += ', ' + b.slice(0, 4);
       var text = span + (g ? ' · ' + (g === '17' ? 'more than 16 guests' : g + (g === '1' ? ' guest' : ' guests')) : '');
+      syncHits();
       if (tripLabel.textContent === text) return;
       tripLabel.textContent = text;
     };
