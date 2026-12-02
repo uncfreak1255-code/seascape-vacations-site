@@ -38,8 +38,8 @@ axe accessibility checks.
 
 Dependency-manifest and release-workflow changes also install locked Chromium and run the complete existing accessibility spec inside `release-safety`. A failed browser result fails that required job; optional or cancelled visual results do not substitute for it. The dependency comparison fails when its Git range cannot be read.
 
-The visual workflow uses one worker on GitHub-hosted runners (it used two when
-it ran on the self-hosted Mac). A four-run, counterbalanced local trial on 2026-11-03
+The visual workflow uses two workers and a 60-minute budget on hosted macOS.
+One worker timed out at 30 minutes on 2026-12-02 (834 tests). A four-run, counterbalanced local trial on 2026-11-03
 reduced median full-suite time from 934.9s to 470.4s (49.7%) with identical
 616 passed / 38 skipped results and no retries. Assertions, baselines and
 tolerances stayed fixed. Local defaults remain one worker; use `--workers=2`
