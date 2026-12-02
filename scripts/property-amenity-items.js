@@ -39,13 +39,25 @@ const SUPERSEDED_BY = {
   dock: "private-dock"
 };
 
+// Pool, water and spa lead the list; everything else keeps the order in property data.
+const LEAD = ["waterfront", "private-heated-pool", "pool", "hot-tub-spa", "hot-tub", "spa", "private-dock", "dock"];
+
 function propertyAmenityItems(property) {
   const slugs = [...new Set([...(property.amenities || []), ...(property.marketing_amenities || [])])]
     .filter((slug) => slug !== "pet-friendly" || property.guestFacts?.pets?.status === "approval");
   const listed = new Set(slugs);
-  return slugs
-    .filter((slug) => !(SUPERSEDED_BY[slug] && listed.has(SUPERSEDED_BY[slug])))
-    .map((slug) => {
+  // A plain slug gives its place to the specific partner when both are listed.
+  const kept = [];
+  for (const slug of slugs) {
+    const partner = SUPERSEDED_BY[slug];
+    const use = partner && listed.has(partner) ? partner : slug;
+    if (!kept.includes(use)) kept.push(use);
+  }
+  const rank = (slug) => (LEAD.includes(slug) ? LEAD.indexOf(slug) : LEAD.length);
+  return kept
+    .map((slug, index) => ({ slug, index }))
+    .sort((a, b) => rank(a.slug) - rank(b.slug) || a.index - b.index)
+    .map(({ slug }) => {
       const known = AMENITIES[slug];
       return {
         slug,

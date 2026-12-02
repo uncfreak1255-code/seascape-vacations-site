@@ -39,3 +39,22 @@ test('the dates calendar fills the booking fields and the bottom bar', async ({ 
   await expect(page.locator('.g-depart')).toHaveValue(picked[1]);
   await expect(page.locator('.g-mobile-booking [data-mobile-trip]')).toContainText('–');
 });
+
+test('the calendar has one tab stop, arrow keys move between days, and a tap beside the title keeps it open', async ({ page }) => {
+  await page.locator('.g-mobile-booking [data-booking-action]').click();
+  const sheet = page.locator('#g-sheet-dates');
+  await expect(sheet).toBeVisible();
+  await expect(sheet.locator('.g-cal-day[tabindex="0"]')).toHaveCount(1);
+  const first = sheet.locator('.g-cal-day[tabindex="0"]');
+  const firstDate = await first.getAttribute('data-date');
+  await first.focus();
+  await page.keyboard.press('ArrowRight');
+  const moved = await page.evaluate(() => document.activeElement.dataset.date);
+  expect(moved > firstDate).toBe(true);
+  await page.keyboard.press('ArrowDown');
+  const down = await page.evaluate(() => document.activeElement.dataset.date);
+  expect((Date.parse(down) - Date.parse(moved)) / 864e5).toBe(7);
+  const box = await sheet.locator('.g-sheet-title').boundingBox();
+  await page.mouse.click(6, box.y + box.height / 2);
+  await expect(sheet).toBeVisible();
+});

@@ -5,6 +5,7 @@
   var phone = window.matchMedia('(max-width:700px)');
   var form = doc.querySelector('form[data-booking-url]');
   var X = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6 18 18"/><path d="m6 18 12-12"/></svg>';
+  if (!(window.HTMLDialogElement && HTMLDialogElement.prototype.showModal)) return;
   root.classList.add('g-sheets-ready');
 
   // A dragged-down head closes the sheet on a fast flick or past 120px; otherwise it springs back.
@@ -19,12 +20,13 @@
       if (!on) return;
       dy = Math.max(0, e.clientY - y0); d.style.transform = 'translateY(' + dy + 'px)';
     });
-    function end(e) {
+    function end(e, cancelled) {
       if (!on) return;
       on = false; d.style.transition = ''; d.style.transform = '';
-      if (dy > 120 || dy / Math.max(1, e.timeStamp - t0) > 0.6) d.close();
+      if (!cancelled && (dy > 120 || dy / Math.max(1, e.timeStamp - t0) > 0.6)) d.close();
     }
-    head.addEventListener('pointerup', end); head.addEventListener('pointercancel', end);
+    head.addEventListener('pointerup', end);
+    head.addEventListener('pointercancel', function (e) { end(e, true); });
   }
 
   function make(id) {
@@ -79,10 +81,10 @@
       var y = ty + Math.floor((tm + i) / 12), m = (tm + i) % 12;
       var lead = new Date(Date.UTC(y, m, 1)).getUTCDay(), count = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
       var iso0 = y + '-' + pad(m + 1) + '-01';
-      html += '<section class="g-cal-month" aria-label="' + monthName(iso0) + '"><h3>' + monthName(iso0) + '</h3><div class="g-cal-grid">' + new Array(lead + 1).join('<i></i>');
+      html += '<section class="g-cal-month"><h3>' + monthName(iso0) + '</h3><div class="g-cal-grid">' + new Array(lead + 1).join('<i></i>');
       for (var d = 1; d <= count; d++) {
         var iso = y + '-' + pad(m + 1) + '-' + pad(d);
-        html += '<button type="button" class="g-cal-day" data-date="' + iso + '" aria-label="' + longDay(iso) + '"' + (iso < today ? ' disabled' : '') + '><span>' + d + '</span></button>';
+        html += '<button type="button" class="g-cal-day" tabindex="-1" data-date="' + iso + '" aria-label="' + longDay(iso) + '"' + (iso < today ? ' disabled' : '') + '><span>' + d + '</span></button>';
       }
       html += '</div></section>';
     }
@@ -99,8 +101,25 @@
       if (!start || end || date <= start) { start = date; end = ''; } else end = date;
       paint();
     });
+    // One tab stop for the whole grid; arrows, Home/End and Page keys move between days.
+    cal.body.addEventListener('keydown', function (e) {
+      var b = e.target.closest && e.target.closest('.g-cal-day');
+      if (!b) return;
+      var step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7, PageUp: -28, PageDown: 28 }[e.key];
+      var i = days.indexOf(b), next = step === undefined ? -1 : i + step;
+      if (e.key === 'Home') next = i - new Date(b.getAttribute('data-date') + 'T12:00:00Z').getUTCDay();
+      if (e.key === 'End') next = i + 6 - new Date(b.getAttribute('data-date') + 'T12:00:00Z').getUTCDay();
+      if (next < 0 || next >= days.length) return;
+      e.preventDefault();
+      if (!days[next].disabled) focusDay(days[next]);
+    });
     cal.clear.addEventListener('click', function () { start = ''; end = ''; paint(); });
     cal.save.addEventListener('click', saveDates);
+  }
+
+  function focusDay(b) {
+    days.forEach(function (x) { x.tabIndex = -1; });
+    b.tabIndex = 0; b.focus();
   }
 
   function paint() {
@@ -119,6 +138,8 @@
       cal.sub.textContent = start.slice(0, 4) === end.slice(0, 4) ? shortDay(start) + ' – ' + fullDay(end) : fullDay(start) + ' – ' + fullDay(end);
     }
     cal.clear.disabled = !start; cal.save.disabled = !!start && !end;
+    var stop = days.filter(function (b) { return b.getAttribute('data-date') === start; })[0] || days.filter(function (b) { return !b.disabled; })[0];
+    days.forEach(function (b) { b.tabIndex = b === stop ? 0 : -1; });
   }
 
   function saveDates() {
@@ -134,7 +155,7 @@
     if (!form) return;
     if (!cal) buildCalendar();
     start = form.querySelector('.g-arrive').value; end = form.querySelector('.g-depart').value;
-    if (end <= start) end = '';
+    if (!start || end <= start) end = '';
     paint(); cal.el.showModal();
     var from = start && cal.body.querySelector('[data-date="' + start + '"]');
     cal.body.scrollTop = from ? Math.max(0, from.closest('.g-cal-month').offsetTop - cal.body.offsetTop - 8) : 0;
@@ -163,15 +184,14 @@
   // The bottom bar has room for "Dec 14 – 21 · 4 guests", not the long label the page uses elsewhere.
   var tripLabel = doc.querySelector('.g-mobile-booking [data-mobile-trip]');
   if (tripLabel && form) {
-    var compacting = false;
     var compact = function () {
       var a = form.querySelector('.g-arrive').value, b = form.querySelector('.g-depart').value, g = form.querySelector('.g-guests').value;
-      if (compacting || !a || !b) return;
+      if (!a || !b) return;
       var span = a.slice(5, 7) === b.slice(5, 7) && a.slice(0, 4) === b.slice(0, 4) ? shortDay(a) + ' – ' + (+b.slice(8)) : shortDay(a) + ' – ' + shortDay(b);
       if (b.slice(0, 4) !== today.slice(0, 4) || a.slice(0, 4) !== b.slice(0, 4)) span += ', ' + b.slice(0, 4);
       var text = span + (g ? ' · ' + (g === '17' ? 'more than 16 guests' : g + (g === '1' ? ' guest' : ' guests')) : '');
       if (tripLabel.textContent === text) return;
-      compacting = true; tripLabel.textContent = text; compacting = false;
+      tripLabel.textContent = text;
     };
     new MutationObserver(compact).observe(tripLabel, { childList: true, characterData: true, subtree: true });
     compact();
@@ -187,8 +207,8 @@
       if (navigator.share) { navigator.share(data).catch(function () {}); return; }
       navigator.clipboard.writeText(data.url).then(function () {
         if (!note) return;
-        note.textContent = 'Link copied'; note.classList.add('is-on'); clearTimeout(timer);
-        timer = setTimeout(function () { note.classList.remove('is-on'); }, 2000);
+        clearTimeout(timer); note.textContent = ''; note.classList.add('is-on');
+        timer = setTimeout(function () { note.textContent = 'Link copied'; timer = setTimeout(function () { note.classList.remove('is-on'); }, 2000); }, 60);
       }, function () {});
     });
   });

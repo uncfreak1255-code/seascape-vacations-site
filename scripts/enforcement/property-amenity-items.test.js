@@ -5,6 +5,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const test = require("node:test");
 const { propertyAmenityItems, AMENITIES } = require("../property-amenity-items");
+const { AMENITY_LABELS } = require("../regenerate-property-surfaces");
 
 const root = path.resolve(__dirname, "..", "..");
 const properties = require(path.join(root, "src", "_data", "properties-fallback.json"));
@@ -36,4 +37,20 @@ test("the pool row does not promise pool heat", () => {
   const labels = properties.flatMap((property) => propertyAmenityItems(property).map((item) => item.label.toLowerCase()));
   assert.ok(labels.length > 0);
   assert.ok(labels.every((label) => !label.includes("heated")), "heat terms stay in the page FAQ");
+});
+
+test("page rows say what the JSON-LD and llms.txt labels say, except the pool row", () => {
+  // The structured data keeps "private heated pool"; the visible row stays quiet about heat (paid option at most homes).
+  const INTENTIONAL = new Set(["private-heated-pool"]);
+  const plain = (text) => text.toLowerCase().replace(/[^a-z0-9]/g, "");
+  for (const [slug, [label]] of Object.entries(AMENITIES)) {
+    // The structured-data side falls back to the slug itself for a slug it has no label for.
+    const schemaLabel = AMENITY_LABELS[slug] || slug.replace(/[-_]+/g, " ");
+    if (!INTENTIONAL.has(slug)) assert.equal(plain(label), plain(schemaLabel), `${slug}: page says "${label}", structured data says "${schemaLabel}"`);
+  }
+});
+
+test("water, pool and spa lead the list and a plain slug keeps its partner's place", () => {
+  const items = propertyAmenityItems({ amenities: ["game-room", "pickleball-court", "pool"], marketing_amenities: ["private-heated-pool", "waterfront"] });
+  assert.deepEqual(items.map((item) => item.slug), ["waterfront", "private-heated-pool", "game-room", "pickleball-court"]);
 });
