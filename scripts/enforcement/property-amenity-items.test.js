@@ -9,14 +9,14 @@ const { AMENITY_LABELS } = require("../regenerate-property-surfaces");
 
 const root = path.resolve(__dirname, "..", "..");
 const properties = require(path.join(root, "src", "_data", "properties-fallback.json"));
-const iconSource = fs.readFileSync(path.join(root, "src", "_includes", "partials", "ui-icon.njk"), "utf8");
+const iconSource = ["ui-icon.njk", "ui-icon-more.njk"].map((file) => fs.readFileSync(path.join(root, "src", "_includes", "partials", file), "utf8")).join("\n");
 
 test("every amenity slug on a published home has a plain title and a known icon", () => {
   for (const property of properties) {
     const items = propertyAmenityItems(property);
     for (const item of items) {
       assert.ok(AMENITIES[item.slug], `${property.slug}: add "${item.slug}" to scripts/property-amenity-items.js`);
-      assert.ok(iconSource.includes(`name == "${item.icon}"`), `${property.slug}: icon "${item.icon}" is missing from ui-icon.njk`);
+      assert.ok(iconSource.includes(`name == "${item.icon}"`), `${property.slug}: icon "${item.icon}" is missing from ui-icon.njk and ui-icon-more.njk`);
     }
     const labels = items.map((item) => item.label);
     assert.equal(new Set(labels).size, labels.length, `${property.slug}: duplicate amenity rows ${labels.join(", ")}`);
