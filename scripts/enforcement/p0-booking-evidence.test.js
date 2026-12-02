@@ -24,11 +24,10 @@ test('near-island accommodation copy and schema do not promise blanket lower pri
   const s = read('src/guides/where-to-stay-near-anna-maria-island/index.html');
   assert.doesNotMatch(s, /for less money|at lower prices|significantly more expensive|best vacation rental value in the entire AMI area/i);
   assert.match(s, /complete checkout totals for the same dates and guest count/i);
-  const schemas = [...s.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
-  const faq = schemas.find((schema) => schema['@type'] === 'FAQPage');
+  const faq = extractFaqJsonLd(s);
   // The page shows this question only as "...or nearby on the mainland?", so its old markup is gone (site #1016).
-  assert.equal(faq.mainEntity.find((question) => question.name === 'Is it better to stay on Anna Maria Island or nearby?'), undefined);
-  for (const question of faq.mainEntity) {
+  assert.equal(faq.find((question) => question.name === 'Is it better to stay on Anna Maria Island or nearby?'), undefined);
+  for (const question of faq) {
     assert.doesNotMatch(question.acceptedAnswer.text, /for less money|at lower prices|cheaper|significantly more expensive|best vacation rental value/i);
   }
 });
