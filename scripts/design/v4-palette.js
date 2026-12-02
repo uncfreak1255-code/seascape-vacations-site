@@ -12,6 +12,9 @@ const RETIRED_HEX = new Set(
     "#f5eed6",
     "#ebe4cc",
     "#faf7ee",
+    "#173d42",
+    "#f6f3eb",
+    "#f0f3ee",
   ].map((hex) => hex.toLowerCase())
 );
 

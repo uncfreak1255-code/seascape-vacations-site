@@ -1,11 +1,17 @@
 name: Update Visual Baselines
 
-# Manual-only. Regenerates the committed Playwright visual baselines in the same
-# environment the Playwright Visual Gate runs in (self-hosted macOS), then commits
-# them back to the target branch. Use this to re-baseline after an INTENTIONAL design
-# change, so the visual-regression gate compares against the new approved look.
+# Manual-only. Regenerates the committed Playwright visual baselines on a
+# GitHub-hosted macOS runner (the same runner type the Playwright Visual Gate uses
+# for hosted runs), then commits them back to the target branch. Use this to
+# re-baseline after an INTENTIONAL design change.
 #
-# Never runs on push or pull_request — it only fires when a maintainer dispatches it.
+# Any agent or person with write access may start it. Nothing is committed until
+# the owner approves the `visual-baselines` environment (Settings -> Environments,
+# required reviewer: the owner). The review job lists every changed picture and
+# uploads before/after copies so the owner can look first. The commit job runs no
+# branch code and only accepts .png files under tests/visual/__screenshots__/.
+#
+# Never runs on push or pull_request — it only fires when dispatched.
 
 on:
   workflow_dispatch:
@@ -29,12 +35,10 @@ concurrency:
 
 jobs:
   generate-baselines:
-    # Must match the OS of the Playwright Visual Gate so regenerated pixels line up.
-    # This job executes and later commits a caller-selected branch. Do not run it
-    # for anyone other than Sawyer, including a re-run initiated by another user.
-    if: ${{ github.actor == 'uncfreak1255-code' && github.triggering_actor == 'uncfreak1255-code' }}
-    runs-on: [self-hosted, macOS, arm64]
-    timeout-minutes: 30
+    # Hosted macOS, like the Playwright Visual Gate's hosted runs. This job runs
+    # branch code, so it holds read-only permissions and no secrets.
+    runs-on: macos-latest
+    timeout-minutes: 45
     permissions:
       contents: read
     outputs:
@@ -91,10 +95,85 @@ jobs:
           if-no-files-found: warn
           retention-days: 7
 
-  commit-baselines:
+  review-baselines:
+    # Builds the owner's review pictures from the SAME artifact the commit job
+    # will use, in a job that runs no branch code. Read-only, no environment.
     needs: generate-baselines
-    if: ${{ github.actor == 'uncfreak1255-code' && github.triggering_actor == 'uncfreak1255-code' }}
-    runs-on: [self-hosted, macOS, arm64]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - name: Validate target branch
+        env:
+          INPUT_BRANCH: ${{ inputs.branch }}
+        run: |
+          case "$INPUT_BRANCH" in
+            codex/*|claude/*) ;;
+            *)
+              echo "::error::Baseline updates may only target codex/* or claude/* task branches."
+              exit 1
+              ;;
+          esac
+
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.branch }}
+          fetch-depth: 1
+          persist-credentials: false
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: updated-visual-baselines
+          path: ${{ runner.temp }}/new
+
+      - name: Build before/after pictures and summary
+        run: |
+          OUT="$RUNNER_TEMP/baseline-review"
+          NEW="$RUNNER_TEMP/new"
+          DIR=tests/visual/__screenshots__
+          rm -rf "$OUT"; mkdir -p "$OUT/before" "$OUT/after"
+          : > "$RUNNER_TEMP/changed.txt"
+          while IFS= read -r -d '' f; do
+            rel="${f#$NEW/}"
+            name="${rel//\//__}"
+            if [ -f "$DIR/$rel" ] && cmp -s "$f" "$DIR/$rel"; then continue; fi
+            cp "$f" "$OUT/after/$name"
+            if [ -f "$DIR/$rel" ]; then
+              cp "$DIR/$rel" "$OUT/before/$name"
+              echo "changed  $rel" >> "$RUNNER_TEMP/changed.txt"
+            else
+              echo "new      $rel" >> "$RUNNER_TEMP/changed.txt"
+            fi
+          done < <(find "$NEW" -type f -name '*.png' -print0)
+          while IFS= read -r -d '' f; do
+            rel="${f#$DIR/}"
+            [ -f "$NEW/$rel" ] || echo "removed  $rel" >> "$RUNNER_TEMP/changed.txt"
+          done < <(find "$DIR" -type f -name '*.png' -print0)
+          COUNT=$(wc -l < "$RUNNER_TEMP/changed.txt" | tr -d ' ')
+          {
+            echo "## Baseline review: $COUNT changed picture(s)"
+            echo
+            echo 'Open the `baseline-review` artifact: `before/` is the committed picture, `after/` is the new one. Approve the `visual-baselines` environment only if the new pictures show the intended design.'
+            echo
+            sed 's/^/    /' "$RUNNER_TEMP/changed.txt"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload before/after review pictures
+        uses: actions/upload-artifact@v7
+        with:
+          name: baseline-review
+          path: ${{ runner.temp }}/baseline-review
+          if-no-files-found: warn
+          retention-days: 7
+
+  commit-baselines:
+    needs: [generate-baselines, review-baselines]
+    # The owner approves here, once per run, after looking at baseline-review.
+    # Create the environment first: Settings -> Environments -> visual-baselines ->
+    # Required reviewers -> the owner. Without a reviewer this gate does not hold.
+    environment: visual-baselines
+    runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
       contents: write
@@ -143,6 +222,15 @@ jobs:
           name: updated-visual-baselines
           path: /tmp/updated-visual-baselines
 
+      - name: Guard artifact (only .png files, no links)
+        run: |
+          BAD=$(find /tmp/updated-visual-baselines \( -type l -o \( -type f ! -name '*.png' \) \) | head -5)
+          if [ -n "$BAD" ]; then
+            echo "::error::Artifact holds files other than .png pictures:"
+            echo "$BAD"
+            exit 1
+          fi
+
       - name: Apply regenerated baseline artifact
         run: |
           rm -rf tests/visual/__screenshots__
@@ -154,6 +242,12 @@ jobs:
           INPUT_BRANCH: ${{ inputs.branch }}
         run: |
           git add tests/visual/__screenshots__
+          OUTSIDE=$(git diff --cached --name-only | grep -v '^tests/visual/__screenshots__/.*\.png$' || true)
+          if [ -n "$OUTSIDE" ]; then
+            echo "::error::Staged files outside the baseline pictures:"
+            echo "$OUTSIDE"
+            exit 1
+          fi
           if git diff --cached --quiet -- tests/visual/__screenshots__; then
             echo "No baseline changes to commit."
             exit 0

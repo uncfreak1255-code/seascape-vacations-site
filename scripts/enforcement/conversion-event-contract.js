@@ -17,5 +17,6 @@ module.exports = [
     "catalog_view_details_click",
     "stay_view_property_click",
     "property_check_availability_click",
+    "property_story_play_click",
     "property_booking_page_click"
   ];

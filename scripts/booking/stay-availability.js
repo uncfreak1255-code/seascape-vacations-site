@@ -80,6 +80,21 @@ function evaluateStay(days, arrive, depart) {
   return { bookable: true, reason: null, minimumStay };
 }
 
+// One home's nights for the dates calendar, with the same rules evaluateStay uses. The calendar
+// only greys out days; the stay check and the booking page still decide.
+function homeCalendar(days) {
+  return (Array.isArray(days) ? days : [])
+    .filter((day) => day && parseStamp(day.date))
+    .map((day) => ({
+      date: day.date,
+      open: isOpenDay(day),
+      checkIn: !isClosed(day.closedOnArrival),
+      checkOut: !isClosed(day.closedOnDeparture),
+      minimumStay: Number(day.minimumStay) || null
+    }))
+    .sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
+}
+
 function validateRange(arrive, depart) {
   if (!parseStamp(arrive) || !parseStamp(depart) || depart <= arrive) {
     return { ok: false, error: "invalid-dates" };
@@ -107,6 +122,7 @@ module.exports = {
   MAX_NIGHTS,
   addDays,
   evaluateStay,
+  homeCalendar,
   nightCount,
   summarizeStay,
   validateRange

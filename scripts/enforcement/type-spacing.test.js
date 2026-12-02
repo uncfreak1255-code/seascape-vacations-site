@@ -91,10 +91,10 @@ test("Inter is self-hosted with font-display swap and no heading italics", () =>
 test("guest-fonts.css ships live v4 colors without unused scale tokens", () => {
   const fonts = read("src/css/guest-fonts.css");
   assert.match(fonts, /--g-bg:#fff/);
-  assert.match(fonts, /--g-ink:#1e2324/);
-  assert.match(fonts, /--g-line:#e6e6e6/);
-  assert.match(fonts, /--g-line-control:#ddd/);
-  assert.match(fonts, /--g-accent:#173d42/);
+  assert.match(fonts, /--g-ink:#1b1b1b/);
+  assert.match(fonts, /--g-line:#e4e4e4/);
+  assert.match(fonts, /--g-line-control:#8a9396/);
+  assert.match(fonts, /--g-accent:#1b1b1b/);
   assert.doesNotMatch(fonts, /--g-space-1|--g-fs-display|--g-radius-card|--g-dur-press|--g-font-ui/);
 });
 

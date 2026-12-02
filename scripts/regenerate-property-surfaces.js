@@ -290,6 +290,7 @@ if (require.main === module) {
 }
 
 module.exports = {
+  AMENITY_LABELS,
   generateLlmsPropertiesBlock,
   regeneratePropertySurfaces,
   renderAmenityLabels,

@@ -4,8 +4,8 @@ const { moneyRoutes } = require("./routes");
 const { gotoMarketingRoute } = require("./test-helpers");
 
 const ownerHub = moneyRoutes.find((route) => route.slug === "property-management");
-const FORM_ACCENT = "rgb(23, 61, 66)";
-const FORM_RULE = "rgb(221, 221, 221)";
+const FORM_ACCENT = "rgb(27, 27, 27)";
+const FORM_RULE = "rgb(138, 147, 150)";
 
 async function readSegment(locator) {
   return locator.evaluate((node) => {

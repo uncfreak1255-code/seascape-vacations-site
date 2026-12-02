@@ -29,11 +29,11 @@ screenshots by hand or committing local `--update-snapshots` output:
 2. Run the `update-visual-baselines.yml` workflow (`Actions` -> `Update Visual
    Baselines` -> `Run workflow`, or `gh workflow run update-visual-baselines.yml
    -f branch=<task-branch> -f grep=<route-slug>`). `branch` is required; `grep`
-   limits the run to specs matching the route slug. The job only runs for
-   Sawyer's GitHub account on the self-hosted Mac runner, so start it from a
-   Mac session, not from a cloud thread.
-3. The workflow commits the new screenshots to the task branch as a bot
-   commit. That commit does not restart the PR checks; push your next real
+   limits the run to specs matching the route slug. It runs on a hosted
+   macOS runner, so a cloud thread can start it. Open the `baseline-review`
+   artifact to see before and after pictures.
+3. After Sawyer approves the `visual-baselines` environment, the workflow
+   commits the new screenshots to the task branch as a bot commit. That commit does not restart the PR checks; push your next real
    commit (or an empty one) to run them again.
 4. Pull the branch, look at the new screenshots, and confirm they show the
    intended design before asking for review.

@@ -38,8 +38,8 @@ axe accessibility checks.
 
 Dependency-manifest and release-workflow changes also install locked Chromium and run the complete existing accessibility spec inside `release-safety`. A failed browser result fails that required job; optional or cancelled visual results do not substitute for it. The dependency comparison fails when its Git range cannot be read.
 
-The visual workflow uses two workers on the self-hosted runner and one on
-GitHub-hosted runners. A four-run, counterbalanced local trial on 2026-11-03
+The visual workflow uses two workers and a 60-minute budget on hosted macOS.
+One worker timed out at 30 minutes on 2026-12-02 (834 tests). A four-run, counterbalanced local trial on 2026-11-03
 reduced median full-suite time from 934.9s to 470.4s (49.7%) with identical
 616 passed / 38 skipped results and no retries. Assertions, baselines and
 tolerances stayed fixed. Local defaults remain one worker; use `--workers=2`
@@ -65,27 +65,36 @@ and a red one does not block a merge by itself; read it anyway.
 | --- | --- | --- | --- | --- |
 | `release-safety.yml` | `release-safety`, then `build` | every PR to `main` and every push to `main` | `ubuntu-latest` | yes, both |
 | `performance-budget.yml` | `performance-budget` | every PR to `main` (no paths filter, so it always reports), daily 09:17 UTC, manual | `ubuntu-latest` | yes; docs/test-only PRs report without running Lighthouse |
-| `playwright-visual.yml` (Playwright Visual Gate) | `visual-regression` | PRs to `main` that touch `src/**`, `eleventy.config.js`, `playwright.config.js`, `tests/visual/**`, the visual scripts or `package-lock.json`; docs-only PRs skip it | Sawyer's own PRs: self-hosted `mac-sawbeck-seascape-vacations-site`; forks and other authors: `macos-latest` | no |
-| `e2e-flows.yml` (E2E Guest Flows) | `e2e-flows` | PRs to `main` that touch `src/**`, `eleventy.config.js`, `e2e.config.ts`, `tests/e2e/**`, `scripts/enforcement/serve-static.js` or `package*.json` | same rule as `visual-regression` | no |
+| `playwright-visual.yml` (Playwright Visual Gate) | `visual-regression` | PRs to `main` that touch `src/**`, `eleventy.config.js`, `playwright.config.js`, `tests/visual/**`, the visual scripts or `package-lock.json`; docs-only PRs skip it | `macos-latest` for every PR | no |
+| `e2e-flows.yml` (E2E Guest Flows) | `e2e-flows` | PRs to `main` that touch `src/**`, `eleventy.config.js`, `e2e.config.ts`, `tests/e2e/**`, `scripts/enforcement/serve-static.js` or `package*.json` | `macos-latest` for every PR | no |
 | `preview-surface.yml` | `preview-surface` | every PR to `main` | `ubuntu-latest` | no, by design |
 | `live-smoke.yml` | `live-smoke` (`report-failure` on `ubuntu-latest`) | daily 10:17 UTC; manual dispatch by Sawyer's account only | self-hosted `[self-hosted, macOS, arm64]` | not a PR check |
 | `publish-production.yml` | `publish` | daily 09:05 UTC; manual dispatch by Sawyer's account only | `ubuntu-latest` | not a PR check |
-| `update-visual-baselines.yml` | `generate-baselines` | manual dispatch only, by Sawyer's account | self-hosted `[self-hosted, macOS, arm64]` | not a check; see Refreshing visual baselines below |
+| `update-visual-baselines.yml` | `generate-baselines`, `review-baselines`, then `commit-baselines` | manual dispatch by any agent with write access; the commit waits for Sawyer's one tap on the `visual-baselines` environment | `macos-latest`, then `ubuntu-latest` | not a check; see Refreshing visual baselines below |
 
-A self-hosted job that sits in `queued` means the Mac runner is offline, not
-that the check failed; it does not fall back to GitHub-hosted compute.
+Only `live-smoke` still runs on the Mac. A self-hosted job that sits in
+`queued` means the Mac runner is offline, not that the check failed; it does
+not fall back to GitHub-hosted compute. PR checks no longer use the Mac: every
+agent PR carries Sawyer's account, so routing by actor sent them all there.
 
 ## Refreshing visual baselines and live smoke
 
 - Refresh a committed visual baseline only when the screenshot change is
-  intended and you have looked at the new screenshots. Start the
-  `update-visual-baselines.yml` workflow for the task branch with the route
-  slug in `grep`. It runs only for Sawyer's GitHub account, so start it from
-  the Mac session, not from a cloud thread. The bot commit does not start the
-  PR checks again; push your next real commit to start them. Run it without
-  asking Sawyer when the screenshot change is intended; use only your own PR
-  branch and report the run ID and the pushed commit. Never use it to clear a
-  diff you did not intend; that is a regression to fix.
+  intended. Start the `update-visual-baselines.yml` workflow for your task
+  branch (`gh workflow run update-visual-baselines.yml -f branch=<branch>
+  -f grep=<route-slug>`). Any agent may start it from a cloud thread. It
+  regenerates the pictures on a hosted macOS runner and uploads a
+  `baseline-review` artifact (`before/` and `after/` copies of each changed
+  picture). The commit job then waits for Sawyer to approve the
+  `visual-baselines` environment; it accepts only `.png` files under
+  `tests/visual/__screenshots__/`. Do not approve for him. After he approves,
+  the bot commit does not start the PR checks again; push one real commit to
+  run them. Use only your own PR branch and report the run ID and the pushed
+  commit. Never use it to clear a diff you did not intend; that is a
+  regression to fix. One-time setup (Sawyer): Settings -> Environments -> New
+  environment `visual-baselines` -> Required reviewers -> add himself, and
+  Deployment branches -> `main` only, so nobody can run an edited copy of the
+  workflow from another branch.
 - `visual-regression` is not a required check, so content PRs can merge with
   stale baselines. On 2026-11-23 it failed on every PR for that reason (42
   routes, reproduced locally on the runner Mac). Before refreshing, run

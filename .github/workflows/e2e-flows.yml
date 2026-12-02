@@ -13,15 +13,18 @@ on:
       - "package-lock.json"
       - ".github/workflows/e2e-flows.yml"
 
+permissions:
+  contents: read
+
 concurrency:
   group: e2e-flows-${{ github.event.pull_request.number }}
   cancel-in-progress: true
 
 jobs:
   e2e-flows:
-    # Same runner rule as playwright-visual.yml: only owner-authored PR commits
-    # triggered by Sawyer use the Mac; everything else stays on hosted macOS.
-    runs-on: ${{ (github.event.pull_request.head.repo.full_name != github.repository || github.event.pull_request.author_association != 'OWNER' || github.actor != 'uncfreak1255-code' || github.triggering_actor != 'uncfreak1255-code') && 'macos-latest' || 'mac-sawbeck-seascape-vacations-site' }}
+    # Always hosted macOS (free: public repo). Agent PRs carry Sawyer's account, so
+    # routing by actor sent them all to his Mac, where they queued when it was off.
+    runs-on: macos-latest
     timeout-minutes: 20
 
     steps:

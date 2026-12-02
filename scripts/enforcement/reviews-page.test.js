@@ -171,7 +171,7 @@ test("built reviews page is indexable, quotes first-party reviews, and omits agg
   assert.match(pageCopy, /Stayed at Dockside Dreams, Bradenton/);
   const headingAt = pageCopy.indexOf("What guests say after they stay");
   const subheadAt = pageCopy.indexOf("Real reviews from guests at four of our homes");
-  const featuredAt = pageCopy.indexOf("Tracy Bunce");
+  const featuredAt = pageCopy.indexOf("Tracy");
   const sourceAt = pageCopy.indexOf("From guest reviews on our booking listings, September 2026.");
   const homesAt = pageCopy.indexOf("Open a home, or read more reviews");
   assert.ok(headingAt > -1 && subheadAt > headingAt && featuredAt > subheadAt && sourceAt > featuredAt && homesAt > sourceAt, "reviews must follow the headline before homes and legal copy");
@@ -187,9 +187,11 @@ test("built reviews page is indexable, quotes first-party reviews, and omits agg
   assert.equal(uniqueSet[0].includes('tabindex="-1"'), false, "unique marquee cards must stay keyboard-reachable");
   assert.match(html, /id="reviews-pause"/);
   assert.doesNotMatch(html, /ts-chip|g-reviews-filters/);
-  assert.match(pageCopy, /Tracy Bunce/);
-  assert.match(pageCopy, /David Kohley/);
-  assert.match(pageCopy, /Stanley Shake/);
+  // Guests show by first name only, on the page and in structured data.
+  assert.match(pageCopy, /\bTracy\b/);
+  assert.match(pageCopy, /\bDavid\b/);
+  assert.match(pageCopy, /\bStanley\b/);
+  for (const surname of ["Bunce", "Kohley", "Giudice", "GIUDICE"]) assert.equal(html.includes(surname), false, `${surname} must not be published`);
   assert.match(pageCopy, /well equiped/);
   assert.match(pageCopy, /href="\/properties\/the-oasis\/#reviews"/);
   assert.match(pageCopy, /href="\/properties\/"/);

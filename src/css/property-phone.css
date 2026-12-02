@@ -1,0 +1,60 @@
+/* Option A, phone: Airbnb listing order and components (Sawyer, 2026-12-01). Tokens come from DESIGN.md v4. */
+.g-rating-row{display:flex;align-items:center;gap:8px;min-height:44px;margin:4px 0;color:var(--g-ink);font-size:15px;text-decoration:none}
+.g-rating-score{font-weight:600}
+.g-rating-row>span+span{color:var(--g-muted);text-decoration:underline;text-underline-offset:3px}
+@media(max-width:700px){
+.g-booking{--g-line-strong:#8a9396}
+.g-property{padding-bottom:88px}
+.g-property .g-label,.g-detail-nav,.g-breadcrumb,.g-property-actions,.g-all-photos,.g-next-home>div>p{display:none}
+.g-property-heading{padding:16px 0 8px}
+.g-property-heading h1{font-size:28px;letter-spacing:-.025em}
+.g-property-heading>div>p:not(.g-label){margin:6px 0 0;font-size:15px}
+.g-property-specs{display:block;padding-top:8px;font-size:15px;color:var(--g-ink)}
+.g-property-specs span{display:inline}
+.g-property-specs span+span::before{content:"·";margin:0 8px;color:var(--g-muted)}
+.g-property-specs strong{font:600 15px Inter,sans-serif}
+.g-gallery-frame{max-width:none;width:100vw;margin:8px 0 0 calc(50% - 50vw)}
+.g-gallery-photo{aspect-ratio:4/3}
+.g-rating-row{padding:12px 0;border-bottom:1px solid var(--g-line)}
+.g-property-columns{margin-top:0;gap:0}
+.g-property-content{display:contents}
+.g-property-columns>*,.g-property-content>*{min-width:0;max-width:100%}
+#overview{order:1}#sleeping{order:2}#amenities{order:3}#reviews{order:4}.g-booking{order:5}[id=before-booking]{order:6}#stay-story{order:7}#ask-about-home{order:8}
+.g-detail-section{padding:28px 0;border:0;overflow-x:clip}
+.g-detail-section h2,.g-booking h2{font:600 22px/1.2 Inter,sans-serif;letter-spacing:-.02em;margin:0 0 14px}
+#overview>h2{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.g-detail-section p,.g-detail-section .g-lede{font-size:15px;line-height:1.55;color:var(--g-ink)}
+.g-highlights{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.g-highlights li{border:1px solid var(--g-line);border-radius:999px;padding:8px 14px;font-size:14px}
+.g-sleeping-list{display:flex;gap:10px;overflow-x:auto;margin:16px -20px 0;padding:0 20px 6px;scroll-snap-type:x mandatory;scroll-padding-left:20px;scrollbar-width:none}
+.g-sleeping-list::-webkit-scrollbar{display:none}
+.g-sleeping-list li{flex:0 0 150px;display:block;border:1px solid var(--g-line);border-radius:12px;padding:16px;font-size:14px;scroll-snap-align:start}
+.g-sleeping-list span{display:block;margin-bottom:8px;font:600 12px Inter,sans-serif;color:var(--g-muted)}
+.g-consideration{margin:0 0 10px;padding:14px 16px;border:0;border-radius:12px;background:var(--g-surface);font-size:14px}
+.g-faqs summary{min-height:44px;padding:14px 0;font:600 15px Inter,sans-serif}
+.g-faqs details p{font-size:14px;color:var(--g-muted)}
+.g-booking{margin:0 0 28px;padding:20px;background:var(--g-bg);border:1px solid var(--g-line);border-radius:16px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 6px 20px rgba(0,0,0,.10)}
+.g-booking>.g-label,.g-booking>.g-small{display:none}
+.g-booking .property-trip-context{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px;margin:0 0 14px;padding:0;border:0;font-size:14px}
+.g-booking .property-trip-context p{margin:0;color:var(--g-muted)}
+.g-booking .g-trip-form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0}
+.g-booking .g-trip-form input,.g-booking .g-trip-form select{min-width:0}
+.g-booking .g-trip-form>div{padding:6px 12px;border:1px solid var(--g-line-strong)}
+.g-booking .g-trip-form>div:nth-child(1){border-radius:8px 0 0 0}
+.g-booking .g-trip-form>div:nth-child(2){border-left:0;border-radius:0 8px 0 0}
+.g-booking .g-trip-form>div:nth-child(3){grid-column:1/-1;border-top:0;border-radius:0 0 8px 8px}
+.g-booking .g-trip-form label{font:600 12px Inter,sans-serif;color:var(--g-muted)}
+.g-booking .g-trip-form input,.g-booking .g-trip-form select{height:44px;border:0;font-size:15px}
+.g-booking .g-trip-form>button{grid-column:1/-1;margin-top:12px;min-height:52px;border-radius:8px;font:600 16px Inter,sans-serif}
+.g-booking .g-trip-form .g-form-status{grid-column:1/-1;margin:12px 0 0}
+.g-mobile-booking{background:var(--g-bg);border-top:1px solid var(--g-line);box-shadow:none}
+.g-property .stay-story{padding:28px 0}
+.stay-story-heading span,.stay-story .g-small{display:none}
+.g-property .stay-story .stay-story-heading h2{font-size:22px;margin:0 0 14px}
+.g-property .stay-story video{aspect-ratio:4/5;object-fit:cover;object-position:50% 100%;border-radius:16px}
+.g-property .stay-story .story-play{left:calc(100% - 44px);top:calc(100% - 48px)}
+.g-question select{border:1px solid var(--g-line-control);border-radius:8px;padding:0 12px}
+.g-next-home{display:flex;flex-direction:column;align-items:stretch;gap:12px;padding:20px 0;border-top:1px solid var(--g-line)}
+.g-property .g-next-home h2{font:600 22px/1.2 Inter,sans-serif;margin:0}
+.g-next-home>.g-button{margin:0;background:var(--g-bg);color:var(--g-ink);border:1px solid var(--g-ink);border-radius:8px;font-weight:600}
+}

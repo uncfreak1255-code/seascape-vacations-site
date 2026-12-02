@@ -11,14 +11,14 @@ Desktop property pages only (`>=1025px`). The single sanctioned exception to the
 
 Keep: open-book spread of two photos on paper pages (`#F6F3EB`), 14px page padding, center spine shadow, caption + two-digit number under each photo, Previous / `1-2 / 13` / Next controls, thumbnail strip with the current spread outlined, “View all 13 photos”.
 
-Restyle around it (later PR): band behind the book = surface `#F7F7F7`. Controls use v4 buttons (8px, Inter 14/600; Previous = secondary, Next = accent). Thumbnails 56×40, 6px radius, current = 2px ink outline. Book shadow `0 20px 40px rgba(23,61,66,.12)` is allowed here only.
+Restyle around it (later PR): band behind the book = surface `#F5F5F5`. Controls use v4 buttons (8px, Inter 14/600; Previous = secondary, Next = accent). Thumbnails 56×40, 6px radius, current = 2px ink outline. Book shadow `0 20px 40px rgba(0,0,0,.12)` is allowed here only.
 
 Not allowed: no booklet on phones, owner pages, guides or homepage. Phones use the Airbnb full-bleed swipe photo.
 
 ### Phone homepage list
 Homepage at `<=600px`. Keep the live layout exactly: “Dates and guests / Flexible dates” search pill, wordmark row with phone button / Owners / Menu, horizontal filter chips, the count line, full-width home cards (photo with dots, location · guests, Inter name, ★ rating (count), tagline, “Explore this home”).
 
-Change (this PR token pass): body text Inter, ink `#1E2324`, selected chip ink fill with white text. No layout, spacing or order change. No cream or citron on the homepage canvas.
+Change (this PR token pass): body text Inter, ink `#1B1B1B`, selected chip ink fill with white text. No layout, spacing or order change. No cream or citron on the homepage canvas.
 
 ## Components
 
@@ -34,7 +34,7 @@ Listing card: Airbnb card: photo (20:19 desktop grid, live ratio on phone), 12px
 
 Listing layout desktop: Breadcrumb → serif H1 + one meta line (★ rating · review count · city · facts) with text links right → booklet (exception) → `1fr + 380px`: content column and sticky booking card.
 
-Listing layout phone: Full-bleed swipe photo (≈292px) with round back button and “1 / 13” pill → white sheet with 20px top radius overlapping 20px → centered serif title, subtitle, facts line → rating box (score + stars | review count, “Ratings from Airbnb”) → trust rows → description → Who sleeps where (horizontal tiles) → What this place offers (6 + “Show all N amenities”) → reviews (horizontal cards + button) → Where you’ll be (map) → Things to know (rows) → sticky bottom bar.
+Listing layout phone: Full-bleed swipe photo (tap opens the full gallery) → rating row (★ score · guest review count, same figures as the home cards; links to reviews) → title, facts, short overview (cut at 4 lines with “Show more” in a sheet) → Who sleeps where (tiles) → What this home has (6 icon rows, “Show all N amenities” in a sheet) → reviews (white bordered cards: round initial, first name, stars and month, text cut at 5 lines with “Show more”; guests show by first name only, in structured data too, through the `guestFirstName` filter) → booking card → Before you book → stay film → Ask about this home. Round 44px back and share buttons float over the photo (share uses the phone's share sheet, else copies the link). Sheets, the dates calendar and the bottom bar live in `src/css/property-sheets.css` and `src/assets/js/property-sheets.js`: bottom drawer on phone (enter 300ms, exit 150ms, flick or drag down to close, backdrop tap or Esc), centered card from 701px, fade only under reduced motion. The calendar greys out nights the home's Hostaway calendar shows as taken (struck through), days with no check-in, and departures under the arrival's minimum stay or over 60 nights (read only, from `/.netlify/functions/booking-availability?home=<slug>`); it fills the Arrival and Departure fields, `guest.js` still checks the stay, and the booking page decides; icons come from `partials/ui-icon.njk`, plus `ui-icon-more.njk` for fence and share (Lucide, ISC; ui-icon.njk is at its size cap). Source: `src/css/property-phone.css`, `src/assets/js/property-photo-tap.js`; page order is set by `order` in that file, not by template order. Page height target about 4,500-4,900px.
 
 Trust row: Icon (24px line, ink) + 16/600 title + 15 muted line; max 3. Only facts already published on the site (local team + phone, full price incl. mandatory fees and taxes before paying, secure Hostaway checkout). No badges, awards or invented counts.
 

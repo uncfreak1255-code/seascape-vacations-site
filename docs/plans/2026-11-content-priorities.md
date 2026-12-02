@@ -1,8 +1,8 @@
 # Content Priorities — November 2026
 
-> Status: APPROVED by Sawyer on 2026-11-18 as the November work queue. Drafted 2026-10-20 by SEO & AEO Desk (Grok Bot).
+> Status: HISTORICAL — approved by Sawyer on 2026-11-18; superseded as the work queue by the [December plan](2026-12-content-priorities.md), approved 2026-12-02. Dated approvals and policy evidence below are retained, not rescinded. Drafted 2026-10-20 by SEO & AEO Desk (Grok Bot).
 > Replaces: `content-priorities-2026-10.md` (superseded 2026-11-18).
-> Canon: `seascape-hub/context/seascape-properties.md` (7 live homes, all in Bradenton or Sarasota; **no home on Anna Maria Island**). North star: direct-booking revenue.
+> Historical document recorded 7 homes; that count was stale. Current canon: `seascape-hub/context/seascape-properties.md`, 8 homes in Bradenton or Sarasota; **no home on Anna Maria Island**. The December plan uses the current count. North star: direct-booking revenue.
 
 ## 1. Gate status
 

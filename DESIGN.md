@@ -9,21 +9,24 @@ description: "Photo-first, near-neutral system for direct booking, owner acquisi
 system:
   colors:
     bg: "#FFFFFF"
-    surface: "#F7F7F7"
-    ink: "#1E2324"
-    ink-ui: "#222222"
-    muted: "#6B7072"
-    line: "#E6E6E6"
-    line-strong: "#B0B0B0"
-    line-control: "#DDDDDD"
-    accent: "#173D42"
-    accent-hover: "#0F2E32"
+    surface: "#F5F5F5"
+    ink: "#1B1B1B"
+    ink-ui: "#1B1B1B"
+    muted: "#5F6368"
+    line: "#E4E4E4"
+    line-strong: "#8A9396"
+    line-control: "#8A9396"
+    accent: "#1B1B1B"
+    accent-hover: "#000000"
+    link: "#1F6AE0"
+    link-hover: "#1856B8"
+    accent-icon: "#2B7FFF"
+    placeholder: "#6F7479"
     error: "#B42318"
-    rating-star: "#1E2324"
-    booklet-paper: "#F6F3EB"
+    rating-star: "#2B7FFF"
     paper: "#FFFFFF"
-    rule: "#E6E6E6"
-    soft: "#F7F7F7"
+    rule: "#E4E4E4"
+    soft: "#F5F5F5"
     white: "#FFFFFF"
   live:
     citron: "#D6EB85"
@@ -95,14 +98,14 @@ system:
     feature: "16px"
     pill: "999px"
   shadow:
-    menu: "0 20px 30px #173D4214"
-    tray: "0 10px 40px #173D4226"
-    bar: "0 -6px 22px #173D4210"
-    print: "0 20px 32px #173D421C"
-    print-lift: "0 26px 50px #173D4233"
-    photo: "0 20px 40px #173D421F"
+    menu: "0 20px 30px #00000014"
+    tray: "0 10px 40px #00000026"
+    bar: "0 -6px 22px #00000010"
+    print: "0 20px 32px #0000001C"
+    print-lift: "0 26px 50px #00000033"
+    photo: "0 20px 40px #0000001F"
     float: "0 1px 2px rgba(0,0,0,.06), 0 6px 20px rgba(0,0,0,.10)"
-    booklet: "0 20px 40px rgba(23,61,66,.12)"
+    booklet: "0 20px 40px rgba(0,0,0,.12)"
   motion:
     duration:
       press: "120ms"
@@ -140,7 +143,7 @@ system:
 # Seascape design direction (v4)
 
 ## The rule in one line
-**Airbnb is the default for every component on every page** (search pill, chips, cards, listing layout, booking card, forms, nav, reviews, map, sticky bars), including owner and guide pages. Seascape adds only its tokens: white canvas, Inter for UI and headings (semibold, tight tracking, one color, no italics), and dark teal `#173D42` as the single action color. Instrument Serif remains only on the wordmark. **The booklet gallery is the single sanctioned exception, on desktop property pages only.** The phone homepage keeps its live layout because it already follows the Airbnb pattern. Component specs: [v4 components](docs/design/v4-components.md).
+**Airbnb is the default for every component on every page** (search pill, chips, cards, listing layout, booking card, forms, nav, reviews, map, sticky bars), including owner and guide pages. Seascape adds only its tokens: white canvas, Inter for UI and headings (semibold, tight tracking, one color, no italics), and ink `#1B1B1B` as the single action color (Air palette, Sawyer 2026-12-02: white base, `#F5F5F5` panels, blue `#1F6AE0` for links, blue `#2B7FFF` for stars, icons and focus only). Instrument Serif remains only on the wordmark. **The booklet gallery is the single sanctioned exception, on desktop property pages only.** The phone homepage keeps its live layout because it already follows the Airbnb pattern. Component specs: [v4 components](docs/design/v4-components.md).
 
 ### Shipped references for guide design
 
@@ -154,7 +157,7 @@ When designing or redesigning a guide, inspect both shipped pages at phone width
 - Desktop property page: keep the booklet. Everything around it follows the Airbnb listing pattern.
 - Phone homepage: live layout, token harmony only. The email signup sits right after the home cards (Sawyer picked this on 2026-11-29, #1104).
 - Phone property page: Airbnb listing pattern with a sticky “Check dates” bar.
-- Fonts and accent: Inter headings and body (ALL-SANS, Sawyer 2026-11-28 6:57 AM ET), `#173D42` accent. Instrument Serif stays on the wordmark only.
+- Fonts and accent: Inter headings and body (ALL-SANS, Sawyer 2026-11-28 6:57 AM ET), `#1B1B1B` accent (Air palette, 2026-12-02; replaces teal `#173D42`). Instrument Serif stays on the wordmark only.
 
 ## This PR (shell + desktop homepage)
 PR 1 shipped the law, CSS custom properties, Inter, and the lint palette. This PR restyles the shared header and footer, and the desktop homepage (manual inset hero, search pill, chips, 4-across cards, owner split). Phone homepage keeps its live layout. Property, owner and guide page layouts stay for later PRs. Visual baselines will change; refresh them on a `codex/*` or `claude/*` branch (Mac-only workflow).
