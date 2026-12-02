@@ -1,4 +1,4 @@
-/* Phone sheets on a home's page: amenity list, "Show more", dates calendar, share. Bookings and availability stay in guest.js; the calendar only fills its date fields. */
+/* Phone sheets on a home's page: amenity list, "Show more", dates calendar, share. The calendar greys out nights Hostaway shows as taken and only fills the date fields; guest.js still checks the stay, and the booking page decides. */
 (function () {
   'use strict';
   var doc = document, root = doc.documentElement;
@@ -63,15 +63,46 @@
     });
   }
   measureClamps(); phone.addEventListener('change', measureClamps);
+  // Review cards change width when the carousel moves them, so measure again on resize.
+  if (window.ResizeObserver) { var ro = new ResizeObserver(measureClamps); doc.querySelectorAll('[data-clamp]').forEach(function (p) { ro.observe(p); }); }
   if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(measureClamps);
 
   // Dates calendar. Dates are plain YYYY-MM-DD strings; real availability is checked by guest.js after Save.
-  var cal = null, start = '', end = '', days = [];
+  var cal = null, start = '', end = '', days = [], avail = null, availAt = 0, loading = false, MAX_NIGHTS = 60;
+  var homeEl = doc.querySelector('[data-property-page]'), home = homeEl && homeEl.getAttribute('data-property-page');
   var today = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
   var fmt = function (o) { var f = new Intl.DateTimeFormat('en-US', Object.assign({ timeZone: 'UTC' }, o)); return function (s) { return f.format(new Date(s + 'T12:00:00Z')); }; };
   var monthName = fmt({ month: 'long', year: 'numeric' }), longDay = fmt({ weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }), shortDay = fmt({ month: 'short', day: 'numeric' }), fullDay = fmt({ month: 'short', day: 'numeric', year: 'numeric' });
   function nights(a, b) { return Math.round((Date.parse(b + 'T12:00:00Z') - Date.parse(a + 'T12:00:00Z')) / 864e5); }
   function pad(n) { return n < 10 ? '0' + n : '' + n; }
+  function addDays(s, n) { return new Date(Date.parse(s + 'T12:00:00Z') + n * 864e5).toISOString().slice(0, 10); }
+
+  // Nights from the same Hostaway calendar the stay check reads. A night it does not list stays open here.
+  function loadAvailability() {
+    if (loading || !home || !window.fetch || (avail && Date.now() - availAt < 18e4)) return;
+    loading = true;
+    fetch('/.netlify/functions/booking-availability?home=' + encodeURIComponent(home), { headers: { accept: 'application/json' } })
+      .then(function (r) { if (!r.ok) throw new Error('calendar'); return r.json(); })
+      .then(function (body) {
+        if (!body || body.ok !== true || !Array.isArray(body.days)) throw new Error('calendar');
+        avail = {}; body.days.forEach(function (d) { avail[d.date] = d; });
+        availAt = Date.now(); loading = false;
+        if (cal) paint();
+      })
+      .catch(function () { loading = false; });
+  }
+  function canArrive(date) { var d = avail && avail[date]; return !d || (d.open && d.checkIn); }
+  // A departure needs every night before it open, the arrival's minimum stay, and check-out allowed that day.
+  function leaveRule(date) {
+    var n = nights(start, date);
+    if (n < 1 || n > MAX_NIGHTS) return 'far';
+    if (!avail) return '';
+    for (var i = 0; i < n; i++) { var night = avail[addDays(start, i)]; if (night && !night.open) return 'far'; }
+    var first = avail[start], last = avail[date];
+    if (first && first.minimumStay && n < first.minimumStay) return 'short';
+    if (last && !last.checkOut) return 'short';
+    return '';
+  }
 
   function buildCalendar() {
     cal = make('g-sheet-dates');
@@ -109,6 +140,8 @@
       var i = days.indexOf(b), next = step === undefined ? -1 : i + step;
       if (e.key === 'Home') next = i - new Date(b.getAttribute('data-date') + 'T12:00:00Z').getUTCDay();
       if (e.key === 'End') next = i + 6 - new Date(b.getAttribute('data-date') + 'T12:00:00Z').getUTCDay();
+      // Arrows and Page keys jump over days that cannot be picked.
+      while (step !== undefined && next >= 0 && next < days.length && days[next].disabled) next += step;
       if (next < 0 || next >= days.length) return;
       e.preventDefault();
       if (!days[next].disabled) focusDay(days[next]);
@@ -123,15 +156,24 @@
   }
 
   function paint() {
+    var picking = !!start && !end;
     days.forEach(function (b) {
       var date = b.getAttribute('data-date'), isStart = date === start, isEnd = date === end;
+      var known = avail && avail[date], taken = !!known && !known.open, rule = '';
+      if (date < today) rule = 'past';
+      else if (picking && date > start) rule = leaveRule(date);
+      else if (!isStart && !isEnd && !canArrive(date)) rule = taken ? 'far' : 'short';
+      b.disabled = !!rule;
+      b.classList.toggle('is-short', rule === 'short' || (rule === 'far' && !taken));
       b.classList.toggle('is-start', isStart); b.classList.toggle('is-end', isEnd);
       b.classList.toggle('is-in', !!end && date > start && date < end);
       b.classList.toggle('has-end', isStart && !!end);
       b.setAttribute('aria-pressed', isStart || isEnd ? 'true' : 'false');
+      b.setAttribute('aria-label', longDay(date) + (taken ? (rule ? ', booked' : ', check-out only') : ''));
     });
+    var min = start && avail && avail[start] && avail[start].minimumStay;
     if (!start) { cal.title.textContent = 'Select check-in date'; cal.sub.textContent = 'Add your trip dates.'; }
-    else if (!end) { cal.title.textContent = 'Select check-out date'; cal.sub.textContent = 'Arriving ' + longDay(start) + '.'; }
+    else if (!end) { cal.title.textContent = 'Select check-out date'; cal.sub.textContent = 'Arriving ' + longDay(start) + '.' + (min > 1 ? ' ' + min + '-night minimum.' : ''); }
     else {
       var n = nights(start, end);
       cal.title.textContent = n + (n === 1 ? ' night' : ' nights');
@@ -154,6 +196,7 @@
   function openDates() {
     if (!form) return;
     if (!cal) buildCalendar();
+    loadAvailability();
     start = form.querySelector('.g-arrive').value; end = form.querySelector('.g-depart').value;
     if (!start || end <= start) end = '';
     paint(); cal.el.showModal();

@@ -58,3 +58,48 @@ test('the calendar has one tab stop, arrow keys move between days, and a tap bes
   await page.mouse.click(6, box.y + box.height / 2);
   await expect(sheet).toBeVisible();
 });
+
+// Nights come from the home's Hostaway calendar. The stay check after Save and the booking page still decide.
+const todayET = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+const plus = (stamp, n) => new Date(Date.parse(stamp + 'T12:00:00Z') + n * 864e5).toISOString().slice(0, 10);
+
+test('the calendar greys out booked nights, no-check-in days and stays under the minimum', async ({ page }) => {
+  const t = todayET();
+  const days = Array.from({ length: 120 }, (_, i) => ({ date: plus(t, i), open: true, checkIn: true, checkOut: true, minimumStay: 2 }));
+  days[10].minimumStay = 4;
+  days[12].checkIn = false;
+  days[20].open = false;
+  days[21].open = false;
+  await page.route('**/.netlify/functions/booking-availability?home=*', route => route.fulfill({ json: { ok: true, home: 'dockside-dreams', maxNights: 60, days } }));
+  await page.locator('.g-mobile-booking [data-booking-action]').click();
+  const sheet = page.locator('#g-sheet-dates');
+  const day = n => sheet.locator(`.g-cal-day[data-date="${plus(t, n)}"]`);
+  await expect(day(20)).toBeDisabled();
+  await expect(day(20)).toHaveAttribute('aria-label', /, booked$/);
+  await expect(day(21)).toBeDisabled();
+  await expect(day(12)).toBeDisabled();
+  await expect(day(12)).toHaveClass(/is-short/);
+  await expect(day(19)).toBeEnabled();
+  await day(10).click();
+  await expect(sheet.locator('.g-sheet-sub')).toContainText('4-night minimum.');
+  for (const n of [11, 12, 13]) await expect(day(n)).toBeDisabled();
+  await expect(day(14)).toBeEnabled();
+  // Check-out may fall on the first booked day; nothing after it can.
+  await expect(day(20)).toBeEnabled();
+  await expect(day(21)).toBeDisabled();
+  await expect(day(30)).toBeDisabled();
+  await day(20).click();
+  await expect(sheet.locator('.g-sheet-title')).toHaveText('10 nights');
+});
+
+test('without the home calendar every future night stays open, up to 60 nights', async ({ page }) => {
+  const t = todayET();
+  await page.route('**/.netlify/functions/booking-availability?home=*', route => route.fulfill({ status: 503, json: { ok: false, error: 'calendar-unavailable' } }));
+  await page.locator('.g-mobile-booking [data-booking-action]').click();
+  const sheet = page.locator('#g-sheet-dates');
+  const day = n => sheet.locator(`.g-cal-day[data-date="${plus(t, n)}"]`);
+  await day(5).click();
+  await expect(day(65)).toBeEnabled();
+  await expect(day(66)).toBeDisabled();
+  await expect(day(66)).toHaveClass(/is-short/);
+});

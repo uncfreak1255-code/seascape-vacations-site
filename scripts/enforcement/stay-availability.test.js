@@ -206,3 +206,41 @@ test('an older concurrent calendar load cannot replace a newer cached snapshot',
   }});
   assert.equal(JSON.parse(cached.body).homes[0].bookable, false);
 });
+
+test("one home's calendar lists each night with the same rules as the stay check", async () => {
+  resetBookingAvailabilityCache();
+  const days = stay("2026-10-18", 5, { minimumStay: 3 });
+  days[2] = day("2026-10-20", { isAvailable: 0, status: "reserved", minimumStay: 3 });
+  days[3] = day("2026-10-21", { closedOnArrival: "1", minimumStay: 3 });
+  days[4] = day("2026-10-22", { closedOnDeparture: true, minimumStay: 3 });
+  const calendars = Object.fromEntries(LISTINGS.map((listing) => [listing.slug, stay("2026-10-18", 5)]));
+  calendars["dockside-dreams"] = days;
+  const response = await handleBookingAvailability(
+    { queryStringParameters: { home: "dockside-dreams" } },
+    { fetchCalendar: async (id) => calendars[LISTINGS.find((listing) => listing.id === id).slug], now: new Date("2026-10-18T14:00:00Z") }
+  );
+  assert.equal(response.statusCode, 200);
+  const body = JSON.parse(response.body);
+  assert.equal(body.home, "dockside-dreams");
+  assert.equal(body.maxNights, 60);
+  assert.deepEqual(body.days.slice(1, 5), [
+    { date: "2026-10-19", open: true, checkIn: true, checkOut: true, minimumStay: 3 },
+    { date: "2026-10-20", open: false, checkIn: true, checkOut: true, minimumStay: 3 },
+    { date: "2026-10-21", open: true, checkIn: false, checkOut: true, minimumStay: 3 },
+    { date: "2026-10-22", open: true, checkIn: true, checkOut: false, minimumStay: 3 }
+  ]);
+  assert.equal(JSON.stringify(body).includes("price"), false, "the calendar sends availability only");
+});
+
+test("one home's calendar refuses unknown homes and fails closed when Hostaway is down", async () => {
+  resetBookingAvailabilityCache();
+  const unknown = await handleBookingAvailability({ queryStringParameters: { home: "not-a-home" } }, { fetchCalendar: async () => [] });
+  assert.equal(unknown.statusCode, 400);
+  resetBookingAvailabilityCache();
+  const down = await handleBookingAvailability(
+    { queryStringParameters: { home: "the-oasis" } },
+    { fetchCalendar: async () => { throw new Error("down"); } }
+  );
+  assert.equal(down.statusCode, 503);
+  assert.equal(JSON.parse(down.body).ok, false);
+});

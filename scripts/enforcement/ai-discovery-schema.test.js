@@ -309,25 +309,25 @@ test("property schema uses public Hostaway-backed reviews where available", () =
     {
       file: path.join(projectRoot, "_site", "properties", "dockside-dreams", "index.html"),
       reviews: [
-        ["Tracy Bunce", "2025-08-10", "We could not have been happier with our stay!"]
+        ["Tracy", "2025-08-10", "We could not have been happier with our stay!"]
       ]
     },
     {
       file: path.join(projectRoot, "_site", "properties", "the-oasis", "index.html"),
       reviews: [
-        ["David Kohley", "2026-02-03", "House was very well stocked and plenty of room for everyone staying."]
+        ["David", "2026-02-03", "House was very well stocked and plenty of room for everyone staying."]
       ]
     },
     {
       file: path.join(projectRoot, "_site", "properties", "sarasota-luxe", "index.html"),
       reviews: [
-        ["Stanley Shake", "2025-09-29", "This house is absolutely beautiful"]
+        ["Stanley", "2025-09-29", "This house is absolutely beautiful"]
       ]
     },
     {
       file: path.join(projectRoot, "_site", "properties", "river-house", "index.html"),
       reviews: [
-        ["Andrew Coblentz", "2026-01-03", "We had a great time!"]
+        ["Andrew", "2026-01-03", "We had a great time!"]
       ]
     }
   ];
@@ -337,7 +337,7 @@ test("property schema uses public Hostaway-backed reviews where available", () =
     assert.equal(source.includes("TODO: Replace with real Hostaway reviews"), false);
 
     for (const [name, date, snippet] of expectation.reviews) {
-      assert.equal(source.includes(name), true, `${path.basename(path.dirname(expectation.file))} missing ${name}`);
+      assert.equal(source.includes(`"@type":"Person","name":${JSON.stringify(name)}`), true, `${path.basename(path.dirname(expectation.file))} missing ${name}`);
       assert.equal(source.includes(date), true, `${path.basename(path.dirname(expectation.file))} missing ${date}`);
       assert.equal(source.includes(snippet), true, `${path.basename(path.dirname(expectation.file))} missing review snippet ${snippet}`);
     }
