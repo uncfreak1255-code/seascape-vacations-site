@@ -166,27 +166,24 @@ test("stay hub exists and child stay pages link back to it", () => {
   assert.equal(staysTemplate.includes('"name": "Stay Collections"'), true, "stay breadcrumb schema should include the hub");
 });
 
-test("indexable research articles link back to the research hub", () => {
+test("guest footer links the research hub so /research/ is not an orphan", () => {
   const researchHub = fs.readFileSync(path.join(projectRoot, "src", "research", "index.njk"), "utf8");
-  assert.equal(researchHub.includes('permalink: "/research/"'), true, "research hub source must keep /research/");
+  const guestFooter = fs.readFileSync(
+    path.join(projectRoot, "src", "_includes", "partials", "guest-footer.njk"),
+    "utf8"
+  );
 
-  for (const relativePath of [
-    "gulf-coast-vacation-booking-trends-2026.njk",
-    "real-cost-florida-beach-vacation-bradenton-sarasota-ami-2026.njk",
-    "owner-fee-revenue-leak-benchmark-2026.njk"
-  ]) {
-    const source = fs.readFileSync(path.join(projectRoot, "src", "research", relativePath), "utf8");
-    assert.equal(
-      /href=["']\/research\/["']/.test(source),
-      true,
-      `${relativePath} must include a crawlable href to /research/`
-    );
-    assert.equal(
-      /name=["']robots["']\s+content=["']index,\s*follow["']/.test(source),
-      true,
-      `${relativePath} must stay indexable`
-    );
-  }
+  assert.equal(researchHub.includes('permalink: "/research/"'), true, "research hub source must keep /research/");
+  assert.equal(
+    /name=["']robots["']\s+content=["']index,\s*follow["']/.test(researchHub),
+    true,
+    "research hub must stay indexable"
+  );
+  assert.equal(
+    /href=["']\/research\/["']/.test(guestFooter),
+    true,
+    "guest footer must include a crawlable href to /research/"
+  );
 });
 
 test("internal link graph excludes generated noindex stay pages", () => {
