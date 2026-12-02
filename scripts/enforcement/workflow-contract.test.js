@@ -178,9 +178,8 @@ test("self-hosted workflows keep untrusted branch code off Sawyer's Mac", () => 
   const liveSmoke = readWorkflow("live-smoke.yml");
   const baselines = readWorkflow("update-visual-baselines.yml");
 
-  assert.match(visual, /pull_request\.author_association != 'OWNER'/);
-  assert.match(visual, /github\.actor != 'uncfreak1255-code'/);
-  assert.match(visual, /github\.triggering_actor != 'uncfreak1255-code'/);
+  // PR gates no longer touch the Mac at all (agent PRs carry the owner's account).
+  assert.doesNotMatch(visual, /runs-on:.*(self-hosted|mac-sawbeck-seascape-vacations-site)/);
 
   // Hosted-only workflows never reach the Mac, whoever opens the PR.
   for (const workflow of [release, performance]) {
@@ -226,27 +225,10 @@ function ownerEvent(eventName, overrides = {}) {
   };
 }
 
-test("actual PR routing selects the Mac only for screenshot-sensitive owner events", () => {
-  for (const [file, hosted] of [
-    ["playwright-visual.yml", "macos-latest"],
-  ]) {
-    const trusted = ownerEvent("pull_request");
-    for (const runner of routingValues(file, "runs-on", trusted)) {
-      assert.equal(runner, "mac-sawbeck-seascape-vacations-site", file);
-    }
-    const fork = ownerEvent("pull_request");
-    fork.event.pull_request.head.repo.full_name = "outsider/fork";
-    const collaborator = ownerEvent("pull_request");
-    collaborator.event.pull_request.author_association = "COLLABORATOR";
-    for (const untrusted of [fork, collaborator,
-      ownerEvent("pull_request", { actor: "outsider" }),
-      ownerEvent("pull_request", { triggering_actor: "outsider" }),
-      ownerEvent("pull_request", { actor: "uncfreak1255", triggering_actor: "uncfreak1255" }),
-    ]) {
-      for (const runner of routingValues(file, "runs-on", untrusted)) {
-        assert.equal(runner, hosted, file);
-      }
-    }
+test("PR visual and e2e checks always run on hosted macOS, whoever opens the PR", () => {
+  for (const file of ["playwright-visual.yml", "e2e-flows.yml"]) {
+    const runners = [...readWorkflow(file).matchAll(/^ +runs-on: (.+)$/gm)].map(([, runner]) => runner);
+    assert.deepEqual(runners, ["macos-latest"], file);
   }
 });
 
@@ -287,7 +269,7 @@ test("jobs on the persistent Mac runner skip setup-node's npm cache", () => {
     .filter(file => /\.ya?ml$/.test(file))
     .filter(file => /runs-on:.*(self-hosted|mac-sawbeck-seascape-vacations-site)/.test(readWorkflow(file)));
 
-  assert.ok(onMac.includes("live-smoke.yml") && onMac.includes("playwright-visual.yml"),
+  assert.ok(onMac.includes("live-smoke.yml"),
     "expected the Mac-runner workflows to be detected");
   for (const file of onMac) {
     assert.doesNotMatch(readWorkflow(file), /^\s*cache:\s*["']?npm/m, file);
