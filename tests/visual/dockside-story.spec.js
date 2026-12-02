@@ -18,15 +18,18 @@ test('Dockside prepares its visible story and plays the matching format', async 
   await expect(film).toHaveAttribute('src', new RegExp(mobile ? 'portrait-mobile.mp4$' : 'cinema-web.mp4$'));
 });
 
-test('Dockside reviews preserve content and navigate both directions', async ({ page }) => {
+test('Dockside reviews preserve content and navigate both directions', async ({ page }, testInfo) => {
   await page.goto('/properties/dockside-dreams/#reviews');
   await expect(page.locator('#review-track figure')).toHaveCount(3);
-  await expect(page.getByRole('button', { name: 'Previous review', exact: true })).toBeDisabled();
-  await page.getByRole('button', { name: 'Next review', exact: true }).click();
+  // A phone swipes the cards like a booking app; the arrows show on a larger screen.
+  const next = page.locator('.review-controls button[aria-label="Next review"]');
+  await expect(page.locator('.review-controls button[aria-label="Previous review"]')).toBeDisabled();
+  if (testInfo.project.name.includes('mobile')) await page.locator('#review-track').press('ArrowRight');
+  else await next.click();
   await expect(page.locator('.review-count')).toHaveText('02 / 03');
   await page.locator('#review-track').press('End');
   await expect(page.locator('.review-count')).toHaveText('03 / 03');
-  await expect(page.getByRole('button', { name: 'Next review', exact: true })).toBeDisabled();
+  await expect(next).toBeDisabled();
   await page.locator('#review-track').press('Home');
   await expect(page.locator('.review-count')).toHaveText('01 / 03');
 });
