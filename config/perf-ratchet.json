@@ -1,36 +1,36 @@
 {
   "routes": {
     "/": {
-      "script": 93620,
-      "stylesheet": 104968
+      "script": 94045,
+      "stylesheet": 106716
     },
     "/properties/": {
-      "script": 108332,
-      "stylesheet": 88693
+      "script": 107991,
+      "stylesheet": 90108
     },
     "/property-management/": {
-      "script": 95475,
-      "stylesheet": 67320
+      "script": 95149,
+      "stylesheet": 68879
     },
     "/property-management/vacation-rental-licensing-florida/": {
-      "script": 65307,
-      "stylesheet": 79267
+      "script": 65299,
+      "stylesheet": 81005
     },
     "/property-management/vacation-rental-management-fees-florida/": {
-      "script": 65307,
-      "stylesheet": 79267
+      "script": 65299,
+      "stylesheet": 81005
     },
     "/property-management/vrbo-management-services-florida/": {
-      "script": 65307,
-      "stylesheet": 79267
+      "script": 65299,
+      "stylesheet": 81005
     },
     "/stays/anna-maria-island-beachfront-rentals/": {
-      "script": 58629,
-      "stylesheet": 56849
+      "script": 58622,
+      "stylesheet": 57849
     },
     "/stays/anna-maria-island-vacation-rentals/": {
-      "script": 58629,
-      "stylesheet": 56849
+      "script": 58622,
+      "stylesheet": 57849
     }
   },
   "raises": [
@@ -2057,6 +2057,110 @@
       "to": 88693,
       "reason": "#1104 phone homepage signup moved after the home cards plus its placement tag in shared trip-sheet.js/css (+48 to +444 bytes)",
       "date": "2026-11-29"
+    },
+    {
+      "route": "/",
+      "metric": "script",
+      "from": 93620,
+      "to": 94045,
+      "reason": "Measured CSS metric fallback stacks and reserved control, image and streamed-bar geometry eliminate reproduced slow-load shifts; native Lighthouse assertions still pass. Signup uses one small native view module.",
+      "date": "2026-12-02"
+    },
+    {
+      "route": "/",
+      "metric": "stylesheet",
+      "from": 104968,
+      "to": 106716,
+      "reason": "Measured CSS metric fallback stacks and reserved control, image and streamed-bar geometry eliminate reproduced slow-load shifts; native Lighthouse assertions still pass. Signup uses one small native view module.",
+      "date": "2026-12-02"
+    },
+    {
+      "route": "/properties/",
+      "metric": "stylesheet",
+      "from": 88693,
+      "to": 90108,
+      "reason": "Measured CSS metric fallback stacks and reserved control, image and streamed-bar geometry eliminate reproduced slow-load shifts; native Lighthouse assertions still pass. Signup uses one small native view module.",
+      "date": "2026-12-02"
+    },
+    {
+      "route": "/property-management/",
+      "metric": "stylesheet",
+      "from": 67320,
+      "to": 68521,
+      "reason": "Measured CSS metric fallback stacks and reserved control, image and streamed-bar geometry eliminate reproduced slow-load shifts; native Lighthouse assertions still pass. Signup uses one small native view module.",
+      "date": "2026-12-02"
+    },
+    {
+      "route": "/property-management/vacation-rental-management-fees-florida/",
+      "metric": "stylesheet",
+      "from": 79267,
+      "to": 80647,
+      "reason": "Measured CSS metric fallback stacks and reserved control, image and streamed-bar geometry eliminate reproduced slow-load shifts; native Lighthouse assertions still pass. Signup uses one small native view module.",
+      "date": "2026-12-02"
+    },
+    {
+      "route": "/property-management/vacation-rental-licensing-florida/",
+      "metric": "stylesheet",
+      "from": 79267,
+      "to": 80647,
+      "reason": "Measured CSS metric fallback stacks and reserved control, image and streamed-bar geometry eliminate reproduced slow-load shifts; native Lighthouse assertions still pass. Signup uses one small native view module.",
+      "date": "2026-12-02"
+    },
+    {
+      "route": "/property-management/vrbo-management-services-florida/",
+      "metric": "stylesheet",
+      "from": 79267,
+      "to": 80647,
+      "reason": "Measured CSS metric fallback stacks and reserved control, image and streamed-bar geometry eliminate reproduced slow-load shifts; native Lighthouse assertions still pass. Signup uses one small native view module.",
+      "date": "2026-12-02"
+    },
+    {
+      "route": "/stays/anna-maria-island-vacation-rentals/",
+      "metric": "stylesheet",
+      "from": 56849,
+      "to": 57849,
+      "reason": "Measured CSS metric fallback stacks and reserved control, image and streamed-bar geometry eliminate reproduced slow-load shifts; native Lighthouse assertions still pass. Signup uses one small native view module.",
+      "date": "2026-12-02"
+    },
+    {
+      "route": "/stays/anna-maria-island-beachfront-rentals/",
+      "metric": "stylesheet",
+      "from": 56849,
+      "to": 57849,
+      "reason": "Measured CSS metric fallback stacks and reserved control, image and streamed-bar geometry eliminate reproduced slow-load shifts; native Lighthouse assertions still pass. Signup uses one small native view module.",
+      "date": "2026-12-02"
+    },
+    {
+      "route": "/property-management/",
+      "metric": "stylesheet",
+      "from": 68521,
+      "to": 68879,
+      "reason": "Reserve owner hero search and caption tracks during streamed HTML and infer a later form state only from a confirmed active panel. This follows a reproduced Lighthouse shift and passing streamed before/after regressions; Lighthouse assertions remain enforced.",
+      "date": "2026-12-02"
+    },
+    {
+      "route": "/property-management/vacation-rental-management-fees-florida/",
+      "metric": "stylesheet",
+      "from": 80647,
+      "to": 81005,
+      "reason": "Reserve owner hero search and caption tracks during streamed HTML and infer a later form state only from a confirmed active panel. This follows a reproduced Lighthouse shift and passing streamed before/after regressions; Lighthouse assertions remain enforced.",
+      "date": "2026-12-02"
+    },
+    {
+      "route": "/property-management/vacation-rental-licensing-florida/",
+      "metric": "stylesheet",
+      "from": 80647,
+      "to": 81005,
+      "reason": "Reserve owner hero search and caption tracks during streamed HTML and infer a later form state only from a confirmed active panel. This follows a reproduced Lighthouse shift and passing streamed before/after regressions; Lighthouse assertions remain enforced.",
+      "date": "2026-12-02"
+    },
+    {
+      "route": "/property-management/vrbo-management-services-florida/",
+      "metric": "stylesheet",
+      "from": 80647,
+      "to": 81005,
+      "reason": "Reserve owner hero search and caption tracks during streamed HTML and infer a later form state only from a confirmed active panel. This follows a reproduced Lighthouse shift and passing streamed before/after regressions; Lighthouse assertions remain enforced.",
+      "date": "2026-12-02"
     }
   ]
 }

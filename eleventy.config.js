@@ -262,6 +262,7 @@ module.exports = function(eleventyConfig) {
       fs.mkdirSync(path.dirname(tripOut), { recursive: true });
       fs.writeFileSync(tripOut, fs.readFileSync(tripSrc, "utf8") + "\n" + fs.readFileSync(tripCardsSrc, "utf8"));
     }
+    require("./scripts/fonts/fallbacks").writeFontFallbacks(root);
   });
 
   // Simple title filter - just appends site name if not already there
@@ -329,6 +330,8 @@ module.exports = function(eleventyConfig) {
 
   const analyticsTrafficScript = renderAnalyticsTrafficScript(require("./src/_data/site.json").analytics.ga4MeasurementId);
   eleventyConfig.addTransform("committedFontReferences", require("./scripts/fonts/references").fontReferences);
+  eleventyConfig.addTransform("stableFontFallbacks", require("./scripts/fonts/fallbacks").fontFallbacks);
+  eleventyConfig.addTransform("intrinsicImageDimensions", require("./scripts/images/dimensions").imageDimensions);
   eleventyConfig.addTransform("analyticsTraffic", function(content, outputPath) {
     if (!outputPath || !outputPath.endsWith(".html")) return content;
     return content.replace(/<head\b[^>]*>/i, (head) => head + analyticsTrafficScript);

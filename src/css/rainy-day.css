@@ -6,3 +6,7 @@
 .activity-guide #sticky-book-bar a{gap:8px;text-align:center;min-height:48px}
 @media(max-width:700px){.activity-guide #sticky-book-bar>span{display:none}.activity-guide #sticky-book-bar a{width:100%;box-sizing:border-box}}
 @media(prefers-reduced-motion:reduce){.fx-choices button{transition:none}}
+
+/* Match the initial selected result before the deferred planner runs; no-JS retains all suggestions. */
+.rainy-day-js:not(.rainy-day-ready) [data-plan-panel]:not([data-plan-panel="afternoon"]){display:none}
+.rainy-day-js .fx-choices[hidden]{display:flex!important}

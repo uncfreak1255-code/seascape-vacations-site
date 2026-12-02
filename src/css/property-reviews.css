@@ -17,6 +17,7 @@
 .review-controls button:focus-visible,.review-track:focus-visible{outline:3px solid #A4533E;outline-offset:3px}
 .review-controls button:not(:disabled):hover{background:#173D42;color:#F6F3EB}
 .review-position{text-align:center;font-size:13px;color:#52676A}
+.review-count{font-variant-numeric:tabular-nums}
 .review-progress{display:flex;justify-content:center;gap:10px;margin:0 0 10px}
 .review-progress span{width:32px;height:3px;background:#CAD4CF;border-radius:2px}
 .review-progress span.active{background:#173D42}

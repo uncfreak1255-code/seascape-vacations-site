@@ -61,3 +61,9 @@ Bounded free public context for an approved homepage UI change, not an SEO expan
 | Seascape proof available | Real photos, canonical capacity/taglines, current Airbnb rating partial, existing property and comparison links. |
 | Tools/plugins used | Free websearch/webfetch, existing repo design donor metadata scan, browser snapshots/screenshots and locked local build/tests. |
 | Decision and reason | Proceed only with approved A in an isolated branch, maintain the rollback baseline for later experiments, and stop before production publishing. |
+
+## December 1 maintenance: stable first paint
+
+The dated After A geometry above is historical. The current runtime contract is DESIGN.md v4: manual desktop hero scenes, a visible home grid, and the existing phone list. Do not restore the retired focused stack from this brief.
+
+Sawyer authorized a cache-disabled, slow-connection layout audit and cause-level repairs on December 1, 2026. At 390px and 1440px, the initial collection and hero changed geometry when their deferred scripts arrived. This maintenance renders the existing final list classes on the server, reserves the hero controls while inert, and keeps the alternate picker as a no-JavaScript fallback. It changes no visitor wording, home facts, destinations or tracking contracts. `tests/visual/layout-stability.spec.js` withholds both scripts and checks identical card/search geometry when they are released. The before/after recordings and complete route ledger are the maintenance evidence; they are not a new design experiment or proof of commercial lift.
