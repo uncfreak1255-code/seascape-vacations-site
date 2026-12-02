@@ -22,7 +22,7 @@ html .guest-site .g-home>.g-arrival{position:relative;width:auto;height:min(68sv
 html .guest-site .g-home>.g-arrival .g-scenes{display:block}
 html .guest-site .g-home>.g-scene-picker{display:grid}
 .g-scene-picker[hidden]{display:none}
-.g-scene::after{background:linear-gradient(90deg,#1e2324c7 0%,#1e232466 38%,transparent 68%),linear-gradient(0deg,#1e2324e0 0%,#1e232473 36%,transparent 62%)}
+.g-scene::after{background:linear-gradient(90deg,#1b1b1bc7 0%,#1b1b1b66 38%,transparent 68%),linear-gradient(0deg,#1b1b1be0 0%,#1b1b1b73 36%,transparent 62%)}
 .g-arrival-copy{top:auto;bottom:72px;left:40px;right:auto;z-index:2}
 .g-arrival-copy .g-label,.g-arrival-copy>p:last-child{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .g-arrival-copy h1{font-size:clamp(44px,5vw,72px);line-height:1.08;letter-spacing:-.03em;color:var(--g-bg);max-width:12ch}
@@ -37,7 +37,7 @@ html .guest-site .g-home>.g-scene-picker{display:grid}
 .g-scene-controls button[data-scene-step="-1"]{order:0}
 .g-scene-controls>span{grid-column:auto;order:1;font:500 13px/1 Inter,sans-serif;color:var(--g-bg);min-width:4.5ch}
 .g-scene-controls button[data-scene-step="1"]{order:2}
-.g-scene-controls button{width:36px;height:36px;min-width:36px;min-height:36px;padding:0;border-radius:50%;border:1px solid #ffffff99;background:#1e232466;color:transparent;font:600 18px/1 Inter,sans-serif;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;transition:transform 120ms var(--g-ease-out),background-color 150ms ease}
+.g-scene-controls button{width:36px;height:36px;min-width:36px;min-height:36px;padding:0;border-radius:50%;border:1px solid #ffffff99;background:#1b1b1b66;color:transparent;font:600 18px/1 Inter,sans-serif;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;transition:transform 120ms var(--g-ease-out),background-color 150ms ease}
 .g-scene-controls button[data-scene-step="-1"]::before{content:"‹";color:var(--g-bg)}
 .g-scene-controls button[data-scene-step="1"]::before{content:"›";color:var(--g-bg)}
 .g-scene-controls button:focus-visible{outline:3px solid var(--g-bg);outline-offset:3px}

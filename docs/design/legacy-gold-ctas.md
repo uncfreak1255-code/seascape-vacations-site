@@ -1,5 +1,7 @@
 # Legacy gold CTAs
 
+> Historical: the colors below are the pre-Air v4 set. The 2026-12-02 Air palette in `DESIGN.md` retired teal, cream and citron; see `direction-changes.md`.
+
 Moved out of `DESIGN.md` on 2026-10-23 to keep that file under the staged-file size gate. `DESIGN.md` still names this file; the rules below are unchanged and remain visual law for the legacy routes.
 
 The 51 pre-Waterline guide routes, the owner pages and the research pages ship bespoke styling, including a gold pill CTA (`#C9A962`). It rendered white-on-gold at 2.25:1 against a 4.5:1 requirement, on hit boxes as small as 40px, and it was the owner funnel's primary CTA as well as the guides'. That gold is retired. The replacement is chosen per surface by measured contrast, not by class:

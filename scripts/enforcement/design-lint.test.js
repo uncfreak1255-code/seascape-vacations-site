@@ -396,13 +396,15 @@ test("retired citron, clay, gold and cream are flagged for new style contexts", 
   assert.ok(retired.offBrandHex.includes("#a4533e"), "clay must fail");
   assert.ok(retired.offBrandHex.includes("#c9a962"), "gold must fail");
   assert.ok(retired.offBrandHex.includes("#f5eed6"), "cream must fail");
+  const teal = lintSource("<style>.x{color:#173d42;background:#f6f3eb;border-color:#f0f3ee}</style>", allowlist, "src/css/new-surface.css");
+  for (const hex of ["#173d42", "#f6f3eb", "#f0f3ee"]) assert.ok(teal.offBrandHex.includes(hex), `${hex} (dark teal or cream) must fail`);
 });
 
 test("design-lint does not false-positive on sanctioned tokens, palette hex, or non-style hex", () => {
   const allowlist = buildPaletteAllowlist();
 
   const clean = lintSource(
-    "<style>.x{color:var(--g-ink);background:#173d42;color:#1e2324;border-color:#e6e6e6;background:#222222}</style>",
+    "<style>.x{color:var(--g-ink);background:#1b1b1b;color:#1b1b1b;border-color:#e4e4e4;background:#1f6ae0}</style>",
     allowlist
   );
   assert.deepEqual(clean.offBrandHex, [], `sanctioned palette hex must not be flagged, got ${clean.offBrandHex.join(", ")}`);

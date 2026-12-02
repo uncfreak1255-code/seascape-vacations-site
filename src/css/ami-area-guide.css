@@ -7,7 +7,7 @@
 .ami-area-guide .area-hero{position:relative;height:min(68svh,640px);margin:16px 40px 0;padding:0;background:transparent;border-radius:16px;overflow:hidden;color:var(--g-bg);text-align:left;display:flex;align-items:flex-end}
 .ami-area-guide .area-hero-bg{position:absolute;inset:0;border-radius:16px;overflow:hidden;background:var(--g-ink)}
 .ami-area-guide .area-hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center}
-.ami-area-guide .area-hero-overlay{position:absolute;inset:0;border-radius:16px;background:linear-gradient(90deg,#1e2324c7 0%,#1e232466 38%,transparent 68%),linear-gradient(0deg,#1e2324e0 0%,#1e232473 36%,transparent 62%);pointer-events:none}
+.ami-area-guide .area-hero-overlay{position:absolute;inset:0;border-radius:16px;background:linear-gradient(90deg,#1b1b1bc7 0%,#1b1b1b66 38%,transparent 68%),linear-gradient(0deg,#1b1b1be0 0%,#1b1b1b73 36%,transparent 62%);pointer-events:none}
 .ami-area-guide .area-hero-content{position:relative;z-index:2;max-width:min(720px,78%);padding:0 0 48px 40px}
 .ami-area-guide .area-badge{display:inline-block;background:none;color:var(--g-bg);padding:0;border-radius:0;font:500 12px/1.4 Inter,sans-serif;letter-spacing:0;text-transform:none;margin:0 0 12px}
 .guest-site.ami-area-guide .area-hero :is(h1,.area-hero-title){font:600 clamp(44px,5vw,72px)/1.08 Inter,sans-serif;letter-spacing:-.03em;color:var(--g-bg);margin:0 0 12px}
@@ -79,7 +79,7 @@ html body.guest-site.guest-shell.ami-area-guide .mobile-cta-bar .cta-subtitle{co
 html body.guest-site.guest-shell.ami-area-guide .mobile-cta-bar a[href^=tel]{width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;border-radius:8px!important;background:var(--g-surface)!important;color:var(--g-ink)!important}
 html body.guest-site.guest-shell.ami-area-guide .mobile-cta-bar .btn-gold{min-height:48px!important;padding:14px 24px!important;background:var(--g-accent)!important;color:var(--g-bg)!important;border:0!important;border-radius:4px!important;font:500 14px/1.35 Inter,sans-serif!important}
 @media(hover:hover) and (pointer:fine){
-html body.guest-site.guest-shell.ami-area-guide .area-hero .hero-cta:hover,html body.guest-site.guest-shell.ami-area-guide .cta-section .cta-btn:hover,html body.guest-site.guest-shell.ami-area-guide #sticky-book-bar a:hover,html body.guest-site.guest-shell.ami-area-guide .mobile-cta-bar .btn-gold:hover{background:#0f2e32!important;color:var(--g-bg)!important}
+html body.guest-site.guest-shell.ami-area-guide .area-hero .hero-cta:hover,html body.guest-site.guest-shell.ami-area-guide .cta-section .cta-btn:hover,html body.guest-site.guest-shell.ami-area-guide #sticky-book-bar a:hover,html body.guest-site.guest-shell.ami-area-guide .mobile-cta-bar .btn-gold:hover{background:#000000!important;color:var(--g-bg)!important}
 .ami-area-guide .highlight-card:hover,.ami-area-guide .thing-card:hover,.ami-area-guide .neighborhood-card:hover{border-color:var(--g-ink)}
 .ami-area-guide .guide-links a:hover,.ami-area-guide .ami-crumb a:hover,.ami-area-guide .ami-stay-note a:hover,.ami-area-guide .area-intro-text a:hover,.ami-area-guide .neighborhood-desc a:hover,.ami-area-guide .ami-more a:hover{color:var(--g-accent)}
 }

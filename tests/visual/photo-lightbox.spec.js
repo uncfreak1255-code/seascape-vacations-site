@@ -108,12 +108,12 @@ test('wide: rooms in a rail, one large photo, and the arrows walk every photo', 
   const bath = dialog(page).getByRole('button', { name: /Bath/ });
   await bath.hover();
   await expect(bath).toHaveCSS('border-bottom-width', '1px');
-  await expect(bath).toHaveCSS('border-bottom-color', fine ? 'rgb(23, 61, 66)' : 'rgb(202, 212, 207)');
+  await expect(bath).toHaveCSS('border-bottom-color', fine ? 'rgb(27, 27, 27)' : 'rgb(228, 228, 228)');
   await pressed(page).hover();
-  await expect(pressed(page)).toHaveCSS('border-bottom-color', 'rgb(202, 212, 207)');
+  await expect(pressed(page)).toHaveCSS('border-bottom-color', 'rgb(228, 228, 228)');
   const nextPhoto = dialog(page).getByRole('button', { name: 'Next photo' });
   await nextPhoto.hover();
-  await expect(nextPhoto).toHaveCSS('background-color', fine ? 'rgb(202, 212, 207)' : 'rgba(0, 0, 0, 0)');
+  await expect(nextPhoto).toHaveCSS('background-color', fine ? 'rgb(228, 228, 228)' : 'rgba(0, 0, 0, 0)');
   // Off the controls, and the hover's own 200ms over, before the check for motion at the end.
   await page.mouse.move(700, 20);
   await expect.poll(() => page.evaluate(() => document.getAnimations().length)).toBe(0);
@@ -192,7 +192,7 @@ test('nothing runs off the side at any width, and the three layouts change at 70
       stage: node.querySelector('.plb-stage').getClientRects().length > 0,
       rooms: [...node.querySelectorAll('.plb-room')].every((room) => room.scrollWidth <= room.clientWidth && room.getBoundingClientRect().height >= 44),
     }));
-    expect(facts, `at ${width}px`).toEqual({ over: 0, canvas: width <= 700 ? 'rgb(255, 255, 255)' : 'rgb(246, 243, 235)', stage: width >= 900, rooms: true });
+    expect(facts, `at ${width}px`).toEqual({ over: 0, canvas: 'rgb(255, 255, 255)', stage: width >= 900, rooms: true });
   }
   expect(errors).toEqual([]);
 });
