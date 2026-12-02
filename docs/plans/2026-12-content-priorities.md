@@ -2,7 +2,7 @@
 
 > Status: DRAFT for Sawyer's review. Drafted 2026-12-01 by the monthly priorities routine (R4).
 > Replaces on approval: `docs/plans/2026-11-content-priorities.md` (approved 2026-11-18). Until Sawyer approves this file, the November plan stays the work queue.
-> Canon: `seascape-hub/context/seascape-properties.md` (8 published homes (7 in the sitemap: Relaxing Oasis is hidden from search on purpose, Sawyer 2026-12-02), all in Bradenton or Sarasota; **no home on Anna Maria Island**). North star: direct-booking revenue.
+> Canon: `seascape-hub/context/seascape-properties.md` (7 live homes, all in Bradenton or Sarasota; **no home on Anna Maria Island**). North star: direct-booking revenue.
 
 ## 1. Gate status
 
