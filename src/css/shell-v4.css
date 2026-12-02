@@ -43,3 +43,7 @@
 .g-footer .g-wordmark{font-size:36px}
 .g-footer{padding-top:32px}
 }
+
+/* Local images reserve their intrinsic ratio without expanding a phone viewport. Specific crop rules keep precedence. */
+:where(.guest-shell) img{max-inline-size:100%;height:auto}
+:where(.guest-shell .property-card) img{display:block}

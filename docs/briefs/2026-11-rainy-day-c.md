@@ -69,3 +69,9 @@ The independent expected behavior is Sawyer’s reviewed C and the old source at
 - Visible copy lane: approved draft, internal wording removed, voice/specificity pass completed locally; independent Voice Editor verdict required before push.
 - Acceptance: full verify:release, test:visual, relevant e2e guide handoffs, current-head review, guarded merge, approved production workflow, Netlify revision and live smoke/readback.
 - Not in scope: other guides, pilot changes, SEO expansion, paid checks, new dependencies, measurement repairs, jobs or sends.
+
+## December 1 maintenance: stable initial rendering
+
+Sawyer requested a complete slow-connection, cache-disabled layout-shift audit and cause-level repairs at phone and desktop widths on December 1, 2026. This maintenance keeps the approved C's copy, selected rainy-afternoon result, links, facts and settled design. It does not refresh the historical search receipt above or claim commercial lift.
+
+The before scan reproduced the planner collapsing from all three results to one when its deferred script arrived. The head flag and blocking page stylesheet now paint the selected result and reserve the choice controls before that script runs. Without JavaScript, every suggestion remains readable and the controls remain hidden. `tests/visual/layout-stability.spec.js` holds the script back and compares the result's geometry across initialization; `tests/visual/rainy-day-plan.spec.js` verifies all three interactive choices and the no-JavaScript fallback. The broader audit's cache-disabled measurements and before/after recordings belong to this maintenance task, not the earlier design experiment.

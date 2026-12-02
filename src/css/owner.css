@@ -6,6 +6,8 @@
 /* Hero: dusk photo, one field. A real managed home under an ink scrim, paper type,
    and a single search-bar field. Steps 2-4 open as a white card beneath it. */
 .g-owner-hero{position:relative;isolation:isolate;display:grid;align-items:end;min-height:min(760px,calc(100svh - 92px));padding:56px 0 32px;color:var(--g-paper);background:var(--g-ink);border-bottom:1px solid var(--g-rule);overflow:hidden}
+/* Reserve the initial search and caption rows while the HTML is still arriving. */
+.g-owner-hero>.g-wrap{display:grid;grid-template-rows:auto minmax(56px,auto) calc(32px + 12px * 1.55)}
 .g-owner-hero-photo{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}
 .g-owner-hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,color-mix(in srgb,var(--g-ink) 92%,transparent) 0%,color-mix(in srgb,var(--g-ink) 78%,transparent) 55%,color-mix(in srgb,var(--g-ink) 45%,transparent) 100%)}
 .g-owner-hero-copy,.g-owner-review{max-width:720px}
@@ -22,15 +24,15 @@
 .g-owner-review{scroll-margin-top:24px}
 .g-owner-form{font-family:Inter,sans-serif;color:var(--g-ink)}
 .guest-site .g-owner-form :is(input,textarea,select,button){font-family:Inter,sans-serif}
-.g-owner-review>.g-label,.g-owner-review h2,.g-owner-review-intro,.g-owner-review:has([data-form-step="0"].is-active) :is(.g-owner-panel[data-form-step="0"]>h3,.g-owner-panel[data-form-step="0"]>p,.g-owner-steps){position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.g-owner-review>.g-label,.g-owner-review h2,.g-owner-review-intro,.g-owner-review:not(:has(.g-owner-panel.is-active:not([data-form-step="0"]))) :is(.g-owner-panel[data-form-step="0"]>h3,.g-owner-panel[data-form-step="0"]>p,.g-owner-steps){position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .g-owner-search{display:flex;align-items:flex-end;gap:12px}
 .g-owner-search .g-owner-field{flex:1 1 auto;margin:0}
 .guest-site .g-owner-search .g-owner-field input{height:56px;min-height:56px}
 .guest-site .g-owner-form .g-button{flex:0 0 auto;min-height:56px;padding:0 28px;border-radius:12px;background:var(--g-accent);color:var(--g-bg);border-color:var(--g-accent);font:500 16px/1.3 Inter,sans-serif;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .guest-site .g-owner-form .g-button:focus-visible{outline:2px solid var(--g-accent);outline-offset:2px}
 @media(hover:hover) and (pointer:fine){.guest-site .g-owner-form .g-button:hover{opacity:.92}}
-.g-owner-review:has([data-form-step="0"].is-active) .g-owner-review-foot{display:none}
-.g-owner-review:not(:has([data-form-step="0"].is-active)) .g-owner-form{background:var(--g-bg);color:var(--g-ink);border:1px solid var(--g-line-control);border-radius:12px;padding:24px}
+.g-owner-review:not(:has(.g-owner-panel.is-active:not([data-form-step="0"]))) .g-owner-review-foot{display:none}
+.g-owner-review:has(.g-owner-panel.is-active:not([data-form-step="0"])) .g-owner-form{background:var(--g-bg);color:var(--g-ink);border:1px solid var(--g-line-control);border-radius:12px;padding:24px}
 .guest-site .g-owner-review-foot{color:var(--g-ink);opacity:.7}
 .g-owner-steps{display:flex;align-items:center;gap:6px;margin:0 0 20px}
 .guest-site .g-owner-step-dot{position:relative;flex:1 1 0;height:44px;min-height:44px;width:auto;border:0;border-radius:0;background:transparent;color:transparent;font-size:0;cursor:pointer;padding:0}
@@ -161,13 +163,14 @@ html.sv-js .g-owner-form .owner-heard-about-prompt:not(.is-open){display:none}
 .g-owner-band img{height:340px}
 }
 @media(max-width:700px){
+.g-owner-hero>.g-wrap{grid-template-rows:auto minmax(124px,auto) calc(32px + 12px * 1.55)}
 .g-owner-hero{min-height:calc(100svh - 92px);padding:36px 0 24px}
 .guest-site .g-owner-hero h1{max-width:none;font-size:44px}
 .guest-site .g-owner-hero .g-owner-lede{font-size:15px;margin:16px 0 24px}
 .g-owner-search{flex-direction:column;align-items:stretch}
 .g-owner-search .g-owner-field{flex:0 0 auto}
 .guest-site .g-owner-search .g-button{width:100%}
-.g-owner-review:not(:has([data-form-step="0"].is-active)) .g-owner-form{padding:20px 20px calc(96px + env(safe-area-inset-bottom))}
+.g-owner-review:has(.g-owner-panel.is-active:not([data-form-step="0"])) .g-owner-form{padding:20px 20px calc(96px + env(safe-area-inset-bottom))}
 .g-owner-steps{flex-wrap:nowrap}
 .g-owner-step-meta{flex-basis:auto;margin:0 0 0 8px}
 .g-owner-field-grid{grid-template-columns:1fr}

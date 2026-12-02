@@ -46,7 +46,7 @@
         event.preventDefault();chooseScene(choices[next],false);
       });
     });
-    sceneRoot.querySelectorAll('.g-scene-controls').forEach(function(controls){controls.hidden=false;});
+    sceneRoot.querySelectorAll('.g-scene-controls').forEach(function(controls){controls.inert=false;});
     document.querySelector('.g-scene-picker').hidden=true;
   }
 })();

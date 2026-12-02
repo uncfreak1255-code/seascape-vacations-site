@@ -21,6 +21,7 @@
 @media not all and (min-width:900px){.inpage-book{display:none}}
 
 @media(min-width:900px){
+.g-gallery-frame>.g-gallery-open{top:0;bottom:auto;right:0;left:auto;background:transparent;padding:0 12px;box-shadow:none}
 .g-gallery{grid-template-columns:1fr 1fr;grid-template-rows:auto;gap:0;padding:24px max(32px,calc((100% - 1120px)/2));background:var(--g-soft);height:auto;margin-bottom:0}
 .g-gallery .g-gallery-photo{display:block;background:var(--g-paper);padding:12px;aspect-ratio:auto;border-radius:4px}
 .g-gallery .g-gallery-photo:first-child{grid-column:auto;grid-row:auto}

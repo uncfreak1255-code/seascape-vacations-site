@@ -2,6 +2,10 @@
 .g-rating-row{display:flex;align-items:center;gap:8px;min-height:44px;margin:4px 0;color:var(--g-ink);font-size:15px;text-decoration:none}
 .g-rating-score{font-weight:600}
 .g-rating-row>span+span{color:var(--g-muted);text-decoration:underline;text-underline-offset:3px}
+/* Pending, open and error answers share a slot; an arriving answer must not move the next action. */
+.g-booking .g-trip-form .g-form-status{min-block-size:3lh}
+.g-booking .property-trip-context p{min-block-size:2lh}
+.g-property [data-booking-action]{min-inline-size:calc(16ch + 32px)}
 @media(max-width:700px){
 .g-booking{--g-line-strong:#b0b0b0}
 .g-property{padding-bottom:88px}
@@ -35,7 +39,7 @@
 .g-faqs details p{font-size:14px;color:var(--g-muted)}
 .g-booking{margin:0 0 28px;padding:20px;background:var(--g-bg);border:1px solid var(--g-line);border-radius:16px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 6px 20px rgba(0,0,0,.10)}
 .g-booking>.g-label,.g-booking>.g-small{display:none}
-.g-booking .property-trip-context{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px;margin:0 0 14px;padding:0;border:0;font-size:14px}
+.g-booking .property-trip-context{display:grid;grid-template-columns:minmax(0,1fr);gap:4px 12px;margin:0 0 14px;padding:0;border:0;font-size:14px}
 .g-booking .property-trip-context p{margin:0;color:var(--g-muted)}
 .g-booking .g-trip-form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0}
 .g-booking .g-trip-form input,.g-booking .g-trip-form select{min-width:0}
@@ -48,7 +52,7 @@
 .g-booking .g-trip-form>button{grid-column:1/-1;margin-top:12px;min-height:52px;border-radius:8px;font:600 16px Inter,sans-serif}
 .g-booking .g-trip-form .g-form-status{grid-column:1/-1;margin:12px 0 0}
 .g-mobile-booking{background:var(--g-bg);border-top:1px solid var(--g-line);box-shadow:none}
-.g-property .stay-story{padding:28px 0}
+.g-property .stay-story{width:100%;box-sizing:border-box;padding:28px 0}
 .stay-story-heading span,.stay-story .g-small{display:none}
 .g-property .stay-story .stay-story-heading h2{font-size:22px;margin:0 0 14px}
 .g-property .stay-story video{aspect-ratio:16/10;object-fit:cover;border-radius:16px}
