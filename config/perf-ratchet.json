@@ -10,19 +10,19 @@
     },
     "/property-management/": {
       "script": 95475,
-      "stylesheet": 67320
+      "stylesheet": 68202
     },
     "/property-management/vacation-rental-licensing-florida/": {
       "script": 65307,
-      "stylesheet": 79267
+      "stylesheet": 81082
     },
     "/property-management/vacation-rental-management-fees-florida/": {
       "script": 65307,
-      "stylesheet": 79267
+      "stylesheet": 81082
     },
     "/property-management/vrbo-management-services-florida/": {
       "script": 65307,
-      "stylesheet": 79267
+      "stylesheet": 81082
     },
     "/stays/anna-maria-island-beachfront-rentals/": {
       "script": 58629,
@@ -2057,6 +2057,38 @@
       "to": 88693,
       "reason": "#1104 phone homepage signup moved after the home cards plus its placement tag in shared trip-sheet.js/css (+48 to +444 bytes)",
       "date": "2026-11-29"
+    },
+    {
+      "route": "/property-management/",
+      "metric": "stylesheet",
+      "from": 67320,
+      "to": 68202,
+      "reason": "Owner-form contrast fix (darker helper text, 12px floating label, 44px checkbox tap area) for the red visual check; measured in CI on #1138",
+      "date": "2026-12-02"
+    },
+    {
+      "route": "/property-management/vacation-rental-management-fees-florida/",
+      "metric": "stylesheet",
+      "from": 79267,
+      "to": 81082,
+      "reason": "Owner-form contrast fix (darker helper text, 12px floating label, 44px checkbox tap area) for the red visual check; measured in CI on #1138",
+      "date": "2026-12-02"
+    },
+    {
+      "route": "/property-management/vacation-rental-licensing-florida/",
+      "metric": "stylesheet",
+      "from": 79267,
+      "to": 81082,
+      "reason": "Owner-form contrast fix (darker helper text, 12px floating label, 44px checkbox tap area) for the red visual check; measured in CI on #1138",
+      "date": "2026-12-02"
+    },
+    {
+      "route": "/property-management/vrbo-management-services-florida/",
+      "metric": "stylesheet",
+      "from": 79267,
+      "to": 81082,
+      "reason": "Owner-form contrast fix (darker helper text, 12px floating label, 44px checkbox tap area) for the red visual check; measured in CI on #1138",
+      "date": "2026-12-02"
     }
   ]
 }
