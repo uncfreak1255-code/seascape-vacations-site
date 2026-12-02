@@ -190,8 +190,14 @@ test("self-hosted workflows keep untrusted branch code off Sawyer's Mac", () => 
   }
 
   assert.match(liveSmoke, /github\.triggering_actor == 'uncfreak1255-code'/);
-  assert.match(baselines, /github\.triggering_actor == 'uncfreak1255-code'/);
-  assert.match(baselines, /github\.actor == 'uncfreak1255-code'/);
+  // Baseline refresh runs branch code, so it stays on hosted runners; the owner
+  // approves the commit through the `visual-baselines` environment instead.
+  const baselineRunners = [...baselines.matchAll(/^ +runs-on: (.+)$/gm)].map(([, runner]) => runner);
+  assert.ok(baselineRunners.length);
+  assert.ok(baselineRunners.every(runner => !/self-hosted/.test(runner)), baselineRunners.join());
+  assert.match(baselines, /^    environment: visual-baselines$/m);
+  assert.match(baselines, /Staged files outside the baseline pictures/);
+  assert.match(baselines, /Artifact holds files other than \.png pictures/);
 });
 
 // These routing expressions use only string equality, booleans and &&/||,
@@ -260,7 +266,7 @@ test("baseline commit checkout cannot stall until the job timeout", () => {
 
 test("manual routing checks both actors and preserves scheduled routes", () => {
   const trusted = ownerEvent("workflow_dispatch", { event: {} });
-  for (const file of ["live-smoke.yml", "update-visual-baselines.yml", "publish-production.yml"]) {
+  for (const file of ["live-smoke.yml", "publish-production.yml"]) {
     assert.ok(routingValues(file, "if", trusted).every(value => value === true));
     for (const field of ["actor", "triggering_actor"]) {
       const untrusted = { ...trusted, [field]: "outsider" };
