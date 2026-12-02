@@ -1,113 +1,73 @@
-const fs = require("fs");
 const path = require("path");
 const test = require("node:test");
 const assert = require("node:assert/strict");
 
-const projectRoot = path.resolve(__dirname, "..", "..");
-const buildRoot = path.join(projectRoot, "_site");
+const fs = require("node:fs");
+const coverage = require("../recovery/assert-live-entity-schema-coverage");
+const { requiredRoutes, analyzeEntityCoverage } = coverage;
 
-const REQUIRED_ROUTES = [
-  "/guides/anna-maria-island-vacation-cost/",
-  "/guides/anna-maria-island-vs-clearwater-beach/",
-  "/guides/best-vacation-rental-companies-ami/",
-  "/guides/booking-direct-vacation-rentals/",
-  "/guides/bradenton-vs-sarasota-beaches/",
-  "/guides/bradenton-vs-sarasota-for-families/",
-  "/guides/bradenton-vs-sarasota-restaurants/",
-  "/guides/bradenton-vs-sarasota-retirement/",
-  "/guides/",
-  "/guides/spring-break-activities-bradenton-anna-maria-island/",
-  "/guides/where-to-stay-near-anna-maria-island/",
-  "/properties/the-oasis/",
-  "/research/florida-gulf-coast-vacation-cost-calculator-2026/",
-  "/research/gulf-coast-vacation-booking-trends-2026/",
-  "/research/gulf-coast-vacation-rental-chart-pack-2026/",
-  "/research/",
-  "/research/owner-fee-revenue-leak-benchmark-2026/",
-  "/research/real-cost-florida-beach-vacation-bradenton-sarasota-ami-2026/",
-];
-
-function routeToFile(route) {
-  const normalizedRoute = route.replace(/^\/+/, "").replace(/\/+$/, "");
-  return path.join(buildRoot, normalizedRoute, "index.html");
-}
-
-function extractJsonLdBlocks(html) {
-  const blocks = [];
-  const regex = /<script[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi;
-  let match = regex.exec(html);
-
-  while (match) {
-    const raw = match[1].trim();
-    if (raw) {
-      blocks.push(raw);
-    }
-    match = regex.exec(html);
+test("built routes meet the live entity-schema contract", () => {
+  for (const route of requiredRoutes) {
+    const file = path.join(__dirname, "../../_site", route, "index.html");
+    const result = analyzeEntityCoverage(fs.readFileSync(file, "utf8"), route);
+    assert.deepEqual(result.parseFailures, [], route);
+    assert.ok(result.hasEntityCoverage, `${route} is missing Organization or LocalBusiness schema`);
   }
+});
 
-  return blocks;
-}
+test("live entity schema coverage script exports reusable helpers", () => {
+  assert.equal(Array.isArray(coverage.requiredRoutes), true);
+  assert.equal(coverage.requiredRoutes.length, 19);
+  assert.equal(typeof coverage.extractJsonLdBlocks, "function");
+  assert.equal(typeof coverage.analyzeEntityCoverage, "function");
+  assert.equal(typeof coverage.run, "function");
+});
 
-function collectTypes(node, types) {
-  if (!node || typeof node !== "object") {
-    return;
-  }
+test("analyzeEntityCoverage detects valid Organization coverage", () => {
+  const html = `
+    <html>
+      <head>
+        <script type="application/ld+json">
+          {"@context":"https://schema.org","@type":"Organization","name":"Seascape Vacations"}
+        </script>
+      </head>
+      <body>ok</body>
+    </html>
+  `;
+  const result = analyzeEntityCoverage(html, "/guides/example/");
 
-  const currentType = node["@type"];
-  if (typeof currentType === "string") {
-    types.add(currentType);
-  } else if (Array.isArray(currentType)) {
-    for (const typeEntry of currentType) {
-      if (typeof typeEntry === "string") {
-        types.add(typeEntry);
-      }
-    }
-  }
+  assert.deepEqual(result.parseFailures, []);
+  assert.equal(result.hasEntityCoverage, true);
+});
 
-  if (Array.isArray(node)) {
-    for (const entry of node) {
-      collectTypes(entry, types);
-    }
-    return;
-  }
+test("analyzeEntityCoverage reports missing entity coverage", () => {
+  const html = `
+    <html>
+      <head>
+        <script type="application/ld+json">
+          {"@context":"https://schema.org","@type":"Article","headline":"Example"}
+        </script>
+      </head>
+      <body>ok</body>
+    </html>
+  `;
+  const result = analyzeEntityCoverage(html, "/guides/example/");
 
-  for (const value of Object.values(node)) {
-    collectTypes(value, types);
-  }
-}
+  assert.deepEqual(result.parseFailures, []);
+  assert.equal(result.hasEntityCoverage, false);
+});
 
-test("required routes include entity schema coverage", () => {
-  const entityFailures = [];
-  const parseFailures = [];
+test("analyzeEntityCoverage reports JSON-LD parse failures", () => {
+  const html = `
+    <html>
+      <head>
+        <script type="application/ld+json">{ "broken": true </script>
+      </head>
+      <body>ok</body>
+    </html>
+  `;
+  const result = analyzeEntityCoverage(html, "/guides/example/");
 
-  for (const route of REQUIRED_ROUTES) {
-    const filePath = routeToFile(route);
-    assert.equal(fs.existsSync(filePath), true, `Missing built route: ${route}`);
-
-    const html = fs.readFileSync(filePath, "utf8");
-    const blocks = extractJsonLdBlocks(html);
-    const seenTypes = new Set();
-
-    for (const [index, block] of blocks.entries()) {
-      let parsed;
-      try {
-        parsed = JSON.parse(block);
-      } catch (error) {
-        parseFailures.push(`${route} block #${index + 1}: ${error.message}`);
-        continue;
-      }
-      collectTypes(parsed, seenTypes);
-    }
-
-    if (!seenTypes.has("Organization") && !seenTypes.has("LocalBusiness")) {
-      entityFailures.push(route);
-    }
-  }
-
-  assert.deepEqual(parseFailures, [], `JSON-LD parse failures:\n${parseFailures.join("\n")}`);
-  assert.deepEqual(
-    entityFailures,
-    [],
-    `Routes missing Organization/LocalBusiness entity schema:\n${entityFailures.join("\n")}`
-  );
+  assert.equal(result.parseFailures.length, 1);
+  assert.equal(result.hasEntityCoverage, false);
 });

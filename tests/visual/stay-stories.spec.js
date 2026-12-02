@@ -3,28 +3,53 @@ const path = require('node:path');
 const fs = require('node:fs');
 const stories = require('../../src/_data/stayStories.json');
 
-for (const [slug, story] of Object.entries(stories)) {
-  test(`${slug} prepares its own visible film and plays the appropriate format`, async ({ page }, testInfo) => {
-    const requests = [];
-    page.on('request', r => { if (r.url().includes('/assets/media/')) requests.push(r.url()); });
-    await page.goto(`/properties/${slug}/`);
-    await page.waitForLoadState('networkidle');
-    const mobile = testInfo.project.name.includes('mobile');
-    if (mobile) expect(requests).toEqual([]);
-    await expect(page.locator('#stay-story-title')).toHaveText(story.heading);
-    const film = page.locator('#stay-story-film');
-    await film.scrollIntoViewIfNeeded();
-    await expect(film).toHaveAttribute('poster', `/assets/media/${story.mediaDir}/${mobile ? 'portrait' : 'cinema'}-poster.jpg`);
-    await expect.poll(() => requests.some(url => url.endsWith('.mp4'))).toBe(true);
-    await page.screenshot({ path: testInfo.outputPath(`${slug}.png`) });
-    await page.getByRole('button', { name: 'Play stay story', exact: true }).click();
-    await expect.poll(() => film.evaluate(v => !v.paused && v.currentTime > 0)).toBe(true);
-    await expect(film).toHaveAttribute('src', `/assets/media/${story.mediaDir}/stay-story-${mobile ? 'portrait-mobile' : 'cinema-web'}.mp4`);
-    expect(requests.every(url => url.includes(`/assets/media/${story.mediaDir}/`))).toBe(true);
-    // Observe the real end event; the test server does not support byte-range seeking.
-    await expect(page.getByRole('button', { name: 'Replay stay story', exact: true })).toBeVisible({ timeout: 20000 });
-    await page.getByRole('button', { name: 'Replay stay story', exact: true }).click();
-    await expect.poll(() => film.evaluate(v => !v.paused && v.currentTime < 5)).toBe(true);
+async function checkFilm(page, slug, story, mobile, testInfo) {
+  const requests = [];
+  page.on('request', r => { if (r.url().includes('/assets/media/')) requests.push(r.url()); });
+  await page.goto(`/properties/${slug}/`);
+  await page.waitForLoadState('networkidle');
+  if (mobile) expect(requests).toEqual([]);
+  await expect(page.locator('#stay-story-title')).toHaveText(story.heading);
+  const film = page.locator('#stay-story-film');
+  await film.scrollIntoViewIfNeeded();
+  await expect(film).toHaveAttribute('poster', `/assets/media/${story.mediaDir}/${mobile ? 'portrait' : 'cinema'}-poster.jpg`);
+  await expect.poll(() => requests.some(url => url.endsWith('.mp4'))).toBe(true);
+  await page.screenshot({ path: testInfo.outputPath(`${slug}.png`) });
+  await page.getByRole('button', { name: 'Play stay story', exact: true }).click();
+  await expect.poll(() => film.evaluate(v => !v.paused && v.currentTime > 0)).toBe(true);
+  await expect(film).toHaveAttribute('src', `/assets/media/${story.mediaDir}/stay-story-${mobile ? 'portrait-mobile' : 'cinema-web'}.mp4`);
+  expect(requests.every(url => url.includes(`/assets/media/${story.mediaDir}/`))).toBe(true);
+  // Keep every film at normal speed until Chromium reports its native end.
+  await expect(film).toHaveJSProperty('playbackRate', 1);
+  await expect(page.getByRole('button', { name: 'Replay stay story', exact: true })).toBeVisible({ timeout: 20000 });
+  await expect(film).toHaveJSProperty('ended', true);
+  await page.getByRole('button', { name: 'Replay stay story', exact: true }).click();
+  await expect.poll(() => film.evaluate(v => !v.paused && v.currentTime < 5)).toBe(true);
+}
+
+// A 15-second film spends most of its test playing. Overlap up to four films
+// per worker, with separate cookies, storage and intercepted requests per home.
+const homes = Object.entries(stories);
+const batchSize = 4;
+for (let offset = 0; offset < homes.length; offset += batchSize) {
+  const group = homes.slice(offset, offset + batchSize);
+  const names = group.map(([slug]) => slug).join(', ');
+  test(`normal playback and replay: ${names}`, async ({ browser, baseURL, isMobile }, testInfo) => {
+    const results = await Promise.allSettled(group.map(([slug, story]) =>
+      test.step(slug, async () => {
+        // browser.newContext inherits the project's device and viewport options.
+        const context = await browser.newContext({ baseURL });
+        try {
+          await checkFilm(await context.newPage(), slug, story, isMobile, testInfo);
+        } finally {
+          await context.close();
+        }
+      })
+    ));
+    const failures = results.flatMap((result, index) =>
+      result.status === 'rejected' ? [new Error(`${group[index][0]}: ${result.reason}`)] : []
+    );
+    if (failures.length) throw new AggregateError(failures, failures.map(e => e.message).join('\n'));
   });
 }
 

@@ -142,6 +142,13 @@ system:
 ## The rule in one line
 **Airbnb is the default for every component on every page** (search pill, chips, cards, listing layout, booking card, forms, nav, reviews, map, sticky bars), including owner and guide pages. Seascape adds only its tokens: white canvas, Inter for UI and headings (semibold, tight tracking, one color, no italics), and dark teal `#173D42` as the single action color. Instrument Serif remains only on the wordmark. **The booklet gallery is the single sanctioned exception, on desktop property pages only.** The phone homepage keeps its live layout because it already follows the Airbnb pattern. Component specs: [v4 components](docs/design/v4-components.md).
 
+### Shipped references for guide design
+
+When designing or redesigning a guide, inspect both shipped pages at phone width before sketching options. Choose the pattern that fits the reader’s decision and explain the choice in the preview. Keep the guide’s approved content and layout contract in scope.
+
+- For a guide that helps readers **choose by need**, start with the [Anna Maria Island area guide](https://seascape-vacations.com/guides/anna-maria-island-area-guide/) ([source styles](src/css/ami-area-guide.css), #1106). Use its unframed 16px-radius photo hero, 44px phone headline and single 48px teal action. Let the hero grow around its content on short phones. Sections have 36px vertical padding; white fact cards use a thin gray border, 12px corners and 20px padding. If a sticky action is appropriate, use the white bar and teal button. Apply press feedback to interactive elements and respect reduced motion.
+- For a guide that helps readers **browse named places**, start with the [phone homepage](https://seascape-vacations.com/) (#1107). Adapt its stacked photo cards, bold Inter names and muted detail line to the decision at hand, such as parking or picnic shade. Use its horizontal filter chips when filtering helps. Follow the [phone list and chip specs](docs/design/v4-components.md).
+
 ## What changed from v3 (Sawyer, 2026-11-27 9:51 and 9:54 AM ET)
 - Desktop homepage: v3 layout with Inter 600 display headings. “Flip through homes” becomes a manual hero scene control (prev/next, “1 of 8”, 250ms crossfade). The homes grid stays visible.
 - Desktop property page: keep the booklet. Everything around it follows the Airbnb listing pattern.
