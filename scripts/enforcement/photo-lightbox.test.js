@@ -128,8 +128,8 @@ test('the page stays still behind the dialog, the stage is laid out only on a wi
 });
 
 test('the focus ring is the shared one and replaces the picked photo\'s ring', () => {
-  const focus = css.indexOf('.plb :focus-visible { outline: 3px solid #A4533E; outline-offset: 4px; }');
-  const picked = css.indexOf('.plb [aria-current="true"] { outline: 2px solid #173D42; outline-offset: 2px; }');
+  const focus = css.indexOf('.plb :focus-visible { outline: 3px solid #2B7FFF; outline-offset: 4px; }');
+  const picked = css.indexOf('.plb [aria-current="true"] { outline: 2px solid #1B1B1B; outline-offset: 2px; }');
   assert.ok(picked > 0 && focus > picked, 'equal weight, so the later rule wins: keep the focus ring after the picked ring');
 });
 
@@ -144,18 +144,18 @@ test('a phone gets the phone surface: white canvas, 16px photos with the inner o
 });
 
 test('a fine pointer\'s hover turns a room\'s border ink: a chip\'s, and the rule under a rail row; the picked row and the pills keep theirs', () => {
-  assert.match(ruleBody('.plb .plb-room'), /--plb-hover: #173D42;/);
+  assert.match(ruleBody('.plb .plb-room'), /--plb-hover: #1B1B1B;/);
   assert.match(css, /@media \(hover: hover\) and \(pointer: fine\) \{[^@]*\.plb \.plb-room:hover \{ border-color: var\(--plb-hover\); \}/);
   assert.match(css.match(/@media \(max-width: 700px\) \{([\s\S]*?)\n\}/)[1], /\.plb \.plb-room \{ --plb-hover: transparent;/);
   const wide = css.slice(css.indexOf('@media (min-width: 900px)'), css.indexOf('.plb :focus-visible'));
   // Each rail row owns the rule under it, so the hover marks the name the pointer is on.
-  assert.match(wide, /\.plb \.plb-rooms \{[^}]*border-top: 1px solid #CAD4CF; \}/);
+  assert.match(wide, /\.plb \.plb-rooms \{[^}]*border-top: 1px solid #E4E4E4; \}/);
   const row = wide.match(/\.plb \.plb-room \{([^}]*)\}/)[1];
-  assert.match(row, /border: 0; border-bottom: 1px solid #CAD4CF;/);
+  assert.match(row, /border: 0; border-bottom: 1px solid #E4E4E4;/);
   assert.doesNotMatch(row, /--plb-hover/, 'an unpicked rail row keeps the ink hover');
-  assert.match(wide, /\.plb \.plb-room\[aria-pressed="true"\] \{ --plb-hover: #CAD4CF; border-color: #CAD4CF;/);
+  assert.match(wide, /\.plb \.plb-room\[aria-pressed="true"\] \{ --plb-hover: #E4E4E4; border-color: #E4E4E4;/);
   // A step button fills with the rule colour: the soft fill is too close to the paper to see.
-  assert.match(wide, /\.plb \.plb-step \{\s*--plb-hover: #CAD4CF;/);
+  assert.match(wide, /\.plb \.plb-step \{\s*--plb-hover: #E4E4E4;/);
   assert.match(css, /\.plb \.plb-step:hover \{ background: var\(--plb-hover\); \}/);
   // A picked chip's label fades with its fill, as the shipped chips' does (src/css/motion.css).
   assert.match(css, /transition: background-color 200ms [^;]*\), color 200ms /);

@@ -14,3 +14,6 @@ The September 4 Open House draft preserved useful guest behavior but was visuall
 
 ## v4 (2026-11-27)
 Sawyer approved the v4 token pass on 27 November 2026: white canvas, Inter body, and `#173D42` as the single action color. On 28 November 2026 at 6:57 AM ET he picked ALL-SANS: Inter 600 for headings and the hero (tight tracking, one color, no italics). Instrument Serif remains only on the wordmark. Airbnb is the default pattern; the desktop property booklet is the only named exception. Layout restyles follow in later PRs. Visual baselines change at each step and refresh on a Mac-only workflow.
+
+## v4 Air palette (2026-12-02)
+Sawyer picked the Air palette on 2 December 2026 and called cream, dark navy and dark teal-green the reason designs looked poor. The accent `#173D42`, cream `#F6F3EB` and tinted `#F0F3EE` are retired everywhere, and design-lint rejects them in new code. Tokens: white base, `#F5F5F5` flat panels, ink `#1B1B1B` text and primary button, muted `#5F6368`, divider `#E4E4E4`, control border `#8A9396` (3.14:1 on white), link `#1F6AE0` (5.0:1), blue `#2B7FFF` for stars, icons and focus only (3.76:1, never text). Inputs and buttons use 8px corners. Inter stays. Guide stylesheets that still carry cream or teal keep their baseline entries and move with the guide conversion.

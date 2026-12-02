@@ -3,7 +3,7 @@
 .g-rating-score{font-weight:600}
 .g-rating-row>span+span{color:var(--g-muted);text-decoration:underline;text-underline-offset:3px}
 @media(max-width:700px){
-.g-booking{--g-line-strong:#b0b0b0}
+.g-booking{--g-line-strong:#8a9396}
 .g-property{padding-bottom:88px}
 .g-property .g-label,.g-detail-nav,.g-breadcrumb,.g-property-actions,.g-all-photos,.g-next-home>div>p{display:none}
 .g-property-heading{padding:16px 0 8px}

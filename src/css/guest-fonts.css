@@ -3,4 +3,4 @@
 @font-face{font-family:'Instrument Serif';font-style:normal;font-weight:400;font-display:swap;src:url('/assets/fonts/guest/instrument-serif-core-107d55de3480.woff2') format('woff2');unicode-range:U+20-7E,U+A0-A2,U+A5,U+A8-AA,U+AF,U+B4,U+B8,U+BA,U+BF-D6,U+D8-F6,U+F8-FF,U+131,U+152-153,U+2C6,U+2DA,U+2DC,U+2010,U+2013-2014,U+2018-2019,U+201C-201D,U+2022,U+2026,U+203A;}
 @font-face{font-family:'Instrument Serif';font-style:normal;font-weight:400;font-display:swap;src:url('/assets/fonts/guest/instrument-serif-extended-c00c0c5a56ca.woff2') format('woff2');unicode-range:U+A3,U+A7,U+AB,U+AE,U+B0,U+B6-B7,U+BB,U+D7,U+F7;}
 /* Live v4 colors. Spacing, radius and type scale stay in DESIGN.md until a restyle PR consumes them. */
-.guest-site,.guest-shell{--g-bg:#fff;--g-surface:#f7f7f7;--g-ink:#1e2324;--g-muted:#6b7072;--g-line:#e6e6e6;--g-line-control:#ddd;--g-accent:#173d42}
+.guest-site,.guest-shell{--g-bg:#fff;--g-surface:#f5f5f5;--g-ink:#1b1b1b;--g-muted:#5f6368;--g-line:#e4e4e4;--g-line-control:#8a9396;--g-accent:#1b1b1b}

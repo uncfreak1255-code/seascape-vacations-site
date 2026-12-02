@@ -13,7 +13,7 @@
 .pg-chooser { padding-top: 44px; padding-bottom: 24px; }
 .pg-chooser .pg-step { padding: 0; border: 0; }
 .pg-chooser h2 { margin-bottom: 24px; }
-.pg-chooser .cost-table tbody { display: block; border-top: 1px solid #173D42; }
+.pg-chooser .cost-table tbody { display: block; border-top: 1px solid #1b1b1b; }
 .pg-chooser .cost-table tr { padding: 24px 0 12px; }
 .pg-chooser .cost-table td { padding: 12px 0; border-top: 1px solid #CAD4CF; font-size: 15px; }
 .pg-chooser .cost-table td:first-child { padding: 0 0 12px; border-top: 0; font: 400 26px/1.15 "Instrument Serif", Georgia, serif; letter-spacing: -.01em; }
@@ -31,7 +31,7 @@
   .pg-chooser { padding-top: 56px; padding-bottom: 60px; }
   .pg-chooser h2 { margin-bottom: 32px; }
   .pg-chooser .cost-table tbody { display: table-row-group; border-top: 0; }
-  .pg-chooser .cost-table th { padding: 16px 16px 16px 0; border-top: 1px solid #173D42; border-bottom: 1px solid #CAD4CF; letter-spacing: .13em; }
+  .pg-chooser .cost-table th { padding: 16px 16px 16px 0; border-top: 1px solid #1b1b1b; border-bottom: 1px solid #CAD4CF; letter-spacing: .13em; }
   .pg-chooser .cost-table th:nth-child(1) { width: 26%; }
   .pg-chooser .cost-table th:nth-child(2) { width: 15%; }
   .pg-chooser .cost-table th:nth-child(3) { width: 14%; }
