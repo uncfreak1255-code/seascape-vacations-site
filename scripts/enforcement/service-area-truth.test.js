@@ -104,7 +104,7 @@ test("about page names only Bradenton and Sarasota as where Seascape manages hom
   );
   assert.match(
     about,
-    /Guests rate us 4\.9 out of 5 from <a href="https:\/\/www\.google\.com\/search\?kgmid=%2Fg%2F11y4vdnsfp&q=Seascape\+Vacations">Google reviews<\/a> \(December 2026\)/
+    /Guests rate us 4\.9 out of 5 from <a href="https:\/\/www\.google\.com\/search\?kgmid=%2Fg%2F11y4vdnsfp&q=Seascape\+Vacations">42 Google reviews<\/a> \(December 2026\)/
   );
   assert.match(
     about,
