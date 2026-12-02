@@ -1,0 +1,354 @@
+{
+  "kind": "Read-only factual and booking-path verification; not a commercial verdict",
+  "observedAtUtc": "2026-12-02T15:03:39.608730+00:00",
+  "timezoneForLedgerDates": "America/New_York",
+  "sourceBase": "1ff87648035eded2ed7a062c931c35f1285d7b21",
+  "currentProduction": {
+    "source_url": "https://api.netlify.com/api/v1/deploys/6b0fe306746b8eb9333ca510",
+    "retrieved_at_utc": "2026-12-02T15:03:12.215107+00:00",
+    "status": 200,
+    "response_sha256": "fde1ccff55446a4f2050dd7441a0b82c611b137eb5eb3b600fb62044cfd7569b",
+    "deploy": {
+      "id": "6b0fe306746b8eb9333ca510",
+      "state": "ready",
+      "context": "production",
+      "branch": "production",
+      "commit_ref": "c53faba4b543ffa6358f95c8bfdf752e468a8b07",
+      "created_at": "2026-12-02T09:21:10.662Z",
+      "published_at": "2026-12-02T09:21:45.289Z",
+      "url": "https://seascape-vacations.com",
+      "deploy_ssl_url": "https://production--cozy-licorice-e83928.netlify.app",
+      "error_message": null
+    }
+  },
+  "firstPublications": {
+    "1111": {
+      "source_url": "https://api.netlify.com/api/v1/deploys/6b0d3fdc2d33ae5de2d63c6d",
+      "retrieved_at_utc": "2026-12-02T15:03:12.211000+00:00",
+      "status": 200,
+      "response_sha256": "0aa6efe7570f3858dc7204baa7c5ed3d01f73a4572d3d80c5ea5843e79d44481",
+      "deploy": {
+        "id": "6b0d3fdc2d33ae5de2d63c6d",
+        "state": "ready",
+        "context": "production",
+        "branch": "production",
+        "commit_ref": "8714be28d1f832204ae99f50bd2469a943da27a2",
+        "created_at": "2026-11-30T09:20:28.912Z",
+        "published_at": "2026-11-30T09:21:08.468Z",
+        "url": "https://seascape-vacations.com",
+        "deploy_ssl_url": "https://production--cozy-licorice-e83928.netlify.app",
+        "error_message": null
+      }
+    },
+    "1119": {
+      "source_url": "https://api.netlify.com/api/v1/deploys/6b0e91a8b5385a4dad7fcad8",
+      "retrieved_at_utc": "2026-12-02T15:03:12.211730+00:00",
+      "status": 200,
+      "response_sha256": "1e4d33275f4bc9937b23363dfaaa41710001bdd090d02b908280af891af03ec8",
+      "deploy": {
+        "id": "6b0e91a8b5385a4dad7fcad8",
+        "state": "ready",
+        "context": "production",
+        "branch": "production",
+        "commit_ref": "534c561449bdb7c13617500bfca9fc168d76b603",
+        "created_at": "2026-12-01T09:21:44.247Z",
+        "published_at": "2026-12-01T09:22:18.389Z",
+        "url": "https://seascape-vacations.com",
+        "deploy_ssl_url": "https://production--cozy-licorice-e83928.netlify.app",
+        "error_message": null
+      }
+    }
+  },
+  "mergeAncestry": [
+    {
+      "pr": 1111,
+      "url": "https://github.com/uncfreak1255-code/seascape-vacations-site/pull/1111",
+      "mergeSha": "70f38e4761ce55057abb537461db2e6eaed0e5da",
+      "mergedAt": "2026-11-30T00:21:38Z",
+      "productionComparison": {
+        "status": "ahead",
+        "aheadBy": 19,
+        "behindBy": 0,
+        "mergeBase": "70f38e4761ce55057abb537461db2e6eaed0e5da"
+      }
+    },
+    {
+      "pr": 1119,
+      "url": "https://github.com/uncfreak1255-code/seascape-vacations-site/pull/1119",
+      "mergeSha": "37c6aed9e1fddc714bc096381a53b2403ddc6e9d",
+      "mergedAt": "2026-11-30T17:56:33Z",
+      "productionComparison": {
+        "status": "ahead",
+        "aheadBy": 11,
+        "behindBy": 0,
+        "mergeBase": "37c6aed9e1fddc714bc096381a53b2403ddc6e9d"
+      }
+    }
+  ],
+  "ownerCopy": {
+    "named_forbidden_phrases_checked": 11,
+    "routes": [
+      "/property-management/condo-rental-management-florida/",
+      "/property-management/new-vacation-rental-owner-guide-florida/",
+      "/property-management/vacation-rental-cleaning-services-florida/"
+    ],
+    "all_HTTP_200": true,
+    "all_named_phrases_absent_visible_and_schema": true,
+    "all_current_intros_and_FAQ_answers_match": true,
+    "each_route_has_owner_form": true
+  },
+  "ownerFormScope": "All three routes retain the owner-revenue-teardown POST form, required inputs, submit control and #owner-cta links. The form destination returned HTTP 200. No submission or lead-delivery test.",
+  "rainyDay": {
+    "route": "/guides/rainy-day-activities-bradenton-sarasota/",
+    "twoPropertyCards": true,
+    "downtownSarasotaLocation": true,
+    "propertyCtas": [
+      {
+        "attrs": {
+          "class": "guide-stay-here__btn",
+          "href": "/properties/coastal-stay/#check-availability",
+          "data-track-event": "guide_property_check_dates_click",
+          "data-guide-slug": "rainy-day-activities-bradenton-sarasota",
+          "data-property-slug": "coastal-stay",
+          "data-placement": "guide_stay_here",
+          "data-track-label": "Check dates at The Coastal"
+        },
+        "text": "Check dates at The Coastal"
+      },
+      {
+        "attrs": {
+          "class": "guide-stay-here__btn",
+          "href": "/properties/sarasota-luxe/#check-availability",
+          "data-track-event": "guide_property_check_dates_click",
+          "data-guide-slug": "rainy-day-activities-bradenton-sarasota",
+          "data-property-slug": "sarasota-luxe",
+          "data-placement": "guide_stay_here",
+          "data-track-label": "Check dates at Sarasota Luxe"
+        },
+        "text": "Check dates at Sarasota Luxe"
+      }
+    ],
+    "linkedPropertyRoutesAndAvailabilityAnchors": "HTTP 200; both anchors present",
+    "images": "The Coastal 08.webp and Sarasota Luxe 03.webp returned HTTP 200 image/webp"
+  },
+  "poolHeat": {
+    "property_routes_checked": 8,
+    "all_current_pool_heat_text_matches": true,
+    "shared_stay_pages": [
+      "/stays/vacation-rentals-with-pool-and-hot-tub/",
+      "/stays/heated-pool-vacation-rentals-bradenton/"
+    ]
+  },
+  "httpReadbacks": [
+    {
+      "route": "/guides/rainy-day-activities-bradenton-sarasota/",
+      "completed_at_utc": "2026-12-02T14:55:41.914571+00:00",
+      "status": 200,
+      "sha256": "aa414f8387b14aa811409876c5112b54652e300cbb77c3198cf0361313f4c94a"
+    },
+    {
+      "route": "/property-management/condo-rental-management-florida/",
+      "completed_at_utc": "2026-12-02T14:55:41.988640+00:00",
+      "status": 200,
+      "sha256": "d8027636df87999d4bcb7fe897e29dfbefe1dbfc9b85e1e0cffd2794a637856c"
+    },
+    {
+      "route": "/property-management/new-vacation-rental-owner-guide-florida/",
+      "completed_at_utc": "2026-12-02T14:55:41.919279+00:00",
+      "status": 200,
+      "sha256": "affb1a92abe2b246ec51bdc2fb7a464b19bb57cb94ecbddbd08ab4185c519bdb"
+    },
+    {
+      "route": "/property-management/vacation-rental-cleaning-services-florida/",
+      "completed_at_utc": "2026-12-02T14:55:42.032695+00:00",
+      "status": 200,
+      "sha256": "4d0ee4fdf616cc5b4216e19b32d28b99d9cdcd0cb2efd433a6965df62f63b8fe"
+    },
+    {
+      "route": "/properties/dockside-dreams/",
+      "completed_at_utc": "2026-12-02T14:55:42.033364+00:00",
+      "status": 200,
+      "sha256": "110029c2353e7c02673ab309e97c9e7dc19056fb25594f1fb785c80b4dcfca0e"
+    },
+    {
+      "route": "/properties/the-oasis/",
+      "completed_at_utc": "2026-12-02T14:55:45.363921+00:00",
+      "status": 200,
+      "sha256": "70e6ae72851a86fc5e9e91b0c22e5bd5646e789d315505a7e4891a92c2317a7e"
+    },
+    {
+      "route": "/properties/sarasota-luxe/",
+      "completed_at_utc": "2026-12-02T14:55:45.309509+00:00",
+      "status": 200,
+      "sha256": "c9236bfb9868fff0f5c00ef27255f80d5253c30ba19f32e5d0dd23a1b262a69f"
+    },
+    {
+      "route": "/properties/river-house/",
+      "completed_at_utc": "2026-12-02T14:55:45.369698+00:00",
+      "status": 200,
+      "sha256": "20f78b769d583bc41c1ffc839c57f4f5b6fb83a1fdcd36eab1f95ba5e961c065"
+    },
+    {
+      "route": "/properties/bradenton-pool-home/",
+      "completed_at_utc": "2026-12-02T14:55:45.374599+00:00",
+      "status": 200,
+      "sha256": "9a33ab27c32becbd77ee0c130108df9405a794e0147df045e76a06d2e0b3bd62"
+    },
+    {
+      "route": "/properties/blue-house/",
+      "completed_at_utc": "2026-12-02T14:55:45.420590+00:00",
+      "status": 200,
+      "sha256": "235e4209fdfe7eafb18dd5483cbf98a031ad40d8483890a93bc5ad8010711bb7"
+    },
+    {
+      "route": "/properties/coastal-stay/",
+      "completed_at_utc": "2026-12-02T14:55:49.137882+00:00",
+      "status": 200,
+      "sha256": "df66b41b3a9df9de017bd7ddd9396e58a386b8070d5fa76a0583f514784ae473"
+    },
+    {
+      "route": "/properties/relaxing-oasis/",
+      "completed_at_utc": "2026-12-02T14:55:49.098305+00:00",
+      "status": 200,
+      "sha256": "2c58ecdaf6744e5d7cf96e4d3d90fdca70e076c915837ab24c3773c6457758bd"
+    },
+    {
+      "route": "/stays/vacation-rentals-with-pool-and-hot-tub/",
+      "completed_at_utc": "2026-12-02T14:55:49.268044+00:00",
+      "status": 200,
+      "sha256": "f7d69f78a5e0c6fb195dd70eb838795786ec7aaa1739aeec90cc0efe5c767a9c"
+    },
+    {
+      "route": "/stays/heated-pool-vacation-rentals-bradenton/",
+      "completed_at_utc": "2026-12-02T14:55:49.164075+00:00",
+      "status": 200,
+      "sha256": "8abf2448fa9b82760481bd079a1341c1cec5ec4036063592d742eac88049e864"
+    },
+    {
+      "route": "/property-management/",
+      "completed_at_utc": "2026-12-02T14:55:49.234924+00:00",
+      "status": 200,
+      "sha256": "0e4b09aea2605b942d408ecf406418071e7df0820ac2f1bbb99206d5952b8db3"
+    },
+    {
+      "route": "/property-management/vacation-rental-licensing-florida/",
+      "completed_at_utc": "2026-12-02T14:55:52.942890+00:00",
+      "status": 200,
+      "sha256": "6a04a64bbebb0a3cafa65aeeffcc45f6905cfb854e694c047bdffb5db0322e86"
+    }
+  ],
+  "linkedDestinations": [
+    {
+      "route": "/property-management/revenue-review-requested/",
+      "status": 200,
+      "date": "Wed, 02 Dec 2026 14:56:36 GMT",
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 23286,
+      "sha256": "ae34090606d81fae675ebe3078d791dc7d366df2f7a33306bf49bd859db47bd7",
+      "verifiedAt": "2026-12-02T14:56:36.634423+00:00"
+    },
+    {
+      "route": "/images/homes/coastal-stay/08.webp",
+      "status": 200,
+      "date": "Wed, 02 Dec 2026 14:56:36 GMT",
+      "content_type": "image/webp",
+      "bytes": 138290,
+      "sha256": "4d3a229d95cf475b79a4599e2bba292cd9fda913170afc8c100fe012d98f89fc",
+      "verifiedAt": "2026-12-02T14:56:36.704080+00:00"
+    },
+    {
+      "route": "/images/homes/sarasota-luxe/03.webp",
+      "status": 200,
+      "date": "Wed, 02 Dec 2026 14:56:36 GMT",
+      "content_type": "image/webp",
+      "bytes": 290608,
+      "sha256": "9c6ecd982b0bc600386f5c2dbfad39c111f8ba7e86b7087af260196881f8fea4",
+      "verifiedAt": "2026-12-02T14:56:36.874227+00:00"
+    }
+  ],
+  "liveSmoke": {
+    "existing_run_url": "https://github.com/uncfreak1255-code/seascape-vacations-site/actions/runs/46860983455",
+    "job_url": "https://github.com/uncfreak1255-code/seascape-vacations-site/actions/runs/46860983455/job/143389890712",
+    "source_sha": "c53faba4b543ffa6358f95c8bfdf752e468a8b07",
+    "observed_passes": [
+      "verify:recovery:live (10:25:41Z)",
+      "verify:direct-booking-events (10:25:41Z)",
+      "verify:owner-funnel-routes (10:25:43Z)"
+    ]
+  },
+  "localChecks": {
+    "direct_booking_events": {
+      "command": [
+        "npm",
+        "run",
+        "verify:direct-booking-events"
+      ],
+      "started_at_utc": "2026-12-02T14:58:55.577348+00:00",
+      "completed_at_utc": "2026-12-02T14:59:02.621189+00:00",
+      "exit_code": 0
+    },
+    "owner_funnel_routes": {
+      "command": [
+        "npm",
+        "run",
+        "verify:owner-funnel-routes"
+      ],
+      "started_at_utc": "2026-12-02T14:58:55.578289+00:00",
+      "completed_at_utc": "2026-12-02T14:59:08.453584+00:00",
+      "exit_code": 0
+    }
+  },
+  "entitySchema": {
+    "completedAtUtc": "2026-12-02T15:02:49.037159+00:00",
+    "method": "Unchanged exported entity-schema validator applied to fresh HTTP bodies; transport adapted after two proxy-tunnel failures in the npm command.",
+    "checkedRoutes": 19,
+    "expectedRoutes": 19,
+    "failures": []
+  },
+  "ledgerDisposition": {
+    "1111": "live 2026-11-30; keep factual correction, checked 2026-12-02; original December 1 due date retained as overdue completion history",
+    "1119": "shipped/live 2026-12-01; commercial verdict remains null; December 28 checkpoint and February 22, 2027 final follow-up unchanged. Check complete finalized window maturity on December 28; no premature lift verdict."
+  },
+  "limits": [
+    "No external messages, form submissions, page edits, merge or deployment performed.",
+    "No new desktop/phone browser-render check; Chromium is unavailable and its download was blocked with HTTP 403.",
+    "The two original npm entity-live attempts failed on the environment proxy; the unchanged exported validator passed on all 19 fresh Python-fetched response bodies.",
+    "No booking lift, owner-acquisition lift or GA4 receiver acceptance inferred."
+  ],
+  "broaderOwnerIssue1087": {
+    "checkedAt": "2026-12-02T15:10:02.450Z",
+    "scope": "Read-only #1087 additional closeout evidence; no form submissions",
+    "pullRequest": {
+      "url": "https://github.com/uncfreak1255-code/seascape-vacations-site/pull/1108",
+      "mergedAt": "2026-11-29T12:08:22Z",
+      "mergeCommit": "32a921ecfa9a444498b3e90a9f331f7834bbc04c"
+    },
+    "productionAncestry": {
+      "sourceUrl": "https://api.github.com/repos/uncfreak1255-code/seascape-vacations-site/compare/32a921ecfa9a444498b3e90a9f331f7834bbc04c...c53faba4b543ffa6358f95c8bfdf752e468a8b07",
+      "base": "32a921ecfa9a444498b3e90a9f331f7834bbc04c",
+      "head": "c53faba4b543ffa6358f95c8bfdf752e468a8b07",
+      "status": "ahead",
+      "aheadBy": 24,
+      "behindBy": 0,
+      "mergeBase": "32a921ecfa9a444498b3e90a9f331f7834bbc04c"
+    },
+    "firstProductionPublish": {
+      "publishedAt": "2026-11-30T09:21:08.468Z",
+      "deployId": "6b0d3fdc2d33ae5de2d63c6d",
+      "commitRef": "8714be28d1f832204ae99f50bd2469a943da27a2",
+      "promotionRunUrl": "https://github.com/uncfreak1255-code/seascape-vacations-site/actions/runs/46389496984",
+      "promotionLogEvidence": "nov30PublishLogs.txt line 264 explicitly lists #1108 merge 32a921ec in published 1433bc77..8714be28; actual Netlify ready deploy timestamp is preserved in netlify_deploy_1111.json.",
+      "deploySourceUrl": "https://api.netlify.com/api/v1/deploys/6b0d3fdc2d33ae5de2d63c6d"
+    },
+    "currentDeployDesktopPhoneFormProof": {
+      "status": "partial",
+      "currentShaWorkflowHistory": "Live Smoke, Performance Budget, Publish Production, Release Safety",
+      "exactGap": "No explicit deployed desktop-and-phone rendered owner form check or live same-tab #1108 ref/UTM persistence proof located.",
+      "availableEvidence": "Current-SHA Live Smoke passed routes and booking flows; #1111 three-route raw HTTP proves copy, form markup, action, required fields, and linked destinations only.",
+      "localBrowser": "Chromium executable unavailable; one earlier install attempt failed 403; not retried.",
+      "browserExtension": "Unavailable: requires originating browser context.",
+      "cloudBrowser": "Supported API advertises no viewport resize or network interception. Existing QA-marked homepage inspected only; no fresh owner-form test/navigation, no submissions.",
+      "consequence": "Do not close broader #1087 rendering/attribution acceptance contract. Narrow #1111 factual-access verdict may close with existing raw HTTP and deploy evidence."
+    }
+  }
+}
