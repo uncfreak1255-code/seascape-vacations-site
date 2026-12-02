@@ -238,7 +238,7 @@ pageStylesheet: "/css/reviews.css?v=guest-voices-copy"
     }{% for home in properties %}{% if home.guestFacts and home.guestFacts.reviews %}{% for review in home.guestFacts.reviews %}
     ,{
       "@type": "Review",
-      "author": { "@type": "Person", "name": {{ review.author | dump | safe }} },
+      "author": { "@type": "Person", "name": {{ review.author | guestFirstName | dump | safe }} },
       "datePublished": {{ review.date | dump | safe }},
       "reviewBody": {{ review.text | dump | safe }},
       "reviewRating": {

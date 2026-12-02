@@ -1,5 +1,5 @@
 const { fetchBookingEngineCalendar } = require("../../scripts/cache/booking-engine-calendar");
-const { LISTINGS, summarizeStay, validateRange } = require("../../scripts/booking/stay-availability");
+const { LISTINGS, MAX_NIGHTS, homeCalendar, summarizeStay, validateRange } = require("../../scripts/booking/stay-availability");
 
 const CACHE_MS = 3 * 60 * 1000;
 let cache = null;
@@ -56,6 +56,26 @@ async function handleBookingAvailability(event = {}, options = {}) {
   }
 
   const params = event.queryStringParameters || {};
+  // ?home=<slug> lists that home's nights for the dates calendar. Read only, same cache.
+  if (params.home !== undefined && params.arrive === undefined && params.depart === undefined) {
+    const listing = LISTINGS.find((item) => item.slug === params.home);
+    if (!listing) return json(400, { ok: false, error: "unknown-home" });
+    try {
+      const calendars = await loadCalendars(options.fetchCalendar, options.now);
+      const days = homeCalendar(calendars[listing.slug]);
+      if (!days.length) return json(503, { ok: false, error: "calendar-unavailable" });
+      return json(200, {
+        ok: true,
+        checkedAt: (options.now || new Date()).toISOString(),
+        home: listing.slug,
+        maxNights: MAX_NIGHTS,
+        days
+      });
+    } catch (error) {
+      return json(503, { ok: false, error: "calendar-unavailable" });
+    }
+  }
+
   const range = validateRange(params.arrive, params.depart);
   if (!range.ok) return json(400, { ok: false, error: range.error });
 

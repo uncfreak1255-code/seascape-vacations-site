@@ -19,7 +19,7 @@
 .g-property-columns{margin-top:0;gap:0}
 .g-property-content{display:contents}
 .g-property-columns>*,.g-property-content>*{min-width:0;max-width:100%}
-#overview{order:1}#sleeping{order:2}#reviews{order:3}.g-booking{order:4}[id=before-booking]{order:5}#stay-story{order:6}#ask-about-home{order:7}
+#overview{order:1}#sleeping{order:2}#amenities{order:3}#reviews{order:4}.g-booking{order:5}[id=before-booking]{order:6}#stay-story{order:7}#ask-about-home{order:8}
 .g-detail-section{padding:28px 0;border:0;overflow-x:clip}
 .g-detail-section h2,.g-booking h2{font:600 22px/1.2 Inter,sans-serif;letter-spacing:-.02em;margin:0 0 14px}
 #overview>h2{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
@@ -51,7 +51,8 @@
 .g-property .stay-story{padding:28px 0}
 .stay-story-heading span,.stay-story .g-small{display:none}
 .g-property .stay-story .stay-story-heading h2{font-size:22px;margin:0 0 14px}
-.g-property .stay-story video{aspect-ratio:16/10;object-fit:cover;border-radius:16px}
+.g-property .stay-story video{aspect-ratio:4/5;object-fit:cover;object-position:50% 100%;border-radius:16px}
+.g-property .stay-story .story-play{left:calc(100% - 44px);top:calc(100% - 48px)}
 .g-question select{border:1px solid var(--g-line-control);border-radius:8px;padding:0 12px}
 .g-next-home{display:flex;flex-direction:column;align-items:stretch;gap:12px;padding:20px 0;border-top:1px solid var(--g-line)}
 .g-property .g-next-home h2{font:600 22px/1.2 Inter,sans-serif;margin:0}

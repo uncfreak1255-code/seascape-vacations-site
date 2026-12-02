@@ -131,6 +131,7 @@ replaced by older load; departure isn't occupied; no price/reservation produced.
 | complete stay | occupied night unavailable | booked |
 | open nights | arrival/departure/length violation | matching restriction |
 | open stay | restrictions satisfied | bookable snapshot |
+| request | `?home=<slug>` (dates calendar) | that home's nights (open, checkIn, checkOut, minimumStay) from the same cache; unknown home 400; error/empty 503 |
 
 Proof: stay-availability.test.js, including two deferred loads and third cached
 read. Cache is per instance; provider loads are not globally serialized.
