@@ -266,6 +266,7 @@ module.exports = function(eleventyConfig) {
 
   // Simple title filter - just appends site name if not already there
   eleventyConfig.addFilter("propertySchemaAmenities", require("./scripts/regenerate-property-surfaces").renderSchemaAmenityLabels);
+  eleventyConfig.addFilter("propertyAmenityItems", require("./scripts/property-amenity-items").propertyAmenityItems);
   eleventyConfig.addFilter("numberWord", require("./scripts/enforcement/home-count-word").numberWord);
   eleventyConfig.addFilter("homeOperator", require("./scripts/enforcement/home-count-word").homeOperator);
   eleventyConfig.addFilter("airbnbRating", (listingId) => require("./scripts/enforcement/airbnb-rating").airbnbRatingLabel(listingId));

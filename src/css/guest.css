@@ -293,7 +293,7 @@
 .g-gallery{grid-template-columns:1.7fr 1fr;grid-template-rows:245px 245px;gap:14px}
 .g-gallery-photo{overflow:hidden}
 .g-detail-section h2{font-size:42px;line-height:1.06}
-.g-booking{background:#eceee4;padding:30px}
+.g-booking{background:#f5f5f5;padding:30px}
 .g-booking h2{font-size:39px}
 .g-detail-nav{border-bottom:1px solid var(--g-rule);padding-bottom:10px}
 .g-sleeping-list span{font-size:30px}

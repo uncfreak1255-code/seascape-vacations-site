@@ -1,0 +1,195 @@
+/* Phone sheets on a home's page: amenity list, "Show more", dates calendar, share. Bookings and availability stay in guest.js; the calendar only fills its date fields. */
+(function () {
+  'use strict';
+  var doc = document, root = doc.documentElement;
+  var phone = window.matchMedia('(max-width:700px)');
+  var form = doc.querySelector('form[data-booking-url]');
+  var X = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6 18 18"/><path d="m6 18 12-12"/></svg>';
+  root.classList.add('g-sheets-ready');
+
+  // A dragged-down head closes the sheet on a fast flick or past 120px; otherwise it springs back.
+  function drag(d, head) {
+    var y0 = 0, t0 = 0, dy = 0, on = false;
+    head.addEventListener('pointerdown', function (e) {
+      if (!phone.matches || e.target.closest('button')) return;
+      on = true; y0 = e.clientY; t0 = e.timeStamp; dy = 0;
+      head.setPointerCapture(e.pointerId); d.style.transition = 'none';
+    });
+    head.addEventListener('pointermove', function (e) {
+      if (!on) return;
+      dy = Math.max(0, e.clientY - y0); d.style.transform = 'translateY(' + dy + 'px)';
+    });
+    function end(e) {
+      if (!on) return;
+      on = false; d.style.transition = ''; d.style.transform = '';
+      if (dy > 120 || dy / Math.max(1, e.timeStamp - t0) > 0.6) d.close();
+    }
+    head.addEventListener('pointerup', end); head.addEventListener('pointercancel', end);
+  }
+
+  function make(id) {
+    var d = doc.createElement('dialog');
+    d.className = 'g-sheet'; d.id = id; d.setAttribute('aria-labelledby', id + '-title');
+    d.innerHTML = '<div class="g-sheet-head"><button type="button" class="g-sheet-close" aria-label="Close">' + X + '</button></div><h2 class="g-sheet-title" id="' + id + '-title"></h2><p class="g-sheet-sub" aria-live="polite"></p><div class="g-sheet-body"></div><div class="g-sheet-foot" hidden></div>';
+    d.querySelector('.g-sheet-close').addEventListener('click', function () { d.close(); });
+    d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
+    drag(d, d.querySelector('.g-sheet-head'));
+    doc.body.appendChild(d);
+    return { el: d, title: d.querySelector('.g-sheet-title'), sub: d.querySelector('.g-sheet-sub'), body: d.querySelector('.g-sheet-body'), foot: d.querySelector('.g-sheet-foot') };
+  }
+
+  // Content sheets copy what is already on the page, so the facts live in the HTML once.
+  var info = null;
+  function openInfo(trigger) {
+    var source = doc.querySelector(trigger.getAttribute('data-sheet-source'));
+    if (!source) return;
+    info = info || make('g-sheet-info');
+    info.title.textContent = trigger.getAttribute('data-sheet-title') || '';
+    info.sub.textContent = ''; info.foot.hidden = true; info.body.textContent = '';
+    var copy = source.cloneNode(true);
+    copy.removeAttribute('id'); copy.removeAttribute('data-clamp');
+    copy.querySelectorAll('[id]').forEach(function (n) { n.removeAttribute('id'); });
+    info.body.appendChild(copy);
+    info.el.showModal();
+  }
+
+  // "Show more" appears only when the text is cut off.
+  function measureClamps() {
+    doc.querySelectorAll('[data-clamp]').forEach(function (p) {
+      var more = p.nextElementSibling;
+      if (more && more.matches('[data-sheet-open]')) more.hidden = !(phone.matches && p.scrollHeight > p.clientHeight + 1);
+    });
+  }
+  measureClamps(); phone.addEventListener('change', measureClamps);
+  if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(measureClamps);
+
+  // Dates calendar. Dates are plain YYYY-MM-DD strings; real availability is checked by guest.js after Save.
+  var cal = null, start = '', end = '', days = [];
+  var today = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+  var fmt = function (o) { var f = new Intl.DateTimeFormat('en-US', Object.assign({ timeZone: 'UTC' }, o)); return function (s) { return f.format(new Date(s + 'T12:00:00Z')); }; };
+  var monthName = fmt({ month: 'long', year: 'numeric' }), longDay = fmt({ weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }), shortDay = fmt({ month: 'short', day: 'numeric' }), fullDay = fmt({ month: 'short', day: 'numeric', year: 'numeric' });
+  function nights(a, b) { return Math.round((Date.parse(b + 'T12:00:00Z') - Date.parse(a + 'T12:00:00Z')) / 864e5); }
+  function pad(n) { return n < 10 ? '0' + n : '' + n; }
+
+  function buildCalendar() {
+    cal = make('g-sheet-dates');
+    cal.el.classList.add('g-sheet-dates');
+    var ty = +today.slice(0, 4), tm = +today.slice(5, 7) - 1, html = '<div class="g-cal-week" aria-hidden="true"><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span></div>';
+    for (var i = 0; i < 12; i++) {
+      var y = ty + Math.floor((tm + i) / 12), m = (tm + i) % 12;
+      var lead = new Date(Date.UTC(y, m, 1)).getUTCDay(), count = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+      var iso0 = y + '-' + pad(m + 1) + '-01';
+      html += '<section class="g-cal-month" aria-label="' + monthName(iso0) + '"><h3>' + monthName(iso0) + '</h3><div class="g-cal-grid">' + new Array(lead + 1).join('<i></i>');
+      for (var d = 1; d <= count; d++) {
+        var iso = y + '-' + pad(m + 1) + '-' + pad(d);
+        html += '<button type="button" class="g-cal-day" data-date="' + iso + '" aria-label="' + longDay(iso) + '"' + (iso < today ? ' disabled' : '') + '><span>' + d + '</span></button>';
+      }
+      html += '</div></section>';
+    }
+    cal.body.innerHTML = html;
+    days = [].slice.call(cal.body.querySelectorAll('.g-cal-day'));
+    cal.title.textContent = 'Select check-in date';
+    cal.foot.hidden = false;
+    cal.foot.innerHTML = '<button type="button" class="g-sheet-clear">Clear dates</button><button type="button" class="g-button btn-brand g-sheet-save">Save</button>';
+    cal.clear = cal.foot.querySelector('.g-sheet-clear'); cal.save = cal.foot.querySelector('.g-sheet-save');
+    cal.body.addEventListener('click', function (e) {
+      var b = e.target.closest('.g-cal-day');
+      if (!b || b.disabled) return;
+      var date = b.getAttribute('data-date');
+      if (!start || end || date <= start) { start = date; end = ''; } else end = date;
+      paint();
+    });
+    cal.clear.addEventListener('click', function () { start = ''; end = ''; paint(); });
+    cal.save.addEventListener('click', saveDates);
+  }
+
+  function paint() {
+    days.forEach(function (b) {
+      var date = b.getAttribute('data-date'), isStart = date === start, isEnd = date === end;
+      b.classList.toggle('is-start', isStart); b.classList.toggle('is-end', isEnd);
+      b.classList.toggle('is-in', !!end && date > start && date < end);
+      b.classList.toggle('has-end', isStart && !!end);
+      b.setAttribute('aria-pressed', isStart || isEnd ? 'true' : 'false');
+    });
+    if (!start) { cal.title.textContent = 'Select check-in date'; cal.sub.textContent = 'Add your trip dates.'; }
+    else if (!end) { cal.title.textContent = 'Select check-out date'; cal.sub.textContent = 'Arriving ' + longDay(start) + '.'; }
+    else {
+      var n = nights(start, end);
+      cal.title.textContent = n + (n === 1 ? ' night' : ' nights');
+      cal.sub.textContent = start.slice(0, 4) === end.slice(0, 4) ? shortDay(start) + ' – ' + fullDay(end) : fullDay(start) + ' – ' + fullDay(end);
+    }
+    cal.clear.disabled = !start; cal.save.disabled = !!start && !end;
+  }
+
+  function saveDates() {
+    var arrive = form.querySelector('.g-arrive'), depart = form.querySelector('.g-depart');
+    arrive.value = start; depart.value = end;
+    arrive.dispatchEvent(new Event('input', { bubbles: true }));
+    depart.dispatchEvent(new Event('input', { bubbles: true }));
+    depart.dispatchEvent(new Event('change', { bubbles: true }));
+    cal.el.close();
+  }
+
+  function openDates() {
+    if (!form) return;
+    if (!cal) buildCalendar();
+    start = form.querySelector('.g-arrive').value; end = form.querySelector('.g-depart').value;
+    if (end <= start) end = '';
+    paint(); cal.el.showModal();
+    var from = start && cal.body.querySelector('[data-date="' + start + '"]');
+    cal.body.scrollTop = from ? Math.max(0, from.closest('.g-cal-month').offsetTop - cal.body.offsetTop - 8) : 0;
+  }
+
+  if (form) {
+    [].slice.call(form.children, 0, 2).forEach(function (cell) {
+      var hit = doc.createElement('button');
+      hit.type = 'button'; hit.className = 'g-dates-hit'; hit.setAttribute('data-dates-open', ''); hit.setAttribute('aria-haspopup', 'dialog');
+      hit.setAttribute('aria-label', cell.querySelector('label').textContent + ': choose dates');
+      cell.appendChild(hit);
+    });
+  }
+
+  doc.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-sheet-open],[data-dates-open]');
+    if (!t) return;
+    if (t.hasAttribute('data-dates-open')) openDates(); else openInfo(t);
+  });
+  // The bottom bar's button opens the calendar until dates are chosen; after that it keeps its booking job.
+  var cta = doc.querySelector('.g-mobile-booking [data-booking-action]');
+  if (cta && form) cta.addEventListener('click', function (e) {
+    if (phone.matches && cta.getAttribute('href') === '#booking' && !(form.querySelector('.g-arrive').value && form.querySelector('.g-depart').value)) { e.preventDefault(); openDates(); }
+  });
+
+  // The bottom bar has room for "Dec 14 – 21 · 4 guests", not the long label the page uses elsewhere.
+  var tripLabel = doc.querySelector('.g-mobile-booking [data-mobile-trip]');
+  if (tripLabel && form) {
+    var compacting = false;
+    var compact = function () {
+      var a = form.querySelector('.g-arrive').value, b = form.querySelector('.g-depart').value, g = form.querySelector('.g-guests').value;
+      if (compacting || !a || !b) return;
+      var span = a.slice(5, 7) === b.slice(5, 7) && a.slice(0, 4) === b.slice(0, 4) ? shortDay(a) + ' – ' + (+b.slice(8)) : shortDay(a) + ' – ' + shortDay(b);
+      if (b.slice(0, 4) !== today.slice(0, 4) || a.slice(0, 4) !== b.slice(0, 4)) span += ', ' + b.slice(0, 4);
+      var text = span + (g ? ' · ' + (g === '17' ? 'more than 16 guests' : g + (g === '1' ? ' guest' : ' guests')) : '');
+      if (tripLabel.textContent === text) return;
+      compacting = true; tripLabel.textContent = text; compacting = false;
+    };
+    new MutationObserver(compact).observe(tripLabel, { childList: true, characterData: true, subtree: true });
+    compact();
+  }
+
+  // Share: the phone's own share sheet, else copy the link.
+  var note = doc.querySelector('.g-float-note'), timer = 0;
+  doc.querySelectorAll('[data-share]').forEach(function (btn) {
+    if (!navigator.share && !(navigator.clipboard && navigator.clipboard.writeText)) return;
+    btn.hidden = false;
+    btn.addEventListener('click', function () {
+      var data = { title: doc.title, url: location.origin + location.pathname };
+      if (navigator.share) { navigator.share(data).catch(function () {}); return; }
+      navigator.clipboard.writeText(data.url).then(function () {
+        if (!note) return;
+        note.textContent = 'Link copied'; note.classList.add('is-on'); clearTimeout(timer);
+        timer = setTimeout(function () { note.classList.remove('is-on'); }, 2000);
+      }, function () {});
+    });
+  });
+})();
