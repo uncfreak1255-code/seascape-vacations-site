@@ -60,6 +60,8 @@ test("each highlight gets the icon of the first feature it names, and the icon e
   assert.equal(highlightIcon("Fenced Turf Yard & Outdoor Dining"), "fence");
   assert.equal(highlightIcon("Closest Home to IMG Academy"), "location");
   assert.equal(highlightIcon("Something new"), "check");
+  assert.equal(highlightIcon("Courtyard and pool table"), "check");
+  assert.equal(highlightIcon("Nearby beaches"), "check");
   for (const home of properties) {
     for (const highlight of home.highlights || []) {
       const icon = highlightIcon(highlight);

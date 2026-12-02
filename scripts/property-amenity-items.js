@@ -69,16 +69,16 @@ function propertyAmenityItems(property) {
 
 // A highlight from property data gets the icon of the first feature it names; the words stay as written.
 const HIGHLIGHT_ICONS = [
-  [/pool/i, "pool"],
-  [/hot tub|spa\b/i, "hot-tub"],
-  [/dock|boat/i, "dock"],
-  [/waterfront|water/i, "waves"],
-  [/pickleball|basketball|court/i, "sports"],
-  [/putting|golf/i, "golf"],
-  [/game/i, "game-room"],
-  [/dining/i, "dining"],
-  [/fence|yard|turf/i, "fence"],
-  [/downtown|near|closest|location/i, "location"]
+  [/\bpool\b(?! table)/i, "pool"],
+  [/\bhot tubs?\b|\bspa\b/i, "hot-tub"],
+  [/\bdock\b|\bboat\b/i, "dock"],
+  [/\bwaterfront\b|\bwater\b/i, "waves"],
+  [/\bpickleball\b|\bbasketball\b|\bcourt\b/i, "sports"],
+  [/\bputting\b|\bgolf\b/i, "golf"],
+  [/\bgames?\b|\bgame room\b/i, "game-room"],
+  [/\bdining\b/i, "dining"],
+  [/\bfenced?\b|\byard\b|\bturf\b/i, "fence"],
+  [/\bdowntown\b|\bnear\b|\bclosest\b|\blocation\b/i, "location"]
 ];
 function highlightIcon(text) {
   let best = null;

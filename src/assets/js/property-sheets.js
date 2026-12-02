@@ -189,7 +189,7 @@
     }
     var span = !start || !end ? '' : start.slice(0, 4) === end.slice(0, 4) ? dayLabel(start) + ' – ' + dayLabel(end) : fullDay(start) + ' – ' + fullDay(end);
     if (!start) { cal.title.textContent = 'Select check-in date'; cal.sub.textContent = 'Add your trip dates.'; }
-    else if (!end) { cal.title.textContent = 'Select check-out date'; cal.sub.textContent = dayLabel(start) + ' –'; if (min > 1) cal.sub.insertAdjacentHTML('beforeend', '<span class="g-sr-only"> ' + min + '-night minimum.</span>'); }
+    else if (!end) { cal.title.textContent = 'Select check-out date'; cal.sub.innerHTML = '<span class="g-sr-only">Arriving ' + longDay(start) + '.</span><span aria-hidden="true">' + dayLabel(start) + ' –</span>' + (min > 1 ? '<span class="g-sr-only"> ' + min + '-night minimum.</span>' : ''); }
     else {
       var n = nights(start, end);
       cal.title.textContent = n + (n === 1 ? ' night' : ' nights');
@@ -259,12 +259,12 @@
   var tripLabel = doc.querySelector('.g-mobile-booking [data-mobile-trip]');
   if (tripLabel && form) {
     var compact = function () {
+      syncHits();
       var a = form.querySelector('.g-arrive').value, b = form.querySelector('.g-depart').value, g = form.querySelector('.g-guests').value;
       if (!a || !b) return;
       var span = a.slice(5, 7) === b.slice(5, 7) && a.slice(0, 4) === b.slice(0, 4) ? shortDay(a) + ' – ' + (+b.slice(8)) : shortDay(a) + ' – ' + shortDay(b);
       if (b.slice(0, 4) !== today.slice(0, 4) || a.slice(0, 4) !== b.slice(0, 4)) span += ', ' + b.slice(0, 4);
       var text = span + (g ? ' · ' + (g === '17' ? 'more than 16 guests' : g + (g === '1' ? ' guest' : ' guests')) : '');
-      syncHits();
       if (tripLabel.textContent === text) return;
       tripLabel.textContent = text;
     };
