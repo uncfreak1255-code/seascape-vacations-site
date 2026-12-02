@@ -44,7 +44,7 @@
   border-radius: 50%;
   background: #1B1B1B;
 }
-.isl-dot::before { content: attr(data-n); display: grid; place-items: center; height: 100%; color: #1b1b1b; font: 600 12px/1 Inter, system-ui, sans-serif; }
+.isl-dot::before { content: attr(data-n); display: grid; place-items: center; height: 100%; color: #ffffff; font: 600 12px/1 Inter, system-ui, sans-serif; }
 /* The ring is ink, so the marker reads over the pale island and over the paper (8:1 and 10:1);
    the lit marker adds a second ink ring outside it. */
 .isl-link:focus-visible .isl-dot { outline: 2px solid #1b1b1b; outline-offset: 2px; }
