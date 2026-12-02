@@ -42,7 +42,7 @@
 .plb .plb-room {
   --plb-hover: #1B1B1B;
   appearance: none; position: relative; display: inline-flex; align-items: center; gap: 8px;
-  min-height: 44px; margin: 0; padding: 0 16px; border: 1px solid #E4E4E4; border-radius: 4px;
+  min-height: 44px; margin: 0; padding: 0 16px; border: 1px solid #8A9396; border-radius: 4px;
   background: transparent; color: #1B1B1B; font: 500 13px/1.4 Inter, system-ui, sans-serif;
   cursor: pointer; -webkit-tap-highlight-color: transparent;
 }
@@ -100,7 +100,7 @@
   .plb .plb-room { display: flex; align-items: baseline; justify-content: space-between; width: 100%; min-height: 56px; padding: 12px 0; border: 0; border-bottom: 1px solid #E4E4E4; border-radius: 0; text-align: left; }
   .plb .plb-room[aria-pressed="true"] { --plb-hover: #E4E4E4; border-color: #E4E4E4; background: transparent; color: #1B1B1B; }
   .plb .plb-room-name { font: 600 26px/1.08 Inter, sans-serif; letter-spacing: -.03em; }
-  .plb .plb-room[aria-pressed="true"] .plb-room-name { color: #2B7FFF; font-style: italic; }
+  .plb .plb-room[aria-pressed="true"] .plb-room-name { color: #1B1B1B; font-style: italic; }
   .plb .plb-room-count, .plb .plb-room[aria-pressed="true"] .plb-room-count { color: #5F6368; font-size: 13px; }
   .plb .plb-room:active { transform: scale(.99); }
 
@@ -120,7 +120,7 @@
   .plb .plb-stage-photo img { display: block; width: 100%; max-width: none; height: 100%; object-fit: contain; }
   .plb .plb-stage-bar { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
   .plb .plb-stage-text { min-width: 0; margin: 0; }
-  .plb .plb-stage-label { display: block; color: #2B7FFF; font: italic 400 30px/1.08 "Instrument Serif", Georgia, serif; letter-spacing: -.03em; }
+  .plb .plb-stage-label { display: block; color: #1B1B1B; font: italic 400 30px/1.08 "Instrument Serif", Georgia, serif; letter-spacing: -.03em; }
   .plb .plb-stage-position { display: block; color: #5F6368; font-size: 13px; line-height: 1.65; }
   .plb .plb-steps { display: flex; flex: none; gap: 8px; }
   .plb .plb-step {

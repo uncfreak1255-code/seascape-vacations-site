@@ -11,14 +11,14 @@ Desktop property pages only (`>=1025px`). The single sanctioned exception to the
 
 Keep: open-book spread of two photos on paper pages (`#F6F3EB`), 14px page padding, center spine shadow, caption + two-digit number under each photo, Previous / `1-2 / 13` / Next controls, thumbnail strip with the current spread outlined, “View all 13 photos”.
 
-Restyle around it (later PR): band behind the book = surface `#F7F7F7`. Controls use v4 buttons (8px, Inter 14/600; Previous = secondary, Next = accent). Thumbnails 56×40, 6px radius, current = 2px ink outline. Book shadow `0 20px 40px rgba(23,61,66,.12)` is allowed here only.
+Restyle around it (later PR): band behind the book = surface `#F5F5F5`. Controls use v4 buttons (8px, Inter 14/600; Previous = secondary, Next = accent). Thumbnails 56×40, 6px radius, current = 2px ink outline. Book shadow `0 20px 40px rgba(0,0,0,.12)` is allowed here only.
 
 Not allowed: no booklet on phones, owner pages, guides or homepage. Phones use the Airbnb full-bleed swipe photo.
 
 ### Phone homepage list
 Homepage at `<=600px`. Keep the live layout exactly: “Dates and guests / Flexible dates” search pill, wordmark row with phone button / Owners / Menu, horizontal filter chips, the count line, full-width home cards (photo with dots, location · guests, Inter name, ★ rating (count), tagline, “Explore this home”).
 
-Change (this PR token pass): body text Inter, ink `#1E2324`, selected chip ink fill with white text. No layout, spacing or order change. No cream or citron on the homepage canvas.
+Change (this PR token pass): body text Inter, ink `#1B1B1B`, selected chip ink fill with white text. No layout, spacing or order change. No cream or citron on the homepage canvas.
 
 ## Components
 

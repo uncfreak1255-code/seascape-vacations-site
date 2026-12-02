@@ -24,11 +24,11 @@ body:has(.ts-dialog[open]){overflow:hidden}
 .guest-site .ts-dialog .g-trip-form>div:nth-child(3),.guest-site .ts-dialog #catalog-trip-form>div:nth-child(3),.guest-site .ts-dialog .g-trip-form>button,.guest-site .ts-dialog #catalog-trip-form>button,.guest-site .ts-dialog .g-form-status{grid-column:1/-1}
 .guest-site .ts-dialog label,.guest-site .ts-dialog #catalog-trip-form label{display:block;font-size:13px;font-weight:400;letter-spacing:0;margin-bottom:4px;color:var(--g-muted)}
 .guest-site .ts-dialog input,.guest-site .ts-dialog select,.guest-site .ts-dialog #catalog-trip-form input,.guest-site .ts-dialog #catalog-trip-form select{box-sizing:border-box;width:100%;min-width:0;height:52px;min-height:52px;font-size:16px;border:1px solid var(--g-rule);border-radius:4px;padding:0 12px;background:var(--g-paper);color:var(--g-ink)}
-.guest-site .ts-dialog .g-trip-form .g-button,.guest-site .ts-dialog #catalog-trip-form .btn{min-height:56px;width:100%;background:var(--g-citron);color:var(--g-ink);border:0;font:500 15px/1.35 Inter,sans-serif}
+.guest-site .ts-dialog .g-trip-form .g-button,.guest-site .ts-dialog #catalog-trip-form .btn{min-height:56px;width:100%;background:var(--g-ink);color:#fff;border:0;font:500 15px/1.35 Inter,sans-serif}
 .guest-site .ts-dialog .catalog-trip{margin:0;padding:0;border:0}
 .guest-site .ts-dialog .catalog-trip-heading{display:none}
 .guest-site .ts-dialog .catalog-trip-status{margin:12px 0 0}
-@media(hover:hover) and (pointer:fine){.guest-site .ts-dialog .g-trip-form .g-button:hover,.guest-site .ts-dialog #catalog-trip-form .btn:hover{background:var(--g-citron);color:var(--g-ink)}}
+@media(hover:hover) and (pointer:fine){.guest-site .ts-dialog .g-trip-form .g-button:hover,.guest-site .ts-dialog #catalog-trip-form .btn:hover{background:var(--g-ink);color:#fff}}
 
 @media(max-width:700px){
   /* Search pill */
@@ -60,12 +60,12 @@ body:has(.ts-dialog[open]){overflow:hidden}
   /* Dots sit on an ink plate so they hold 3:1 against any photo. Active is larger and citron; idle is rule. */
   .ts-dots{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);display:flex;align-items:center;gap:6px;padding:6px 8px;background:var(--g-ink);border-radius:4px}
   .ts-dots i{display:block;width:6px;height:6px;border-radius:50%;background:var(--g-rule)}
-  .ts-dots i.on{width:8px;height:8px;background:var(--g-citron)}
+  .ts-dots i.on{width:8px;height:8px;background:var(--g-ink)}
   /* Chips and live count */
   .ts-sheet-on .ts-chips{display:flex;gap:8px;margin:16px -16px 0;padding:0 16px 4px;overflow-x:auto;scroll-padding-inline:16px;scrollbar-width:none}
   .ts-chips::-webkit-scrollbar{display:none}
   .ts-chip,.guest-site .catalog-page .catalog-filter{flex:none;min-height:44px;padding:8px 16px;background:var(--g-paper);color:var(--g-ink);border:1px solid var(--g-rule);border-radius:4px;font:500 14px/1.3 Inter,sans-serif;white-space:nowrap;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-  .ts-chip[aria-pressed="true"],.guest-site .catalog-page .catalog-filter[aria-pressed="true"]{background:var(--g-citron);color:var(--g-ink);border-color:var(--g-ink)}
+  .ts-chip[aria-pressed="true"],.guest-site .catalog-page .catalog-filter[aria-pressed="true"]{background:var(--g-ink);color:#fff;border-color:var(--g-ink)}
   .ts-sheet-on .ts-status{display:block;margin:12px 0 0;font-size:13px;color:var(--g-muted)}
   .guest-site .catalog-page .catalog-filters{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding:0 16px 4px;scroll-padding-inline:16px;scrollbar-width:none}
   .catalog-filters::-webkit-scrollbar{display:none}
@@ -99,7 +99,7 @@ body:has(.ts-dialog[open]){overflow:hidden}
   .guest-site .ts-dialog .g-trip-form .g-button,.guest-site .ts-dialog #catalog-trip-form .btn{border-radius:12px}
   /* Chips: soft tinted pills, no outline; the selected one is citron */
   .ts-chip,.guest-site .catalog-page .catalog-filter{border-radius:999px;border-color:transparent;background:color-mix(in srgb,var(--g-ink) 7%,var(--g-paper))}
-  .ts-chip[aria-pressed="true"],.guest-site .catalog-page .catalog-filter[aria-pressed="true"]{border-color:transparent;background:var(--g-citron)}
+  .ts-chip[aria-pressed="true"],.guest-site .catalog-page .catalog-filter[aria-pressed="true"]{border-color:transparent;background:var(--g-ink);color:#fff}
   .ts-chip:focus-visible,.guest-site .catalog-page .catalog-filter:focus-visible{outline:2px solid var(--g-ink);outline-offset:2px}
   /* Photos: rounded, no count badge, plain dots over the photo */
   .ts-count{display:none}

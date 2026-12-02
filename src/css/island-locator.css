@@ -42,7 +42,7 @@
   margin: -14px 0 0 -14px;
   border: 2px solid #1b1b1b;
   border-radius: 50%;
-  background: #D6EB85;
+  background: #1B1B1B;
 }
 .isl-dot::before { content: attr(data-n); display: grid; place-items: center; height: 100%; color: #1b1b1b; font: 600 12px/1 Inter, system-ui, sans-serif; }
 /* The ring is ink, so the marker reads over the pale island and over the paper (8:1 and 10:1);
@@ -84,9 +84,9 @@
 
 /* ---- Inset: the island with one place lit ---- */
 .isl-inset { display: block; width: 120px; height: auto; }
-.isl-inset path { fill: #F0F3EE; stroke: #1b1b1b; stroke-width: 1.5; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.isl-inset path { fill: #F5F5F5; stroke: #1b1b1b; stroke-width: 1.5; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
 .isl-other { fill: #52676A; }
-.isl-own { fill: #D6EB85; stroke: #1b1b1b; stroke-width: 2; vector-effect: non-scaling-stroke; }
+.isl-own { fill: #1B1B1B; stroke: #1b1b1b; stroke-width: 2; vector-effect: non-scaling-stroke; }
 @media (min-width: 900px) {
   .isl-inset { width: 160px; }
 }
