@@ -54,7 +54,6 @@
     "src/guides/spring-break-activities-bradenton-anna-maria-island/index.html",
     "src/guides/things-to-do-bradenton-fl.html",
     "src/guides/vacation-rental-income-anna-maria.html",
-    "src/guides/where-to-stay-near-anna-maria-island/index.html",
     "src/stays/index.njk"
   ],
   "googleFonts": [
@@ -79,8 +78,7 @@
     "src/guides/siesta-key-area-guide/index.html",
     "src/guides/siesta-key-vs-anna-maria-island-families.html",
     "src/guides/spring-break-activities-bradenton-anna-maria-island/index.html",
-    "src/guides/things-to-do-bradenton-fl.html",
-    "src/guides/where-to-stay-near-anna-maria-island/index.html"
+    "src/guides/things-to-do-bradenton-fl.html"
   ],
   "emoji": [],
   "_note": "Grandfathered legacy design-law violations. Only shrinks: migrate a file onto the shared system, then run --update-baseline. Migrate-on-touch is per check: an exemption is lost only when a branch makes that check worse than the merge base (new off-brand hex, newly added Google Fonts tag, newly added emoji). New files have no base version and are never exempt."

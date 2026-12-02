@@ -1,5 +1,6 @@
 const { test, expect } = require('@playwright/test');
 const properties = require('../../src/_data/properties-fallback.json');
+const monthNames = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 const eligible = properties.filter(p => p.guestFacts?.reviews.length >= 2 && p.guestFacts.sourceUrl && p.guestFacts.verifiedAt);
 
 for (const property of eligible) {
@@ -11,7 +12,10 @@ for (const property of eligible) {
     await expect(track.locator('figure')).toHaveCount(reviews.length);
     for (const review of reviews) {
       await expect(track).toContainText(review.text);
-      await expect(track).toContainText(`${review.author} · ${review.date} · ${review.rating}/5`);
+      const [, year, month] = /^(\d{4})-(\d{2})-\d{2}$/.exec(review.date) || [];
+      const humanDate = year ? `${monthNames[Number(month) - 1]} ${year}` : review.date;
+      await expect(track).toContainText(`${review.author} · ${humanDate} · ${review.rating}/5`);
+      if (year) await expect(track).not.toContainText(review.date);
     }
     await page.getByRole('button', { name: 'Next review', exact: true }).click();
     await expect(page.locator('.review-count')).toHaveText(`02 / ${String(reviews.length).padStart(2, '0')}`);
