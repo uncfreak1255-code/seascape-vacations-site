@@ -91,18 +91,18 @@ test('comparison keeps close and home names visible while scrolling both axes', 
   await expect(dialog).not.toBeVisible();
 });
 
-// Desktop puts the facts above the photos; a phone opens on the photo like a booking app, with the facts on the first screen just under it.
-test('property facts sit on the first screen, above the photos on desktop and just under the photo on a phone', async ({ page }, testInfo) => {
+// Desktop: title then mosaic then facts (Airbnb listing). Phone: photo first, facts on the first screen under it.
+test('property facts sit on the first screen under the mosaic on desktop and under the photo on a phone', async ({ page }, testInfo) => {
   const mobile = testInfo.project.name.includes('mobile');
   for (const slug of ['dockside-dreams', 'the-oasis', 'sarasota-luxe']) {
     await page.goto(`/properties/${slug}/`, { waitUntil: 'networkidle' });
     await page.evaluate(() => document.fonts.ready);
-    const facts = page.locator('.g-property-specs');
-    await expect(facts).toBeInViewport({ ratio: 1 });
+    const facts = mobile ? page.locator('.g-property-heading .g-property-specs') : page.locator('.g-property-facts .g-property-specs');
+    // Desktop mosaic can be tall on short viewports; require the facts to start in view and sit under the photos.
+    await expect(facts).toBeInViewport({ ratio: mobile ? 1 : 0.2 });
     const box = await facts.boundingBox();
-    const photo = await page.locator('.g-gallery:visible, .inpage-book:visible').boundingBox();
-    if (mobile) expect(box.y).toBeGreaterThanOrEqual(photo.y + photo.height - 24);
-    else expect(box.y + box.height).toBeLessThanOrEqual(photo.y);
+    const photo = await page.locator('.g-gallery:visible').boundingBox();
+    expect(box.y).toBeGreaterThanOrEqual(photo.y + photo.height - 24);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     if (slug === 'dockside-dreams') await page.screenshot({ path: testInfo.outputPath('property-facts.png'), scale: 'css' });
   }

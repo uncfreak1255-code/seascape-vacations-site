@@ -48,18 +48,20 @@
     info = info || make('g-sheet-info');
     info.title.textContent = trigger.getAttribute('data-sheet-title') || '';
     info.sub.textContent = ''; info.foot.hidden = true; info.body.textContent = '';
+    info.el.classList.toggle('g-sheet-full', trigger.hasAttribute('data-sheet-full'));
     var copy = source.cloneNode(true);
-    copy.removeAttribute('id'); copy.removeAttribute('data-clamp');
+    copy.removeAttribute('id'); copy.removeAttribute('data-clamp'); copy.hidden = false;
+    copy.removeAttribute('hidden');
     copy.querySelectorAll('[id]').forEach(function (n) { n.removeAttribute('id'); });
     info.body.appendChild(copy);
     info.el.showModal();
   }
 
-  // "Show more" appears only when the text is cut off.
+  // "Show more" appears when the text is cut off (phone and desktop).
   function measureClamps() {
     doc.querySelectorAll('[data-clamp]').forEach(function (p) {
       var more = p.nextElementSibling;
-      if (more && more.matches('[data-sheet-open]')) more.hidden = !(phone.matches && p.scrollHeight > p.clientHeight + 1);
+      if (more && more.matches('[data-sheet-open]')) more.hidden = !(p.scrollHeight > p.clientHeight + 1);
     });
   }
   measureClamps(); phone.addEventListener('change', measureClamps);
@@ -249,10 +251,39 @@
     if (!t) return;
     if (t.hasAttribute('data-dates-open')) openDates(); else openInfo(t);
   });
-  // The bottom bar's button opens the calendar until dates are chosen; after that it keeps its booking job.
+  // Guests sheet: mid-page booking card is hidden on phones, so needs-guests must open here.
+  var guestsSheet = null;
+  function openGuests() {
+    if (!form) return;
+    var select = form.querySelector('.g-guests');
+    if (!select) return;
+    guestsSheet = guestsSheet || make('g-sheet-guests');
+    guestsSheet.title.textContent = 'Who’s coming?';
+    guestsSheet.sub.textContent = '';
+    guestsSheet.foot.hidden = true;
+    guestsSheet.body.innerHTML = '<label class="g-sheet-guests-label" for="g-sheet-guests-select">Guests</label><select class="g-sheet-guests-select" id="g-sheet-guests-select"></select>';
+    var sheetSelect = guestsSheet.body.querySelector('select');
+    sheetSelect.innerHTML = select.innerHTML;
+    sheetSelect.value = select.value;
+    sheetSelect.addEventListener('change', function () {
+      select.value = sheetSelect.value;
+      select.dispatchEvent(new Event('input', { bubbles: true }));
+      select.dispatchEvent(new Event('change', { bubbles: true }));
+      guestsSheet.el.close();
+    });
+    guestsSheet.el.showModal();
+    sheetSelect.focus();
+  }
+
+  // Bottom bar: no dates → calendar; dates but no guests → guests sheet; otherwise keep booking.
   var cta = doc.querySelector('.g-mobile-booking [data-booking-action]');
   if (cta && form) cta.addEventListener('click', function (e) {
-    if (phone.matches && cta.getAttribute('href') === '#booking' && !(form.querySelector('.g-arrive').value && form.querySelector('.g-depart').value)) { e.preventDefault(); openDates(); }
+    if (!phone.matches || cta.getAttribute('href') !== '#booking') return;
+    var arrive = form.querySelector('.g-arrive').value;
+    var depart = form.querySelector('.g-depart').value;
+    var guests = form.querySelector('.g-guests').value;
+    if (!(arrive && depart)) { e.preventDefault(); openDates(); return; }
+    if (!guests) { e.preventDefault(); openGuests(); }
   });
 
   // The bottom bar has room for "Dec 14 – 21 · 4 guests", not the long label the page uses elsewhere; with no dates it asks for them, as Airbnb's bar does.
@@ -261,7 +292,7 @@
     var compact = function () {
       syncHits();
       var a = form.querySelector('.g-arrive').value, b = form.querySelector('.g-depart').value, g = form.querySelector('.g-guests').value;
-      if (!a || !b) { if (tripLabel.textContent !== 'Add dates') tripLabel.textContent = 'Add dates'; return; }
+      if (!a || !b) { if (tripLabel.textContent !== 'Add dates for prices') tripLabel.textContent = 'Add dates for prices'; return; }
       var span = a.slice(5, 7) === b.slice(5, 7) && a.slice(0, 4) === b.slice(0, 4) ? shortDay(a) + ' – ' + (+b.slice(8)) : shortDay(a) + ' – ' + shortDay(b);
       if (b.slice(0, 4) !== today.slice(0, 4) || a.slice(0, 4) !== b.slice(0, 4)) span += ', ' + b.slice(0, 4);
       var text = span + (g ? ' · ' + (g === '17' ? 'more than 16 guests' : g + (g === '1' ? ' guest' : ' guests')) : '');

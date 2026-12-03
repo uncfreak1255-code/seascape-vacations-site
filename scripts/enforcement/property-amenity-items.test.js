@@ -4,7 +4,8 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const test = require("node:test");
-const { propertyAmenityItems, highlightIcon, noteParts, roomParts, highlightPhotos, roomPhotos, photoCaption, AMENITIES } = require("../property-amenity-items");
+const { propertyAmenityItems, propertyAmenityGroups, highlightIcon, highlightClayIcon, highlightRows, noteParts, roomParts, highlightPhotos, roomPhotos, sleepingRooms, photoCaption, AMENITIES, CATEGORY_ORDER } = require("../property-amenity-items");
+const propertyLocations = require("../../src/_data/propertyLocations");
 const { AMENITY_LABELS } = require("../regenerate-property-surfaces");
 
 const root = path.resolve(__dirname, "..", "..");
@@ -98,6 +99,75 @@ test("each room splits into a name and its beds without losing words", () => {
   }
 });
 
+test("highlight rows keep real titles and only add a second line from existing copy", () => {
+  const luxe = properties.find((home) => home.slug === "sarasota-luxe");
+  const rows = highlightRows(luxe.highlights, luxe);
+  assert.equal(rows.length, 2);
+  assert.equal(rows[0].title, "Downtown Location");
+  assert.match(rows[0].detail, /downtown Sarasota/i);
+  assert.equal(rows[0].photo, null);
+  assert.equal(rows[1].title, "Near St. Armands");
+  assert.match(rows[1].detail, /St\. Armands/i);
+  for (const home of properties) {
+    for (const row of highlightRows(home.highlights, home)) {
+      assert.ok(row.title, `${home.slug}: missing highlight title`);
+      assert.ok(row.icon, `${home.slug}: missing highlight icon`);
+      if (!row.detail) continue;
+      const haystack = [home.guestFacts?.fitNote, home.guestFacts?.tagline, home.guestFacts?.summary, home.description].join(" ");
+      assert.ok(haystack.includes(row.detail), `${home.slug}: invented detail "${row.detail}"`);
+    }
+  }
+});
+
+test("highlight rows prefer a clay tile when a matching soft-clay icon exists", () => {
+  assert.equal(highlightClayIcon("Private Pool & Spa"), "private-pool");
+  assert.equal(highlightClayIcon("Waterfront Dock"), "boat-dock");
+  assert.equal(highlightClayIcon("Downtown Location"), "location-map-pin");
+  assert.equal(highlightClayIcon("Basketball Hoop & Putting Green"), "putting-green");
+  assert.equal(highlightClayIcon("Something unknown"), null);
+  for (const home of properties) {
+    for (const row of highlightRows(home.highlights, home)) {
+      if (!row.clayIcon) continue;
+      assert.match(row.clayIcon, /^[a-z0-9-]+$/, `${home.slug}: bad clay slug ${row.clayIcon}`);
+    }
+  }
+});
+
+test("every published home has a neighborhood map centered away from any house coordinate", () => {
+  for (const home of properties) {
+    const location = propertyLocations[home.slug];
+    assert.ok(location, `${home.slug}: missing propertyLocations entry`);
+    assert.ok(location.areaLabel, `${home.slug}: missing area label`);
+    assert.ok(location.mapSrc.startsWith("/images/maps/"), `${home.slug}: mapSrc ${location.mapSrc}`);
+    assert.ok(fs.existsSync(path.join(root, location.mapSrc.slice(1))), `${home.slug}: missing ${location.mapSrc}`);
+    assert.notEqual(location.driveTime, "About 15 minutes to Anna Maria Island");
+    if (home.latitude != null && home.longitude != null) {
+      const dLat = Math.abs(location.center.lat - home.latitude);
+      const dLng = Math.abs(location.center.lng - home.longitude);
+      assert.ok(dLat > 0.002 || dLng > 0.002, `${home.slug}: map center too close to house`);
+    }
+  }
+});
+
+test("highlight second lines stay unique and do not repeat the tagline across rows", () => {
+  const dockside = properties.find((home) => home.slug === "dockside-dreams");
+  const docksideRows = highlightRows(dockside.highlights, dockside);
+  assert.equal(docksideRows.length, 2);
+  assert.notEqual(docksideRows[0].detail, docksideRows[1].detail);
+  assert.notEqual(docksideRows[0].detail, dockside.guestFacts.tagline);
+  assert.notEqual(docksideRows[1].detail, dockside.guestFacts.tagline);
+  assert.match(docksideRows.find((row) => /pool/i.test(row.title)).detail, /pool/i);
+  assert.match(docksideRows.find((row) => /dock/i.test(row.title)).detail, /dock|waterfront|water/i);
+
+  for (const home of properties) {
+    const rows = highlightRows(home.highlights, home);
+    const details = rows.map((row) => row.detail).filter(Boolean);
+    assert.equal(new Set(details.map((detail) => detail.toLowerCase())).size, details.length, `${home.slug}: repeated detail ${details.join(" | ")}`);
+    const taglineHits = details.filter((detail) => detail === home.guestFacts?.tagline);
+    assert.ok(taglineHits.length <= 1, `${home.slug}: tagline used more than once`);
+  }
+});
+
 test("a highlight shows the home's own photo of that feature, or keeps its icon", () => {
   const photos = [
     { src: "/a.webp", alt: "Home — Pool and patio at dusk" },
@@ -127,4 +197,67 @@ test("the room photo row shows each caption once and leaves out the opening phot
     assert.equal(new Set(captions).size, captions.length, `${home.slug}: a caption repeats`);
     assert.ok(!rooms.some((photo) => photo.src === home.photography.photos[0].src), `${home.slug}: the opening photo repeats`);
   }
+});
+
+test("amenity rows carry a known category and the sheet groups keep every row once", () => {
+  for (const [slug, meta] of Object.entries(AMENITIES)) {
+    assert.ok(CATEGORY_ORDER.includes(meta[2]), `${slug}: category "${meta[2]}" is not in CATEGORY_ORDER`);
+  }
+  for (const property of properties) {
+    const items = propertyAmenityItems(property);
+    const groups = propertyAmenityGroups(property);
+    assert.ok(groups.length > 0, `${property.slug}: expected amenity groups`);
+    const flat = groups.flatMap((group) => group.items.map((item) => item.slug));
+    assert.deepEqual(flat.sort(), items.map((item) => item.slug).sort());
+    for (const item of items) {
+      assert.ok(item.category, `${property.slug}: ${item.slug} missing category`);
+      assert.ok(CATEGORY_ORDER.includes(item.category), `${property.slug}: unknown category ${item.category}`);
+    }
+  }
+});
+
+test("sleeping cards keep every room and assign each bedroom photo at most once", () => {
+  const sample = sleepingRooms(
+    ["Bedroom 1: one king bed", "Bedroom 2: one queen bed", "Bunk room — Two bunk beds."],
+    [
+      { src: "/a.webp", alt: "Home — Primary bedroom with king bed" },
+      { src: "/b.webp", alt: "Home — Bedroom 2 with queen bed" },
+      { src: "/c.webp", alt: "Home — Bunk room" },
+      { src: "/d.webp", alt: "Home — Kitchen" }
+    ]
+  );
+  assert.equal(sample.length, 3);
+  assert.equal(sample[0].name, "Bedroom 1");
+  // Bedroom 1 matches the primary king caption by bed type; Bedroom 2 and the bunk room match by number/name.
+  assert.equal(sample[0].photo.src, "/a.webp");
+  assert.equal(sample[1].photo.src, "/b.webp");
+  assert.equal(sample[2].photo.src, "/c.webp");
+  assert.equal(new Set(sample.map((room) => room.photo && room.photo.src).filter(Boolean)).size, 3);
+  for (const home of properties) {
+    const rooms = sleepingRooms(home.guestFacts?.sleeping || [], home.photography.photos);
+    assert.equal(rooms.length, (home.guestFacts?.sleeping || []).length, home.slug);
+    const srcs = rooms.map((room) => room.photo && room.photo.src).filter(Boolean);
+    assert.equal(new Set(srcs).size, srcs.length, `${home.slug}: a sleeping photo repeats`);
+    for (const room of rooms) {
+      assert.ok(room.name && room.beds, `${home.slug}: incomplete sleeping card`);
+      if (!room.photo) continue;
+      const roomText = `${room.name} ${room.beds}`.toLowerCase();
+      const cap = photoCaption(room.photo).toLowerCase();
+      const roomIsBunk = /\bbunk/.test(roomText);
+      const capIsBunk = /\bbunk/.test(cap);
+      assert.equal(roomIsBunk, capIsBunk, `${home.slug}: ${room.name} paired with "${cap}"`);
+    }
+  }
+});
+
+test("an unmatched sleeping room keeps the bed icon instead of borrowing another bedroom photo", () => {
+  const rooms = sleepingRooms(
+    ["Bedroom 1: one king bed with ensuite bathroom", "Bedroom 4: two full-over-full bunk beds"],
+    [
+      { src: "/bunk.webp", alt: "River House — Bunk room with two full-over-full bunk beds" },
+      { src: "/king.webp", alt: "River House — Bedroom with white bedding and shuttered windows" }
+    ]
+  );
+  assert.equal(rooms[0].photo, null);
+  assert.equal(rooms[1].photo.src, "/bunk.webp");
 });

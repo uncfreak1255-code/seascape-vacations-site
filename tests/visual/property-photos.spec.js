@@ -6,16 +6,32 @@ const { test, expect } = require('@playwright/test');
 const phoneOnly = (testInfo) => test.skip(!testInfo.project.name.includes('mobile'), 'phone only');
 const innerHeightOf = (page) => page.viewportSize().height;
 
-test('phone highlights show the home\'s own photo, or keep the icon when no photo fits', async ({ page }, testInfo) => {
+test('phone highlights show clay tiles when a soft-clay icon matches, else photo or line icon', async ({ page }, testInfo) => {
   phoneOnly(testInfo);
   await page.goto('/properties/dockside-dreams/?visual-test=1');
   const rows = page.locator('.g-highlights li');
   await expect(rows).toHaveCount(2);
-  await expect(rows.locator('.g-highlight-photo:visible')).toHaveCount(2);
+  await expect(rows.locator('.g-highlight-clay:visible')).toHaveCount(2);
+  await expect(rows.locator('.g-highlight-photo:visible')).toHaveCount(0);
   await expect(rows.locator('.ui-icon:visible')).toHaveCount(0);
   await page.goto('/properties/sarasota-luxe/?visual-test=1');
+  await expect(page.locator('.g-highlights li .g-highlight-clay:visible')).toHaveCount(2);
   await expect(page.locator('.g-highlight-photo')).toHaveCount(0);
-  await expect(page.locator('.g-highlights li .ui-icon:visible')).toHaveCount(2);
+  await expect(page.locator('.g-highlights li .ui-icon:visible')).toHaveCount(0);
+});
+
+test('Where you\'ll be shows a static general-area map with OpenStreetMap credit', async ({ page }) => {
+  await page.goto('/properties/coastal-stay/?visual-test=1');
+  const where = page.locator('#where');
+  await expect(where.getByRole('heading', { name: 'Where you’ll be' })).toBeVisible();
+  await expect(where.locator('.g-where-area')).toHaveText('Village Green, west Bradenton');
+  await expect(where.locator('.g-where-chip')).toHaveText('General area');
+  await expect(where.locator('.g-where-attr')).toContainText('OpenStreetMap');
+  await expect(where.locator('.g-where-map img')).toHaveAttribute('src', '/images/maps/coastal-stay.webp');
+  await expect(where.locator('.g-where-drive')).toHaveCount(0);
+  await page.goto('/properties/dockside-dreams/?visual-test=1');
+  await expect(page.locator('#where .g-where-area')).toHaveText('West Bradenton');
+  await expect(page.locator('#where .g-where-drive')).toContainText('Palma Sola Causeway');
 });
 
 test('the phone room row names each photo and opens the photo viewer', async ({ page }, testInfo) => {
@@ -29,12 +45,13 @@ test('the phone room row names each photo and opens the photo viewer', async ({ 
   await expect(page.locator('.g-photo-dialog[open]')).toHaveCount(1);
 });
 
-test('desktop keeps the icons and leaves out the room row', async ({ page }, testInfo) => {
+test('desktop keeps clay tiles and leaves out the room row', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name.includes('mobile'), 'desktop only');
   await page.goto('/properties/dockside-dreams/?visual-test=1');
   await expect(page.locator('.g-highlight-photo:visible')).toHaveCount(0);
   await expect(page.locator('.g-room-photos')).toBeHidden();
-  await expect(page.locator('.g-highlights li .ui-icon:visible')).toHaveCount(2);
+  await expect(page.locator('.g-highlights li .g-highlight-clay:visible')).toHaveCount(2);
+  await expect(page.locator('.g-highlights li .ui-icon:visible')).toHaveCount(0);
 });
 
 test('the phone page starts with the photo; its menu keeps the phone number and the owners link', async ({ page }, testInfo) => {
@@ -98,7 +115,7 @@ test('the phone bottom bar asks for dates over the home\'s rating, which also he
   phoneOnly(testInfo);
   await page.goto('/properties/dockside-dreams/?visual-test=1');
   const bar = page.locator('.g-mobile-booking .g-mobile-dates');
-  await expect(bar.locator('[data-mobile-trip]')).toHaveText('Add dates');
+  await expect(bar.locator('[data-mobile-trip]')).toHaveText('Add dates for prices');
   await expect(bar.locator('strong')).toHaveText(/^★ \d\.\d$/);
   // The rating is labelled as Airbnb (Sawyer, 2026-11-07): seen in the heading, and spoken in full.
   const heading = page.locator('#reviews h2');
@@ -117,17 +134,35 @@ test('phone review cards are open, split by a thin line, with no quote marks', a
   await expect(cards.first().locator('.g-more .ui-icon')).toHaveCount(0);
 });
 
-test('Things to know shows icon rows on a phone and plain notes on desktop', async ({ page }, testInfo) => {
+test('Things to know shows check-in, availability, and house-rules rows', async ({ page }, testInfo) => {
   const phone = testInfo.project.name.includes('mobile');
   await page.goto('/properties/dockside-dreams/?visual-test=1');
-  const note = page.locator('#before-booking .g-note').first();
-  await expect(note.locator('strong')).toHaveText('The dock is for access, not fishing.');
-  await expect(note.locator('.ui-icon')).toBeVisible({ visible: phone });
-  const question = page.locator('#before-booking details').first();
-  await expect(question.locator('.g-faq-chevron')).toBeVisible({ visible: phone });
-  await question.locator('summary').click();
-  await expect(question).toHaveAttribute('open', '');
-  await expect(question.locator('p').first()).toBeVisible();
+  const checkIn = page.locator('#before-booking .g-know-row').filter({ hasText: 'Check-in from' });
+  await expect(checkIn).toContainText('4 pm');
+  await expect(checkIn).toContainText('10 am');
+  await expect(checkIn.locator('.ui-icon')).toBeVisible();
+  const availability = page.locator('#before-booking [data-dates-open]');
+  await expect(availability).toContainText('Availability');
+  if (phone) {
+    await availability.click();
+    await expect(page.locator('.g-sheet-dates[open], dialog.g-sheet[open]')).toHaveCount(1);
+    await page.keyboard.press('Escape');
+  }
+  const rules = page.locator('#before-booking details').filter({ hasText: 'House rules' });
+  await expect(rules.locator('.g-faq-chevron')).toBeVisible();
+  await rules.locator('summary').click();
+  await expect(rules).toHaveAttribute('open', '');
+  await expect(rules).toContainText('The dock is for access, not fishing.');
+});
+
+test('the phone photo gallery hides the sticky booking bar', async ({ page }, testInfo) => {
+  phoneOnly(testInfo);
+  await page.goto('/properties/dockside-dreams/?visual-test=1');
+  await page.locator('[data-open-gallery]').click();
+  await expect(page.locator('.g-photo-dialog[open]')).toHaveCount(1);
+  await expect(page.locator('.g-mobile-booking')).toBeHidden();
+  await page.locator('[data-close-gallery]').click();
+  await expect(page.locator('.g-mobile-booking')).toBeVisible();
 });
 
 test.describe('with motion allowed', () => {

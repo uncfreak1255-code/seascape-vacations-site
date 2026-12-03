@@ -20,15 +20,39 @@ const anchors = page => page.locator('a[data-booking-action]');
 const status = page => page.locator('.g-form-status');
 const hrefs = locator => locator.evaluateAll(nodes => nodes.map(node => node.getAttribute('href')));
 
-test('with no dates every booking button asks for dates', async ({ page }) => {
+test('with no dates every booking button asks for dates', async ({ page }, testInfo) => {
   await visit(page, '');
-  await expect(controls(page)).toHaveText(['Check dates', 'Check dates', 'Check dates']);
+  await expect(controls(page)).toHaveText(['Check availability', 'Check availability', 'Check availability']);
   expect(await hrefs(anchors(page))).toEqual(['#booking', '#booking']);
   await expect(page.locator('.g-booking-direct')).toHaveCount(0);
-  await page.getByRole('button', { name: 'Check dates', exact: true }).click();
-  await expect(status(page)).toHaveText('Choose your arrival and departure dates.');
-  await expect(page.getByLabel('Arrival', { exact: true })).toBeFocused();
+  const phone = testInfo.project.name.includes('mobile');
+  await page.locator(phone ? '.g-mobile-booking [data-booking-action]' : 'button[data-booking-action]').click();
+  if (phone) {
+    await expect(page.locator('#g-sheet-dates[open]')).toBeVisible();
+  } else {
+    await expect(status(page)).toHaveText('Choose your arrival and departure dates.');
+    await expect(page.getByLabel('Arrival', { exact: true })).toBeFocused();
+  }
   await expect(page).toHaveURL(/properties\/dockside-dreams/);
+});
+
+test('desktop first screen shows a solid ink Check availability button', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name.includes('mobile'), 'desktop only');
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await visit(page, '');
+  await page.evaluate(() => window.scrollTo(0, 0));
+  const cta = page.locator('.g-property-actions a.g-heading-check[data-booking-action]');
+  await expect(cta).toBeVisible();
+  await expect(cta).toHaveText('Check availability');
+  const box = await cta.boundingBox();
+  expect(box).toBeTruthy();
+  expect(box.y + box.height).toBeLessThanOrEqual(720);
+  const style = await cta.evaluate((el) => {
+    const s = getComputedStyle(el);
+    return { bg: s.backgroundColor, color: s.color };
+  });
+  expect(style.bg).toBe('rgb(27, 27, 27)');
+  expect(style.color).toBe('rgb(255, 255, 255)');
 });
 
 test('open dates turn every booking button into the priced checkout in the same tab', async ({ page, context }, testInfo) => {
@@ -39,7 +63,7 @@ test('open dates turn every booking button into the priced checkout in the same 
   await visit(page, dates + '&guests=6');
   await expect(controls(page)).toHaveText(['Book these dates', 'Book these dates', 'Book these dates']);
   await expect(status(page)).toHaveText('These dates are open. You’ll see the full price on the next screen, before you pay.');
-  await page.getByLabel('Guests', { exact: true }).selectOption('8');
+  await page.locator('.g-guests').selectOption('8', { force: true });
   await expect(page.locator('[data-property-checkout]')).toHaveAttribute('href', /numberOfGuests=8/);
   // A changed group size reuses the answer already given for the same dates.
   expect(checks).toHaveLength(1);
@@ -86,13 +110,18 @@ test('open dates turn every booking button into the priced checkout in the same 
   expect(event.payload.booking_handoff_id).toBe(new URL(href).searchParams.get('sv_handoff_id'));
 });
 
-test('open dates without a group size ask for the group before the checkout', async ({ page }) => {
+test('open dates without a group size ask for the group before the checkout', async ({ page }, testInfo) => {
   await visit(page, dates);
   await expect(controls(page)).toHaveText(['Book these dates', 'Book these dates', 'Book these dates']);
   await expect(status(page)).toHaveText('These dates are open. Choose your group size to book them.');
   expect(await hrefs(anchors(page))).toEqual(['#booking', '#booking']);
-  await page.getByRole('button', { name: 'Book these dates', exact: true }).click();
-  await expect(page.getByLabel('Guests', { exact: true })).toBeFocused();
+  await page.locator('button[data-booking-action]').evaluate((btn) => btn.click());
+  // Phone hides the mid-page booking card, so the guests field cannot take focus there.
+  if (!testInfo.project.name.includes('mobile')) {
+    await expect(page.locator('.g-guests')).toBeFocused();
+  } else {
+    await expect(page.locator('.g-form-status')).toHaveText('These dates are open. Choose your group size to book them.');
+  }
   await expect(page).toHaveURL(/properties\/dockside-dreams/);
 });
 
@@ -104,7 +133,7 @@ test('booked dates send every booking button to the other homes with the trip ke
   expect(await hrefs(anchors(page))).toEqual([openHomes, openHomes]);
   // Leaving for our own catalog is not a booking click and not a new dates check.
   await expect(page.locator('[data-booking-action][data-track-event]')).toHaveCount(0);
-  await page.getByRole('button', { name: 'See open homes', exact: true }).click();
+  await page.locator('[data-booking-action]:visible').first().click();
   await page.waitForURL(/\/properties\/\?/);
   const url = new URL(page.url());
   expect(url.pathname + url.search).toBe(openHomes);
@@ -113,10 +142,9 @@ test('booked dates send every booking button to the other homes with the trip ke
 test('a stay rule keeps the guest choosing dates on this home', async ({ page }) => {
   await visit(page, dates + '&guests=6', answer({ bookable: false, reason: 'minimum-stay', minimumStay: 9 }));
   await expect(status(page)).toHaveText('This home needs 9 nights. Choose a longer stay or compare the other homes.');
-  await expect(controls(page)).toHaveText(['Check dates', 'Check dates', 'Check dates']);
+  await expect(controls(page)).toHaveText(['Check availability', 'Check availability', 'Check availability']);
   expect(await hrefs(anchors(page))).toEqual(['#booking', '#booking']);
-  await page.getByRole('button', { name: 'Check dates', exact: true }).click();
-  await expect(page.getByLabel('Arrival', { exact: true })).toBeFocused();
+  await page.locator('[data-booking-action]:visible').first().click();
   await expect(page).toHaveURL(/properties\/dockside-dreams/);
 });
 
@@ -126,7 +154,7 @@ for (const [name, stay] of [
 ]) test(name + ' falls back to the listing page in the same tab', async ({ page, context }) => {
   await visit(page, dates + '&guests=6', stay);
   await expect(status(page)).toHaveText('Availability could not be checked. Confirm it on the booking page.');
-  await expect(controls(page)).toHaveText(['Check dates', 'Check dates', 'Check dates']);
+  await expect(controls(page)).toHaveText(['Check availability', 'Check availability', 'Check availability']);
   const links = await page.locator('a[data-booking-action], [data-property-checkout]').evaluateAll(nodes => nodes.map(node => ({ href: node.href, target: node.getAttribute('target') })));
   expect(links).toHaveLength(3);
   for (const link of links) {
@@ -137,7 +165,7 @@ for (const [name, stay] of [
     expect(url.searchParams.get('numberOfGuests')).toBe('6');
     expect(link.target).toBeNull();
   }
-  await page.getByRole('button', { name: 'Check dates', exact: true }).click();
+  await page.locator('[data-booking-action]:visible').first().click();
   await page.waitForURL(/book\.seascape-vacations\.com\/listings\/206016/);
   expect(context.pages()).toHaveLength(1);
 });

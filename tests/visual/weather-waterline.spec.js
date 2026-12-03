@@ -21,7 +21,14 @@ test('weather keeps the correct Dockside trip and booking destination',async({pa
  await page.waitForURL(/properties\/dockside-dreams/);expect(page.url()).toContain('arrive=2026-11-30');expect(page.url()).toContain('depart=2026-12-05');expect(page.url()).toContain('guests=4');
  const booking=page.locator('[data-property-checkout]');
  await expect(booking).toHaveAttribute('href',/book\.seascape-vacations\.com\/checkout\/206016/);
- await page.route('https://book.seascape-vacations.com/**',r=>r.fulfill({contentType:'text/html',body:'<h1>Intercepted checkout</h1>'}));await page.getByRole('button',{name:'Book these dates',exact:true}).click();await page.waitForURL(/book\.seascape-vacations\.com\/checkout\/206016/);const target=new URL(page.url());expect(target.searchParams.get('start')).toBe('2026-11-30');expect(target.searchParams.get('end')).toBe('2026-12-05');expect(target.searchParams.get('numberOfGuests')).toBe('4');
+ await page.route('https://book.seascape-vacations.com/**',r=>r.fulfill({contentType:'text/html',body:'<h1>Intercepted checkout</h1>'}));
+ // Phone hides the mid-page booking card; the sticky bar owns the checkout press there.
+ if(page.viewportSize().width<=700){
+  const sticky=page.locator('.g-mobile-booking [data-booking-action]');
+  await expect(sticky).toHaveAttribute('href',/book\.seascape-vacations\.com\/checkout\/206016/);
+  await sticky.click();
+ }else{await page.getByRole('button',{name:'Book these dates',exact:true}).click();}
+ await page.waitForURL(/book\.seascape-vacations\.com\/checkout\/206016/);const target=new URL(page.url());expect(target.searchParams.get('start')).toBe('2026-11-30');expect(target.searchParams.get('end')).toBe('2026-12-05');expect(target.searchParams.get('numberOfGuests')).toBe('4');
 });
 test('weather B retains every monthly value without JavaScript',async({browser})=>{
  const context=await browser.newContext({javaScriptEnabled:false,viewport:test.info().project.use.viewport});try{const p=await context.newPage();await p.goto(test.info().project.use.baseURL+route);await expect(p.locator('.plot-months li')).toHaveCount(24);await expect(p.locator('.weather-table tbody tr')).toHaveCount(12);await expect(p.locator('.guide-stay-here__btn')).toHaveAttribute('href','/properties/dockside-dreams/#check-availability');}finally{await context.close()}

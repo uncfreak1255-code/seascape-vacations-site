@@ -143,7 +143,7 @@ system:
 # Seascape design direction (v4)
 
 ## The rule in one line
-**Airbnb is the default for every component on every page** (search pill, chips, cards, listing layout, booking card, forms, nav, reviews, map, sticky bars), including owner and guide pages. Seascape adds only its tokens: white canvas, Inter for UI and headings (semibold, tight tracking, one color, no italics), and ink `#1B1B1B` as the single action color (Air palette, Sawyer 2026-12-02: white base, `#F5F5F5` panels, blue `#1F6AE0` for links, blue `#2B7FFF` for stars, icons and focus only). Instrument Serif remains only on the wordmark. **The booklet gallery is the single sanctioned exception, on desktop property pages only.** Phone property pages and the phone homepage copy the Airbnb app (Sawyer 2026-12-02; see "Phone property pages" below). Component specs: [v4 components](docs/design/v4-components.md).
+**Airbnb is the default for every component on every page** (search pill, chips, cards, listing layout, booking card, forms, nav, reviews, map, sticky bars), including owner and guide pages. Seascape adds only its tokens: white canvas, Inter for UI and headings (semibold, tight tracking, one color, no italics), and ink `#1B1B1B` as the single action color (Air palette, Sawyer 2026-12-02: white base, `#F5F5F5` panels, blue `#1F6AE0` for links, blue `#2B7FFF` for stars, icons and focus only). Instrument Serif remains only on the wordmark. **Desktop property pages use the Airbnb photo mosaic + sticky booking card** (Sawyer, 2026-12-03); the page-turn booklet is retired as the default hero. Phone property pages and the phone homepage copy the Airbnb app (Sawyer 2026-12-02; see "Phone property pages" below). Component specs: [v4 components](docs/design/v4-components.md).
 
 ### Shipped references for guide design
 
@@ -157,16 +157,16 @@ For phone property pages and the phone home page, "copy Airbnb" is the spec: his
 
 ## What changed from v3 (Sawyer, 2026-11-27 9:51 and 9:54 AM ET)
 - Desktop homepage: v3 layout with Inter 600 display headings. “Flip through homes” becomes a manual hero scene control (prev/next, “1 of 8”, 250ms crossfade). The homes grid stays visible.
-- Desktop property page: keep the booklet. Everything around it follows the Airbnb listing pattern.
+- Desktop property page: Airbnb listing pattern — compact title, 5-photo mosaic, sticky white booking card (Sawyer, 2026-12-03). The booklet is no longer the default hero.
 - Phone homepage: first built as live layout with tokens only (#1104; email signup right after the home cards). Since #1146 it follows the Airbnb app look; current code and `docs/design/v4-components.md` are the spec, not this line.
-- Phone property page: Airbnb listing pattern with a sticky “Check dates” bar.
+- Phone property page: Airbnb listing pattern with a sticky “Add dates for prices / Check availability” bar (ink pill, not pink).
 - Fonts and accent: Inter headings and body (ALL-SANS, Sawyer 2026-11-28 6:57 AM ET), `#1B1B1B` accent (Air palette, 2026-12-02; replaces teal `#173D42`). Instrument Serif stays on the wordmark only.
 
 ## This PR (shell + desktop homepage) — historical, 2026-11 (the phone home layout lines here were superseded by #1146)
 PR 1 shipped the law, CSS custom properties, Inter, and the lint palette. This PR restyles the shared header and footer, and the desktop homepage (manual inset hero, search pill, chips, 4-across cards, owner split). Phone homepage keeps its live layout. Property, owner and guide page layouts stay for later PRs. Visual baselines will change; refresh them on a `codex/*` or `claude/*` branch (Mac-only workflow).
 
 ## Diagnosis
-v3 (and Waterline) had title-slide sections, too many colors, skeuomorphic gimmicks (the booklet is now an intentional exception), extreme type contrast with Poppins, the legacy guide template, and inconsistent radii and spacing.
+v3 (and Waterline) had title-slide sections, too many colors, skeuomorphic gimmicks (the booklet was briefly an intentional exception, retired as the default on 2026-12-03), extreme type contrast with Poppins, the legacy guide template, and inconsistent radii and spacing.
 
 ## Keep
 The wordmark, the real-photography-only rule, the named pictured home, the F1–F6 floors, the trust and usability rules, no fee %, ranges or minimums, the Hostaway handoff, and the phone home list.
@@ -226,6 +226,6 @@ Do not build with citron, clay, gold, cream canvas, tinted section bands, tilted
 2. Shell (this PR).
 3. Phone home token pass (historical; layout since changed by #1146; live list; ink selected chips; no cream).
 4. Desktop homepage (this PR).
-5. Property pages: desktop booklet restyle and phone listing pattern.
+5. Property pages: desktop mosaic + sticky booking card and phone listing pattern.
 6. Owner pages and forms.
 7. Guides, one at a time.
