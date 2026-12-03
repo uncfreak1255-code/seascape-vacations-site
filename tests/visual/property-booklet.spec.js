@@ -7,7 +7,9 @@ for(const home of homes)test(`${home.slug}: desktop booklet preserves mobile gal
  await page.goto(`/properties/${home.slug}/`);
  await expect(page.locator('.g-gallery')).toBeVisible();
  await expect(page.locator('.inpage-book')).toHaveCount(0);
- expect(requests.some(u=>u.includes('/property-booklet.js')||u.includes('/property-booklet.css')||u.includes('-160.webp'))).toBe(false);
+ // The phone highlight tiles use the small -160 file too (look C, 2026-12-02); any other -160 request is a booklet thumbnail.
+ const highlightTiles=await page.locator('.g-highlight-photo').evaluateAll(imgs=>imgs.map(i=>i.currentSrc||i.src));
+ expect(requests.some(u=>u.includes('/property-booklet.js')||u.includes('/property-booklet.css')||(u.includes('-160.webp')&&!highlightTiles.includes(u)))).toBe(false);
  await expect(page.locator('.g-gallery-photo')).toHaveCount(home.photography.photos.length);
  await page.setViewportSize({width:1440,height:1100});
  const book=page.locator('.inpage-book');await expect(book).toBeVisible();

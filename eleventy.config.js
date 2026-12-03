@@ -267,6 +267,11 @@ module.exports = function(eleventyConfig) {
   // Simple title filter - just appends site name if not already there
   eleventyConfig.addFilter("propertySchemaAmenities", require("./scripts/regenerate-property-surfaces").renderSchemaAmenityLabels);
   eleventyConfig.addFilter("propertyAmenityItems", require("./scripts/property-amenity-items").propertyAmenityItems);
+  eleventyConfig.addFilter("highlightIcon", require("./scripts/property-amenity-items").highlightIcon);
+  eleventyConfig.addFilter("roomParts", require("./scripts/property-amenity-items").roomParts);
+  eleventyConfig.addFilter("noteParts", require("./scripts/property-amenity-items").noteParts);
+  eleventyConfig.addFilter("highlightPhotos", require("./scripts/property-amenity-items").highlightPhotos);
+  eleventyConfig.addFilter("roomPhotos", require("./scripts/property-amenity-items").roomPhotos);
   eleventyConfig.addFilter("guestFirstName", require("./scripts/guest-name").guestFirstName);
   eleventyConfig.addFilter("numberWord", require("./scripts/enforcement/home-count-word").numberWord);
   eleventyConfig.addFilter("homeOperator", require("./scripts/enforcement/home-count-word").homeOperator);

@@ -235,12 +235,14 @@ for (const routeConfig of floorRoutes) {
     await gotoMarketingRoute(page, routeConfig);
     const before = await page.evaluate(collectSmallTargets, WHOLE_PAGE_CLASSES);
 
-    // The mobile nav lives behind .g-menu-button; its links are [hidden]
-    // (and therefore skipped above) until opened, so check it explicitly.
+    // The mobile nav lives behind .g-menu-button (on a home's page, the round
+    // menu button on the photo); its links are [hidden] (and therefore skipped
+    // above) until opened, so check it explicitly.
+    const menuButton = page.locator(".g-menu-button:visible, [data-menu-open]:visible").first();
     const menuButtonCount = await page.locator(".g-menu-button").count();
     let afterMenuOpen = [];
     if (menuButtonCount > 0) {
-      await page.locator(".g-menu-button").first().click();
+      await menuButton.click();
       await page.waitForFunction(() => {
         const menu = document.getElementById("guest-menu");
         return Boolean(menu) && !menu.hidden;

@@ -42,7 +42,7 @@
   {% include "partials/analytics-ga4.njk" %}
   <script defer src="/assets/js/guest.js?v=waterline-v5"></script>
   {% if guestHome %}<script defer src="/assets/js/home-scenes.js"></script>{% endif %}
-  {% if pageScript %}<script defer src="{{ pageScript }}"></script>{% elif propertySlug %}<script defer src="/assets/js/property-gallery.js"></script>{% endif %}{% if propertySlug %}<script defer src="/assets/js/property-photo-tap.js"></script><script defer src="/assets/js/property-sheets.js"></script>{% endif %}
+  {% if pageScript %}<script defer src="{{ pageScript }}"></script>{% elif propertySlug %}<script defer src="/assets/js/property-gallery.js"></script>{% endif %}{% if propertySlug %}<script defer src="/assets/js/property-photo-tap.js"></script><script defer src="/assets/js/property-topbar.js"></script><script defer src="/assets/js/property-sheets.js"></script>{% endif %}
   {% if propertySlug %}<script type="module">
     const desktop = matchMedia('(min-width:900px)');
     let requested = false;

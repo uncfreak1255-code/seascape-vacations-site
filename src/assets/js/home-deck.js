@@ -101,6 +101,19 @@
     }
   });
   reduce.addEventListener('change', function () { draw(true); });
+  // Phones: the tapped card's first photo takes the home's transition name (guest.css, home-deck.css), so it
+  // grows into the home page photo. Only while that photo shows, and only when nothing else carries the name.
+  stage.addEventListener('click', function (event) {
+    var link = event.target.closest('.g-postcard a[href^="/properties/"]');
+    var strip = link && link.querySelector('.ts-strip');
+    var photo = strip && strip.querySelector('img[data-property-photo]');
+    if (!photo || !phone.matches || strip.scrollLeft > 8) return;
+    var slug = photo.getAttribute('data-property-photo');
+    var taken = Array.from(document.querySelectorAll('[data-transition-home="' + slug + '"]')).some(function (other) {
+      return other !== photo && other.getClientRects().length > 0;
+    });
+    if (!taken) photo.setAttribute('data-transition-home', slug);
+  }, true);
   root.classList.add('hd-ready');
   draw(true);
 })();

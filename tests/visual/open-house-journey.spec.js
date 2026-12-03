@@ -1,6 +1,7 @@
 const { test, expect } = require('@playwright/test');
 const AxeBuilder = require('@axe-core/playwright').default;
 const properties = require('../../src/_data/properties-fallback.json');
+const { roomParts } = require('../../scripts/property-amenity-items');
 const { axeBlocking, openTripSheet, registerStableNetwork, prepareFullPageScreenshot } = require('./test-helpers');
 const itinerary = 'arrive=2026-11-07&depart=2026-11-14&guests=8';
 const availabilityStatus = 'Choose your dates and group size. You’ll see the full price before you pay.';
@@ -37,7 +38,7 @@ for (const p of properties) test(p.name+': identity, sleeping, reviews, real pho
   await page.route('https://book.seascape-vacations.com/**', route=>route.fulfill(simulatedCheckout));
   await page.evaluate(() => { window.seascapeTrackEvent = (name, payload) => window.__recordOutbound({name, payload}); });
   await expect(page.locator('main h1')).toHaveText(p.name);
-  await expect(page.locator('.g-sleeping-list li')).toHaveText(p.guestFacts.sleeping.map((text,i)=>'0'+(i+1)+text));
+  await expect(page.locator('.g-sleeping-list li')).toHaveText(p.guestFacts.sleeping.map(text=>{const room=roomParts(text);return room.name+room.beds;}));
   const schema=await page.locator('script[type="application/ld+json"]').evaluateAll(nodes=>nodes.flatMap(n=>JSON.parse(n.textContent)));
   const rental=schema.find(n=>n['@type']==='VacationRental');
   if (p.slug === 'relaxing-oasis') {

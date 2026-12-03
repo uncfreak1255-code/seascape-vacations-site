@@ -1,36 +1,36 @@
 {
   "routes": {
     "/": {
-      "script": 93620,
-      "stylesheet": 104968
+      "script": 94499,
+      "stylesheet": 105767
     },
     "/properties/": {
-      "script": 108332,
-      "stylesheet": 88693
+      "script": 108334,
+      "stylesheet": 88615
     },
     "/property-management/": {
-      "script": 95475,
-      "stylesheet": 67320
+      "script": 95492,
+      "stylesheet": 67202
     },
     "/property-management/vacation-rental-licensing-florida/": {
-      "script": 65307,
-      "stylesheet": 79267
+      "script": 65325,
+      "stylesheet": 79141
     },
     "/property-management/vacation-rental-management-fees-florida/": {
-      "script": 65307,
-      "stylesheet": 79267
+      "script": 65325,
+      "stylesheet": 79141
     },
     "/property-management/vrbo-management-services-florida/": {
-      "script": 65307,
-      "stylesheet": 79267
+      "script": 65325,
+      "stylesheet": 79141
     },
     "/stays/anna-maria-island-beachfront-rentals/": {
-      "script": 58629,
-      "stylesheet": 56849
+      "script": 58648,
+      "stylesheet": 56844
     },
     "/stays/anna-maria-island-vacation-rentals/": {
-      "script": 58629,
-      "stylesheet": 56849
+      "script": 58648,
+      "stylesheet": 56844
     }
   },
   "raises": [
@@ -2057,6 +2057,78 @@
       "to": 88693,
       "reason": "#1104 phone homepage signup moved after the home cards plus its placement tag in shared trip-sheet.js/css (+48 to +444 bytes)",
       "date": "2026-11-29"
+    },
+    {
+      "route": "/",
+      "metric": "script",
+      "from": 93620,
+      "to": 94499,
+      "reason": "Phone home page Airbnb app look (PR #1148, Sawyer 2026-12-02): home-deck.js names the tapped card photo for the card-to-page transition, home-deck.css adds phone card press and three transition names, guest-menu.js adds card press (+18 bytes elsewhere)",
+      "date": "2026-12-03"
+    },
+    {
+      "route": "/",
+      "metric": "stylesheet",
+      "from": 104968,
+      "to": 105767,
+      "reason": "Phone home page Airbnb app look (PR #1148, Sawyer 2026-12-02): home-deck.js names the tapped card photo for the card-to-page transition, home-deck.css adds phone card press and three transition names, guest-menu.js adds card press (+18 bytes elsewhere)",
+      "date": "2026-12-03"
+    },
+    {
+      "route": "/properties/",
+      "metric": "script",
+      "from": 108332,
+      "to": 108334,
+      "reason": "Phone home page Airbnb app look (PR #1148, Sawyer 2026-12-02): home-deck.js names the tapped card photo for the card-to-page transition, home-deck.css adds phone card press and three transition names, guest-menu.js adds card press (+18 bytes elsewhere)",
+      "date": "2026-12-03"
+    },
+    {
+      "route": "/property-management/",
+      "metric": "script",
+      "from": 95475,
+      "to": 95492,
+      "reason": "Phone home page Airbnb app look (PR #1148, Sawyer 2026-12-02): home-deck.js names the tapped card photo for the card-to-page transition, home-deck.css adds phone card press and three transition names, guest-menu.js adds card press (+18 bytes elsewhere)",
+      "date": "2026-12-03"
+    },
+    {
+      "route": "/property-management/vacation-rental-management-fees-florida/",
+      "metric": "script",
+      "from": 65307,
+      "to": 65325,
+      "reason": "Phone home page Airbnb app look (PR #1148, Sawyer 2026-12-02): home-deck.js names the tapped card photo for the card-to-page transition, home-deck.css adds phone card press and three transition names, guest-menu.js adds card press (+18 bytes elsewhere)",
+      "date": "2026-12-03"
+    },
+    {
+      "route": "/property-management/vacation-rental-licensing-florida/",
+      "metric": "script",
+      "from": 65307,
+      "to": 65325,
+      "reason": "Phone home page Airbnb app look (PR #1148, Sawyer 2026-12-02): home-deck.js names the tapped card photo for the card-to-page transition, home-deck.css adds phone card press and three transition names, guest-menu.js adds card press (+18 bytes elsewhere)",
+      "date": "2026-12-03"
+    },
+    {
+      "route": "/property-management/vrbo-management-services-florida/",
+      "metric": "script",
+      "from": 65307,
+      "to": 65325,
+      "reason": "Phone home page Airbnb app look (PR #1148, Sawyer 2026-12-02): home-deck.js names the tapped card photo for the card-to-page transition, home-deck.css adds phone card press and three transition names, guest-menu.js adds card press (+18 bytes elsewhere)",
+      "date": "2026-12-03"
+    },
+    {
+      "route": "/stays/anna-maria-island-vacation-rentals/",
+      "metric": "script",
+      "from": 58629,
+      "to": 58648,
+      "reason": "Phone home page Airbnb app look (PR #1148, Sawyer 2026-12-02): home-deck.js names the tapped card photo for the card-to-page transition, home-deck.css adds phone card press and three transition names, guest-menu.js adds card press (+18 bytes elsewhere)",
+      "date": "2026-12-03"
+    },
+    {
+      "route": "/stays/anna-maria-island-beachfront-rentals/",
+      "metric": "script",
+      "from": 58629,
+      "to": 58648,
+      "reason": "Phone home page Airbnb app look (PR #1148, Sawyer 2026-12-02): home-deck.js names the tapped card photo for the card-to-page transition, home-deck.css adds phone card press and three transition names, guest-menu.js adds card press (+18 bytes elsewhere)",
+      "date": "2026-12-03"
     }
   ]
 }

@@ -21,6 +21,8 @@ test('the amenity sheet lists every amenity and closes with Escape', async ({ pa
 });
 
 test('the dates calendar fills the booking fields and the bottom bar', async ({ page }) => {
+  // Empty date boxes read "Add date" instead of a blank box or mm/dd/yyyy.
+  await expect(page.locator('.g-booking .g-dates-hit')).toHaveText(['Add date', 'Add date']);
   await page.locator('.g-mobile-booking [data-booking-action]').click();
   const sheet = page.locator('#g-sheet-dates');
   await expect(sheet).toBeVisible();
@@ -32,12 +34,16 @@ test('the dates calendar fills the booking fields and the bottom bar', async ({ 
   await expect(sheet.locator('.g-sheet-save')).toBeDisabled();
   await days.nth(14).click();
   await expect(sheet.locator('.g-sheet-title')).toHaveText('4 nights');
+  await expect(sheet.locator('.g-sheet-trip strong')).toHaveText('4 nights');
+  await expect(sheet.locator('.g-sheet-head .g-sheet-clear')).toBeEnabled();
   const picked = await sheet.locator('.g-cal-day[aria-pressed="true"]').evaluateAll(nodes => nodes.map(node => node.dataset.date));
   await sheet.locator('.g-sheet-save').click();
   await expect(page.locator('dialog[open]')).toHaveCount(0);
   await expect(page.locator('.g-arrive')).toHaveValue(picked[0]);
   await expect(page.locator('.g-depart')).toHaveValue(picked[1]);
   await expect(page.locator('.g-mobile-booking [data-mobile-trip]')).toContainText('–');
+  await expect(page.locator('.g-booking .g-dates-hit').first()).toHaveText(/^[A-Z][a-z]{2}, [A-Z][a-z]{2} \d{1,2}$/);
+  await expect(page.locator('.g-booking .g-dates-hit').first()).toHaveClass(/is-set/);
 });
 
 test('the calendar has one tab stop, arrow keys move between days, and a tap beside the title keeps it open', async ({ page }) => {
@@ -88,6 +94,7 @@ test('the calendar greys out booked nights, no-check-in days and stays under the
   await expect(sheet.locator('.g-sheet-title')).toHaveText('Select check-in date');
   await day(10).click();
   await expect(sheet.locator('.g-sheet-sub')).toContainText('4-night minimum.');
+  await expect(day(10)).toHaveAttribute('data-tag', '4-night minimum');
   for (const n of [11, 12, 13]) await expect(day(n)).toBeDisabled();
   await expect(day(11)).toHaveAttribute('aria-label', /, under the minimum stay$/);
   await expect(day(14)).toBeEnabled();
@@ -98,6 +105,7 @@ test('the calendar greys out booked nights, no-check-in days and stays under the
   await expect(day(30)).toBeDisabled();
   await day(20).click();
   await expect(sheet.locator('.g-sheet-title')).toHaveText('10 nights');
+  await expect(day(10)).not.toHaveAttribute('data-tag', /./);
 });
 
 test('without the home calendar every future night stays open, up to 60 nights', async ({ page }) => {
