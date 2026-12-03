@@ -25,6 +25,9 @@ const targets = [
   { path: "/properties/river-house/", status: 200 },
   { path: "/properties/sarasota-luxe/", status: 200 },
   { path: "/properties/dockside-dreams/", status: 200 },
+  { path: "/properties/bradenton-pool-home/", status: 200 },
+  { path: "/properties/blue-house/", status: 200 },
+  { path: "/properties/coastal-stay/", status: 200 },
   { path: "/properties/relaxing-oasis/", status: 200 },
   { path: "/property-management/", status: 200 },
   { path: "/guides/", status: 200 },
@@ -92,9 +95,26 @@ function validateTargetResponse(target, response) {
       "Approved long-stay flat rates still apply"
     ]);
   }
+  if ([
+    "/properties/the-oasis/",
+    "/properties/river-house/",
+    "/properties/dockside-dreams/",
+    "/properties/sarasota-luxe/",
+    "/properties/bradenton-pool-home/",
+    "/properties/blue-house/",
+    "/properties/coastal-stay/",
+    "/properties/relaxing-oasis/"
+  ].includes(target.path)) {
+    requireExcludes(target.path, response.body, [
+      "One dog under 30 lb may stay",
+      "Ask us to confirm pet approval",
+      "Dog approval, boat size",
+      "Bringing a dog",
+      'value="pet approval"'
+    ]);
+  }
   if (["/properties/the-oasis/", "/properties/river-house/", "/properties/dockside-dreams/", "/properties/sarasota-luxe/"].includes(target.path)) {
     requireIncludes(target.path, response.body, ["Pets are not permitted at this home.", "Service animals are welcome without a pet fee"]);
-    requireExcludes(target.path, response.body, ["One dog under 30 lb may stay", "Ask us to confirm pet approval", "Dog approval, boat size", 'value="pet approval"']);
   }
   validateIncludedPoolHeat(target.path, response.body, requireIncludes, requireExcludes);
   validateAmiAreaGuideSmoke(target.path, response.body, requireIncludes, requireExcludes);
