@@ -5,11 +5,13 @@ name: Update Visual Baselines
 # for hosted runs), then commits them back to the target branch. Use this to
 # re-baseline after an INTENTIONAL design change.
 #
-# Any agent or person with write access may start it. Nothing is committed until
-# the owner approves the `visual-baselines` environment (Settings -> Environments,
-# required reviewer: the owner). The review job lists every changed picture and
-# uploads before/after copies so the owner can look first. The commit job runs no
-# branch code and only accepts .png files under tests/visual/__screenshots__/.
+# Any agent or person with write access may start it. It commits without a manual
+# approval (Sawyer, 2026-12-03): he reviews every design change on his phone
+# before the PR merges. The review job lists every changed picture and uploads
+# before/after copies. Dispatch it from main; the commit job skips on any other
+# ref. It runs no branch code and only accepts .png files under
+# tests/visual/__screenshots__/. Dispatch needs write access; that, not this file,
+# is the real boundary, because a run uses the workflow file from its own ref.
 #
 # Never runs on push or pull_request — it only fires when dispatched.
 
@@ -97,7 +99,7 @@ jobs:
 
   review-baselines:
     # Builds the owner's review pictures from the SAME artifact the commit job
-    # will use, in a job that runs no branch code. Read-only, no environment.
+    # will use, in a job that runs no branch code. Read-only.
     needs: generate-baselines
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -154,7 +156,7 @@ jobs:
           {
             echo "## Baseline review: $COUNT changed picture(s)"
             echo
-            echo 'Open the `baseline-review` artifact: `before/` is the committed picture, `after/` is the new one. Approve the `visual-baselines` environment only if the new pictures show the intended design.'
+            echo 'Open the `baseline-review` artifact: `before/` is the committed picture, `after/` is the new one. Check that the new pictures show the intended design before the PR merges.'
             echo
             sed 's/^/    /' "$RUNNER_TEMP/changed.txt"
           } >> "$GITHUB_STEP_SUMMARY"
@@ -169,10 +171,9 @@ jobs:
 
   commit-baselines:
     needs: [generate-baselines, review-baselines]
-    # The owner approves here, once per run, after looking at baseline-review.
-    # Create the environment first: Settings -> Environments -> visual-baselines ->
-    # Required reviewers -> the owner. Without a reviewer this gate does not hold.
-    environment: visual-baselines
+    # Commits only when dispatched from main. An unedited copy run from another
+    # ref skips this job; check that it ran before reporting a commit.
+    if: ${{ github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
