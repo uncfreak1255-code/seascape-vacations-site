@@ -73,7 +73,13 @@ test("guest searches, chooses the matching home, and reaches only the intercepte
   await expect(screen.getByLabel("Guests")).toHaveValue("14");
   await expect(browser.locator(".g-form-status")).toContainText(/dates are open/i);
 
-  await screen.getByRole("button", /book these dates/i).tap();
+  // Phone hides the mid-page booking card; the sticky bar owns the checkout CTA there.
+  const phone = await browser.evaluate(() => window.innerWidth <= 700);
+  if (phone) {
+    await browser.locator(".g-mobile-booking [data-booking-action]").tap();
+  } else {
+    await screen.getByRole("button", /book these dates/i).tap();
+  }
   await expect(screen.getByRole("heading", "Simulated secure checkout")).toBeVisible();
   expect(network.checkoutRequests).toHaveLength(1);
   expect(network.blockedExternalRequests).toEqual([]);
@@ -90,7 +96,8 @@ test("all property CTAs retain their home in suppressed analytics events", async
         link.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, ctrlKey: true })));
       return JSON.parse(JSON.stringify(layer.filter(entry => /^property_/.test(entry.event))));
     });
-    expect(events.filter(event => event.payload.placement !== "property_reviews")).toHaveLength(5);
+    // Heading + cancellation + source note + booking panel + gallery + mobile sticky (reviews filtered).
+    expect(events.filter(event => event.payload.placement !== "property_reviews")).toHaveLength(6);
     expect(new Set(events.map(event => event.payload.placement)).size).toBe(events.length);
     for (const event of events) {
       expect(event.suppressed).toBe(true);
@@ -114,6 +121,11 @@ test("invalid dates and an unavailable calendar keep guests on the property unti
   await expect(browser.locator("[data-property-checkout]")).toHaveAttribute("href", /listings\/206016/);
   expect(network.availabilityCalls).toEqual([]);
 
+  // Phone hides the mid-page booking card; reveal it for this form-driven availability check.
+  await browser.evaluate(() => {
+    const booking = document.querySelector(".g-booking") as HTMLElement | null;
+    if (booking) booking.style.setProperty("display", "block", "important");
+  });
   await screen.getByLabel("Arrival").fill("2026-11-08");
   await screen.getByLabel("Departure").fill("2026-11-15");
   await expect(browser.locator(".g-form-status")).toHaveText(/availability could not be checked/i);
@@ -155,6 +167,10 @@ test("a guide detour through a stay collection preserves the trip and campaign i
 
 test("oversized groups cannot reach a property checkout and correcting the group restores the listing link", async ({ app, browser, screen }) => {
   await app.open("/properties/dockside-dreams/?guests=17");
+  await browser.evaluate(() => {
+    const booking = document.querySelector(".g-booking") as HTMLElement | null;
+    if (booking) booking.style.setProperty("display", "block", "important");
+  });
   await expect(screen.getByLabel("Guests")).toHaveValue("17");
   await expect(browser.locator(".g-form-status")).toContainText(/up to 12 guests/i);
   await expect(browser.locator("[data-property-checkout]")).not.toHaveAttribute("href", /./);
