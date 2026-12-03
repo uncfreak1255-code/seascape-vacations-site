@@ -17,3 +17,5 @@ Sawyer approved the v4 token pass on 27 November 2026: white canvas, Inter body,
 
 ## v4 Air palette (2026-12-02)
 Sawyer picked the Air palette on 2 December 2026 and called cream, dark navy and dark teal-green the reason designs looked poor. The accent `#173D42`, cream `#F6F3EB` and tinted `#F0F3EE` are retired everywhere, and design-lint rejects them in new code. Tokens: white base, `#F5F5F5` flat panels, ink `#1B1B1B` text and primary button, muted `#5F6368`, divider `#E4E4E4`, control border `#8A9396` (3.14:1 on white), link `#1F6AE0` (5.0:1), blue `#2B7FFF` for stars, icons and focus only (3.76:1, never text). Inputs and buttons use 8px corners. Inter stays. Guide stylesheets that still carry cream or teal keep their baseline entries and move with the guide conversion.
+
+Note (2026-12-03): the 27-28 November paragraph above is history. `#173D42` is retired and the lint rejects it. Phone property and home pages follow the Airbnb app look (`DESIGN.md` -> Phone property pages). Stay-weekly, stay-story and some guide styles still use teal until their migration PR.

@@ -123,10 +123,10 @@ system:
       glide: "cubic-bezier(.2,.7,.2,1)"
       v4: "cubic-bezier(.2,0,0,1)"
   breakpoints:
-    phone: "600px"
+    phone: "600px"   # legacy value in docs; code switches phone layouts at 700px (narrow)
     phone-live: "430px"
     tablet: "1024px"
-    desktop: "1025px"
+    desktop: "1025px"   # in code, the booklet and other desktop-only layouts start at 900px (mid)
     narrow: "700px"
     mid: "900px"
     wide: "1050px"
@@ -143,7 +143,7 @@ system:
 # Seascape design direction (v4)
 
 ## The rule in one line
-**Airbnb is the default for every component on every page** (search pill, chips, cards, listing layout, booking card, forms, nav, reviews, map, sticky bars), including owner and guide pages. Seascape adds only its tokens: white canvas, Inter for UI and headings (semibold, tight tracking, one color, no italics), and ink `#1B1B1B` as the single action color (Air palette, Sawyer 2026-12-02: white base, `#F5F5F5` panels, blue `#1F6AE0` for links, blue `#2B7FFF` for stars, icons and focus only). Instrument Serif remains only on the wordmark. **The booklet gallery is the single sanctioned exception, on desktop property pages only.** The phone homepage keeps its live layout because it already follows the Airbnb pattern. Component specs: [v4 components](docs/design/v4-components.md).
+**Airbnb is the default for every component on every page** (search pill, chips, cards, listing layout, booking card, forms, nav, reviews, map, sticky bars), including owner and guide pages. Seascape adds only its tokens: white canvas, Inter for UI and headings (semibold, tight tracking, one color, no italics), and ink `#1B1B1B` as the single action color (Air palette, Sawyer 2026-12-02: white base, `#F5F5F5` panels, blue `#1F6AE0` for links, blue `#2B7FFF` for stars, icons and focus only). Instrument Serif remains only on the wordmark. **The booklet gallery is the single sanctioned exception, on desktop property pages only.** Phone property pages and the phone homepage copy the Airbnb app (Sawyer 2026-12-02; see "Phone property pages" below). Component specs: [v4 components](docs/design/v4-components.md).
 
 ### Shipped references for guide design
 
@@ -152,14 +152,17 @@ When designing or redesigning a guide, inspect both shipped pages at phone width
 - For a guide that helps readers **choose by need**, start with the [Anna Maria Island area guide](https://seascape-vacations.com/guides/anna-maria-island-area-guide/) ([source styles](src/css/ami-area-guide.css), #1106). Use its unframed 16px-radius photo hero, 44px phone headline and single 48px teal action. Let the hero grow around its content on short phones. Sections have 36px vertical padding; white fact cards use a thin gray border, 12px corners and 20px padding. If a sticky action is appropriate, use the white bar and teal button. Apply press feedback to interactive elements and respect reduced motion.
 - For a guide that helps readers **browse named places**, start with the [phone homepage](https://seascape-vacations.com/) (#1107). Adapt its stacked photo cards, bold Inter names and muted detail line to the decision at hand, such as parking or picnic shade. Use its horizontal filter chips when filtering helps. Follow the [phone list and chip specs](docs/design/v4-components.md).
 
+## Phone property pages (Sawyer, 2026-12-02)
+For phone property pages and the phone home page, "copy Airbnb" is the spec: his two Airbnb app screen recordings (project Library) and `docs/design/v4-components.md`. Do not ask him to pick among looks for these pages; build the closest-to-Airbnb version and bring one phone check. This is the only carve-out from the two-or-three-variants rule in `docs/agents/rules/design.md`; every other page still shows variants. Phone layouts apply at 700px and below; the desktop booklet and desktop layouts apply from 900px. Photos stay real, copy and facts follow the content gate, and no platform logos, icons or fonts are copied. Ratings appear only as the existing "Ratings from Airbnb" line.
+
 ## What changed from v3 (Sawyer, 2026-11-27 9:51 and 9:54 AM ET)
 - Desktop homepage: v3 layout with Inter 600 display headings. “Flip through homes” becomes a manual hero scene control (prev/next, “1 of 8”, 250ms crossfade). The homes grid stays visible.
 - Desktop property page: keep the booklet. Everything around it follows the Airbnb listing pattern.
-- Phone homepage: live layout, token harmony only. The email signup sits right after the home cards (Sawyer picked this on 2026-11-29, #1104).
+- Phone homepage: first built as live layout with tokens only (#1104; email signup right after the home cards). Since #1146 it follows the Airbnb app look; current code and `docs/design/v4-components.md` are the spec, not this line.
 - Phone property page: Airbnb listing pattern with a sticky “Check dates” bar.
 - Fonts and accent: Inter headings and body (ALL-SANS, Sawyer 2026-11-28 6:57 AM ET), `#1B1B1B` accent (Air palette, 2026-12-02; replaces teal `#173D42`). Instrument Serif stays on the wordmark only.
 
-## This PR (shell + desktop homepage)
+## This PR (shell + desktop homepage) — historical, 2026-11 (the phone home layout lines here were superseded by #1146)
 PR 1 shipped the law, CSS custom properties, Inter, and the lint palette. This PR restyles the shared header and footer, and the desktop homepage (manual inset hero, search pill, chips, 4-across cards, owner split). Phone homepage keeps its live layout. Property, owner and guide page layouts stay for later PRs. Visual baselines will change; refresh them on a `codex/*` or `claude/*` branch (Mac-only workflow).
 
 ## Diagnosis
@@ -171,7 +174,7 @@ The wordmark, the real-photography-only rule, the named pictured home, the F1–
 ## Product promise
 Help a group choose one of the real homes, understand the details that could change its choice, and arrive at Hostaway with dates and guest count intact. Seascape is a small, owner-operated collection in Bradenton and Sarasota. Do not make it look like an island-wide resort or an unlimited marketplace.
 
-## Live layouts until later PRs
+## Live layouts until later PRs — historical for the phone home page (see "Phone property pages")
 Header, footer and the desktop homepage consume v4 in `src/css/shell-v4.css` and `src/css/home-desktop.css`. Other routes still use the guest theme in `src/css/guest.css`, `src/css/motion.css`, `src/css/arrival.css` and `src/css/about.css`. Stay collections, property pages, planning/comparison/activity guides, iconography and figures keep their existing contracts until their migration step:
 
 [homepage controls](docs/design/homepage-controls.md) · [home deck](docs/design/home-focused-deck.md) · [cards](docs/design/cards-and-phone-surfaces.md) · [stay collections](docs/design/stay-collections.md) · [planning guides](docs/design/planning-guides.md) · [activity guides](docs/design/activity-guides.md) · [component patterns](docs/design/component-patterns.md) · [iconography](docs/design/iconography.md) · [guide figures](docs/design/guide-figures.md) · [chart patterns](docs/design/chart-patterns.md)
@@ -221,7 +224,7 @@ Do not build with citron, clay, gold, cream canvas, tinted section bands, tilted
 ## Migration order (later, approved PRs only)
 1. Tokens in `guest-fonts.css` / `guest.css` and the design-lint palette (PR 1, shipped).
 2. Shell (this PR).
-3. Phone home token pass (this PR; layout unchanged; live list; ink selected chips; no cream).
+3. Phone home token pass (historical; layout since changed by #1146; live list; ink selected chips; no cream).
 4. Desktop homepage (this PR).
 5. Property pages: desktop booklet restyle and phone listing pattern.
 6. Owner pages and forms.
