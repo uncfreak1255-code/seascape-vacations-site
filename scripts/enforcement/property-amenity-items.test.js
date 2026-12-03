@@ -4,7 +4,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const test = require("node:test");
-const { propertyAmenityItems, propertyAmenityGroups, highlightIcon, noteParts, roomParts, highlightPhotos, roomPhotos, sleepingRooms, photoCaption, AMENITIES, CATEGORY_ORDER } = require("../property-amenity-items");
+const { propertyAmenityItems, propertyAmenityGroups, highlightIcon, highlightRows, noteParts, roomParts, highlightPhotos, roomPhotos, sleepingRooms, photoCaption, AMENITIES, CATEGORY_ORDER } = require("../property-amenity-items");
 const { AMENITY_LABELS } = require("../regenerate-property-surfaces");
 
 const root = path.resolve(__dirname, "..", "..");
@@ -94,6 +94,26 @@ test("each room splits into a name and its beds without losing words", () => {
       const parts = roomParts(room);
       assert.ok(parts.name && parts.beds, `${home.slug}: "${room}" should name a room and its beds`);
       assert.equal(room.toLowerCase().replace(/[:—\s]+/g, " "), `${parts.name} ${parts.beds}`.toLowerCase().replace(/[:—\s]+/g, " "));
+    }
+  }
+});
+
+test("highlight rows keep real titles and only add a second line from existing copy", () => {
+  const luxe = properties.find((home) => home.slug === "sarasota-luxe");
+  const rows = highlightRows(luxe.highlights, luxe);
+  assert.equal(rows.length, 2);
+  assert.equal(rows[0].title, "Downtown Location");
+  assert.match(rows[0].detail, /downtown Sarasota/i);
+  assert.equal(rows[0].photo, null);
+  assert.equal(rows[1].title, "Near St. Armands");
+  assert.match(rows[1].detail, /St\. Armands/i);
+  for (const home of properties) {
+    for (const row of highlightRows(home.highlights, home)) {
+      assert.ok(row.title, `${home.slug}: missing highlight title`);
+      assert.ok(row.icon, `${home.slug}: missing highlight icon`);
+      if (!row.detail) continue;
+      const haystack = [home.guestFacts?.fitNote, home.guestFacts?.tagline, home.guestFacts?.summary, home.description].join(" ");
+      assert.ok(haystack.includes(row.detail), `${home.slug}: invented detail "${row.detail}"`);
     }
   }
 });

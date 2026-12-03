@@ -182,6 +182,62 @@ function highlightPhotos(highlights, photos) {
   });
 }
 
+const LOCATION_WORDS = /\b(downtown|location|sarasota|bradenton|armands|img|boat\s*ramp|near|closest|warner|bayou)\b/i;
+
+function splitSentences(text) {
+  // Keep common abbreviations (St. Armands) together; only split on end-of-sentence punctuation.
+  return String(text || "")
+    .replace(/\b(St|Mr|Mrs|Ms|Dr)\./g, "$1\u2024")
+    .split(/(?<=[.!?])\s+/)
+    .map((part) => part.replace(/\u2024/g, ".").trim())
+    .filter(Boolean);
+}
+
+// Real second line for a highlight: a sentence already on the home (fitNote, tagline, summary, description).
+// Never invents copy. Empty string when nothing in our data matches.
+function highlightDetail(highlight, property) {
+  const title = String(highlight || "").trim();
+  if (!title) return "";
+  const facts = property?.guestFacts || {};
+  const candidates = [
+    ...splitSentences(facts.fitNote),
+    facts.tagline,
+    ...splitSentences(facts.summary),
+    ...splitSentences(property?.description)
+  ].filter(Boolean);
+  const wanted = featureWords(title);
+  const wantsLocation = LOCATION_WORDS.test(title);
+  const proper = (title.toLowerCase().match(/\b(armands|img|warner|bayou|pickleball|putting|dock|spa|game room|downtown)\b/g) || []);
+  let best = "";
+  let bestScore = 0;
+  for (const candidate of candidates) {
+    if (candidate.toLowerCase() === title.toLowerCase()) continue;
+    const lower = candidate.toLowerCase();
+    const have = featureWords(candidate);
+    let score = [...wanted].filter((word) => have.has(word)).length;
+    if (wantsLocation && LOCATION_WORDS.test(candidate)) score += 1;
+    for (const word of proper) {
+      if (lower.includes(word)) score += 3;
+    }
+    if (score > bestScore) {
+      best = candidate;
+      bestScore = score;
+    }
+  }
+  return bestScore > 0 ? best : "";
+}
+
+// Title, supporting line from existing copy, matching photo when one fits, and the icon name.
+function highlightRows(highlights, property) {
+  const photos = highlightPhotos(highlights, property?.photography?.photos);
+  return (highlights || []).map((title, index) => ({
+    title,
+    detail: highlightDetail(title, property),
+    photo: photos[index] || null,
+    icon: highlightIcon(title)
+  }));
+}
+
 // Up to eight photos with their captions, each caption once, leaving out the opening photo.
 function roomPhotos(photos) {
   const seen = new Set();
@@ -253,6 +309,8 @@ module.exports = {
   propertyAmenityItems,
   propertyAmenityGroups,
   highlightIcon,
+  highlightDetail,
+  highlightRows,
   noteParts,
   roomParts,
   photoCaption,

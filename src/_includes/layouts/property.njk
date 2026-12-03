@@ -21,7 +21,7 @@ pageScript: "/assets/js/property-gallery.js"
     <div class="g-property-actions">
       <button class="g-inline-link g-share-desktop" type="button" data-share aria-label="Share {{ property.name }}" hidden>{{ uiIconMore('share') }} Share</button>
       {% if stayStories[property.slug] %}<a class="g-inline-link story-jump" href="#stay-story">Watch the stay · 15 sec</a>{% endif %}
-      <a data-property-slug="{{ property.slug }}" class="g-inline-link g-heading-check" href="#booking" data-booking-action data-track-event="property_check_availability_click" data-page-slug="{{ property.slug }}" data-placement="property_heading">Check dates</a>
+      <a data-property-slug="{{ property.slug }}" class="g-inline-link g-heading-check" href="#booking" data-booking-action data-track-event="property_check_availability_click" data-page-slug="{{ property.slug }}" data-placement="property_heading">Check availability</a>
       <a class="g-inline-link" href="/properties/{% if not propertyDetails %}?compare={{ property.slug }}{% endif %}" data-trip-link>{% if propertyDetails %}Compare our homes{% else %}View comparison{% endif %} <span aria-hidden="true">→</span></a>
     </div>
   </header>
@@ -45,12 +45,14 @@ pageScript: "/assets/js/property-gallery.js"
     <nav class="g-detail-nav" aria-label="Home details"><a href="#overview">The home</a><a href="#sleeping">Sleeping</a><a href="#before-booking">Before you book</a><a href="#all-photos">Photos</a></nav>
     <section id="overview" class="g-detail-section">
       <h2>About this home</h2>
-      <p class="g-lede" id="overview-lede" data-clamp>{{ facts.summary }}</p>
-      <button class="g-more" type="button" data-sheet-open data-sheet-title="About this home" data-sheet-source="#overview-lede" hidden>Show more {{ uiIconMore('chevron-right') }}</button>
-      <p class="g-host">Hosted by Seascape Vacations · Local team in Bradenton and Sarasota</p>
-      {% if property.slug == "bradenton-pool-home" %}<p>This is our closest home to IMG Academy. Compare <a href="/stays/vacation-rentals-near-img-academy/">vacation rentals near IMG Academy</a>.</p>{% endif %}
-      {% set highlightPhotos = property.highlights | highlightPhotos(property.photography.photos) %}
-      <ul class="g-highlights">{% for highlight in property.highlights %}{% set photo = highlightPhotos[loop.index0] %}<li>{% if photo %}<img class="g-highlight-photo" src="{{ photo.src | replace('.webp', '-160.webp') }}" alt="" width="56" height="56" loading="lazy" decoding="async">{% endif %}{{ uiIconMore(highlight | highlightIcon) }}<span>{{ highlight }}</span></li>{% endfor %}</ul>
+      {% set highlightRows = property.highlights | highlightRows(property) %}
+      <ul class="g-highlights">{% for row in highlightRows %}<li>{% if row.photo %}<img class="g-highlight-photo" src="{{ row.photo.src | replace('.webp', '-160.webp') }}" alt="" width="56" height="56" loading="lazy" decoding="async">{% endif %}{{ uiIconMore(row.icon) }}<span class="g-highlight-copy"><strong>{{ row.title }}</strong>{% if row.detail %}<small>{{ row.detail }}</small>{% endif %}</span></li>{% endfor %}</ul>
+      <div class="g-about">
+        <p class="g-lede" id="overview-lede" data-clamp>{{ facts.summary }}</p>
+        <button class="g-more" type="button" data-sheet-open data-sheet-title="About this home" data-sheet-source="#overview-lede" hidden>Show more {{ uiIconMore('chevron-right') }}</button>
+        <p class="g-host">Hosted by Seascape Vacations · Local team in Bradenton and Sarasota</p>
+        {% if property.slug == "bradenton-pool-home" %}<p>This is our closest home to IMG Academy. Compare <a href="/stays/vacation-rentals-near-img-academy/">vacation rentals near IMG Academy</a>.</p>{% endif %}
+      </div>
     </section>
     <section id="sleeping" class="g-detail-section">
       <h2>Where you’ll sleep</h2>
@@ -65,8 +67,22 @@ pageScript: "/assets/js/property-gallery.js"
     {% include "partials/property-amenities.njk" %}
     <section id="before-booking" class="g-detail-section">
       <h2>Things to know</h2>
-      {% for note in facts.considerations %}{% set part = note | noteParts %}<p class="g-consideration g-note">{{ uiIconMore(part.icon) }}<span><strong>{{ part.title }}</strong>{% if part.rest %} {{ part.rest }}{% endif %}</span></p>{% endfor %}
-      <div class="g-faqs"><details><summary><span class="g-faq-row">{{ uiIconMore('paw') }}<span>Can I bring a dog?</span>{{ uiIconMore('chevron-right', 'g-faq-chevron') }}</span></summary><p>{{ facts.pets.text }}</p></details><details><summary><span class="g-faq-row">{{ uiIconMore('pool') }}<span>Is pool heating included?</span>{{ uiIconMore('chevron-right', 'g-faq-chevron') }}</span></summary><p>{{ facts.poolHeat }}</p></details><details><summary><span class="g-faq-row">{{ uiIconMore('dollar') }}<span>What will the stay cost?</span>{{ uiIconMore('chevron-right', 'g-faq-chevron') }}</span></summary><p>Select your dates and the full guest count on our secure booking page to see availability and the complete total, including mandatory fees and taxes. {% if property.slug == "coastal-stay" or property.slug == "relaxing-oasis" %}Optional extras need confirmation before you book.{% else %}Optional extras, such as pool heat, need confirmation before you book.{% endif %}</p>{% if facts.extraGuestsAbove %}<p>Additional-guest charges apply above {{ facts.extraGuestsAbove }} guests. Include everyone in your group when checking the total.</p>{% endif %}</details><details><summary><span class="g-faq-row">{{ uiIconMore('calendar') }}<span>What are the cancellation terms?</span>{{ uiIconMore('chevron-right', 'g-faq-chevron') }}</span></summary><p>Review the cancellation policy shown for your reservation on the booking page before paying. Ask us if you need help understanding the terms.</p></details>{% if facts.checkIn %}<details><summary><span class="g-faq-row">{{ uiIconMore('clock') }}<span>When are check-in and check-out?</span>{{ uiIconMore('chevron-right', 'g-faq-chevron') }}</span></summary><p>Check-in is from {{ facts.checkIn }}; check-out is by {{ facts.checkOut }}. Confirm any special arrival needs with us before booking.</p></details>{% endif %}</div>
+      <div class="g-know">
+        {% if facts.checkIn and facts.checkOut %}
+        <div class="g-know-row" role="group" aria-label="Check-in and checkout">{{ uiIconMore('clock') }}<span class="g-know-copy"><strong>Check-in from {{ facts.checkIn }} · Checkout by {{ facts.checkOut }}</strong><small>Confirm any special arrival needs with us before booking.</small></span></div>
+        {% endif %}
+        <button class="g-know-row g-know-button" type="button" data-dates-open aria-haspopup="dialog">{{ uiIconMore('calendar') }}<span class="g-know-copy"><strong>Availability</strong><small>Add your travel dates for exact pricing</small></span>{{ uiIconMore('chevron-right', 'g-faq-chevron') }}</button>
+        {% if facts.considerations | length or facts.pets or facts.poolHeat %}
+        <details class="g-know-details"><summary><span class="g-know-row">{{ uiIconMore('house') }}<span class="g-know-copy"><strong>House rules</strong></span>{{ uiIconMore('chevron-right', 'g-faq-chevron') }}</span></summary>
+          <ul class="g-know-rules">{% for note in facts.considerations %}<li>{{ note }}</li>{% endfor %}{% if facts.pets.text %}<li>{{ facts.pets.text }}</li>{% endif %}{% if facts.poolHeat %}<li>{{ facts.poolHeat }}</li>{% endif %}</ul>
+        </details>
+        {% endif %}
+        <details class="g-know-details"><summary><span class="g-know-row">{{ uiIconMore('calendar') }}<span class="g-know-copy"><strong>Cancellation policy</strong></span>{{ uiIconMore('chevron-right', 'g-faq-chevron') }}</span></summary>
+          <p>Review the cancellation policy shown for your reservation on the booking page before paying. Ask us if you need help understanding the terms.</p>
+          <p><a data-property-slug="{{ property.slug }}" class="g-inline-link" href="{{ property.bookingUrl }}" data-property-booking-link data-track-event="property_booking_page_click" data-page-slug="{{ property.slug }}" data-placement="property_cancellation" target="_blank" rel="noopener noreferrer">Open the booking page</a></p>
+        </details>
+        <p class="g-know-cost">Select your dates and the full guest count on our secure booking page to see availability and the complete total, including mandatory fees and taxes. {% if property.slug == "coastal-stay" or property.slug == "relaxing-oasis" %}Optional extras need confirmation before you book.{% else %}Optional extras, such as pool heat, need confirmation before you book.{% endif %}{% if facts.extraGuestsAbove %} Additional-guest charges apply above {{ facts.extraGuestsAbove }} guests. Include everyone in your group when checking the total.{% endif %}</p>
+      </div>
       <p class="g-source-note">{% if facts.capacityVerifiedAt %}Guest capacity confirmed on {{ facts.capacityVerifiedAt | dateLabel }}. Other home{% else %}Home{% endif %} details checked against the <a data-property-slug="{{ property.slug }}" href="{{ facts.sourceUrl }}" data-property-booking-link data-track-event="property_booking_page_click" data-page-slug="{{ property.slug }}" data-placement="property_source_note" target="_blank" rel="noopener noreferrer">booking listing</a> on {{ facts.verifiedAt | dateLabel }}. Current availability and reservation terms are confirmed at checkout.</p>
     </section>
     {% include "partials/property-reviews.njk" %}
@@ -75,16 +91,16 @@ pageScript: "/assets/js/property-gallery.js"
   </div>
   <aside class="g-booking" id="booking" aria-label="Dates and booking">
     <span id="check-availability" aria-hidden="true"></span>
-    <h2>Choose your dates</h2>
+    <h2>Add dates for prices</h2>
     <p class="g-booking-facts">{% if property.bedrooms %}{{ property.bedrooms }} bedrooms · {% endif %}Up to {{ property.guests }} guests</p>
     <div class="property-trip-context" role="group" aria-label="Your trip"><p data-trip-summary>Choose dates or keep them flexible.</p><a href="/properties/" data-trip-link>Change trip / compare homes</a></div>
     {% set tripFormId = 'property-trip' %}{% include "partials/guest-trip-form.njk" %}
-    <a data-property-slug="{{ property.slug }}" hidden data-property-checkout href="{{ property.bookingUrl }}" data-track-event="property_booking_page_click" data-page-slug="{{ property.slug }}" data-placement="property_booking_panel" data-track-label="Check dates">Check dates</a>
+    <a data-property-slug="{{ property.slug }}" hidden data-property-checkout href="{{ property.bookingUrl }}" data-track-event="property_booking_page_click" data-page-slug="{{ property.slug }}" data-placement="property_booking_panel" data-track-label="Check availability">Check availability</a>
     <p class="g-booking-fine">You’ll see the full price, including mandatory fees and taxes, before you pay.</p>
     <a class="g-inline-link" href="#ask-about-home">A question before you choose?</a>
   </aside></div>
   <section id="all-photos" class="g-section g-all-photos" aria-labelledby="photos-heading"><h2 id="photos-heading">{{ property.name }}, in pictures</h2><div class="g-photo-grid">{% for photo in property.photography.photos.slice(3,9) %}<figure><img data-property-photo="{{ property.slug }}" src="{{ photo.src }}" srcset="{{ photo.src | replace('.webp', '-800.webp') }} 800w, {{ photo.src }} {{ photo.width }}w{{ photo.src | hdSrcset }}" sizes="(min-width: 900px) 60vw, calc(100vw - 40px)" alt="{{ photo.alt }}" width="{{ photo.width }}" height="{{ photo.height }}" loading="lazy"><figcaption>{{ photo.alt }}</figcaption></figure>{% endfor %}</div><noscript><div class="g-photo-grid">{% for photo in property.photography.photos %}<figure><a href="{{ photo.src }}"><img src="{{ photo.src | replace('.webp', '-160.webp') }}" alt="{{ photo.alt }}" width="160" height="107" loading="lazy"></a><figcaption>{{ photo.alt }}</figcaption></figure>{% endfor %}</div></noscript><a data-property-slug="{{ property.slug }}" class="g-inline-link" href="{{ property.bookingUrl }}" data-property-booking-link data-track-event="property_booking_page_click" data-page-slug="{{ property.slug }}" data-placement="property_gallery" target="_blank" rel="noopener noreferrer">See the complete gallery on the booking page</a></section>
   <section class="g-next-home g-section"><div><h2>See what else fits</h2><p>Keep your dates and guest count as you compare our other homes.</p></div><a class="g-button btn-brand" href="/properties/{% if not propertyDetails %}?compare={{ property.slug }}{% endif %}" data-trip-link>Compare the collection</a><a class="g-inline-link" href="{% if property.city == 'Sarasota' %}/guides/sarasota-area-guide/{% else %}/guides/anna-maria-island-area-guide/{% endif %}">Plan some time on the coast <span aria-hidden="true">→</span></a></section>
-  <div class="g-mobile-booking" hidden><button class="g-mobile-dates" type="button" data-dates-open aria-haspopup="dialog"><span data-mobile-trip>Add dates</span>{% if airbnbRow and not airbnbRow.isNew %}<strong aria-hidden="true">★ {{ airbnbRow.rating }}</strong>{% else %}<strong>{{ property.name }}</strong>{% endif %}</button><a data-property-slug="{{ property.slug }}" class="g-button btn-brand" href="#booking" data-booking-action data-track-event="property_check_availability_click" data-page-slug="{{ property.slug }}" data-placement="property_mobile_booking">Check dates</a></div>
+  <div class="g-mobile-booking" hidden><button class="g-mobile-dates" type="button" data-dates-open aria-haspopup="dialog"><span data-mobile-trip>Add dates for prices</span>{% if airbnbRow and not airbnbRow.isNew %}<strong aria-hidden="true">★ {{ airbnbRow.rating }}</strong>{% else %}<strong>{{ property.name }}</strong>{% endif %}</button><a data-property-slug="{{ property.slug }}" class="g-button btn-brand" href="#booking" data-booking-action data-track-event="property_check_availability_click" data-page-slug="{{ property.slug }}" data-placement="property_mobile_booking">Check availability</a></div>
   <dialog class="g-photo-dialog" aria-label="{{ property.name }} photo gallery"><div><h2>{{ property.name }}</h2><button type="button" data-close-gallery>Close</button></div><div class="g-photo-grid">{% for photo in property.photography.photos %}<img data-property-photo="{{ property.slug }}" data-gallery-src="{{ photo.src }}" alt="{{ photo.alt }}" width="{{ photo.width }}" height="{{ photo.height }}">{% endfor %}</div></dialog>
 </div>

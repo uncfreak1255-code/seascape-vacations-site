@@ -159,7 +159,7 @@ For phone property pages and the phone home page, "copy Airbnb" is the spec: his
 - Desktop homepage: v3 layout with Inter 600 display headings. “Flip through homes” becomes a manual hero scene control (prev/next, “1 of 8”, 250ms crossfade). The homes grid stays visible.
 - Desktop property page: Airbnb listing pattern — compact title, 5-photo mosaic, sticky white booking card (Sawyer, 2026-12-03). The booklet is no longer the default hero.
 - Phone homepage: first built as live layout with tokens only (#1104; email signup right after the home cards). Since #1146 it follows the Airbnb app look; current code and `docs/design/v4-components.md` are the spec, not this line.
-- Phone property page: Airbnb listing pattern with a sticky “Add dates / Check dates” bar.
+- Phone property page: Airbnb listing pattern with a sticky “Add dates for prices / Check availability” bar (ink pill, not pink).
 - Fonts and accent: Inter headings and body (ALL-SANS, Sawyer 2026-11-28 6:57 AM ET), `#1B1B1B` accent (Air palette, 2026-12-02; replaces teal `#173D42`). Instrument Serif stays on the wordmark only.
 
 ## This PR (shell + desktop homepage) — historical, 2026-11 (the phone home layout lines here were superseded by #1146)

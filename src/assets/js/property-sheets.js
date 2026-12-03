@@ -263,7 +263,7 @@
     var compact = function () {
       syncHits();
       var a = form.querySelector('.g-arrive').value, b = form.querySelector('.g-depart').value, g = form.querySelector('.g-guests').value;
-      if (!a || !b) { if (tripLabel.textContent !== 'Add dates') tripLabel.textContent = 'Add dates'; return; }
+      if (!a || !b) { if (tripLabel.textContent !== 'Add dates for prices') tripLabel.textContent = 'Add dates for prices'; return; }
       var span = a.slice(5, 7) === b.slice(5, 7) && a.slice(0, 4) === b.slice(0, 4) ? shortDay(a) + ' – ' + (+b.slice(8)) : shortDay(a) + ' – ' + shortDay(b);
       if (b.slice(0, 4) !== today.slice(0, 4) || a.slice(0, 4) !== b.slice(0, 4)) span += ', ' + b.slice(0, 4);
       var text = span + (g ? ' · ' + (g === '17' ? 'more than 16 guests' : g + (g === '1' ? ' guest' : ' guests')) : '');

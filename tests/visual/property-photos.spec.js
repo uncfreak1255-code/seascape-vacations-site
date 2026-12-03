@@ -98,7 +98,7 @@ test('the phone bottom bar asks for dates over the home\'s rating, which also he
   phoneOnly(testInfo);
   await page.goto('/properties/dockside-dreams/?visual-test=1');
   const bar = page.locator('.g-mobile-booking .g-mobile-dates');
-  await expect(bar.locator('[data-mobile-trip]')).toHaveText('Add dates');
+  await expect(bar.locator('[data-mobile-trip]')).toHaveText('Add dates for prices');
   await expect(bar.locator('strong')).toHaveText(/^★ \d\.\d$/);
   // The rating is labelled as Airbnb (Sawyer, 2026-11-07): seen in the heading, and spoken in full.
   const heading = page.locator('#reviews h2');
@@ -117,17 +117,35 @@ test('phone review cards are open, split by a thin line, with no quote marks', a
   await expect(cards.first().locator('.g-more .ui-icon')).toHaveCount(0);
 });
 
-test('Things to know shows icon rows on a phone and plain notes on desktop', async ({ page }, testInfo) => {
+test('Things to know shows check-in, availability, and house-rules rows', async ({ page }, testInfo) => {
   const phone = testInfo.project.name.includes('mobile');
   await page.goto('/properties/dockside-dreams/?visual-test=1');
-  const note = page.locator('#before-booking .g-note').first();
-  await expect(note.locator('strong')).toHaveText('The dock is for access, not fishing.');
-  await expect(note.locator('.ui-icon')).toBeVisible({ visible: phone });
-  const question = page.locator('#before-booking details').first();
-  await expect(question.locator('.g-faq-chevron')).toBeVisible({ visible: phone });
-  await question.locator('summary').click();
-  await expect(question).toHaveAttribute('open', '');
-  await expect(question.locator('p').first()).toBeVisible();
+  const checkIn = page.locator('#before-booking .g-know-row').filter({ hasText: 'Check-in from' });
+  await expect(checkIn).toContainText('4 pm');
+  await expect(checkIn).toContainText('10 am');
+  await expect(checkIn.locator('.ui-icon')).toBeVisible();
+  const availability = page.locator('#before-booking [data-dates-open]');
+  await expect(availability).toContainText('Availability');
+  if (phone) {
+    await availability.click();
+    await expect(page.locator('.g-sheet-dates[open], dialog.g-sheet[open]')).toHaveCount(1);
+    await page.keyboard.press('Escape');
+  }
+  const rules = page.locator('#before-booking details').filter({ hasText: 'House rules' });
+  await expect(rules.locator('.g-faq-chevron')).toBeVisible();
+  await rules.locator('summary').click();
+  await expect(rules).toHaveAttribute('open', '');
+  await expect(rules).toContainText('The dock is for access, not fishing.');
+});
+
+test('the phone photo gallery hides the sticky booking bar', async ({ page }, testInfo) => {
+  phoneOnly(testInfo);
+  await page.goto('/properties/dockside-dreams/?visual-test=1');
+  await page.locator('[data-open-gallery]').click();
+  await expect(page.locator('.g-photo-dialog[open]')).toHaveCount(1);
+  await expect(page.locator('.g-mobile-booking')).toBeHidden();
+  await page.locator('[data-close-gallery]').click();
+  await expect(page.locator('.g-mobile-booking')).toBeVisible();
 });
 
 test.describe('with motion allowed', () => {
