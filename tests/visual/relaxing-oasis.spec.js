@@ -4,8 +4,8 @@ test('Relaxing Oasis uses verified facts, exact photos and its own booking ident
   await page.goto('/properties/relaxing-oasis/');
   await expect(page.getByRole('heading', { name: 'Relaxing Oasis', exact: true })).toBeVisible();
   await expect(page.locator('.g-property-heading')).toContainText('11');
-  await expect(page.locator('.g-property-specs')).toContainText('5 bedrooms');
-  await expect(page.locator('.g-property-specs')).toContainText('4 bathrooms');
+  await expect(page.locator('.g-property-heading .g-property-specs')).toContainText('5 bedrooms');
+  await expect(page.locator('.g-property-heading .g-property-specs')).toContainText('4 bathrooms');
   await expect(page.locator('#overview')).toContainText('private heated above-ground pool');
   await expect(page.locator('#sleeping')).not.toContainText('Confirm the sleeping arrangements');
   const rooms = page.locator('#sleeping .g-sleeping-list li');
@@ -26,7 +26,7 @@ test('Relaxing Oasis uses verified facts, exact photos and its own booking ident
   const form = page.locator('[data-guest-trip-form]');
   await expect(form).toHaveAttribute('data-booking-url', 'https://book.seascape-vacations.com/listings/607228');
   await expect(form).toHaveAttribute('data-max-guests', '11');
-  await page.getByRole('button', { name: /View all \d+ photos/ }).click();
+  await page.getByRole('button', { name: /Show all \d+ photos/ }).click();
   await expect(page.getByRole('dialog', { name: 'Relaxing Oasis photo gallery' })).toBeVisible();
   await page.getByRole('button', { name: 'Close', exact: true }).click();
   for (const width of [360, 375, 390, 768, 1440]) {

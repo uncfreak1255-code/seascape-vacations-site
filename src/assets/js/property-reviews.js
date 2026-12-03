@@ -12,7 +12,6 @@ addEventListener('DOMContentLoaded', () => {
   section.classList.add('review-swipe');
   section.setAttribute('aria-label', 'Guest reviews');
   section.setAttribute('aria-roledescription', 'carousel');
-  section.querySelector('.g-label').textContent = 'Notes from the coast';
   const track = document.createElement('div');
   track.className = 'review-track';
   track.id = 'review-track';
