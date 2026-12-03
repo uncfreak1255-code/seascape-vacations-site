@@ -162,7 +162,7 @@ For phone property pages and the phone home page, "copy Airbnb" is the spec: his
 - Phone property page: Airbnb listing pattern with a sticky “Check dates” bar.
 - Fonts and accent: Inter headings and body (ALL-SANS, Sawyer 2026-11-28 6:57 AM ET), `#1B1B1B` accent (Air palette, 2026-12-02; replaces teal `#173D42`). Instrument Serif stays on the wordmark only.
 
-## This PR (shell + desktop homepage)
+## This PR (shell + desktop homepage) — historical, 2026-11 (the phone home layout lines here were superseded by #1146)
 PR 1 shipped the law, CSS custom properties, Inter, and the lint palette. This PR restyles the shared header and footer, and the desktop homepage (manual inset hero, search pill, chips, 4-across cards, owner split). Phone homepage keeps its live layout. Property, owner and guide page layouts stay for later PRs. Visual baselines will change; refresh them on a `codex/*` or `claude/*` branch (Mac-only workflow).
 
 ## Diagnosis
@@ -174,7 +174,7 @@ The wordmark, the real-photography-only rule, the named pictured home, the F1–
 ## Product promise
 Help a group choose one of the real homes, understand the details that could change its choice, and arrive at Hostaway with dates and guest count intact. Seascape is a small, owner-operated collection in Bradenton and Sarasota. Do not make it look like an island-wide resort or an unlimited marketplace.
 
-## Live layouts until later PRs
+## Live layouts until later PRs — historical for the phone home page (see "Phone property pages")
 Header, footer and the desktop homepage consume v4 in `src/css/shell-v4.css` and `src/css/home-desktop.css`. Other routes still use the guest theme in `src/css/guest.css`, `src/css/motion.css`, `src/css/arrival.css` and `src/css/about.css`. Stay collections, property pages, planning/comparison/activity guides, iconography and figures keep their existing contracts until their migration step:
 
 [homepage controls](docs/design/homepage-controls.md) · [home deck](docs/design/home-focused-deck.md) · [cards](docs/design/cards-and-phone-surfaces.md) · [stay collections](docs/design/stay-collections.md) · [planning guides](docs/design/planning-guides.md) · [activity guides](docs/design/activity-guides.md) · [component patterns](docs/design/component-patterns.md) · [iconography](docs/design/iconography.md) · [guide figures](docs/design/guide-figures.md) · [chart patterns](docs/design/chart-patterns.md)
@@ -224,7 +224,7 @@ Do not build with citron, clay, gold, cream canvas, tinted section bands, tilted
 ## Migration order (later, approved PRs only)
 1. Tokens in `guest-fonts.css` / `guest.css` and the design-lint palette (PR 1, shipped).
 2. Shell (this PR).
-3. Phone home token pass (this PR; layout unchanged; live list; ink selected chips; no cream).
+3. Phone home token pass (historical; layout since changed by #1146; live list; ink selected chips; no cream).
 4. Desktop homepage (this PR).
 5. Property pages: desktop booklet restyle and phone listing pattern.
 6. Owner pages and forms.
