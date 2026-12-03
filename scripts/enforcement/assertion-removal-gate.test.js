@@ -51,6 +51,8 @@ function makeRepo() {
   git("init", "-q", "-b", "main");
   git("config", "user.email", "test@example.com");
   git("config", "user.name", "test");
+  // Fixtures must not inherit a host commit.gpgsign / ssh signing setup.
+  git("config", "commit.gpgsign", "false");
   fs.writeFileSync(
     path.join(dir, "a.test.js"),
     "assert.equal(1, 1);\nassert.equal(2, 2);\nassert.equal(3, 3);\n"
