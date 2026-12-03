@@ -403,7 +403,7 @@ if (phase === "remediation") {
   expectContains("_site/property-management/index.html", "images/seascape-og-default.jpg");
   expectContains(
     "_site/property-management/index.html",
-    "assets/fonts/guest/inter-latin-wght-3100e775e861.woff2"
+    "assets/fonts/guest/plus-jakarta-sans-latin-wght-153fc85b7029.woff2"
   );
   expectContains(
     "_site/guides/bradenton-vs-sarasota/index.html",
@@ -415,7 +415,7 @@ if (phase === "remediation") {
   expectContains("_site/stays/anna-maria-island-vacation-rentals/index.html", 'fetchpriority="high"');
   expectContains(
     "_site/property-management/vacation-rental-management-sarasota/index.html",
-    "assets/fonts/guest/inter-latin-wght-3100e775e861.woff2"
+    "assets/fonts/guest/plus-jakarta-sans-latin-wght-153fc85b7029.woff2"
   );
   expectContains(
     "_site/property-management/index.html",

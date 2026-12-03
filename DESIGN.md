@@ -1,7 +1,7 @@
 ---
 version: "v4"
 name: "Seascape Vacations Marketing Site"
-status: "v4 2026-11-28 (ET), Sawyer picked ALL-SANS: Inter headings. Replaces the Waterline block."
+status: "v4 2026-12-03, Sawyer approved Plus Jakarta Sans (replaces Inter ALL-SANS). Replaces the Waterline block."
 description: "Photo-first, near-neutral system for direct booking, owner acquisition and Gulf Coast guides. Code: src/css/guest-fonts.css + src/css/guest.css."
 
 # CURRENT SYSTEM — v4. New surfaces use system.colors only. system.live hexes
@@ -53,7 +53,7 @@ system:
     stone-mid: "#595959"
   typography:
     display:
-      fontFamily: "Inter"
+      fontFamily: "Plus Jakarta Sans"
       fontWeight: 600
       fontStyle: "normal"
       lineHeight: "1.08"
@@ -62,18 +62,18 @@ system:
       h2: "clamp(28px,3vw,42px)"
       h3: "26px"
     body:
-      fontFamily: "Inter"
+      fontFamily: "Plus Jakarta Sans"
       fontSize: "15px"
       lineHeight: "1.55"
     lede:
-      fontFamily: "Inter"
+      fontFamily: "Plus Jakarta Sans"
       fontSize: "17px"
       lineHeight: "1.55"
     label:
-      fontFamily: "Inter"
+      fontFamily: "Plus Jakarta Sans"
       fontSize: "12px"
       letterSpacing: "0.13em"
-    ui: "Inter (self-hosted variable woff2), system-ui fallback. Headings 600, tight tracking, one color, no italics. Instrument Serif remains only on the wordmark."
+    ui: "Plus Jakarta Sans (self-hosted variable woff2), weights 400–800, system-ui fallback. Headings 600, tight tracking, one color, no italics. Instrument Serif remains only on the wordmark. Sawyer approved 2026-12-03."
   space:
     "1": "4px"
     "2": "8px"
@@ -137,30 +137,30 @@ system:
       rounded: "{system.rounded.button}"
       padding: "14px 24px"
       minHeight: "48px, never below the 44px mobile floor"
-      typography: "500 14px/1.35 Inter"
+      typography: "500 14px/1.35 Plus Jakarta Sans"
 ---
 
 # Seascape design direction (v4)
 
 ## The rule in one line
-**Airbnb is the default for every component on every page** (search pill, chips, cards, listing layout, booking card, forms, nav, reviews, map, sticky bars), including owner and guide pages. Seascape adds only its tokens: white canvas, Inter for UI and headings (semibold, tight tracking, one color, no italics), and ink `#1B1B1B` as the single action color (Air palette, Sawyer 2026-12-02: white base, `#F5F5F5` panels, blue `#1F6AE0` for links, blue `#2B7FFF` for stars, icons and focus only). Instrument Serif remains only on the wordmark. **Desktop property pages use the Airbnb photo mosaic + sticky booking card** (Sawyer, 2026-12-03); the page-turn booklet is retired as the default hero. Phone property pages and the phone homepage copy the Airbnb app (Sawyer 2026-12-02; see "Phone property pages" below). Component specs: [v4 components](docs/design/v4-components.md).
+**Airbnb is the default for every component on every page** (search pill, chips, cards, listing layout, booking card, forms, nav, reviews, map, sticky bars), including owner and guide pages. Seascape adds only its tokens: white canvas, Plus Jakarta Sans for UI and headings (semibold, tight tracking, one color, no italics), and ink `#1B1B1B` as the single action color (Air palette, Sawyer 2026-12-02: white base, `#F5F5F5` panels, blue `#1F6AE0` for links, blue `#2B7FFF` for stars, icons and focus only). Instrument Serif remains only on the wordmark. **Desktop property pages use the Airbnb photo mosaic + sticky booking card** (Sawyer, 2026-12-03); the page-turn booklet is retired as the default hero. Phone property pages and the phone homepage copy the Airbnb app (Sawyer 2026-12-02; see "Phone property pages" below). Component specs: [v4 components](docs/design/v4-components.md).
 
 ### Shipped references for guide design
 
 When designing or redesigning a guide, inspect both shipped pages at phone width before sketching options. Choose the pattern that fits the reader’s decision and explain the choice in the preview. Keep the guide’s approved content and layout contract in scope.
 
 - For a guide that helps readers **choose by need**, start with the [Anna Maria Island area guide](https://seascape-vacations.com/guides/anna-maria-island-area-guide/) ([source styles](src/css/ami-area-guide.css), #1106). Use its unframed 16px-radius photo hero, 44px phone headline and single 48px teal action. Let the hero grow around its content on short phones. Sections have 36px vertical padding; white fact cards use a thin gray border, 12px corners and 20px padding. If a sticky action is appropriate, use the white bar and teal button. Apply press feedback to interactive elements and respect reduced motion.
-- For a guide that helps readers **browse named places**, start with the [phone homepage](https://seascape-vacations.com/) (#1107). Adapt its stacked photo cards, bold Inter names and muted detail line to the decision at hand, such as parking or picnic shade. Use its horizontal filter chips when filtering helps. Follow the [phone list and chip specs](docs/design/v4-components.md).
+- For a guide that helps readers **browse named places**, start with the [phone homepage](https://seascape-vacations.com/) (#1107). Adapt its stacked photo cards, bold Plus Jakarta Sans names and muted detail line to the decision at hand, such as parking or picnic shade. Use its horizontal filter chips when filtering helps. Follow the [phone list and chip specs](docs/design/v4-components.md).
 
 ## Phone property pages (Sawyer, 2026-12-02)
 For phone property pages and the phone home page, "copy Airbnb" is the spec: his two Airbnb app screen recordings (project Library) and `docs/design/v4-components.md`. Do not ask him to pick among looks for these pages; build the closest-to-Airbnb version and bring one phone check. This is the only carve-out from the two-or-three-variants rule in `docs/agents/rules/design.md`; every other page still shows variants. Phone layouts apply at 700px and below; the desktop booklet and desktop layouts apply from 900px. Photos stay real, copy and facts follow the content gate, and no platform logos, icons or fonts are copied. Ratings appear only as the existing "Ratings from Airbnb" line.
 
 ## What changed from v3 (Sawyer, 2026-11-27 9:51 and 9:54 AM ET)
-- Desktop homepage: v3 layout with Inter 600 display headings. “Flip through homes” becomes a manual hero scene control (prev/next, “1 of 8”, 250ms crossfade). The homes grid stays visible.
+- Desktop homepage: v3 layout with Plus Jakarta Sans 600 display headings. “Flip through homes” becomes a manual hero scene control (prev/next, “1 of 8”, 250ms crossfade). The homes grid stays visible.
 - Desktop property page: Airbnb listing pattern — compact title, 5-photo mosaic, sticky white booking card (Sawyer, 2026-12-03). The booklet is no longer the default hero.
 - Phone homepage: first built as live layout with tokens only (#1104; email signup right after the home cards). Since #1146 it follows the Airbnb app look; current code and `docs/design/v4-components.md` are the spec, not this line.
 - Phone property page: Airbnb listing pattern with a sticky “Add dates for prices / Check availability” bar (ink pill, not pink).
-- Fonts and accent: Inter headings and body (ALL-SANS, Sawyer 2026-11-28 6:57 AM ET), `#1B1B1B` accent (Air palette, 2026-12-02; replaces teal `#173D42`). Instrument Serif stays on the wordmark only.
+- Fonts and accent: Plus Jakarta Sans headings and body (Sawyer approved 2026-12-03; replaces Inter ALL-SANS from 2026-11-28), `#1B1B1B` accent (Air palette, 2026-12-02; replaces teal `#173D42`). Instrument Serif stays on the wordmark only.
 
 ## This PR (shell + desktop homepage) — historical, 2026-11 (the phone home layout lines here were superseded by #1146)
 PR 1 shipped the law, CSS custom properties, Inter, and the lint palette. This PR restyles the shared header and footer, and the desktop homepage (manual inset hero, search pill, chips, 4-across cards, owner split). Phone homepage keeps its live layout. Property, owner and guide page layouts stay for later PRs. Visual baselines will change; refresh them on a `codex/*` or `claude/*` branch (Mac-only workflow).
@@ -179,7 +179,7 @@ Header, footer and the desktop homepage consume v4 in `src/css/shell-v4.css` and
 
 [homepage controls](docs/design/homepage-controls.md) · [home deck](docs/design/home-focused-deck.md) · [cards](docs/design/cards-and-phone-surfaces.md) · [stay collections](docs/design/stay-collections.md) · [planning guides](docs/design/planning-guides.md) · [activity guides](docs/design/activity-guides.md) · [component patterns](docs/design/component-patterns.md) · [iconography](docs/design/iconography.md) · [guide figures](docs/design/guide-figures.md) · [chart patterns](docs/design/chart-patterns.md)
 
-Display type is Inter 600, tight tracking, one color, no italics (self-hosted variable woff2, `font-display: swap`). Instrument Serif remains only on the wordmark (SIL OFL). Body italics are for real emphasis in copy only. Never auto-rotate homepage scenes. Controls stay at least 44px tall. No animation may delay booking or be required to reveal essential information.
+Display type is Plus Jakarta Sans 600, tight tracking, one color, no italics (self-hosted variable woff2, weights 400–800, `font-display: swap`). Instrument Serif remains only on the wordmark (SIL OFL). Body italics are for real emphasis in copy only. Never auto-rotate homepage scenes. Controls stay at least 44px tall. No animation may delay booking or be required to reveal essential information.
 
 - Motion has three jobs: identify a newly selected home, give the collection tactile depth, and connect its photo to the detail page; a catalog pattern Sawyer selected adds [its recorded motion](docs/design/pattern-motion.md). Use browser-native CSS/Web Animations and same-origin view transitions as progressive enhancements. No loader, scroll hijacking, autoplay, custom cursor, or required animation library. The static reduced-motion and no-JavaScript paths remain complete. v4 also: opacity and transform only; no tilt, rotate, parallax; reduced motion is instant; motion never hides the homes grid or booking controls.
 
@@ -213,7 +213,7 @@ Floors (the contract every change to these routes must leave true, enforced in `
 F1 and F2 apply to the whole page on guest routes (`body.guest-site`, including stay collections) and, on every other route, to the shared header, mobile menu and footer only. A converted planning guide (`body.planning-guide`) joins the whole-page scope. Other pages carry the shared shell but keep legacy body typography until redesigned.
 
 ## Scales, states and forms
-The `space`, `motion`, `shadow` and `breakpoints` keys in the `system:` block are the scales. How they are used, plus state rules and form patterns, live in `docs/design/scales-states-forms.md`. The owner evaluation form is Direction A on v4 tokens (`--g-bg`, `--g-ink`, `--g-line-control`, accent button and focus, site-wide Inter).
+The `space`, `motion`, `shadow` and `breakpoints` keys in the `system:` block are the scales. How they are used, plus state rules and form patterns, live in `docs/design/scales-states-forms.md`. The owner evaluation form is Direction A on v4 tokens (`--g-bg`, `--g-ink`, `--g-line-control`, accent button and focus, site-wide Plus Jakarta Sans).
 
 ## How this direction changes
 This file records current choices, not proof they are good. How to revise it lives in `docs/design/direction-changes.md`.

@@ -7,9 +7,9 @@ Default pattern source: Airbnb. Copy Airbnb’s pattern, behavior and proportion
 ## Exceptions
 
 ### Phone homepage list
-Homepage at `<=600px`. Keep the live layout exactly: “Dates and guests / Flexible dates” search pill, wordmark row with phone button / Owners / Menu, horizontal filter chips, the count line, full-width home cards (photo with dots, location · guests, Inter name, ★ rating (count), tagline, “Explore this home”).
+Homepage at `<=600px`. Keep the live layout exactly: “Dates and guests / Flexible dates” search pill, wordmark row with phone button / Owners / Menu, horizontal filter chips, the count line, full-width home cards (photo with dots, location · guests, Plus Jakarta Sans name, ★ rating (count), tagline, “Explore this home”).
 
-Change (this PR token pass): body text Inter, ink `#1B1B1B`, selected chip ink fill with white text. No layout, spacing or order change. No cream or citron on the homepage canvas.
+Change (this PR token pass): body text Plus Jakarta Sans, ink `#1B1B1B`, selected chip ink fill with white text. No layout, spacing or order change. No cream or citron on the homepage canvas.
 
 ### Retired: booklet gallery
 The page-turn booklet was a temporary desktop property exception. Sawyer, 2026-12-03: desktop homes use the Airbnb mosaic + sticky booking card instead. Keep `property-booklet.css` / `property-booklet.js` in the repo only as optional secondary code; do not load them as the default hero.
@@ -20,11 +20,11 @@ Header: 80px white, 1px line bottom. Wordmark left (Instrument Serif logotype, a
 
 Search pill: Desktop white 76px pill, float shadow, overlapping the hero by 44px: Arrival | Departure | Guests segments (13/600 label, 15 muted value) + 56px accent pill “Find my home”. Phone: one 56px pill “Dates and guests / Flexible dates” that opens a full-screen sheet.
 
-Hero (desktop home): Inset 16px-radius photo of a named home, white Inter 600 H1 bottom-left over a left+bottom scrim, home name + tagline bottom-right with a manual scene control (round 36px prev/next + “1 of 8”). Optional motion: 250ms crossfade on manual change only. Never autoplay; never hides the homes grid.
+Hero (desktop home): Inset 16px-radius photo of a named home, white Plus Jakarta Sans 600 H1 bottom-left over a left+bottom scrim, home name + tagline bottom-right with a manual scene control (round 36px prev/next + “1 of 8”). Optional motion: 250ms crossfade on manual change only. Never autoplay; never hides the homes grid.
 
 Chips: 40px pills, 1px line, 14/500, horizontal scroll on phone (no wrap). Selected = ink fill, white text.
 
-Listing card: Airbnb card: photo (20:19 desktop grid, live ratio on phone), 12px radius, no frame or shadow; name 16/600 Inter + “★ 5.0 (113)” right; “Bradenton · Up to 12 guests” and tagline in 15 muted. Desktop 4 columns.
+Listing card: Airbnb card: photo (20:19 desktop grid, live ratio on phone), 12px radius, no frame or shadow; name 16/600 Plus Jakarta Sans + “★ 5.0 (113)” right; “Bradenton · Up to 12 guests” and tagline in 15 muted. Desktop 4 columns.
 
 Listing layout desktop: Breadcrumb → compact Inter H1 + Share (and secondary text links) → 5-photo mosaic (large left, four tiles right) with “Show all N photos” opening the existing lightbox → facts row under the mosaic (beds · baths · guests · ★ rating) → `1fr + 380px`: content column and sticky booking card. Source: `src/css/property-desktop.css`.
 

@@ -68,7 +68,7 @@ function tokensCss(wl, stamp) {
 ${scaleTokens(wl)}
 }
 ${fontFace("fonts/")}
-@font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url('fonts/inter-latin-wght-3100e775e861.woff2') format('woff2');}
+@font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:400 800;font-display:swap;src:url('fonts/plus-jakarta-sans-latin-wght-153fc85b7029.woff2') format('woff2');}
 `;
 }
 

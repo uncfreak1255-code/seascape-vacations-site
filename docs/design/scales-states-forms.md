@@ -18,7 +18,7 @@ States, for every control:
 
 Forms:
 - **Field:** label above in the 12px label style; control 46px tall with a 1px muted underline and no radius; help text 13px muted below. Textareas are at least 72px.
-- **Owner evaluation form (Direction A on v4 tokens):** the `/property-management/` revenue-review form and owner-lander `owner-revenue-teardown` forms only. `var(--g-bg)` surfaces, `var(--g-ink)` text, one `var(--g-accent)` primary button, 1px `var(--g-line-control)` borders, 12px radius, ~56px fields with a floating label inside the box, name/email/phone in one grouped box, a 2px `var(--g-accent)` focus outline, a thin 4-segment progress bar (44px hit area), site-wide Inter. No champagne, tints, gradients or icons. Page chrome outside the form stays on live v4 aliases.
+- **Owner evaluation form (Direction A on v4 tokens):** the `/property-management/` revenue-review form and owner-lander `owner-revenue-teardown` forms only. `var(--g-bg)` surfaces, `var(--g-ink)` text, one `var(--g-accent)` primary button, 1px `var(--g-line-control)` borders, 12px radius, ~56px fields with a floating label inside the box, name/email/phone in one grouped box, a 2px `var(--g-accent)` focus outline, a thin 4-segment progress bar (44px hit area), site-wide Plus Jakarta Sans. No champagne, tints, gradients or icons. Page chrome outside the form stays on live v4 aliases.
 - **Field error:** the error state above, linked to the field with `aria-describedby`.
 - **Error summary:** a 1px clay frame at the top of the step with `role="alert"` and one link per field in error. The form status line stays `aria-live="polite"`.
 - **Checkbox:** 18px native with an ink accent and the shared focus ring. On the owner evaluation form the accent is `var(--g-accent)`.
