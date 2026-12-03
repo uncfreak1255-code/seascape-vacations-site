@@ -1,8 +1,5 @@
 @AGENTS.md
 
-Read `AGENTS.md` first. It is canonical. Content work follows its
-[Required Batch Workflow](AGENTS.md#required-batch-workflow).
-
 - `emil-design-eng` is the craft skill `docs/agents/rules/design.md` requires for site design work.
 - Worktrees: a session pinned to `.claude/worktrees/<name>` is the isolated
   worktree AGENTS.md asks for. Work on the branch the harness created, run
