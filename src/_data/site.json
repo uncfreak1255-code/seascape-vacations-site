@@ -5,7 +5,7 @@
   "description": "Locally managed private-pool vacation rentals in Bradenton and Sarasota, Florida, near Anna Maria Island, Siesta Key, and Lido Key beaches.",
   "phone": "+1-941-704-8545",
   "email": "info@seascape-vacations.com",
-  "disambiguatingDescription": "Vacation rental manager for private-pool homes in Bradenton and Sarasota, Florida. A different business from similarly named rentals and managers, including a vacation rental on Whidbey Island, Washington, Seascape Resort in Miramar Beach, Seascape Property Management in Lewes, Delaware, Sea Scape Properties in North Carolina, Seascapes Vacation Rentals, and 30A Seascapes.",
+  "disambiguatingDescription": "Vacation rental manager for private-pool homes in Bradenton and Sarasota, Florida. A different business from similarly named rentals and managers, including Seascape Golf, Beach and Tennis Resort in Miramar Beach, Florida, a vacation rental on Whidbey Island, Washington, Seascape Property Management in Lewes, Delaware, Sea Scape Properties in North Carolina, Seascapes Vacation Rentals, and 30A Seascapes.",
   "address": {
     "@type": "PostalAddress",
     "addressLocality": "Bradenton",
