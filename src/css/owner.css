@@ -39,7 +39,7 @@
 .g-owner-panel>p{font-size:14px;color:var(--g-ink);opacity:.65;margin:0 0 16px}
 .g-owner-field{display:block;position:relative;margin:0 0 14px}
 .g-owner-field>span{position:absolute;left:16px;top:18px;font-size:16px;line-height:1.2;color:var(--g-ink);opacity:.55;pointer-events:none;z-index:1}
-.g-owner-field:focus-within>span,.g-owner-field:not(:has(:placeholder-shown))>span,.g-owner-field:has(select)>span,.g-owner-field:has(input[type=file])>span,.g-owner-field:has(textarea)>span{top:8px;font-size:11px;opacity:.7}
+.g-owner-field:focus-within>span,.g-owner-field:not(:has(:placeholder-shown))>span,.g-owner-field:has(select)>span,.g-owner-field:has(input[type=file])>span,.g-owner-field:has(textarea)>span{top:8px;font-size:12px;opacity:.7}
 .g-owner-field :is(input,textarea,select){width:100%;min-width:0;min-height:56px;border:1px solid var(--g-line-control);border-radius:12px;background:var(--g-bg);color:var(--g-ink);padding:20px 16px 6px;font:16px/1.4 "Plus Jakarta Sans",sans-serif}
 .g-owner-field textarea{min-height:88px;line-height:1.45;resize:vertical;padding-top:28px}
 .g-owner-field input::placeholder,.g-owner-field textarea::placeholder{color:transparent}

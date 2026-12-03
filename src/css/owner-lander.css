@@ -88,7 +88,7 @@
 .g-lander .owner-form-field{display:block;position:relative;margin:0 0 12px}
 .g-lander .owner-form-field--wide,.g-lander .owner-form-authority,.g-lander .owner-form-contact-group{grid-column:1/-1}
 .g-lander .owner-form-field>span{position:absolute;left:16px;top:18px;font-size:16px;font-weight:400;color:var(--g-ink);opacity:.55;pointer-events:none;z-index:1}
-.g-lander .owner-form-field:focus-within>span,.g-lander .owner-form-field:not(:has(:placeholder-shown))>span,.g-lander .owner-form-field:has(select)>span,.g-lander .owner-form-field:has(input[type=file])>span,.g-lander .owner-form-field:has(textarea)>span{top:8px;font-size:11px;opacity:.7}
+.g-lander .owner-form-field:focus-within>span,.g-lander .owner-form-field:not(:has(:placeholder-shown))>span,.g-lander .owner-form-field:has(select)>span,.g-lander .owner-form-field:has(input[type=file])>span,.g-lander .owner-form-field:has(textarea)>span{top:8px;font-size:12px;opacity:.7}
 .g-lander .owner-form-field :is(input,textarea,select){width:100%;min-width:0;min-height:56px;padding:20px 16px 6px;border:1px solid var(--g-line-control);border-radius:12px;background:var(--g-bg);color:var(--g-ink);font:16px/1.4 "Plus Jakarta Sans",sans-serif}
 .g-lander .owner-form-field textarea{min-height:88px;resize:vertical;padding-top:28px}
 .g-lander .owner-form-field :is(input,textarea)::placeholder{color:transparent;font-size:14px;opacity:1}
