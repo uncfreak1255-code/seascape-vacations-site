@@ -22,9 +22,11 @@ test("property template schema facts match fallback counts and amenity labels", 
     const accommodation = vacationRentalSchema?.containsPlace;
 
     if (property.slug === "relaxing-oasis") {
-      // Existing preview remains noindex; verified coordinates are not available.
-      assert.match(template, /noindex/);
+      // The page is indexable while VacationRental markup still requires verified coordinates.
+      assert.match(template, /<meta name="robots" content="index, follow">/);
       assert.equal(vacationRentalSchema, undefined);
+      const canonical = `https://seascape-vacations.com/properties/${property.slug}/`;
+      assert.ok(readBuilt("sitemap.xml").includes(`<loc>${canonical}</loc>`));
       continue;
     }
     assert.ok(vacationRentalSchema, `${property.slug} must publish VacationRental schema`);
