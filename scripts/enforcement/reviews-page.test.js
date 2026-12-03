@@ -105,16 +105,25 @@ test("inbound reviews links land on homepage intro, footer, and About Us", () =>
   assert.match(footer, /href="\/guest-support\/">Guest Support<\/a><a href="\/reviews\/" data-trip-link>Reviews<\/a>/);
 
   assert.match(about, /href="\/reviews\/" data-trip-link>Read guest reviews<\/a>/);
-  assert.match(about, /pageUpdated:\s*"2026-11-21T08:00:00-05:00"/);
-  assert.match(about, /"dateModified": "2026-11-21T08:00:00-05:00"/);
+  assert.match(about, /pageUpdated:\s*"2026-12-01T11:00:00-05:00"/);
+  assert.match(about, /"dateModified": "2026-12-01T11:00:00-05:00"/);
   assert.equal(about.includes("2026-03-18"), false);
+  assert.equal(about.includes("2026-11-21"), false);
 
   assert.match(redirects, /\/reviews\s+\/reviews\/\s+301/);
 });
 
 test("site, llms, and AI summary disambiguate the Whidbey Island rental", () => {
   assert.match(site.disambiguatingDescription, /Whidbey Island, Washington/);
-  assert.match(site.disambiguatingDescription, /Seascape Resort in Miramar Beach/);
+  assert.match(
+    site.disambiguatingDescription,
+    /Seascape Golf, Beach and Tennis Resort in Miramar Beach, Florida/
+  );
+  assert.ok(
+    site.disambiguatingDescription.indexOf(
+      "Seascape Golf, Beach and Tennis Resort in Miramar Beach, Florida"
+    ) < site.disambiguatingDescription.indexOf("Whidbey Island, Washington")
+  );
   assert.equal(site.legalName, "B&T Rental Group LLC");
   assert.equal(site.address.addressLocality, "Bradenton");
   assert.equal(site.address.streetAddress, undefined);
@@ -158,7 +167,7 @@ test("built reviews page is indexable, quotes first-party reviews, and omits agg
   assert.equal(pageCopy.includes("Seascape Vacations is the locally owned vacation rental manager"), false);
   assert.equal(pageCopy.includes("12 guest reviews quoted here"), false);
   assert.equal(pageCopy.includes("Miramar Beach"), false);
-  assert.match(html, /Seascape Resort in Miramar Beach/);
+  assert.match(html, /Seascape Golf, Beach and Tennis Resort in Miramar Beach, Florida/);
   assert.match(pageCopy, /Stayed at Dockside Dreams, Bradenton/);
   const headingAt = pageCopy.indexOf("What guests say after they stay");
   const subheadAt = pageCopy.indexOf("Real reviews from guests at four of our homes");
