@@ -102,10 +102,7 @@ test("about page names only Bradenton and Sarasota as where Seascape manages hom
     about,
     /We manage <a href="\/properties\/">eight vacation homes<\/a> in Bradenton and Sarasota/
   );
-  assert.match(
-    about,
-    /Guests rate us 4\.9 out of 5 from <a href="https:\/\/www\.google\.com\/search\?kgmid=%2Fg%2F11y4vdnsfp&q=Seascape\+Vacations">42 Google reviews<\/a> \(December 2026\)/
-  );
+  assert.doesNotMatch(about, /Guests rate us|\b\d+ Google reviews\b/, "about page omits numeric Google ratings");
   assert.match(
     about,
     /We're not connected to Seascape Golf, Beach and Tennis Resort in Miramar Beach/
