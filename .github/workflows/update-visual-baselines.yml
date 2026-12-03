@@ -8,8 +8,10 @@ name: Update Visual Baselines
 # Any agent or person with write access may start it. It commits without a manual
 # approval (Sawyer, 2026-12-03): he reviews every design change on his phone
 # before the PR merges. The review job lists every changed picture and uploads
-# before/after copies. The commit job runs only from the workflow on main, runs no
-# branch code and only accepts .png files under tests/visual/__screenshots__/.
+# before/after copies. Dispatch it from main; the commit job skips on any other
+# ref. It runs no branch code and only accepts .png files under
+# tests/visual/__screenshots__/. Dispatch needs write access; that, not this file,
+# is the real boundary, because a run uses the workflow file from its own ref.
 #
 # Never runs on push or pull_request — it only fires when dispatched.
 
@@ -97,7 +99,7 @@ jobs:
 
   review-baselines:
     # Builds the owner's review pictures from the SAME artifact the commit job
-    # will use, in a job that runs no branch code. Read-only, no environment.
+    # will use, in a job that runs no branch code. Read-only.
     needs: generate-baselines
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -169,8 +171,8 @@ jobs:
 
   commit-baselines:
     needs: [generate-baselines, review-baselines]
-    # Only the reviewed workflow on main may commit, so an edited copy dispatched
-    # from another branch cannot widen what gets committed.
+    # Commits only when dispatched from main. An unedited copy run from another
+    # ref skips this job; check that it ran before reporting a commit.
     if: ${{ github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10

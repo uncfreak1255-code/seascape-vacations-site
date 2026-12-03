@@ -86,8 +86,8 @@ agent PR carries Sawyer's account, so routing by actor sent them all there.
   regenerates the pictures on a hosted macOS runner and uploads a
   `baseline-review` artifact (`before/` and `after/` copies of each changed
   picture). The commit job then commits without a manual approval (Sawyer,
-  2026-12-03; he checks design changes on his phone before merge). It runs only
-  from the workflow on `main` and accepts only `.png` files under
+  2026-12-03; he checks design changes on his phone before merge). Dispatch it
+  from `main`; on any other ref the commit job skips. It accepts only `.png` files under
   `tests/visual/__screenshots__/`. The bot commit does not start the PR checks
   again; push one real commit to
   run them. Use only your own PR branch and report the run ID and the pushed

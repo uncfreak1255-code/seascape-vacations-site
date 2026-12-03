@@ -187,7 +187,8 @@ test("self-hosted workflows keep untrusted branch code off Sawyer's Mac", () => 
   const baselineRunners = [...baselines.matchAll(/^ +runs-on: (.+)$/gm)].map(([, runner]) => runner);
   assert.ok(baselineRunners.length);
   assert.ok(baselineRunners.every(runner => !/self-hosted/.test(runner)), baselineRunners.join());
-  assert.match(baselines, /^    if: \$\{\{ github\.ref == 'refs\/heads\/main' \}\}$/m);
+  const commitJob = baselines.split(/^  commit-baselines:$/m)[1] ?? '';
+  assert.match(commitJob, /^    if: \$\{\{ github\.ref == 'refs\/heads\/main' \}\}$/m);
   assert.match(baselines, /Staged files outside the baseline pictures/);
   assert.match(baselines, /Artifact holds files other than \.png pictures/);
 });
