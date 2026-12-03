@@ -20,6 +20,7 @@
 .g-share-desktop{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0;border:0;background:none;color:var(--g-ink);font:600 14px/1.3 Inter,sans-serif;cursor:pointer}
 .g-share-desktop .ui-icon{font-size:18px}
 .g-share-desktop[hidden]{display:none}
+.g-heading-check{font:600 14px/1.3 Inter,sans-serif}
 
 .g-gallery-frame{max-width:none;margin:0 0 20px;border-radius:12px;overflow:hidden}
 .g-gallery{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:minmax(180px,1fr) minmax(180px,1fr);gap:8px;height:min(52vw,480px);padding:0;margin:0;background:var(--g-bg)}

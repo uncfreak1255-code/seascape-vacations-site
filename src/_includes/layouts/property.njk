@@ -21,6 +21,7 @@ pageScript: "/assets/js/property-gallery.js"
     <div class="g-property-actions">
       <button class="g-inline-link g-share-desktop" type="button" data-share aria-label="Share {{ property.name }}" hidden>{{ uiIconMore('share') }} Share</button>
       {% if stayStories[property.slug] %}<a class="g-inline-link story-jump" href="#stay-story">Watch the stay · 15 sec</a>{% endif %}
+      <a data-property-slug="{{ property.slug }}" class="g-inline-link g-heading-check" href="#booking" data-booking-action data-track-event="property_check_availability_click" data-page-slug="{{ property.slug }}" data-placement="property_heading">Check dates</a>
       <a class="g-inline-link" href="/properties/{% if not propertyDetails %}?compare={{ property.slug }}{% endif %}" data-trip-link>{% if propertyDetails %}Compare our homes{% else %}View comparison{% endif %} <span aria-hidden="true">→</span></a>
     </div>
   </header>
