@@ -174,3 +174,45 @@ Integrated main b95c7030 without changing the approved design. Full release gate
 Baseline workflow 41354457757 committed seven intended desktop/mobile images at 193dc4cc, including new full-page Relaxing Oasis coverage. The homepage mobile reference remains unchanged. Inventory-derived owner-page cards/count also refresh. Browser fixtures now include listing607228 and eight homes: the old seven-home mock was observed failing closed as an incomplete availability response, then corrected; product fallback behavior was preserved. Final full visual run and current-head CI/review precede release. Deployment and live proof remain separate pending steps, not claims made by this source checkpoint.
 
 Final release regression checks supersede the earlier static tablet result: resizing from phone to 768px exposed text overflow because eight fan cards were too narrow. Reused the approved upright, native scrolling card strip through 1050px; desktop fan above 1050px and phone presentation remain unchanged. The existing viewport-matrix test failed before this repair and passed afterward. Rendered tablet review: Approved; readable two-card view, visible next-card cue, original Waterline typography and photos, no new assets or motion. Five-width checks (375/390/768/1024/1440) passed, including scrolling to the eighth card. Nine affected desktop/mobile tests passed; one desktop-only matrix is intentionally skipped on the mobile project. Test fixtures now preserve Relaxing Oasis's existing noindex/schema omission and lack of an offer module instead of inventing new claims.
+
+## December 3 — indexing approval
+
+Sawyer approved releasing the indexing hold for this page on December 3. The
+October inventory hold and the November decision to preserve it describe
+earlier releases. The verified five-room inventory shipped in #846. The
+included pool-heat wording shipped in #1100. The direct booking link still
+targets listing 607228.
+
+### Changed public source files
+
+- `src/properties/relaxing-oasis/index.njk` — remove the page-level exclusion.
+  Existing robots and sitemap templates handle eligibility.
+
+## Gate 0 — Relaxing Oasis indexing
+
+| Field | Evidence |
+| --- | --- |
+| Target query family | Relaxing Oasis Bradenton, Relaxing Oasis Pool Putt Putt Gameroom, Relaxing Oasis Bradenton direct booking |
+| Searcher intent | Guest booking |
+| Current Seascape URL | https://seascape-vacations.com/properties/relaxing-oasis/ |
+| SERP observed date | 2026-12-03 |
+| SERP stale after | 2026-12-10 |
+| Current proof | [December 3 URL Inspection](https://search.google.com/search-console/inspect?resource_id=sc-domain:seascape-vacations.com&id=SNDEgVTI-2N6ZnqjYRRHAw) returned Excluded by noindex tag, successful fetch, allowed crawl and matching canonical. Live HTML confirmed the directive and the sitemap omitted the page. Page-level search and booking metrics are unverified. |
+| Top visible competitors | [Airbnb](https://www.airbnb.com/rooms/1058749460710083310), [Vrbo](https://www.vrbo.com/en-gb/p3874638vb), [ByOwner](https://www.byowner.com/vacation-rentals-details/private-vacation-home/relaxing-oasis-pool-putt-putt-gameroom-13147772) surfaced in the branded web search sample. |
+| Competitor angle | Each marketplace or directory presents the same home with photos, sleeping capacity and amenities. |
+| Visual/format gap | The existing Seascape gallery, room breakdown and date picker serve the branded booking intent. |
+| Seascape gap | The directly bookable property page is excluded from search despite internal links from the catalog and Bradenton stay page. |
+| Search fit | The exact property name and Bradenton location lead to the existing first-party booking handoff. |
+| Local/GBP proof | N/A for this exact-property booking query. |
+| AEO/readback note | Google search eligibility is a prerequisite for this URL to appear in Google AI features. Citation lift is unmeasured. |
+| Recommendation | Improve discovery by lifting the route's indexing exclusion. |
+
+Verify after scheduled publication that the page returns 200, retains its
+canonical and 607228 handoff, has no noindex directive, and appears exactly once
+in the sitemap. Recheck Search Console after recrawl. Site owns the
+keep-or-revert review on 2027-01-04. Keep when those checks pass and the facts
+and booking path remain valid. Restore the exclusion via PR if the verified
+inventory or canonical booking identity becomes unreliable. If Google has not
+recrawled or selected the page, record the observed reason and recheck before
+drawing a commercial conclusion. Use the existing accountability report for
+the verdict and available page-level search and booking handoff evidence.
