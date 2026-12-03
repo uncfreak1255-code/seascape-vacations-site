@@ -193,32 +193,57 @@ function roomPhotos(photos) {
   }).slice(0, 8).map((photo) => ({ ...photo, caption: photoCaption(photo) }));
 }
 
-// One card per sleeping room: name, beds, and the best matching bedroom/bunk photo when we have one.
+// True when this room itself sleeps on bunks — not when the bed line only mentions another bunk room.
+function isBunkArrangement(name, beds) {
+  if (/\bbunk/.test(name)) return true;
+  return /\bbunk beds?\b|\bbunk configuration\b|\b(?:twin|full|queen|king)-over-|\bbunk with\b/i.test(beds);
+}
+
+// Score a sleeping-room → photo match. 0 means unverified: keep the bed icon instead of guessing.
+function sleepingPhotoScore(parts, photo) {
+  const name = parts.name.toLowerCase();
+  const beds = parts.beds.toLowerCase();
+  const room = `${name} ${beds}`;
+  const cap = photoCaption(photo).toLowerCase();
+  const roomIsBunk = isBunkArrangement(name, beds);
+  const capIsBunk = /\bbunk/.test(cap);
+  // A bunk room and a bunk photo must agree; never show the other bed type.
+  if (roomIsBunk !== capIsBunk) return 0;
+
+  let score = 0;
+  const numbered = name.match(/bedroom\s*(\d+)/);
+  if (numbered) {
+    if (new RegExp(`bedroom\\s*${numbered[1]}\\b`).test(cap)) score += 100;
+    else if (/bedroom\s*\d+/.test(cap)) return 0;
+  }
+  if (/primary/.test(name) && /primary/.test(cap)) score += 80;
+  if (/\b(detached|suite)\b/.test(name) && /\b(detached|suite|sleeping space)\b/.test(cap)) score += 80;
+  if (roomIsBunk && capIsBunk) score += 70;
+  if (/\bqueen\b/.test(room) && /\bqueen\b/.test(cap)) score += 50;
+  if (/\bking\b/.test(room) && /\bking\b/.test(cap)) score += 50;
+  if (/\btwin\b/.test(room) && /\btwin\b/.test(cap)) score += 40;
+  if (/\bfull\b/.test(room) && /\bfull\b/.test(cap) && !roomIsBunk) score += 40;
+  return score;
+}
+
+// One card per sleeping room: name, beds, and a verified bedroom/bunk photo when the caption matches.
 function sleepingRooms(rooms, photos) {
   const bedPhotos = (photos || []).filter((photo) => /\b(bed|bunk|sleep)/i.test(photoCaption(photo)));
   const used = new Set();
   return (rooms || []).map((room) => {
     const parts = roomParts(room);
-    const name = parts.name.toLowerCase();
     let photo = null;
+    let best = 0;
     for (const candidate of bedPhotos) {
       if (used.has(candidate.src)) continue;
-      const cap = photoCaption(candidate).toLowerCase();
-      const numbered = name.match(/bedroom\s*(\d+)/);
-      if (numbered && new RegExp(`bedroom\\s*${numbered[1]}\\b`).test(cap)) {
+      const score = sleepingPhotoScore(parts, candidate);
+      if (score > best) {
         photo = candidate;
-        break;
-      }
-      if (/bunk/.test(name) && /bunk/.test(cap)) {
-        photo = candidate;
-        break;
-      }
-      if (/primary|king/.test(name) && /primary|king/.test(cap)) {
-        photo = candidate;
-        break;
+        best = score;
       }
     }
-    if (!photo) photo = bedPhotos.find((candidate) => !used.has(candidate.src)) || null;
+    // Require a verified match; an unmatched room keeps the bed icon.
+    if (best < 50) photo = null;
     if (photo) used.add(photo.src);
     return { name: parts.name, beds: parts.beds, photo };
   });

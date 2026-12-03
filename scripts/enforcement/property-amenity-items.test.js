@@ -158,6 +158,8 @@ test("sleeping cards keep every room and assign each bedroom photo at most once"
   );
   assert.equal(sample.length, 3);
   assert.equal(sample[0].name, "Bedroom 1");
+  // Bedroom 1 matches the primary king caption by bed type; Bedroom 2 and the bunk room match by number/name.
+  assert.equal(sample[0].photo.src, "/a.webp");
   assert.equal(sample[1].photo.src, "/b.webp");
   assert.equal(sample[2].photo.src, "/c.webp");
   assert.equal(new Set(sample.map((room) => room.photo && room.photo.src).filter(Boolean)).size, 3);
@@ -168,6 +170,24 @@ test("sleeping cards keep every room and assign each bedroom photo at most once"
     assert.equal(new Set(srcs).size, srcs.length, `${home.slug}: a sleeping photo repeats`);
     for (const room of rooms) {
       assert.ok(room.name && room.beds, `${home.slug}: incomplete sleeping card`);
+      if (!room.photo) continue;
+      const roomText = `${room.name} ${room.beds}`.toLowerCase();
+      const cap = photoCaption(room.photo).toLowerCase();
+      const roomIsBunk = /\bbunk/.test(roomText);
+      const capIsBunk = /\bbunk/.test(cap);
+      assert.equal(roomIsBunk, capIsBunk, `${home.slug}: ${room.name} paired with "${cap}"`);
     }
   }
+});
+
+test("an unmatched sleeping room keeps the bed icon instead of borrowing another bedroom photo", () => {
+  const rooms = sleepingRooms(
+    ["Bedroom 1: one king bed with ensuite bathroom", "Bedroom 4: two full-over-full bunk beds"],
+    [
+      { src: "/bunk.webp", alt: "River House — Bunk room with two full-over-full bunk beds" },
+      { src: "/king.webp", alt: "River House — Bedroom with white bedding and shuttered windows" }
+    ]
+  );
+  assert.equal(rooms[0].photo, null);
+  assert.equal(rooms[1].photo.src, "/bunk.webp");
 });
