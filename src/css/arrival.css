@@ -216,7 +216,7 @@
 .g-scene-controls button:focus-visible{outline:3px solid #2b7fff;outline-offset:3px}
 .g-scene-controls button:active>span{transform:scale(var(--g-press-scale,.97))}
 .g-scene-dots{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:flex;align-items:center;gap:6px;pointer-events:none;filter:drop-shadow(0 1px 2px #0006)}
-.g-scene-dots i{display:block;width:6px;height:6px;border-radius:50%;background:#fff;opacity:.55}
+.g-scene-dots i{display:block;width:6px;height:6px;border-radius:50%;background:var(--g-bg);opacity:.55}
 .g-scene-dots i.on{opacity:1}
 .g-arrival-copy>p:last-child{font-size:16px;line-height:1.55}
 .g-scene-caption p:last-child{font-size:15px;line-height:1.55}
@@ -226,7 +226,7 @@
 @media(hover:hover) and (pointer:fine){
 .g-scene-controls button{opacity:0;transition:opacity 150ms ease}
 .g-arrival:hover .g-scene-controls button,.g-arrival:focus-within .g-scene-controls button,.g-scene-controls button:focus-visible{opacity:1}
-.g-scene-controls button:hover>span{background:var(--g-bg);box-shadow:0 1px 2px rgba(0,0,0,.08),0 8px 24px rgba(0,0,0,.14)}
+.g-scene-controls button:hover>span{background:var(--g-bg)}
 }
 @media(prefers-reduced-motion:reduce){
 .g-scene-controls button,.g-scene-controls button>span{transition:none!important}

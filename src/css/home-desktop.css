@@ -42,7 +42,7 @@ html .guest-site .g-home>.g-scene-picker{display:grid}
 .g-scene-controls button:focus-visible{outline:3px solid #2b7fff;outline-offset:3px}
 .g-scene-controls button:active>span{transform:scale(var(--g-press-scale,.97))}
 .g-scene-dots{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:flex;align-items:center;gap:6px;pointer-events:none;filter:drop-shadow(0 1px 2px #0006)}
-.g-scene-dots i{display:block;width:6px;height:6px;border-radius:50%;background:#fff;opacity:.55}
+.g-scene-dots i{display:block;width:6px;height:6px;border-radius:50%;background:var(--g-bg);opacity:.55}
 .g-scene-dots i.on{opacity:1}
 html .guest-site .g-home>.g-wrap>.g-home-trip{position:relative;z-index:3;width:min(920px,calc(100% - 80px));margin:-44px auto 0;padding:0;border:0;display:block;height:auto}
 html .guest-site .g-home-trip>div:first-child{display:none}
@@ -95,7 +95,6 @@ html .guest-site .g-home-owners{display:grid;grid-template-columns:1fr 1fr;gap:1
 @media(hover:hover) and (pointer:fine){
 .g-scene-controls button{opacity:0;transition:opacity 150ms ease}
 .g-arrival:hover .g-scene-controls button,.g-arrival:focus-within .g-scene-controls button,.g-scene-controls button:focus-visible{opacity:1}
-.g-scene-controls button:hover>span{box-shadow:0 1px 2px rgba(0,0,0,.08),0 8px 24px rgba(0,0,0,.14)}
 html .guest-site .g-home .ts-chip:hover{border-color:var(--g-ink)}
 html .guest-site .g-home .g-postcard:hover,html .guest-site .g-home .hd-ready .g-postcard:hover{transform:none;box-shadow:none;background:var(--g-bg);z-index:auto}
 }
