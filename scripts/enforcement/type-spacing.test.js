@@ -85,7 +85,7 @@ test("Plus Jakarta Sans is self-hosted with font-display swap and no heading ita
   assert.match(fonts, /font-display:swap/);
   assert.match(fonts, /font-weight:400 800/);
   assert.doesNotMatch(fonts, /Instrument Serif[\s\S]{0,80}font-style:italic/);
-  assert.match(fonts, /plus-jakarta-sans-latin-wght-153fc85b7029\.woff2/);
+  assert.match(fonts, /pjs-latin-153fc85b7029\.woff2/);
 });
 
 test("guest-fonts.css ships live v4 colors without unused scale tokens", () => {
@@ -118,7 +118,7 @@ test("concatenated guest.css stays near origin/main (stylesheet ratchet)", () =>
 
 test("guest pages preload Plus Jakarta Sans, including the owner hub", () => {
   const layout = read("src/_includes/layouts/guest.njk");
-  assert.match(layout, /plus-jakarta-sans-latin-wght-153fc85b7029\.woff2/);
+  assert.match(layout, /pjs-latin-153fc85b7029\.woff2/);
   assert.doesNotMatch(layout, /pageStylesheet and 'owner\.css'/);
 });
 
@@ -127,5 +127,5 @@ test("owner landers preload Plus Jakarta Sans for ALL-SANS headings", () => {
   const preloads = read("src/_includes/partials/guest-font-preloads.njk");
   assert.doesNotMatch(lander, /partials\/local-font-head\.njk/);
   assert.match(lander, /partials\/guest-font-preloads\.njk/);
-  assert.match(preloads, /plus-jakarta-sans-latin-wght-153fc85b7029\.woff2/);
+  assert.match(preloads, /pjs-latin-153fc85b7029\.woff2/);
 });

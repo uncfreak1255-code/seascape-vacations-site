@@ -1,4 +1,4 @@
-/* Review carousel, Air palette: white cards with a thin border on a larger screen, Plus Jakarta Sans only. One card and a peek of the next, swiped like a booking app; the arrows show on a larger screen only. */
+/* Review carousel, Air palette: white cards with a thin border on a larger screen, guest sans only. One card and a peek of the next, swiped like a booking app; the arrows show on a larger screen only. */
 #reviews.review-swipe{overflow:hidden;min-width:0}
 #reviews.review-swipe .g-label{margin-bottom:12px}
 #reviews.review-swipe h2{margin-bottom:18px}
