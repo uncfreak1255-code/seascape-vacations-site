@@ -251,10 +251,39 @@
     if (!t) return;
     if (t.hasAttribute('data-dates-open')) openDates(); else openInfo(t);
   });
-  // The bottom bar's button opens the calendar until dates are chosen; after that it keeps its booking job.
+  // Guests sheet: mid-page booking card is hidden on phones, so needs-guests must open here.
+  var guestsSheet = null;
+  function openGuests() {
+    if (!form) return;
+    var select = form.querySelector('.g-guests');
+    if (!select) return;
+    guestsSheet = guestsSheet || make('g-sheet-guests');
+    guestsSheet.title.textContent = 'Who’s coming?';
+    guestsSheet.sub.textContent = '';
+    guestsSheet.foot.hidden = true;
+    guestsSheet.body.innerHTML = '<label class="g-sheet-guests-label" for="g-sheet-guests-select">Guests</label><select class="g-sheet-guests-select" id="g-sheet-guests-select"></select>';
+    var sheetSelect = guestsSheet.body.querySelector('select');
+    sheetSelect.innerHTML = select.innerHTML;
+    sheetSelect.value = select.value;
+    sheetSelect.addEventListener('change', function () {
+      select.value = sheetSelect.value;
+      select.dispatchEvent(new Event('input', { bubbles: true }));
+      select.dispatchEvent(new Event('change', { bubbles: true }));
+      guestsSheet.el.close();
+    });
+    guestsSheet.el.showModal();
+    sheetSelect.focus();
+  }
+
+  // Bottom bar: no dates → calendar; dates but no guests → guests sheet; otherwise keep booking.
   var cta = doc.querySelector('.g-mobile-booking [data-booking-action]');
   if (cta && form) cta.addEventListener('click', function (e) {
-    if (phone.matches && cta.getAttribute('href') === '#booking' && !(form.querySelector('.g-arrive').value && form.querySelector('.g-depart').value)) { e.preventDefault(); openDates(); }
+    if (!phone.matches || cta.getAttribute('href') !== '#booking') return;
+    var arrive = form.querySelector('.g-arrive').value;
+    var depart = form.querySelector('.g-depart').value;
+    var guests = form.querySelector('.g-guests').value;
+    if (!(arrive && depart)) { e.preventDefault(); openDates(); return; }
+    if (!guests) { e.preventDefault(); openGuests(); }
   });
 
   // The bottom bar has room for "Dec 14 – 21 · 4 guests", not the long label the page uses elsewhere; with no dates it asks for them, as Airbnb's bar does.

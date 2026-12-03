@@ -121,3 +121,20 @@ test('without the home calendar every future night stays open, up to 60 nights',
   await expect(day(66)).toBeDisabled();
   await expect(day(66)).toHaveClass(/is-short/);
 });
+
+test('dates without a guest count open the guests sheet from the sticky bar', async ({ page }) => {
+  const t = todayET();
+  await page.goto(`/properties/dockside-dreams/?arrive=${plus(t, 10)}&depart=${plus(t, 14)}&visual-test=1`);
+  await expect(page.locator('html.g-sheets-ready')).toHaveCount(1);
+  await expect(page.locator('.g-arrive')).toHaveValue(plus(t, 10));
+  await expect(page.locator('.g-depart')).toHaveValue(plus(t, 14));
+  await expect(page.locator('.g-guests')).toHaveValue('');
+  await expect(page.locator('.g-mobile-booking [data-booking-action]')).toHaveAttribute('href', '#booking');
+  await page.locator('.g-mobile-booking [data-booking-action]').click();
+  const sheet = page.locator('#g-sheet-guests');
+  await expect(sheet).toBeVisible();
+  await expect(sheet.locator('.g-sheet-title')).toHaveText(/who/i);
+  await sheet.locator('#g-sheet-guests-select').selectOption('4');
+  await expect(page.locator('dialog[open]')).toHaveCount(0);
+  await expect(page.locator('.g-guests')).toHaveValue('4');
+});
