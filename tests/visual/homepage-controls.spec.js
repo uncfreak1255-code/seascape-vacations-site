@@ -12,11 +12,20 @@ test('simple controls replace the strip and retain keyboard focus while browsing
   await expect(page.locator('.g-scene:visible h2')).toHaveText('Dockside Dreams');
   next = page.getByRole('button', { name: 'Next featured home', exact: true });
   await expect(next).toBeFocused();
-  await expect(page.locator('.g-scene:visible')).toContainText('Home 2 of 8');
+  await expect(page.locator('.g-scene:visible .g-scene-count')).toHaveText('Home 2 of 8');
+  await expect(page.locator('.g-scene:visible .g-scene-dots i')).toHaveCount(8);
+  await expect(page.locator('.g-scene:visible .g-scene-dots i.on')).toHaveCount(1);
+  await expect(page.locator('.g-scene:visible .g-scene-dots i.on')).toHaveCSS('opacity', '1');
+  const nextVisual = page.locator('.g-scene:visible button[data-scene-step="1"] > span');
+  await expect(nextVisual).toHaveCSS('width', '32px');
+  await expect(nextVisual).toHaveCSS('height', '32px');
+  await expect(nextVisual).toHaveCSS('border-radius', '50%');
+  await expect(nextVisual).toHaveCSS('background-color', 'rgb(255, 255, 255)');
   await next.press('Home');
   await expect(page.locator('.g-scene:visible h2')).toHaveText('The Oasis');
   await page.getByRole('button', { name: 'Prev featured home', exact: true }).click();
   await expect(page.locator('.g-scene:visible h2')).toHaveText('Relaxing Oasis');
+  await expect(page.locator('.g-scene:visible .g-scene-count')).toHaveText('Home 8 of 8');
 });
 
 test('the homepage fetches only its matching responsive Oasis hero', async ({ page }, testInfo) => {

@@ -207,16 +207,28 @@
 /* Selected homepage candidate: fonts and native form remain Waterline. */
 .g-scene-picker[hidden],.g-scene-controls[hidden]{display:none}
 .g-scene picture{display:contents}
-.g-scene-controls{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:150px;font-family:Inter,sans-serif}
-.g-scene-controls>span{grid-column:1/-1;font-size:12px;text-align:center;line-height:1.4}
-.g-scene-controls button{font:500 13px Inter,sans-serif;min-height:44px;min-width:44px;padding:8px;color:white;border:1px solid color-mix(in srgb,currentColor 50%,transparent);border-radius:4px;background:#00000066;cursor:pointer}
-.g-scene-controls button:hover{background:var(--g-ink)}
-.g-scene-controls button:focus-visible{outline:3px solid var(--g-citron);outline-offset:3px}
+.g-scene-controls{position:absolute;inset:0;z-index:3;pointer-events:none;font-family:Inter,sans-serif}
+.g-scene-controls button{position:absolute;top:50%;transform:translateY(-50%);display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--g-ink);cursor:pointer;pointer-events:auto;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.g-scene-controls button[data-scene-step="-1"]{left:12px}
+.g-scene-controls button[data-scene-step="1"]{right:12px}
+.g-scene-controls button>span{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:var(--g-bg);box-shadow:0 1px 2px rgba(0,0,0,.06),0 6px 20px rgba(0,0,0,.10);font-size:16px;line-height:1;transition:transform 120ms var(--g-ease-out,cubic-bezier(.23,1,.32,1)),background-color 150ms ease,box-shadow 150ms ease}
+.g-scene-controls button svg{display:block;width:1em;height:1em}
+.g-scene-controls button:focus-visible{outline:3px solid #2b7fff;outline-offset:3px}
+.g-scene-controls button:active>span{transform:scale(var(--g-press-scale,.97))}
+.g-scene-dots{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:flex;align-items:center;gap:6px;pointer-events:none;filter:drop-shadow(0 1px 2px #0006)}
+.g-scene-dots i{display:block;width:6px;height:6px;border-radius:50%;background:#fff;opacity:.55}
+.g-scene-dots i.on{opacity:1}
 .g-arrival-copy>p:last-child{font-size:16px;line-height:1.55}
 .g-scene-caption p:last-child{font-size:15px;line-height:1.55}
 .g-collection .g-section-heading>p,.g-postcard>p{font-size:15px;line-height:1.6}
 .g-postcard .g-label{font-size:13px;letter-spacing:.04em;line-height:1.5}
 #home-trip label[for="home-trip-arrive"]{font-weight:500}
-@media(max-width:700px){.g-scene-caption{grid-template-columns:minmax(0,1fr) 112px;gap:8px 12px}
-.g-scene-controls{grid-column:2;grid-row:1/3;width:112px;align-self:end}
-.g-scene-controls button{padding:6px;font-size:12px}}
+@media(hover:hover) and (pointer:fine){
+.g-scene-controls button{opacity:0;transition:opacity 150ms ease}
+.g-arrival:hover .g-scene-controls button,.g-arrival:focus-within .g-scene-controls button,.g-scene-controls button:focus-visible{opacity:1}
+.g-scene-controls button:hover>span{background:var(--g-bg);box-shadow:0 1px 2px rgba(0,0,0,.08),0 8px 24px rgba(0,0,0,.14)}
+}
+@media(prefers-reduced-motion:reduce){
+.g-scene-controls button,.g-scene-controls button>span{transition:none!important}
+.g-scene-controls button:active>span{transform:none}
+}

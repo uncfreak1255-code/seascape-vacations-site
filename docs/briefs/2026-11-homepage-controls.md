@@ -16,7 +16,7 @@ Implement `docs/design/homepage-controls.md`, quoting Sawyer: “lets go with th
 
 ## Copy pass
 
-Draft the copy: `Prev`, `Next`, `Home N of 8`, accessible `Previous featured home` / `Next featured home`. Remove internal wording: no trial/concept/approval terms reach the page. Check voice and specificity: short functional labels describe manual browsing; the ordinal comes from the actual scene list. Existing property facts and prose are preserved. Independent Voice Editor approval remains part of review.
+Draft the copy: accessible `Prev featured home` / `Next featured home`; keep `Home N of 8` as visually hidden / aria-live text only (dots show position). Remove internal wording: no trial/concept/approval terms reach the page. Check voice and specificity: short functional labels describe manual browsing; the ordinal comes from the actual scene list. Existing property facts and prose are preserved. Independent Voice Editor approval remains part of review.
 
 This is an approved UI implementation, not a search-driven page or metadata expansion. No SERP research or analytics lift is asserted.
 
