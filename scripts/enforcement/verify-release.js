@@ -23,6 +23,8 @@ function run(command, args, options = {}) {
   const startedAt = process.hrtime.bigint();
   const result = spawnSync(command, args, {
     encoding: "utf8",
+    // Unit suites print more than Node's 1 MiB default; truncate would false-fail the gate.
+    maxBuffer: 64 * 1024 * 1024,
     ...options
   });
 
