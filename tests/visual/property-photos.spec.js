@@ -1,7 +1,8 @@
 const { test, expect } = require('@playwright/test');
 
-// Phone look B (2026-12-02): the home's own photos beside its highlights and in a row of rooms,
-// and the tapped home card's photo grows into the home page photo (view transition names).
+// Phone look C, the Airbnb app look (Sawyer's app videos, 2026-12-02 and 2026-12-03): the home's own photos
+// beside its highlights and in a row of rooms, the tapped home card's photo grows into the home page photo
+// (view transition names), and the bar, reviews and Things to know read like the app.
 const phoneOnly = (testInfo) => test.skip(!testInfo.project.name.includes('mobile'), 'phone only');
 const innerHeightOf = (page) => page.viewportSize().height;
 
