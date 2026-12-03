@@ -114,6 +114,30 @@ function highlightIcon(text) {
   return best ? best.icon : "check";
 }
 
+// Soft-clay tile art for highlight rows (images/icons/clay/*.webp). First left-to-right match wins.
+const CLAY_ICONS = [
+  [/\bpickleball\b/i, "pickleball"],
+  [/\bputting\b/i, "putting-green"],
+  [/\bgame room\b|\barcade\b/i, "game-room"],
+  [/\bwaterfront dock\b|\bdock\b/i, "boat-dock"],
+  [/\bwaterfront\b/i, "waterfront-sunset"],
+  [/\bhot tubs?\b|\bspa\b/i, "hot-tub"],
+  [/\b(heated )?pools?\b|\babove-ground pool\b/i, "private-pool"],
+  [/\b(downtown|location|armands|img academy|boat\s*ramp|near)\b/i, "location-map-pin"],
+  [/\bbeach\b/i, "beach-umbrella"],
+  [/\bpet\b/i, "pet-friendly"],
+  [/\bwifi\b/i, "fast-wifi"],
+  [/\bcheck-?in\b|\bkey\b/i, "self-check-in-key"]
+];
+function highlightClayIcon(text) {
+  let best = null;
+  for (const [pattern, icon] of CLAY_ICONS) {
+    const at = String(text || "").search(pattern);
+    if (at > -1 && (!best || at < best.at)) best = { at, icon };
+  }
+  return best ? best.icon : null;
+}
+
 // "Things to know": a note's first sentence is its bold title, the rest its grey line, with the icon of the first thing it names (Airbnb-style rows). The words stay as written.
 const NOTE_ICONS = [
   [/\bparking\b|\bdriveway\b|\bcars?\b/i, "car"],
@@ -306,6 +330,8 @@ function highlightRows(highlights, property) {
   const rows = titles.map((title, index) => ({
     title,
     detail: details[index],
+    // Clay tile replaces the feature photo when a matching clay icon exists.
+    clayIcon: highlightClayIcon(title),
     photo: photos[index] || null,
     icon: highlightIcon(title)
   }));
@@ -402,6 +428,7 @@ module.exports = {
   propertyAmenityItems,
   propertyAmenityGroups,
   highlightIcon,
+  highlightClayIcon,
   highlightDetail,
   highlightRows,
   noteParts,

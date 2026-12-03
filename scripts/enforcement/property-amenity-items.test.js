@@ -4,7 +4,8 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const test = require("node:test");
-const { propertyAmenityItems, propertyAmenityGroups, highlightIcon, highlightRows, noteParts, roomParts, highlightPhotos, roomPhotos, sleepingRooms, photoCaption, AMENITIES, CATEGORY_ORDER } = require("../property-amenity-items");
+const { propertyAmenityItems, propertyAmenityGroups, highlightIcon, highlightClayIcon, highlightRows, noteParts, roomParts, highlightPhotos, roomPhotos, sleepingRooms, photoCaption, AMENITIES, CATEGORY_ORDER } = require("../property-amenity-items");
+const propertyLocations = require("../../src/_data/propertyLocations");
 const { AMENITY_LABELS } = require("../regenerate-property-surfaces");
 
 const root = path.resolve(__dirname, "..", "..");
@@ -114,6 +115,36 @@ test("highlight rows keep real titles and only add a second line from existing c
       if (!row.detail) continue;
       const haystack = [home.guestFacts?.fitNote, home.guestFacts?.tagline, home.guestFacts?.summary, home.description].join(" ");
       assert.ok(haystack.includes(row.detail), `${home.slug}: invented detail "${row.detail}"`);
+    }
+  }
+});
+
+test("highlight rows prefer a clay tile when a matching soft-clay icon exists", () => {
+  assert.equal(highlightClayIcon("Private Pool & Spa"), "private-pool");
+  assert.equal(highlightClayIcon("Waterfront Dock"), "boat-dock");
+  assert.equal(highlightClayIcon("Downtown Location"), "location-map-pin");
+  assert.equal(highlightClayIcon("Basketball Hoop & Putting Green"), "putting-green");
+  assert.equal(highlightClayIcon("Something unknown"), null);
+  for (const home of properties) {
+    for (const row of highlightRows(home.highlights, home)) {
+      if (!row.clayIcon) continue;
+      assert.match(row.clayIcon, /^[a-z0-9-]+$/, `${home.slug}: bad clay slug ${row.clayIcon}`);
+    }
+  }
+});
+
+test("every published home has a neighborhood map centered away from any house coordinate", () => {
+  for (const home of properties) {
+    const location = propertyLocations[home.slug];
+    assert.ok(location, `${home.slug}: missing propertyLocations entry`);
+    assert.ok(location.areaLabel, `${home.slug}: missing area label`);
+    assert.ok(location.mapSrc.startsWith("/images/maps/"), `${home.slug}: mapSrc ${location.mapSrc}`);
+    assert.ok(fs.existsSync(path.join(root, location.mapSrc.slice(1))), `${home.slug}: missing ${location.mapSrc}`);
+    assert.notEqual(location.driveTime, "About 15 minutes to Anna Maria Island");
+    if (home.latitude != null && home.longitude != null) {
+      const dLat = Math.abs(location.center.lat - home.latitude);
+      const dLng = Math.abs(location.center.lng - home.longitude);
+      assert.ok(dLat > 0.002 || dLng > 0.002, `${home.slug}: map center too close to house`);
     }
   }
 });

@@ -6,16 +6,32 @@ const { test, expect } = require('@playwright/test');
 const phoneOnly = (testInfo) => test.skip(!testInfo.project.name.includes('mobile'), 'phone only');
 const innerHeightOf = (page) => page.viewportSize().height;
 
-test('phone highlights show the home\'s own photo, or keep the icon when no photo fits', async ({ page }, testInfo) => {
+test('phone highlights show clay tiles when a soft-clay icon matches, else photo or line icon', async ({ page }, testInfo) => {
   phoneOnly(testInfo);
   await page.goto('/properties/dockside-dreams/?visual-test=1');
   const rows = page.locator('.g-highlights li');
   await expect(rows).toHaveCount(2);
-  await expect(rows.locator('.g-highlight-photo:visible')).toHaveCount(2);
+  await expect(rows.locator('.g-highlight-clay:visible')).toHaveCount(2);
+  await expect(rows.locator('.g-highlight-photo:visible')).toHaveCount(0);
   await expect(rows.locator('.ui-icon:visible')).toHaveCount(0);
   await page.goto('/properties/sarasota-luxe/?visual-test=1');
+  await expect(page.locator('.g-highlights li .g-highlight-clay:visible')).toHaveCount(2);
   await expect(page.locator('.g-highlight-photo')).toHaveCount(0);
-  await expect(page.locator('.g-highlights li .ui-icon:visible')).toHaveCount(2);
+  await expect(page.locator('.g-highlights li .ui-icon:visible')).toHaveCount(0);
+});
+
+test('Where you\'ll be shows a static general-area map with OpenStreetMap credit', async ({ page }) => {
+  await page.goto('/properties/coastal-stay/?visual-test=1');
+  const where = page.locator('#where');
+  await expect(where.getByRole('heading', { name: 'Where you’ll be' })).toBeVisible();
+  await expect(where.locator('.g-where-area')).toHaveText('Village Green, west Bradenton');
+  await expect(where.locator('.g-where-chip')).toHaveText('General area');
+  await expect(where.locator('.g-where-attr')).toContainText('OpenStreetMap');
+  await expect(where.locator('.g-where-map img')).toHaveAttribute('src', '/images/maps/coastal-stay.webp');
+  await expect(where.locator('.g-where-drive')).toHaveCount(0);
+  await page.goto('/properties/dockside-dreams/?visual-test=1');
+  await expect(page.locator('#where .g-where-area')).toHaveText('West Bradenton');
+  await expect(page.locator('#where .g-where-drive')).toContainText('Palma Sola Causeway');
 });
 
 test('the phone room row names each photo and opens the photo viewer', async ({ page }, testInfo) => {
@@ -29,12 +45,13 @@ test('the phone room row names each photo and opens the photo viewer', async ({ 
   await expect(page.locator('.g-photo-dialog[open]')).toHaveCount(1);
 });
 
-test('desktop keeps the icons and leaves out the room row', async ({ page }, testInfo) => {
+test('desktop keeps clay tiles and leaves out the room row', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name.includes('mobile'), 'desktop only');
   await page.goto('/properties/dockside-dreams/?visual-test=1');
   await expect(page.locator('.g-highlight-photo:visible')).toHaveCount(0);
   await expect(page.locator('.g-room-photos')).toBeHidden();
-  await expect(page.locator('.g-highlights li .ui-icon:visible')).toHaveCount(2);
+  await expect(page.locator('.g-highlights li .g-highlight-clay:visible')).toHaveCount(2);
+  await expect(page.locator('.g-highlights li .ui-icon:visible')).toHaveCount(0);
 });
 
 test('the phone page starts with the photo; its menu keeps the phone number and the owners link', async ({ page }, testInfo) => {

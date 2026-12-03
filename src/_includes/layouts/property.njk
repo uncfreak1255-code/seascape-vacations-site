@@ -4,6 +4,7 @@ pageStylesheet: "/css/property-gallery.css"
 pageScript: "/assets/js/property-gallery.js"
 ---
 {% from "partials/ui-icon-more.njk" import uiIconMore %}
+{% from "partials/ui-icon.njk" import uiIcon %}
 {% if propertyDetails %}{% set property = propertyDetails %}{% else %}{% set property = properties | propertyBySlug(propertySlug) %}{% endif %}
 {% set facts = property.guestFacts %}
 {% set noOrdinaryPets = property.id == "189511" or property.id == "135880" or property.id == "206016" or property.id == "135881" or property.id == "607228" %}
@@ -46,7 +47,7 @@ pageScript: "/assets/js/property-gallery.js"
     <section id="overview" class="g-detail-section">
       <h2>About this home</h2>
       {% set highlightRows = property.highlights | highlightRows(property) %}
-      <ul class="g-highlights">{% for row in highlightRows %}<li>{% if row.photo %}<img class="g-highlight-photo" src="{{ row.photo.src | replace('.webp', '-160.webp') }}" alt="" width="56" height="56" loading="lazy" decoding="async">{% endif %}{{ uiIconMore(row.icon) }}<span class="g-highlight-copy"><strong>{{ row.title }}</strong>{% if row.detail %}<small>{{ row.detail }}</small>{% endif %}</span></li>{% endfor %}</ul>
+      <ul class="g-highlights">{% for row in highlightRows %}<li>{% if row.clayIcon %}<img class="g-highlight-clay" src="/images/icons/clay/{{ row.clayIcon }}.webp" alt="" width="56" height="56" loading="lazy" decoding="async">{% elif row.photo %}<img class="g-highlight-photo" src="{{ row.photo.src | replace('.webp', '-160.webp') }}" alt="" width="56" height="56" loading="lazy" decoding="async">{% else %}{{ uiIconMore(row.icon) }}{% endif %}<span class="g-highlight-copy"><strong>{{ row.title }}</strong>{% if row.detail %}<small>{{ row.detail }}</small>{% endif %}</span></li>{% endfor %}</ul>
       <div class="g-about">
         <p class="g-lede" id="overview-lede" data-clamp>{{ facts.summary }}</p>
         <button class="g-more" type="button" data-sheet-open data-sheet-title="About this home" data-sheet-source="#overview-lede" hidden>Show more {{ uiIconMore('chevron-right') }}</button>
@@ -65,6 +66,20 @@ pageScript: "/assets/js/property-gallery.js"
       {% if facts.confirmGuestsAbove %}<p class="g-consideration">Planning for 9–12 guests? Confirm the group size with us before booking.</p>{% endif %}
     </section>
     {% include "partials/property-amenities.njk" %}
+    {% set location = propertyLocations[property.slug] %}
+    {% if location %}
+    <section id="where" class="g-detail-section g-where">
+      <h2>Where you’ll be</h2>
+      <p class="g-where-place">{{ location.place }}</p>
+      <figure class="g-where-map">
+        <img src="{{ location.mapSrc }}" alt="Map of the general area around {{ location.areaLabel }}" width="{{ location.mapWidth }}" height="{{ location.mapHeight }}" loading="lazy" decoding="async">
+        <figcaption class="g-where-chip">General area</figcaption>
+        <p class="g-where-attr">© OpenStreetMap contributors</p>
+      </figure>
+      <h3 class="g-where-area">{{ location.areaLabel }}</h3>
+      {% if location.driveTime %}<p class="g-where-drive"><span class="g-where-drive-icon" aria-hidden="true">{{ uiIcon('car') }}</span><strong>{{ location.driveTime }}</strong></p>{% endif %}
+    </section>
+    {% endif %}
     <section id="before-booking" class="g-detail-section">
       <h2>Things to know</h2>
       <div class="g-know">
