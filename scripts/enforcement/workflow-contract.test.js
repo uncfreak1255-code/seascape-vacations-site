@@ -183,11 +183,11 @@ test("self-hosted workflows keep untrusted branch code off Sawyer's Mac", () => 
 
   assert.match(liveSmoke, /github\.triggering_actor == 'uncfreak1255-code'/);
   // Baseline refresh runs branch code, so it stays on hosted runners; the owner
-  // approves the commit through the `visual-baselines` environment instead.
+  // reviews design changes on the PR; only the workflow on main may commit.
   const baselineRunners = [...baselines.matchAll(/^ +runs-on: (.+)$/gm)].map(([, runner]) => runner);
   assert.ok(baselineRunners.length);
   assert.ok(baselineRunners.every(runner => !/self-hosted/.test(runner)), baselineRunners.join());
-  assert.match(baselines, /^    environment: visual-baselines$/m);
+  assert.match(baselines, /^    if: \$\{\{ github\.ref == 'refs\/heads\/main' \}\}$/m);
   assert.match(baselines, /Staged files outside the baseline pictures/);
   assert.match(baselines, /Artifact holds files other than \.png pictures/);
 });

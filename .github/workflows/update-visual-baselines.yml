@@ -5,10 +5,10 @@ name: Update Visual Baselines
 # for hosted runs), then commits them back to the target branch. Use this to
 # re-baseline after an INTENTIONAL design change.
 #
-# Any agent or person with write access may start it. Nothing is committed until
-# the owner approves the `visual-baselines` environment (Settings -> Environments,
-# required reviewer: the owner). The review job lists every changed picture and
-# uploads before/after copies so the owner can look first. The commit job runs no
+# Any agent or person with write access may start it. It commits without a manual
+# approval (Sawyer, 2026-12-03): he reviews every design change on his phone
+# before the PR merges. The review job lists every changed picture and uploads
+# before/after copies. The commit job runs only from the workflow on main, runs no
 # branch code and only accepts .png files under tests/visual/__screenshots__/.
 #
 # Never runs on push or pull_request — it only fires when dispatched.
@@ -154,7 +154,7 @@ jobs:
           {
             echo "## Baseline review: $COUNT changed picture(s)"
             echo
-            echo 'Open the `baseline-review` artifact: `before/` is the committed picture, `after/` is the new one. Approve the `visual-baselines` environment only if the new pictures show the intended design.'
+            echo 'Open the `baseline-review` artifact: `before/` is the committed picture, `after/` is the new one. Check that the new pictures show the intended design before the PR merges.'
             echo
             sed 's/^/    /' "$RUNNER_TEMP/changed.txt"
           } >> "$GITHUB_STEP_SUMMARY"
@@ -169,10 +169,9 @@ jobs:
 
   commit-baselines:
     needs: [generate-baselines, review-baselines]
-    # The owner approves here, once per run, after looking at baseline-review.
-    # Create the environment first: Settings -> Environments -> visual-baselines ->
-    # Required reviewers -> the owner. Without a reviewer this gate does not hold.
-    environment: visual-baselines
+    # Only the reviewed workflow on main may commit, so an edited copy dispatched
+    # from another branch cannot widen what gets committed.
+    if: ${{ github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
