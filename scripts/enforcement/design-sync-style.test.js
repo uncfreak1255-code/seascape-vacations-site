@@ -96,6 +96,22 @@ test('the phone surfaces card carries the live phone CSS', () => {
   assert.ok(card.includes('--r-field:12px'), 'phone card must inline the trip-sheet.css phone block');
 });
 
+test('preview cards define --g-sans and ship the Plus Jakarta face', () => {
+  assert.equal(result.status, 0, result.stderr || result.stdout);
+  const previewDir = path.join(root, out, 'preview');
+  const cards = fs.readdirSync(previewDir).filter((name) => name.endsWith('.html'));
+  assert.ok(cards.length > 0, 'preview cards required');
+  for (const name of cards) {
+    const html = fs.readFileSync(path.join(previewDir, name), 'utf8');
+    assert.match(html, /--g-sans:"Plus Jakarta Sans"/, `${name} must define --g-sans`);
+    assert.match(html, /font-family:'Plus Jakarta Sans'/, `${name} must include the Plus Jakarta @font-face`);
+    assert.match(html, /pjs-latin-153fc85b7029\.woff2/, `${name} must point at the guest UI woff2`);
+  }
+  assert.throws(() => {
+    assert.match('', /--g-sans:"Plus Jakarta Sans"/, 'empty preview must fail');
+  }, /empty preview must fail/);
+});
+
 test('_sync-push.json holds DesignSync-ready arguments matching the manifest', () => {
   assert.equal(result.status, 0, result.stderr || result.stdout);
   const read = (name) => JSON.parse(fs.readFileSync(path.join(root, out, name), 'utf8'));

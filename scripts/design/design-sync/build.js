@@ -125,6 +125,8 @@ function card({ file, group, name, subtitle, viewport, css = [], bodyClass = "gu
 <title>${name}</title>
 <style>
 ${fontFace("../waterline/fonts/")}
+${guestUiFont.faceCss.replace("url('fonts/", "url('../waterline/fonts/")}
+.guest-site,.guest-shell{--g-sans:"${guestUiFont.family}",system-ui,sans-serif}
 ${css.join("\n")}
 ${chromeCss}
 </style>
