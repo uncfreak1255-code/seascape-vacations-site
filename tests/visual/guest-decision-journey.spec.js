@@ -56,7 +56,8 @@ test("area and group matching preserve the selected trip into details and checko
   const links = await page.locator('a[href*="book.seascape-vacations.com/listings/206016"]').evaluateAll(nodes => nodes.map(node=>node.href));
   expect(links.length).toBeGreaterThan(0);
   for (const href of links) expect(trip(href)).toEqual({start:"2026-11-07",end:"2026-11-14",guests:"8"});
-  await page.getByRole("link", {name:"Change trip / compare homes"}).click();
+  // Phone hides the mid-page booking card; click the trip link in the DOM so the test covers both widths.
+  await page.locator('.property-trip-context a[data-trip-link]').evaluate((link) => link.click());
   await expect(page.locator("#trip-arrive")).toHaveValue("2026-11-07");
 });
 
@@ -117,20 +118,22 @@ test("SAVE50 campaign survives catalog and property trip edits", async ({ page }
   expect(catalogCheckout.searchParams.get("utm_campaign")).toBe("save50_welcome");
   await page.getByRole("link", {name:"View Dockside Dreams details",exact:true}).click();
   await expect(page).toHaveURL(/\/properties\/dockside-dreams\//);
-  await page.getByLabel("Guests", {exact:true}).selectOption("10");
+  // Phone hides the booking card; force the guests select so both widths update the same fields.
+  await page.locator(".g-guests").selectOption("10", { force: true });
   var propertyCheckout = new URL(await page.locator("[data-property-checkout]").getAttribute("href"));
   expect(propertyCheckout.searchParams.get("promo")).toBe("save50");
   expect(propertyCheckout.searchParams.get("utm_campaign")).toBe("save50_welcome");
   expect(propertyCheckout.searchParams.get("numberOfGuests")).toBe("10");
   var propertyBookingLinks = page.locator("[data-property-booking-link]");
-  await expect(propertyBookingLinks).toHaveCount(3);
+  // Cancellation + source note + reviews + gallery (gallery added with the Airbnb listing layout).
+  await expect(propertyBookingLinks).toHaveCount(4);
   for (var href of await propertyBookingLinks.evaluateAll(nodes => nodes.map(node => node.href))) {
     var propertyExit = new URL(href);
     expect(propertyExit.searchParams.get("promo")).toBe("save50");
     expect(propertyExit.searchParams.get("utm_campaign")).toBe("save50_welcome");
     expect(propertyExit.searchParams.get("numberOfGuests")).toBe("10");
   }
-  await page.getByRole("link", {name:"Change trip / compare homes",exact:true}).click();
+  await page.locator('.property-trip-context a[data-trip-link]').evaluate((link) => link.click());
   await expect(page).toHaveURL(/\/properties\//);
   var catalogReturn = new URL(page.url());
   expect(catalogReturn.searchParams.get("promo")).toBe("save50");

@@ -42,9 +42,9 @@ for (const p of properties) test(p.name+': identity, sleeping, reviews, real pho
   const schema=await page.locator('script[type="application/ld+json"]').evaluateAll(nodes=>nodes.flatMap(n=>JSON.parse(n.textContent)));
   const rental=schema.find(n=>n['@type']==='VacationRental');
   if (p.slug === 'relaxing-oasis') {
-    // This approved page stays noindex and has no verified coordinates or reviews.
+    // Indexable since #1153, but still no VacationRental schema or reviews until coordinates and proof land.
     expect(rental).toBeUndefined();
-    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /index,\s*follow/);
     await expect(page.locator('#reviews')).toHaveCount(0);
   } else {
     expect(rental.name).toBe(p.name);expect(rental.identifier).toBe('seascape-'+new URL(p.guestFacts.sourceUrl).pathname.split('/').pop());

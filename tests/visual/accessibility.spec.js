@@ -62,7 +62,13 @@ test("named catalog, gallery, and owner regions are not role-less aria-label hos
   await expect(page.locator(".g-gallery:visible, .inpage-book:visible")).toHaveAccessibleName("Dockside Dreams photos");
   assert.equal(await page.locator(".g-gallery:visible, .inpage-book:visible").evaluate((node) => node.tagName), "SECTION");
   await expect(page.locator(".property-trip-context")).toHaveRole("group");
-  await expect(page.locator(".property-trip-context")).toHaveAccessibleName("Your trip");
+  // Phone hides .g-booking, so the trip group drops out of the a11y tree; assert the label attribute there.
+  await expect(page.locator(".property-trip-context")).toHaveAttribute("aria-label", "Your trip");
+  if (await page.locator(".g-booking").evaluate((node) => getComputedStyle(node).display !== "none")) {
+    await expect(page.locator(".property-trip-context")).toHaveAccessibleName("Your trip");
+  } else {
+    await expect(page.locator(".g-mobile-booking")).toBeVisible();
+  }
 
   await gotoMarketingRoute(page, ownerHub);
   await expect(page.locator(".g-owner-steps")).toHaveRole("navigation");
