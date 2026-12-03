@@ -122,7 +122,11 @@ test("AMI area guide uses the v4 page stylesheet and keeps the locked H1 markup"
   assert.doesNotMatch(source, /Playfair Display|Poppins/);
   assert.doesNotMatch(source, /#C9A962|#F5EED6|#FAF7EE|#F7E7CE|#F6F3EB/i);
   assertNoCream(css);
-  assert.match(css, /font-family:"Plus Jakarta Sans"/);
+  assert.match(css, /var\(--g-sans\)/);
+  assert.match(
+    fs.readFileSync(path.join(root, "src", "css", "guest-fonts.css"), "utf8"),
+    /--g-sans:"Plus Jakarta Sans"/
+  );
   assert.match(css, /border-radius:16px/);
   assert.match(css, /\.area-hero\{[^}]*padding:0/);
   assert.doesNotMatch(css, /border-left:\s*\d+px\s+solid/);
