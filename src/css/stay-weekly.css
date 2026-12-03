@@ -26,13 +26,13 @@
 .sv-copy {
   padding:12px 0}
 .sv-eyebrow {
-  font:500 12px/1.4 "Plus Jakarta Sans",sans-serif;
+  font:500 12px/1.4 var(--g-sans);
   letter-spacing:.16em;
   text-transform:uppercase;
   margin:0 0 22px;
   color:var(--sv-muted)}
 .sv-copy h1 {
-  font:600 clamp(44px,5.3vw,72px)/1.02 "Plus Jakarta Sans",sans-serif!important;
+  font:600 clamp(44px,5.3vw,72px)/1.02 var(--g-sans)!important;
   letter-spacing:-.035em!important;
   color:var(--sv-ink)!important;
   margin:0 0 24px!important;
@@ -42,7 +42,7 @@
   font-style:normal;
   font-weight:600}
 .sv-lede {
-  font:400 15px/1.75 "Plus Jakarta Sans",sans-serif;
+  font:400 15px/1.75 var(--g-sans);
   color:var(--sv-muted);
   max-width:390px;
   margin:0 0 28px}
@@ -54,7 +54,7 @@
   border-bottom:1px solid var(--sv-ink);
   padding:8px 0;
   text-decoration:none!important;
-  font:500 14px/1.4 "Plus Jakarta Sans",sans-serif;
+  font:500 14px/1.4 var(--g-sans);
   min-height:44px}
 .sv-compare span {
   transition:transform 150ms}
@@ -64,7 +64,7 @@
   margin:30px 0 0;
   padding-top:20px;
   border-top:1px solid var(--sv-rule);
-  font:400 12px/1.75 "Plus Jakarta Sans",sans-serif;
+  font:400 12px/1.75 var(--g-sans);
   color:var(--sv-muted);
   max-width:345px}
 .sv-guide-note strong {
@@ -103,7 +103,7 @@
   top:24px;
   left:24px;
   color:white;
-  font:500 12px/1.5 "Plus Jakarta Sans",sans-serif;
+  font:500 12px/1.5 var(--g-sans);
   letter-spacing:.12em;
   text-transform:uppercase}
 .sv-photo-top span {
@@ -121,12 +121,12 @@
   right:24px;
   color:white}
 .sv-photo-bottom h2 {
-  font:600 38px/1.1 "Plus Jakarta Sans",sans-serif;
+  font:600 38px/1.1 var(--g-sans);
   margin:0 0 8px;
   color:white!important;
   letter-spacing:-.02em}
 .sv-home-facts {
-  font:400 12px/1.8 "Plus Jakarta Sans",sans-serif;
+  font:400 12px/1.8 var(--g-sans);
   margin:0 0 20px;
   color:#fff}
 .sv-hero .sv-cta,
@@ -143,7 +143,7 @@
   border-radius:4px;
   padding:15px 18px;
   cursor:pointer;
-  font:500 13px/1.4 "Plus Jakarta Sans",sans-serif;
+  font:500 13px/1.4 var(--g-sans);
   text-decoration:none!important;
   transition:transform 120ms,background 150ms}
 .sv-cta:hover {
@@ -156,7 +156,7 @@
 .sv-cta:hover .sv-arrow {
   transform:translateX(4px)}
 .sv-photo-caption {
-  font:400 12px/1.6 "Plus Jakarta Sans",sans-serif;
+  font:400 12px/1.6 var(--g-sans);
   margin:16px 12px 0;
   color:var(--sv-muted);
   display:flex;
@@ -199,10 +199,10 @@
   align-items:start;
   gap:16px}
 .sv-dialog h2 {
-  font:600 34px/1.1 "Plus Jakarta Sans",sans-serif;
+  font:600 34px/1.1 var(--g-sans);
   margin:8px 0 12px}
 .sv-dialog p {
-  font:400 12px/1.7 "Plus Jakarta Sans",sans-serif}
+  font:400 12px/1.7 var(--g-sans)}
 .sv-close {
   border:1px solid var(--sv-rule);
   border-radius:50%;
@@ -219,7 +219,7 @@
   gap:12px;
   margin:24px 0 12px}
 .sv-dialog label {
-  font:500 12px/1.4 "Plus Jakarta Sans",sans-serif;
+  font:500 12px/1.4 var(--g-sans);
   display:flex;
   flex-direction:column;
   gap:8px;
@@ -234,7 +234,7 @@
   background:white;
   padding:10px;
   color:var(--sv-ink);
-  font:400 13px/1.4 "Plus Jakarta Sans",sans-serif;
+  font:400 13px/1.4 var(--g-sans);
   color-scheme:light}
 .sv-guest {
   grid-column:1/-1}
@@ -245,7 +245,7 @@
   padding:6px 14px;
   background:transparent;
   color:var(--sv-ink);
-  font:400 12px "Plus Jakarta Sans",sans-serif;
+  font:400 12px var(--g-sans);
   cursor:pointer;
   margin:4px 0 12px}
 .sv-status {
@@ -267,7 +267,7 @@
   display:flex;
   justify-content:space-between;
   gap:20px;
-  font:500 15px/1.5 "Plus Jakarta Sans",sans-serif;
+  font:500 15px/1.5 var(--g-sans);
   min-height:44px;
   align-items:center}
 .sv-faq summary:after {
@@ -278,7 +278,7 @@
   content:'−'}
 .sv-faq p {
   color:var(--sv-muted);
-  font:400 14px/1.8 "Plus Jakarta Sans",sans-serif;
+  font:400 14px/1.8 var(--g-sans);
   margin:12px 44px 4px 0}
 .sv-faq summary:focus-visible {
   outline:2px solid #A4533E;
