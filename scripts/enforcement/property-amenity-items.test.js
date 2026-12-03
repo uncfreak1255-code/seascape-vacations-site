@@ -4,7 +4,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const test = require("node:test");
-const { propertyAmenityItems, highlightIcon, noteParts, roomParts, highlightPhotos, roomPhotos, photoCaption, AMENITIES } = require("../property-amenity-items");
+const { propertyAmenityItems, propertyAmenityGroups, highlightIcon, noteParts, roomParts, highlightPhotos, roomPhotos, sleepingRooms, photoCaption, AMENITIES, CATEGORY_ORDER } = require("../property-amenity-items");
 const { AMENITY_LABELS } = require("../regenerate-property-surfaces");
 
 const root = path.resolve(__dirname, "..", "..");
@@ -126,5 +126,48 @@ test("the room photo row shows each caption once and leaves out the opening phot
     assert.ok(rooms.length >= 3 && rooms.length <= 8, `${home.slug}: ${rooms.length} room photos`);
     assert.equal(new Set(captions).size, captions.length, `${home.slug}: a caption repeats`);
     assert.ok(!rooms.some((photo) => photo.src === home.photography.photos[0].src), `${home.slug}: the opening photo repeats`);
+  }
+});
+
+test("amenity rows carry a known category and the sheet groups keep every row once", () => {
+  for (const [slug, meta] of Object.entries(AMENITIES)) {
+    assert.ok(CATEGORY_ORDER.includes(meta[2]), `${slug}: category "${meta[2]}" is not in CATEGORY_ORDER`);
+  }
+  for (const property of properties) {
+    const items = propertyAmenityItems(property);
+    const groups = propertyAmenityGroups(property);
+    assert.ok(groups.length > 0, `${property.slug}: expected amenity groups`);
+    const flat = groups.flatMap((group) => group.items.map((item) => item.slug));
+    assert.deepEqual(flat.sort(), items.map((item) => item.slug).sort());
+    for (const item of items) {
+      assert.ok(item.category, `${property.slug}: ${item.slug} missing category`);
+      assert.ok(CATEGORY_ORDER.includes(item.category), `${property.slug}: unknown category ${item.category}`);
+    }
+  }
+});
+
+test("sleeping cards keep every room and assign each bedroom photo at most once", () => {
+  const sample = sleepingRooms(
+    ["Bedroom 1: one king bed", "Bedroom 2: one queen bed", "Bunk room — Two bunk beds."],
+    [
+      { src: "/a.webp", alt: "Home — Primary bedroom with king bed" },
+      { src: "/b.webp", alt: "Home — Bedroom 2 with queen bed" },
+      { src: "/c.webp", alt: "Home — Bunk room" },
+      { src: "/d.webp", alt: "Home — Kitchen" }
+    ]
+  );
+  assert.equal(sample.length, 3);
+  assert.equal(sample[0].name, "Bedroom 1");
+  assert.equal(sample[1].photo.src, "/b.webp");
+  assert.equal(sample[2].photo.src, "/c.webp");
+  assert.equal(new Set(sample.map((room) => room.photo && room.photo.src).filter(Boolean)).size, 3);
+  for (const home of properties) {
+    const rooms = sleepingRooms(home.guestFacts?.sleeping || [], home.photography.photos);
+    assert.equal(rooms.length, (home.guestFacts?.sleeping || []).length, home.slug);
+    const srcs = rooms.map((room) => room.photo && room.photo.src).filter(Boolean);
+    assert.equal(new Set(srcs).size, srcs.length, `${home.slug}: a sleeping photo repeats`);
+    for (const room of rooms) {
+      assert.ok(room.name && room.beds, `${home.slug}: incomplete sleeping card`);
+    }
   }
 });

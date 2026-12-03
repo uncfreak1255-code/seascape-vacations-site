@@ -35,12 +35,13 @@
 .g-sheet[open]{transform:none;transition-duration:300ms}
 @starting-style{.g-sheet[open]{opacity:1;transform:translateY(100%)}}
 }
-@media(min-width:701px){.g-sheet{inset:0;margin:auto;max-width:560px;max-height:min(720px,88dvh);border-radius:16px}}
+@media(min-width:701px){.g-sheet{inset:0;margin:auto;max-width:560px;max-height:min(720px,88dvh);border-radius:16px}.g-sheet.g-sheet-full{max-width:680px;max-height:min(860px,92dvh)}}
 @media(min-width:701px) and (prefers-reduced-motion:no-preference){
 .g-sheet{opacity:0;transform:translateY(16px) scale(.98);transition:transform 150ms var(--g-ease-out),opacity 150ms var(--g-ease-out),overlay 150ms allow-discrete,display 150ms allow-discrete}
 .g-sheet[open]{opacity:1;transform:none;transition-duration:220ms}
 @starting-style{.g-sheet[open]{opacity:0;transform:translateY(16px) scale(.98)}}
 }
+@media(max-width:700px){.g-sheet.g-sheet-full{height:100dvh;max-height:100dvh;border-radius:0}}
 html:has(.g-sheet[open]){overflow:hidden}
 .g-sheet-head{flex:0 0 auto;padding:12px 12px 0;touch-action:none}
 .g-sheet-close{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:none;color:var(--g-ink);-webkit-tap-highlight-color:transparent}

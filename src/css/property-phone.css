@@ -6,7 +6,7 @@
 @media(min-width:701px){.g-property .g-highlight-photo,.g-property .g-room-photos,.g-topbar{display:none}}
 @media(max-width:700px){
 .g-booking{--g-line-strong:#8a9396}
-.g-property{padding-bottom:88px}
+.g-property{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 .g-property .g-label,.g-detail-nav,.g-breadcrumb,.g-property-actions,.g-all-photos,.g-next-home>div>p{display:none}
 .g-property-heading{padding:16px 0 8px}
 .g-property-heading h1{font-size:26px;line-height:1.15;letter-spacing:-.02em}
@@ -45,10 +45,11 @@ html{scroll-padding-top:64px}
 #sleeping>h2+p{display:none}
 .g-sleeping-list{display:flex;gap:10px;overflow-x:auto;margin:16px -20px 0;padding:0 20px 6px;scroll-snap-type:x mandatory;scroll-padding-left:20px;scrollbar-width:none}
 .g-sleeping-list::-webkit-scrollbar{display:none}
-.g-sleeping-list li{flex:0 0 148px;display:block;border:1px solid var(--g-line);border-radius:12px;padding:16px;scroll-snap-align:start}
-.g-sleeping-list .ui-icon{margin-bottom:14px;font-size:28px}
-.g-sleeping-list strong{font-size:15px}
-.g-sleeping-list small{margin-top:4px;font-size:14px}
+.g-sleeping-list li{flex:0 0 168px;display:flex;flex-direction:column;align-items:flex-start;border:1px solid var(--g-line);border-radius:12px;padding:0;overflow:hidden;scroll-snap-align:start}
+.g-sleeping-list .ui-icon{margin:16px 16px 0;font-size:28px}
+.g-sleep-photo{display:block;width:100%;height:110px;object-fit:cover}
+.g-sleeping-list strong{margin:12px 14px 0;font-size:15px}
+.g-sleeping-list small{margin:4px 14px 14px;font-size:14px}
 .g-amenity-list .g-amenity{min-height:48px;padding:8px 0;font-size:15px}
 .g-room-photos{display:flex;gap:12px;overflow-x:auto;margin:0 -20px 16px;padding:0 20px;list-style:none;scroll-snap-type:x mandatory;scroll-padding-left:20px;scrollbar-width:none}
 .g-room-photos::-webkit-scrollbar{display:none}

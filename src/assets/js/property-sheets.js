@@ -48,18 +48,20 @@
     info = info || make('g-sheet-info');
     info.title.textContent = trigger.getAttribute('data-sheet-title') || '';
     info.sub.textContent = ''; info.foot.hidden = true; info.body.textContent = '';
+    info.el.classList.toggle('g-sheet-full', trigger.hasAttribute('data-sheet-full'));
     var copy = source.cloneNode(true);
-    copy.removeAttribute('id'); copy.removeAttribute('data-clamp');
+    copy.removeAttribute('id'); copy.removeAttribute('data-clamp'); copy.hidden = false;
+    copy.removeAttribute('hidden');
     copy.querySelectorAll('[id]').forEach(function (n) { n.removeAttribute('id'); });
     info.body.appendChild(copy);
     info.el.showModal();
   }
 
-  // "Show more" appears only when the text is cut off.
+  // "Show more" appears when the text is cut off (phone and desktop).
   function measureClamps() {
     doc.querySelectorAll('[data-clamp]').forEach(function (p) {
       var more = p.nextElementSibling;
-      if (more && more.matches('[data-sheet-open]')) more.hidden = !(phone.matches && p.scrollHeight > p.clientHeight + 1);
+      if (more && more.matches('[data-sheet-open]')) more.hidden = !(p.scrollHeight > p.clientHeight + 1);
     });
   }
   measureClamps(); phone.addEventListener('change', measureClamps);

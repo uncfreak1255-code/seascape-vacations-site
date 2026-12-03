@@ -6,29 +6,40 @@
 // a paid option at most homes, so the row says "Private pool" and the heat terms
 // stay in the page FAQ.
 
+// label, icon, sheet category (Seascape labels; Airbnb-style grouping, not scraped)
 const AMENITIES = {
-  "private-heated-pool": ["Private pool", "pool"],
-  pool: ["Pool", "pool"],
-  "hot-tub-spa": ["Hot tub / spa", "hot-tub"],
-  "hot-tub": ["Hot tub", "hot-tub"],
-  spa: ["Spa", "hot-tub"],
-  "private-dock": ["Private dock", "dock"],
-  dock: ["Dock", "dock"],
-  waterfront: ["Waterfront", "waves"],
-  "game-room": ["Game room", "game-room"],
-  "outdoor-kitchen": ["Outdoor kitchen", "kitchen"],
-  "fast-wifi": ["Fast WiFi", "wifi"],
-  "single-level": ["Single-level layout", "house"],
-  "outdoor-living": ["Outdoor living", "outdoor"],
-  grill: ["Grill", "grill"],
-  "outdoor-grill": ["Outdoor grill", "grill"],
-  "fenced-yard": ["Fenced yard", "fence"],
-  "kid-friendly": ["Kid friendly", "family"],
-  downtown: ["Downtown access", "location"],
-  "putting-green": ["Putting green", "golf"],
-  "smart-tv": ["Smart TV", "tv"],
-  "pickleball-court": ["Pickleball court", "sports"]
+  "private-heated-pool": ["Private pool", "pool", "Outdoor"],
+  pool: ["Pool", "pool", "Outdoor"],
+  "hot-tub-spa": ["Hot tub / spa", "hot-tub", "Bathroom"],
+  "hot-tub": ["Hot tub", "hot-tub", "Bathroom"],
+  spa: ["Spa", "hot-tub", "Bathroom"],
+  "private-dock": ["Private dock", "dock", "Outdoor"],
+  dock: ["Dock", "dock", "Outdoor"],
+  waterfront: ["Waterfront", "waves", "Scenic views"],
+  "game-room": ["Game room", "game-room", "Entertainment"],
+  "outdoor-kitchen": ["Outdoor kitchen", "kitchen", "Outdoor"],
+  "fast-wifi": ["Fast WiFi", "wifi", "Internet and office"],
+  "single-level": ["Single-level layout", "house", "Home features"],
+  "outdoor-living": ["Outdoor living", "outdoor", "Outdoor"],
+  grill: ["Grill", "grill", "Outdoor"],
+  "outdoor-grill": ["Outdoor grill", "grill", "Outdoor"],
+  "fenced-yard": ["Fenced yard", "fence", "Outdoor"],
+  "kid-friendly": ["Kid friendly", "family", "Family"],
+  downtown: ["Downtown access", "location", "Home features"],
+  "putting-green": ["Putting green", "golf", "Outdoor"],
+  "smart-tv": ["Smart TV", "tv", "Entertainment"],
+  "pickleball-court": ["Pickleball court", "sports", "Outdoor"]
 };
+
+const CATEGORY_ORDER = [
+  "Scenic views",
+  "Bathroom",
+  "Outdoor",
+  "Entertainment",
+  "Internet and office",
+  "Family",
+  "Home features"
+];
 
 // A plain slug is dropped when its more specific partner is also listed.
 const SUPERSEDED_BY = {
@@ -62,9 +73,23 @@ function propertyAmenityItems(property) {
       return {
         slug,
         label: known ? known[0] : slug.replace(/[-_]+/g, " ").replace(/^./, (c) => c.toUpperCase()),
-        icon: known ? known[1] : "check"
+        icon: known ? known[1] : "check",
+        category: known ? known[2] : "Home features"
       };
     });
+}
+
+// Full-sheet list: category headings with the same rows the page shows.
+function propertyAmenityGroups(property) {
+  const groups = new Map();
+  for (const item of propertyAmenityItems(property)) {
+    if (!groups.has(item.category)) groups.set(item.category, []);
+    groups.get(item.category).push(item);
+  }
+  return CATEGORY_ORDER.filter((label) => groups.has(label)).map((label) => ({
+    label,
+    items: groups.get(label)
+  }));
 }
 
 // A highlight from property data gets the icon of the first feature it names; the words stay as written.
@@ -168,4 +193,47 @@ function roomPhotos(photos) {
   }).slice(0, 8).map((photo) => ({ ...photo, caption: photoCaption(photo) }));
 }
 
-module.exports = { propertyAmenityItems, highlightIcon, noteParts, roomParts, photoCaption, highlightPhotos, roomPhotos, AMENITIES };
+// One card per sleeping room: name, beds, and the best matching bedroom/bunk photo when we have one.
+function sleepingRooms(rooms, photos) {
+  const bedPhotos = (photos || []).filter((photo) => /\b(bed|bunk|sleep)/i.test(photoCaption(photo)));
+  const used = new Set();
+  return (rooms || []).map((room) => {
+    const parts = roomParts(room);
+    const name = parts.name.toLowerCase();
+    let photo = null;
+    for (const candidate of bedPhotos) {
+      if (used.has(candidate.src)) continue;
+      const cap = photoCaption(candidate).toLowerCase();
+      const numbered = name.match(/bedroom\s*(\d+)/);
+      if (numbered && new RegExp(`bedroom\\s*${numbered[1]}\\b`).test(cap)) {
+        photo = candidate;
+        break;
+      }
+      if (/bunk/.test(name) && /bunk/.test(cap)) {
+        photo = candidate;
+        break;
+      }
+      if (/primary|king/.test(name) && /primary|king/.test(cap)) {
+        photo = candidate;
+        break;
+      }
+    }
+    if (!photo) photo = bedPhotos.find((candidate) => !used.has(candidate.src)) || null;
+    if (photo) used.add(photo.src);
+    return { name: parts.name, beds: parts.beds, photo };
+  });
+}
+
+module.exports = {
+  propertyAmenityItems,
+  propertyAmenityGroups,
+  highlightIcon,
+  noteParts,
+  roomParts,
+  photoCaption,
+  highlightPhotos,
+  roomPhotos,
+  sleepingRooms,
+  AMENITIES,
+  CATEGORY_ORDER
+};

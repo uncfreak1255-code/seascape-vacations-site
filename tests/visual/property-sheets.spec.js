@@ -15,6 +15,8 @@ test('the amenity sheet lists every amenity and closes with Escape', async ({ pa
   await page.locator('.g-amenities-all').click();
   const sheet = page.locator('#g-sheet-info');
   await expect(sheet).toBeVisible();
+  await expect(sheet.locator('.g-sheet-title')).toHaveText('What this place offers');
+  await expect(sheet.locator('.g-amenity-group').first()).toBeVisible();
   await expect(sheet.locator('.g-amenity:visible')).toHaveCount(total);
   await page.keyboard.press('Escape');
   await expect(page.locator('dialog[open]')).toHaveCount(0);
