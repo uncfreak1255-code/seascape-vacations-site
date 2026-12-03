@@ -118,6 +118,25 @@ test("highlight rows keep real titles and only add a second line from existing c
   }
 });
 
+test("highlight second lines stay unique and do not repeat the tagline across rows", () => {
+  const dockside = properties.find((home) => home.slug === "dockside-dreams");
+  const docksideRows = highlightRows(dockside.highlights, dockside);
+  assert.equal(docksideRows.length, 2);
+  assert.notEqual(docksideRows[0].detail, docksideRows[1].detail);
+  assert.notEqual(docksideRows[0].detail, dockside.guestFacts.tagline);
+  assert.notEqual(docksideRows[1].detail, dockside.guestFacts.tagline);
+  assert.match(docksideRows.find((row) => /pool/i.test(row.title)).detail, /pool/i);
+  assert.match(docksideRows.find((row) => /dock/i.test(row.title)).detail, /dock|waterfront|water/i);
+
+  for (const home of properties) {
+    const rows = highlightRows(home.highlights, home);
+    const details = rows.map((row) => row.detail).filter(Boolean);
+    assert.equal(new Set(details.map((detail) => detail.toLowerCase())).size, details.length, `${home.slug}: repeated detail ${details.join(" | ")}`);
+    const taglineHits = details.filter((detail) => detail === home.guestFacts?.tagline);
+    assert.ok(taglineHits.length <= 1, `${home.slug}: tagline used more than once`);
+  }
+});
+
 test("a highlight shows the home's own photo of that feature, or keeps its icon", () => {
   const photos = [
     { src: "/a.webp", alt: "Home — Pool and patio at dusk" },
