@@ -36,6 +36,25 @@ test('with no dates every booking button asks for dates', async ({ page }, testI
   await expect(page).toHaveURL(/properties\/dockside-dreams/);
 });
 
+test('desktop first screen shows a solid ink Check availability button', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name.includes('mobile'), 'desktop only');
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await visit(page, '');
+  await page.evaluate(() => window.scrollTo(0, 0));
+  const cta = page.locator('.g-property-actions a.g-heading-check[data-booking-action]');
+  await expect(cta).toBeVisible();
+  await expect(cta).toHaveText('Check availability');
+  const box = await cta.boundingBox();
+  expect(box).toBeTruthy();
+  expect(box.y + box.height).toBeLessThanOrEqual(720);
+  const style = await cta.evaluate((el) => {
+    const s = getComputedStyle(el);
+    return { bg: s.backgroundColor, color: s.color };
+  });
+  expect(style.bg).toBe('rgb(27, 27, 27)');
+  expect(style.color).toBe('rgb(255, 255, 255)');
+});
+
 test('open dates turn every booking button into the priced checkout in the same tab', async ({ page, context }, testInfo) => {
   const events = [];
   const checks = [];
