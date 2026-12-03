@@ -28,6 +28,7 @@ function makeRepo(shipped = "2026-10-25") {
   git("init", "-q", "-b", "main");
   git("config", "user.email", "test@example.com");
   git("config", "user.name", "test");
+  git("config", "commit.gpgsign", "false");
   fs.mkdirSync(path.join(dir, "src/guides"), { recursive: true });
   fs.mkdirSync(path.join(dir, "docs/status"), { recursive: true });
   fs.writeFileSync(path.join(dir, "src/guides/a.html"), "<title>A</title>\n");
