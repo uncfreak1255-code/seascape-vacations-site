@@ -24,6 +24,8 @@ test("Bradenton guide sticky CTA records one handoff and carries its lineage to 
   })();`);
 
   await app.open("/guides/things-to-do-bradenton-fl/?utm_source=google&utm_medium=organic");
+  // Sticky bar slides up after 0.5s; wait until the CTA is hittable.
+  await expect(browser.locator("#sticky-book-bar a")).toBeVisible();
   await browser.locator("#sticky-book-bar a").tap();
   await expect(browser).toHaveURL(/\/properties\/\?/);
   await expect(browser).toHaveURL(/sv_guide_click_id=svg_/);
@@ -68,6 +70,7 @@ for (const cta of [
     })();`);
 
     await app.open("/guides/rainy-day-activities-bradenton-sarasota/?utm_source=google&utm_medium=organic");
+    await expect(browser.locator(cta.selector)).toBeVisible();
     await browser.locator(cta.selector).tap();
     await expect(browser).toHaveURL(/\/properties\/coastal-stay\//);
     const result = await browser.evaluate(() => ({
