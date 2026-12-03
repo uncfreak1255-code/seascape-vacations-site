@@ -1,4 +1,4 @@
-/* Review carousel, Air palette: white cards with a thin border, Inter only. One card and a peek of the next, swiped like a booking app; the arrows show on a larger screen only. */
+/* Review carousel, Air palette: white cards with a thin border on a larger screen, Inter only. One card and a peek of the next, swiped like a booking app; the arrows show on a larger screen only. */
 #reviews.review-swipe{overflow:hidden;min-width:0}
 #reviews.review-swipe .g-label{margin-bottom:12px}
 #reviews.review-swipe h2{margin-bottom:18px}
@@ -20,4 +20,8 @@
 .review-progress span.active{background:var(--g-ink)}
 #reviews.review-swipe>.g-inline-link{display:inline-flex;align-items:center;min-height:44px}
 .review-track.dragging{scroll-snap-type:none;cursor:grabbing;user-select:none}
-@media(max-width:700px){#reviews .review-track figure{flex-basis:86%;padding:20px}.review-track{gap:12px}.review-controls{display:none}}
+/* Phones, as in a booking app: open cards split by a thin line, and a grey full-width button to the booking page. */
+@media(max-width:700px){#reviews .review-track figure{flex-basis:86%;padding:0 20px 0 0;border:0;border-radius:0}#reviews .review-track figure+figure{padding-left:20px;border-left:1px solid var(--g-line)}.review-track{gap:0}.review-controls{display:none}
+#reviews .g-review-meta{font:400 13px/1.3 Inter,sans-serif}#reviews .g-review blockquote p{font-size:15px}
+#reviews.review-swipe>.g-inline-link{display:flex;justify-content:center;min-height:48px;margin-top:8px;padding:0 24px;border-radius:8px;background:var(--g-surface);color:var(--g-ink);font:600 16px Inter,sans-serif;text-decoration:none;-webkit-tap-highlight-color:transparent}}
+@media(max-width:700px) and (prefers-reduced-motion:no-preference){#reviews.review-swipe>.g-inline-link{transition:transform var(--g-press-duration,120ms) var(--g-ease-out,cubic-bezier(.23,1,.32,1))}#reviews.review-swipe>.g-inline-link:active{transform:scale(var(--g-press-scale,.97))}}

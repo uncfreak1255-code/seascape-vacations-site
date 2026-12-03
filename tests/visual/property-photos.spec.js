@@ -92,6 +92,40 @@ test('desktop home cards stay still when pressed', async ({ page }, testInfo) =>
   expect(await link.evaluate((node) => getComputedStyle(node).transform)).toBe('none');
 });
 
+// Airbnb polish (Sawyer's app videos, 2026-12-03): the bar asks for dates over the rating, reviews open with the rating, Things to know reads as icon rows.
+test('the phone bottom bar asks for dates over the home\'s rating, which also heads the reviews', async ({ page }, testInfo) => {
+  phoneOnly(testInfo);
+  await page.goto('/properties/dockside-dreams/?visual-test=1');
+  const bar = page.locator('.g-mobile-booking .g-mobile-dates');
+  await expect(bar.locator('[data-mobile-trip]')).toHaveText('Add dates');
+  await expect(bar.locator('strong')).toHaveText(/^★ \d\.\d · \d+ reviews?$/);
+  await expect(page.locator('#reviews h2')).toHaveText((await bar.locator('strong').textContent()).trim());
+});
+
+test('phone review cards are open, split by a thin line, with no quote marks', async ({ page }, testInfo) => {
+  phoneOnly(testInfo);
+  await page.goto('/properties/dockside-dreams/?visual-test=1');
+  const cards = page.locator('#review-track figure');
+  await expect(cards.nth(1)).toBeAttached();
+  expect(await cards.first().evaluate((node) => getComputedStyle(node).borderTopWidth)).toBe('0px');
+  expect(await cards.nth(1).evaluate((node) => getComputedStyle(node).borderLeftWidth)).toBe('1px');
+  expect(await cards.first().locator('blockquote').textContent()).not.toMatch(/[“”]/);
+  await expect(cards.first().locator('.g-more .ui-icon')).toHaveCount(0);
+});
+
+test('Things to know shows icon rows on a phone and plain notes on desktop', async ({ page }, testInfo) => {
+  const phone = testInfo.project.name.includes('mobile');
+  await page.goto('/properties/dockside-dreams/?visual-test=1');
+  const note = page.locator('#before-booking .g-note').first();
+  await expect(note.locator('strong')).toHaveText('The dock is for access, not fishing.');
+  await expect(note.locator('.ui-icon')).toBeVisible({ visible: phone });
+  const question = page.locator('#before-booking details').first();
+  await expect(question.locator('.g-faq-chevron')).toBeVisible({ visible: phone });
+  await question.locator('summary').click();
+  await expect(question).toHaveAttribute('open', '');
+  await expect(question.locator('p').first()).toBeVisible();
+});
+
 test.describe('with motion allowed', () => {
 test.use({ reducedMotion: 'no-preference' });
 

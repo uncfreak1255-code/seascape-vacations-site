@@ -269,6 +269,7 @@ module.exports = function(eleventyConfig) {
   eleventyConfig.addFilter("propertyAmenityItems", require("./scripts/property-amenity-items").propertyAmenityItems);
   eleventyConfig.addFilter("highlightIcon", require("./scripts/property-amenity-items").highlightIcon);
   eleventyConfig.addFilter("roomParts", require("./scripts/property-amenity-items").roomParts);
+  eleventyConfig.addFilter("noteParts", require("./scripts/property-amenity-items").noteParts);
   eleventyConfig.addFilter("highlightPhotos", require("./scripts/property-amenity-items").highlightPhotos);
   eleventyConfig.addFilter("roomPhotos", require("./scripts/property-amenity-items").roomPhotos);
   eleventyConfig.addFilter("guestFirstName", require("./scripts/guest-name").guestFirstName);

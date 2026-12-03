@@ -89,6 +89,30 @@ function highlightIcon(text) {
   return best ? best.icon : "check";
 }
 
+// "Things to know": a note's first sentence is its bold title, the rest its grey line, with the icon of the first thing it names (Airbnb-style rows). The words stay as written.
+const NOTE_ICONS = [
+  [/\bparking\b|\bdriveway\b|\bcars?\b/i, "car"],
+  [/\bdock\b|\bboat\b/i, "dock"],
+  [/\bpool\b/i, "pool"],
+  [/\bhot tubs?\b|\bspa\b/i, "hot-tub"],
+  [/\bsteps?\b/i, "house"],
+  [/\bbedrooms?\b/i, "bed"],
+  [/\bguests?\b/i, "guests"],
+  [/\bquiet hours\b|\bparties\b/i, "moon"],
+  [/\bcheck-?out\b/i, "clock"],
+  [/\bnear\b/i, "location"]
+];
+function noteParts(text) {
+  const value = String(text || "").trim();
+  const match = value.match(/^(.+?[.?!])\s+(.+)$/);
+  let best = null;
+  for (const [pattern, icon] of NOTE_ICONS) {
+    const at = value.search(pattern);
+    if (at > -1 && (!best || at < best.at)) best = { at, icon };
+  }
+  return { title: match ? match[1] : value, rest: match ? match[2] : "", icon: best ? best.icon : "info" };
+}
+
 // "Bedroom 1: one king bed" or "Bunk room — Two bunk beds." becomes a room name and its beds.
 function roomParts(text) {
   const value = String(text || "").trim();
@@ -144,4 +168,4 @@ function roomPhotos(photos) {
   }).slice(0, 8).map((photo) => ({ ...photo, caption: photoCaption(photo) }));
 }
 
-module.exports = { propertyAmenityItems, highlightIcon, roomParts, photoCaption, highlightPhotos, roomPhotos, AMENITIES };
+module.exports = { propertyAmenityItems, highlightIcon, noteParts, roomParts, photoCaption, highlightPhotos, roomPhotos, AMENITIES };

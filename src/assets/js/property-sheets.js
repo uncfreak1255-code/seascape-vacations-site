@@ -255,13 +255,13 @@
     if (phone.matches && cta.getAttribute('href') === '#booking' && !(form.querySelector('.g-arrive').value && form.querySelector('.g-depart').value)) { e.preventDefault(); openDates(); }
   });
 
-  // The bottom bar has room for "Dec 14 – 21 · 4 guests", not the long label the page uses elsewhere.
+  // The bottom bar has room for "Dec 14 – 21 · 4 guests", not the long label the page uses elsewhere; with no dates it asks for them, as Airbnb's bar does.
   var tripLabel = doc.querySelector('.g-mobile-booking [data-mobile-trip]');
   if (tripLabel && form) {
     var compact = function () {
       syncHits();
       var a = form.querySelector('.g-arrive').value, b = form.querySelector('.g-depart').value, g = form.querySelector('.g-guests').value;
-      if (!a || !b) return;
+      if (!a || !b) { if (tripLabel.textContent !== 'Add dates') tripLabel.textContent = 'Add dates'; return; }
       var span = a.slice(5, 7) === b.slice(5, 7) && a.slice(0, 4) === b.slice(0, 4) ? shortDay(a) + ' – ' + (+b.slice(8)) : shortDay(a) + ' – ' + shortDay(b);
       if (b.slice(0, 4) !== today.slice(0, 4) || a.slice(0, 4) !== b.slice(0, 4)) span += ', ' + b.slice(0, 4);
       var text = span + (g ? ' · ' + (g === '17' ? 'more than 16 guests' : g + (g === '1' ? ' guest' : ' guests')) : '');

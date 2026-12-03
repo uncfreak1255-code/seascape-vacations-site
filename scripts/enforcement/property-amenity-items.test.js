@@ -4,7 +4,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const test = require("node:test");
-const { propertyAmenityItems, highlightIcon, roomParts, highlightPhotos, roomPhotos, photoCaption, AMENITIES } = require("../property-amenity-items");
+const { propertyAmenityItems, highlightIcon, noteParts, roomParts, highlightPhotos, roomPhotos, photoCaption, AMENITIES } = require("../property-amenity-items");
 const { AMENITY_LABELS } = require("../regenerate-property-surfaces");
 
 const root = path.resolve(__dirname, "..", "..");
@@ -66,6 +66,21 @@ test("each highlight gets the icon of the first feature it names, and the icon e
     for (const highlight of home.highlights || []) {
       const icon = highlightIcon(highlight);
       assert.match(iconSource, new RegExp(`name == "${icon}"`), `${home.slug}: no icon named ${icon}`);
+    }
+  }
+});
+
+test("each note splits into a title and a grey line without losing words, with a known icon", () => {
+  assert.deepEqual(noteParts("Driveway parking only. Ask us about boat size and vehicle or trailer fit before booking."), { title: "Driveway parking only.", rest: "Ask us about boat size and vehicle or trailer fit before booking.", icon: "car" });
+  assert.deepEqual(noteParts("Planning for 9–12 guests? Confirm the group size with us before booking."), { title: "Planning for 9–12 guests?", rest: "Confirm the group size with us before booking.", icon: "guests" });
+  assert.deepEqual(noteParts("The pool and spa cannot be heated at the same time."), { title: "The pool and spa cannot be heated at the same time.", rest: "", icon: "pool" });
+  assert.equal(noteParts("Quiet hours are 10 pm to 8 am. No parties or smoking.").icon, "moon");
+  assert.equal(noteParts("Something new.").icon, "info");
+  for (const property of properties) {
+    for (const note of property.guestFacts?.considerations || []) {
+      const parts = noteParts(note);
+      assert.equal([parts.title, parts.rest].filter(Boolean).join(" "), note, `${property.slug}: ${note}`);
+      assert.ok(iconSource.includes(`name == "${parts.icon}"`), `${property.slug}: icon "${parts.icon}" is missing`);
     }
   }
 });
