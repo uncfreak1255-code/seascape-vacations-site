@@ -93,13 +93,16 @@ test('desktop home cards stay still when pressed', async ({ page }, testInfo) =>
 });
 
 // Airbnb polish (Sawyer's app videos, 2026-12-03): the bar asks for dates over the rating, reviews open with the rating, Things to know reads as icon rows.
-test('the phone bottom bar asks for dates over the home\'s rating, which also heads the reviews', async ({ page }, testInfo) => {
+test('the phone bottom bar asks for dates over the home\'s rating, which also heads the reviews, labelled as Airbnb', async ({ page }, testInfo) => {
   phoneOnly(testInfo);
   await page.goto('/properties/dockside-dreams/?visual-test=1');
   const bar = page.locator('.g-mobile-booking .g-mobile-dates');
   await expect(bar.locator('[data-mobile-trip]')).toHaveText('Add dates');
-  await expect(bar.locator('strong')).toHaveText(/^★ \d\.\d · \d+ reviews?$/);
-  await expect(page.locator('#reviews h2')).toHaveText((await bar.locator('strong').textContent()).trim());
+  await expect(bar.locator('strong')).toHaveText(/^★ \d\.\d$/);
+  // The rating is labelled as Airbnb (Sawyer, 2026-11-07): seen in the heading, and spoken in full.
+  const heading = page.locator('#reviews h2');
+  await expect(heading.locator('[aria-hidden="true"]')).toHaveText(new RegExp(`^${(await bar.locator('strong').textContent()).trim().replace('.', '\\.')} · \\d+ Airbnb reviews?$`));
+  await expect(heading.locator('.g-sr-only')).toHaveText(/^Rated \d\.\d out of 5 from \d+ Airbnb reviews?$/);
 });
 
 test('phone review cards are open, split by a thin line, with no quote marks', async ({ page }, testInfo) => {

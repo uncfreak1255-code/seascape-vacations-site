@@ -87,7 +87,7 @@ html{scroll-padding-top:64px}
 /* The home photo's transition name for the three homes guest.css does not name (also in home-deck.css). */
 @media(prefers-reduced-motion:no-preference){[data-transition-home="blue-house"]{view-transition-name:home-blue}[data-transition-home="coastal-stay"]{view-transition-name:home-coastal}[data-transition-home="relaxing-oasis"]{view-transition-name:home-relaxing}}
 /* Airbnb polish (Sawyer's app videos, 2026-12-03): thin lines between sections, icon rows in Things to know, rounded buttons. Phone only; desktop keeps its notes and questions without icons. */
-@media(min-width:701px){[id=before-booking] .ui-icon{display:none!important}}
+@media(min-width:701px){[id=before-booking] .ui-icon{display:none!important}[id=before-booking] .g-note strong{font-weight:inherit}}
 @media(max-width:700px){
 #sleeping,#amenities,#reviews,[id=before-booking],#stay-story,#ask-about-home{border-top:1px solid var(--g-line)}
 [id=before-booking] .g-note{display:flex;align-items:flex-start;gap:16px;margin:0;padding:10px 0;border:0;border-radius:0;background:none;color:var(--g-muted);font:400 14px/1.45 Inter,sans-serif}
@@ -95,9 +95,11 @@ html{scroll-padding-top:64px}
 [id=before-booking] .ui-icon{margin-top:1px;color:var(--g-ink);font-size:24px}
 [id=before-booking] .g-faqs{margin-top:6px}
 [id=before-booking] .g-faqs details{border:0}
-[id=before-booking] .g-faqs summary{display:flex;align-items:center;gap:16px;min-height:48px;padding:10px 0;list-style:none;color:var(--g-ink);-webkit-tap-highlight-color:transparent}
+[id=before-booking] .g-faqs summary{min-height:48px;padding:10px 0;list-style:none;color:var(--g-ink);-webkit-tap-highlight-color:transparent}
 [id=before-booking] .g-faqs summary::-webkit-details-marker{display:none}
-[id=before-booking] .g-faqs summary>span{flex:1 1 auto}
+/* The row is a span inside the summary, so the summary keeps its own display and its open/closed state for screen readers. */
+.g-faq-row{display:flex;align-items:center;gap:16px;min-height:28px}
+.g-faq-row>span:not(.ui-icon){flex:1 1 auto}
 [id=before-booking] .g-faq-chevron{font-size:18px}
 [id=before-booking] .g-faqs details[open] .g-faq-chevron{transform:rotate(90deg)}
 [id=before-booking] .g-faqs details p{margin:0 0 12px 40px}
