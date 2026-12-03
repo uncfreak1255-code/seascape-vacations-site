@@ -37,6 +37,7 @@ const fs = require("fs");
 const path = require("path");
 const { execSync } = require("child_process");
 const yaml = require("js-yaml");
+const guestUiFont = require("./fonts-assets");
 
 const ROOT = path.resolve(__dirname, "../../..");
 const args = process.argv.slice(2);
@@ -163,11 +164,11 @@ write("SKILL.md", stamp(fs.readFileSync(path.join(__dirname, "templates/SKILL.md
 write("README.md", stamp(fs.readFileSync(path.join(__dirname, "templates/README.md"), "utf8")));
 write("styles.css", `/* Design-system token entry point. v4 is the current system (${today}). */\n@import url("waterline/tokens.css");\n`);
 write("waterline/tokens.css", tokensCss);
-write("waterline/fonts.css", `/* Self-hosted faces, same files the site ships. */\n${fontFace("fonts/")}\n@font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:400 800;font-display:swap;src:url('fonts/plus-jakarta-sans-latin-wght-153fc85b7029.woff2') format('woff2');}\n`);
+write("waterline/fonts.css", `/* Self-hosted faces, same files the site ships. */\n${fontFace("fonts/")}\n${guestUiFont.faceCss}\n`);
 for (const [src] of fonts) copy(src, `waterline/fonts/${path.basename(src)}`);
 copy("src/assets/fonts/guest/OFL.txt", "waterline/fonts/OFL-instrument-serif.txt");
-copy("src/assets/fonts/guest/plus-jakarta-sans-latin-wght-153fc85b7029.woff2", "waterline/fonts/plus-jakarta-sans-latin-wght-153fc85b7029.woff2");
-copy("src/assets/fonts/guest/OFL-plus-jakarta-sans.txt", "waterline/fonts/OFL-plus-jakarta-sans.txt");
+copy(guestUiFont.woff2Src, guestUiFont.woff2Dest);
+copy(guestUiFont.oflSrc, guestUiFont.oflDest);
 require("./copy-reference-documents")(copy, designMd);
 for (const [name, css] of Object.entries(sheets)) {
   write(`waterline/${name}.css`, name === "guest" ? `/* Verbatim src/css/guest.css minus @font-face (see fonts.css). */\n${css}` : css);

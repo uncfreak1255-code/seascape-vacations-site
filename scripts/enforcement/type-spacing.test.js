@@ -56,15 +56,15 @@ test("DESIGN.md v4 type tokens and live guest.css sizes stay in lockstep this PR
   assert.match(css, /\.g-section\{padding:60px 0\}/);
   assert.match(css, /\.g-section\{padding:36px 0\}/);
   assert.doesNotMatch(css, /font-size:1[01]px/);
-  assert.match(css, /font-family:"Plus Jakarta Sans",system-ui,sans-serif/);
-  assert.match(css, /\.guest-site :is\(h1,h2,h3\),.guest-site :is\(h1,h2,h3\) em\{font-family:"Plus Jakarta Sans",sans-serif;font-weight:600;font-style:normal/);
+  assert.match(css, /font-family:var\(--g-sans\)/);
+  assert.match(css, /\.guest-site :is\(h1,h2,h3\),.guest-site :is\(h1,h2,h3\) em\{font-family:var\(--g-sans\);font-weight:600;font-style:normal/);
   assert.doesNotMatch(css, /h1,h2,h3\{[^}]*Instrument Serif/);
 });
 
 test("button shape stays locked while type tokens change", () => {
   const css = read("src/css/guest.css");
   assert.doesNotMatch(css, /--g-control-treatment|--g-control-radius|--g-button-arrow/);
-  assert.match(css, /min-height:48px;padding:14px 24px;[^}]*border-radius:4px;font:500 14px\/1\.35 "Plus Jakarta Sans",sans-serif/);
+  assert.match(css, /min-height:48px;padding:14px 24px;[^}]*border-radius:4px;font:500 14px\/1\.35 var\(--g-sans\)/);
   assert.doesNotMatch(read("DESIGN.md"), /control-treatment/);
 });
 
