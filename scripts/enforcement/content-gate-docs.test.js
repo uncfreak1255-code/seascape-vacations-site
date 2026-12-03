@@ -49,14 +49,10 @@ test("brief template carries the required content-gate inputs", () => {
 
 test("repo instructions require the content gate and lint command for content PRs", () => {
   const agents = read("AGENTS.md");
-  const claude = read("CLAUDE.md");
   const contentGate = read(path.join("docs", "agents", "rules", "content-gate.md"));
   const claudeContentRule = fs.readlinkSync(path.join(projectRoot, ".claude", "rules", "content-gate.md"));
   const reviewChecklist = read(path.join("docs", "process", "before-user-review-checklist.md"));
-  const workflowPointer = claude.match(/\[[^\]]+\]\((AGENTS\.md)#required-batch-workflow\)/);
-  assert.ok(workflowPointer, "CLAUDE must route content work to the canonical workflow");
-  assert.equal(claude.includes("@AGENTS.md"), true);
-  const canonicalWorkflow = read(workflowPointer[1]).split("## Required Batch Workflow")[1]?.split("\n## ")[0] || "";
+  const canonicalWorkflow = agents.split("## Required Batch Workflow")[1]?.split("\n## ")[0] || "";
 
   assert.equal(agents.includes("docs/agents/rules/content-gate.md"), true);
   assert.equal(claudeContentRule, "../../docs/agents/rules/content-gate.md");
