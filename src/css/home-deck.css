@@ -52,3 +52,8 @@
   .g-home .hd-open .g-postcards,.g-home .hd-deck:not(.hd-ready) .g-postcards{grid-template-columns:minmax(0,1fr);gap:32px;padding:8px 0}
 }
 @media(prefers-reduced-motion:reduce){.g-home .hd-ready .g-postcard,.g-home .hd-ready .g-postcard img{transition:none!important}}
+/* Phones: a home card gives slightly under a press, like the other pressable controls; desktop cards stay still. */
+@media(max-width:700px){.guest-site .g-postcard>a{-webkit-tap-highlight-color:transparent;transition:transform var(--g-press-duration) var(--g-ease-out)}}
+@media(max-width:700px) and (prefers-reduced-motion:no-preference){.guest-site .g-postcard>a[data-pressed]{transform:scale(var(--g-press-scale))}}
+/* Phones: the tapped home card names its photo (home-deck.js), so it grows into the home page photo. guest.css names five homes; these are the other three (also in property-phone.css). */
+@media(prefers-reduced-motion:no-preference){[data-transition-home="blue-house"]{view-transition-name:home-blue}[data-transition-home="coastal-stay"]{view-transition-name:home-coastal}[data-transition-home="relaxing-oasis"]{view-transition-name:home-relaxing}}

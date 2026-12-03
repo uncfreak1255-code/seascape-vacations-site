@@ -1,1 +1,1 @@
-(function(){var b=document.querySelector('[data-open-gallery]');if(!b)return;document.querySelectorAll('.g-gallery-photo').forEach(function(a){a.addEventListener('click',function(e){if(window.matchMedia('(max-width:700px)').matches){e.preventDefault();b.click();}});});})();
+(function(){var b=document.querySelector('[data-open-gallery]');if(!b)return;document.querySelectorAll('.g-gallery-photo,.g-room-photo').forEach(function(a){a.addEventListener('click',function(e){if(window.matchMedia('(max-width:700px)').matches){e.preventDefault();b.click();}});});})();

@@ -1,0 +1,134 @@
+const { test, expect } = require('@playwright/test');
+
+// Phone look B (2026-12-02): the home's own photos beside its highlights and in a row of rooms,
+// and the tapped home card's photo grows into the home page photo (view transition names).
+const phoneOnly = (testInfo) => test.skip(!testInfo.project.name.includes('mobile'), 'phone only');
+const innerHeightOf = (page) => page.viewportSize().height;
+
+test('phone highlights show the home\'s own photo, or keep the icon when no photo fits', async ({ page }, testInfo) => {
+  phoneOnly(testInfo);
+  await page.goto('/properties/dockside-dreams/?visual-test=1');
+  const rows = page.locator('.g-highlights li');
+  await expect(rows).toHaveCount(2);
+  await expect(rows.locator('.g-highlight-photo:visible')).toHaveCount(2);
+  await expect(rows.locator('.ui-icon:visible')).toHaveCount(0);
+  await page.goto('/properties/sarasota-luxe/?visual-test=1');
+  await expect(page.locator('.g-highlight-photo')).toHaveCount(0);
+  await expect(page.locator('.g-highlights li .ui-icon:visible')).toHaveCount(2);
+});
+
+test('the phone room row names each photo and opens the photo viewer', async ({ page }, testInfo) => {
+  phoneOnly(testInfo);
+  await page.goto('/properties/dockside-dreams/?visual-test=1');
+  const cards = page.locator('.g-room-photos .g-room-photo');
+  expect(await cards.count()).toBeGreaterThanOrEqual(3);
+  await expect(cards.first()).toHaveText('Living room');
+  await cards.first().scrollIntoViewIfNeeded();
+  await cards.first().click();
+  await expect(page.locator('.g-photo-dialog[open]')).toHaveCount(1);
+});
+
+test('desktop keeps the icons and leaves out the room row', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name.includes('mobile'), 'desktop only');
+  await page.goto('/properties/dockside-dreams/?visual-test=1');
+  await expect(page.locator('.g-highlight-photo:visible')).toHaveCount(0);
+  await expect(page.locator('.g-room-photos')).toBeHidden();
+  await expect(page.locator('.g-highlights li .ui-icon:visible')).toHaveCount(2);
+});
+
+test('the phone page starts with the photo; its menu keeps the phone number and the owners link', async ({ page }, testInfo) => {
+  phoneOnly(testInfo);
+  await page.goto('/properties/dockside-dreams/?visual-test=1');
+  await expect(page.locator('.g-header .g-wordmark')).toBeHidden();
+  expect((await page.locator('.g-gallery-frame').boundingBox()).y).toBeLessThan(1);
+  await page.locator('.g-float-menu').click();
+  const menu = page.locator('#guest-menu');
+  await expect(menu).toBeVisible();
+  await expect(menu.locator('a[href^="tel:"]')).toBeVisible();
+  await expect(menu.locator('a[href="/property-management/"]')).toBeVisible();
+  await expect(page.locator('.g-float-menu')).toHaveAttribute('aria-expanded', 'true');
+  await page.locator('.g-float-menu').click();
+  await expect(menu).toBeHidden();
+  const bar = page.locator('[data-topbar]');
+  await expect(bar).toBeHidden();
+  await page.locator('#amenities').scrollIntoViewIfNeeded();
+  await expect(bar).toBeVisible();
+  await bar.locator('[data-menu-open]').click();
+  await expect(menu).toBeVisible();
+  // A tap on plain page text below the menu closes it and opens nothing else.
+  const below = (await menu.boundingBox()).y + (await menu.boundingBox()).height + 8;
+  const rows = await page.locator('.g-amenity-list .g-amenity').evaluateAll((items) => items.map((item) => item.getBoundingClientRect()).map((r) => ({ x: r.left + 40, y: r.top + r.height / 2 })));
+  const spot = rows.find((r) => r.y > below && r.y < innerHeightOf(page) - 120);
+  expect(spot, 'an amenity row below the open menu').toBeTruthy();
+  await page.mouse.click(spot.x, spot.y);
+  await expect(menu).toBeHidden();
+  await expect(page.locator('dialog[open]')).toHaveCount(0);
+});
+
+test('a keyboard user lands inside the menu and comes back to its button', async ({ page }, testInfo) => {
+  phoneOnly(testInfo);
+  await page.goto('/properties/dockside-dreams/?visual-test=1');
+  await page.locator('.g-float-menu').focus();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#guest-menu a').first()).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#guest-menu')).toBeHidden();
+  await expect(page.locator('.g-float-menu')).toBeFocused();
+});
+
+test('desktop keeps the site header and no slim bar', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name.includes('mobile'), 'desktop only');
+  await page.goto('/properties/dockside-dreams/?visual-test=1');
+  await expect(page.locator('.g-header .g-wordmark')).toBeVisible();
+  await expect(page.locator('[data-topbar]')).toBeHidden();
+  await expect(page.locator('.g-float-menu')).toBeHidden();
+});
+
+test('desktop home cards stay still when pressed', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name.includes('mobile'), 'desktop only');
+  await page.goto('/?visual-test=1');
+  const link = page.locator('.g-postcard a[href^="/properties/"]').first();
+  await link.evaluate((node) => node.setAttribute('data-pressed', 'true'));
+  expect(await link.evaluate((node) => getComputedStyle(node).transform)).toBe('none');
+});
+
+test.describe('with motion allowed', () => {
+test.use({ reducedMotion: 'no-preference' });
+
+test('a tapped phone home card gives its photo the name the home page photo carries', async ({ page }, testInfo) => {
+  phoneOnly(testInfo);
+  await page.goto('/?visual-test=1');
+  const link = page.locator('.g-postcard a[href^="/properties/"]').first();
+  const slug = (await link.getAttribute('href')).split('/')[2];
+  await page.evaluate(() => document.addEventListener('click', (event) => event.preventDefault()));
+  await link.scrollIntoViewIfNeeded();
+  await link.click();
+  const photo = link.locator('img[data-property-photo]');
+  await expect(photo).toHaveAttribute('data-transition-home', slug);
+  const cardName = await photo.evaluate((img) => getComputedStyle(img).viewTransitionName);
+  await page.goto(`/properties/${slug}/?visual-test=1`);
+  const pageName = await page.locator('.g-gallery-photo img[data-transition-home]').evaluate((img) => getComputedStyle(img).viewTransitionName);
+  expect(cardName).toMatch(/^home-/);
+  expect(pageName).toBe(cardName);
+});
+
+test('a pressed phone home card gives slightly', async ({ page }, testInfo) => {
+  phoneOnly(testInfo);
+  await page.goto('/?visual-test=1');
+  const link = page.locator('.g-postcard a[href^="/properties/"]').first();
+  await link.evaluate((node) => node.setAttribute('data-pressed', 'true'));
+  await expect.poll(() => link.evaluate((node) => getComputedStyle(node).transform)).toMatch(/^matrix\(0\.97/);
+});
+
+test('every home page photo has its own transition name', async ({ page }, testInfo) => {
+  phoneOnly(testInfo);
+  const names = new Set();
+  for (const slug of ['dockside-dreams', 'the-oasis', 'sarasota-luxe', 'river-house', 'bradenton-pool-home', 'blue-house', 'coastal-stay', 'relaxing-oasis']) {
+    await page.goto(`/properties/${slug}/?visual-test=1`);
+    const name = await page.locator('.g-gallery-photo img[data-transition-home]').evaluate((img) => getComputedStyle(img).viewTransitionName);
+    expect(name, slug).toMatch(/^home-/);
+    names.add(name);
+  }
+  expect(names.size).toBe(8);
+});
+});

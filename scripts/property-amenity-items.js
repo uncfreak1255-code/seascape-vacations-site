@@ -97,4 +97,51 @@ function roomParts(text) {
   return { name: match[1], beds: match[2].replace(/^./, (c) => c.toUpperCase()) };
 }
 
-module.exports = { propertyAmenityItems, highlightIcon, roomParts, AMENITIES };
+// The phone page shows the home's own photos: beside a highlight, and in a row of rooms.
+// A caption is the photo's alt text after "<home> — ".
+function photoCaption(photo) {
+  const alt = String((photo && photo.alt) || "");
+  const at = alt.indexOf(" — ");
+  return (at > -1 ? alt.slice(at + 3) : alt).trim();
+}
+
+// Feature words only, so "green bedding" or a "pool table" never stands in for a putting green or a pool.
+const FEATURE_WORDS = new Set(["pool", "spa", "hottub", "dock", "boat", "waterfront", "putting", "golf", "basketball", "hoop", "pickleball", "court", "game", "arcade", "dining", "outdoor", "yard", "turf", "patio", "lanai", "grill", "kitchen", "volleyball"]);
+function featureWords(text) {
+  const words = String(text || "").toLowerCase()
+    .replace(/pool tables?/g, "pooltable").replace(/hot tubs?/g, "hottub").replace(/putting greens?/g, "putting")
+    .match(/[a-z]+/g) || [];
+  return new Set(words.filter((word) => FEATURE_WORDS.has(word)));
+}
+
+// For each highlight, the photo whose caption shares the most feature words with it, or null (the icon stays).
+// A photo is used once; on a tie the earlier photo wins.
+function highlightPhotos(highlights, photos) {
+  const used = new Set();
+  return (highlights || []).map((text) => {
+    const wanted = featureWords(text);
+    let best = null;
+    let bestScore = 0;
+    for (const photo of photos || []) {
+      if (used.has(photo.src)) continue;
+      const have = featureWords(photoCaption(photo));
+      const score = [...wanted].filter((word) => have.has(word)).length;
+      if (score > bestScore) { best = photo; bestScore = score; }
+    }
+    if (best) used.add(best.src);
+    return best;
+  });
+}
+
+// Up to eight photos with their captions, each caption once, leaving out the opening photo.
+function roomPhotos(photos) {
+  const seen = new Set();
+  return (photos || []).slice(1).filter((photo) => {
+    const key = photoCaption(photo).toLowerCase();
+    if (!key || seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  }).slice(0, 8).map((photo) => ({ ...photo, caption: photoCaption(photo) }));
+}
+
+module.exports = { propertyAmenityItems, highlightIcon, roomParts, photoCaption, highlightPhotos, roomPhotos, AMENITIES };

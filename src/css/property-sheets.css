@@ -95,9 +95,10 @@ html:has(.g-sheet[open]){overflow:hidden}
 /* Floating buttons over the photo */
 .g-float{display:inline-flex;position:absolute;top:12px;z-index:2;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:#ffffff;color:var(--g-ink);box-shadow:0 1px 2px rgba(0,0,0,.06),0 6px 20px rgba(0,0,0,.10);font-size:20px;-webkit-tap-highlight-color:transparent}
 .g-float.g-float-back{left:12px}
-.g-float.g-float-share{right:12px;font-size:20px}
-.g-float:focus-visible{outline:3px solid #2b7fff;outline-offset:2px}
-.g-float-note{display:block;position:absolute;top:64px;right:12px;z-index:2;padding:8px 12px;border-radius:8px;background:var(--g-ink);color:#ffffff;font:500 13px Inter,sans-serif;opacity:0;pointer-events:none}
+.g-float.g-float-share{right:64px;font-size:20px}
+.g-float.g-float-menu{right:12px}
+.g-float:focus-visible,.g-topbar-button:focus-visible{outline:3px solid #2b7fff;outline-offset:2px}
+.g-float-note{display:block;position:fixed;top:64px;right:12px;z-index:41;padding:8px 12px;border-radius:8px;background:var(--g-ink);color:#ffffff;font:500 13px Inter,sans-serif;opacity:0;pointer-events:none}
 .g-float-note.is-on{opacity:1}
 /* Amenities: first six rows, the rest in a sheet */
 .g-sheets-ready .g-amenities .g-amenity-extra{display:none}
@@ -120,10 +121,10 @@ html:has(.g-sheet[open]){overflow:hidden}
 .g-mobile-dates{display:flex;flex:1 1 auto;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;min-height:48px;min-width:0;padding:0;border:0;background:none;color:var(--g-ink);font:inherit;text-align:left;-webkit-tap-highlight-color:transparent}
 .g-mobile-dates span{order:-1;max-width:100%;overflow:hidden;color:var(--g-ink);font:600 15px/1.25 Inter,sans-serif;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-overflow:ellipsis;white-space:nowrap}
 .g-mobile-dates strong{font:400 13px/1.25 Inter,sans-serif;color:var(--g-muted)}
-.g-mobile-booking .g-button{flex:0 0 auto;min-height:48px;padding:0 24px;border-radius:8px;font:600 16px Inter,sans-serif}
+.g-mobile-booking .g-button{flex:0 0 auto;min-height:48px;padding:0 26px;border-radius:999px;font:600 15px Inter,sans-serif}
 }
 @media(max-width:700px) and (prefers-reduced-motion:no-preference){
-.g-float,.g-amenities-all{transition:transform var(--g-press-duration) var(--g-ease-out)}
-.g-float:active,.g-amenities-all:active{transform:scale(var(--g-press-scale))}
+.g-float,.g-amenities-all,.g-room-photo,.g-topbar-button{transition:transform var(--g-press-duration) var(--g-ease-out)}
+.g-float:active,.g-amenities-all:active,.g-room-photo:active,.g-topbar-button:active{transform:scale(var(--g-press-scale))}
 .g-float-note{transition:opacity 150ms var(--g-ease-out)}
 }

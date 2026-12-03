@@ -4,7 +4,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const test = require("node:test");
-const { propertyAmenityItems, highlightIcon, roomParts, AMENITIES } = require("../property-amenity-items");
+const { propertyAmenityItems, highlightIcon, roomParts, highlightPhotos, roomPhotos, photoCaption, AMENITIES } = require("../property-amenity-items");
 const { AMENITY_LABELS } = require("../regenerate-property-surfaces");
 
 const root = path.resolve(__dirname, "..", "..");
@@ -80,5 +80,36 @@ test("each room splits into a name and its beds without losing words", () => {
       assert.ok(parts.name && parts.beds, `${home.slug}: "${room}" should name a room and its beds`);
       assert.equal(room.toLowerCase().replace(/[:—\s]+/g, " "), `${parts.name} ${parts.beds}`.toLowerCase().replace(/[:—\s]+/g, " "));
     }
+  }
+});
+
+test("a highlight shows the home's own photo of that feature, or keeps its icon", () => {
+  const photos = [
+    { src: "/a.webp", alt: "Home — Pool and patio at dusk" },
+    { src: "/b.webp", alt: "Home — Game room with a pool table" },
+    { src: "/c.webp", alt: "Home — Queen bedroom with green and blue bedding" },
+    { src: "/d.webp", alt: "Home — Putting green beside the basketball hoop" },
+    { src: "/e.webp", alt: "Home — Dock seating" }
+  ];
+  const picked = highlightPhotos(["Private Pool & Spa", "Waterfront Dock", "Basketball Hoop & Putting Green", "Downtown Location"], photos);
+  assert.deepEqual(picked.map((photo) => photo && photo.src), ["/a.webp", "/e.webp", "/d.webp", null]);
+  // A pool table is not a pool, green bedding is not a putting green, and a photo is used once.
+  assert.deepEqual(highlightPhotos(["Pool & Spa", "Putting green"], photos.slice(1, 3)), [null, null]);
+  assert.deepEqual(highlightPhotos(["Private pool", "Large pool"], photos.slice(0, 1)).map((photo) => photo && photo.src), ["/a.webp", null]);
+  for (const home of properties) {
+    const chosen = highlightPhotos(home.highlights, home.photography.photos).filter(Boolean);
+    assert.equal(new Set(chosen.map((photo) => photo.src)).size, chosen.length, `${home.slug}: a photo repeats`);
+  }
+});
+
+test("the room photo row shows each caption once and leaves out the opening photo", () => {
+  assert.equal(photoCaption({ alt: "Dockside Dreams — Kitchen" }), "Kitchen");
+  assert.equal(photoCaption({ alt: "Living room with a sofa" }), "Living room with a sofa");
+  for (const home of properties) {
+    const rooms = roomPhotos(home.photography.photos);
+    const captions = rooms.map((photo) => photo.caption.toLowerCase());
+    assert.ok(rooms.length >= 3 && rooms.length <= 8, `${home.slug}: ${rooms.length} room photos`);
+    assert.equal(new Set(captions).size, captions.length, `${home.slug}: a caption repeats`);
+    assert.ok(!rooms.some((photo) => photo.src === home.photography.photos[0].src), `${home.slug}: the opening photo repeats`);
   }
 });
