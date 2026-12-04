@@ -57,9 +57,7 @@ founder-approved replies); personal Gmail is prohibited.
 
 Standing SEO authority (Sawyer, 2026-11-18, #1008): agents own SEO/AEO fixes
 to existing pages end to end, with no preview or merge approval from Sawyer.
-That means picking from evidence, passing the PR class's review and checks,
-merging, letting the daily publish ship it, verifying it live, and reverting
-through a PR if it hurts. Simulated phone checks count. Each fix freezes its
+Simulated phone checks count. Each fix freezes its
 baseline and gets a keep-or-revert date, so it is a tracked fix, not a new
 live experiment. Write the verdict on its date; Sawyer gets
 one weekly note of what shipped, what each change did and what was reverted. A merge follows its PR class. A paid lookup follows
@@ -95,7 +93,7 @@ their measurement ends. Visual redesigns follow
   closeout, check the touched area for stale instructions, dead code and
   agent-navigation obstacles, fix stale pointers and leftovers your task
   caused, verify source and consumers before removal, and report unrelated
-  ones. Prefer source/test pointers to duplicate indexes.
+  ones.
 - No local dirt: a task is not complete while its checkout is dirty, its
   worktree sits on detached `HEAD`, or cleanup is left for Sawyer. The worker
   owns verification, the keeper branch or PR, and branch and worktree cleanup

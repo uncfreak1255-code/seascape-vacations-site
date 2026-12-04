@@ -31,10 +31,6 @@ independent voice review. Small factual corrections, typo fixes and layout-only
 work need only their existing focused route; record a skip reason when reporting
 research or writing-skill use.
 
-In the task's existing brief or result, distinguish the skills loaded, tools
-executed, evidence used, and writing decisions changed. Avoid a separate report
-when the active brief already carries this evidence.
-
 For any PR that changes public copy in `src/`, read in order:
 `docs/status/current-state.md`, the active brief in `docs/briefs/`,
 `docs/process/content-quality-gate.md`, the page-family file in
