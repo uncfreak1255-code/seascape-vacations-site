@@ -1,57 +1,146 @@
 # Seascape Vacations Site — Agent Entry Point
 
-Eleventy site. Edit `src/`; `_site/` is build output.
+Every session first follows `docs/process/git-session-rules.md` -> Source
+currency (read the rest before edits or publication), then reads
+`docs/process/agent-safety-standard.md`.
 
 Every harness, cloud included: without Sawyer's explicit approval, never write to Hostaway, message a guest,
 owner or other third party (issues, comments and review requests on Sawyer's own GitHub repositories that tag
 no outside person are fine), change pricing, deploy outside this repo's rules, or spend beyond a standing
-approval recorded in the owning repo. No agent issues a refund, even with approval. Never commit secrets or
-`.env` values.
+approval recorded in the owning repo. No agent issues a refund, even with approval.
 
-Before a push, PR or merge, read `docs/process/agent-safety-standard.md` and
-`docs/process/git-session-rules.md`. Paid lookups follow `docs/process/openseo.md` -> Cost Boundary. If a
-doc conflicts with the safety standard, the stricter rule wins; no skill replaces an approval.
+## Load context for the task
 
-## Email lock
+- UI, CSS, templates or layout: `DESIGN.md`, then `docs/process/design-review-workflow.md`
+- Public copy or SEO copy: select the brief through `docs/briefs/README.md`, then the content gate
+- Behavior diagnosis, a focused fix or tests: `docs/status/current-state.md` -> Code map names each flow's source and existing tests
+- Measured SEO expansion, title or meta rewrites, or prioritizing from analytics: `docs/status/next-batch.md`, the canonical reread handoff surface for measurement truth, `docs/status/current-state.md`, the matching brief and `docs/portfolio/` file, and the `next-batch-gate` skill
+- Business-priority, experiment or capability-trial advice: `docs/process/learning-contract.md`
+- Browser, DOM, screenshots, Playwright, web search, desktop automation: `docs/process/agent-evidence-routing.md` first
+- Commit, push, PR or merge: review the diff, then `docs/process/git-session-rules.md`, `docs/process/before-merge-checklist.md`, and after merge `docs/process/post-merge-runtime-proof-checklist.md`
+- Red or queued CI, visual-baseline refresh, missing Netlify deploy: `docs/process/checks-and-runners.md`
+- Codex cloud task: `docs/process/codex-cloud-handoff.md`
+- SEO/AEO research, skills, tooling or workflow changes: `docs/process/skill-policy.md`, `docs/process/learning-contract.md`, `docs/process/openseo.md`; `docs/process/seo-workflow-map.md` routes research skills
 
-Mailchimp is the paid guest-marketing sender (Journey 8592, tag `guest-capture`; locked 2026-08-20, policy
-in `seascape-hub/context/operating-canon.md#business-email`). Outlook `info@` campaigns and post-stay
-email stay hard-disabled (do not activate). Owner `info@` mail is transactional only (form confirmations
-and founder-approved replies). Personal Gmail is prohibited.
+Conditional reading never waives a content, design, safety, measurement or
+release requirement. If a workflow doc conflicts with repo safety docs, the
+stricter repo rule wins. A skill never replaces the gates, approval or proof
+requirements here.
 
-## What agents may do without asking
+## Agent skills
 
-Standing SEO authority (Sawyer, 2026-11-18, #1008): agents own SEO/AEO fixes to existing pages end to end,
-with no preview or merge approval from Sawyer. Each fix freezes its baseline and gets a keep-or-revert
-date; write the verdict on its date. Sawyer gets one weekly note of what shipped, what each change did and
-what was reverted.
+### Issue tracker
 
-Sawyer still decides: anything sent outside the business (guest and owner sends included), Seascape fee,
-rental-price and legal wording, new pages, spending outside the Cost Boundary, Hostaway, the Google
-Business Profile, early publishes, and the held guides (weather, best time to visit, Anna Maria vs Siesta
-Key, shelling) until their measurement ends. A triage label never authorizes a send, spend, production
-change or gate bypass. Changes to another repo land through a branch or PR from that repo's `origin/main`,
-never by editing a local sibling checkout.
+Issues and specs live in GitHub (`uncfreak1255-code/seascape-vacations-site`), read through connected tools or `gh`; PRs are not a request surface. See `docs/agents/issue-tracker.md`.
 
-## Checks
+### Triage labels
 
-Setup: Node from `.nvmrc`, then `npm ci`. `npm run verify:release` is the one full gate before a PR.
-Faster loops: `npm run build`, and `npm run lint:content` for copy. The checks explain what they block:
-a public copy change needs an active brief in `docs/briefs/`, and facts on a page must match
-`src/_data/`. Stage new files before the full gate on a dirty worktree.
+Five roles: needs-triage, needs-info, ready-for-agent, ready-for-human, wontfix; readiness never authorizes a send, spend, production change or gate bypass. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: root `GLOSSARY.md` and decisions under `docs/adr/`; existing Site process and business-source rules stay authoritative. See `docs/agents/domain.md`.
+
+## Ownership
+
+This repo owns page source, SEO/GEO, owner- and guide-page CRO, schema,
+internal links, site-side tracking hooks and deploy readiness. Analytics and
+proof systems belong to `seascape-analytics`, strategy to `seascape-hub`, and
+email delivery to `seascape-ops`. Email lock (2026-08-20; policy in
+`seascape-hub/context/operating-canon.md#business-email`): Mailchimp is the
+paid guest-marketing sender (Journey 8592, tag `guest-capture`); Outlook
+`info@` campaigns and post-stay email stay hard-disabled (do not activate);
+owner `info@` mail is transactional only (form confirmations and
+founder-approved replies); personal Gmail is prohibited.
+
+## Business Priorities And Experiments
+
+Standing SEO authority (Sawyer, 2026-11-18, #1008): agents own SEO/AEO fixes
+to existing pages end to end, with no preview or merge approval from Sawyer.
+Simulated phone checks count. Each fix freezes its
+baseline and gets a keep-or-revert date, so it is a tracked fix, not a new
+live experiment. Write the verdict on its date; Sawyer gets
+one weekly note of what shipped, what each change did and what was reverted. A merge follows its PR class. A paid lookup follows
+`docs/process/openseo.md` -> Cost Boundary. Sawyer still decides: anything
+sent outside the business (guest/owner sends included), Seascape fee,
+rental-price and legal wording, new pages, spending outside the Cost
+Boundary, Hostaway, the Google Business Profile, early publishes, and the held
+guides (weather, best time to visit, Anna Maria vs Siesta Key, shelling) until
+their measurement ends. Visual redesigns follow
+`docs/process/design-review-workflow.md`.
+
+## Non-Negotiable Rules
+
+- Root `main` is sync-only. Non-trivial work happens on `codex/<task>` in
+  `.worktrees/<task>`; a Claude session pinned to `.claude/worktrees/<name>`
+  already satisfies this.
+- Amenity and capacity claims trace to `src/_data/properties.js` (and
+  `properties-fallback.json`). Owner-proof claims trace to
+  `src/_data/ownerProofAssets.json`. No invented equipment, waterfront spread,
+  padded sleeping capacity, or recycled review counts.
+- Use seomachine only as a reference for context rules, brief shape, rewrite
+  workflow and prioritization; never import its code, publishing assumptions
+  or folder structure.
+- When code changes affect active instructions, runbooks, status or briefs,
+  update them in the same branch and run their focused check; label dated
+  reports historical only when they could pass for current guidance. At
+  closeout, check the touched area for stale instructions, dead code and
+  agent-navigation obstacles, fix stale pointers and leftovers your task
+  caused, verify source and consumers before removal, and report unrelated
+  ones.
+- No local dirt: a task is not complete while its checkout is dirty, its
+  worktree sits on detached `HEAD`, or cleanup is left for Sawyer. The worker
+  owns verification, the keeper branch or PR, and branch and worktree cleanup
+  unless a named blocker stops the lane.
+
+## Testing
+
+- Fast gates: `npm run lint:content` for copy-only work; `npm run build` (worktree
+  lock, Hostaway cache sync, Eleventy, availability validation) for structural
+  source work.
+- A lone `node --test` skips `pretest`. Tests that read `_site/` fail in a
+  fresh worktree until `npm run build` has run once.
+- `npm run verify:release` is the one full pre-PR gate. Use standalone
+  `npm test` and `npm run lint:content` only for iteration, not before an
+  unchanged full verification. On a dirty worktree, stage new files first:
+  the gate then diffs the working tree from where the branch left
+  `origin/main`, and it stops and names any untracked file.
 
 ## Deploy
 
-A merge is not live. `publish-production.yml` fast-forwards `production` to `main` daily at 09:05 UTC, and
-Netlify publishes from `production`. Agents never push to `production` and never dispatch Publish
-Production; an early publish is Sawyer's to run. After a merge, `npm run verify:merge-live -- <squash-sha>`
-exits 0 once `production` contains it; `docs/process/post-merge-runtime-proof-checklist.md` lists the
-live proof. "Shipped" means merged, published, built by Netlify and passing live smoke.
+- A merge is not live. `publish-production.yml` fast-forwards `production` to
+  `main` daily at 09:05 UTC, and Netlify publishes from `production`.
+- Agents never push to `production` and never dispatch Publish Production. An
+  early publish costs a Netlify build and is Sawyer's to run from his account.
+- After every merge, run `npm run verify:merge-live -- <squash-sha>` (exit 0 =
+  `production` contains the merge; 1 = merged, queued, not live). Live also
+  needs the completed Netlify deploy and the post-merge checklist's proof
+  commands. Every merge report names the live check and exit code, or says
+  "not yet live". "Shipped" means merged, published to `production`, built by
+  Netlify, and passing live smoke.
 
-## Pointers that tools and skills read
+## Required Batch Workflow
 
-- UI, CSS, templates or layout: `DESIGN.md` and `docs/agents/rules/design.md` (required Emil craft skill).
-- Measurement truth: `docs/status/next-batch.md` is the canonical reread handoff surface.
-- Issue tracker: GitHub issues on `uncfreak1255-code/seascape-vacations-site`; see `docs/agents/issue-tracker.md`.
-- Triage labels: `docs/agents/triage-labels.md`. Domain docs: root `GLOSSARY.md`; see `docs/agents/domain.md`.
-- Review guidelines: every reviewer, `@codex review` included, follows `REVIEW.md` from the base branch.
+Route by `docs/process/batch-workflow.md`. Visible-copy order:
+**Draft the copy**, **Remove internal wording**, **Check voice and specificity**
+(using the active brief and `docs/style/`), then `npm run lint:content`.
+
+## Path-scoped rules
+
+Read the matching rule before touching its area (Claude auto-loads them via
+`.claude/rules/`):
+
+- Public copy in `src/` and briefs: `docs/agents/rules/content-gate.md`
+- UI, CSS, templates, layout, browser scripts, shared shell: `docs/agents/rules/design.md` (required Emil craft skill)
+
+## Writeback Boundary
+
+Changes to Seascape's business understanding are written back to
+`seascape-hub`, without implementation logs. Land writebacks to any other repo
+through a branch or PR from that repo's `origin/main`, never by mutating a
+local sibling checkout.
+
+## Review guidelines
+
+Every reviewer, `@codex review` included, follows `REVIEW.md` from the base
+branch, not the PR.
