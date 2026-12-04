@@ -1,6 +1,7 @@
 const { test, expect } = require('@playwright/test');
 const { openTripSheet, registerStableNetwork } = require('./test-helpers');
 
+// Desktop hero scene controls: solid 32px Airbnb-style arrows + bottom dots (phones skip hero).
 test('simple controls replace the strip and retain keyboard focus while browsing', async ({ page, isMobile }) => {
   test.skip(isMobile, 'Phones show the homepage as a list of homes with no hero (PR #892); desktop still covers the hero.');
   await registerStableNetwork(page);
