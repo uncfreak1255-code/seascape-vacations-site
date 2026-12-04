@@ -37,6 +37,7 @@ const fs = require("fs");
 const path = require("path");
 const { execSync } = require("child_process");
 const yaml = require("js-yaml");
+const guestUiFont = require("./fonts-assets");
 
 const ROOT = path.resolve(__dirname, "../../..");
 const args = process.argv.slice(2);
@@ -113,28 +114,7 @@ const tokensCss = buildTokensCss(wl, `${today}, commit ${commit}`);
 
 /* ---------------------------------------------------------------- card factory */
 const chromeCss = require("./chrome-css")(C);
-
-function card({ file, group, name, subtitle, viewport, css = [], bodyClass = "guest-site", body, title, eyebrow, note }) {
-  const [w, h] = viewport;
-  const head = `<!DOCTYPE html>
-<!-- @dsCard group="${group}" name="${name}" subtitle="${subtitle}" viewport="${w}x${h}" -->
-<html lang="en">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${name}</title>
-<style>
-${fontFace("../waterline/fonts/")}
-${css.join("\n")}
-${chromeCss}
-</style>
-</head>
-<body class="${bodyClass}" data-guest-version="design-sync">`;
-  const chrome = title
-    ? `<div class="ds-doc"><p class="ds-eyebrow">${eyebrow || group}</p><h2 class="ds-title">${title}</h2>${note ? `<p class="ds-note">${note}</p>` : ""}${body}</div>`
-    : body;
-  write(`preview/${file}`, `${head}\n${chrome}\n</body></html>\n`);
-  cards.push({ path: `preview/${file}`, group, name, subtitle, viewport: `${w}x${h}` });
-}
+const card = require("./preview-card")({ write, cards, fontFace, chromeCss });
 
 /* ---------------------------------------------------------------- built pages */
 const home = readSite("index.html");
@@ -163,11 +143,11 @@ write("SKILL.md", stamp(fs.readFileSync(path.join(__dirname, "templates/SKILL.md
 write("README.md", stamp(fs.readFileSync(path.join(__dirname, "templates/README.md"), "utf8")));
 write("styles.css", `/* Design-system token entry point. v4 is the current system (${today}). */\n@import url("waterline/tokens.css");\n`);
 write("waterline/tokens.css", tokensCss);
-write("waterline/fonts.css", `/* Self-hosted faces, same files the site ships. */\n${fontFace("fonts/")}\n@font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url('fonts/inter-latin-wght-3100e775e861.woff2') format('woff2');}\n`);
+write("waterline/fonts.css", `/* Self-hosted faces, same files the site ships. */\n${fontFace("fonts/")}\n${guestUiFont.faceCss}\n`);
 for (const [src] of fonts) copy(src, `waterline/fonts/${path.basename(src)}`);
 copy("src/assets/fonts/guest/OFL.txt", "waterline/fonts/OFL-instrument-serif.txt");
-copy("src/assets/fonts/guest/inter-latin-wght-3100e775e861.woff2", "waterline/fonts/inter-latin-wght-3100e775e861.woff2");
-copy("src/assets/fonts/guest/OFL-inter.txt", "waterline/fonts/OFL-inter.txt");
+copy(guestUiFont.woff2Src, guestUiFont.woff2Dest);
+copy(guestUiFont.oflSrc, guestUiFont.oflDest);
 require("./copy-reference-documents")(copy, designMd);
 for (const [name, css] of Object.entries(sheets)) {
   write(`waterline/${name}.css`, name === "guest" ? `/* Verbatim src/css/guest.css minus @font-face (see fonts.css). */\n${css}` : css);
@@ -215,18 +195,18 @@ ${swatch("#3D5C5D", "Teal dark", "retired", true)}
 ${swatch("#C9A962", "Gold", "retired CTA", false)}
 ${swatch("#F5EED6", "Cream", "retired canvas", false)}
 ${swatch("#3A3A3A", "Stone", "retired text", true)}
-<div class="ds-sw" style="background:#fff"><small>Playfair Display</small><div><b style="font-family:Georgia,serif">Aa</b><small>retired display face; Inter 600 replaces it</small></div></div>
+<div class="ds-sw" style="background:#fff"><small>Playfair Display</small><div><b style="font-family:Georgia,serif">Aa</b><small>retired display face; Plus Jakarta Sans 600 replaces it</small></div></div>
 </div>`,
 });
 
 card({
   file: "type-display.html",
   group: "Type",
-  name: "Type — Display (Inter 600)",
+  name: "Type — Display (Plus Jakarta Sans 600)",
   subtitle: "h1 clamp(44px,5vw,72px) · h2 · h3 · caption · quote",
   viewport: [900, 760],
   css: [...GUEST, arrivalCss],
-  title: "Inter semibold, tight tracking, one color, no italics",
+  title: "Plus Jakarta Sans semibold, tight tracking, one color, no italics",
   note: `Weight 600, letter-spacing -0.03em, line-height 1.08, font-style normal. Heading <code>em</code> stays the same color. Large, compact display lines are deliberate; factual text stays readable. Instrument Serif remains only on the wordmark.`,
   body: `<div class="ds-line"><div class="ds-spec">h1 · clamp(44,5vw,72)<br>homepage arrival goes to 166px</div><h1 style="margin:0">Make yourself <em>at home.</em></h1></div>
 <div class="ds-line"><div class="ds-spec">h2 · clamp(28,3vw,42)</div><h2 style="margin:0">${HomeCount} real homes. One phone number.</h2></div>
@@ -238,12 +218,12 @@ card({
 card({
   file: "type-body.html",
   group: "Type",
-  name: "Type — Body, labels and controls (Inter)",
+  name: "Type — Body, labels and controls (Plus Jakarta Sans)",
   subtitle: "Body 15/1.55 live · v4 target 16/1.6 · control 500 14 · small 13",
   viewport: [900, 560],
   css: GUEST,
-  title: "Inter does the practical work",
-  note: `Body is Inter. Live size is still 15px / 1.55 until a later PR consumes the v4 scale. No text renders below 12px anywhere (floor F1). Headings are Inter 600, tight tracking, one color, no italics.`,
+  title: "Plus Jakarta Sans does the practical work",
+  note: `Body is Plus Jakarta Sans. Live size is still 15px / 1.55 until a later PR consumes the v4 scale. No text renders below 12px anywhere (floor F1). Headings are Plus Jakarta Sans 600, tight tracking, one color, no italics.`,
   body: `<div class="ds-line"><div class="ds-spec">.g-label · eyebrow</div><p class="g-label" style="margin:0">Your time on the coast</p></div>
 <div class="ds-line"><div class="ds-spec">body · 15/1.55</div><p style="margin:0;max-width:560px">Seascape is a small, owner-operated collection of homes in Bradenton and Sarasota. Choose the home, understand the details that could change your choice, and arrive at the booking page with dates and guest count intact.</p></div>
 <div class="ds-line"><div class="ds-spec">.g-small · 13/1.55 muted</div><p class="g-small" style="margin:0">Choose your dates and group size. You’ll see the full price before you pay.</p></div>
@@ -262,7 +242,7 @@ card({
 .ds-teal{background:${C.surface};padding:28px}.ds-teal .g-button{background:${C.paper};color:${C.ink};border:1px solid ${C.ink}}
 .ds-hover{background:${C.muted}!important}.ds-focus{outline:3px solid ${C.accent};outline-offset:4px}`],
   title: "One button, accent fill",
-  note: `Live radius stays 4px this PR. 14px/24px padding, min-height 48px (44px mobile floor). Inter 500 14px. Focus is a 3px accent outline offset 4px.`,
+  note: `Live radius stays 4px this PR. 14px/24px padding, min-height 48px (44px mobile floor). Plus Jakarta Sans 500 14px. Focus is a 3px accent outline offset 4px.`,
   body: `<p class="ds-caption">Ink with white text on paper, white and photos (10.14:1 on cream). Rest · hover · focus.</p>
 <div class="ds-row"><a class="g-button btn-brand" href="#">Find my home</a><a class="g-button btn-brand ds-hover" href="#">Find my home</a><a class="g-button btn-brand ds-focus" href="#">Find my home</a><button class="g-button btn-brand" type="submit">Check dates</button></div>
 <div class="ds-rule"></div>

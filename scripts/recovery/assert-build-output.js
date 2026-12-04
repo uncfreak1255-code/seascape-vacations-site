@@ -35,6 +35,8 @@ const PROPERTY_PAGE_FILES = [
   "_site/properties/sarasota-luxe/index.html",
   "_site/properties/the-oasis/index.html"
 ];
+const { GUEST_UI_FONT_WOFF2 } = require("./assert-build-output-fonts");
+
 
 function expectExists(file) {
   if (!fs.existsSync(path.resolve(file))) {
@@ -403,7 +405,7 @@ if (phase === "remediation") {
   expectContains("_site/property-management/index.html", "images/seascape-og-default.jpg");
   expectContains(
     "_site/property-management/index.html",
-    "assets/fonts/guest/inter-latin-wght-3100e775e861.woff2"
+    GUEST_UI_FONT_WOFF2
   );
   expectContains(
     "_site/guides/bradenton-vs-sarasota/index.html",
@@ -415,7 +417,7 @@ if (phase === "remediation") {
   expectContains("_site/stays/anna-maria-island-vacation-rentals/index.html", 'fetchpriority="high"');
   expectContains(
     "_site/property-management/vacation-rental-management-sarasota/index.html",
-    "assets/fonts/guest/inter-latin-wght-3100e775e861.woff2"
+    GUEST_UI_FONT_WOFF2
   );
   expectContains(
     "_site/property-management/index.html",

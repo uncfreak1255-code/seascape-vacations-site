@@ -59,8 +59,8 @@ test('the DESIGN.md system block defines every scale', () => {
   }
   assert.ok(Object.keys(wl.motion.duration).length && Object.keys(wl.motion.easing).length, 'system.motion is missing');
   assert.equal(wl.colors.accent, '#1B1B1B');
-  assert.equal(wl.typography.body.fontFamily, 'Inter');
-  assert.equal(wl.typography.display.fontFamily, 'Inter');
+  assert.equal(wl.typography.body.fontFamily, 'Plus Jakarta Sans');
+  assert.equal(wl.typography.display.fontFamily, 'Plus Jakarta Sans');
   assert.equal(wl.typography.display.fontWeight, 600);
 });
 
