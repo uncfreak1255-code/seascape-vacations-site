@@ -7,7 +7,7 @@ pageScript: "/assets/js/property-gallery.js"
 {% from "partials/ui-icon.njk" import uiIcon %}
 {% if propertyDetails %}{% set property = propertyDetails %}{% else %}{% set property = properties | propertyBySlug(propertySlug) %}{% endif %}
 {% set facts = property.guestFacts %}
-{% set noOrdinaryPets = property.id == "189511" or property.id == "135880" or property.id == "206016" or property.id == "135881" or property.id == "607228" %}
+{% set noOrdinaryPets = true %}
 {% set airbnbRow = property.listingId | airbnbRating %}
 {% include "partials/property-schema.njk" %}
 {{ content | safe }}

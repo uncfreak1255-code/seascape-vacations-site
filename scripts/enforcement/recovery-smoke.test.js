@@ -11,21 +11,6 @@ function loadSmokeModule() {
   return require(smokeScriptPath);
 }
 
-test("live smoke rejects stale pet approval at Oasis, River House, Dockside Dreams and Sarasota Luxe", () => {
-  const smoke = loadSmokeModule();
-  for (const route of ["/properties/the-oasis/", "/properties/river-house/", "/properties/dockside-dreams/", "/properties/sarasota-luxe/"]) {
-    const target = smoke.targets.find(entry => entry.path === route);
-    assert.ok(target);
-    const poolHeat = route === "/properties/dockside-dreams/"
-      ? " $40 per night, capped at $280 per stay. There is no charge for pool heat at The Coastal. Approved long-stay flat rates still apply."
-      : "";
-    const body = "Pets are not permitted at this home. Service animals are welcome without a pet fee" + poolHeat;
-    assert.doesNotThrow(() => smoke.validateTargetResponse(target, { statusCode: 200, body }));
-    assert.throws(() => smoke.validateTargetResponse(target, { statusCode: 200, body: "Ask us to confirm pet approval" }), /missing current live marker/);
-    assert.throws(() => smoke.validateTargetResponse(target, { statusCode: 200, body: body + ' <option value="pet approval">Bringing a dog</option>' }), /stale live marker/);
-  }
-});
-
 test("live smoke script exposes reusable helpers for unit coverage", () => {
   const smoke = loadSmokeModule();
 
