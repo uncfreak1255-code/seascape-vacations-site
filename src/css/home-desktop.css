@@ -41,7 +41,7 @@ html .guest-site .g-home>.g-scene-picker{display:grid}
 .g-scene-controls button svg{display:block;width:1em;height:1em}
 .g-scene-controls button:focus-visible{outline:3px solid #2b7fff;outline-offset:3px}
 .g-scene-controls button:active>span{transform:scale(var(--g-press-scale,.97))}
-.g-scene-dots{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:flex;align-items:center;gap:6px;pointer-events:none;filter:drop-shadow(0 1px 2px #0006)}
+.g-scene-dots{position:absolute;left:50%;bottom:56px;transform:translateX(-50%);display:flex;align-items:center;gap:6px;pointer-events:none;filter:drop-shadow(0 1px 2px #0006)}
 .g-scene-dots i{display:block;width:6px;height:6px;border-radius:50%;background:var(--g-bg);opacity:.55}
 .g-scene-dots i.on{opacity:1}
 html .guest-site .g-home>.g-wrap>.g-home-trip{position:relative;z-index:3;width:min(920px,calc(100% - 80px));margin:-44px auto 0;padding:0;border:0;display:block;height:auto}
