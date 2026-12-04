@@ -214,7 +214,24 @@ test("benchmark metadata, schema, byline, sources, and CTA stay synchronized", (
   assert.equal(articles[0].description, benchmark.head.description);
   assert.equal(articles[0].mainEntityOfPage, benchmarkCanonical);
   assert.equal(articles[0].author.name, benchmarkAsset.reviewedBy);
-  assert.equal(articles[0].author.worksFor.name, "Seascape Vacations");
+  assert.equal(
+    articles[0].author.worksFor["@id"],
+    "https://seascape-vacations.com/#organization",
+    "author.worksFor must reference the canonical org @id instead of a nested name-only Organization"
+  );
+  assert.equal(
+    articles[0].publisher["@id"],
+    "https://seascape-vacations.com/#organization",
+    "publisher must reference the canonical org @id"
+  );
+  assert.ok(
+    benchmark.jsonLdObjects.some(
+      (object) =>
+        object["@id"] === "https://seascape-vacations.com/#organization" &&
+        object.name === "Seascape Vacations"
+    ),
+    "benchmark page must emit the canonical Organization node with NAP name"
+  );
   assert.ok(benchmark.jsonLdObjects.some((object) => object["@type"] === "BreadcrumbList"));
   assert.equal(
     benchmark.jsonLdObjects.some((object) => object["@type"] === "FAQPage"),
