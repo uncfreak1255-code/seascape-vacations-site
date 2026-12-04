@@ -21,13 +21,15 @@ test("live smoke rejects ordinary-pet inquiry copy on all eight homes", () => {
     const target = smoke.targets.find((entry) => entry.path === route);
     assert.ok(target, route);
     const poolHeat = route === "/properties/dockside-dreams/"
-      ? " $40 per night, capped at $280 per stay. There is no charge for pool heat at The Coastal. Approved long-stay flat rates still apply."
+      ? " $40 per night, capped at $280 per stay. Approved long-stay flat rates still apply."
       : route === "/properties/relaxing-oasis/"
         ? " Pool heat is included with every stay at Relaxing Oasis, at no extra charge. Water temperature depends on the weather and is not guaranteed."
         : "";
     const faq = FAQ_SERVICE_ANIMAL_ROUTES.includes(route)
       ? "Pets are not permitted at this home. Service animals are welcome without a pet fee"
-      : "";
+      : route === "/properties/relaxing-oasis/"
+        ? "Ordinary pets are not permitted. Contact us about service or assistance animals before booking."
+        : "";
     const body = faq + poolHeat;
     assert.doesNotThrow(() => smoke.validateTargetResponse(target, { statusCode: 200, body }));
     assert.throws(
@@ -43,6 +45,7 @@ test("live smoke rejects ordinary-pet inquiry copy on all eight homes", () => {
 
 test("rendered property pages omit ordinary-pet inquiry copy on all eight homes", () => {
   const stale = ["Dog approval", "Bringing a dog", 'value="pet approval"'];
+  const standardPets = "Pets are not permitted at this home. Service animals are welcome without a pet fee; other assistance-animal questions follow applicable law and booking-platform policies.";
   for (const slug of [
     "the-oasis",
     "river-house",
@@ -61,5 +64,10 @@ test("rendered property pages omit ordinary-pet inquiry copy on all eight homes"
     }
     assert.match(html, /Boat size, a sleeping arrangement, or service and assistance animals/);
     assert.match(html, /value="service or assistance animals">Service or assistance animals</);
+    if (slug === "relaxing-oasis") {
+      assert.match(html, /Ordinary pets are not permitted\. Contact us about service or assistance animals before booking\./);
+    } else {
+      assert.ok(html.includes(standardPets), `${slug} must publish the standard service-animal path`);
+    }
   }
 });

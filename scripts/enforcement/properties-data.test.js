@@ -40,9 +40,14 @@ test("no Seascape home permits ordinary pets in canonical property truth", () =>
     assert.ok(!(home.amenities || []).includes("pet-friendly"), home.slug);
     assert.ok(!(home.marketing_amenities || []).includes("pet-friendly"), home.slug);
   }
-  for (const slug of ["dockside-dreams", "sarasota-luxe"]) {
-    const home = fallbackProperties.find(home => home.slug === slug);
-    assert.match(home.guestFacts.pets.text, /^Pets are not permitted at this home\. Service animals are welcome without a pet fee/);
+  const standardServiceAnimalText = "Pets are not permitted at this home. Service animals are welcome without a pet fee; other assistance-animal questions follow applicable law and booking-platform policies.";
+  for (const home of fallbackProperties) {
+    if (home.slug === "relaxing-oasis") {
+      assert.match(home.guestFacts.pets.text, /service or assistance animals/i, home.slug);
+      assert.doesNotMatch(home.guestFacts.pets.text, /^Pets are not permitted at this home\. Service animals are welcome/, home.slug);
+      continue;
+    }
+    assert.equal(home.guestFacts.pets.text, standardServiceAnimalText, home.slug);
   }
 });
 

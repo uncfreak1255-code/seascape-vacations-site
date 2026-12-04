@@ -72,7 +72,7 @@ test("pool heat preserves included-home exceptions and paid-home nightly and arr
       assertCoastalPoolHeatPolicy(policy);
     } else {
       assertPoolHeatPolicy(policy, property.slug);
-      assert.match(policy, /There is no charge for pool heat at The Coastal\./, `${property.slug}: preserve The Coastal exception`);
+      assert.doesNotMatch(policy, /There is no charge for pool heat at The Coastal/, `${property.slug}: paid-heat homes must not mention The Coastal free-heat exception`);
       assert.doesNotMatch(policy, /\b(?:included|free|five established homes)\b|\/\s*day\b|per day/i, property.slug);
     }
     assertPoolHeatClaims(stringLeaves(property), property.slug);
@@ -127,4 +127,30 @@ test("built Relaxing Oasis FAQ, cost answer and AI discovery agree on included p
   const paid = built("properties/the-oasis/index.html");
   assert.match(paid, /Optional extras, such as pool heat, need confirmation/);
   assert.match(paid, /\$40 per night, capped at \$280 per stay/);
+});
+
+test("paid-heat property pages keep the rate and cap without The Coastal free-heat sentence", () => {
+  const built = (file) => fs.readFileSync(path.resolve(__dirname, "../../_site", file), "utf8");
+  const paidSlugs = [
+    "blue-house",
+    "bradenton-pool-home",
+    "dockside-dreams",
+    "river-house",
+    "sarasota-luxe",
+    "the-oasis"
+  ];
+  for (const slug of paidSlugs) {
+    const html = built(`properties/${slug}/index.html`);
+    const visible = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
+    assert.match(visible, /\$40 per night, capped at \$280 per stay/);
+    assert.doesNotMatch(visible, /There is no charge for pool heat at The Coastal/);
+    const schemas = [...html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)].map((match) => JSON.parse(match[1]));
+    const faq = schemas.find((schema) => schema["@type"] === "FAQPage");
+    const heat = faq.mainEntity.find((item) => item.name === "Is pool heating included?").acceptedAnswer.text;
+    assert.match(heat, /\$40 per night, capped at \$280 per stay/);
+    assert.doesNotMatch(heat, /There is no charge for pool heat at The Coastal/);
+  }
+
+  const coastal = built("properties/coastal-stay/index.html");
+  assert.match(coastal.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, ""), /There is no charge for pool heat at The Coastal\./);
 });

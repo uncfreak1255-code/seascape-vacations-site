@@ -16,8 +16,13 @@ const FAQ_SERVICE_ANIMAL_ROUTES = [
   "/properties/the-oasis/",
   "/properties/river-house/",
   "/properties/dockside-dreams/",
-  "/properties/sarasota-luxe/"
+  "/properties/sarasota-luxe/",
+  "/properties/bradenton-pool-home/",
+  "/properties/blue-house/",
+  "/properties/coastal-stay/"
 ];
+
+const RELAXING_OASIS_SERVICE_ANIMAL_ROUTE = "/properties/relaxing-oasis/";
 
 const STALE_ORDINARY_PET_MARKERS = [
   "One dog under 30 lb may stay",
@@ -40,12 +45,20 @@ function validateOrdinaryPetInquiry(path, body, requireIncludes, requireExcludes
       "Service animals are welcome without a pet fee"
     ]);
   }
+
+  if (path === RELAXING_OASIS_SERVICE_ANIMAL_ROUTE) {
+    requireIncludes(path, body, [
+      "Ordinary pets are not permitted.",
+      "Contact us about service or assistance animals before booking."
+    ]);
+  }
 }
 
 module.exports = {
   PROPERTY_DETAIL_SMOKE_TARGETS,
   PROPERTY_PET_INQUIRY_ROUTES,
   FAQ_SERVICE_ANIMAL_ROUTES,
+  RELAXING_OASIS_SERVICE_ANIMAL_ROUTE,
   STALE_ORDINARY_PET_MARKERS,
   validateOrdinaryPetInquiry
 };
