@@ -76,21 +76,21 @@
         {
           "src": "/images/homes/dockside-dreams/24.webp",
           "sourceUrl": "https://bookingenginecdn.hostaway.com/listing/51916-206016-xdx1autFInfzKRNujCVSZdAAXdGGkOh9a5-YTfIL22s-6536bc887e302",
-          "alt": "Dockside Dreams — Bedroom 2 with king bed and tufted headboard",
+          "alt": "Dockside Dreams — Bedroom",
           "width": 1400,
           "height": 934
         },
         {
           "src": "/images/homes/dockside-dreams/28.webp",
           "sourceUrl": "https://bookingenginecdn.hostaway.com/listing/51916-206016-Btk0GvLDc8eIPxb3PX2xNS-Bz9BEeotV0T6syoRnIKM-6536e814bb09e",
-          "alt": "Dockside Dreams — Bedroom 3 with king bed and white paneled frame",
+          "alt": "Dockside Dreams — Bedroom",
           "width": 1400,
           "height": 932
         },
         {
           "src": "/images/homes/dockside-dreams/31.webp",
           "sourceUrl": "https://bookingenginecdn.hostaway.com/listing/51916-206016-TZI20O2MZNKFI1tRfyQAnCJaNIFE7G3QQPDUEvroxSc-6536e810e8ffc",
-          "alt": "Dockside Dreams — Bedroom 4 master with king bed and foot-of-bed bench",
+          "alt": "Dockside Dreams — Bedroom",
           "width": 1400,
           "height": 932
         },
@@ -270,14 +270,14 @@
         {
           "src": "/images/homes/the-oasis/23.webp",
           "sourceUrl": "https://bookingenginecdn.hostaway.com/listing/51916-189511-RYLiG--9EEE8--GVP9nsOuhm0N7oYoAsbPFULBkebfyjY-64dfdfbaa3040",
-          "alt": "The Oasis — Bedroom 2 with king bed and vertical wood headboard",
+          "alt": "The Oasis — Bedroom",
           "width": 1400,
           "height": 934
         },
         {
           "src": "/images/homes/the-oasis/25.webp",
           "sourceUrl": "https://bookingenginecdn.hostaway.com/listing/51916-189511-DfyS32n0GF5alsC8ijMlHnrg6Eqm--G--c--Cbkg5eXPX4-64dfdfbf0cf0e",
-          "alt": "The Oasis — Bedroom 4 with king bed and tufted headboard",
+          "alt": "The Oasis — Bedroom",
           "width": 1400,
           "height": 934
         },
@@ -450,21 +450,21 @@
         {
           "src": "/images/homes/sarasota-luxe/04.webp",
           "sourceUrl": "https://bookingenginecdn.hostaway.com/listing/51916-135881-EJs6b2SzYTee6pctl4UmJHYDFajOl3gLB1hpDAjcqsc-63ac66658280e",
-          "alt": "Sarasota Luxe — Bedroom 1 with king bed and portrait art",
+          "alt": "Sarasota Luxe — Bedroom",
           "width": 1400,
           "height": 931
         },
         {
           "src": "/images/homes/sarasota-luxe/07.webp",
           "sourceUrl": "https://bookingenginecdn.hostaway.com/listing/51916-135881-IRB3UGVebo6DMxoBcug2GyxBg2XM-gk--hbP-3qP7Ye4-63ac6667ecc8a",
-          "alt": "Sarasota Luxe — Bedroom 2 with king bed, arched headboard, and seating",
+          "alt": "Sarasota Luxe — Bedroom",
           "width": 1400,
           "height": 933
         },
         {
           "src": "/images/homes/sarasota-luxe/18.webp",
           "sourceUrl": "https://bookingenginecdn.hostaway.com/listing/51916-135881-x6GeQj7rqULjs782tEA9Pf6--4AU08pTIqKGvC9aiXng-63ac6689e0304",
-          "alt": "Sarasota Luxe — Bedroom 3 with king bed and shutter-style headboard",
+          "alt": "Sarasota Luxe — Bedroom",
           "width": 1400,
           "height": 931
         },
@@ -656,25 +656,11 @@
           "height": 934
         },
         {
-          "src": "/images/homes/river-house/17.webp",
-          "sourceUrl": "https://bookingenginecdn.hostaway.com/listing/51916-135880-Jluyx39g6SUT5ptLznYnKQF--JJeMA2oOn--7P6kHfXz0-6762100a90ffb",
-          "alt": "River House — Bedroom 2 with king bed and bright blue bedding",
-          "width": 1400,
-          "height": 933
-        },
-        {
           "src": "/images/homes/river-house/14.webp",
           "sourceUrl": "https://bookingenginecdn.hostaway.com/listing/51916-135880-3-WHUih34aKJ-O8dGl9n9-mwQoL3ZCAfRN-SdAOJyq4-67620ff00a61f",
-          "alt": "River House — Bedroom 1 with king bed, seafoam bedding, and shuttered windows",
+          "alt": "River House — Bedroom with white bedding and shuttered windows",
           "width": 1400,
           "height": 933
-        },
-        {
-          "src": "/images/homes/river-house/25.webp",
-          "sourceUrl": "https://bookingenginecdn.hostaway.com/listing/51916-135880-2EdnBP5NgblNV4--JgxLOmuakAHoNsyi3sS12FPvGPVY-676210755edc4",
-          "alt": "River House — Bedroom 3 with queen bed and pier bicycle art",
-          "width": 1400,
-          "height": 934
         },
         {
           "src": "/images/homes/river-house/23.webp",
@@ -829,7 +815,7 @@
         {
           "src": "/images/homes/bradenton-pool-home/15.webp",
           "sourceUrl": "https://bookingenginecdn.hostaway.com/listing/51916-487798-baHMZv9nZpMUx44ApxfShbc0eOeUnNzdLWTnzkv3maI-6992502c1233a",
-          "alt": "Bradenton Pool Home — Bedroom 2 with queen bed and olive accents",
+          "alt": "Bradenton Pool Home — Bedroom",
           "width": 1400,
           "height": 1026
         },

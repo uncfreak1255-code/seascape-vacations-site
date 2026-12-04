@@ -193,7 +193,7 @@ test("River House gallery leads with the dusk outdoor set and keeps one daytime 
     .find((property) => property.slug === "river-house");
 
   assert.ok(riverHouse);
-  assert.equal(riverHouse.photography.photos.length, 14);
+  assert.equal(riverHouse.photography.photos.length, 12);
   assert.equal(riverHouse.photography.photos[0].src, "/images/homes/river-house/01.webp");
   assert.match(riverHouse.photography.photos[0].alt, /sunset/i);
   assert.equal(riverHouse.photography.photos[1].src, "/images/homes/river-house/36.webp");
@@ -203,9 +203,8 @@ test("River House gallery leads with the dusk outdoor set and keeps one daytime 
   assert.equal(riverHouse.image, "https://seascape-vacations.com/images/homes/river-house/01.webp");
   assert.equal(
     riverHouse.photography.photos.filter((photo) => /bedroom/i.test(photo.alt)).length,
-    3
+    1
   );
-  assert.ok(riverHouse.photography.photos.some((photo) => /bunk/i.test(photo.alt)));
 });
 
 test("Blue House normalizes to the verified Hostaway identity and local photography", () => {

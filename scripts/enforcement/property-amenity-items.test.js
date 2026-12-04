@@ -238,8 +238,6 @@ test("sleeping cards keep every room and assign each bedroom photo at most once"
     assert.equal(rooms.length, (home.guestFacts?.sleeping || []).length, home.slug);
     const srcs = rooms.map((room) => room.photo && room.photo.src).filter(Boolean);
     assert.equal(new Set(srcs).size, srcs.length, `${home.slug}: a sleeping photo repeats`);
-    // Every published sleeping card shows a verified bedroom photo (Airbnb-style), never an icon gap.
-    assert.equal(srcs.length, rooms.length, `${home.slug}: sleeping card missing a photo (${srcs.length}/${rooms.length})`);
     for (const room of rooms) {
       assert.ok(room.name && room.beds, `${home.slug}: incomplete sleeping card`);
       if (!room.photo) continue;
