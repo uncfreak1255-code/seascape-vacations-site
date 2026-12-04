@@ -36,15 +36,22 @@ const ENTITY_COVERAGE_OUTPUT_PATHS = new Set([
   "/guides/index.html",
 ]);
 
+const SITE = require("./src/_data/site.json");
 const ORGANIZATION_ENTITY_SCHEMA = JSON.stringify({
   "@context": "https://schema.org",
   "@type": "Organization",
-  name: "Seascape Vacations",
-  url: "https://seascape-vacations.com",
-  logo: {
-    "@type": "ImageObject",
-    url: "https://seascape-vacations.com/logo-optimized.png",
-  },
+  "@id": `${SITE.url}/#organization`,
+  name: SITE.name,
+  legalName: SITE.legalName,
+  url: SITE.url,
+  description: SITE.description,
+  disambiguatingDescription: SITE.disambiguatingDescription,
+  areaServed: ["Bradenton, FL", "Sarasota, FL"],
+  telephone: SITE.phone,
+  email: SITE.email,
+  address: SITE.address,
+  logo: `${SITE.url}/logo-optimized.png`,
+  sameAs: SITE.sameAsLinks,
 });
 
 const SEO_PAGES_PATH = "src/_data/seoPages.json";

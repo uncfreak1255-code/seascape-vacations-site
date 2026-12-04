@@ -64,45 +64,7 @@
             }
         ]
     }</script>
-    <!-- LocalBusiness Schema -->
-    <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "LocalBusiness",
-        "name": "Seascape Vacations",
-        "description": "Luxury vacation rental property management company serving Anna Maria Island, Bradenton, Sarasota, and Siesta Key, Florida.",
-        "url": "https://seascape-vacations.com",
-        "logo": "https://seascape-vacations.com/logo-optimized.png",
-        "image": "https://seascape-vacations.com/hero-optimized.jpg",
-        "telephone": "+1-941-704-8545",
-        "email": "info@seascape-vacations.com",
-        "address": {
-            "@type": "PostalAddress",
-            "addressLocality": "Bradenton",
-            "addressRegion": "FL",
-            "addressCountry": "US",
-            "postalCode": "34209"
-        },
-        "areaServed": [
-            {"@type": "City", "name": "Anna Maria Island"},
-            {"@type": "City", "name": "Bradenton"},
-            {"@type": "City", "name": "Sarasota"},
-            {"@type": "City", "name": "Siesta Key"},
-            {"@type": "City", "name": "Longboat Key"}
-        ],
-        "openingHoursSpecification": {
-            "@type": "OpeningHoursSpecification",
-            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-            "opens": "00:00",
-            "closes": "23:59"
-        },
-                                        "sameAs": [
-            "https://www.facebook.com/SeascapeVacations",
-            "https://www.instagram.com/seascapevacations",
-            "https://www.google.com/search?kgmid=%2Fg%2F11y4vdnsfp&q=Seascape+Vacations"
-        ]
-    }
-    </script>
+    {% include "partials/organization-schema.njk" %}
 <style>.mobile-cta-bar{display:none}@media(max-width:768px){.mobile-cta-bar{display:flex;position:fixed;bottom:0;left:0;right:0;background:white;padding:12px 16px;box-shadow:0 -4px 20px rgba(0,0,0,0.1);z-index:100;align-items:center;justify-content:space-between;gap:12px}.mobile-cta-bar .cta-info{flex:1}.mobile-cta-bar .cta-title{font-size:14px;font-weight:600;color:#3A3A3A}.mobile-cta-bar .cta-subtitle{font-size:12px;color:#6A6A6A}.mobile-cta-bar .btn{white-space:nowrap}body{padding-bottom:70px}}</style><link rel="stylesheet" href="/css/guest.css?v=waterline-v3">
 </head><body class="guest-shell">
 {% include "partials/guest-header.njk" %}<nav aria-label="Breadcrumb" style="background:#FAF7EE;padding:12px 24px;border-bottom:none"><ol style="display:flex;gap:8px;list-style:none;margin:0;padding:0;font-size:13px;max-width:1100px;margin:0 auto"><li><a href="/" style="color:var(--brand);text-decoration:none">Home</a></li><li style="color:var(--stone-light)">›</li><li><a href="/guides/" style="color:var(--brand);text-decoration:none">Guides</a></li><li style="color:var(--stone-light)">›</li><li><a href="/guides/anna-maria-island-area-guide/" style="color:var(--brand);text-decoration:none">Anna Maria Island</a></li><li style="color:var(--stone-light)">›</li><li style="color:var(--stone)" aria-current="page">Holmes Beach</li></ol></nav><section class="area-hero"><div class="area-hero-bg"></div><div class="area-hero-overlay"></div><div class="area-hero-content"><span class="area-badge">{{ uiLabel('heart', 'Heart of AMI') }}</span><h1 class="area-hero-title">Holmes Beach<br>Vacation Rentals</h1><p class="area-hero-subtitle">The perfect blend of laid-back island vibe and convenient amenities, centered right on Anna Maria Island.</p><a href="/properties/" data-track-event="guide_book_direct_click" data-guide-slug="holmes-beach-area-guide" class="hero-cta">View Properties →</a></div></section><section class="section"><div class="container"><div class="area-intro"><div class="area-intro-text"><h2>The Lively Heart of Anna Maria Island</h2><p>Situated in the center of Anna Maria Island, Holmes Beach smoothly balances residential tranquility with serving as the island's commercial heart. If you want to be close to great restaurants, grocery stores, and the best public beach facilities while still enjoying a relaxed, flip-flop lifestyle, Holmes Beach is the ideal destination.</p><p>As the largest of the three island municipalities, Holmes Beach offers the widest variety of vacation rentals, from cozy beachfront condos to expansive canal-front luxury homes with private docks. Its central location means you're never more than a short bike or free trolley ride away from the historic charms of Anna Maria City to the north or the lively atmosphere of Bradenton Beach to the south.</p><p>Families especially love Holmes Beach for its renowned Manatee Public Beach, which features top-notch amenities including lifeguards, restrooms, the beloved Anna Maria Island Beach Cafe (famous for all-you-can-eat pancakes!), and accessible parking.</p></div><div class="area-intro-img"><img src="/images/ami-colorful-cottages.jpg" alt="A sunny street in Holmes Beach, Anna Maria Island" decoding="async" loading="lazy"></div></div></div></section><section class="section" style="background:var(--cream-dark)"><div class="container"><div class="section-header"><p class="section-tag">Area Highlights</p><h2 class="section-title">Why Stay in Holmes Beach</h2></div><div class="highlights-grid"><div class="highlight-card"><div class="highlight-icon">{{ uiIcon('beach') }}</div><h3 class="highlight-title">Manatee Public Beach</h3><p class="highlight-desc">The ultimate family beach with lifeguards, playgrounds, beach volleyball, and the classic beachfront cafe.</p></div><div class="highlight-card"><div class="highlight-icon">{{ uiIcon('shopping') }}</div><h3 class="highlight-title">Convenient Amenities</h3><p class="highlight-desc">Home to the island's main grocery stores, pharmacies, and specialty shops, making provisioning your vacation rental a breeze.</p></div><div class="highlight-card"><div class="highlight-icon">{{ uiIcon('location') }}</div><h3 class="highlight-title">Central Location</h3><p class="highlight-desc">Perfectly positioned to easily explore both the north end (Anna Maria) and the south end (Bradenton Beach).</p></div></div></div></section><section class="section"><div class="container"><div class="section-header"><p class="section-tag">Holmes Beach FAQ</p><h2 class="section-title">Frequently Asked Questions</h2></div><div class="faq-container"><div class="faq-card"><h3 class="faq-question">Where is Holmes Beach located?</h3><p class="faq-answer">Holmes Beach is situated right in the center of Anna Maria Island, making it exceptionally convenient for exploring the entire island. It borders the city of Anna Maria to the north and Bradenton Beach to the south.</p></div><div class="faq-card"><h3 class="faq-question">What is Manatee Public Beach?</h3><p class="faq-answer">Manatee Public Beach is the largest and most popular beach access point in Holmes Beach. It features ample parking, restrooms, lifeguards, a playground, volleyball courts, and the famous Anna Maria Island Beach Cafe.</p></div><div class="faq-card"><h3 class="faq-question">Are there good restaurants in Holmes Beach?</h3><p class="faq-answer">Absolutely! Holmes Beach is the commercial heart of the island and offers numerous dining options, from casual beachfront bites to fine dining. Favorites include The Beach Bistro, Hurricane Hanks, and Skinny's Place.</p></div><div class="faq-card"><h3 class="faq-question">How do I get around Holmes Beach?</h3><p class="faq-answer">The free Anna Maria Island Trolley runs right through Holmes Beach, making it easy to travel up and down the island without a car. It's also very walkable and bike-friendly.</p></div></div></div></section><section class="section" style="background:var(--cream-dark)"><div class="container"><div class="section-header"><p class="section-tag">More Guides</p><h2 class="section-title">Explore Florida's Gulf Coast</h2></div><ul class="guide-links"><li><a href="/guides/anna-maria-island-area-guide/">Anna Maria Island Complete Guide</a></li><li><a href="/guides/bradenton-area-guide/">Bradenton Vacation Rentals</a></li><li><a href="/guides/sarasota-area-guide/">Sarasota Vacation Rentals</a></li><li><a href="/guides/siesta-key-area-guide/">Siesta Key Vacation Rentals</a></li><li><a href="/properties/">All Seascape Properties</a></li></ul></div></section><section class="cta-section"><h2 class="cta-title">Ready for Your Holmes Beach Getaway?</h2><p class="cta-subtitle">Book direct with Seascape Vacations to find the perfect luxury rental right in the middle of Anna Maria Island and save on OTA fees.</p><a href="/properties/" data-track-event="guide_book_direct_click" data-guide-slug="holmes-beach-area-guide" class="cta-btn">Find Your Rental Now</a></section>

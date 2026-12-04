@@ -185,10 +185,14 @@ test("homepage and about page do not ship invented review totals or stale pricin
 test("homepage schema keeps inventory in Bradenton and Sarasota and names the five real homes", () => {
   const homepage=readSource("_site", "index.html");
   const blocks=[...homepage.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap(match=>JSON.parse(match[1]));
-  const business=blocks.find(item=>item["@type"]==="LocalBusiness");
+  const business=blocks.find(item=>item["@type"]==="Organization" && item["@id"]==="https://seascape-vacations.com/#organization");
   assert.ok(business);
-  assert.deepEqual(business.areaServed.map(item=>item.name),["Bradenton","Sarasota"]);
-  for(const beach of ["Anna Maria Island","Siesta Key","Longboat Key"]) assert.ok(!business.areaServed.some(item=>item.name===beach));
+  assert.deepEqual(business.areaServed,["Bradenton, FL","Sarasota, FL"]);
+  for(const beach of ["Anna Maria Island","Siesta Key","Longboat Key"]) assert.equal(business.areaServed.includes(beach),false);
+  const website=blocks.find(item=>item["@type"]==="WebSite");
+  assert.ok(website);
+  assert.equal(website["@id"],"https://seascape-vacations.com/#website");
+  assert.equal(blocks.some(item=>item["@type"]==="LocalBusiness"),false,"homepage must not ship a second LocalBusiness copy");
   assert.equal(blocks.some(item=>item["@type"]==="VacationRental"),false,"A collection homepage must not pretend to be one accommodation");
   const inventory=blocks.find(item=>item["@type"]==="ItemList");assert.ok(inventory);
   const properties=require("../../src/_data/properties-fallback.json");

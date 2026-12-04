@@ -88,13 +88,31 @@ test("readFrontmatter returns the description", () => {
 test("codexUsage counts a skill read on a later line of a multiline command", () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "audit-skills-"));
   const db = path.join(dir, "threads.sqlite");
-  const item = (command) => JSON.stringify({ command }).replace(/'/g, "''");
-  execFileSync("sqlite3", [
-    db,
-    "create table thread_items (thread_id text, item_type text, created_at_ms integer, item_json text);" +
-      `insert into thread_items values ('single', 'commandExecution', 10, '${item("cat .agents/skills/example/SKILL.md")}');` +
-      `insert into thread_items values ('multi', 'commandExecution', 10, '${item("pwd\ncat .agents/skills/example/SKILL.md")}');`
-  ]);
+  const item = (command) => JSON.stringify({ command });
+  // Prefer the sqlite3 CLI when present; fall back to Python so cloud images
+  // without the CLI still exercise the same schema and rows.
+  try {
+    execFileSync("sqlite3", ["-version"], { stdio: "ignore" });
+    const escaped = (command) => item(command).replace(/'/g, "''");
+    execFileSync("sqlite3", [
+      db,
+      "create table thread_items (thread_id text, item_type text, created_at_ms integer, item_json text);" +
+        `insert into thread_items values ('single', 'commandExecution', 10, '${escaped("cat .agents/skills/example/SKILL.md")}');` +
+        `insert into thread_items values ('multi', 'commandExecution', 10, '${escaped("pwd\ncat .agents/skills/example/SKILL.md")}');`
+    ]);
+  } catch {
+    const py = [
+      "import sqlite3, json, sys",
+      "db = sys.argv[1]",
+      "con = sqlite3.connect(db)",
+      "con.execute('create table thread_items (thread_id text, item_type text, created_at_ms integer, item_json text)')",
+      "rows = [('single','commandExecution',10,json.dumps({'command':'cat .agents/skills/example/SKILL.md'})),('multi','commandExecution',10,json.dumps({'command':'pwd\\ncat .agents/skills/example/SKILL.md'}))]",
+      "con.executemany('insert into thread_items values (?,?,?,?)', rows)",
+      "con.commit()",
+      "con.close()",
+    ].join(";");
+    execFileSync("python3", ["-c", py, db]);
+  }
   try {
     assert.deepEqual(codexUsage(db, 0, new Set(["example"])), { example: { all: 2, focused: 2 } });
   } finally {

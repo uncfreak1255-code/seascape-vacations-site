@@ -23,7 +23,8 @@ seoIndexable: false
 <meta name="twitter:title" content="Seascape Research Charts: Figures Withdrawn">
 <meta name="twitter:description" content="Earlier numeric estimates are withdrawn pending evidence review. Compare current property quotes and complete checkout totals.">
 <meta name="twitter:image" content="https://seascape-vacations.com/images/seascape-og-default.jpg">
-<script type="application/ld+json">{
+<script type="application/ld+json">
+{
   "@context": "https://schema.org",
   "@type": "Article",
   "headline": "Seascape Research Charts: Figures Withdrawn",
@@ -37,21 +38,14 @@ seoIndexable: false
     "name": "Sawyer Beckett",
     "jobTitle": "Founder",
     "worksFor": {
-      "@type": "Organization",
-      "name": "Seascape Vacations",
-      "url": "https://seascape-vacations.com"
+      "@id": "https://seascape-vacations.com/#organization"
     }
   },
   "publisher": {
-    "@type": "Organization",
-    "name": "Seascape Vacations",
-    "url": "https://seascape-vacations.com",
-    "logo": {
-      "@type": "ImageObject",
-      "url": "https://seascape-vacations.com/logo-optimized.png"
-    }
+    "@id": "https://seascape-vacations.com/#organization"
   }
-}</script>
+}
+</script>
 <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
@@ -143,6 +137,7 @@ a:hover{color:var(--brand-dark);text-decoration:underline}
 }
 </style>
 <link rel="stylesheet" href="/css/guest.css?v=waterline-v3">
+{% include "partials/organization-schema.njk" %}
 </head>
 <body class="guest-shell">
 {% include "partials/guest-header.njk" %}

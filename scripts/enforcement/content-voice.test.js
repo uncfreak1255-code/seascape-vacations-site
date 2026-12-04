@@ -23,6 +23,12 @@ const {
   OWNER_CONTENT_PATTERNS,
   PUBLIC_CONTENT_PATTERNS
 } = require("./content-voice-paths");
+const {
+  extractComponentGeneratedReaderCopy,
+  extractReaderSurfaceText,
+  extractScriptGeneratedReaderCopy,
+  normalizeVisibleText
+} = require("./content-voice-reader-surface");
 const { applyStayFacts } = require("../../src/_data/stayFacts");
 const fallbackProperties = require("../../src/_data/properties-fallback.json");
 
@@ -185,69 +191,6 @@ function normalizeSourceCopyText(source) {
     .replace(/\{#[\s\S]*?#\}/g, " ")
     .replace(/\s+/g, " ")
     .trim();
-}
-
-function normalizeVisibleText(source) {
-  return source
-    .replace(/<style[\s\S]*?<\/style>/gi, " ")
-    .replace(/<script[\s\S]*?<\/script>/gi, " ")
-    .replace(/\{#[\s\S]*?#\}/g, " ")
-    .replace(/\{%[\s\S]*?%\}/g, " ")
-    .replace(/\{\{[\s\S]*?\}\}/g, " ")
-    .replace(/<[^>]+>/g, " ")
-    .replace(/&nbsp;/g, " ")
-    .replace(/\s+/g, " ")
-    .trim();
-}
-
-function decodeJavaScriptString(value) {
-  return value
-    .replace(/\\n/g, " ")
-    .replace(/\\(["'`\\])/g, "$1")
-    .replace(/\s+/g, " ")
-    .trim();
-}
-
-function extractJavaScriptStrings(source) {
-  const patterns = [
-    /"((?:\\.|[^"\\])*)"/g,
-    /'((?:\\.|[^'\\])*)'/g,
-    /`((?:\\.|[^`\\])*)`/g
-  ];
-
-  return patterns
-    .flatMap((pattern) =>
-      Array.from(source.matchAll(pattern), (match) => decodeJavaScriptString(match[1]))
-    )
-    .filter(Boolean);
-}
-
-function extractScriptGeneratedReaderCopy(source) {
-  const scriptBodies = Array.from(
-    source.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi),
-    (match) => match[1]
-  );
-
-  return scriptBodies.flatMap(extractJavaScriptStrings).join(" ");
-}
-
-function extractComponentGeneratedReaderCopy(source) {
-  const componentExpressions = Array.from(
-    source.matchAll(/\{\{([\s\S]*?)\}\}/g),
-    (match) => match[1]
-  );
-
-  return componentExpressions.flatMap(extractJavaScriptStrings).join(" ");
-}
-
-function extractReaderSurfaceText(source) {
-  return [
-    normalizeVisibleText(source),
-    extractScriptGeneratedReaderCopy(source),
-    extractComponentGeneratedReaderCopy(source)
-  ]
-    .filter(Boolean)
-    .join(" ");
 }
 
 function lintReaderLanguage(relativePath, text, scopeLabel) {

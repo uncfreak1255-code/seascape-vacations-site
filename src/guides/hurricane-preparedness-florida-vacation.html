@@ -22,19 +22,23 @@
   <meta name="twitter:image" content="https://seascape-vacations.com/images/seascape-og-default.jpg">
   {% include "partials/organization-schema.njk" %}
 <script type="application/ld+json">
-  {
-    "@context":"https://schema.org",
-    "@type":"Article",
-    "headline":"Florida Hurricane Preparedness for Vacation Travelers",
-    "description":"What to know before booking a Florida Gulf Coast vacation during hurricane season, including forecast timing, travel insurance, and Seascape Vacations storm communication.",
-    "mainEntityOfPage":"https://seascape-vacations.com/guides/hurricane-preparedness-florida-vacation/",
-    "image":"https://seascape-vacations.com/images/seascape-og-default.jpg",
-    "datePublished":"2026-03-17",
-    "dateModified":"{{ pageUpdatedIso or pageUpdatedDate }}",
-    "author":{"@type":"Organization","name":"Seascape Vacations","url":"https://seascape-vacations.com"},
-    "publisher":{"@type":"Organization","name":"{{ site.name }}","logo":{"@type":"ImageObject","url":"{{ site.url }}/logo-optimized.png"}}
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Florida Hurricane Preparedness for Vacation Travelers",
+  "description": "What to know before booking a Florida Gulf Coast vacation during hurricane season, including forecast timing, travel insurance, and Seascape Vacations storm communication.",
+  "mainEntityOfPage": "https://seascape-vacations.com/guides/hurricane-preparedness-florida-vacation/",
+  "image": "https://seascape-vacations.com/images/seascape-og-default.jpg",
+  "datePublished": "2026-03-17",
+  "dateModified": "{{ pageUpdatedIso or pageUpdatedDate }}",
+  "author": {
+    "@id": "https://seascape-vacations.com/#organization"
+  },
+  "publisher": {
+    "@id": "{{ site.url }}/#organization"
   }
-  </script>
+}
+</script>
   <script type="application/ld+json">
   {
     "@context":"https://schema.org",

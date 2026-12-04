@@ -11,19 +11,35 @@ permalink: "/research/"
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://seascape-vacations.com/research/">
 
-<script type="application/ld+json">{
+<script type="application/ld+json">
+{
   "@context": "https://schema.org",
   "@type": "CollectionPage",
   "name": "Research & Market Data",
   "description": "Vacation rental research and source-checked fee guides for Florida's Gulf Coast.",
   "url": "https://seascape-vacations.com/research/",
-  "publisher": {"@type": "Organization", "name": "Seascape Vacations", "url": "https://seascape-vacations.com"},
+  "publisher": {
+    "@id": "https://seascape-vacations.com/#organization"
+  },
   "hasPart": [
-    {"@type": "CreativeWork", "name": "Seascape Booking Research: Scope and Evidence", "url": "https://seascape-vacations.com/research/gulf-coast-vacation-booking-trends-2026/"},
-    {"@type": "CreativeWork", "name": "Florida Beach Vacation Costs: Compare Your Trip (2026)", "url": "https://seascape-vacations.com/research/real-cost-florida-beach-vacation-bradenton-sarasota-ami-2026/"},
-    {"@type": "CreativeWork", "name": "Airbnb Host Fees vs Card Processing", "url": "https://seascape-vacations.com/research/owner-fee-revenue-leak-benchmark-2026/"}
+    {
+      "@type": "CreativeWork",
+      "name": "Seascape Booking Research: Scope and Evidence",
+      "url": "https://seascape-vacations.com/research/gulf-coast-vacation-booking-trends-2026/"
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "Florida Beach Vacation Costs: Compare Your Trip (2026)",
+      "url": "https://seascape-vacations.com/research/real-cost-florida-beach-vacation-bradenton-sarasota-ami-2026/"
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "Airbnb Host Fees vs Card Processing",
+      "url": "https://seascape-vacations.com/research/owner-fee-revenue-leak-benchmark-2026/"
+    }
   ]
-}</script>
+}
+</script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -49,6 +65,7 @@ body{font-family:Poppins,sans-serif;background:var(--cream);color:var(--stone);l
 @media(max-width:768px){.guide-container{padding:32px 16px 40px}.report-card{padding:20px 24px}}
 </style>
 <link rel="stylesheet" href="/css/guest.css?v=waterline-v3">
+{% include "partials/organization-schema.njk" %}
 </head>
 <body class="guest-shell">
 {% include "partials/guest-header.njk" %}

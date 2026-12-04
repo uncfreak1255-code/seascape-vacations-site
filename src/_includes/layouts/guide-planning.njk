@@ -31,6 +31,7 @@
   <meta name="twitter:title" content="{{ guideOgTitle or pageTitle }}">
   <meta name="twitter:description" content="{{ guideTwitterDescription or pageDescription }}">
   <meta name="twitter:image" content="{{ site.url }}{{ guideImage }}">
+  {% include "partials/organization-schema.njk" %}
   {%- if guideJsonLd %}
   {%- for block in guideJsonLd %}
   <script type="application/ld+json">{{ block | safe }}</script>
@@ -47,17 +48,9 @@
       "@type": "Person",
       "name": {{ guideAuthor.name | json | safe }},
       "jobTitle": {{ guideAuthor.jobTitle | json | safe }},
-      "worksFor": {
-        "@type": "Organization",
-        "name": "Seascape Vacations",
-        "url": "{{ site.url }}"
-      }
+      "worksFor": {"@id": "{{ site.url }}/#organization"}
     },
-    "publisher": {
-      "@type": "Organization",
-      "name": "Seascape Vacations",
-      "url": "{{ site.url }}"
-    },
+    "publisher": {"@id": "{{ site.url }}/#organization"},
     "datePublished": {{ guidePublished | json | safe }},
     "dateModified": {{ guideModified | json | safe }},
     "mainEntityOfPage": "{{ site.url }}{{ page.url }}"

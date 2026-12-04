@@ -27,7 +27,8 @@ permalink: "/research/real-cost-florida-beach-vacation-bradenton-sarasota-ami-20
 <meta name="twitter:image" content="https://seascape-vacations.com/images/seascape-og-default.jpg">
 
 <!-- Article Schema -->
-<script type="application/ld+json">{
+<script type="application/ld+json">
+{
   "@context": "https://schema.org",
   "@type": "Article",
   "headline": "Florida Beach Vacation Costs: Compare Your Trip",
@@ -41,19 +42,11 @@ permalink: "/research/real-cost-florida-beach-vacation-bradenton-sarasota-ami-20
     "name": "Sawyer Beckett",
     "jobTitle": "Founder",
     "worksFor": {
-      "@type": "Organization",
-      "name": "Seascape Vacations",
-      "url": "https://seascape-vacations.com"
+      "@id": "https://seascape-vacations.com/#organization"
     }
   },
   "publisher": {
-    "@type": "Organization",
-    "name": "Seascape Vacations",
-    "url": "https://seascape-vacations.com",
-    "logo": {
-      "@type": "ImageObject",
-      "url": "https://seascape-vacations.com/logo-optimized.png"
-    }
+    "@id": "https://seascape-vacations.com/#organization"
   },
   "about": [
     {
@@ -73,7 +66,8 @@ permalink: "/research/real-cost-florida-beach-vacation-bradenton-sarasota-ami-20
       "name": "Anna Maria Island"
     }
   ]
-}</script>
+}
+</script>
 
 <!-- BreadcrumbList Schema -->
 <script type="application/ld+json">{
@@ -366,6 +360,7 @@ a { text-decoration: none; color: inherit; }
 }
 </style>
 <link rel="stylesheet" href="/css/guest.css?v=waterline-v3">
+{% include "partials/organization-schema.njk" %}
 </head>
 <body class="guest-shell">
 {% include "partials/guest-header.njk" %}

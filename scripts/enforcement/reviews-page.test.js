@@ -212,10 +212,11 @@ test("built reviews page is indexable, quotes first-party reviews, and omits agg
   const blocks = jsonLdBlocks(html);
   const types = blocks.flatMap((block) => [].concat(block["@type"] || []));
   assert.ok(types.includes("CollectionPage"));
-  assert.ok(types.includes("LocalBusiness"));
+  assert.ok(types.includes("Organization"));
   assert.ok(types.includes("FAQPage"));
   assert.ok(types.includes("BreadcrumbList"));
   assert.ok(types.includes("Review"));
+  assert.equal(types.includes("LocalBusiness"), false);
   assert.equal(types.includes("aggregateRating"), false);
 
   const faq = blocks.find((block) => block["@type"] === "FAQPage");
@@ -230,12 +231,14 @@ test("built reviews page is indexable, quotes first-party reviews, and omits agg
   assert.ok(reviews.every((review) => review.reviewBody && review.author && review.reviewRating));
   assert.ok(reviews.every((review) => !review.aggregateRating));
 
-  const local = blocks.find((block) => [].concat(block["@type"] || []).includes("LocalBusiness"));
-  assert.equal(local["@id"], "https://seascape-vacations.com/#organization");
-  assert.equal(local.legalName, "B&T Rental Group LLC");
-  assert.equal(local.address.addressLocality, "Bradenton");
-  assert.equal(local.address.streetAddress, undefined);
-  assert.equal(local.aggregateRating, undefined);
+  const organization = blocks.find((block) => block["@type"] === "Organization");
+  assert.equal(organization["@id"], "https://seascape-vacations.com/#organization");
+  assert.equal(organization.legalName, "B&T Rental Group LLC");
+  assert.equal(organization.address.addressLocality, "Bradenton");
+  assert.equal(organization.address.streetAddress, undefined);
+  assert.equal(organization.aggregateRating, undefined);
+  assert.equal(organization.logo, "https://seascape-vacations.com/logo-optimized.png");
+  assert.deepEqual(organization.areaServed, ["Bradenton, FL", "Sarasota, FL"]);
   const collection = blocks.find((block) => block["@type"] === "CollectionPage");
   assert.equal(collection.about["@id"], "https://seascape-vacations.com/#organization");
   assert.equal(html.includes("#localbusiness"), false);
