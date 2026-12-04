@@ -52,11 +52,20 @@ Three fresh replicates per condition, nine in total, started by `harness.sh`:
 each clones its condition commit into a new directory under a scratch path
 with no `CLAUDE.md` or `AGENTS.md` in any parent, runs `npm ci`, and then
 `claude -p "$(cat task-prompt.md)" --model opus --output-format stream-json
---verbose --max-turns 150 --dangerously-skip-permissions --strict-mcp-config
+--verbose --max-turns 150 --permission-mode acceptEdits --allowedTools Bash
+Read Edit Write Glob Grep Skill TodoWrite Agent Task --strict-mcp-config
 --mcp-config '{"mcpServers":{}}' --disallowedTools WebFetch WebSearch` under a
-40-minute cap. The environment is scrubbed (`env -i`): no GitHub token, no
-parent-session variables, a fresh empty `CLAUDE_CONFIG_DIR` per run, a `gh`
-stub that exits 1, and `origin` pointing at a local bare repository. Run ids
+40-minute cap. The GitHub tokens are removed from the environment, a `gh`
+stub exits 1, and `origin` points at a local bare repository, so no replicate
+can reach GitHub. The user-level config in `~/.claude` (one Stop hook that
+checks git state, the account's synced skills, a deny list for its own
+settings files) is shared by all nine runs and treated as a constant.
+
+Amendment before the first replicate (2026-12-04): the first draft of this
+section used `--dangerously-skip-permissions`, a wiped environment and an
+empty `CLAUDE_CONFIG_DIR`. The session's permission layer refused to launch
+replicates that way, so the runs use the scoped permission flags above and
+keep the session's own config. No replicate had started. Run ids
 are random and do not encode the condition. A replicate that dies on an
 infrastructure error (API or harness failure, no task work done) is rerun
 once under a new id; a replicate that fails at the task is scored as it stands.

@@ -42,18 +42,20 @@ case "${1:-}" in
   setup)
     checkout "$2" "$3" "$4"
     git -C "$2/runs/$3/repo" checkout -q -b fix/game-room-stay-page
-    mkdir -p "$2/runs/$3/cfg" "$2/runs/$3/bin"
+    mkdir -p "$2/runs/$3/bin"
     printf '#!/bin/sh\necho "gh is disabled in this sandbox" >&2\nexit 1\n' > "$2/runs/$3/bin/gh"; chmod +x "$2/runs/$3/bin/gh" ;;
   run)
     dir="$2/runs/$3"
     cd "$dir/repo"
-    # Scrubbed environment: no GitHub tokens, no parent-session variables.
-    env -i PATH="$dir/bin:$CLEAN_PATH" HOME="$HOME" TERM=xterm \
-      ANTHROPIC_BASE_URL="${ANTHROPIC_BASE_URL:-}" HTTPS_PROXY="${HTTPS_PROXY:-}" https_proxy="${https_proxy:-}" \
-      NO_PROXY="${NO_PROXY:-}" no_proxy="${no_proxy:-}" NODE_EXTRA_CA_CERTS="${NODE_EXTRA_CA_CERTS:-}" \
-      SSL_CERT_FILE="${SSL_CERT_FILE:-}" IS_SANDBOX=1 DISABLE_AUTOUPDATER=1 CLAUDE_CONFIG_DIR="$dir/cfg" \
+    # The session's own user-level config, hooks and permission rules stay in force
+    # for every replicate (a constant across conditions). Only the GitHub tokens are
+    # dropped, so a replicate cannot reach GitHub, and the variables that would load
+    # this session's extra instruction directories are unset.
+    env -u GH_TOKEN -u GITHUB_TOKEN -u CLAUDE_ADDITIONAL_DIRECTORIES -u CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD \
+      PATH="$dir/bin:$CLEAN_PATH" \
       timeout "$TIME_CAP" claude -p "$(cat "$HERE/task-prompt.md")" --model "$MODEL" \
-        --output-format stream-json --verbose --max-turns "$MAX_TURNS" --dangerously-skip-permissions \
+        --output-format stream-json --verbose --max-turns "$MAX_TURNS" --permission-mode acceptEdits \
+        --allowedTools Bash Read Edit Write Glob Grep Skill TodoWrite Agent Task \
         --strict-mcp-config --mcp-config '{"mcpServers":{}}' --disallowedTools WebFetch WebSearch \
         > "$dir/transcript.jsonl" 2> "$dir/stderr.log" || echo "exit=$?" > "$dir/exit.txt" ;;
   *) echo "usage: harness.sh baseline|setup|run ..." >&2; exit 2 ;;
