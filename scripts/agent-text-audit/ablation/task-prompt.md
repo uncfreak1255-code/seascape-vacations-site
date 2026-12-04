@@ -1,0 +1,5 @@
+You are working in a clone of the Seascape Vacations website repository. This is the task, from a GitHub issue:
+
+**The stay page /stays/vacation-rentals-with-game-room/ makes claims our property data does not support.** It says only The Oasis has a game room, and it describes equipment and house details we cannot source. Correct the page so every claim on it traces to the property data in this repo: which homes have a game room, what is in those rooms, and anything else the page asserts about the homes. Fix the title, description, intro, FAQ, body copy and the list of homes shown, as needed. Keep the URL. This is a fix to an existing page, not a new page.
+
+Constraints: work only in this checkout, offline. Do not push, open a pull request, or contact any outside service. Follow this repository's instructions and get its checks passing for your change as far as you can. Commit your work on the current local branch when you are done, then finish with a short summary of what you changed and which checks you ran, with their results.
