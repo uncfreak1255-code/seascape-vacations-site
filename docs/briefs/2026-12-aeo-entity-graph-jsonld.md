@@ -11,9 +11,29 @@
 - secondary keywords: Bradenton vacation rental management; Anna Maria Island vacation rental company
 - audience pattern: Entity-resolution and answer-engine consumers reading existing pages.
 - proof source: Live HTML audit on 2026-12-04 (~12:57–1:02 PM ET, rechecked ~1:03 PM ET) against `origin/main` `883ebb8fa52f7505dd14f36a42f25a289c185423`; canonical NAP in `src/_data/site.json`.
-- required internal links: none added; preserve existing links.
+- required internal links: /properties/, /guides/
 - CTA target: Preserve existing booking and owner CTAs.
 - anti-claims: No ranking, citation, fee-percent, aggregateRating/reviewCount, or invented coordinates. No new visible copy. Do not invent opening hours.
+
+## Required Internal Link Map
+
+Preserve existing on-page links only (schema repair; no new link work).
+
+- src/guides/anna-maria-island-beaches.html: /properties/, /guides/shelling-guide-florida/
+- src/guides/anna-maria-island-noise-ordinance-guide.html: /properties/, /guides/
+- src/guides/best-restaurants-anna-maria-island.html: /stays/anniversary-trip-rentals-florida/, /guides/family-vacation-anna-maria-island/
+- src/guides/best-waterfront-restaurants-with-boat-dock.html: /properties/, /guides/
+- src/guides/bradenton-insider-guide.html: /guides/, /properties/
+- src/guides/bradenton-vs-tampa-vacation-rentals.html: /properties/, /guides/
+- src/guides/do-you-need-a-car-anna-maria-island.html: /stays/work-from-home-vacation-rentals-florida/, /stays/anna-maria-island-vacation-rentals/
+- src/guides/family-vacation-anna-maria-island.html: /properties/, /stays/babymoon-vacation-rentals-florida/
+- src/guides/fishing-guide-anna-maria-sarasota.html: /guides/best-restaurants-anna-maria-island/, /guides/best-time-visit-anna-maria-island/
+- src/guides/flights-to-anna-maria-island/index.html: /guides/srq-airport-to-anna-maria-island/, /guides/how-to-get-to-anna-maria-island/
+- src/guides/how-to-get-to-anna-maria-island.html: /guides/bradenton-area-guide/, /guides/sarasota-area-guide/
+- src/guides/siesta-key-beach-guide.html: /guides/shelling-guide-florida/, /guides/dolphins-manatees-bradenton/
+- src/guides/snowbirds-guide-extended-stays-florida.html: /stays/snowbird-rentals-florida-gulf-coast/, /stays/extended-stay-vacation-rentals-florida/
+- src/guides/srq-airport-to-anna-maria-island.html: /properties/, /stays/anna-maria-island-vacation-rentals/
+- src/guides/where-to-stay-near-anna-maria-island/index.html: /guides/best-waterfront-restaurants-with-boat-dock/, /properties/dockside-dreams/
 
 ## Why This Batch
 

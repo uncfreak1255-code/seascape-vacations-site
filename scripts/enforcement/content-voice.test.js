@@ -224,9 +224,17 @@ function extractJavaScriptStrings(source) {
 
 function extractScriptGeneratedReaderCopy(source) {
   const scriptBodies = Array.from(
-    source.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi),
-    (match) => match[1]
-  );
+    source.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi),
+    (match) => {
+      const attrs = match[1] || "";
+      // JSON-LD is machine markup, not reader-visible copy. Schema-only edits
+      // must not trip the public-content brief gate.
+      if (/\btype\s*=\s*(["'])application\/ld\+json\1/i.test(attrs)) {
+        return "";
+      }
+      return match[2];
+    }
+  ).filter(Boolean);
 
   return scriptBodies.flatMap(extractJavaScriptStrings).join(" ");
 }
