@@ -26,6 +26,8 @@ function makeFixture(t) {
   run(root, "init", "-q", "-b", "main", work);
   run(work, "config", "user.email", "test@example.com");
   run(work, "config", "user.name", "test");
+  // Fixtures must not inherit a host commit.gpgsign / ssh signing setup.
+  run(work, "config", "commit.gpgsign", "false");
   run(work, "remote", "add", "origin", origin);
   const commit = (message) => {
     run(work, "commit", "-q", "--no-verify", "--allow-empty", "-m", message);

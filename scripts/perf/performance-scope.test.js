@@ -22,6 +22,8 @@ function fixture(t) {
   git("init", "-q");
   git("config", "user.email", "fixture@example.test");
   git("config", "user.name", "Fixture");
+  // Fixtures must not inherit a host commit.gpgsign / ssh signing setup.
+  git("config", "commit.gpgsign", "false");
   const commit = () => { git("add", "-A"); git("commit", "-qm", "fixture"); return git("rev-parse", "HEAD"); };
   write("docs/guide.md"); write("README.md"); write("src/index.html");
   const base = commit();
