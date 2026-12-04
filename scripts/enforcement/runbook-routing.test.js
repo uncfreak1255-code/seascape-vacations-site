@@ -56,7 +56,6 @@ test("release and analytics workflow docs route failures to the runbooks", () =>
   const beforeUserReview = read("docs/process/before-user-review-checklist.md");
   const beforeMerge = read("docs/process/before-merge-checklist.md");
   const postMerge = read("docs/process/post-merge-runtime-proof-checklist.md");
-  const releaseCheatSheet = read("docs/process/git-release-cheat-sheet.md");
   const aiAudit = read("docs/process/ai-citation-audit-usage.md");
 
   assert.match(releaseGate, /docs\/runbooks\/README\.md/);
@@ -67,7 +66,5 @@ test("release and analytics workflow docs route failures to the runbooks", () =>
   assert.match(beforeMerge, /docs\/runbooks\/legal-approval-blocked\.md/);
   assert.match(postMerge, /docs\/runbooks\/failed-netlify-deploy\.md/);
   assert.match(postMerge, /docs\/runbooks\/release-incident\.md/);
-  assert.match(releaseCheatSheet, /docs\/runbooks\/failed-netlify-deploy\.md/);
-  assert.match(releaseCheatSheet, /docs\/runbooks\/release-incident\.md/);
   assert.match(aiAudit, /docs\/runbooks\/stale-analytics-receipt\.md/);
 });

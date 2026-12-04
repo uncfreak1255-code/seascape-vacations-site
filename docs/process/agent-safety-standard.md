@@ -85,7 +85,6 @@ An agent must stop and fix workflow first if any of these are true:
 
 ## Repo-specific truth
 
-- `docs/source-of-truth.md` lists editable source and generated output.
 - Removed legacy deploy path: `DEPLOY THIS FOLDER TO NETLIFY/` must stay absent; the source guard prevents its reintroduction.
 
 If any older instruction conflicts with this document, follow the stricter safety rule.
