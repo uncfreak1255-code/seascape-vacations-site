@@ -1,3 +1,12 @@
 @AGENTS.md
 
 - `emil-design-eng` is the craft skill `docs/agents/rules/design.md` requires for site design work.
+- Worktrees: work on the branch the harness created, run
+  `npm ci` once (a fresh worktree has no `node_modules`), and create no
+  `.worktrees/<task>` checkout as well.
+- GBrain has no index of this repo's code: search code and docs with Grep and
+  Glob. Decisions and dated facts live in its `session-briefs` lane: `recall`
+  with `source_id: "session-briefs"` plus `entity: projects/<name>` or
+  `grep`; zero results are not proof of absence. If a repo-scoped GBrain connection refuses the `session-briefs`
+  source, use the `gbrain` CLI. Don't run `gbrain sync` from a task session;
+  the machine's sync lane owns it.

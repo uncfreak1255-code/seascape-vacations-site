@@ -20,7 +20,9 @@ Read-only operator for choosing the next SEO batch.
 
 ## Read First
 
-1. `docs/process/batch-workflow.md`: grade the previous action first (`keep`,
+1. `docs/process/seo-workflow-map.md` for which SEO workflows exist, what runs
+   on a schedule, and which skill does each step
+2. `docs/process/batch-workflow.md`: grade the previous action first (`keep`,
    `revise`, `revert`, or `insufficient evidence`), apply the Analytics hold
    diagnostics and owner impression gate, and keep the pilot limits
 3. `docs/status/current-state.md`

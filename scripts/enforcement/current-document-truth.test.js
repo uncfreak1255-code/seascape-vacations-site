@@ -70,6 +70,7 @@ test("current documentation names repository paths that exist", () => {
   );
 
   for (const documentPath of [
+    "docs/source-of-truth.md",
     "docs/process/agent-safety-standard.md",
     "docs/status/current-state.md",
   ]) {
@@ -77,6 +78,7 @@ test("current documentation names repository paths that exist", () => {
   }
 
   for (const documentPath of [
+    "docs/source-of-truth.md",
     "docs/status/current-state.md",
   ]) {
     assert.match(
