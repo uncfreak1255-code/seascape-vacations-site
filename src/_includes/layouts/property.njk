@@ -14,13 +14,15 @@ pageScript: "/assets/js/property-gallery.js"
 <div class="g-property g-wrap" data-property-page="{{ property.slug }}" data-capacity="{{ property.guests }}">
   <nav class="g-breadcrumb" aria-label="Breadcrumb"><a href="/" data-trip-link>Home</a><span>/</span><a href="/properties/" data-trip-link>Our homes</a><span>/</span><span aria-current="page">{{ property.name }}</span></nav>
   <header class="g-property-heading">
-    <div>
+    <div class="g-property-title-row">
       <h1>{{ property.name }}</h1>
-      <p>{{ facts.tagline }}</p>
-      <div class="g-property-specs">{% if property.bedrooms %}<span><strong>{{ property.bedrooms }}</strong> bedrooms</span>{% endif %}{% if property.bathrooms %}<span><strong>{{ property.bathrooms }}</strong> bathrooms</span>{% endif %}<span>Up to <strong>{{ property.guests }}</strong> guests</span></div>
+      <div class="g-property-title-actions">
+        <button class="g-inline-link g-share-desktop" type="button" data-share aria-label="Share {{ property.name }}" hidden>{{ uiIconMore('share') }} Share</button>
+      </div>
     </div>
+    <p>{{ facts.tagline }}</p>
+    <div class="g-property-specs">{% if property.bedrooms %}<span><strong>{{ property.bedrooms }}</strong> bedrooms</span>{% endif %}{% if property.bathrooms %}<span><strong>{{ property.bathrooms }}</strong> bathrooms</span>{% endif %}<span>Up to <strong>{{ property.guests }}</strong> guests</span></div>
     <div class="g-property-actions">
-      <button class="g-inline-link g-share-desktop" type="button" data-share aria-label="Share {{ property.name }}" hidden>{{ uiIconMore('share') }} Share</button>
       {% if stayStories[property.slug] %}<a class="g-inline-link story-jump" href="#stay-story">Watch the stay · 15 sec</a>{% endif %}
       <a data-property-slug="{{ property.slug }}" class="g-button g-heading-check" href="#booking" data-booking-action data-track-event="property_check_availability_click" data-page-slug="{{ property.slug }}" data-placement="property_heading">Check availability</a>
       <a class="g-inline-link" href="/properties/{% if not propertyDetails %}?compare={{ property.slug }}{% endif %}" data-trip-link>{% if propertyDetails %}Compare our homes{% else %}View comparison{% endif %} <span aria-hidden="true">→</span></a>
@@ -61,7 +63,7 @@ pageScript: "/assets/js/property-gallery.js"
       {% if facts.sleepingNote %}<p class="g-consideration">{{ facts.sleepingNote }}</p>{% endif %}
       {% if facts.sleeping | length %}
       {% set sleepCards = facts.sleeping | sleepingRooms(property.photography.photos) %}
-      <ol class="g-sleeping-list" tabindex="0" aria-label="Sleeping arrangements">{% for room in sleepCards %}<li>{% if room.photo %}<img class="g-sleep-photo" src="{{ room.photo.src | replace('.webp', '-800.webp') }}" alt="" width="{{ room.photo.width }}" height="{{ room.photo.height }}" loading="lazy" decoding="async">{% else %}{{ uiIconMore("bed") }}{% endif %}<strong>{{ room.name }}</strong>{% if room.beds %}<small>{{ room.beds }}</small>{% endif %}</li>{% endfor %}</ol>
+      <ol class="g-sleeping-list" tabindex="0" aria-label="Sleeping arrangements">{% for room in sleepCards %}<li>{% if room.photo %}<img class="g-sleep-photo" src="{{ room.photo.src | replace('.webp', '-800.webp') }}" srcset="{{ room.photo.src | replace('.webp', '-800.webp') }} 800w, {{ room.photo.src }} {{ room.photo.width }}w" sizes="(max-width: 700px) 168px, (min-width: 1100px) 220px, 180px" alt="{{ room.photo.alt }}" width="{{ room.photo.width }}" height="{{ room.photo.height }}" loading="lazy" decoding="async">{% else %}{{ uiIconMore("bed") }}{% endif %}<strong>{{ room.name }}</strong>{% if room.beds %}<small>{{ room.beds }}</small>{% endif %}</li>{% endfor %}</ol>
       {% endif %}
       {% if facts.confirmGuestsAbove %}<p class="g-consideration">Planning for 9–12 guests? Confirm the group size with us before booking.</p>{% endif %}
     </section>

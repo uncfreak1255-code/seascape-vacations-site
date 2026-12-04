@@ -241,9 +241,11 @@ test("sleeping cards keep every room and assign each bedroom photo at most once"
     for (const room of rooms) {
       assert.ok(room.name && room.beds, `${home.slug}: incomplete sleeping card`);
       if (!room.photo) continue;
-      const roomText = `${room.name} ${room.beds}`.toLowerCase();
+      const name = room.name.toLowerCase();
+      const beds = room.beds.toLowerCase();
       const cap = photoCaption(room.photo).toLowerCase();
-      const roomIsBunk = /\bbunk/.test(roomText);
+      // Match sleepingPhotoScore: a shared-bathroom mention of a bunk room is not a bunk arrangement.
+      const roomIsBunk = /\bbunk/.test(name) || /\bbunk beds?\b|\bbunk configuration\b|\b(?:twin|full|queen|king)-over-|\bbunk with\b/i.test(beds);
       const capIsBunk = /\bbunk/.test(cap);
       assert.equal(roomIsBunk, capIsBunk, `${home.slug}: ${room.name} paired with "${cap}"`);
     }
@@ -260,4 +262,43 @@ test("an unmatched sleeping room keeps the bed icon instead of borrowing another
   );
   assert.equal(rooms[0].photo, null);
   assert.equal(rooms[1].photo.src, "/bunk.webp");
+});
+
+test("verified captions map two-bed, crib, primary and named king/queen rooms without borrowing", () => {
+  const twoBed = sleepingRooms(
+    ["Bedroom 1: two queen beds", "Bedroom 2: one queen bed and one sofa bed", "Bedroom 3: one king bed"],
+    [
+      { src: "/two.webp", alt: "Home — Bedroom with two beds" },
+      { src: "/king.webp", alt: "Home — Bedroom 3 with king bed" },
+      { src: "/other.webp", alt: "Home — Bedroom" }
+    ]
+  );
+  assert.equal(twoBed[0].photo.src, "/two.webp");
+  assert.equal(twoBed[1].photo, null);
+  assert.equal(twoBed[2].photo.src, "/king.webp");
+
+  const crib = sleepingRooms(
+    ["Bedroom 2: one king bed", "Bedroom 3: one king bed and a crib"],
+    [
+      { src: "/crib.webp", alt: "Home — Bedroom 3 with king bed and crib" },
+      { src: "/king.webp", alt: "Home — Bedroom" }
+    ]
+  );
+  assert.equal(crib[0].photo, null);
+  assert.equal(crib[1].photo.src, "/crib.webp");
+
+  const primary = sleepingRooms(
+    ["Bedroom 1: one king bed", "Bedroom 2: one queen bed"],
+    [{ src: "/primary.webp", alt: "Home — Primary bedroom with doors beside the screened pool" }]
+  );
+  assert.equal(primary[0].photo.src, "/primary.webp");
+  assert.equal(primary[1].photo, null);
+
+  // A two-bed caption must not land on a one-bed room.
+  const noBorrow = sleepingRooms(
+    ["Bedroom 1: one king bed", "Bedroom 2: two full beds"],
+    [{ src: "/two.webp", alt: "Home — Bedroom with two beds" }]
+  );
+  assert.equal(noBorrow[0].photo, null);
+  assert.equal(noBorrow[1].photo.src, "/two.webp");
 });

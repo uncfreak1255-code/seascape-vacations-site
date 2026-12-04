@@ -391,9 +391,15 @@ function sleepingPhotoScore(parts, photo) {
     if (new RegExp(`bedroom\\s*${numbered[1]}\\b`).test(cap)) score += 100;
     else if (/bedroom\s*\d+/.test(cap)) return 0;
   }
-  if (/primary/.test(name) && /primary/.test(cap)) score += 80;
+  // Hostaway often labels the first suite "Primary"; Bedroom 1 is that room when the name is numbered.
+  if (/primary/.test(cap) && (/primary/.test(name) || /^bedroom\s*1\b/.test(name))) score += 80;
   if (/\b(detached|suite)\b/.test(name) && /\b(detached|suite|sleeping space)\b/.test(cap)) score += 80;
   if (roomIsBunk && capIsBunk) score += 70;
+  // A crib or a two-bed room is a unique visual match; never borrow those photos for a single bed.
+  if (/\bcrib\b/.test(beds) && /\bcrib\b/.test(cap)) score += 80;
+  if (/\bcrib\b/.test(cap) && !/\bcrib\b/.test(beds)) return 0;
+  if (/\btwo beds?\b/.test(cap) && /\btwo\b.+\bbeds?\b/.test(beds)) score += 60;
+  if (/\btwo beds?\b/.test(cap) && !/\btwo\b.+\bbeds?\b/.test(beds)) return 0;
   if (/\bqueen\b/.test(room) && /\bqueen\b/.test(cap)) score += 50;
   if (/\bking\b/.test(room) && /\bking\b/.test(cap)) score += 50;
   if (/\btwin\b/.test(room) && /\btwin\b/.test(cap)) score += 40;
