@@ -3,6 +3,8 @@ const path = require("path");
 
 const FORBIDDEN_SOURCE_PATH_PATTERNS = [
   /^DEPLOY THIS FOLDER TO NETLIFY\//,
+  // Generated output. It is gitignored, so only a forced add reaches here.
+  /^_site\//,
   /^index\.html$/,
   /^stays\//,
   /^property-management\//

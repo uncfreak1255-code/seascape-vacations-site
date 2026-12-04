@@ -10,11 +10,12 @@ Use `docs/process/git-session-rules.md` alongside this file when deciding whethe
 2. For local non-trivial work, use `codex/<task>` in `.worktrees/<task>`.
    Codex cloud isolation and local integration follow
    `docs/process/codex-cloud-handoff.md`; publication remains with the local coordinator.
-3. Edit source files only. In this repo that means `src/`, data/config, and docs.
-4. Never hand-edit `_site/`.
-5. Never use `DEPLOY THIS FOLDER TO NETLIFY/` as the source of truth.
-6. Do not push or merge `main` without local verification.
-7. Do not deploy from an unverified working tree.
+3. Do not push or merge `main` without local verification.
+4. Do not deploy from an unverified working tree.
+
+`npm run verify:release` fails on a change that touches generated `_site/` output or
+the legacy root deploy paths, so those rules live in
+`scripts/enforcement/lib.js`, not here.
 
 ## Inbox-derived work gate
 
@@ -56,13 +57,6 @@ context clue, keep it out of site work and route it to qualification first.
 8. Only then push or merge `main`.
 9. After merge, complete `docs/process/post-merge-runtime-proof-checklist.md`.
 
-## Installed enforcement
-
-- Local hook installer: `npm run setup:hooks`
-- Local protected-branch gate: `.githooks/pre-push`
-- Shared verifier: `npm run verify:release`
-- GitHub Actions gate on `main`: `Release Safety`
-
 ## Required checks before `main`
 
 At minimum, an agent must use the repo checklist in:
@@ -86,17 +80,12 @@ Use the relevant subset if the task is narrower, but skipping verification entir
 An agent must stop and fix workflow first if any of these are true:
 
 - root `main` is dirty and the agent is about to begin new work there
-- the agent is editing `_site`
-- the agent is editing `DEPLOY THIS FOLDER TO NETLIFY/`
 - the next push target is unclear
 - the changed routes have not been checked
 
 ## Repo-specific truth
 
-- Editable source: `src/`, `eleventy.config.js`, `package.json`, `netlify.toml`
-- Generated output: `_site/`
-- Netlify publish directory: `_site`
+- `docs/source-of-truth.md` lists editable source and generated output.
 - Removed legacy deploy path: `DEPLOY THIS FOLDER TO NETLIFY/` must stay absent; the source guard prevents its reintroduction.
-- On this machine, the only sync-only `main` checkout should be `/Users/sawbeck/Projects/seascape-vacations-site`
 
 If any older instruction conflicts with this document, follow the stricter safety rule.

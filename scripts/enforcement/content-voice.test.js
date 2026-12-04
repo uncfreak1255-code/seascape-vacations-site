@@ -76,7 +76,20 @@ const BANNED_GENERIC_PATTERNS = [
   /\bnot just\b[^.!?]{1,120}\bbut(?: also)?\b/i,
   /\b(?:the )?(?:answer|question) isn'?t\b[^.!?]{1,120}\bit'?s\b/i,
   /\b(?:[\w'-]+\s+){0,8}is not the problem\.\s+(?:[\w'-]+\s+){1,10}is\b/i,
-  /\bit feels like\b[^.!?]{1,120}\.\s*it (?:is|'?s) actually\b/i
+  /\bit feels like\b[^.!?]{1,120}\.\s*it (?:is|'?s) actually\b/i,
+  // Funnel mechanics, page meta-commentary and owner shorthand written as reader copy.
+  /\bfastest path into direct dates\b/i,
+  /\bmove straight from comparison into live availability\b/i,
+  /\bfilter by fit\b/i,
+  /\bjump into direct dates\b/i,
+  /\bwith the tradeoff stated clearly\b/i,
+  /\bwithout pretending every stay is on-island\b/i,
+  /\binstead of assuming the collection disappeared\b/i,
+  /\bshort booking windows?\b/i,
+  /\brouted through\b/i,
+  /\bOTA drag\b/i,
+  /\brate power\b/i,
+  /\bfee stack\b/i
 ];
 
 const SECTION_B_HARDBLOCK_PATTERNS = [
@@ -894,6 +907,36 @@ test("lint catches donor-mined AI rhythm patterns before they ship in public cop
     violations.some((entry) => entry.includes('banned generic phrasing "the question isn\'t whether owners need help, it\'s"')),
     true
   );
+});
+
+test("lint catches funnel-mechanics, meta-commentary and owner shorthand phrases", () => {
+  const phrases = [
+    "fastest path into direct dates",
+    "move straight from comparison into live availability",
+    "filter by fit",
+    "jump into direct dates",
+    "with the tradeoff stated clearly",
+    "without pretending every stay is on-island",
+    "instead of assuming the collection disappeared",
+    "short booking window",
+    "routed through",
+    "OTA drag",
+    "rate power",
+    "fee stack"
+  ];
+
+  for (const phrase of phrases) {
+    const sample = `<main><section><p>Welcome to the bay house.</p><p>Guests get ${phrase} here.</p></section></main>`;
+    const violations = lintPublicContent("src/guides/example-guide.njk", sample, [], { checkRequiredLinks: false });
+    assert.equal(
+      violations.some((entry) => entry.includes(`banned generic phrasing "${phrase}"`)),
+      true,
+      `expected "${phrase}" to fail the content lint`
+    );
+  }
+
+  const clean = "<main><section><p>Welcome to the bay house.</p><p>Book this week for the best dates.</p></section></main>";
+  assert.deepEqual(lintPublicContent("src/guides/example-guide.njk", clean, [], { checkRequiredLinks: false }), []);
 });
 
 test("lint catches instruction-template public copy even when it lives in source-backed helper data", () => {
