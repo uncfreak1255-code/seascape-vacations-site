@@ -68,3 +68,6 @@ scripts/data/
 
 # claude plugin eval run output
 plugins/seascape-seo-os/evals/results/
+
+# Regenerate with: node scripts/agent-text-audit/inventory.js
+scripts/agent-text-audit/claims.csv

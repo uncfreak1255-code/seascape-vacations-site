@@ -4,8 +4,9 @@
 throat-clearing, business jargon, mechanical contrast structures, internal
 review wording, instruction-template openers, funnel-mechanics lines, internal
 travel-planning shorthand and owner jargon). The pattern lists at the top of
-`scripts/enforcement/content-voice.test.js` are the authority; add a phrase
-there, with a failing sample, instead of listing it here. This file keeps only
+`scripts/enforcement/content-voice.test.js` and
+`scripts/enforcement/content-voice-reader-phrases.js` are the authority; add a
+phrase there, with a failing sample, instead of listing it here. This file keeps only
 what a pattern cannot judge.
 
 ## Language Bans

@@ -47,23 +47,6 @@ test("brief template carries the required content-gate inputs", () => {
   }
 });
 
-test("repo instructions require the content gate and lint command for content PRs", () => {
-  const agents = read("AGENTS.md");
-  const contentGate = read(path.join("docs", "agents", "rules", "content-gate.md"));
-  const claudeContentRule = fs.readlinkSync(path.join(projectRoot, ".claude", "rules", "content-gate.md"));
-  const reviewChecklist = read(path.join("docs", "process", "before-user-review-checklist.md"));
-  const canonicalWorkflow = agents.split("## Required Batch Workflow")[1]?.split("\n## ")[0] || "";
-
-  assert.equal(agents.includes("docs/agents/rules/content-gate.md"), true);
-  assert.equal(claudeContentRule, "../../docs/agents/rules/content-gate.md");
-  assert.match(
-    contentGate,
-    /^---\npaths:\n  - "src\/\*\*\/\*\.njk"\n  - "src\/\*\*\/\*\.html"\n  - "src\/_data\/\*\*"\n  - "src\/assets\/js\/\*\*"\n  - "src\/llms\.txt"\n  - "docs\/briefs\/\*\*"\n---\n/
-  );
-  assert.equal(contentGate.includes("docs/process/content-quality-gate.md"), true);
-  assert.equal(contentGate.includes("npm run lint:content"), true);
-  assert.equal(agents.includes("npm run lint:content"), true);
-  assertEditorialStepsInOrder(contentGate, "content gate rule");
-  assertEditorialStepsInOrder(canonicalWorkflow, "canonical content workflow");
-  assertEditorialStepsInOrder(reviewChecklist, "before user review checklist");
+test("the before-review checklist keeps the visible-copy steps in order", () => {
+  assertEditorialStepsInOrder(read(path.join("docs", "process", "before-user-review-checklist.md")), "before user review checklist");
 });

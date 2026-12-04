@@ -11,8 +11,8 @@ and expected visible result. Source or mockups alone cannot prove rendered UI.
 
 ## Evidence and judgment
 
-Inspect the current worktree or intended deployed route on desktop and mobile
-using `docs/process/agent-evidence-routing.md`. Confirm route/title, expected
+Inspect the current worktree or intended deployed route on desktop and mobile.
+Confirm route/title, expected
 content, nonblank current rendering, and absence of blocking runtime errors or
 critical asset failures before judging design.
 

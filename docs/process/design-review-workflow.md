@@ -17,9 +17,8 @@ That includes:
 2. `CLAUDE.md`
 3. `DESIGN.md`
 4. `docs/agents/rules/design.md`
-5. `docs/process/agent-evidence-routing.md`
-6. this file
-7. the task-relevant source file
+5. this file
+6. the task-relevant source file
 
 ## Design Authority
 
@@ -158,8 +157,7 @@ If the rendered surface still needs the user to discover basic bugs, the review 
 
 ## Browser And Proof Defaults
 
-- Use `docs/process/agent-evidence-routing.md` as the tool-choice router:
-  Browser explains, Chrome diagnoses, DOM confirms structure, Playwright
+- Tool choice: Browser explains, Chrome diagnoses, DOM confirms structure, Playwright
   proves, web search updates current external truth, and Computer Use handles
   edge cases.
 - Use the in-app Browser as the default live inspection surface for website

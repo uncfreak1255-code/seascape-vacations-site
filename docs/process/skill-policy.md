@@ -23,8 +23,7 @@ For choosing the next SEO batch, use the existing Search Operator role in
 `.claude/agents/search-operator.md` and
 `docs/process/seo-competitor-operating-loop.md` for proof and attack research.
 For AI-visibility research, follow the local `openseo-local-ai-visibility-audit`
-skill inside that role. `docs/process/seo-workflow-map.md` lists every SEO job,
-role and skill for both Claude and Codex.
+skill inside that role.
 The repo-local `schema-markup` skill owns JSON-LD and structured-data
 implementation rules inside this site repo.
 
