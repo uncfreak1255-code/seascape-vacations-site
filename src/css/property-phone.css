@@ -15,7 +15,7 @@
 .g-review-name{font-weight:700}
 .g-review-meta{font-weight:400;color:var(--g-muted)}
 /* App-style phone page (Sawyer, 2026-12-02, look C from his Airbnb videos): the home's own photos stand in for icons, and the site header steps aside for the photo. Phone only. */
-@media(min-width:701px){.g-property .g-highlight-photo,.g-property .g-room-photos,.g-topbar,.g-rating-row{display:none}.g-property .g-highlight-clay{display:block}}
+@media(min-width:701px){.g-property .g-highlight-photo,.g-topbar,.g-rating-row{display:none}.g-property .g-highlight-clay{display:block}}
 @media(max-width:700px){
 .g-booking{--g-line-strong:#8a9396}
 .g-property{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
