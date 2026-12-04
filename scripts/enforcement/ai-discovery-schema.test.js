@@ -179,7 +179,7 @@ test("AI discovery inventory answers proven buyer-intent misses without overclai
 
   assert.equal(nearAmiPoolPage.title, "Vacation Rentals Near Anna Maria Island with Private Pools");
   assert.equal(familyNearAmiPage.title, "Family Vacation Rentals Near Anna Maria Island");
-  assert.equal(nearAmiPage.h1, "Vacation Rentals Near Anna Maria Island");
+  assert.equal(nearAmiPage.h1, "Anna Maria Island Vacation Rentals Near Bradenton");
 
   for (const page of [nearAmiPoolPage, familyNearAmiPage, nearAmiPage]) {
     const serializedPage = JSON.stringify(page);
