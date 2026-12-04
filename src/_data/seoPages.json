@@ -3781,38 +3781,46 @@
     {
       "slug": "anna-maria-island-vacation-rentals",
       "destination": "anna-maria-island",
-      "title": "Anna Maria Island Vacation Rentals - Direct-Book Near-Island Homes",
-      "h1": "Vacation Rentals Near Anna Maria Island",
-      "description": "Compare near-Anna Maria Island homes in Bradenton by location, bedrooms, private pool and complete checkout total for your dates.",
-      "intro": "If Anna Maria Island beach days lead your plans, compare these Bradenton homes by beach drive, bedrooms, pool and parking. Review the complete checkout total for your dates alongside island listings.",
+      "title": "Anna Maria Island Vacation Rentals Near Bradenton",
+      "h1": "Anna Maria Island Vacation Rentals Near Bradenton",
+      "description": "Compare Anna Maria Island vacation rentals near Bradenton by beach drive, bedrooms, private pool, parking and complete checkout total for your dates.",
+      "intro": "Planning Anna Maria Island water adventures and hoping for a mid-size vacation home for that trip? Dockside Dreams, The Oasis, and River House are mainland Bradenton homes for an AMI itinerary \u2014 not on-island addresses \u2014 so plan to drive for beach days and water outings. Dockside Dreams has {br:dockside-dreams} bedrooms and {sleeps-phrase:dockside-dreams}; The Oasis has {br:the-oasis} bedrooms and {sleeps-phrase:the-oasis}; River House has {br:river-house} bedrooms and {sleeps-phrase:river-house}. Compare each layout, pool, parking and complete checkout total for your dates.",
       "faqs": [
         {
-          "question": "What is there to do on Anna Maria Island?",
-          "answer": "Anna Maria Island offers Gulf beaches at Bean Point, Manatee Beach, and Coquina Beach. Beyond the sand, you'll find the historic Pine Avenue shopping district, excellent waterfront dining on Bridge Street, kayaking through mangrove tunnels, dolphin-watching tours, and world-class fishing. The island hosts a lively farmers market and the pace is refreshingly slow \u2014 no chain restaurants or high-rises allowed."
+          "question": "Are these rentals on Anna Maria Island?",
+          "answer": "No. These homes are in mainland Bradenton. Plan to drive to Anna Maria Island beaches and water activities from the house. Check each listing's map before you book."
         },
         {
           "question": "How far are your vacation rentals from Anna Maria Island beaches?",
-          "answer": "Our listed vacation rentals are about 5\u201315 minutes from Anna Maria Island's top beaches. Review the individual property pages for the current drive time, capacity, amenities, and complete checkout total."
+          "answer": "Drive times depend on the home, the beach and bridge traffic. See Closest beach runs for Dockside Dreams, The Oasis, and River House, then confirm the selected route on its property page."
+        },
+        {
+          "question": "Where should I stay on Anna Maria Island with young kids?",
+          "answer": "Seascape does not list on-island inventory. For an AMI trip with young kids, start with these mainland Bradenton pool homes \u2014 Dockside Dreams, The Oasis, and River House \u2014 then plan beach days by car. Check each home's bedrooms, yard, pool notes and map before booking, and use lifeguarded beach areas such as Manatee Public Beach or Coquina Beach when you go."
+        },
+        {
+          "question": "What amenities do these Anna Maria Island vacation rentals include?",
+          "answer": "The homes on this page list a full kitchen, WiFi, smart TVs and linens on their property pages. Each also lists a private pool; Dockside Dreams adds a waterfront dock, and The Oasis adds two hot tubs and a putting green. Confirm beach chairs, cooler, Pack N Play and any other extras on the selected listing before you book."
         },
         {
           "question": "How should I compare direct and marketplace pricing?",
           "answer": "Compare the same dates and complete checkout total across channels. Fees, taxes, and terms can vary by channel."
         },
         {
+          "question": "What does pool heat cost?",
+          "answer": "Pool heat is optional at {pool-heat-fee} per night, capped at $280 per stay. There is no charge for pool heat at The Coastal. At Relaxing Oasis, pool heat comes with every stay at no extra charge. For paid pool heat, a request before arrival covers the whole stay; a request after arrival covers all remaining nights. Individual nights cannot be selected. Approved long-stay flat rates still apply, and inclusions already confirmed in your reservation messages are honored. Contact us to confirm the nights, total charge, payment instructions and heating start time. For late-day requests or mid-stay requests on an approved long-stay rate, we confirm the billable nights and price individually before payment. A request alone does not turn on the heat. Water temperature depends on the weather."
+        },
+        {
+          "question": "What is there to do on Anna Maria Island?",
+          "answer": "Anna Maria Island offers Gulf beaches at Bean Point, Manatee Beach, and Coquina Beach. Beyond the sand, you'll find the historic Pine Avenue shopping district, waterfront dining on Bridge Street, kayaking through mangrove tunnels, dolphin-watching tours, and fishing. The island hosts a farmers market, and the pace stays slow \u2014 no chain restaurants or high-rises."
+        },
+        {
           "question": "What is the best time to visit Anna Maria Island?",
           "answer": "Choose dates around the activities and weather you want. Summer brings hotter days and afternoon thunderstorms; winter and spring draw beach visitors and snowbirds. Check current conditions, availability and complete checkout totals for each date range."
         },
         {
-          "question": "What amenities do your Anna Maria Island vacation rentals include?",
-          "answer": "Every Seascape vacation rental includes beach chairs, a cooler, a full kitchen, high-speed WiFi, smart TVs, fresh linens, and a Pack N Play. Depending on the property, you may also have a private heated pool, boat dock, outdoor grill, fire pit, game room, or waterfront setting. We keep the included essentials clear so you know exactly what you are booking."
-        },
-        {
           "question": "Is Anna Maria Island good for families?",
-          "answer": "Anna Maria Island is one of the best family beach destinations in Florida. The beaches have calm, shallow Gulf waters ideal for young children. The island is small and safe \u2014 many families bike everywhere. Our vacation rentals offer much more space than hotel rooms, with private pools where kids can play all day. We include practical basics like beach chairs, a cooler, and a Pack N Play, and we can point you to local outfitters if you want bikes, kayaks, or fishing trips."
-        },
-        {
-          "question": "What does pool heat cost?",
-          "answer": "Pool heat is optional at {pool-heat-fee} per night, capped at $280 per stay. There is no charge for pool heat at The Coastal. At Relaxing Oasis, pool heat comes with every stay at no extra charge. For paid pool heat, a request before arrival covers the whole stay; a request after arrival covers all remaining nights. Individual nights cannot be selected. Approved long-stay flat rates still apply, and inclusions already confirmed in your reservation messages are honored. Contact us to confirm the nights, total charge, payment instructions and heating start time. For late-day requests or mid-stay requests on an approved long-stay rate, we confirm the billable nights and price individually before payment. A request alone does not turn on the heat. Water temperature depends on the weather."
+          "answer": "Many families plan AMI beach days for calmer Gulf water and a slower island pace. Pair beach mornings with a Bradenton home base that has a private pool for downtime. Review the selected listing's bedrooms and outdoor space, then plan lifeguarded beach time and close supervision around the water."
         }
       ],
       "matchingProperties": [
@@ -3822,8 +3830,8 @@
       ],
       "decisionHighlights": [
         {
-          "label": "Island-First",
-          "value": "Beach days lead the decision here, not a generic Gulf Coast search or a forced on-island address."
+          "label": "Island-First Trip",
+          "value": "Beach days and AMI water activities lead the plan; a walk-out island address is not required."
         },
         {
           "label": "Compare complete totals",
@@ -3831,7 +3839,7 @@
         },
         {
           "label": "Near-Island Inventory",
-          "value": "These homes require a drive to AMI beaches. Review each listing\u2019s current location, bedrooms, pool and parking."
+          "value": "Dockside Dreams, The Oasis, and River House are Bradenton homes. Plan to drive to AMI beaches and check each listing\u2019s map."
         }
       ],
       "tripMatchIntro": "This page only works if the trip is island-led but not blind to checkout total, parking friction, or house standards.",
@@ -3859,23 +3867,23 @@
         "rows": [
           {
             "label": "Beach access",
-            "primary": "Check the selected Bradenton home\u2019s beach route and current drive time, including bridge traffic.",
-            "comparison": "Check each island listing\u2019s actual distance to the beach and parking arrangements; location alone does not establish the total price."
+            "primary": "Published drive facts cover Dockside Dreams to Bradenton Beach, The Oasis to Holmes Beach, and River House to AMI / Manatee Public Beach. Plan for bridge traffic.",
+            "comparison": "Check each island listing's walking or driving route to the sand and its parking rules; an island address alone does not set the total price."
           },
           {
             "label": "House size",
-            "primary": "Review the home\u2019s bedroom layout, capacity, pool and unloading space for your group.",
-            "comparison": "Island and mainland stays have different locations and features; compare live listings and final checkout totals."
+            "primary": "Dockside Dreams: {br:dockside-dreams} bedrooms, {sleeps-phrase:dockside-dreams}. The Oasis: {br:the-oasis} bedrooms, {sleeps-phrase:the-oasis}. River House: {br:river-house} bedrooms, {sleeps-phrase:river-house}. Each lists a private pool.",
+            "comparison": "Island inventory often trades bedrooms or outdoor space for location. Compare live listings for the same guest count and dates."
+          },
+          {
+            "label": "Parking",
+            "primary": "Dockside Dreams and The Oasis list driveway parking only; confirm vehicle fit before booking. Check River House's property page for current parking notes.",
+            "comparison": "Island beach days usually rely on public lots that fill early in peak season. Confirm overnight parking rules on any island listing."
           },
           {
             "label": "Checkout total",
             "primary": "Compare the complete direct checkout total, including taxes, fees and optional extras.",
             "comparison": "Compare the marketplace total for the same home, dates and guests, including all charges and reservation terms."
-          },
-          {
-            "label": "Trip style",
-            "primary": "This page fits families and groups who want repeated beach days plus a calmer home base for pool time and dinners in.",
-            "comparison": "If your real goal is walking to the sand every morning and never driving, move to the beachfront alternative and make that tradeoff consciously."
           }
         ]
       },
@@ -3909,7 +3917,24 @@
         "anna-maria-island-homes-with-pool",
         "bradenton-vacation-rentals-near-beaches"
       ],
-      "geoIntro": "<p><strong>Anna Maria Island</strong> runs seven miles, with Anna Maria at the north end, Holmes Beach in the center and Bradenton Beach at the south end. Plan beach days, Pine Avenue or Bridge Street visits, restaurants and bridge travel around the activities your group wants.</p><p>These listed homes are in Bradenton and require a drive to the island. Start with the <a href=\"#featured-homes\">matching homes below</a>, compare each location and layout, and review complete checkout totals for your dates.</p>"
+      "geoIntro": "<p><strong>Anna Maria Island</strong> runs seven miles, with Anna Maria at the north end, Holmes Beach in the center and Bradenton Beach at the south end. Plan beach days, Pine Avenue or Bridge Street visits, restaurants and bridge travel around the activities your group wants.</p><p>These listed homes are in Bradenton and require a drive to the island. Start with the <a href=\"#featured-homes\">matching homes below</a>, compare each location and layout, and review complete checkout totals for your dates.</p>",
+      "propertyFacts": [
+        {
+          "name": "Dockside Dreams to Bradenton Beach",
+          "time": "2.9 mi",
+          "note": "The closest fit in this collection; Cortez Beach is 3.4 miles and Holmes Beach is 5.1 miles."
+        },
+        {
+          "name": "The Oasis to Holmes Beach",
+          "time": "5.4 mi",
+          "note": "A larger group base where the trade is more house, pool time, and a drive over the bridge."
+        },
+        {
+          "name": "River House to AMI and Manatee Public Beach",
+          "time": "about 5 mi / 15 min",
+          "note": "The calm north Bradenton base, one minute from Warner Bayou boat ramp and close enough for planned beach days."
+        }
+      ]
     },
     {
       "slug": "easter-vacation-rentals-florida-gulf-coast",

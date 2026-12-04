@@ -84,6 +84,67 @@ test("AMI vacation rentals page does not promise free water-sports gear that is 
   }
 });
 
+test("AMI vacation rentals page keeps near-island truth, head-term H1, drive facts, and inventory FAQs first", () => {
+  const amiPage = getStayPage("anna-maria-island-vacation-rentals");
+  const serialized = JSON.stringify(amiPage).toLowerCase();
+  const faqQuestions = (amiPage.faqs || []).map((faq) => faq.question || faq.q || "");
+
+  assert.match(amiPage.title, /^Anna Maria Island Vacation Rentals/);
+  assert.match(amiPage.title, /Bradenton|Near-Island|near/i);
+  assert.match(amiPage.h1, /Anna Maria Island Vacation Rentals/);
+  assert.match(amiPage.h1, /Bradenton|Near|near/);
+  assert.match(amiPage.intro, /Dockside Dreams/);
+  assert.match(amiPage.intro, /The Oasis/);
+  assert.match(amiPage.intro, /River House/);
+  assert.match(amiPage.intro, /mainland Bradenton|not on-island/i);
+
+  assert.equal(Array.isArray(amiPage.propertyFacts), true);
+  assert.equal(amiPage.propertyFacts.length >= 3, true);
+  assert.match(JSON.stringify(amiPage.propertyFacts), /2\.9 mi|5\.4 mi|about 5 mi \/ 15 min/);
+
+  assert.equal(faqQuestions[0], "Are these rentals on Anna Maria Island?");
+  assert.ok(
+    faqQuestions.includes("Where should I stay on Anna Maria Island with young kids?"),
+    "family/kids FAQ should be present"
+  );
+  assert.ok(
+    faqQuestions.indexOf("Are these rentals on Anna Maria Island?")
+      < faqQuestions.indexOf("What is there to do on Anna Maria Island?"),
+    "location FAQ should precede destination-fluff FAQs"
+  );
+
+  assert.equal(serialized.includes("every seascape vacation rental"), false);
+  assert.match(serialized, /does not list on-island inventory/);
+  assert.match(serialized, /mainland bradenton/);
+  assert.match(serialized, /not on-island addresses|require a drive to the island/);
+  assert.match(
+    JSON.stringify(amiPage.faqs.find((faq) => /Are these rentals on Anna Maria Island/.test(faq.question))),
+    /No\. These homes are in mainland Bradenton/
+  );
+  assert.match(
+    JSON.stringify(amiPage.faqs),
+    /\$280 per stay|The Coastal|Relaxing Oasis/
+  );
+
+  assert.deepEqual(amiPage.matchingProperties, [
+    "dockside-dreams",
+    "the-oasis",
+    "river-house"
+  ]);
+});
+
+test("family AMI guide links into the near-island stay money page without on-island inventory claims", () => {
+  const guidePath = path.join(projectRoot, "src", "guides", "family-vacation-anna-maria-island.html");
+  const source = fs.readFileSync(guidePath, "utf8");
+  assert.match(source, /\/stays\/anna-maria-island-vacation-rentals\//);
+  assert.match(source, /mainland Bradenton, not on the island/i);
+  assert.match(source, /data-track-event="guide_book_direct_click"/);
+  assert.doesNotMatch(
+    source,
+    /Seascape[^.?]{0,80}(?:homes?|rentals?)[^.?]{0,40}on Anna Maria Island/i
+  );
+});
+
 test("AMI comparison and planning guides route into the rebuilt AMI stay money pages", () => {
   const guides = [
     "src/guides/anna-maria-island-vs-siesta-key.html",
