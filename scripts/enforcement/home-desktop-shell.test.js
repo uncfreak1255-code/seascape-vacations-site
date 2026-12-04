@@ -66,7 +66,7 @@ test("homepage scene controls use Airbnb solid arrows and bottom dots", () => {
   assert.match(css, /\.g-scene-dots/);
   assert.match(css, /@media\(hover:hover\) and \(pointer:fine\)\{[\s\S]*\.g-scene-controls button\{opacity:0/);
   assert.doesNotMatch(css, /border:1px solid #ffffff99/);
-  assert.doesNotMatch(arrival, /border:1px solid color-mix\(in srgb,currentColor 50%,transparent\)/);
+  assert.doesNotMatch(arrival, /\.g-scene-controls button/);
   assert.doesNotMatch(css, /#f6f3eb|#fffcf4|#f5eed6/i);
 });
 
