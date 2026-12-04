@@ -314,7 +314,17 @@ test("sync validates the cited bytes and current GA4 before changing the documen
   fs.writeFileSync(checkerPath, "# synthetic checker fixture\n");
   git("init", "-q");
   git("add", relativeReceipt, "scripts/weekly_kpi_receipt.py");
-  git("-c", "user.name=Fixture", "-c", "user.email=fixture@example.test", "commit", "-qm", "Receipt");
+  git(
+    "-c",
+    "user.name=Fixture",
+    "-c",
+    "user.email=fixture@example.test",
+    "-c",
+    "commit.gpgsign=false",
+    "commit",
+    "-qm",
+    "Receipt"
+  );
   const url = `https://github.com/uncfreak1255-code/seascape-analytics/blob/${git("rev-parse", "HEAD")}/${relativeReceipt}`;
   const original = "## Latest Execution Read\n\nPrevious read.\n\n## Likely Priorities\n\nKeep this.\n";
   const nextBatch = path.join(root, "next-batch.md");
