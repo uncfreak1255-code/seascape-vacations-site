@@ -26,19 +26,23 @@ permalink: "/guides/anna-maria-island-weather/"
   <meta name="twitter:description" content="NOAA monthly highs, rain days, and Port Manatee water temps (nearby proxy). Milder Nov–April; water warmest in summer. Seascape homes sit on mainland Bradenton.">
   <meta name="twitter:image" content="https://seascape-vacations.com/images/anna-maria-island-og.jpg">
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "Anna Maria Island Weather by Month: Rain and Water Temps",
-    "description": "Month-by-month NOAA climate normals, a nearby Gulf water-temperature proxy, packing guidance, and storm safety for Anna Maria Island trips.",
-    "image": "https://seascape-vacations.com/images/anna-maria-island-og.jpg",
-    "author": {"@type": "Organization", "name": "Seascape Vacations", "url": "https://seascape-vacations.com"},
-    "publisher": {"@type": "Organization", "name": "Seascape Vacations", "url": "https://seascape-vacations.com"},
-    "datePublished": "2026-02-08",
-    "dateModified": "2026-08-19",
-    "mainEntityOfPage": "https://seascape-vacations.com/guides/anna-maria-island-weather/"
-  }
-  </script>
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Anna Maria Island Weather by Month: Rain and Water Temps",
+  "description": "Month-by-month NOAA climate normals, a nearby Gulf water-temperature proxy, packing guidance, and storm safety for Anna Maria Island trips.",
+  "image": "https://seascape-vacations.com/images/anna-maria-island-og.jpg",
+  "author": {
+    "@id": "https://seascape-vacations.com/#organization"
+  },
+  "publisher": {
+    "@id": "https://seascape-vacations.com/#organization"
+  },
+  "datePublished": "2026-02-08",
+  "dateModified": "2026-08-19",
+  "mainEntityOfPage": "https://seascape-vacations.com/guides/anna-maria-island-weather/"
+}
+</script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -81,6 +85,7 @@ permalink: "/guides/anna-maria-island-weather/"
   {% include "partials/local-font-head.njk" %}
   <link rel="stylesheet" href="/css/weather-guide.css">
 <link rel="stylesheet" href="/css/guest.css?v=waterline-v3">
+{% include "partials/organization-schema.njk" %}
 </head>
 <body class="guest-shell planning-guide weather-guide">
 {% include "partials/guest-header.njk" %}

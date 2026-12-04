@@ -53,23 +53,21 @@ eleventyComputed:
     
 <!-- Service Schema -->
     <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "Service",
-        "name": "{{ seoPage.title }}",
-        "description": "{{ seoPage.description }}",
-        "provider": {
-            "@type": "Organization",
-            "name": "Seascape Vacations",
-            "url": "{{ site.url }}"
-        },
-        "areaServed": {
-            "@type": "State",
-            "name": "Florida"
-        },
-        "serviceType": "Vacation Rental Property Management"
-    }
-    </script>
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "{{ seoPage.title }}",
+  "description": "{{ seoPage.description }}",
+  "provider": {
+    "@id": "https://seascape-vacations.com/#organization"
+  },
+  "areaServed": {
+    "@type": "State",
+    "name": "Florida"
+  },
+  "serviceType": "Vacation Rental Property Management"
+}
+</script>
     
     <!-- Breadcrumb Schema -->
     <script type="application/ld+json">
@@ -96,22 +94,9 @@ eleventyComputed:
             "@type": "Person",
             "name": "{{ proofAsset.reviewedBy }}",
             {% if proofAsset.reviewerRole %}"jobTitle": "{{ proofAsset.reviewerRole }}",
-            {% endif %}"worksFor": {
-                "@type": "Organization",
-                "name": "Seascape Vacations",
-                "url": "{{ site.url }}"
-            }
-        }{% else %}{
-            "@type": "Organization",
-            "name": "{{ site.author }}",
-            "url": "{{ site.url }}"
-        }{% endif %},
-        "publisher": {
-            "@type": "Organization",
-            "name": "Seascape Vacations",
-            "url": "{{ site.url }}",
-            "logo": { "@type": "ImageObject", "url": "{{ site.url }}/logo-optimized.png" }
-        },
+            {% endif %}"worksFor": {"@id": "{{ site.url }}/#organization"}
+        }{% else %}{"@id": "{{ site.url }}/#organization"}{% endif %},
+        "publisher": {"@id": "{{ site.url }}/#organization"},
         "datePublished": "{{ seoPage.datePublished | default('2025-01-15') }}",
         "dateModified": "{{ pageUpdatedIso or pageUpdatedDate }}",
         "mainEntityOfPage": "{{ site.url }}/property-management/{{ seoPage.slug }}/"

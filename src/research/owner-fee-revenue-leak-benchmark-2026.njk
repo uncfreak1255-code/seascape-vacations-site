@@ -144,7 +144,8 @@ permalink: "/research/owner-fee-revenue-leak-benchmark-2026/"
 <meta name="twitter:description" content="Compare Airbnb's published host fee with Stripe's card-processing price, see why they are not all-in equivalents, and learn how Seascape quotes each home.">
 <meta name="twitter:image" content="https://seascape-vacations.com/images/owner-field-hero.webp">
 
-<script type="application/ld+json">{
+<script type="application/ld+json">
+{
   "@context": "https://schema.org",
   "@type": "Article",
   "headline": "Airbnb Host Fees vs Card Processing",
@@ -158,24 +159,32 @@ permalink: "/research/owner-fee-revenue-leak-benchmark-2026/"
     "name": "Sawyer Beckett",
     "jobTitle": "Founder",
     "worksFor": {
-      "@type": "Organization",
-      "name": "Seascape Vacations",
-      "url": "https://seascape-vacations.com"
+      "@id": "https://seascape-vacations.com/#organization"
     }
   },
   "publisher": {
-    "@type": "Organization",
-    "name": "Seascape Vacations",
-    "url": "https://seascape-vacations.com",
-    "logo": {"@type": "ImageObject", "url": "https://seascape-vacations.com/logo-optimized.png"}
+    "@id": "https://seascape-vacations.com/#organization"
   },
   "about": [
-    {"@type": "Thing", "name": "Vacation rental management fees"},
-    {"@type": "Thing", "name": "Airbnb host fees"},
-    {"@type": "Thing", "name": "Card processing fees"},
-    {"@type": "Thing", "name": "Vacation rental management agreements"}
+    {
+      "@type": "Thing",
+      "name": "Vacation rental management fees"
+    },
+    {
+      "@type": "Thing",
+      "name": "Airbnb host fees"
+    },
+    {
+      "@type": "Thing",
+      "name": "Card processing fees"
+    },
+    {
+      "@type": "Thing",
+      "name": "Vacation rental management agreements"
+    }
   ]
-}</script>
+}
+</script>
 
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -779,6 +788,7 @@ a{color:var(--brand-dark);text-decoration:underline}
 }
 </style>
 <link rel="stylesheet" href="/css/guest.css?v=waterline-v3">
+{% include "partials/organization-schema.njk" %}
 </head>
 <body class="guest-shell">
 {% include "partials/guest-header.njk" %}

@@ -100,42 +100,20 @@ pageScript: "/assets/js/trip-sheet.js"
     {
         "@context": "https://schema.org",
         "@type": "WebSite",
-        "name": "Seascape Vacations",
+        "@id": "{{ site.url }}/#website",
+        "name": "{{ site.name }}",
         "alternateName": "seascape-vacations.com",
-        "url": "https://seascape-vacations.com/",
+        "url": "{{ site.url }}/",
+        "publisher": { "@id": "{{ site.url }}/#organization" },
         "potentialAction": {
             "@type": "SearchAction",
             "target": {
                 "@type": "EntryPoint",
-                "urlTemplate": "https://seascape-vacations.com/properties/?area={search_term_string}"
+                "urlTemplate": "{{ site.url }}/properties/?area={search_term_string}"
             },
             "query-input": "required name=search_term_string"
         }
     }
     </script>
-<script type="application/ld+json">{
-  "@context": "https://schema.org",
-  "@type": "LocalBusiness",
-  "name": "Seascape Vacations",
-  "url": "https://seascape-vacations.com",
-  "telephone": "+1-941-704-8545",
-  "email": "info@seascape-vacations.com",
-  "address": {
-    "@type": "PostalAddress",
-    "addressLocality": "Bradenton",
-    "addressRegion": "FL",
-    "addressCountry": "US"
-  },
-  "areaServed": [
-    {
-      "@type": "City",
-      "name": "Bradenton"
-    },
-    {
-      "@type": "City",
-      "name": "Sarasota"
-    }
-  ]
-}</script>
 
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"Seascape homes","itemListElement":[{% for property in properties %}{"@type":"ListItem","position":{{ loop.index }},"name":{{ property.name | json | safe }},"url":"{{ site.url }}{{ property.pageUrl }}"}{% if not loop.last %},{% endif %}{% endfor %}]}</script>
