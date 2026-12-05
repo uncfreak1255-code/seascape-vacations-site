@@ -12,6 +12,7 @@ approval recorded in the owning repo. No agent issues a refund, even with approv
 ## Load context for the task
 
 - UI, CSS, templates or layout: `DESIGN.md`, then `docs/process/design-review-workflow.md`
+- Public copy or SEO copy: select the brief through `docs/briefs/README.md`, then the content gate
 - Behavior diagnosis, a focused fix or tests: `docs/status/current-state.md` -> Code map names each flow's source and existing tests
 - Measured SEO expansion, title or meta rewrites, or prioritizing from analytics: `docs/status/next-batch.md`, the canonical reread handoff surface for measurement truth, `docs/status/current-state.md`, the matching brief and `docs/portfolio/` file, and the `next-batch-gate` skill
 - Business-priority, experiment or capability-trial advice: `docs/process/learning-contract.md`
@@ -118,11 +119,18 @@ their measurement ends. Visual redesigns follow
   "not yet live". "Shipped" means merged, published to `production`, built by
   Netlify, and passing live smoke.
 
+## Required Batch Workflow
+
+Route by `docs/process/batch-workflow.md`. Visible-copy order:
+**Draft the copy**, **Remove internal wording**, **Check voice and specificity**
+(using the active brief and `docs/style/`), then `npm run lint:content`.
+
 ## Path-scoped rules
 
 Read the matching rule before touching its area (Claude auto-loads them via
 `.claude/rules/`):
 
+- Public copy in `src/` and briefs: `docs/agents/rules/content-gate.md`
 - UI, CSS, templates, layout, browser scripts, shared shell: `docs/agents/rules/design.md` (required Emil craft skill)
 
 ## Writeback Boundary
