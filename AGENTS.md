@@ -74,16 +74,10 @@ their measurement ends. Visual redesigns follow
 - Root `main` is sync-only. Non-trivial work happens on `codex/<task>` in
   `.worktrees/<task>`; a Claude session pinned to `.claude/worktrees/<name>`
   already satisfies this.
-- Edit source, not `_site`.
 - Amenity and capacity claims trace to `src/_data/properties.js` (and
   `properties-fallback.json`). Owner-proof claims trace to
   `src/_data/ownerProofAssets.json`. No invented equipment, waterfront spread,
   padded sleeping capacity, or recycled review counts.
-- Live `/.netlify/functions/*` paths, metrics `receipts[]` field names and
-  `verify:*` npm script names are consumed by seascape-ops, -hub and
-  -analytics; check the locks in
-  `docs/plans/2026-06-12-v1-implementation-handoff.md` before renaming any of
-  them.
 - Use seomachine only as a reference for context rules, brief shape, rewrite
   workflow and prioritization; never import its code, publishing assumptions
   or folder structure.

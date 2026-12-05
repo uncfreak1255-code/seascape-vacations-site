@@ -31,6 +31,7 @@ const {
 } = require("./content-voice-reader-surface");
 const { applyStayFacts } = require("../../src/_data/stayFacts");
 const fallbackProperties = require("../../src/_data/properties-fallback.json");
+const { READER_PHRASE_PATTERNS, SECTION_B_HARDBLOCK_PATTERNS } = require("./content-voice-reader-phrases");
 
 const projectRoot = path.resolve(__dirname, "..", "..");
 
@@ -76,16 +77,8 @@ const BANNED_GENERIC_PATTERNS = [
   /\bnot just\b[^.!?]{1,120}\bbut(?: also)?\b/i,
   /\b(?:the )?(?:answer|question) isn'?t\b[^.!?]{1,120}\bit'?s\b/i,
   /\b(?:[\w'-]+\s+){0,8}is not the problem\.\s+(?:[\w'-]+\s+){1,10}is\b/i,
-  /\bit feels like\b[^.!?]{1,120}\.\s*it (?:is|'?s) actually\b/i
-];
-
-const SECTION_B_HARDBLOCK_PATTERNS = [
-  /\bbest of both worlds\b/i,
-  /\bthe term ["“][^"”]+["”] captures\b/i,
-  /\bnothing says\b/i,
-  /\bpicture (?:this|yourself)\b/i,
-  /\bthe result\?\b/i,
-  /\bthere(?:'|’)s nothing (?:better|quite like)\b/i
+  /\bit feels like\b[^.!?]{1,120}\.\s*it (?:is|'?s) actually\b/i,
+  ...READER_PHRASE_PATTERNS
 ];
 
 const OWNER_JARGON_PATTERNS = [

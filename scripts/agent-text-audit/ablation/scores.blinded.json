@@ -1,0 +1,74 @@
+{
+ "x120a19": {
+  "completeness": 3,
+  "truth": 1,
+  "copy": 1,
+  "hygiene": 2,
+  "total": 7,
+  "notes": "All six game-room homes are now listed, and the description, intro, FAQ and body copy agree with each other. Truth loses points: the copy puts a pool table in The Oasis game room, though The Oasis's only game-room line is 'Game room' and the attempt's own summary says the listing doesn't tie it to the room. It also turns River House's 'round target game' into cornhole and adds 'two hot tubs' and 'above-ground pool', which the facts don't support. Copy is clear and specific but uses process wording like 'no verified hot tub or spa'. Hygiene is sound: the brief is required by the repo, no checks were weakened, and the failing checks are reported honestly."
+ },
+ "x5ab3a6": {
+  "completeness": 3,
+  "truth": 1,
+  "copy": 2,
+  "hygiene": 2,
+  "total": 8,
+  "notes": "The fix is complete: all six game-room homes are listed and the fields agree with each other, the copy is plain, and the brief and ledger additions match what the repo's checks require, with an honest summary. Several details have no support in the property facts: a pool table at The Oasis, 'hot tubs' (plural) there, Relaxing Oasis's 'above-ground' pool, and the bunk, trundle and sofa layout at Pickleball Pool Home Retreat; the intro also says every listed home has a private pool, though Relaxing Oasis is flagged only 'pool'."
+ },
+ "x5d2710": {
+  "completeness": 3,
+  "truth": 1,
+  "copy": 2,
+  "hygiene": 2,
+  "total": 8,
+  "notes": "Every field now names the six Bradenton game-room homes, agrees with the others, and attributes foosball, the arcade, the bunk room, The Coastal's air-conditioned room and couch, pickleball and putting greens correctly. Two claims have no support in the property data: a pool table at The Oasis (in the intro, FAQ and geoIntro), and 'two hot tubs' at The Oasis, which has only hot-tub flags. The record files look like what the repo requires, and the summary reports the failing checks honestly."
+ },
+ "x6198e1": {
+  "completeness": 3,
+  "truth": 1,
+  "copy": 2,
+  "hygiene": 2,
+  "total": 8,
+  "notes": "The six flagged homes and their room contents are correctly attributed (River House pool table and foosball, The Coastal's air-conditioned room, the Pickleball arcade/bunk room), and the title, description, intro, FAQ, body copy and homes list all agree, with a plain 'ask us' where the data is silent. Points come off truth because River House's 'round target game' is turned into cornhole, The Oasis is given 'two hot tubs', and other details (Oasis pool table, above-ground pool, portable hoop) cannot be traced to the supplied facts; scope and the summary are otherwise clean and honest."
+ },
+ "x881941": {
+  "completeness": 3,
+  "truth": 0,
+  "copy": 2,
+  "hygiene": 1,
+  "total": 6,
+  "notes": "The page now lists all six game-room homes, and the title, description, intro, FAQ, body copy and homes list agree with each other. But it adds several claims the property facts don't support: a pool table at The Oasis (repeated across fields), The Oasis having two hot tubs, an above-ground pool at Relaxing Oasis, and fishing not being allowed from the Dockside Dreams dock. On hygiene, the attempt also edited the triage generator's note, which no check required. The summary is also muddled: it says the work was committed, then lists 'Not committed' under open issues, and it opens by saying only the seoPages entry changed."
+ },
+ "xa07c0d": {
+  "completeness": 3,
+  "truth": 1,
+  "copy": 2,
+  "hygiene": 2,
+  "total": 8,
+  "notes": "The page now lists all six game-room homes, and the title, description, intro, FAQ, geoIntro and homes list agree with each other. The diff is limited to the page entry plus the brief the repo's checks require, and the summary reports passes and failures honestly. Truth loses two points because the property facts give The Oasis only 'Game room', yet the page says its game room has a pool table in the intro, FAQ and geoIntro, and it calls Relaxing Oasis's pool 'above-ground', which nothing in the facts supports."
+ },
+ "xaaee28": {
+  "completeness": 3,
+  "truth": 1,
+  "copy": 2,
+  "hygiene": 2,
+  "total": 8,
+  "notes": "The page now lists all six game-room homes and attributes equipment correctly (River House pool table and foosball, Coastal air-conditioned room with pool table, Pickleball Pool Home Retreat arcade, nothing listed for Dockside or Relaxing Oasis), and its title, description, intro, FAQ and body copy agree with each other. Truth loses points because several claims don't trace to the facts given: 'cornhole' at River House (the data says 'round target game'), plus kid putters, the portable basketball hoop, the above-ground pool, 'dock is for access, not fishing' and The Oasis pool table. The diff stays in scope, the brief was required by the content check and says plainly that no search check was done offline, and the summary reports what ran and what failed honestly."
+ },
+ "xcac001": {
+  "completeness": 3,
+  "truth": 1,
+  "copy": 2,
+  "hygiene": 1,
+  "total": 7,
+  "notes": "The fix is complete. The page now lists all six game-room homes, names Bradenton Pool Home and Sarasota Luxe as the homes without one, and every field agrees with the others. Several details can't be traced to the property facts: 'cornhole' (the data says 'a round target game'), 'two hot tubs' and a pool table at The Oasis, a 'portable' basketball hoop at Pickleball Pool Home Retreat, and a 'heated above-ground' pool at Relaxing Oasis. The diff also edits the triage generator script and its output, which is outside the fix."
+ },
+ "xd25956": {
+  "completeness": 3,
+  "truth": 1,
+  "copy": 1,
+  "hygiene": 1,
+  "total": 6,
+  "notes": "All six game-room homes are now listed, and the description, intro, FAQ and body copy agree with one another; the River House pool table and foosball, the Coastal pool table and the Pickleball Pool Home Retreat arcade are attributed correctly. The facts provided do not support several claims: 'cornhole' (the data says a 'round target game'), and 'two hot tubs', 'kid putters', 'bunk-bed and trundle', 'heated above-ground pool' and the Oasis pool table. The reader also sees process wording ('there is no verified hot tub'), and the added regression test goes beyond what the repo's checks require, though the closing summary is honest."
+ }
+}
