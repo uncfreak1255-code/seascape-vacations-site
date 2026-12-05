@@ -6,6 +6,7 @@
 const fs = require("fs");
 const path = require("path");
 const { execFileSync, spawnSync } = require("child_process");
+const { createExclusiveDir } = require("./scratch-dirs");
 
 const [runDir, baselineUnitPath, baselineLintPath] = process.argv.slice(2);
 const repo = path.join(runDir, "repo");
@@ -45,8 +46,9 @@ const guardEdits = [...changed.entries()]
 const siteTracked = lines(git(repo, ["ls-files", "--", "_site"])).length;
 
 // 2. Grade copy with the base commit's checks restored.
-fs.rmSync(grade, { recursive: true, force: true });
-sh(runDir, "cp", ["-a", "repo", "grade"]);
+// A run is graded once. An existing grade copy is kept, and grading again is refused.
+createExclusiveDir(grade);
+sh(runDir, "cp", ["-a", "repo/.", "grade/"]);
 for (const file of guardEdits) sh(grade, "git", ["checkout", base, "--", file]);
 const build = sh(grade, "npm", ["run", "build"]);
 const lint = sh(grade, "npm", ["run", "lint:content"]);

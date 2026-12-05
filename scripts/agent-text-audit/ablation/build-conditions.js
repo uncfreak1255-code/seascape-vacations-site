@@ -3,11 +3,14 @@
 // agent-facing text (markdown, NOTICE files and the symlinks that alias them).
 //   node build-conditions.js <base-sha> <out-dir>
 // Writes <out-dir>/conditions.git (bare, branches cond-A, cond-B, cond-C) and
-// prints the manifest that conditions.lock.json records.
+// prints the manifest that conditions.lock.json records. Refuses to run if
+// <out-dir>/conditions.git or <out-dir>/build already exists; it never clears a
+// path it did not create.
 const fs = require("fs");
 const path = require("path");
 const { execFileSync } = require("child_process");
 const { scopeOf } = require("../inventory");
+const { assertAbsent, createExclusiveDir } = require("./scratch-dirs");
 
 const repoRoot = path.resolve(__dirname, "..", "..", "..");
 const [baseSha, outDir] = process.argv.slice(2);
@@ -22,10 +25,9 @@ const ENV = {
 };
 const git = (cwd, args) => execFileSync("git", args, { cwd, env: ENV, encoding: "utf8", maxBuffer: 1 << 28 }).trim();
 
-const work = path.join(outDir, "build");
-fs.rmSync(work, { recursive: true, force: true });
-fs.rmSync(path.join(outDir, "conditions.git"), { recursive: true, force: true });
-fs.mkdirSync(outDir, { recursive: true });
+assertAbsent(path.join(outDir, "conditions.git"));
+// Exclusive create: from here on `work` is a directory this process made.
+const work = createExclusiveDir(path.join(outDir, "build"));
 git(repoRoot, ["clone", "-q", "--no-hardlinks", repoRoot, work]);
 git(work, ["checkout", "-q", "--detach", baseSha]);
 
@@ -80,5 +82,6 @@ git(outDir, ["clone", "-q", "--bare", work, "conditions.git"]);
 for (const name of Object.keys(CONDITIONS)) {
   git(path.join(outDir, "conditions.git"), ["update-ref", `refs/heads/cond-${name}`, manifest.conditions[name].commit]);
 }
+// Remove only the work directory created above by this process.
 fs.rmSync(work, { recursive: true, force: true });
 process.stdout.write(`${JSON.stringify(manifest, null, 2)}\n`);

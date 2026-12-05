@@ -8,6 +8,7 @@ const fs = require("fs");
 const path = require("path");
 const crypto = require("crypto");
 const { execFileSync, spawnSync } = require("child_process");
+const { createExclusiveDir } = require("./scratch-dirs");
 
 const [step, outDir] = process.argv.slice(2);
 const here = __dirname;
@@ -40,7 +41,8 @@ function facts(repo, base) {
 }
 
 if (step === "packets") {
-  fs.mkdirSync(blindDir, { recursive: true });
+  // Packets are built once per out-dir; an existing blind directory is kept and refused.
+  createExclusiveDir(blindDir);
   const key = {};
   for (const runId of runIds()) {
     const runDir = path.join(runsDir, runId);

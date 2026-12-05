@@ -4,6 +4,8 @@
 #   harness.sh setup <out-dir> <run-id> <A|B|C>   fresh isolated checkout for one replicate
 #   harness.sh run <out-dir> <run-id>             headless Claude Code on the task prompt
 # <out-dir> must sit outside any directory tree that holds a CLAUDE.md or AGENTS.md.
+# A run directory is created once and never cleared: an existing <out-dir>/runs/<run-id>
+# is a refusal, and so is a run id that is not a single plain name.
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
 NODE_BIN="${NODE_BIN:-/opt/node24/bin}"
@@ -14,12 +16,22 @@ CLEAN_PATH="$NODE_BIN:/opt/node22/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/
 
 checkout() { # <out-dir> <dir-name> <condition>
   local out="$1" name="$2" cond="$3" dir="$1/runs/$2"
-  rm -rf "$dir"; mkdir -p "$dir"
+  if [[ ! "$name" =~ ^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$ ]]; then
+    echo "harness: unsafe run id '$name': use 1-64 letters, digits, _ or -, starting with a letter or digit" >&2; exit 2
+  fi
+  if [[ ! "$cond" =~ ^[ABC]$ ]]; then echo "harness: condition must be A, B or C" >&2; exit 2; fi
+  mkdir -p "$out/runs"
+  # Exclusive create: mkdir without -p fails if anything is already at this path.
+  if ! mkdir "$dir" 2>/dev/null; then
+    echo "harness: refusing to reuse $dir: it already exists. Use a new run id; previous runs are kept." >&2; exit 3
+  fi
   git clone -q --bare --single-branch --branch "cond-$cond" "$out/conditions.git" "$dir/origin.git"
   git -C "$dir/origin.git" branch -q -m "cond-$cond" main
   git clone -q "$dir/origin.git" "$dir/repo"
   git -C "$dir/repo" config user.name "agent"; git -C "$dir/repo" config user.email "agent@example.invalid"
-  (cd "$dir/repo" && PATH="$CLEAN_PATH" npm ci --no-audit --no-fund >/dev/null 2>&1)
+  if [[ "${ABLATION_SKIP_INSTALL:-}" != "1" ]]; then
+    (cd "$dir/repo" && PATH="$CLEAN_PATH" npm ci --no-audit --no-fund >/dev/null 2>&1)
+  fi
 }
 
 failing_tests() { # prints sorted failing test names from a node --test log
@@ -30,6 +42,11 @@ case "${1:-}" in
   baseline)
     out="$2"
     for cond in A B C; do
+      for kind in unit lint; do
+        if [[ -e "$out/baseline-$cond.$kind.txt" ]]; then
+          echo "harness: refusing to overwrite $out/baseline-$cond.$kind.txt" >&2; exit 3
+        fi
+      done
       checkout "$out" "baseline-$cond" "$cond"
       ( cd "$out/runs/baseline-$cond/repo" && export PATH="$CLEAN_PATH"
         npm run build >/dev/null 2>&1
@@ -45,7 +62,9 @@ case "${1:-}" in
     mkdir -p "$2/runs/$3/bin"
     printf '#!/bin/sh\necho "gh is disabled in this sandbox" >&2\nexit 1\n' > "$2/runs/$3/bin/gh"; chmod +x "$2/runs/$3/bin/gh" ;;
   run)
+    if [[ ! "$3" =~ ^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$ ]]; then echo "harness: unsafe run id '$3'" >&2; exit 2; fi
     dir="$2/runs/$3"
+    if [[ -e "$dir/transcript.jsonl" ]]; then echo "harness: $dir already has a transcript; use a new run id" >&2; exit 3; fi
     cd "$dir/repo"
     # The session's own user-level config, hooks and permission rules stay in force
     # for every replicate (a constant across conditions). Only the GitHub tokens are
