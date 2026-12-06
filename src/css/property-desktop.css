@@ -108,10 +108,8 @@
 
 .g-booking{position:sticky;top:24px;align-self:start;margin:0;padding:24px;background:var(--g-bg);border:1px solid var(--g-line);border-radius:16px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 6px 20px rgba(0,0,0,.10);z-index:2}
 .g-booking h2{margin:0 0 8px;font:600 22px/1.25 var(--g-sans);letter-spacing:-.02em}
-.g-booking .property-trip-context{display:grid;grid-template-columns:minmax(0,1fr);gap:4px 12px;margin:0 0 14px;padding:0;border:0;font-size:14px}
-.g-booking .g-trip-form .g-form-status{min-block-size:3lh}
-.g-booking [data-booking-action]{min-inline-size:calc(16ch + 32px)}
-.g-booking .property-trip-context p{min-block-size:2lh;margin:0;color:var(--g-muted)}
+.g-booking .property-trip-context{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px;margin:0 0 14px;padding:0;border:0;font-size:14px}
+.g-booking .property-trip-context p{margin:0;color:var(--g-muted)}
 .g-booking .g-trip-form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0}
 .g-booking .g-trip-form>div{padding:6px 12px;border:1px solid var(--g-line-strong,#8a9396);background:var(--g-bg)}
 .g-booking .g-trip-form>div:nth-child(1){border-radius:8px 0 0 0}
@@ -120,7 +118,7 @@
 .g-booking .g-trip-form label{font:600 12px var(--g-sans);color:var(--g-muted)}
 .g-booking .g-trip-form input,.g-booking .g-trip-form select{height:44px;border:0;font-size:15px;background:transparent}
 .g-booking .g-trip-form>button{grid-column:1/-1;margin-top:12px;min-height:52px;border-radius:8px;font:600 16px var(--g-sans)}
-.g-booking .g-trip-form .g-form-status{grid-column:1/-1;margin:12px 0 0}
+.g-booking .g-trip-form .g-form-status{grid-column:1/-1;margin:12px 0 0;min-block-size:3lh}
 .g-booking .g-inline-link{display:inline-flex;min-height:44px;align-items:center;margin-top:4px}
 
 .g-sheets-ready .g-amenities .g-amenity-extra{display:none}

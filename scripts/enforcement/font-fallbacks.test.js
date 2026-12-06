@@ -20,5 +20,8 @@ test('committed web fonts cannot swap late; fallback expansion is repeatable', (
   const currentResult = rewriteFontFamilies(current);
   assert.ok(currentResult.includes('font-display:swap'));
   assert.ok(currentResult.includes("'Plus Jakarta Sans Metric Fallback'"));
+  const faces = fontFallbacks('<head></head>', 'page.html').match(/@font-face\{font-family:'Plus Jakarta Sans Metric Fallback'[^}]+/g);
+  assert.equal(faces.length, 2);
+  assert.ok(faces.every(face => face.includes('unicode-range:')), 'System glyphs outside the shipped font retain their original fallback.');
   assert.ok(once.includes('@font-face{font-family:Inter;'), 'A font-face family descriptor is not a font stack.');
 });
