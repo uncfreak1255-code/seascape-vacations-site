@@ -1,6 +1,7 @@
 const { expect, test } = require("@playwright/test");
+const AxeBuilder = require("@axe-core/playwright").default;
 const { moneyRoutes } = require("./routes");
-const { registerStableNetwork } = require("./test-helpers");
+const { axeBlocking, registerStableNetwork } = require("./test-helpers");
 
 const ownerHub = moneyRoutes.find((route) => route.slug === "property-management");
 const ownerLander = moneyRoutes.find((route) => route.slug === "owner-airbnb-management-sarasota");
@@ -52,7 +53,7 @@ async function nativeEntries(form) {
   });
 }
 
-async function expectHeardAboutToggle(form) {
+async function expectHeardAboutToggle(form, page) {
   const source = form.getByLabel("How did you hear about us? (optional)");
   const prompt = form.getByLabel("What did you ask it? (optional)");
   await expect(source).toBeVisible();
@@ -82,6 +83,11 @@ async function expectHeardAboutToggle(form) {
     await source.selectOption(value);
     await expect(prompt).toBeVisible();
     await expect(prompt).toBeEnabled();
+    if (value === "chatgpt") {
+      await prompt.focus();
+      const scan = await new AxeBuilder({ page }).include(".owner-heard-about-prompt").analyze();
+      expect(axeBlocking(scan.violations)).toEqual([]);
+    }
     await prompt.fill(syntheticPrompt);
     await expect(form.locator("[data-heard-about-count]")).toHaveText(`${syntheticPrompt.length}/500`);
     expect(await nativeEntries(form)).toEqual({ ...initial, source: [value], prompt: [syntheticPrompt] });
@@ -108,13 +114,13 @@ test("owner hub excludes hidden prompts from native FormData", async ({ page }) 
   const form = page.locator('form[name="owner-revenue-teardown"]');
   await form.getByRole("button", { name: "Get my review", exact: true }).click();
   await form.getByRole("button", { name: "Continue", exact: true }).click();
-  await expectHeardAboutToggle(form);
+  await expectHeardAboutToggle(form, page);
   expect(writes).toEqual([]);
 });
 
 test("owner lander excludes hidden prompts from native FormData", async ({ page }) => {
   const writes = await gotoOwnerRoute(page, ownerLander);
-  await expectHeardAboutToggle(page.locator('#owner-cta form[name="owner-revenue-teardown"]'));
+  await expectHeardAboutToggle(page.locator('#owner-cta form[name="owner-revenue-teardown"]'), page);
   expect(writes).toEqual([]);
 });
 

@@ -49,7 +49,7 @@
 .g-owner-field:focus-within{z-index:1}
 .guest-site .g-owner-form .g-owner-field:focus-within :is(input,textarea,select){outline:2px solid var(--g-accent);outline-offset:0;border-color:var(--g-accent)}
 html.sv-js .g-owner-form .owner-heard-about-prompt:not(.is-open){display:none}
-.owner-heard-about-count{display:block;margin:4px 16px 0 0;font-size:12px;color:var(--g-ink);opacity:.55;text-align:right}
+.owner-heard-about-count{display:block;margin:4px 16px 0 0;font-size:12px;color:var(--g-muted);text-align:right}
 .g-owner-file input[type="file"]{min-height:56px;padding:28px 16px 10px;font-size:13px;cursor:pointer}
 .g-owner-file small{display:block;font-size:12px;color:var(--g-ink);opacity:.55;margin-top:6px}
 .g-owner-field-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
