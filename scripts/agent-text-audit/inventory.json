@@ -38,8 +38,8 @@
     },
     {
       "path": "docs/briefs",
-      "files": 184,
-      "bytes": 1578265
+      "files": 188,
+      "bytes": 1609525
     },
     {
       "path": "docs/design",
@@ -48,18 +48,18 @@
     },
     {
       "path": "docs/mockups",
-      "files": 16,
-      "bytes": 9418488
+      "files": 1,
+      "bytes": 41521
     },
     {
       "path": "docs/outreach",
-      "files": 11,
-      "bytes": 124288
+      "files": 9,
+      "bytes": 109528
     },
     {
       "path": "docs/plans",
-      "files": 32,
-      "bytes": 418142
+      "files": 16,
+      "bytes": 252251
     },
     {
       "path": "docs/portfolio",
@@ -73,8 +73,8 @@
     },
     {
       "path": "docs/reports",
-      "files": 42,
-      "bytes": 10490482
+      "files": 33,
+      "bytes": 10401395
     },
     {
       "path": "docs/research",
@@ -89,17 +89,12 @@
     {
       "path": "docs/status",
       "files": 16,
-      "bytes": 135760
+      "bytes": 139335
     },
     {
       "path": "docs/strategy",
-      "files": 12,
-      "bytes": 95210
-    },
-    {
-      "path": "docs/superpowers",
-      "files": 30,
-      "bytes": 247519
+      "files": 2,
+      "bytes": 20239
     },
     {
       "path": "seo-findings",
@@ -129,7 +124,7 @@
     {
       "path": "src",
       "files": 317,
-      "bytes": 76280173
+      "bytes": 76279363
     }
   ],
   "files": [

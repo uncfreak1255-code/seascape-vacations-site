@@ -28,7 +28,7 @@ const IN_SCOPE = [
 const OUT_OF_SCOPE = [
   "docs/adr", "docs/archive", "docs/briefs", "docs/design", "docs/mockups", "docs/outreach", "docs/plans",
   "docs/portfolio", "docs/receipts", "docs/reports", "docs/research", "docs/reviews", "docs/status",
-  "docs/strategy", "docs/superpowers", "seo-findings", "workspace", "plugins/seascape-seo-os/evals",
+  "docs/strategy", "seo-findings", "workspace", "plugins/seascape-seo-os/evals",
   "content-priorities-2026-10.md", "rank-tracker-latest.md", "src"
 ];
 const TEXT_FILE = /(\.(md|mdc|txt)|\/NOTICE[^/]*)$/;
