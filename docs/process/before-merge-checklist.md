@@ -89,8 +89,10 @@ If the task changed layout, CSS, spacing, typography, imagery, component structu
   `pr-gate-wait <pr> -R uncfreak1255-code/seascape-vacations-site` (exit 0
   ready, 1 blocker, 2 usage error, 3 timeout) rather than a hand-written
   polling loop; elsewhere read `gh pr checks <pr>`.
-- Codex unavailability (quota, outage, no result) does not block BASELINE; say
-  so in the PR body. Dependabot PRs wait: pr-policy.md "Dependabot update PRs".
+- Codex unavailability (quota, outage, or no result) does not block a
+  BASELINE PR; say so in the PR body. A Dependabot PR is the exception: it
+  waits for a finished Codex review of its head (`~/.claude/canon/pr-policy.md`
+  "Dependabot update PRs").
 
 ## 7. Release decision
 
