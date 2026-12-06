@@ -4010,7 +4010,7 @@
       "decisionHighlights": [
         {
           "label": "Beach access",
-          "value": "Our homes on this page are in Bradenton. Plan to drive to Anna Maria Island beaches."
+          "value": "Our homes on this page are in mainland Bradenton, not on the beach. Beach days mean a trip to Anna Maria Island."
         },
         {
           "label": "Space Trade",
@@ -4018,7 +4018,7 @@
         },
         {
           "label": "Getting to the beach",
-          "value": "Beach days mean a trip from Bradenton: a drive of roughly 12-25 minutes, or MCAT bus or ferry service from mainland Bradenton. Check service for your date."
+          "value": "Beach days mean a trip from Bradenton: a drive of roughly 12-25 minutes, or the MCAT bus or Gulf Islands Ferry from mainland Bradenton. Check service for your date."
         }
       ],
       "tripMatchIntro": "Choose a Bradenton pool home when a trip to Anna Maria Island beaches fits the days you are planning.",
@@ -4036,7 +4036,7 @@
         {
           "label": "Reality Check",
           "title": "You are fine with a short trip to the sand",
-          "copy": "This route is the wrong fit if travelling to the beach ruins the trip. It fits groups who still find a beach trip of roughly 12-25 minutes by car easy."
+          "copy": "This route is the wrong fit if traveling to the beach ruins the trip. It fits groups who still find a beach trip of roughly 12-25 minutes by car easy."
         }
       ],
       "valueComparison": {
