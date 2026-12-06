@@ -1,7 +1,6 @@
 {
   "source": "visual-regression run 46321091273 (PR #1109, main at 7bd7948 plus that PR), 2026-11-29",
   "tests": [
-    "desktop-chromium \u203a accessibility.spec.js \u203a owner-airbnb-management-sarasota has no serious or critical accessibility violations",
     "desktop-chromium \u203a visual.spec.js \u203a about-seascape matches the approved marketing baseline",
     "desktop-chromium \u203a visual.spec.js \u203a concierge-services matches the approved marketing baseline",
     "desktop-chromium \u203a visual.spec.js \u203a guest-support matches the approved marketing baseline",
@@ -31,7 +30,6 @@
     "desktop-chromium \u203a waterline-interaction-feedback.spec.js \u203a keyboard card focus stays visible without lifting or enlarging the card",
     "desktop-chromium \u203a waterline-scenes.spec.js \u203a editing the homepage trip carries it into a home even before search is submitted",
     "desktop-chromium \u203a waterline-scenes.spec.js \u203a every manual scene keeps its identity, own photo, facts and trip link",
-    "mobile-chromium \u203a accessibility.spec.js \u203a owner-airbnb-management-sarasota has no serious or critical accessibility violations",
     "mobile-chromium \u203a design-floors.spec.js \u203a owner-airbnb-management-sarasota \u2014 F2 tap targets reach 44x44 on mobile",
     "mobile-chromium \u203a visual.spec.js \u203a about-seascape matches the approved marketing baseline",
     "mobile-chromium \u203a visual.spec.js \u203a concierge-services matches the approved marketing baseline",
