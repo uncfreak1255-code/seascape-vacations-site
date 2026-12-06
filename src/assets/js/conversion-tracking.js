@@ -900,23 +900,8 @@
   }
 
   function showInlineEmailSuccess(form) {
-    var success = form.parentElement && form.parentElement.querySelector("[data-email-capture-success]");
-    var captureContent = null;
-    if (typeof form.closest === "function") {
-      captureContent = form.closest("[data-email-capture-content]");
-    }
-    if (!success && typeof form.closest === "function") {
-      var captureRoot = form.closest("[data-email-capture-root]");
-      if (captureRoot && typeof captureRoot.querySelector === "function") {
-        success = captureRoot.querySelector("[data-email-capture-success]");
-      }
-    }
-    // Guide inline forms keep success as a sibling of [data-email-capture-content]
-    // without a [data-email-capture-root] ancestor.
-    if (!success && captureContent && captureContent.parentElement &&
-        typeof captureContent.parentElement.querySelector === "function") {
-      success = captureContent.parentElement.querySelector("[data-email-capture-success]");
-    }
+    var success = findEmailCaptureOutcome(form, "[data-email-capture-success]");
+    var captureContent = typeof form.closest === "function" && form.closest("[data-email-capture-content]");
     if (!success) return;
 
     hideEmailCaptureOutcome(form, "[data-email-capture-pending]");

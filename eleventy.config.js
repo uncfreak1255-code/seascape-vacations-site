@@ -259,7 +259,12 @@ module.exports = function(eleventyConfig) {
       }
       fs.mkdirSync(path.dirname(guestOut), { recursive: true });
       const fontCss = fs.readFileSync(path.join(root, "src/css/guest-fonts.css"), "utf8");
-      fs.writeFileSync(guestOut, fontCss + "\n" + fs.readFileSync(guestSrc, "utf8") + "\n" + fs.readFileSync(motionSrc, "utf8") + "\n" + fs.readFileSync(shellSrc, "utf8"));
+      // Omit standalone first-party prose notes from the served bundle. Keep license and tooling comments.
+      const guestCss = fs.readFileSync(guestSrc, "utf8").replace(
+        /^\/\* [^*]*(?:\*(?!\/)[^*]*)*\*\/[ \t]*$/gm,
+        note => /@|copyright|license|spdx/i.test(note) ? note : ""
+      );
+      fs.writeFileSync(guestOut, fontCss + "\n" + guestCss + "\n" + fs.readFileSync(motionSrc, "utf8") + "\n" + fs.readFileSync(shellSrc, "utf8"));
     }
     // trip-sheet.css is at its size cap; the card rating and chip rules live in trip-sheet-cards.css and ship inside it.
     const tripSrc = path.join(root, "src", "css", "trip-sheet.css");
