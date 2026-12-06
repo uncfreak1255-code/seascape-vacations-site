@@ -1,6 +1,6 @@
 # Brief: owner transition, maintenance and cleaning claim corrections
 
-- lifecycle: active — Sawyer-approved existing-page maintenance, 2026-12-06; separate from the active Bradenton growth batch.
+- lifecycle: completed — scoped source correction in Site PR #1172, approved by Sawyer on 2026-12-06; production publication and the dated live readback remain separate. This maintenance pass does not occupy the Bradenton growth-batch slot.
 - task scope: correct unsupported claims in the three named owner entries of `src/_data/seoPages.json`. Retain the pages, search intent, titles, H1s, FAQ questions, related links, shared layout, inquiry forms and approved 48-hour one-page revenue review. The cleaning description also needs its unsupported licensing and five-star claims removed.
 - persona: a self-managing owner or an owner comparing local maintenance and cleaning coordination
 - primary keyword: switch from Airbnb self management; vacation rental maintenance Florida; vacation rental cleaning services Florida
