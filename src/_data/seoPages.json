@@ -3978,12 +3978,12 @@
       "destination": "anna-maria-island",
       "title": "Anna Maria Island Beachfront Rentals Alternative - Near-Island Pool Homes",
       "h1": "Anna Maria Island Beachfront Rentals Alternative",
-      "description": "Anna Maria Island beachfront rental alternative: Bradenton pool homes reached by car from the beaches. Compare listing details and complete checkout totals.",
-      "intro": "Plan Anna Maria Island beach days from a Bradenton home with a private pool. These homes require a drive to the beach; compare the location, sleeping arrangements and complete checkout total with the beachfront listings you are considering.",
+      "description": "Anna Maria Island beachfront rental alternative: mainland Bradenton pool homes, not on the beach. Compare listing details and complete checkout totals.",
+      "intro": "Plan Anna Maria Island beach days from a Bradenton home with a private pool. These homes are in mainland Bradenton, not on the beach, so beach days mean a trip to the island; compare the location, sleeping arrangements and complete checkout total with the beachfront listings you are considering.",
       "faqs": [
         {
           "question": "Are your rentals actually beachfront on Anna Maria Island?",
-          "answer": "No. These homes are in Bradenton and require a drive to Anna Maria Island beaches. Check the selected listing, beach route and current travel times before booking."
+          "answer": "No. These homes are in mainland Bradenton, not on the beach, so beach days mean a trip to Anna Maria Island. Check the selected listing, beach route and current travel times before booking."
         },
         {
           "question": "Which AMI beach is closest to your vacation rentals?",
@@ -3999,7 +3999,7 @@
         },
         {
           "question": "Is there public transportation to Anna Maria Island?",
-          "answer": "The free trolley runs on-island, but getting from the mainland still requires a car or rideshare. That is why this page works best for guests who are fine driving in for beach days rather than insisting on a no-car trip."
+          "answer": "Yes. From mainland Bradenton, take MCAT Route 304 to Manatee Public Beach or the Gulf Islands Ferry from Bradenton Riverwalk. Check service for your date, your return trip and how you\u2019ll reach the mainland stop from your rental."
         }
       ],
       "matchingProperties": [
@@ -4010,23 +4010,23 @@
       "decisionHighlights": [
         {
           "label": "Beach access",
-          "value": "Our homes on this page are in Bradenton. Plan to drive to Anna Maria Island beaches."
+          "value": "Our homes on this page are in mainland Bradenton, not on the beach. Beach days mean a trip to Anna Maria Island."
         },
         {
           "label": "Space Trade",
           "value": "Compare bedrooms, pool access and the complete checkout total with the beachfront listings you are considering."
         },
         {
-          "label": "Drive Required",
-          "value": "These homes are best when you are comfortable driving 12-25 minutes for beach days instead of walking out to the sand."
+          "label": "Getting to the beach",
+          "value": "Beach days mean a trip from Bradenton: a drive of roughly 12-25 minutes, or the MCAT bus or Gulf Islands Ferry from mainland Bradenton. Check service for your date."
         }
       ],
-      "tripMatchIntro": "Choose a Bradenton pool home when driving to Anna Maria Island beaches fits the days you are planning.",
+      "tripMatchIntro": "Choose a Bradenton pool home when a trip to Anna Maria Island beaches fits the days you are planning.",
       "tripMatchCards": [
         {
           "label": "Best For",
           "title": "Plan beach days from Bradenton",
-          "copy": "Plan Anna Maria Island beach days from a Bradenton home when driving to the beach fits your trip."
+          "copy": "Plan Anna Maria Island beach days from a Bradenton home when a trip to the beach fits your plans."
         },
         {
           "label": "Group Fit",
@@ -4035,18 +4035,18 @@
         },
         {
           "label": "Reality Check",
-          "title": "You are fine with a short drive to the sand",
-          "copy": "This route is the wrong fit if loading the car ruins the trip. It fits groups who still find a 12-25 minute beach drive easy."
+          "title": "You are fine with a short trip to the sand",
+          "copy": "This route is the wrong fit if traveling to the beach ruins the trip. It fits groups who still find a beach trip of roughly 12-25 minutes by car easy."
         }
       ],
       "valueComparison": {
-        "intro": "Compare direct beach access with a Bradenton home that requires driving. Check the actual listing and quote for each option.",
+        "intro": "Compare direct beach access with a Bradenton home that needs a trip to the beach. Check the actual listing and quote for each option.",
         "primaryLabel": "Why this alternative works",
         "comparisonLabel": "What true beachfront usually changes",
         "rows": [
           {
             "label": "Location truth",
-            "primary": "These homes are near-island and off-island, not directly on the beach. They work when a short drive still keeps the trip easy.",
+            "primary": "These homes are near-island and off-island, not directly on the beach. They work when a short trip to the beach still keeps the vacation easy.",
             "comparison": "A beachfront listing can offer direct beach access. Confirm the access details for the address you are considering."
           },
           {
@@ -4084,11 +4084,11 @@
         }
       ],
       "collectionCtaTitle": "Need the wider near-island collection?",
-      "collectionCtaBody": "Open the Anna Maria Island filter to compare our Bradenton homes and plan the drive for your beach days.",
+      "collectionCtaBody": "Open the Anna Maria Island filter to compare our Bradenton homes and plan your beach-day trips.",
       "collectionCtaHref": "/properties/?area=anna-maria-island",
       "collectionCtaLabel": "Open More Near-Island Beach Bases",
       "contentTitle": "Plan your beach days from Bradenton",
-      "longContent": "<p>Decide whether direct beach access or a private pool with a drive to the beach fits your group. Seascape\u2019s homes on this page are in Bradenton and require driving to Anna Maria Island beaches.</p><p>Check each listing\u2019s bedrooms, sleeping arrangements, pool and outdoor space. Plan for the beach route, bridge traffic and parking before booking.</p><p>Compare specific homes for the same dates and guest count. Include taxes, cleaning, fees and optional extras in the complete checkout total, then compare payment and cancellation terms.</p>",
+      "longContent": "<p>Decide whether direct beach access or a private pool with a trip to the beach fits your group. Seascape\u2019s homes on this page are in mainland Bradenton, not on the beach, so beach days mean a trip to Anna Maria Island.</p><p>Check each listing\u2019s bedrooms, sleeping arrangements, pool and outdoor space. Plan for the beach route, bridge traffic and parking before booking.</p><p>Compare specific homes for the same dates and guest count. Include taxes, cleaning, fees and optional extras in the complete checkout total, then compare payment and cancellation terms.</p>",
       "relatedGuideIntro": "Plan your beach choice, dates and budget with these guides.",
       "relatedGuideLinks": [
         {
@@ -4113,7 +4113,7 @@
         "family-vacation-rentals-anna-maria-island",
         "book-direct-anna-maria-island"
       ],
-      "geoIntro": "<p>Seascape\u2019s Bradenton homes offer private pools and require a drive to Anna Maria Island beaches. Check the selected listing\u2019s rooms and amenities, plan the beach route, and compare the complete checkout total for your dates.</p>"
+      "geoIntro": "<p>Seascape\u2019s Bradenton homes offer private pools and are not on the beach; beach days mean a trip to Anna Maria Island. Check the selected listing\u2019s rooms and amenities, plan the beach route, and compare the complete checkout total for your dates.</p>"
     }
   ],
   "owner": [
