@@ -10,6 +10,8 @@
   for (const button of buttons) button.addEventListener('click', () => select(button));
   select(buttons.find(button => button.getAttribute('aria-pressed') === 'true') || buttons[0]);
   choices.hidden = false;
+  choices.inert = false;
+  document.documentElement.classList.add('rainy-day-ready');
 
   const stayBtns = [...document.querySelectorAll('.guide-stay-here .guide-stay-here__btn')];
   const bar = document.querySelector('#sticky-book-bar');
