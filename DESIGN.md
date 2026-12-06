@@ -126,7 +126,7 @@ system:
     phone: "600px"   # legacy value in docs; code switches phone layouts at 700px (narrow)
     phone-live: "430px"
     tablet: "1024px"
-    desktop: "1025px"   # in code, the booklet and other desktop-only layouts start at 900px (mid)
+    desktop: "1025px"   # legacy scale; current property desktop layout starts at 701px
     narrow: "700px"
     mid: "900px"
     wide: "1050px"
@@ -149,11 +149,11 @@ system:
 
 When designing or redesigning a guide, inspect both shipped pages at phone width before sketching options. Choose the pattern that fits the reader’s decision and explain the choice in the preview. Keep the guide’s approved content and layout contract in scope.
 
-- For a guide that helps readers **choose by need**, start with the [Anna Maria Island area guide](https://seascape-vacations.com/guides/anna-maria-island-area-guide/) ([source styles](src/css/ami-area-guide.css), #1106). Use its unframed 16px-radius photo hero, 44px phone headline and single 48px teal action. Let the hero grow around its content on short phones. Sections have 36px vertical padding; white fact cards use a thin gray border, 12px corners and 20px padding. If a sticky action is appropriate, use the white bar and teal button. Apply press feedback to interactive elements and respect reduced motion.
+- For a guide that helps readers **choose by need**, start with the [Anna Maria Island area guide](https://seascape-vacations.com/guides/anna-maria-island-area-guide/) ([source styles](src/css/ami-area-guide.css), #1106). Use its unframed 16px-radius photo hero, 44px phone headline and single 48px ink action using the current Air palette. Let the hero grow around its content on short phones. Sections have 36px vertical padding; white fact cards use a thin gray border, 12px corners and 20px padding. If a sticky action is appropriate, use the white bar and ink button. Apply press feedback to interactive elements and respect reduced motion.
 - For a guide that helps readers **browse named places**, start with the [phone homepage](https://seascape-vacations.com/) (#1107). Adapt its stacked photo cards, bold Plus Jakarta Sans names and muted detail line to the decision at hand, such as parking or picnic shade. Use its horizontal filter chips when filtering helps. Follow the [phone list and chip specs](docs/design/v4-components.md).
 
 ## Phone property pages (Sawyer, 2026-12-02)
-For phone property pages and the phone home page, "copy Airbnb" is the spec: his two Airbnb app screen recordings (project Library) and `docs/design/v4-components.md`. Do not ask him to pick among looks for these pages; build the closest-to-Airbnb version and bring one phone check. This is the only carve-out from the two-or-three-variants rule in `docs/agents/rules/design.md`; every other page still shows variants. Phone layouts apply at 700px and below; the desktop booklet and desktop layouts apply from 900px. Photos stay real, copy and facts follow the content gate, and no platform logos, icons or fonts are copied. Ratings appear only as the existing "Ratings from Airbnb" line.
+For phone property pages and the phone home page, "copy Airbnb" is the spec: his two Airbnb app screen recordings (project Library) and `docs/design/v4-components.md`. Do not ask him to pick among looks for these pages; build the closest-to-Airbnb version and bring one phone check. This is the only carve-out from the two-or-three-variants rule in `docs/agents/rules/design.md`; every other page still shows variants. Phone layouts apply at 700px and below; the current property mosaic and desktop listing styles apply from 701px (`src/css/property-desktop.css`). The 900px `mid` scale is not a booklet breakpoint. Photos stay real, copy and facts follow the content gate, and no platform logos, icons or fonts are copied. Ratings retain explicit Airbnb attribution in the rating/review treatment specified by `docs/design/v4-components.md`; use verified figures only.
 
 ## What changed from v3 (Sawyer, 2026-11-27 9:51 and 9:54 AM ET)
 - Desktop homepage: v3 layout with Plus Jakarta Sans 600 display headings. “Flip through homes” becomes a manual hero scene control (Airbnb solid white prev/next circles, bottom dots, visually hidden “Home N of 8”, 250ms crossfade). The homes grid stays visible.
@@ -174,8 +174,8 @@ The wordmark, the real-photography-only rule, the named pictured home, the F1–
 ## Product promise
 Help a group choose one of the real homes, understand the details that could change its choice, and arrive at Hostaway with dates and guest count intact. Seascape is a small, owner-operated collection in Bradenton and Sarasota. Do not make it look like an island-wide resort or an unlimited marketplace.
 
-## Live layouts until later PRs — historical for the phone home page (see "Phone property pages")
-Header, footer and the desktop homepage consume v4 in `src/css/shell-v4.css` and `src/css/home-desktop.css`. Other routes still use the guest theme in `src/css/guest.css`, `src/css/motion.css`, `src/css/arrival.css` and `src/css/about.css`. Stay collections, property pages, planning/comparison/activity guides, iconography and figures keep their existing contracts until their migration step:
+## Current source routes
+Header, footer and the desktop homepage consume v4 in `src/css/shell-v4.css` and `src/css/home-desktop.css`; the phone home list uses `src/css/home-deck.css`. Property pages use `src/css/property-phone.css` and `src/css/property-desktop.css`, with the component catalog covering reviews, sheets, maps and the current reading order. The approved listing, font and hero-control changes in #1148/#1152/#1154/#1158/#1160 supersede their earlier descriptions; #1150's phone design carve-out remains. Stay collections and guides retain their own approved content/layout contracts until a separate authorized migration:
 
 [homepage controls](docs/design/homepage-controls.md) · [home deck](docs/design/home-focused-deck.md) · [cards](docs/design/cards-and-phone-surfaces.md) · [stay collections](docs/design/stay-collections.md) · [planning guides](docs/design/planning-guides.md) · [activity guides](docs/design/activity-guides.md) · [component patterns](docs/design/component-patterns.md) · [iconography](docs/design/iconography.md) · [guide figures](docs/design/guide-figures.md) · [chart patterns](docs/design/chart-patterns.md)
 
@@ -219,9 +219,11 @@ The `space`, `motion`, `shadow` and `breakpoints` keys in the `system:` block ar
 This file records current choices, not proof they are good. How to revise it lives in `docs/design/direction-changes.md`.
 
 ## Retired on new surfaces
+The existing soft-clay highlight icon assets approved in #1152 are limited to property highlights. They do not add a color token, authorize clay surfaces elsewhere, or replace real accommodation photography.
+
 Do not build with citron, clay, gold, cream canvas, tinted section bands, tilted postcard decks, two-tone or italic headlines, uppercase tracked eyebrows, decorative clay numerals, centered hero badge/stats strips, or native `mm/dd/yyyy` placeholders (show “Add date” in a styled field). Gold CTA replacements for leftover legacy routes: `docs/design/legacy-gold-ctas.md`. Weekly photo-card exception: [rule](docs/design/weekly-photo-card.md).
 
-## Migration order (later, approved PRs only)
+## Migration history (not current delivery status)
 1. Tokens in `guest-fonts.css` / `guest.css` and the design-lint palette (PR 1, shipped).
 2. Shell (this PR).
 3. Phone home token pass (historical; layout since changed by #1146; live list; ink selected chips; no cream).
