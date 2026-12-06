@@ -227,10 +227,13 @@ test("Best-time AMI Oasis card and Hostaway handoff dispatch the same guide clic
     page_location: timingGuide
   });
   // Hold navigation only while observing the real booking-click handler and tag.
-  await page.evaluate(() => document.querySelectorAll('[data-track-event="property_booking_page_click"]').forEach(link => {
+  // Click in the DOM: the first tracker can sit inside the phone-hidden booking card.
+  await page.evaluate(() => {
+    const link = document.querySelector('[data-track-event="property_booking_page_click"]');
+    if (!link) throw new Error("missing property_booking_page_click");
     link.addEventListener("click", event => event.preventDefault());
-  }));
-  await page.locator('[data-track-event="property_booking_page_click"]').first().click();
+    link.click();
+  });
   const handoffs = () => received.filter(({ event }) => event === "property_booking_page_click");
   await expect.poll(handoffs).toHaveLength(1);
   expect(handoffs()[0].payload.guide_direct_click_id).toBe(clickId);

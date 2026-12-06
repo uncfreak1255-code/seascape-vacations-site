@@ -54,7 +54,7 @@
   function label(value) { return new Intl.DateTimeFormat('en-US', {month:'short',day:'numeric',year:'numeric',timeZone:'UTC'}).format(new Date(value+'T12:00:00Z')); }
   function summary() { return (trip.arrive ? label(trip.arrive)+' – '+label(trip.depart) : 'Flexible dates') + (trip.guests ? ' · '+(trip.guests === '17' ? 'more than 16' : trip.guests)+' guests' : ''); }
   function emit(name, extras) { if (tracking) tracking.trackEvent(name, Object.assign({page_slug:pageRoot ? pageRoot.dataset.propertyPage : 'home',placement:'guest_journey'},extras || {})); }
-  // One state sets the word, destination and event of every booking control on a home's page.
+  // One state sets the word, destination and event of every booking control.
   var bookingForm=document.querySelector('form[data-booking-url]');
   var checkoutLink=document.querySelector('[data-property-checkout]');
   var bookingDefault=bookingForm?bookingForm.querySelector('.g-form-status').textContent:'';
@@ -72,7 +72,7 @@
   function renderBooking(state,message){
     bookingState=state;
     var open=state==='open',outbound=open||state==='failed',booked=state==='booked';
-    var word=open||state==='needs-guests'?'Book these dates':booked?'See open homes':'Check dates';
+    var word=open||state==='needs-guests'?'Book these dates':booked?'See open homes':'Check availability';
     var handoff=withStay(open?checkoutUrl(bookingForm.dataset.bookingUrl):bookingForm.dataset.bookingUrl);
     var homes=preserveSave50Params(new URL('/properties/',location.origin));
     ['arrive','depart','guests'].forEach(function(key){if(trip[key])homes.searchParams.set(key,trip[key]);});

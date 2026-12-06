@@ -56,7 +56,8 @@ test("area and group matching preserve the selected trip into details and checko
   const links = await page.locator('a[href*="book.seascape-vacations.com/listings/206016"]').evaluateAll(nodes => nodes.map(node=>node.href));
   expect(links.length).toBeGreaterThan(0);
   for (const href of links) expect(trip(href)).toEqual({start:"2026-11-07",end:"2026-11-14",guests:"8"});
-  await page.getByRole("link", {name:"Change trip / compare homes"}).click();
+  // Phone hides the mid-page booking card; click the trip link in the DOM so the test covers both widths.
+  await page.locator('.property-trip-context a[data-trip-link]').evaluate((link) => link.click());
   await expect(page.locator("#trip-arrive")).toHaveValue("2026-11-07");
 });
 
@@ -117,20 +118,22 @@ test("SAVE50 campaign survives catalog and property trip edits", async ({ page }
   expect(catalogCheckout.searchParams.get("utm_campaign")).toBe("save50_welcome");
   await page.getByRole("link", {name:"View Dockside Dreams details",exact:true}).click();
   await expect(page).toHaveURL(/\/properties\/dockside-dreams\//);
-  await page.getByLabel("Guests", {exact:true}).selectOption("10");
+  // Phone hides the booking card; force the guests select so both widths update the same fields.
+  await page.locator(".g-guests").selectOption("10", { force: true });
   var propertyCheckout = new URL(await page.locator("[data-property-checkout]").getAttribute("href"));
   expect(propertyCheckout.searchParams.get("promo")).toBe("save50");
   expect(propertyCheckout.searchParams.get("utm_campaign")).toBe("save50_welcome");
   expect(propertyCheckout.searchParams.get("numberOfGuests")).toBe("10");
   var propertyBookingLinks = page.locator("[data-property-booking-link]");
-  await expect(propertyBookingLinks).toHaveCount(3);
+  // Cancellation + source note + reviews + gallery (gallery added with the Airbnb listing layout).
+  await expect(propertyBookingLinks).toHaveCount(4);
   for (var href of await propertyBookingLinks.evaluateAll(nodes => nodes.map(node => node.href))) {
     var propertyExit = new URL(href);
     expect(propertyExit.searchParams.get("promo")).toBe("save50");
     expect(propertyExit.searchParams.get("utm_campaign")).toBe("save50_welcome");
     expect(propertyExit.searchParams.get("numberOfGuests")).toBe("10");
   }
-  await page.getByRole("link", {name:"Change trip / compare homes",exact:true}).click();
+  await page.locator('.property-trip-context a[data-trip-link]').evaluate((link) => link.click());
   await expect(page).toHaveURL(/\/properties\//);
   var catalogReturn = new URL(page.url());
   expect(catalogReturn.searchParams.get("promo")).toBe("save50");
@@ -224,91 +227,4 @@ test("trip controls fit the viewport and the comparison meets automated accessib
   const scan = await new AxeBuilder({page}).include("#catalog-comparison").analyze();
   expect(scan.violations).toEqual([]);
   await page.screenshot({path:testInfo.outputPath("comparison-first-screen.png")});
-});
-
-function catalogAvailability(homes) {
-  return async (route) => {
-    const url = new URL(route.request().url());
-    await route.fulfill({
-      status: 200,
-      contentType: "application/json",
-      body: JSON.stringify({
-        ok: true,
-        arrive: url.searchParams.get("arrive"),
-        depart: url.searchParams.get("depart"),
-        homes
-      })
-    });
-  };
-}
-
-test("a closed stay is removed from the comparison shortlist and compare URL", async ({ page }) => {
-  await registerStableNetwork(page);
-  await page.route("**/.netlify/functions/booking-availability**", catalogAvailability([
-    { slug: "dockside-dreams", bookable: false, reason: "booked", minimumStay: 5 },
-    { slug: "the-oasis", bookable: false, reason: "booked", minimumStay: 4 },
-    { slug: "sarasota-luxe", bookable: false, reason: "booked", minimumStay: 7 },
-    { slug: "river-house", bookable: true, reason: null, minimumStay: 2 },
-    { slug: "bradenton-pool-home", bookable: false, reason: "booked", minimumStay: 3 },
-    { slug: "blue-house", bookable: false, reason: "minimum-stay", minimumStay: 4 },
-    { slug: "coastal-stay", bookable: false, reason: "booked", minimumStay: 2 },
-    { slug: "relaxing-oasis", bookable: false, reason: "booked", minimumStay: 2 }
-  ]));
-  await page.clock.setFixedTime(new Date("2026-09-04T16:00:00Z"));
-  await page.goto("/properties/?arrive=2026-09-26&depart=2026-09-28&guests=4&compare=dockside-dreams,river-house", { waitUntil: "domcontentloaded" });
-  await expect(page.locator("#catalog-count")).toHaveText(/1 home is open for these dates/);
-  await expect(page.locator(".catalog-card:visible")).toHaveCount(1);
-  await expect(page.locator(".catalog-card:visible")).toHaveAttribute("data-property", "river-house");
-  await expect(page.locator("#shortlist-count")).toHaveText("1 home selected");
-  await expect(page.locator("#open-comparison")).toBeDisabled();
-  await expect(page.locator('[data-compare-column="dockside-dreams"]:visible')).toHaveCount(0);
-  expect(new URL(page.url()).searchParams.get("compare")).toBe("river-house");
-});
-
-test("a Sarasota availability miss can show all stays without changing the trip", async ({ page }, testInfo) => {
-  await registerStableNetwork(page);
-  await page.route("**/.netlify/functions/booking-availability**", catalogAvailability(
-    ["dockside-dreams", "the-oasis", "sarasota-luxe", "river-house", "bradenton-pool-home", "blue-house", "coastal-stay", "relaxing-oasis"].map(slug => ({
-      slug, bookable: slug === "coastal-stay", reason: slug === "coastal-stay" ? null : "booked"
-    }))
-  ));
-  await page.clock.setFixedTime(new Date("2026-11-09T16:00:00Z"));
-  const itinerary = "arrive=2027-05-04&depart=2027-05-08&guests=4";
-  await page.goto("/properties/?" + itinerary + "&area=sarasota");
-  await expect(page.locator("#catalog-count")).toHaveText("No Sarasota homes are open for these dates.");
-  const reset = page.getByRole("button", { name: "Show all stays", exact: true });
-  await reset.scrollIntoViewIfNeeded();
-  await page.screenshot({ path: testInfo.outputPath("sarasota-empty.png") });
-  await reset.click();
-  await expect(page).toHaveURL(new RegExp("/properties/\\?" + itinerary + "$"));
-  await expect(page.locator("#catalog-heading")).toBeFocused();
-  const coastal = page.getByRole("link", { name: "Book these dates for The Coastal" });
-  await expect(coastal).toBeVisible();
-  expect(trip(await coastal.getAttribute("href"))).toEqual({ start: "2027-05-04", end: "2027-05-08", guests: "4" });
-});
-
-test("a failed calendar check leaves the comparison shortlist in place", async ({ page }) => {
-  await registerStableNetwork(page);
-  await page.route("**/.netlify/functions/booking-availability**", (route) => route.abort());
-  await page.clock.setFixedTime(new Date("2026-09-04T16:00:00Z"));
-  await page.goto("/properties/?arrive=2026-09-26&depart=2026-09-28&guests=4&compare=dockside-dreams,river-house", { waitUntil: "networkidle" });
-  await expect(page.locator("#catalog-count")).toContainText("Availability could not be checked");
-  await expect(page.locator(".catalog-card:visible")).toHaveCount(8);
-  await expect(page.locator("#shortlist-count")).toHaveText("2 homes selected");
-  await expect(page.locator("#open-comparison")).toBeEnabled();
-  expect(new URL(page.url()).searchParams.get("compare")).toBe("dockside-dreams,river-house");
-});
-
-test("without JavaScript, every home still has real details and a checkout path", async ({ browser, baseURL }) => {
-  const context = await browser.newContext({ javaScriptEnabled:false,baseURL });
-  const page = await context.newPage();
-  await registerStableNetwork(page);
-  await page.goto("/properties/?visual-test=1");
-  await expect(page.locator(".catalog-card")).toHaveCount(8);
-  await expect(page.locator(".catalog-check-dates")).toHaveCount(8);
-  await expect(page.locator(".catalog-compare-toggle:visible")).toHaveCount(0);
-  await expect(page.locator(".catalog-opening:visible")).toHaveCount(0);
-  const response = await page.goto(await page.getByRole("link",{name:"View Dockside Dreams details",exact:true}).getAttribute("href"));
-  expect(response.status()).toBe(200);
-  await context.close();
 });

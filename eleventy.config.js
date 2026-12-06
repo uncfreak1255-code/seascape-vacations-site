@@ -36,15 +36,22 @@ const ENTITY_COVERAGE_OUTPUT_PATHS = new Set([
   "/guides/index.html",
 ]);
 
+const SITE = require("./src/_data/site.json");
 const ORGANIZATION_ENTITY_SCHEMA = JSON.stringify({
   "@context": "https://schema.org",
   "@type": "Organization",
-  name: "Seascape Vacations",
-  url: "https://seascape-vacations.com",
-  logo: {
-    "@type": "ImageObject",
-    url: "https://seascape-vacations.com/logo-optimized.png",
-  },
+  "@id": `${SITE.url}/#organization`,
+  name: SITE.name,
+  legalName: SITE.legalName,
+  url: SITE.url,
+  description: SITE.description,
+  disambiguatingDescription: SITE.disambiguatingDescription,
+  areaServed: ["Bradenton, FL", "Sarasota, FL"],
+  telephone: SITE.phone,
+  email: SITE.email,
+  address: SITE.address,
+  logo: `${SITE.url}/logo-optimized.png`,
+  sameAs: SITE.sameAsLinks,
 });
 
 const SEO_PAGES_PATH = "src/_data/seoPages.json";
@@ -267,6 +274,16 @@ module.exports = function(eleventyConfig) {
 
   // Simple title filter - just appends site name if not already there
   eleventyConfig.addFilter("propertySchemaAmenities", require("./scripts/regenerate-property-surfaces").renderSchemaAmenityLabels);
+  eleventyConfig.addFilter("propertyAmenityItems", require("./scripts/property-amenity-items").propertyAmenityItems);
+  eleventyConfig.addFilter("propertyAmenityGroups", require("./scripts/property-amenity-items").propertyAmenityGroups);
+  eleventyConfig.addFilter("highlightIcon", require("./scripts/property-amenity-items").highlightIcon);
+  eleventyConfig.addFilter("roomParts", require("./scripts/property-amenity-items").roomParts);
+  eleventyConfig.addFilter("noteParts", require("./scripts/property-amenity-items").noteParts);
+  eleventyConfig.addFilter("highlightPhotos", require("./scripts/property-amenity-items").highlightPhotos);
+  eleventyConfig.addFilter("highlightRows", require("./scripts/property-amenity-items").highlightRows);
+  eleventyConfig.addFilter("roomPhotos", require("./scripts/property-amenity-items").roomPhotos);
+  eleventyConfig.addFilter("sleepingRooms", require("./scripts/property-amenity-items").sleepingRooms);
+  eleventyConfig.addFilter("guestFirstName", require("./scripts/guest-name").guestFirstName);
   eleventyConfig.addFilter("numberWord", require("./scripts/enforcement/home-count-word").numberWord);
   eleventyConfig.addFilter("homeOperator", require("./scripts/enforcement/home-count-word").homeOperator);
   eleventyConfig.addFilter("airbnbRating", (listingId) => require("./scripts/enforcement/airbnb-rating").airbnbRatingLabel(listingId));

@@ -84,7 +84,7 @@ test("property-gallery CSS and JS stay inside the motion budget", () => {
   assert.match(css, /transition:opacity 200ms cubic-bezier\(\.23,1,\.32,1\)/);
   assert.match(css, /\.g-gallery-frame\{position:relative;min-width:0;max-width:100%\}/);
   assert.match(css, /width:100%;min-width:0;scroll-snap-type:x mandatory/);
-  assert.match(css, /@media\(min-width:701px\)\{\.g-gallery-photo:nth-child\(n\+4\)\{display:none\}\}/);
+  assert.match(css, /@media\(min-width:701px\)\{\.g-gallery-photo:nth-child\(n\+6\)\{display:none\}\}/);
   assert.doesNotMatch(css, /gsap|swiper|splide|tiny-slider|flickity/i);
   const js = read(galleryJsPath);
   assert.match(js, /IntersectionObserver/);
@@ -101,8 +101,8 @@ test("property layout keeps photo 1 as LCP and adds the counter only", () => {
   assert.match(layout, /fetchpriority="high"/);
   assert.match(layout, /aria-label="Photo \{\{ loop\.index \}\} of \{\{ property\.photography\.photos \| length \}\}"/);
   assert.match(layout, /data-gallery-count aria-live="polite">1 \/ \{\{ property\.photography\.photos \| length \}\}/);
-  assert.match(layout, />View all \{\{ property\.photography\.photos \| length \}\} photos</);
-  assert.match(layout, /<\/section><span class="g-gallery-count"/);
+  assert.match(layout, />Show all \{\{ property\.photography\.photos \| length \}\} photos</);
+  assert.match(layout, /<\/section>\s*<span class="g-gallery-count"/);
   assert.doesNotMatch(layout, /See all \{\{ property\.name \}\} photos/);
 });
 
@@ -115,14 +115,14 @@ test("built property pages ship every photo on mobile and keep View all copy", (
   assert.equal(bluePhotos, 13);
   assert.match(river, /<link rel="stylesheet" href="\/css\/property-gallery\.css">/);
   assert.match(river, /<script defer src="\/assets\/js\/property-gallery\.js">/);
-  assert.match(river, />View all 12 photos</);
-  assert.match(blue, />View all 13 photos</);
-  assert.match(river, /<\/section><span class="g-gallery-count"[^>]*>1 \/ 12</);
+  assert.match(river, />Show all 12 photos</);
+  assert.match(blue, />Show all 13 photos</);
+  assert.match(river, /<\/section>\s*<span class="g-gallery-count"[^>]*>1 \/ 12</);
   assert.match(river, /aria-live="polite">1 \/ 12</);
   assert.match(river, /fetchpriority="high"/);
   assert.match(river, /data-transition-home="river-house"/);
   const deferred = [...river.matchAll(/<img[^>]+data-src="[^"]+"[^>]*>/g)];
-  assert.ok(deferred.length >= 8, "photos 4+ must defer src until swipe");
+  assert.ok(deferred.length >= 6, "photos 6+ must defer src until swipe / beyond the mosaic");
   deferred.forEach(([tag]) => assert.doesNotMatch(tag, /\ssrc="/));
   const firstImg = river.match(/<section class="g-gallery"[\s\S]*?<img([^>]+)>/);
   assert.ok(firstImg, "river-house gallery must render an LCP image");

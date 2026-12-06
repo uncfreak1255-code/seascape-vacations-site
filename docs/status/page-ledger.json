@@ -3,30 +3,8 @@
   "settleDays": 28,
   "pages": [
     {"route":"/reviews/","sources":["src/reviews/index.njk"],"change":"New /reviews/ page","shipped":null,"targetQuery":"Seascape Vacations reviews","brief":"docs/briefs/2026-11-21-seascape-vacations-reviews.md","kind":"new-page","baseline":"No /reviews/ URL","verdictDue":"2026-12-21","verdict":null},
-    {
-      "route": "/stays/bradenton-vacation-rentals/",
-      "sources": ["src/_data/seoPages.json"],
-      "change": "New mainland Bradenton head-term collection for bradenton vacation rentals",
-      "pr": 1002,
-      "shipped": null,
-      "targetQuery": "bradenton vacation rentals",
-      "brief": "docs/briefs/2026-11-bradenton-vacation-rentals.md",
-      "kind": "new-page",
-      "live": "2026-11-19",
-      "baseline": "None: no Search Console rows before launch (brief)",
-      "verdictDue": "2026-12-07",
-      "verdict": "replaced",
-      "verdictNote": "Replaced by #1035 on the same route; published 2026-11-22."
-    },
-    {
-      "route": "/",
-      "sources": ["src/index.njk"],
-      "change": "Clarify the private-pool vacation-home offer and Bradenton/Sarasota locations in the title and desktop/phone opening",
-      "pr": 994,
-      "shipped": "2026-11-17",
-      "targetQuery": "Bradenton Sarasota private-pool vacation homes",
-      "brief": "docs/briefs/2026-11-magister-home-opening.md"
-    },
+    {"route":"/stays/bradenton-vacation-rentals/","sources":["src/_data/seoPages.json"],"change":"New mainland Bradenton head-term collection for bradenton vacation rentals","pr":1002,"shipped":null,"targetQuery":"bradenton vacation rentals","brief":"docs/briefs/2026-11-bradenton-vacation-rentals.md","kind":"new-page","live":"2026-11-19","baseline":"None: no Search Console rows before launch (brief)","verdictDue":"2026-12-07","verdict":"replaced","verdictNote":"Replaced by #1035 on the same route; published 2026-11-22."},
+    {"route":"/","sources":["src/index.njk"],"change":"Clarify the private-pool vacation-home offer and Bradenton/Sarasota locations in the title and desktop/phone opening","pr":994,"shipped":"2026-11-17","targetQuery":"Bradenton Sarasota private-pool vacation homes","brief":"docs/briefs/2026-11-magister-home-opening.md"},
     {
       "route": "/guides/anna-maria-island-vs-siesta-key/",
       "sources": ["src/guides/anna-maria-island-vs-siesta-key.html"],
@@ -248,69 +226,12 @@
       "verdictDue": "2026-12-21",
       "verdict": null
     },
-    {
-      "route": "/stays/bradenton-vacation-rentals/",
-      "sources": ["src/_data/seoPages.json"],
-      "change": "Heated-pool, IMG, and book-direct links",
-      "pr": 1035,
-      "shipped": null,
-      "targetQuery": "bradenton vacation rentals",
-      "brief": "docs/briefs/2026-11-guest-heated-pool-img-book-direct.md",
-      "kind": "search-text",
-      "live": "2026-11-22",
-      "baseline": "No matching GSC window (see brief)",
-      "verdictDue": "2026-12-21",
-      "verdict": null
-    },
-    {
-      "route": "/property-management/condo-rental-management-florida/",
-      "sources": [
-        "src/_data/seoPages.json"
-      ],
-      "change": "Meta description and first benefit say 'HOA rule review' instead of 'HOA compliance'; HOA restrictions answer rewritten without the compliance promise or the '3-7 days' figure; track-record sentence removed; title and H1 unchanged (agent-issues #105)",
-      "pr": 1082,
-      "shipped": null,
-      "targetQuery": "condo rental management florida",
-      "brief": "docs/briefs/2026-11-owner-compliance-wording-105.md",
-      "kind": "search-text",
-      "live": null,
-      "baseline": "GSC 2026-08-23..11-23: 0 clicks, 44 impressions, position 11.3. See brief for top query and result IDs.",
-      "verdictDue": "2026-12-28",
-      "verdict": null,
-      "note": "Set live from the first production publish with #1082. If after 2026-11-30, move verdictDue to the Monday on or after live + 28 days. Follow the brief's description-only revert rule and keep compliance promises out."
-    },
-    {
-      "route": "/guides/anna-maria-island-area-guide/",
-      "sources": ["src/guides/anna-maria-island-area-guide/index.html"],
-      "change": "Replaced 'Luxury Beach Homes' title/H1 with nearby pool-home snippet; removed unsourced stats strip; added book-direct in-text link",
-      "pr": 1106,
-      "shipped": null,
-      "targetQuery": "anna maria island vacation rentals",
-      "brief": "docs/briefs/2026-11-ami-area-guide-truth.md",
-      "kind": "search-text",
-      "live": null,
-      "baseline": "Final GSC web data for the canonical page across all queries. 7 days (2026-11-15 to 2026-11-21): 0 clicks, 400 impressions, 0% CTR, position 11.4. 28 days (2026-10-25 to 2026-11-21): 1 click, 1,831 impressions, 0.05% CTR, position 9.7. The exact target query had no reportable row for the 28-day window. See brief for the query and readback method.",
-      "verdictDue": "2026-12-28",
-      "verdict": null,
-      "note": "Set shipped and live from the first production publish containing #1106. The verdictDue date is provisional. Use the Monday check once 28 complete post-recrawl GSC days are finalized. Compare the first 7 and 28 complete, finalized days after publication and confirmed recrawl to the matching page-level CTR and position baselines in the brief. The 7-day read is an early check. Investigate a 28-day page position worse than 14.7 and revise with truthful wording if harm is confirmed. Zero CTR alone does not trigger a change. Preserve the property facts and keep the stats strip removed."
-    },
+    {"route":"/stays/bradenton-vacation-rentals/","sources":["src/_data/seoPages.json"],"change":"Heated-pool, IMG, and book-direct links","pr":1035,"shipped":null,"targetQuery":"bradenton vacation rentals","brief":"docs/briefs/2026-11-guest-heated-pool-img-book-direct.md","kind":"search-text","live":"2026-11-22","baseline":"No matching GSC window (see brief)","verdictDue":"2026-12-21","verdict":null},
+    {"route":"/property-management/condo-rental-management-florida/","sources":["src/_data/seoPages.json"],"change":"Meta description and first benefit say 'HOA rule review' instead of 'HOA compliance'; HOA restrictions answer rewritten without the compliance promise or the '3-7 days' figure; track-record sentence removed; title and H1 unchanged (agent-issues #105)","pr":1082,"shipped":null,"targetQuery":"condo rental management florida","brief":"docs/briefs/2026-11-owner-compliance-wording-105.md","kind":"search-text","live":null,"baseline":"GSC 2026-08-23..11-23: 0 clicks, 44 impressions, position 11.3. See brief for top query and result IDs.","verdictDue":"2026-12-28","verdict":null,"note":"Set live from the first production publish with #1082. If after 2026-11-30, move verdictDue to the Monday on or after live + 28 days. Follow the brief's description-only revert rule and keep compliance promises out."},
+    {"route":"/guides/anna-maria-island-area-guide/","sources":["src/guides/anna-maria-island-area-guide/index.html"],"change":"Replaced 'Luxury Beach Homes' title/H1 with nearby pool-home snippet; removed unsourced stats strip; added book-direct in-text link","pr":1106,"shipped":null,"targetQuery":"anna maria island vacation rentals","brief":"docs/briefs/2026-11-ami-area-guide-truth.md","kind":"search-text","live":null,"baseline":"Final GSC web data for the canonical page across all queries. 7 days (2026-11-15 to 2026-11-21): 0 clicks, 400 impressions, 0% CTR, position 11.4. 28 days (2026-10-25 to 2026-11-21): 1 click, 1,831 impressions, 0.05% CTR, position 9.7. The exact target query had no reportable row for the 28-day window. See brief for the query and readback method.","verdictDue":"2026-12-28","verdict":null,"note":"Set shipped and live from the first production publish containing #1106. The verdictDue date is provisional. Use the Monday check once 28 complete post-recrawl GSC days are finalized. Compare the first 7 and 28 complete, finalized days after publication and confirmed recrawl to the matching page-level CTR and position baselines in the brief. The 7-day read is an early check. Investigate a 28-day page position worse than 14.7 and revise with truthful wording if harm is confirmed. Zero CTR alone does not trigger a change. Preserve the property facts and keep the stats strip removed."},
     {"route":"/guides/things-to-do-bradenton-fl/","sources":["src/guides/things-to-do-bradenton-fl.html"],"change":"H1 linebreak","pr":null,"shipped":null,"targetQuery":"things to do in Bradenton","brief":"docs/briefs/2026-11-gsc-content-gap-hygiene.md"},
     {"route":"/guides/pet-friendly-anna-maria-island/","sources":["src/guides/pet-friendly-anna-maria-island.html"],"change":"Dog-friendly H2","pr":null,"shipped":null,"targetQuery":"is Anna Maria Island dog friendly","brief":"docs/briefs/2026-11-gsc-content-gap-hygiene.md"},
-    {
-      "route": "/property-management/vacation-rental-management-bradenton/",
-      "sources": ["src/_data/seoPages.json"],
-      "change": "Named Bradenton homes, quote-basis, compare-managers, Airbnb, areas, and FAQ; title and H1 unchanged",
-      "pr": 1095,
-      "shipped": null,
-      "targetQuery": "vacation rental management bradenton",
-      "brief": "docs/briefs/2026-11-bradenton-owner-page-refresh.md",
-      "kind": "search-text",
-      "live": null,
-      "baseline": "GSC Oct 27–Nov 23: 2 impressions, 0 clicks, position 8.0; last crawl 2026-09-24 (brief)",
-      "verdictDue": "2026-12-28",
-      "verdict": null,
-      "note": "shipped null: shared seoPages.json. Revert intro and FAQ only if impressions drop 30%+ while the site does not; keep named-home and mainland-vs-island truth."
-    },
+    {"route":"/property-management/vacation-rental-management-bradenton/","sources":["src/_data/seoPages.json"],"change":"Named Bradenton homes, quote-basis, compare-managers, Airbnb, areas, and FAQ; title and H1 unchanged","pr":1095,"shipped":null,"targetQuery":"vacation rental management bradenton","brief":"docs/briefs/2026-11-bradenton-owner-page-refresh.md","kind":"search-text","live":null,"baseline":"GSC Oct 27–Nov 23: 2 impressions, 0 clicks, position 8.0; last crawl 2026-09-24 (brief)","verdictDue":"2026-12-28","verdict":null,"note":"shipped null: shared seoPages.json. Revert intro and FAQ only if impressions drop 30%+ while the site does not; keep named-home and mainland-vs-island truth."},
     {
       "route": "/guides/rainy-day-activities-bradenton-sarasota/",
       "sources": [
@@ -318,16 +239,17 @@
       ],
       "change": "Added Sarasota Luxe beside The Coastal in the Where to stay box on a white v4 canvas",
       "pr": 1119,
-      "shipped": null,
+      "shipped": "2026-12-01",
       "targetQuery": "rainy day activities sarasota bradenton",
       "brief": "docs/briefs/2026-11-rainy-day-c.md",
       "kind": "content",
-      "live": null,
+      "live": "2026-12-01",
       "baseline": "28-day GSC: 80 clicks, about position 8; 17 clicks week of Nov 23-29 (SEO & AEO Desk weekly check, 2026-11-30)",
       "verdictDue": "2026-12-28",
       "finalVerdictDue": "2027-02-22",
       "verdict": null
-    }
+    },
+    {"route":"/properties/","sources":["src/properties/index.njk"],"change":"Distinct catalog title; duplicate of near-AMI stay","shipped":null,"targetQuery":"Bradenton Sarasota vacation rentals","kind":"search-text","baseline":"Duplicate title vs near-AMI stay; crawl 2026-12-03","verdictDue":"2026-12-28","verdict":null}
   ],
   "liveChecksFile": "docs/status/page-ledger-live-checks.json"
 }

@@ -1,8 +1,4 @@
 {%- from "partials/ui-icon.njk" import uiIcon -%}
-{%- macro reviewsInitials(name) -%}
-{%- set parts = name.split(" ") -%}
-{{- (parts | first)[0] -}}{%- if parts.length > 1 -%}{{- (parts | last)[0] -}}{%- endif -%}
-{%- endmacro -%}
 {%- macro reviewsStars(rating) -%}
 <span class="g-reviews-stars" aria-label="{{ rating }} out of 5 stars">
   {%- for i in range(0, 5) -%}
@@ -23,9 +19,9 @@
   {% endif %}
   <div class="g-reviews-card-body">
     <header class="g-reviews-person">
-      <span class="g-reviews-avatar" aria-hidden="true">{{ reviewsInitials(review.author) }}</span>
+      <span class="g-reviews-avatar" aria-hidden="true">{{ review.author | guestFirstName | first }}</span>
       <div class="g-reviews-person-copy">
-        <p class="g-reviews-name">{{ review.author }}</p>
+        <p class="g-reviews-name">{{ review.author | guestFirstName }}</p>
         <p class="g-reviews-date">{{ review.date | monthYear }}</p>
       </div>
     </header>

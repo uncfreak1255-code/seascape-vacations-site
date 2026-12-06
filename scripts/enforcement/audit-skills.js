@@ -121,30 +121,47 @@ function tally(unitSkills, known) {
   return counts;
 }
 
+function queryCodexSkillCommands(dbPath, sinceMs) {
+  const sql =
+    "select thread_id as thread, json_extract(item_json,'$.command') as command from thread_items " +
+    `where item_type='commandExecution' and created_at_ms >= ${Math.floor(sinceMs)} ` +
+    "and item_json like '%SKILL.md%';";
+
+  try {
+    const rows = execFileSync("sqlite3", ["-readonly", "-json", dbPath, sql], {
+      encoding: "utf8",
+      maxBuffer: 256 * 1024 * 1024,
+      stdio: ["ignore", "pipe", "ignore"],
+    });
+    // JSON output keeps multiline commands intact; sqlite3 prints nothing for zero rows.
+    return rows.trim() ? JSON.parse(rows) : [];
+  } catch {
+    // Cloud images may lack the sqlite3 CLI; Python's stdlib can still read the DB.
+    try {
+      const py =
+        "import json,sqlite3,sys;" +
+        "con=sqlite3.connect(f'file:{sys.argv[1]}?mode=ro',uri=True);" +
+        "since=int(sys.argv[2]);" +
+        "q=\"select thread_id, json_extract(item_json, '$.command') from thread_items " +
+        "where item_type='commandExecution' and created_at_ms >= ? and item_json like '%SKILL.md%'\";" +
+        "rows=con.execute(q,(since,)).fetchall();" +
+        "print(json.dumps([{'thread':t,'command':c} for t,c in rows]))";
+      const rows = execFileSync("python3", ["-c", py, dbPath, String(Math.floor(sinceMs))], {
+        encoding: "utf8",
+        maxBuffer: 256 * 1024 * 1024,
+        stdio: ["ignore", "pipe", "ignore"],
+      });
+      return JSON.parse(rows || "[]");
+    } catch {
+      return null;
+    }
+  }
+}
+
 function codexUsage(dbPath, sinceMs, known) {
   if (!fs.existsSync(dbPath)) return null;
-  let rows;
-  try {
-    rows = execFileSync(
-      "sqlite3",
-      [
-        "-readonly",
-        "-json",
-        dbPath,
-        "select thread_id as thread, json_extract(item_json,'$.command') as command from thread_items " +
-          `where item_type='commandExecution' and created_at_ms >= ${Math.floor(sinceMs)} ` +
-          "and item_json like '%SKILL.md%';"
-      ],
-      { encoding: "utf8", maxBuffer: 256 * 1024 * 1024, stdio: ["ignore", "pipe", "ignore"] }
-    );
-  } catch {
-    return null;
-  }
-  // JSON output keeps multiline commands intact; sqlite3 prints nothing for zero rows.
-  let records;
-  try {
-    records = rows.trim() ? JSON.parse(rows) : [];
-  } catch {
+  const records = queryCodexSkillCommands(dbPath, sinceMs);
+  if (records === null) {
     return null;
   }
   const threads = new Map();

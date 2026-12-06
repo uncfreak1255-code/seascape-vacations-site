@@ -41,16 +41,8 @@
     "description": {{ pageDescription | json | safe }},
     "datePublished": {{ guidePublished | json | safe }},
     "dateModified": {{ guideModified | json | safe }},
-    "author": {
-      "@type": "Organization",
-      "name": "Seascape Vacations",
-      "url": "{{ site.url }}"
-    },
-    "publisher": {
-      "@type": "Organization",
-      "name": "Seascape Vacations",
-      "url": "{{ site.url }}"
-    },
+    "author": {"@id": "{{ site.url }}/#organization"},
+    "publisher": {"@id": "{{ site.url }}/#organization"},
     "image": "{{ site.url }}{{ guideHeroImage }}",
     "mainEntityOfPage": "{{ site.url }}{{ page.url }}"
   }

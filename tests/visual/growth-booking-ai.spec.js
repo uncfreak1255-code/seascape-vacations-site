@@ -83,7 +83,12 @@ test("city comparison reaches each real home's dates and retains the trip throug
     await action.click();
     await expect(page).toHaveURL(new RegExp(`/properties/${home.slug}/\\?.*#booking$`));
     await expect(page.locator("main h1")).toContainText(home.name);
-    await expect(page.locator("#booking")).toBeVisible();
+    // Phone hides the mid-page booking card; the sticky bar is the visible booking surface there.
+    if (page.viewportSize().width <= 700) {
+      await expect(page.locator(".g-mobile-booking")).toBeVisible();
+    } else {
+      await expect(page.locator("#booking")).toBeVisible();
+    }
     const propertyUrl = new URL(page.url());
     const guideClick = propertyUrl.searchParams.get("sv_guide_click_id");
     expect(guideClick).toMatch(/^svg_/);

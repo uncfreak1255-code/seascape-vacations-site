@@ -23,8 +23,15 @@ const {
   OWNER_CONTENT_PATTERNS,
   PUBLIC_CONTENT_PATTERNS
 } = require("./content-voice-paths");
+const {
+  extractComponentGeneratedReaderCopy,
+  extractReaderSurfaceText,
+  extractScriptGeneratedReaderCopy,
+  normalizeVisibleText
+} = require("./content-voice-reader-surface");
 const { applyStayFacts } = require("../../src/_data/stayFacts");
 const fallbackProperties = require("../../src/_data/properties-fallback.json");
+const { READER_PHRASE_PATTERNS, SECTION_B_HARDBLOCK_PATTERNS } = require("./content-voice-reader-phrases");
 
 const projectRoot = path.resolve(__dirname, "..", "..");
 
@@ -70,16 +77,8 @@ const BANNED_GENERIC_PATTERNS = [
   /\bnot just\b[^.!?]{1,120}\bbut(?: also)?\b/i,
   /\b(?:the )?(?:answer|question) isn'?t\b[^.!?]{1,120}\bit'?s\b/i,
   /\b(?:[\w'-]+\s+){0,8}is not the problem\.\s+(?:[\w'-]+\s+){1,10}is\b/i,
-  /\bit feels like\b[^.!?]{1,120}\.\s*it (?:is|'?s) actually\b/i
-];
-
-const SECTION_B_HARDBLOCK_PATTERNS = [
-  /\bbest of both worlds\b/i,
-  /\bthe term ["“][^"”]+["”] captures\b/i,
-  /\bnothing says\b/i,
-  /\bpicture (?:this|yourself)\b/i,
-  /\bthe result\?\b/i,
-  /\bthere(?:'|’)s nothing (?:better|quite like)\b/i
+  /\bit feels like\b[^.!?]{1,120}\.\s*it (?:is|'?s) actually\b/i,
+  ...READER_PHRASE_PATTERNS
 ];
 
 const OWNER_JARGON_PATTERNS = [
@@ -185,69 +184,6 @@ function normalizeSourceCopyText(source) {
     .replace(/\{#[\s\S]*?#\}/g, " ")
     .replace(/\s+/g, " ")
     .trim();
-}
-
-function normalizeVisibleText(source) {
-  return source
-    .replace(/<style[\s\S]*?<\/style>/gi, " ")
-    .replace(/<script[\s\S]*?<\/script>/gi, " ")
-    .replace(/\{#[\s\S]*?#\}/g, " ")
-    .replace(/\{%[\s\S]*?%\}/g, " ")
-    .replace(/\{\{[\s\S]*?\}\}/g, " ")
-    .replace(/<[^>]+>/g, " ")
-    .replace(/&nbsp;/g, " ")
-    .replace(/\s+/g, " ")
-    .trim();
-}
-
-function decodeJavaScriptString(value) {
-  return value
-    .replace(/\\n/g, " ")
-    .replace(/\\(["'`\\])/g, "$1")
-    .replace(/\s+/g, " ")
-    .trim();
-}
-
-function extractJavaScriptStrings(source) {
-  const patterns = [
-    /"((?:\\.|[^"\\])*)"/g,
-    /'((?:\\.|[^'\\])*)'/g,
-    /`((?:\\.|[^`\\])*)`/g
-  ];
-
-  return patterns
-    .flatMap((pattern) =>
-      Array.from(source.matchAll(pattern), (match) => decodeJavaScriptString(match[1]))
-    )
-    .filter(Boolean);
-}
-
-function extractScriptGeneratedReaderCopy(source) {
-  const scriptBodies = Array.from(
-    source.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi),
-    (match) => match[1]
-  );
-
-  return scriptBodies.flatMap(extractJavaScriptStrings).join(" ");
-}
-
-function extractComponentGeneratedReaderCopy(source) {
-  const componentExpressions = Array.from(
-    source.matchAll(/\{\{([\s\S]*?)\}\}/g),
-    (match) => match[1]
-  );
-
-  return componentExpressions.flatMap(extractJavaScriptStrings).join(" ");
-}
-
-function extractReaderSurfaceText(source) {
-  return [
-    normalizeVisibleText(source),
-    extractScriptGeneratedReaderCopy(source),
-    extractComponentGeneratedReaderCopy(source)
-  ]
-    .filter(Boolean)
-    .join(" ");
 }
 
 function lintReaderLanguage(relativePath, text, scopeLabel) {

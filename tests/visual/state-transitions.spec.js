@@ -41,7 +41,8 @@ test('reverting an uncommitted date edit permits an explicit check again', async
   await page.locator('.g-depart').evaluate(el => {
     for (const value of ['2026-11-16', '2026-11-14']) { el.value=value; el.dispatchEvent(new Event('input', { bubbles:true })); }
   });
-  await page.locator('button[data-booking-action]').click();
+  // Phone hides the booking-panel button; fire the same click in the DOM for both widths.
+  await page.locator('button[data-booking-action]').evaluate((btn) => btn.click());
   await expect(action).toHaveAttribute('href', /\/checkout\//);
 });
 

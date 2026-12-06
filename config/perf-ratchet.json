@@ -1,36 +1,36 @@
 {
   "routes": {
     "/": {
-      "script": 94045,
-      "stylesheet": 106716
+      "script": 94499,
+      "stylesheet": 105767
     },
     "/properties/": {
-      "script": 107991,
-      "stylesheet": 90108
+      "script": 108334,
+      "stylesheet": 88615
     },
     "/property-management/": {
-      "script": 95149,
-      "stylesheet": 68879
+      "script": 95492,
+      "stylesheet": 67202
     },
     "/property-management/vacation-rental-licensing-florida/": {
-      "script": 65299,
-      "stylesheet": 81005
+      "script": 65325,
+      "stylesheet": 79141
     },
     "/property-management/vacation-rental-management-fees-florida/": {
-      "script": 65299,
-      "stylesheet": 81005
+      "script": 65325,
+      "stylesheet": 79141
     },
     "/property-management/vrbo-management-services-florida/": {
-      "script": 65299,
-      "stylesheet": 81005
+      "script": 65325,
+      "stylesheet": 79141
     },
     "/stays/anna-maria-island-beachfront-rentals/": {
-      "script": 58622,
-      "stylesheet": 57849
+      "script": 58648,
+      "stylesheet": 56844
     },
     "/stays/anna-maria-island-vacation-rentals/": {
-      "script": 58622,
-      "stylesheet": 57849
+      "script": 58648,
+      "stylesheet": 56844
     }
   },
   "raises": [
@@ -2062,105 +2062,73 @@
       "route": "/",
       "metric": "script",
       "from": 93620,
-      "to": 94045,
-      "reason": "Measured CSS metric fallback stacks and reserved control, image and streamed-bar geometry eliminate reproduced slow-load shifts; native Lighthouse assertions still pass. Signup uses one small native view module.",
-      "date": "2026-12-02"
+      "to": 94499,
+      "reason": "Phone home page Airbnb app look (PR #1148, Sawyer 2026-12-02): home-deck.js names the tapped card photo for the card-to-page transition, home-deck.css adds phone card press and three transition names, guest-menu.js adds card press (+18 bytes elsewhere)",
+      "date": "2026-12-03"
     },
     {
       "route": "/",
       "metric": "stylesheet",
       "from": 104968,
-      "to": 106716,
-      "reason": "Measured CSS metric fallback stacks and reserved control, image and streamed-bar geometry eliminate reproduced slow-load shifts; native Lighthouse assertions still pass. Signup uses one small native view module.",
-      "date": "2026-12-02"
+      "to": 105767,
+      "reason": "Phone home page Airbnb app look (PR #1148, Sawyer 2026-12-02): home-deck.js names the tapped card photo for the card-to-page transition, home-deck.css adds phone card press and three transition names, guest-menu.js adds card press (+18 bytes elsewhere)",
+      "date": "2026-12-03"
     },
     {
       "route": "/properties/",
-      "metric": "stylesheet",
-      "from": 88693,
-      "to": 90108,
-      "reason": "Measured CSS metric fallback stacks and reserved control, image and streamed-bar geometry eliminate reproduced slow-load shifts; native Lighthouse assertions still pass. Signup uses one small native view module.",
-      "date": "2026-12-02"
+      "metric": "script",
+      "from": 108332,
+      "to": 108334,
+      "reason": "Phone home page Airbnb app look (PR #1148, Sawyer 2026-12-02): home-deck.js names the tapped card photo for the card-to-page transition, home-deck.css adds phone card press and three transition names, guest-menu.js adds card press (+18 bytes elsewhere)",
+      "date": "2026-12-03"
     },
     {
       "route": "/property-management/",
-      "metric": "stylesheet",
-      "from": 67320,
-      "to": 68521,
-      "reason": "Measured CSS metric fallback stacks and reserved control, image and streamed-bar geometry eliminate reproduced slow-load shifts; native Lighthouse assertions still pass. Signup uses one small native view module.",
-      "date": "2026-12-02"
+      "metric": "script",
+      "from": 95475,
+      "to": 95492,
+      "reason": "Phone home page Airbnb app look (PR #1148, Sawyer 2026-12-02): home-deck.js names the tapped card photo for the card-to-page transition, home-deck.css adds phone card press and three transition names, guest-menu.js adds card press (+18 bytes elsewhere)",
+      "date": "2026-12-03"
     },
     {
       "route": "/property-management/vacation-rental-management-fees-florida/",
-      "metric": "stylesheet",
-      "from": 79267,
-      "to": 80647,
-      "reason": "Measured CSS metric fallback stacks and reserved control, image and streamed-bar geometry eliminate reproduced slow-load shifts; native Lighthouse assertions still pass. Signup uses one small native view module.",
-      "date": "2026-12-02"
+      "metric": "script",
+      "from": 65307,
+      "to": 65325,
+      "reason": "Phone home page Airbnb app look (PR #1148, Sawyer 2026-12-02): home-deck.js names the tapped card photo for the card-to-page transition, home-deck.css adds phone card press and three transition names, guest-menu.js adds card press (+18 bytes elsewhere)",
+      "date": "2026-12-03"
     },
     {
       "route": "/property-management/vacation-rental-licensing-florida/",
-      "metric": "stylesheet",
-      "from": 79267,
-      "to": 80647,
-      "reason": "Measured CSS metric fallback stacks and reserved control, image and streamed-bar geometry eliminate reproduced slow-load shifts; native Lighthouse assertions still pass. Signup uses one small native view module.",
-      "date": "2026-12-02"
+      "metric": "script",
+      "from": 65307,
+      "to": 65325,
+      "reason": "Phone home page Airbnb app look (PR #1148, Sawyer 2026-12-02): home-deck.js names the tapped card photo for the card-to-page transition, home-deck.css adds phone card press and three transition names, guest-menu.js adds card press (+18 bytes elsewhere)",
+      "date": "2026-12-03"
     },
     {
       "route": "/property-management/vrbo-management-services-florida/",
-      "metric": "stylesheet",
-      "from": 79267,
-      "to": 80647,
-      "reason": "Measured CSS metric fallback stacks and reserved control, image and streamed-bar geometry eliminate reproduced slow-load shifts; native Lighthouse assertions still pass. Signup uses one small native view module.",
-      "date": "2026-12-02"
+      "metric": "script",
+      "from": 65307,
+      "to": 65325,
+      "reason": "Phone home page Airbnb app look (PR #1148, Sawyer 2026-12-02): home-deck.js names the tapped card photo for the card-to-page transition, home-deck.css adds phone card press and three transition names, guest-menu.js adds card press (+18 bytes elsewhere)",
+      "date": "2026-12-03"
     },
     {
       "route": "/stays/anna-maria-island-vacation-rentals/",
-      "metric": "stylesheet",
-      "from": 56849,
-      "to": 57849,
-      "reason": "Measured CSS metric fallback stacks and reserved control, image and streamed-bar geometry eliminate reproduced slow-load shifts; native Lighthouse assertions still pass. Signup uses one small native view module.",
-      "date": "2026-12-02"
+      "metric": "script",
+      "from": 58629,
+      "to": 58648,
+      "reason": "Phone home page Airbnb app look (PR #1148, Sawyer 2026-12-02): home-deck.js names the tapped card photo for the card-to-page transition, home-deck.css adds phone card press and three transition names, guest-menu.js adds card press (+18 bytes elsewhere)",
+      "date": "2026-12-03"
     },
     {
       "route": "/stays/anna-maria-island-beachfront-rentals/",
-      "metric": "stylesheet",
-      "from": 56849,
-      "to": 57849,
-      "reason": "Measured CSS metric fallback stacks and reserved control, image and streamed-bar geometry eliminate reproduced slow-load shifts; native Lighthouse assertions still pass. Signup uses one small native view module.",
-      "date": "2026-12-02"
-    },
-    {
-      "route": "/property-management/",
-      "metric": "stylesheet",
-      "from": 68521,
-      "to": 68879,
-      "reason": "Reserve owner hero search and caption tracks during streamed HTML and infer a later form state only from a confirmed active panel. This follows a reproduced Lighthouse shift and passing streamed before/after regressions; Lighthouse assertions remain enforced.",
-      "date": "2026-12-02"
-    },
-    {
-      "route": "/property-management/vacation-rental-management-fees-florida/",
-      "metric": "stylesheet",
-      "from": 80647,
-      "to": 81005,
-      "reason": "Reserve owner hero search and caption tracks during streamed HTML and infer a later form state only from a confirmed active panel. This follows a reproduced Lighthouse shift and passing streamed before/after regressions; Lighthouse assertions remain enforced.",
-      "date": "2026-12-02"
-    },
-    {
-      "route": "/property-management/vacation-rental-licensing-florida/",
-      "metric": "stylesheet",
-      "from": 80647,
-      "to": 81005,
-      "reason": "Reserve owner hero search and caption tracks during streamed HTML and infer a later form state only from a confirmed active panel. This follows a reproduced Lighthouse shift and passing streamed before/after regressions; Lighthouse assertions remain enforced.",
-      "date": "2026-12-02"
-    },
-    {
-      "route": "/property-management/vrbo-management-services-florida/",
-      "metric": "stylesheet",
-      "from": 80647,
-      "to": 81005,
-      "reason": "Reserve owner hero search and caption tracks during streamed HTML and infer a later form state only from a confirmed active panel. This follows a reproduced Lighthouse shift and passing streamed before/after regressions; Lighthouse assertions remain enforced.",
-      "date": "2026-12-02"
+      "metric": "script",
+      "from": 58629,
+      "to": 58648,
+      "reason": "Phone home page Airbnb app look (PR #1148, Sawyer 2026-12-02): home-deck.js names the tapped card photo for the card-to-page transition, home-deck.css adds phone card press and three transition names, guest-menu.js adds card press (+18 bytes elsewhere)",
+      "date": "2026-12-03"
     }
   ]
 }

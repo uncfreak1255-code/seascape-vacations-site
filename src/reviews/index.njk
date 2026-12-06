@@ -181,30 +181,6 @@ pageStylesheet: "/css/reviews.css?v=guest-voices-copy"
       "about": { "@id": "https://seascape-vacations.com/#organization" }
     },
     {
-      "@type": ["LocalBusiness", "Organization"],
-      "@id": "https://seascape-vacations.com/#organization",
-      "name": "Seascape Vacations",
-      "legalName": "B&T Rental Group LLC",
-      "url": "https://seascape-vacations.com",
-      "description": {{ site.description | dump | safe }},
-      "disambiguatingDescription": {{ site.disambiguatingDescription | dump | safe }},
-      "telephone": "+1-941-704-8545",
-      "email": "info@seascape-vacations.com",
-      "areaServed": ["Bradenton, FL", "Sarasota, FL", "Anna Maria Island, FL", "Siesta Key, FL", "Longboat Key, FL"],
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Bradenton",
-        "addressRegion": "FL",
-        "postalCode": "34209",
-        "addressCountry": "US"
-      },
-      "sameAs": [
-        {% for profile in site.sameAsLinks %}
-        {{ profile | dump | safe }}{% if not loop.last %},{% endif %}
-        {% endfor %}
-      ]
-    },
-    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://seascape-vacations.com/" },
@@ -238,7 +214,7 @@ pageStylesheet: "/css/reviews.css?v=guest-voices-copy"
     }{% for home in properties %}{% if home.guestFacts and home.guestFacts.reviews %}{% for review in home.guestFacts.reviews %}
     ,{
       "@type": "Review",
-      "author": { "@type": "Person", "name": {{ review.author | dump | safe }} },
+      "author": { "@type": "Person", "name": {{ review.author | guestFirstName | dump | safe }} },
       "datePublished": {{ review.date | dump | safe }},
       "reviewBody": {{ review.text | dump | safe }},
       "reviewRating": {

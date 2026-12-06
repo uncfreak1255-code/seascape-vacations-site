@@ -16,5 +16,9 @@ test('committed web fonts cannot swap late; fallback expansion is repeatable', (
   const once = rewriteFontFamilies(css);
   assert.ok(once.includes('font-display:optional'));
   assert.equal(rewriteFontFamilies(once), once);
+  const current = css.replaceAll('Inter', '"Plus Jakarta Sans"');
+  const currentResult = rewriteFontFamilies(current);
+  assert.ok(currentResult.includes('font-display:swap'));
+  assert.ok(currentResult.includes("'Plus Jakarta Sans Metric Fallback'"));
   assert.ok(once.includes('@font-face{font-family:Inter;'), 'A font-face family descriptor is not a font stack.');
 });

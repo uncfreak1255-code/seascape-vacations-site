@@ -353,6 +353,8 @@ test("design lane creates and reuses a native git worktree without the retired b
     git("init", "-b", "main");
     git("config", "user.email", "test@example.invalid");
     git("config", "user.name", "Design Lane Test");
+    // Fixtures must not inherit a host commit.gpgsign / ssh signing setup.
+    git("config", "commit.gpgsign", "false");
     fs.writeFileSync(path.join(repo, "README.md"), "fixture\n", "utf8");
     git("add", "README.md");
     git("commit", "-m", "fixture");
@@ -399,6 +401,8 @@ test("design lane refuses an unregistered worktree path collision", () => {
     git("init", "-b", "main");
     git("config", "user.email", "test@example.invalid");
     git("config", "user.name", "Design Lane Test");
+    // Fixtures must not inherit a host commit.gpgsign / ssh signing setup.
+    git("config", "commit.gpgsign", "false");
     fs.writeFileSync(path.join(repo, "README.md"), "fixture\n", "utf8");
     git("add", "README.md");
     git("commit", "-m", "fixture");
@@ -436,6 +440,8 @@ test("design lane refuses a matching branch checked out outside the expected lan
     git("init", "-b", "main");
     git("config", "user.email", "test@example.invalid");
     git("config", "user.name", "Design Lane Test");
+    // Fixtures must not inherit a host commit.gpgsign / ssh signing setup.
+    git("config", "commit.gpgsign", "false");
     fs.writeFileSync(path.join(repo, "README.md"), "fixture\n", "utf8");
     git("add", "README.md");
     git("commit", "-m", "fixture");
@@ -470,6 +476,8 @@ test("design lane refuses stale worktree records instead of returning a missing 
     git("init", "-b", "main");
     git("config", "user.email", "test@example.invalid");
     git("config", "user.name", "Design Lane Test");
+    // Fixtures must not inherit a host commit.gpgsign / ssh signing setup.
+    git("config", "commit.gpgsign", "false");
     fs.writeFileSync(path.join(repo, "README.md"), "fixture\n", "utf8");
     git("add", "README.md");
     git("commit", "-m", "fixture");

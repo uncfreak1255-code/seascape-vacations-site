@@ -299,26 +299,24 @@
         }
     </style>
 
-    <script type="application/ld+json">{
+    <script type="application/ld+json">
+{
   "@context": "https://schema.org",
   "@type": "Article",
   "headline": "Bradenton Insider Guide 2026: Local Tips & Travel Handbook",
   "description": "Complete Bradenton Florida guide with neighborhoods, beaches, restaurants, and insider tips from locals.",
-        "image": "https://seascape-vacations.com/images/bradenton-og.jpg",
+  "image": "https://seascape-vacations.com/images/bradenton-og.jpg",
   "author": {
-    "@type": "Organization",
-    "name": "Seascape Vacations",
-    "url": "https://seascape-vacations.com"
+    "@id": "https://seascape-vacations.com/#organization"
   },
   "publisher": {
-    "@type": "Organization",
-    "name": "Seascape Vacations",
-    "url": "https://seascape-vacations.com"
+    "@id": "https://seascape-vacations.com/#organization"
   },
   "datePublished": "2026-03-01",
   "dateModified": "2026-03-03",
   "mainEntityOfPage": "https://seascape-vacations.com/guides/bradenton-insider-guide/"
-}</script>
+}
+</script>
     <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
@@ -343,28 +341,7 @@
     }
   ]
 }</script>
-    <script type="application/ld+json">{
-  "@context": "https://schema.org",
-  "@type": "LocalBusiness",
-  "name": "Seascape Vacations",
-  "description": "Luxury vacation rental management in Bradenton, Sarasota, and Anna Maria Island, Florida.",
-  "url": "https://seascape-vacations.com",
-  "telephone": "+1-941-704-8545",
-  "address": {
-    "@type": "PostalAddress",
-    "addressLocality": "Bradenton",
-    "addressRegion": "FL",
-    "postalCode": "34209",
-    "addressCountry": "US"
-  },
-  "areaServed": [
-    "Bradenton",
-    "Sarasota",
-    "Anna Maria Island",
-    "Longboat Key",
-    "Siesta Key"
-  ]
-}</script>
+    {% include "partials/organization-schema.njk" %}
 <meta property="og:image" content="https://seascape-vacations.com/images/bradenton-og.jpg"><meta property="og:locale" content="en_US"><meta property="og:site_name" content="Seascape Vacations"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="The Bradenton Insider Guide: Local's Complete Handbook 2026"><meta name="twitter:description" content="Discover neighborhoods, hidden gems, dining, beaches, and practical tips for visiting Bradenton."><meta name="twitter:image" content="https://seascape-vacations.com/images/bradenton-og.jpg"><link rel="stylesheet" href="/css/guest.css?v=waterline-v3">
 </head>
 <body class="guest-shell">
@@ -686,19 +663,8 @@
                 "description": "Complete Bradenton Florida guide with neighborhoods, beaches, restaurants, and insider tips from locals. Updated March 2026.",
                 "datePublished": "2026-03-03",
                 "dateModified": "2026-03-03",
-                "author": {
-                    "@type": "Organization",
-                    "name": "Seascape Vacations",
-                    "url": "https://seascape-vacations.com"
-                },
-                "publisher": {
-                    "@type": "Organization",
-                    "name": "Seascape Vacations",
-                    "logo": {
-                        "@type": "ImageObject",
-                        "url": "https://seascape-vacations.com/logo.png"
-                    }
-                }
+                "author": {"@id": "https://seascape-vacations.com/#organization"},
+                "publisher": {"@id": "https://seascape-vacations.com/#organization"}
             },
             {
                 "@type": "BreadcrumbList",
@@ -760,21 +726,7 @@
                     }
                 ]
             },
-            {
-                "@type": "LocalBusiness",
-                "name": "Seascape Vacations",
-                "image": "https://seascape-vacations.com/logo.png",
-                "description": "Luxury vacation rental management for waterfront homes in Bradenton and Anna Maria Island, Florida.",
-                "address": {
-                    "@type": "PostalAddress",
-                    "addressLocality": "Bradenton",
-                    "addressRegion": "FL",
-                    "addressCountry": "US"
-                },
-                "telephone": "+1-941-704-8545",
-                "url": "https://seascape-vacations.com",
-            }
-        ]
+            ]
     };
     
     const script = document.createElement('script');

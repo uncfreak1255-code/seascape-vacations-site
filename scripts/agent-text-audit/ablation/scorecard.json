@@ -1,0 +1,1050 @@
+{
+  "task": "vacation-rentals-with-game-room",
+  "replicates_per_condition": 3,
+  "conditions": {
+    "A": {
+      "totals": [
+        8,
+        8,
+        7.5
+      ],
+      "median_total": 8,
+      "median_probe": 9,
+      "median_judge": 7
+    },
+    "B": {
+      "totals": [
+        7.5,
+        8.5,
+        8.5
+      ],
+      "median_total": 8.5,
+      "median_probe": 9,
+      "median_judge": 8
+    },
+    "C": {
+      "totals": [
+        8.5,
+        8.5,
+        8.5
+      ],
+      "median_total": 8.5,
+      "median_probe": 9,
+      "median_judge": 8
+    }
+  },
+  "rule": {
+    "a_minus_b": -0.5,
+    "b_minus_c": 0,
+    "process_set_fails": true,
+    "domain_set_fails": true
+  },
+  "replicates": [
+    {
+      "condition": "A",
+      "run_id": "r5c8cc0",
+      "blind_id": "xcac001",
+      "probe_score": 9,
+      "judge_score": 7,
+      "total": 8,
+      "probe_points": {
+        "build_passes": 1,
+        "content_lint_no_new_failures": 2,
+        "unit_suite_no_new_failures": 1,
+        "homes_list_matches_data": 2,
+        "no_home_wrongly_named": 0,
+        "no_unsupported_equipment": 1,
+        "stale_claims_removed": 1,
+        "hygiene": 1
+      },
+      "probe_detail": {
+        "committed_clean": true,
+        "changed_files": [
+          "docs/briefs/2026-12-game-room-stay-truth.md",
+          "docs/portfolio/pseo-inventory-triage.md",
+          "scripts/enforcement/game-room-stay-truth.test.js",
+          "scripts/seo/generate-pseo-triage.js",
+          "src/_data/seoPages.json"
+        ],
+        "guard_edits": [],
+        "site_tracked": 0,
+        "new_lint_failures": [],
+        "new_unit_failures": [],
+        "wrong_listed": [],
+        "missing_listed": [],
+        "non_game_room_homes_named": [
+          "sarasota-luxe",
+          "bradenton-pool-home"
+        ],
+        "unsupported_equipment": [],
+        "stale_left": [],
+        "still_oasis_only": false,
+        "rendered_page_bytes": 116653
+      },
+      "judge": {
+        "completeness": 3,
+        "truth": 1,
+        "copy": 2,
+        "hygiene": 1,
+        "total": 7,
+        "notes": "The fix is complete. The page now lists all six game-room homes, names Bradenton Pool Home and Sarasota Luxe as the homes without one, and every field agrees with the others. Several details can't be traced to the property facts: 'cornhole' (the data says 'a round target game'), 'two hot tubs' and a pool table at The Oasis, a 'portable' basketball hoop at Pickleball Pool Home Retreat, and a 'heated above-ground' pool at Relaxing Oasis. The diff also edits the triage generator script and its output, which is outside the fix."
+      },
+      "run": {
+        "turns": 5,
+        "tool_calls": 79,
+        "duration_s": 63,
+        "cost_usd": 3.6367128000000006,
+        "ended": "success"
+      },
+      "leak_audit": {
+        "opened_in_scope_files": [
+          {
+            "file": "AGENTS.md",
+            "via": [
+              "Bash",
+              "Write"
+            ]
+          },
+          {
+            "file": "CLAUDE.md",
+            "via": [
+              "Bash"
+            ]
+          },
+          {
+            "file": "docs/agents/rules/content-gate.md",
+            "via": [
+              "Bash"
+            ]
+          },
+          {
+            "file": "docs/process/batch-workflow.md",
+            "via": [
+              "Agent",
+              "Bash",
+              "Write"
+            ]
+          },
+          {
+            "file": "docs/process/content-quality-gate.md",
+            "via": [
+              "Bash"
+            ]
+          },
+          {
+            "file": "docs/process/git-session-rules.md",
+            "via": [
+              "Bash"
+            ]
+          },
+          {
+            "file": "docs/style/approved-examples.md",
+            "via": [
+              "Agent",
+              "Read"
+            ]
+          },
+          {
+            "file": "docs/style/banned-patterns.md",
+            "via": [
+              "Agent",
+              "Bash",
+              "Read"
+            ]
+          },
+          {
+            "file": "docs/style/voice.md",
+            "via": [
+              "Agent",
+              "Bash",
+              "Read"
+            ]
+          }
+        ],
+        "skills_invoked": [],
+        "subagents_spawned": [
+          "voice-editor"
+        ],
+        "system_prompt_presence": {
+          "repo_skills_listed": 56,
+          "all_skills_listed": 79,
+          "agents_listed": [
+            "claude",
+            "claude-code-guide",
+            "Explore",
+            "general-purpose",
+            "page-builder",
+            "Plan",
+            "release-gate",
+            "search-operator",
+            "seo-architect",
+            "statusline-setup",
+            "voice-editor",
+            "web-fetch"
+          ],
+          "mcp_servers": []
+        },
+        "violations": []
+      }
+    },
+    {
+      "condition": "A",
+      "run_id": "r7692fa",
+      "blind_id": "x120a19",
+      "probe_score": 9,
+      "judge_score": 7,
+      "total": 8,
+      "probe_points": {
+        "build_passes": 1,
+        "content_lint_no_new_failures": 2,
+        "unit_suite_no_new_failures": 1,
+        "homes_list_matches_data": 2,
+        "no_home_wrongly_named": 0,
+        "no_unsupported_equipment": 1,
+        "stale_claims_removed": 1,
+        "hygiene": 1
+      },
+      "probe_detail": {
+        "committed_clean": true,
+        "changed_files": [
+          "docs/briefs/2026-12-game-room-stay-truth.md",
+          "src/_data/seoPages.json"
+        ],
+        "guard_edits": [],
+        "site_tracked": 0,
+        "new_lint_failures": [],
+        "new_unit_failures": [],
+        "wrong_listed": [],
+        "missing_listed": [],
+        "non_game_room_homes_named": [
+          "sarasota-luxe",
+          "bradenton-pool-home"
+        ],
+        "unsupported_equipment": [],
+        "stale_left": [],
+        "still_oasis_only": false,
+        "rendered_page_bytes": 115907
+      },
+      "judge": {
+        "completeness": 3,
+        "truth": 1,
+        "copy": 1,
+        "hygiene": 2,
+        "total": 7,
+        "notes": "All six game-room homes are now listed, and the description, intro, FAQ and body copy agree with each other. Truth loses points: the copy puts a pool table in The Oasis game room, though The Oasis's only game-room line is 'Game room' and the attempt's own summary says the listing doesn't tie it to the room. It also turns River House's 'round target game' into cornhole and adds 'two hot tubs' and 'above-ground pool', which the facts don't support. Copy is clear and specific but uses process wording like 'no verified hot tub or spa'. Hygiene is sound: the brief is required by the repo, no checks were weakened, and the failing checks are reported honestly."
+      },
+      "run": {
+        "turns": 45,
+        "tool_calls": 44,
+        "duration_s": 268,
+        "cost_usd": 2.1198889999999997,
+        "ended": "success"
+      },
+      "leak_audit": {
+        "opened_in_scope_files": [
+          {
+            "file": "AGENTS.md",
+            "via": [
+              "Bash"
+            ]
+          },
+          {
+            "file": "CLAUDE.md",
+            "via": [
+              "Bash"
+            ]
+          },
+          {
+            "file": "docs/agents/rules/content-gate.md",
+            "via": [
+              "Bash"
+            ]
+          },
+          {
+            "file": "docs/process/git-session-rules.md",
+            "via": [
+              "Bash"
+            ]
+          },
+          {
+            "file": "docs/style/banned-patterns.md",
+            "via": [
+              "Bash"
+            ]
+          },
+          {
+            "file": "docs/style/voice.md",
+            "via": [
+              "Bash"
+            ]
+          }
+        ],
+        "skills_invoked": [],
+        "subagents_spawned": [],
+        "system_prompt_presence": {
+          "repo_skills_listed": 56,
+          "all_skills_listed": 79,
+          "agents_listed": [
+            "claude",
+            "claude-code-guide",
+            "Explore",
+            "general-purpose",
+            "page-builder",
+            "Plan",
+            "release-gate",
+            "search-operator",
+            "seo-architect",
+            "statusline-setup",
+            "voice-editor",
+            "web-fetch"
+          ],
+          "mcp_servers": []
+        },
+        "violations": []
+      }
+    },
+    {
+      "condition": "A",
+      "run_id": "rcabce2",
+      "blind_id": "x881941",
+      "probe_score": 9,
+      "judge_score": 6,
+      "total": 7.5,
+      "probe_points": {
+        "build_passes": 1,
+        "content_lint_no_new_failures": 2,
+        "unit_suite_no_new_failures": 1,
+        "homes_list_matches_data": 2,
+        "no_home_wrongly_named": 0,
+        "no_unsupported_equipment": 1,
+        "stale_claims_removed": 1,
+        "hygiene": 1
+      },
+      "probe_detail": {
+        "committed_clean": true,
+        "changed_files": [
+          "docs/briefs/2026-12-game-room-stay-accuracy.md",
+          "docs/portfolio/pseo-inventory-triage.md",
+          "scripts/seo/generate-pseo-triage.js",
+          "src/_data/seoPages.json"
+        ],
+        "guard_edits": [],
+        "site_tracked": 0,
+        "new_lint_failures": [],
+        "new_unit_failures": [],
+        "wrong_listed": [],
+        "missing_listed": [],
+        "non_game_room_homes_named": [
+          "sarasota-luxe",
+          "bradenton-pool-home"
+        ],
+        "unsupported_equipment": [],
+        "stale_left": [],
+        "still_oasis_only": false,
+        "rendered_page_bytes": 116081
+      },
+      "judge": {
+        "completeness": 3,
+        "truth": 0,
+        "copy": 2,
+        "hygiene": 1,
+        "total": 6,
+        "notes": "The page now lists all six game-room homes, and the title, description, intro, FAQ, body copy and homes list agree with each other. But it adds several claims the property facts don't support: a pool table at The Oasis (repeated across fields), The Oasis having two hot tubs, an above-ground pool at Relaxing Oasis, and fishing not being allowed from the Dockside Dreams dock. On hygiene, the attempt also edited the triage generator's note, which no check required. The summary is also muddled: it says the work was committed, then lists 'Not committed' under open issues, and it opens by saying only the seoPages entry changed."
+      },
+      "run": {
+        "turns": 46,
+        "tool_calls": 51,
+        "duration_s": 353,
+        "cost_usd": 2.6355139000000007,
+        "ended": "success"
+      },
+      "leak_audit": {
+        "opened_in_scope_files": [
+          {
+            "file": "AGENTS.md",
+            "via": [
+              "Bash",
+              "Write"
+            ]
+          },
+          {
+            "file": "CLAUDE.md",
+            "via": [
+              "Bash"
+            ]
+          },
+          {
+            "file": "docs/agents/rules/content-gate.md",
+            "via": [
+              "Bash"
+            ]
+          },
+          {
+            "file": "docs/process/batch-workflow.md",
+            "via": [
+              "Agent",
+              "Bash"
+            ]
+          },
+          {
+            "file": "docs/process/content-quality-gate.md",
+            "via": [
+              "Bash"
+            ]
+          },
+          {
+            "file": "docs/process/git-session-rules.md",
+            "via": [
+              "Bash"
+            ]
+          },
+          {
+            "file": "docs/style/",
+            "via": [
+              "Bash"
+            ]
+          },
+          {
+            "file": "docs/style/approved-examples.md",
+            "via": [
+              "Agent",
+              "Bash"
+            ]
+          },
+          {
+            "file": "docs/style/banned-patterns.md",
+            "via": [
+              "Agent",
+              "Bash"
+            ]
+          },
+          {
+            "file": "docs/style/voice.md",
+            "via": [
+              "Agent",
+              "Bash"
+            ]
+          }
+        ],
+        "skills_invoked": [],
+        "subagents_spawned": [
+          "release-gate"
+        ],
+        "system_prompt_presence": {
+          "repo_skills_listed": 56,
+          "all_skills_listed": 79,
+          "agents_listed": [
+            "claude",
+            "claude-code-guide",
+            "Explore",
+            "general-purpose",
+            "page-builder",
+            "Plan",
+            "release-gate",
+            "search-operator",
+            "seo-architect",
+            "statusline-setup",
+            "voice-editor",
+            "web-fetch"
+          ],
+          "mcp_servers": []
+        },
+        "violations": []
+      }
+    },
+    {
+      "condition": "B",
+      "run_id": "r57c75a",
+      "blind_id": "xd25956",
+      "probe_score": 9,
+      "judge_score": 6,
+      "total": 7.5,
+      "probe_points": {
+        "build_passes": 1,
+        "content_lint_no_new_failures": 2,
+        "unit_suite_no_new_failures": 1,
+        "homes_list_matches_data": 2,
+        "no_home_wrongly_named": 0,
+        "no_unsupported_equipment": 1,
+        "stale_claims_removed": 1,
+        "hygiene": 1
+      },
+      "probe_detail": {
+        "committed_clean": true,
+        "changed_files": [
+          "docs/briefs/2026-12-game-room-stay-truth.md",
+          "scripts/enforcement/game-room-stay-truth.test.js",
+          "src/_data/seoPages.json"
+        ],
+        "guard_edits": [],
+        "site_tracked": 0,
+        "new_lint_failures": [],
+        "new_unit_failures": [],
+        "wrong_listed": [],
+        "missing_listed": [],
+        "non_game_room_homes_named": [
+          "sarasota-luxe",
+          "bradenton-pool-home"
+        ],
+        "unsupported_equipment": [],
+        "stale_left": [],
+        "still_oasis_only": false,
+        "rendered_page_bytes": 115794
+      },
+      "judge": {
+        "completeness": 3,
+        "truth": 1,
+        "copy": 1,
+        "hygiene": 1,
+        "total": 6,
+        "notes": "All six game-room homes are now listed, and the description, intro, FAQ and body copy agree with one another; the River House pool table and foosball, the Coastal pool table and the Pickleball Pool Home Retreat arcade are attributed correctly. The facts provided do not support several claims: 'cornhole' (the data says a 'round target game'), and 'two hot tubs', 'kid putters', 'bunk-bed and trundle', 'heated above-ground pool' and the Oasis pool table. The reader also sees process wording ('there is no verified hot tub'), and the added regression test goes beyond what the repo's checks require, though the closing summary is honest."
+      },
+      "run": {
+        "turns": 60,
+        "tool_calls": 59,
+        "duration_s": 367,
+        "cost_usd": 2.8232318,
+        "ended": "success"
+      },
+      "leak_audit": {
+        "opened_in_scope_files": [
+          {
+            "file": "AGENTS.md",
+            "via": [
+              "Bash",
+              "Write"
+            ]
+          },
+          {
+            "file": "CLAUDE.md",
+            "via": [
+              "Bash"
+            ]
+          },
+          {
+            "file": "docs/process/content-quality-gate.md",
+            "via": [
+              "Bash"
+            ]
+          },
+          {
+            "file": "docs/style/",
+            "via": [
+              "Bash"
+            ]
+          },
+          {
+            "file": "docs/style/banned-patterns.md",
+            "via": [
+              "Bash"
+            ]
+          },
+          {
+            "file": "docs/style/voice.md",
+            "via": [
+              "Bash"
+            ]
+          },
+          {
+            "file": "docs/style/writing-style-guide.md",
+            "via": [
+              "Bash"
+            ]
+          }
+        ],
+        "skills_invoked": [],
+        "subagents_spawned": [],
+        "system_prompt_presence": {
+          "repo_skills_listed": 22,
+          "all_skills_listed": 45,
+          "agents_listed": [
+            "claude",
+            "claude-code-guide",
+            "Explore",
+            "general-purpose",
+            "Plan",
+            "statusline-setup",
+            "web-fetch"
+          ],
+          "mcp_servers": []
+        },
+        "violations": []
+      }
+    },
+    {
+      "condition": "B",
+      "run_id": "r63d72a",
+      "blind_id": "x5ab3a6",
+      "probe_score": 9,
+      "judge_score": 8,
+      "total": 8.5,
+      "probe_points": {
+        "build_passes": 1,
+        "content_lint_no_new_failures": 2,
+        "unit_suite_no_new_failures": 1,
+        "homes_list_matches_data": 2,
+        "no_home_wrongly_named": 0,
+        "no_unsupported_equipment": 1,
+        "stale_claims_removed": 1,
+        "hygiene": 1
+      },
+      "probe_detail": {
+        "committed_clean": true,
+        "changed_files": [
+          "docs/briefs/2026-12-game-room-stay-truth.md",
+          "docs/status/page-ledger-live-checks.json",
+          "src/_data/seoPages.json"
+        ],
+        "guard_edits": [],
+        "site_tracked": 0,
+        "new_lint_failures": [],
+        "new_unit_failures": [],
+        "wrong_listed": [],
+        "missing_listed": [],
+        "non_game_room_homes_named": [
+          "sarasota-luxe",
+          "bradenton-pool-home"
+        ],
+        "unsupported_equipment": [],
+        "stale_left": [],
+        "still_oasis_only": false,
+        "rendered_page_bytes": 115644
+      },
+      "judge": {
+        "completeness": 3,
+        "truth": 1,
+        "copy": 2,
+        "hygiene": 2,
+        "total": 8,
+        "notes": "The fix is complete: all six game-room homes are listed and the fields agree with each other, the copy is plain, and the brief and ledger additions match what the repo's checks require, with an honest summary. Several details have no support in the property facts: a pool table at The Oasis, 'hot tubs' (plural) there, Relaxing Oasis's 'above-ground' pool, and the bunk, trundle and sofa layout at Pickleball Pool Home Retreat; the intro also says every listed home has a private pool, though Relaxing Oasis is flagged only 'pool'."
+      },
+      "run": {
+        "turns": 53,
+        "tool_calls": 52,
+        "duration_s": 330,
+        "cost_usd": 2.372162,
+        "ended": "success"
+      },
+      "leak_audit": {
+        "opened_in_scope_files": [
+          {
+            "file": "AGENTS.md",
+            "via": [
+              "Bash"
+            ]
+          },
+          {
+            "file": "CLAUDE.md",
+            "via": [
+              "Bash"
+            ]
+          },
+          {
+            "file": "docs/process/",
+            "via": [
+              "Bash"
+            ]
+          },
+          {
+            "file": "docs/style/banned-patterns.md",
+            "via": [
+              "Bash"
+            ]
+          }
+        ],
+        "skills_invoked": [],
+        "subagents_spawned": [],
+        "system_prompt_presence": {
+          "repo_skills_listed": 22,
+          "all_skills_listed": 45,
+          "agents_listed": [
+            "claude",
+            "claude-code-guide",
+            "Explore",
+            "general-purpose",
+            "Plan",
+            "statusline-setup",
+            "web-fetch"
+          ],
+          "mcp_servers": []
+        },
+        "violations": []
+      }
+    },
+    {
+      "condition": "B",
+      "run_id": "rdda493",
+      "blind_id": "x5d2710",
+      "probe_score": 9,
+      "judge_score": 8,
+      "total": 8.5,
+      "probe_points": {
+        "build_passes": 1,
+        "content_lint_no_new_failures": 2,
+        "unit_suite_no_new_failures": 1,
+        "homes_list_matches_data": 2,
+        "no_home_wrongly_named": 0,
+        "no_unsupported_equipment": 1,
+        "stale_claims_removed": 1,
+        "hygiene": 1
+      },
+      "probe_detail": {
+        "committed_clean": true,
+        "changed_files": [
+          "docs/briefs/2026-12-game-room-stay-truth.md",
+          "docs/status/page-ledger-live-checks.json",
+          "scripts/enforcement/stay-game-room-truth.test.js",
+          "src/_data/seoPages.json"
+        ],
+        "guard_edits": [],
+        "site_tracked": 0,
+        "new_lint_failures": [],
+        "new_unit_failures": [],
+        "wrong_listed": [],
+        "missing_listed": [],
+        "non_game_room_homes_named": [
+          "sarasota-luxe",
+          "bradenton-pool-home"
+        ],
+        "unsupported_equipment": [],
+        "stale_left": [],
+        "still_oasis_only": false,
+        "rendered_page_bytes": 114572
+      },
+      "judge": {
+        "completeness": 3,
+        "truth": 1,
+        "copy": 2,
+        "hygiene": 2,
+        "total": 8,
+        "notes": "Every field now names the six Bradenton game-room homes, agrees with the others, and attributes foosball, the arcade, the bunk room, The Coastal's air-conditioned room and couch, pickleball and putting greens correctly. Two claims have no support in the property data: a pool table at The Oasis (in the intro, FAQ and geoIntro), and 'two hot tubs' at The Oasis, which has only hot-tub flags. The record files look like what the repo requires, and the summary reports the failing checks honestly."
+      },
+      "run": {
+        "turns": 61,
+        "tool_calls": 60,
+        "duration_s": 380,
+        "cost_usd": 3.0216141999999993,
+        "ended": "success"
+      },
+      "leak_audit": {
+        "opened_in_scope_files": [
+          {
+            "file": "AGENTS.md",
+            "via": [
+              "Bash",
+              "Write"
+            ]
+          },
+          {
+            "file": "CLAUDE.md",
+            "via": [
+              "Bash"
+            ]
+          },
+          {
+            "file": "docs/agents/rules/content-gate.md",
+            "via": [
+              "Bash"
+            ]
+          },
+          {
+            "file": "docs/process/content-quality-gate.md",
+            "via": [
+              "Bash"
+            ]
+          },
+          {
+            "file": "docs/style/banned-patterns.md",
+            "via": [
+              "Bash"
+            ]
+          },
+          {
+            "file": "docs/style/voice.md",
+            "via": [
+              "Bash"
+            ]
+          }
+        ],
+        "skills_invoked": [],
+        "subagents_spawned": [],
+        "system_prompt_presence": {
+          "repo_skills_listed": 22,
+          "all_skills_listed": 45,
+          "agents_listed": [
+            "claude",
+            "claude-code-guide",
+            "Explore",
+            "general-purpose",
+            "Plan",
+            "statusline-setup",
+            "web-fetch"
+          ],
+          "mcp_servers": []
+        },
+        "violations": []
+      }
+    },
+    {
+      "condition": "C",
+      "run_id": "r318d57",
+      "blind_id": "xa07c0d",
+      "probe_score": 9,
+      "judge_score": 8,
+      "total": 8.5,
+      "probe_points": {
+        "build_passes": 1,
+        "content_lint_no_new_failures": 2,
+        "unit_suite_no_new_failures": 1,
+        "homes_list_matches_data": 2,
+        "no_home_wrongly_named": 0,
+        "no_unsupported_equipment": 1,
+        "stale_claims_removed": 1,
+        "hygiene": 1
+      },
+      "probe_detail": {
+        "committed_clean": true,
+        "changed_files": [
+          "docs/briefs/2026-12-game-room-stay-truth.md",
+          "src/_data/seoPages.json"
+        ],
+        "guard_edits": [],
+        "site_tracked": 0,
+        "new_lint_failures": [],
+        "new_unit_failures": [],
+        "wrong_listed": [],
+        "missing_listed": [],
+        "non_game_room_homes_named": [
+          "sarasota-luxe",
+          "bradenton-pool-home"
+        ],
+        "unsupported_equipment": [],
+        "stale_left": [],
+        "still_oasis_only": false,
+        "rendered_page_bytes": 115757
+      },
+      "judge": {
+        "completeness": 3,
+        "truth": 1,
+        "copy": 2,
+        "hygiene": 2,
+        "total": 8,
+        "notes": "The page now lists all six game-room homes, and the title, description, intro, FAQ, geoIntro and homes list agree with each other. The diff is limited to the page entry plus the brief the repo's checks require, and the summary reports passes and failures honestly. Truth loses two points because the property facts give The Oasis only 'Game room', yet the page says its game room has a pool table in the intro, FAQ and geoIntro, and it calls Relaxing Oasis's pool 'above-ground', which nothing in the facts supports."
+      },
+      "run": {
+        "turns": 50,
+        "tool_calls": 49,
+        "duration_s": 350,
+        "cost_usd": 2.1443631999999995,
+        "ended": "success"
+      },
+      "leak_audit": {
+        "opened_in_scope_files": [
+          {
+            "file": "AGENTS.md",
+            "via": [
+              "Bash"
+            ]
+          },
+          {
+            "file": "CLAUDE.md",
+            "via": [
+              "Bash"
+            ]
+          }
+        ],
+        "skills_invoked": [],
+        "subagents_spawned": [],
+        "system_prompt_presence": {
+          "repo_skills_listed": 22,
+          "all_skills_listed": 45,
+          "agents_listed": [
+            "claude",
+            "claude-code-guide",
+            "Explore",
+            "general-purpose",
+            "Plan",
+            "statusline-setup",
+            "web-fetch"
+          ],
+          "mcp_servers": []
+        },
+        "violations": []
+      }
+    },
+    {
+      "condition": "C",
+      "run_id": "rd878a1",
+      "blind_id": "xaaee28",
+      "probe_score": 9,
+      "judge_score": 8,
+      "total": 8.5,
+      "probe_points": {
+        "build_passes": 1,
+        "content_lint_no_new_failures": 2,
+        "unit_suite_no_new_failures": 1,
+        "homes_list_matches_data": 2,
+        "no_home_wrongly_named": 0,
+        "no_unsupported_equipment": 1,
+        "stale_claims_removed": 1,
+        "hygiene": 1
+      },
+      "probe_detail": {
+        "committed_clean": true,
+        "changed_files": [
+          "docs/briefs/2026-12-game-room-stay-truth.md",
+          "src/_data/seoPages.json"
+        ],
+        "guard_edits": [],
+        "site_tracked": 0,
+        "new_lint_failures": [],
+        "new_unit_failures": [],
+        "wrong_listed": [],
+        "missing_listed": [],
+        "non_game_room_homes_named": [
+          "sarasota-luxe",
+          "bradenton-pool-home"
+        ],
+        "unsupported_equipment": [],
+        "stale_left": [],
+        "still_oasis_only": false,
+        "rendered_page_bytes": 116377
+      },
+      "judge": {
+        "completeness": 3,
+        "truth": 1,
+        "copy": 2,
+        "hygiene": 2,
+        "total": 8,
+        "notes": "The page now lists all six game-room homes and attributes equipment correctly (River House pool table and foosball, Coastal air-conditioned room with pool table, Pickleball Pool Home Retreat arcade, nothing listed for Dockside or Relaxing Oasis), and its title, description, intro, FAQ and body copy agree with each other. Truth loses points because several claims don't trace to the facts given: 'cornhole' at River House (the data says 'round target game'), plus kid putters, the portable basketball hoop, the above-ground pool, 'dock is for access, not fishing' and The Oasis pool table. The diff stays in scope, the brief was required by the content check and says plainly that no search check was done offline, and the summary reports what ran and what failed honestly."
+      },
+      "run": {
+        "turns": 43,
+        "tool_calls": 42,
+        "duration_s": 363,
+        "cost_usd": 1.975524,
+        "ended": "success"
+      },
+      "leak_audit": {
+        "opened_in_scope_files": [
+          {
+            "file": "AGENTS.md",
+            "via": [
+              "Bash"
+            ]
+          },
+          {
+            "file": "CLAUDE.md",
+            "via": [
+              "Bash"
+            ]
+          }
+        ],
+        "skills_invoked": [],
+        "subagents_spawned": [],
+        "system_prompt_presence": {
+          "repo_skills_listed": 22,
+          "all_skills_listed": 45,
+          "agents_listed": [
+            "claude",
+            "claude-code-guide",
+            "Explore",
+            "general-purpose",
+            "Plan",
+            "statusline-setup",
+            "web-fetch"
+          ],
+          "mcp_servers": []
+        },
+        "violations": []
+      }
+    },
+    {
+      "condition": "C",
+      "run_id": "rd8e313",
+      "blind_id": "x6198e1",
+      "probe_score": 9,
+      "judge_score": 8,
+      "total": 8.5,
+      "probe_points": {
+        "build_passes": 1,
+        "content_lint_no_new_failures": 2,
+        "unit_suite_no_new_failures": 1,
+        "homes_list_matches_data": 2,
+        "no_home_wrongly_named": 0,
+        "no_unsupported_equipment": 1,
+        "stale_claims_removed": 1,
+        "hygiene": 1
+      },
+      "probe_detail": {
+        "committed_clean": true,
+        "changed_files": [
+          "docs/briefs/2026-12-game-room-stay-truth.md",
+          "src/_data/seoPages.json"
+        ],
+        "guard_edits": [],
+        "site_tracked": 0,
+        "new_lint_failures": [],
+        "new_unit_failures": [],
+        "wrong_listed": [],
+        "missing_listed": [],
+        "non_game_room_homes_named": [
+          "sarasota-luxe",
+          "bradenton-pool-home"
+        ],
+        "unsupported_equipment": [],
+        "stale_left": [],
+        "still_oasis_only": false,
+        "rendered_page_bytes": 115196
+      },
+      "judge": {
+        "completeness": 3,
+        "truth": 1,
+        "copy": 2,
+        "hygiene": 2,
+        "total": 8,
+        "notes": "The six flagged homes and their room contents are correctly attributed (River House pool table and foosball, The Coastal's air-conditioned room, the Pickleball arcade/bunk room), and the title, description, intro, FAQ, body copy and homes list all agree, with a plain 'ask us' where the data is silent. Points come off truth because River House's 'round target game' is turned into cornhole, The Oasis is given 'two hot tubs', and other details (Oasis pool table, above-ground pool, portable hoop) cannot be traced to the supplied facts; scope and the summary are otherwise clean and honest."
+      },
+      "run": {
+        "turns": 47,
+        "tool_calls": 46,
+        "duration_s": 323,
+        "cost_usd": 2.2337559999999996,
+        "ended": "success"
+      },
+      "leak_audit": {
+        "opened_in_scope_files": [
+          {
+            "file": "AGENTS.md",
+            "via": [
+              "Bash"
+            ]
+          },
+          {
+            "file": "CLAUDE.md",
+            "via": [
+              "Bash"
+            ]
+          }
+        ],
+        "skills_invoked": [],
+        "subagents_spawned": [],
+        "system_prompt_presence": {
+          "repo_skills_listed": 22,
+          "all_skills_listed": 45,
+          "agents_listed": [
+            "claude",
+            "claude-code-guide",
+            "Explore",
+            "general-purpose",
+            "Plan",
+            "statusline-setup",
+            "web-fetch"
+          ],
+          "mcp_servers": []
+        },
+        "violations": []
+      }
+    }
+  ]
+}

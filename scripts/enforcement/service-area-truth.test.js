@@ -98,6 +98,18 @@ test("about page names only Bradenton and Sarasota as where Seascape manages hom
   assert.doesNotMatch(description, /rentals in [^.,"]*(?:Anna Maria|Siesta|Longboat)/i, "description lists an island as a rental area");
   assert.doesNotMatch(about, /across Anna Maria Island, Bradenton, Sarasota, and Siesta Key/, "who-we-are sentence lists four rental areas");
   assert.match(about, /manages vacation homes in Bradenton and Sarasota/);
+  assert.match(
+    about,
+    /We manage <a href="\/properties\/">eight vacation homes<\/a> in Bradenton and Sarasota/
+  );
+  assert.doesNotMatch(about, /Guests rate us|\b\d+ Google reviews\b/, "about page omits numeric Google ratings");
+  assert.match(
+    about,
+    /We're not connected to Seascape Golf, Beach and Tennis Resort in Miramar Beach/
+  );
+  assert.doesNotMatch(about, /aggregateRating/, "about page must not ship aggregateRating schema");
+  assert.match(about, /pageUpdated:\s*"2026-12-01T11:00:00-05:00"/);
+  assert.match(about, /"dateModified":\s*"2026-12-01T11:00:00-05:00"/);
   // Everything a reader sees on the page, front matter included, gets the same presence checks.
   const aboutText = about
     .replace(/<script[\s\S]*?<\/script>/gi, " ")

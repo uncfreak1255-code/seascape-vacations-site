@@ -105,16 +105,25 @@ test("inbound reviews links land on homepage intro, footer, and About Us", () =>
   assert.match(footer, /href="\/guest-support\/">Guest Support<\/a><a href="\/reviews\/" data-trip-link>Reviews<\/a>/);
 
   assert.match(about, /href="\/reviews\/" data-trip-link>Read guest reviews<\/a>/);
-  assert.match(about, /pageUpdated:\s*"2026-11-21T08:00:00-05:00"/);
-  assert.match(about, /"dateModified": "2026-11-21T08:00:00-05:00"/);
+  assert.match(about, /pageUpdated:\s*"2026-12-01T11:00:00-05:00"/);
+  assert.match(about, /"dateModified": "2026-12-01T11:00:00-05:00"/);
   assert.equal(about.includes("2026-03-18"), false);
+  assert.equal(about.includes("2026-11-21"), false);
 
   assert.match(redirects, /\/reviews\s+\/reviews\/\s+301/);
 });
 
 test("site, llms, and AI summary disambiguate the Whidbey Island rental", () => {
   assert.match(site.disambiguatingDescription, /Whidbey Island, Washington/);
-  assert.match(site.disambiguatingDescription, /Seascape Resort in Miramar Beach/);
+  assert.match(
+    site.disambiguatingDescription,
+    /Seascape Golf, Beach and Tennis Resort in Miramar Beach, Florida/
+  );
+  assert.ok(
+    site.disambiguatingDescription.indexOf(
+      "Seascape Golf, Beach and Tennis Resort in Miramar Beach, Florida"
+    ) < site.disambiguatingDescription.indexOf("Whidbey Island, Washington")
+  );
   assert.equal(site.legalName, "B&T Rental Group LLC");
   assert.equal(site.address.addressLocality, "Bradenton");
   assert.equal(site.address.streetAddress, undefined);
@@ -158,11 +167,11 @@ test("built reviews page is indexable, quotes first-party reviews, and omits agg
   assert.equal(pageCopy.includes("Seascape Vacations is the locally owned vacation rental manager"), false);
   assert.equal(pageCopy.includes("12 guest reviews quoted here"), false);
   assert.equal(pageCopy.includes("Miramar Beach"), false);
-  assert.match(html, /Seascape Resort in Miramar Beach/);
+  assert.match(html, /Seascape Golf, Beach and Tennis Resort in Miramar Beach, Florida/);
   assert.match(pageCopy, /Stayed at Dockside Dreams, Bradenton/);
   const headingAt = pageCopy.indexOf("What guests say after they stay");
   const subheadAt = pageCopy.indexOf("Real reviews from guests at four of our homes");
-  const featuredAt = pageCopy.indexOf("Tracy Bunce");
+  const featuredAt = pageCopy.indexOf("Tracy");
   const sourceAt = pageCopy.indexOf("From guest reviews on our booking listings, September 2026.");
   const homesAt = pageCopy.indexOf("Open a home, or read more reviews");
   assert.ok(headingAt > -1 && subheadAt > headingAt && featuredAt > subheadAt && sourceAt > featuredAt && homesAt > sourceAt, "reviews must follow the headline before homes and legal copy");
@@ -178,9 +187,11 @@ test("built reviews page is indexable, quotes first-party reviews, and omits agg
   assert.equal(uniqueSet[0].includes('tabindex="-1"'), false, "unique marquee cards must stay keyboard-reachable");
   assert.match(html, /id="reviews-pause"/);
   assert.doesNotMatch(html, /ts-chip|g-reviews-filters/);
-  assert.match(pageCopy, /Tracy Bunce/);
-  assert.match(pageCopy, /David Kohley/);
-  assert.match(pageCopy, /Stanley Shake/);
+  // Guests show by first name only, on the page and in structured data.
+  assert.match(pageCopy, /\bTracy\b/);
+  assert.match(pageCopy, /\bDavid\b/);
+  assert.match(pageCopy, /\bStanley\b/);
+  for (const surname of ["Bunce", "Kohley", "Giudice", "GIUDICE"]) assert.equal(html.includes(surname), false, `${surname} must not be published`);
   assert.match(pageCopy, /well equiped/);
   assert.match(pageCopy, /href="\/properties\/the-oasis\/#reviews"/);
   assert.match(pageCopy, /href="\/properties\/"/);
@@ -201,10 +212,11 @@ test("built reviews page is indexable, quotes first-party reviews, and omits agg
   const blocks = jsonLdBlocks(html);
   const types = blocks.flatMap((block) => [].concat(block["@type"] || []));
   assert.ok(types.includes("CollectionPage"));
-  assert.ok(types.includes("LocalBusiness"));
+  assert.ok(types.includes("Organization"));
   assert.ok(types.includes("FAQPage"));
   assert.ok(types.includes("BreadcrumbList"));
   assert.ok(types.includes("Review"));
+  assert.equal(types.includes("LocalBusiness"), false);
   assert.equal(types.includes("aggregateRating"), false);
 
   const faq = blocks.find((block) => block["@type"] === "FAQPage");
@@ -219,12 +231,14 @@ test("built reviews page is indexable, quotes first-party reviews, and omits agg
   assert.ok(reviews.every((review) => review.reviewBody && review.author && review.reviewRating));
   assert.ok(reviews.every((review) => !review.aggregateRating));
 
-  const local = blocks.find((block) => [].concat(block["@type"] || []).includes("LocalBusiness"));
-  assert.equal(local["@id"], "https://seascape-vacations.com/#organization");
-  assert.equal(local.legalName, "B&T Rental Group LLC");
-  assert.equal(local.address.addressLocality, "Bradenton");
-  assert.equal(local.address.streetAddress, undefined);
-  assert.equal(local.aggregateRating, undefined);
+  const organization = blocks.find((block) => block["@type"] === "Organization");
+  assert.equal(organization["@id"], "https://seascape-vacations.com/#organization");
+  assert.equal(organization.legalName, "B&T Rental Group LLC");
+  assert.equal(organization.address.addressLocality, "Bradenton");
+  assert.equal(organization.address.streetAddress, undefined);
+  assert.equal(organization.aggregateRating, undefined);
+  assert.equal(organization.logo, "https://seascape-vacations.com/logo-optimized.png");
+  assert.deepEqual(organization.areaServed, ["Bradenton, FL", "Sarasota, FL"]);
   const collection = blocks.find((block) => block["@type"] === "CollectionPage");
   assert.equal(collection.about["@id"], "https://seascape-vacations.com/#organization");
   assert.equal(html.includes("#localbusiness"), false);

@@ -25,6 +25,8 @@ function makeRepo(t) {
   git("init", "-q", "-b", "main");
   git("config", "user.email", "test@example.com");
   git("config", "user.name", "test");
+  // Fixtures must not inherit a host commit.gpgsign / ssh signing setup.
+  git("config", "commit.gpgsign", "false");
   stage("legacy.njk", LIMIT + 5000);
   stage("small.js", 100);
   git("commit", "-q", "--no-verify", "-m", "baseline");

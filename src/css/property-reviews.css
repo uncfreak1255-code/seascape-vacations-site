@@ -1,34 +1,28 @@
+/* Review carousel, Air palette: white cards with a thin border on a larger screen, guest sans only. One card and a peek of the next, swiped like a booking app; the arrows show on a larger screen only. */
 #reviews.review-swipe{overflow:hidden;min-width:0}
 #reviews.review-swipe .g-label{margin-bottom:12px}
 #reviews.review-swipe h2{margin-bottom:18px}
-.review-intro{max-width:55ch;margin:0 0 32px;color:var(--g-ink,#173D42)}
-.review-track{display:flex;gap:20px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 0 16px;cursor:grab;touch-action:pan-x pan-y pinch-zoom;outline-offset:-3px}
+.review-track{display:flex;gap:16px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 0 16px;cursor:grab;touch-action:pan-x pan-y pinch-zoom;outline-offset:-3px}
 .review-track::-webkit-scrollbar{display:none}
-#reviews .review-track figure{box-sizing:border-box;flex:0 0 84%;min-width:0;margin:0;padding:30px 26px;border:0;border-top:1px solid #CAD4CF;background:#F6F3EB;box-shadow:0 8px 20px #173D4205;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:space-between}
+#reviews .review-track figure{box-sizing:border-box;flex:0 0 84%;min-width:0;margin:0;padding:28px;border:1px solid var(--g-line);border-radius:12px;background:var(--g-bg);box-shadow:none;scroll-snap-align:start;display:flex;flex-direction:column}
 #reviews .review-track blockquote{margin:0;padding:0;border:0}
-#reviews .review-track blockquote p{font-family:'Instrument Serif',serif;font-size:clamp(28px,3vw,38px);font-weight:400;line-height:1.24;letter-spacing:-.02em;margin:0}
-#reviews .review-track figcaption{margin-top:28px;padding-top:20px;font-size:13px;color:#52676A}
-.review-controls{display:grid;grid-template-columns:48px 1fr 48px;align-items:center;gap:12px;margin:8px 0 30px}
-.review-controls button{width:48px;height:48px;display:grid;place-items:center;border:1px solid #CAD4CF;border-radius:50%;background:transparent;color:#173D42;padding:0;cursor:pointer;transition:background-color var(--g-hover-duration,200ms) var(--g-ease-out,cubic-bezier(.23,1,.32,1)),color var(--g-hover-duration,200ms) var(--g-ease-out,cubic-bezier(.23,1,.32,1)),transform var(--g-press-duration,120ms) var(--g-ease-out,cubic-bezier(.23,1,.32,1))}
+.review-controls{display:grid;grid-template-columns:48px 1fr 48px;align-items:center;gap:12px;margin:8px 0 24px}
+.review-controls button{width:48px;height:48px;display:grid;place-items:center;border:1px solid var(--g-line);border-radius:50%;background:var(--g-bg);color:var(--g-ink);padding:0;cursor:pointer;transition:background-color var(--g-hover-duration,200ms) var(--g-ease-out,cubic-bezier(.23,1,.32,1)),color var(--g-hover-duration,200ms) var(--g-ease-out,cubic-bezier(.23,1,.32,1)),transform var(--g-press-duration,120ms) var(--g-ease-out,cubic-bezier(.23,1,.32,1))}
 .review-controls button:not(:disabled):active{transform:scale(.96)}
 @media(prefers-reduced-motion:reduce){.review-controls button{transition:none}.review-controls button:not(:disabled):active{transform:none}}
 .review-controls button svg{width:20px;height:20px}
 .review-controls button:disabled{opacity:.35;cursor:default}
-.review-controls button:focus-visible,.review-track:focus-visible{outline:3px solid #A4533E;outline-offset:3px}
-.review-controls button:not(:disabled):hover{background:#173D42;color:#F6F3EB}
-.review-position{text-align:center;font-size:13px;color:#52676A}
+.review-controls button:focus-visible,.review-track:focus-visible{outline:3px solid #2b7fff;outline-offset:3px}
+@media(hover:hover) and (pointer:fine){.review-controls button:not(:disabled):hover{background:var(--g-surface)}}
 .review-count{font-variant-numeric:tabular-nums}
-.review-progress{display:flex;justify-content:center;gap:10px;margin:0 0 10px}
-.review-progress span{width:32px;height:3px;background:#CAD4CF;border-radius:2px}
-.review-progress span.active{background:#173D42}
-#reviews.review-swipe>.g-inline-link{display:inline-flex;align-items:center;min-height:44px;border-top:1px solid #CAD4CF;padding-top:22px;width:100%}
+.review-position{text-align:center;font-size:13px;color:var(--g-muted)}
+.review-progress{display:flex;justify-content:center;gap:8px;margin:0 0 10px}
+.review-progress span{width:24px;height:3px;background:var(--g-line);border-radius:2px}
+.review-progress span.active{background:var(--g-ink)}
+#reviews.review-swipe>.g-inline-link{display:inline-flex;align-items:center;min-height:44px}
 .review-track.dragging{scroll-snap-type:none;cursor:grabbing;user-select:none}
-@media(max-width:700px){#reviews .review-track figure{flex-basis:89%;padding:24px 20px}#reviews .review-track blockquote p{font-size:28px}.review-track{gap:14px}.review-intro{font-size:14px;margin-bottom:24px}.review-controls{margin-bottom:24px}}
-/* Phone: Airbnb review cards, Inter only, white with a thin border (option A). */
-@media(max-width:700px){
-#reviews .review-track figure{background:var(--g-bg,#fff);border:1px solid var(--g-line,#E6E6E6);border-radius:12px;box-shadow:none;padding:20px}
-#reviews .review-track blockquote p{font:400 15px/1.55 Inter,sans-serif;letter-spacing:0}
-#reviews .review-track figcaption{margin-top:16px;padding-top:0;color:var(--g-muted,#6B7072)}
-.review-intro{display:none}
-#reviews.review-swipe>.g-inline-link{border-top:0;padding-top:0;width:auto}
-}
+/* Phones, as in a booking app: open cards split by a thin line, and a grey full-width button to the booking page. */
+@media(max-width:700px){#reviews .review-track figure{flex-basis:86%;padding:0 20px 0 0;border:0;border-radius:0}#reviews .review-track figure+figure{padding-left:20px;border-left:1px solid var(--g-line)}.review-track{gap:0}.review-controls{display:none}
+#reviews .g-review-meta{font:400 13px/1.3 var(--g-sans)}#reviews .g-review blockquote p{font-size:15px}
+#reviews.review-swipe>.g-inline-link{display:flex;justify-content:center;min-height:48px;margin-top:8px;padding:0 24px;border-radius:8px;background:var(--g-surface);color:var(--g-ink);font:600 16px var(--g-sans);text-decoration:none;-webkit-tap-highlight-color:transparent}}
+@media(max-width:700px) and (prefers-reduced-motion:no-preference){#reviews.review-swipe>.g-inline-link{transition:transform var(--g-press-duration,120ms) var(--g-ease-out,cubic-bezier(.23,1,.32,1))}#reviews.review-swipe>.g-inline-link:active{transform:scale(var(--g-press-scale,.97))}}

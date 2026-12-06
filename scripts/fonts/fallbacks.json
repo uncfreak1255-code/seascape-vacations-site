@@ -2,6 +2,30 @@
   "sample": "The quick brown fox jumps over the lazy dog. Seascape Vacations, private pool homes, Sarasota Bradenton, Anna Maria Island. Choose your dates and guests. 0123456789",
   "metrics": [
     {
+      "family": "Plus Jakarta Sans",
+      "weight": "400 599",
+      "local": [
+        "Arial",
+        "Liberation Sans"
+      ],
+      "sizeAdjust": 103.9131,
+      "ascent": 99.8911,
+      "descent": 21.364,
+      "lineGap": 0
+    },
+    {
+      "family": "Plus Jakarta Sans",
+      "weight": "600 800",
+      "local": [
+        "Arial Bold",
+        "Liberation Sans Bold"
+      ],
+      "sizeAdjust": 100.8431,
+      "ascent": 102.9322,
+      "descent": 22.0144,
+      "lineGap": 0
+    },
+    {
       "family": "Inter",
       "weight": "100 500",
       "local": [

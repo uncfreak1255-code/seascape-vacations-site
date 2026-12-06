@@ -1,22 +1,22 @@
 /* AMI area guide: v4 white canvas, homepage type/spacing, press/hover from motion.css. */
-.ami-area-guide{background:var(--g-bg);color:var(--g-ink);font-family:Inter,system-ui,sans-serif;font-size:15px;line-height:1.55}
+.ami-area-guide{background:var(--g-bg);color:var(--g-ink);font-family:var(--g-sans);font-size:15px;line-height:1.55}
 .ami-area-guide .ami-crumb{background:var(--g-bg);padding:12px 40px;border-bottom:1px solid var(--g-line)}
-.ami-area-guide .ami-crumb ol{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0 auto;padding:0;font:400 14px/1.4 Inter,sans-serif;max-width:1360px}
+.ami-area-guide .ami-crumb ol{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0 auto;padding:0;font:400 14px/1.4 var(--g-sans);max-width:1360px}
 .ami-area-guide .ami-crumb a{color:var(--g-ink);text-decoration:underline;text-underline-offset:3px;font-weight:600}
 .ami-area-guide .ami-crumb [aria-current=page]{color:var(--g-muted)}
 .ami-area-guide .area-hero{position:relative;height:min(68svh,640px);margin:16px 40px 0;padding:0;background:transparent;border-radius:16px;overflow:hidden;color:var(--g-bg);text-align:left;display:flex;align-items:flex-end}
 .ami-area-guide .area-hero-bg{position:absolute;inset:0;border-radius:16px;overflow:hidden;background:var(--g-ink)}
 .ami-area-guide .area-hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center}
-.ami-area-guide .area-hero-overlay{position:absolute;inset:0;border-radius:16px;background:linear-gradient(90deg,#1e2324c7 0%,#1e232466 38%,transparent 68%),linear-gradient(0deg,#1e2324e0 0%,#1e232473 36%,transparent 62%);pointer-events:none}
+.ami-area-guide .area-hero-overlay{position:absolute;inset:0;border-radius:16px;background:linear-gradient(90deg,#1b1b1bc7 0%,#1b1b1b66 38%,transparent 68%),linear-gradient(0deg,#1b1b1be0 0%,#1b1b1b73 36%,transparent 62%);pointer-events:none}
 .ami-area-guide .area-hero-content{position:relative;z-index:2;max-width:min(720px,78%);padding:0 0 48px 40px}
-.ami-area-guide .area-badge{display:inline-block;background:none;color:var(--g-bg);padding:0;border-radius:0;font:500 12px/1.4 Inter,sans-serif;letter-spacing:0;text-transform:none;margin:0 0 12px}
-.guest-site.ami-area-guide .area-hero :is(h1,.area-hero-title){font:600 clamp(44px,5vw,72px)/1.08 Inter,sans-serif;letter-spacing:-.03em;color:var(--g-bg);margin:0 0 12px}
-.ami-area-guide .area-hero-subtitle{font:400 17px/1.55 Inter,sans-serif;color:var(--g-bg);max-width:42ch;margin:0 0 24px;opacity:1}
+.ami-area-guide .area-badge{display:inline-block;background:none;color:var(--g-bg);padding:0;border-radius:0;font:500 12px/1.4 var(--g-sans);letter-spacing:0;text-transform:none;margin:0 0 12px}
+.guest-site.ami-area-guide .area-hero :is(h1,.area-hero-title){font:600 clamp(44px,5vw,72px)/1.08 var(--g-sans);letter-spacing:-.03em;color:var(--g-bg);margin:0 0 12px}
+.ami-area-guide .area-hero-subtitle{font:400 17px/1.55 var(--g-sans);color:var(--g-bg);max-width:42ch;margin:0 0 24px;opacity:1}
 html body.guest-site.guest-shell.ami-area-guide .area-hero .hero-cta,html body.guest-site.guest-shell.ami-area-guide .cta-section .cta-btn,html body.guest-site.guest-shell.ami-area-guide #sticky-book-bar a,html body.guest-site.guest-shell.ami-area-guide .mobile-cta-bar .btn-gold{-webkit-tap-highlight-color:transparent;user-select:none;touch-action:manipulation;transition:background 150ms var(--g-ease-color,ease),color 150ms var(--g-ease-color,ease),border-color 150ms var(--g-ease-color,ease),transform var(--g-press-duration,120ms) var(--g-ease-out,cubic-bezier(.23,1,.32,1))}
-html body.guest-site.guest-shell.ami-area-guide .area-hero .hero-cta{display:inline-flex;min-height:48px!important;padding:14px 24px!important;border-radius:4px!important;background:var(--g-accent)!important;color:var(--g-bg)!important;border:0!important;font:500 14px/1.35 Inter,sans-serif!important;text-decoration:none}
+html body.guest-site.guest-shell.ami-area-guide .area-hero .hero-cta{display:inline-flex;min-height:48px!important;padding:14px 24px!important;border-radius:4px!important;background:var(--g-accent)!important;color:var(--g-bg)!important;border:0!important;font:500 14px/1.35 var(--g-sans)!important;text-decoration:none}
 .ami-area-guide .quick-stats:empty{display:block;height:0;margin:0;padding:0;border:0;box-shadow:none;background:transparent;overflow:hidden}
 .ami-area-guide .ami-stay-note{max-width:68ch;margin:40px auto 0;padding:16px 20px;background:var(--g-bg);border:1px solid var(--g-line);border-radius:12px}
-.ami-area-guide .ami-stay-note p{margin:0;color:var(--g-ink);font:400 15px/1.55 Inter,sans-serif}
+.ami-area-guide .ami-stay-note p{margin:0;color:var(--g-ink);font:400 15px/1.55 var(--g-sans)}
 .ami-area-guide .ami-stay-note p+p{margin-top:8px}
 .ami-area-guide .ami-stay-note p:first-child{font-weight:600}
 .ami-area-guide .ami-stay-note a{color:var(--g-ink);font-weight:600;text-decoration:underline;text-underline-offset:3px}
@@ -24,12 +24,12 @@ html body.guest-site.guest-shell.ami-area-guide .area-hero .hero-cta{display:inl
 .ami-area-guide .section.ami-band{background:var(--g-surface)}
 .ami-area-guide .container{max-width:1360px;margin:0 auto}
 .ami-area-guide .section-header{text-align:left;margin:0 0 24px;max-width:68ch}
-.ami-area-guide .section-tag{color:var(--g-muted);font:500 12px/1.4 Inter,sans-serif;letter-spacing:0;text-transform:none;margin:0 0 12px}
+.ami-area-guide .section-tag{color:var(--g-muted);font:500 12px/1.4 var(--g-sans);letter-spacing:0;text-transform:none;margin:0 0 12px}
 .ami-area-guide .section-tag a{color:var(--g-ink);font-weight:600;text-decoration:underline;text-underline-offset:3px}
-.guest-site.ami-area-guide .section-title,.guest-site.ami-area-guide .area-intro-text h2,.guest-site.ami-area-guide .cta-title{font:600 clamp(28px,3vw,42px)/1.08 Inter,sans-serif;letter-spacing:-.03em;color:var(--g-ink);margin:0 0 12px}
-.ami-area-guide .section-subtitle{color:var(--g-muted);max-width:68ch;margin:0;font:400 15px/1.55 Inter,sans-serif}
+.guest-site.ami-area-guide .section-title,.guest-site.ami-area-guide .area-intro-text h2,.guest-site.ami-area-guide .cta-title{font:600 clamp(28px,3vw,42px)/1.08 var(--g-sans);letter-spacing:-.03em;color:var(--g-ink);margin:0 0 12px}
+.ami-area-guide .section-subtitle{color:var(--g-muted);max-width:68ch;margin:0;font:400 15px/1.55 var(--g-sans)}
 .ami-area-guide .area-intro{display:grid;grid-template-columns:minmax(0,68ch) minmax(0,1fr);gap:64px;align-items:center}
-.ami-area-guide .area-intro-text p{color:var(--g-ink);font:400 15px/1.55 Inter,sans-serif;margin:0 0 16px;max-width:68ch}
+.ami-area-guide .area-intro-text p{color:var(--g-ink);font:400 15px/1.55 var(--g-sans);margin:0 0 16px;max-width:68ch}
 .ami-area-guide .area-intro-text p:first-of-type{font-size:17px;line-height:1.55}
 .ami-area-guide .area-intro-text a{color:var(--g-ink);font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .ami-area-guide .area-intro-img{border-radius:16px;overflow:hidden;isolation:isolate}
@@ -39,47 +39,47 @@ html body.guest-site.guest-shell.ami-area-guide .area-hero .hero-cta{display:inl
 .ami-area-guide .highlight-card,.ami-area-guide .thing-card{background:var(--g-bg);border:1px solid var(--g-line);border-radius:12px;padding:20px;text-align:left;box-shadow:none;transition:border-color 150ms var(--g-ease-color,ease)}
 .ami-area-guide .highlight-icon,.ami-area-guide .thing-icon{width:24px;height:24px;margin:0 0 12px;color:var(--g-ink)}
 .ami-area-guide .highlight-icon svg,.ami-area-guide .thing-icon svg{width:24px;height:24px}
-.guest-site.ami-area-guide .highlight-title,.guest-site.ami-area-guide .neighborhood-name,.guest-site.ami-area-guide .property-title,.guest-site.ami-area-guide .thing-name{font:600 16px/1.25 Inter,sans-serif;letter-spacing:-.02em;color:var(--g-ink);margin:0 0 8px}
-.ami-area-guide .highlight-desc,.ami-area-guide .neighborhood-desc{font:400 15px/1.55 Inter,sans-serif;color:var(--g-muted);margin:0}
+.guest-site.ami-area-guide .highlight-title,.guest-site.ami-area-guide .neighborhood-name,.guest-site.ami-area-guide .property-title,.guest-site.ami-area-guide .thing-name{font:600 16px/1.25 var(--g-sans);letter-spacing:-.02em;color:var(--g-ink);margin:0 0 8px}
+.ami-area-guide .highlight-desc,.ami-area-guide .neighborhood-desc{font:400 15px/1.55 var(--g-sans);color:var(--g-muted);margin:0}
 .ami-area-guide .neighborhoods-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 .ami-area-guide .neighborhood-card{background:var(--g-bg);border-radius:16px;overflow:hidden;isolation:isolate;border:1px solid var(--g-line);box-shadow:none;transition:border-color 150ms var(--g-ease-color,ease)}
 .ami-area-guide .neighborhood-img{height:180px;background-size:cover;background-position:center}
 .ami-area-guide .neighborhood-body{padding:20px}
 .ami-area-guide .neighborhood-desc a{color:var(--g-ink);font-weight:600;text-decoration:underline;text-underline-offset:3px}
-.ami-area-guide .neighborhood-meta{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px;font:400 15px/1.4 Inter,sans-serif;color:var(--g-muted)}
+.ami-area-guide .neighborhood-meta{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px;font:400 15px/1.4 var(--g-sans);color:var(--g-muted)}
 .ami-area-guide .properties-preview{grid-template-columns:repeat(3,minmax(0,1fr))}
 .ami-area-guide .property-card{display:block;color:inherit;text-decoration:none;background:var(--g-bg);border-radius:16px;overflow:hidden;isolation:isolate;box-shadow:none;-webkit-tap-highlight-color:transparent;transition:transform var(--g-press-duration,120ms) var(--g-ease-out,cubic-bezier(.23,1,.32,1))}
 .ami-area-guide .property-card:focus-visible{outline:3px solid var(--g-accent);outline-offset:4px}
 .ami-area-guide .property-img{height:auto;aspect-ratio:20/19;background-size:cover;background-position:center;position:relative;border-radius:16px;overflow:hidden}
-.ami-area-guide .property-badge{position:absolute;top:12px;left:12px;background:var(--g-bg);color:var(--g-ink);padding:6px 10px;border-radius:8px;font:500 13px/1.2 Inter,sans-serif}
+.ami-area-guide .property-badge{position:absolute;top:12px;left:12px;background:var(--g-bg);color:var(--g-ink);padding:6px 10px;border-radius:8px;font:500 13px/1.2 var(--g-sans)}
 .ami-area-guide .property-body{padding:12px 0 0}
-.ami-area-guide .property-meta,.ami-area-guide .property-price{font:400 15px/1.4 Inter,sans-serif;color:var(--g-muted);margin:4px 0 0}
+.ami-area-guide .property-meta,.ami-area-guide .property-price{font:400 15px/1.4 var(--g-sans);color:var(--g-muted);margin:4px 0 0}
 .ami-area-guide .things-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
 .ami-area-guide .guide-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 20px;list-style:none;padding:0;margin:0}
-.ami-area-guide .guide-links a{color:var(--g-ink);font:600 16px/1.4 Inter,sans-serif;text-decoration:underline;text-underline-offset:4px}
+.ami-area-guide .guide-links a{color:var(--g-ink);font:600 16px/1.4 var(--g-sans);text-decoration:underline;text-underline-offset:4px}
 .ami-area-guide .guide-links a,.ami-area-guide .ami-crumb a,.ami-area-guide .ami-stay-note a,.ami-area-guide .area-intro-text a,.ami-area-guide .neighborhood-desc a,.ami-area-guide .ami-more a{transition:color 150ms var(--g-ease-color,ease)}
 html body.guest-site.guest-shell.ami-area-guide .cta-section{background:var(--g-bg);padding:60px 40px;text-align:left;color:var(--g-ink)}
 html body.guest-site.guest-shell.ami-area-guide .cta-section .cta-title{color:var(--g-ink);max-width:20ch}
-html body.guest-site.guest-shell.ami-area-guide .cta-section .cta-subtitle{color:var(--g-ink);opacity:1;max-width:42ch;margin:0 0 32px;font:400 17px/1.55 Inter,sans-serif}
-html body.guest-site.guest-shell.ami-area-guide .cta-section .cta-btn{display:inline-flex;min-height:48px!important;padding:14px 24px!important;border-radius:4px!important;background:var(--g-accent)!important;color:var(--g-bg)!important;border:0!important;font:500 14px/1.35 Inter,sans-serif!important;text-decoration:none}
+html body.guest-site.guest-shell.ami-area-guide .cta-section .cta-subtitle{color:var(--g-ink);opacity:1;max-width:42ch;margin:0 0 32px;font:400 17px/1.55 var(--g-sans)}
+html body.guest-site.guest-shell.ami-area-guide .cta-section .cta-btn{display:inline-flex;min-height:48px!important;padding:14px 24px!important;border-radius:4px!important;background:var(--g-accent)!important;color:var(--g-bg)!important;border:0!important;font:500 14px/1.35 var(--g-sans)!important;text-decoration:none}
 .ami-area-guide .ami-glance{max-width:68ch;margin:0 auto 64px;padding:0 40px}
-.guest-site.ami-area-guide .ami-glance h3{font:600 26px/1.08 Inter,sans-serif;letter-spacing:-.03em;color:var(--g-ink);margin:0 0 16px}
-.ami-area-guide .ami-glance table{width:100%;border-collapse:collapse;font:400 15px/1.55 Inter,sans-serif}
-.ami-area-guide .ami-glance th{padding:12px 16px;text-align:left;background:var(--g-surface);color:var(--g-ink);font:600 15px/1.3 Inter,sans-serif;border:1px solid var(--g-line)}
+.guest-site.ami-area-guide .ami-glance h3{font:600 26px/1.08 var(--g-sans);letter-spacing:-.03em;color:var(--g-ink);margin:0 0 16px}
+.ami-area-guide .ami-glance table{width:100%;border-collapse:collapse;font:400 15px/1.55 var(--g-sans)}
+.ami-area-guide .ami-glance th{padding:12px 16px;text-align:left;background:var(--g-surface);color:var(--g-ink);font:600 15px/1.3 var(--g-sans);border:1px solid var(--g-line)}
 .ami-area-guide .ami-glance td{padding:12px 16px;border:1px solid var(--g-line);color:var(--g-ink)}
 .ami-area-guide .ami-glance tbody tr:nth-child(even) td{background:var(--g-surface)}
-.ami-area-guide .ami-more{max-width:68ch;margin:0 auto 24px;padding:0 40px;font:400 15px/1.55 Inter,sans-serif;color:var(--g-ink)}
+.ami-area-guide .ami-more{max-width:68ch;margin:0 auto 24px;padding:0 40px;font:400 15px/1.55 var(--g-sans);color:var(--g-ink)}
 .ami-area-guide .ami-more a{color:var(--g-ink);font-weight:600;text-decoration:underline;text-underline-offset:3px}
 html body.guest-site.guest-shell.ami-area-guide #sticky-book-bar{position:fixed;bottom:0;left:0;right:0;z-index:99;display:flex;justify-content:center;align-items:center;gap:16px;padding:12px 20px calc(12px + env(safe-area-inset-bottom));background:var(--g-bg)!important;background-image:none!important;border-top:1px solid var(--g-line)!important;box-shadow:none!important;transform:none!important;animation:none!important}
-html body.guest-site.guest-shell.ami-area-guide #sticky-book-bar>span{color:var(--g-ink)!important;font:600 15px/1.3 Inter,sans-serif!important}
-html body.guest-site.guest-shell.ami-area-guide #sticky-book-bar a{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:48px!important;padding:14px 24px!important;background:var(--g-accent)!important;background-image:none!important;color:var(--g-bg)!important;border:0!important;border-radius:4px!important;font:500 14px/1.35 Inter,sans-serif!important;text-decoration:none!important;white-space:nowrap!important}
+html body.guest-site.guest-shell.ami-area-guide #sticky-book-bar>span{color:var(--g-ink)!important;font:600 15px/1.3 var(--g-sans)!important}
+html body.guest-site.guest-shell.ami-area-guide #sticky-book-bar a{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:48px!important;padding:14px 24px!important;background:var(--g-accent)!important;background-image:none!important;color:var(--g-bg)!important;border:0!important;border-radius:4px!important;font:500 14px/1.35 var(--g-sans)!important;text-decoration:none!important;white-space:nowrap!important}
 html body.guest-site.guest-shell.ami-area-guide .mobile-cta-bar{display:none;background:var(--g-bg)!important;background-image:none!important;border-top:1px solid var(--g-line)!important;box-shadow:none!important;color:var(--g-ink)!important}
-html body.guest-site.guest-shell.ami-area-guide .mobile-cta-bar .cta-title{color:var(--g-ink)!important;font:600 15px/1.3 Inter,sans-serif!important}
-html body.guest-site.guest-shell.ami-area-guide .mobile-cta-bar .cta-subtitle{color:var(--g-muted)!important;font:400 13px/1.3 Inter,sans-serif!important}
+html body.guest-site.guest-shell.ami-area-guide .mobile-cta-bar .cta-title{color:var(--g-ink)!important;font:600 15px/1.3 var(--g-sans)!important}
+html body.guest-site.guest-shell.ami-area-guide .mobile-cta-bar .cta-subtitle{color:var(--g-muted)!important;font:400 13px/1.3 var(--g-sans)!important}
 html body.guest-site.guest-shell.ami-area-guide .mobile-cta-bar a[href^=tel]{width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;border-radius:8px!important;background:var(--g-surface)!important;color:var(--g-ink)!important}
-html body.guest-site.guest-shell.ami-area-guide .mobile-cta-bar .btn-gold{min-height:48px!important;padding:14px 24px!important;background:var(--g-accent)!important;color:var(--g-bg)!important;border:0!important;border-radius:4px!important;font:500 14px/1.35 Inter,sans-serif!important}
+html body.guest-site.guest-shell.ami-area-guide .mobile-cta-bar .btn-gold{min-height:48px!important;padding:14px 24px!important;background:var(--g-accent)!important;color:var(--g-bg)!important;border:0!important;border-radius:4px!important;font:500 14px/1.35 var(--g-sans)!important}
 @media(hover:hover) and (pointer:fine){
-html body.guest-site.guest-shell.ami-area-guide .area-hero .hero-cta:hover,html body.guest-site.guest-shell.ami-area-guide .cta-section .cta-btn:hover,html body.guest-site.guest-shell.ami-area-guide #sticky-book-bar a:hover,html body.guest-site.guest-shell.ami-area-guide .mobile-cta-bar .btn-gold:hover{background:#0f2e32!important;color:var(--g-bg)!important}
+html body.guest-site.guest-shell.ami-area-guide .area-hero .hero-cta:hover,html body.guest-site.guest-shell.ami-area-guide .cta-section .cta-btn:hover,html body.guest-site.guest-shell.ami-area-guide #sticky-book-bar a:hover,html body.guest-site.guest-shell.ami-area-guide .mobile-cta-bar .btn-gold:hover{background:#000000!important;color:var(--g-bg)!important}
 .ami-area-guide .highlight-card:hover,.ami-area-guide .thing-card:hover,.ami-area-guide .neighborhood-card:hover{border-color:var(--g-ink)}
 .ami-area-guide .guide-links a:hover,.ami-area-guide .ami-crumb a:hover,.ami-area-guide .ami-stay-note a:hover,.ami-area-guide .area-intro-text a:hover,.ami-area-guide .neighborhood-desc a:hover,.ami-area-guide .ami-more a:hover{color:var(--g-accent)}
 }

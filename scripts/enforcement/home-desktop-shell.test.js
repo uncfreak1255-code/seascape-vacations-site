@@ -46,6 +46,30 @@ test("home-desktop.css keeps the grid visible and never autoplays", () => {
   assert.doesNotMatch(transitions, /See all homes/);
 });
 
+test("empty scene-control CSS fails Airbnb arrow and dot contracts", () => {
+  assert.equal(/g-scene-dots/.test(""), false);
+  assert.equal(/width:32px;height:32px/.test(""), false);
+  assert.equal(/opacity:0/.test(""), false);
+});
+
+test("homepage scene controls use Airbnb solid arrows and bottom dots", () => {
+  const css = read("src/css/home-desktop.css");
+  const arrival = read("src/css/arrival.css");
+  const source = read("src/index.njk");
+  assert.match(source, /g-scene-dots/);
+  assert.match(source, /g-scene-count g-sr-only/);
+  assert.match(source, /uiIcon\('chevron-left'\)/);
+  assert.match(source, /uiIcon\('chevron-right'\)/);
+  assert.match(css, /\.g-scene-controls button>span\{[^}]*width:32px;height:32px/);
+  assert.match(css, /\.g-scene-controls button\{[^}]*width:44px;height:44px/);
+  assert.match(css, /background:var\(--g-bg\)/);
+  assert.match(css, /\.g-scene-dots/);
+  assert.match(css, /@media\(hover:hover\) and \(pointer:fine\)\{[\s\S]*\.g-scene-controls button\{opacity:0/);
+  assert.doesNotMatch(css, /border:1px solid #ffffff99/);
+  assert.doesNotMatch(arrival, /\.g-scene-controls button/);
+  assert.doesNotMatch(css, /#f6f3eb|#fffcf4|#f5eed6/i);
+});
+
 test("empty polish CSS fails cream, hover-gate and reduced-motion contracts", () => {
   assert.equal(/#fffcf4/.test(""), false);
   assert.equal(/@media\(hover:hover\) and \(pointer:fine\)/.test(""), false);

@@ -107,10 +107,18 @@ test('the Bradenton large-group button carries 16 guests and selected dates to T
   await page.getByRole('link', { name: 'Check dates for 16 at The Oasis', exact: true }).click();
   await expect(page).toHaveURL(/\/properties\/the-oasis\//);
   const booking = page.locator('#booking');
-  await expect(booking.getByLabel('Guests', { exact: true })).toHaveValue('16');
-  await booking.getByLabel('Arrival', { exact: true }).fill('2026-12-05');
-  await booking.getByLabel('Departure', { exact: true }).fill('2026-12-12');
-  await booking.getByRole('button', { name: 'Book these dates', exact: true }).click();
+  await expect(booking.locator('.g-guests')).toHaveValue('16');
+  await booking.locator('.g-arrive').fill('2026-12-05', { force: true });
+  await booking.locator('.g-depart').fill('2026-12-12', { force: true });
+  // Phone hides the booking card; the sticky bar owns the checkout press there.
+  const phone = page.viewportSize().width <= 700;
+  if (phone) {
+    const stickyCta = page.locator('.g-mobile-booking [data-booking-action]');
+    await expect(stickyCta).toHaveAttribute('href', /\/checkout\/189511/);
+    await stickyCta.click();
+  } else {
+    await booking.getByRole('button', { name: 'Book these dates', exact: true }).click();
+  }
   await expect(page).toHaveURL(/https:\/\/book\.seascape-vacations\.com\/checkout\/189511\?/);
   const checkout = new URL(page.url());
   expect(checkout.searchParams.get('start')).toBe('2026-12-05');

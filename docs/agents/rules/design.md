@@ -32,6 +32,10 @@ Claude loads it when it reads a file matching `paths:` above, through the
 - An approved mock or direction is the implementation contract: build it
   closely and name any deviation with its source, accessibility, performance,
   or responsive reason.
+- Carve-out (Sawyer, 2026-12-02): for phone property pages and the phone home
+  page, "copy Airbnb" is the spec (`DESIGN.md` -> Phone property pages). Do not
+  ask for variants there; build the closest version and ask only for one phone
+  check. Everywhere else the variants rule below still applies.
 - Sawyer cannot steer design by describing it. For any visible design change,
   show two or three rendered variants (deploy-preview links or screenshots),
   each anchored to a named reference site you inspected, and ask

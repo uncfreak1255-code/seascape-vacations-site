@@ -11,9 +11,9 @@ test("stay-family-pool — Waterline type and surfaces cannot fall back to the l
     paper: getComputedStyle(document.body).backgroundColor,
     faqRadius: getComputedStyle(document.querySelector(".faq-item")).borderRadius,
   }));
-  // Existing DESIGN.md's Waterline type, paper and open FAQ treatment.
-  assert.match(styles.heading, /Inter/);
-  assert.equal(styles.paper, "rgb(246, 243, 235)");
+  // v4 type + canvas (Plus Jakarta Sans, Sawyer 2026-12-03); open FAQ stays square.
+  assert.match(styles.heading, /Plus Jakarta Sans/);
+  assert.equal(styles.paper, "rgb(255, 255, 255)");
   assert.equal(styles.faqRadius, "0px");
 });
 

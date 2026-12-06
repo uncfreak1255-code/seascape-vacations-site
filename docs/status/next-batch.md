@@ -5,6 +5,11 @@ bounded measurement action is described in
 `docs/briefs/2026-10-18-seo-measurement-closure.md`; its private owner handoff
 tracks acknowledgement, source/release evidence and evaluation separately.
 
+The current approved work queue is [December 2026 priorities](../plans/2026-12-content-priorities.md),
+approved by Sawyer on December 2 and superseding November's queue. That approval
+does not open expansion or alter the measurement receipt, gates or historical
+execution record below.
+
 ## Reread Contract
 
 - `docs/status/next-batch.md` is the only canonical reread handoff surface.

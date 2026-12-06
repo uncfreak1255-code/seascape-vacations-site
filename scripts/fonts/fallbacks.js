@@ -1,5 +1,5 @@
 // Match the local fallback's advance and vertical metrics to each committed
-// web font. A face that misses first paint must not replace text mid-visit.
+// web font. The current guest typeface retains its approved swap policy.
 const fs = require('node:fs');
 const path = require('node:path');
 const { metrics } = require('./fallbacks.json');
@@ -9,7 +9,7 @@ const declarations = metrics.map(row => `@font-face{font-family:'${alias(row.fam
 
 function rewriteFontFamilies(css) {
   css = css.replace(/@font-face\s*\{[^}]*\}/gi, face =>
-    /url\([^)]*\/assets\/fonts\//.test(face)
+    /url\([^)]*\/assets\/fonts\//.test(face) && !/font-family\s*:\s*['\x22]?Plus Jakarta Sans\b/i.test(face)
       ? face.replace(/font-display\s*:\s*(?:swap|block|fallback|auto)/gi, 'font-display:optional')
       : face);
   for (const family of families) {

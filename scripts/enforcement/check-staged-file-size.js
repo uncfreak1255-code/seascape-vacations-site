@@ -25,6 +25,8 @@ const IGNORED = [
   /^src\/_data\/[^/]+\.json$/,
   /^docs\/portfolio\/pseo-inventory-triage\.md$/,
   /^config\/perf-ratchet\.json$/,
+  // Written by scripts/agent-text-audit/inventory.js and ablation/grade.js.
+  /^scripts\/agent-text-audit\/(inventory\.json|ablation\/(scorecard|conditions\.lock)\.json)$/,
   /\.min\.(js|css)$/,
   /\.map$/,
 ];

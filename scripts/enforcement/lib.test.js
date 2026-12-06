@@ -77,6 +77,21 @@ test("findForbiddenSourcePaths flags legacy source-of-truth violations only", ()
   ]);
 });
 
+test("findForbiddenSourcePaths flags generated _site output", () => {
+  assert.deepEqual(
+    findForbiddenSourcePaths(["_site/index.html", "src/_site-notes.njk", "docs/_site/readme.md"]),
+    ["_site/index.html"]
+  );
+});
+
+test("generated _site output is ignored by git and never tracked", () => {
+  const tracked = spawnSync("git", ["ls-files", "--", "_site"], { encoding: "utf8" });
+  assert.equal(tracked.status, 0);
+  assert.equal(tracked.stdout.trim(), "", "_site/ is build output; edit src/ instead");
+  const ignored = spawnSync("git", ["check-ignore", "-q", "_site/index.html"], { encoding: "utf8" });
+  assert.equal(ignored.status, 0, ".gitignore must keep ignoring _site/");
+});
+
 test("findForbiddenSourcePaths empty input fails", () => {
   assert.throws(() => findForbiddenSourcePaths([]), /non-empty changed-files list/);
   assert.throws(() => findForbiddenSourcePaths(), /non-empty changed-files list/);

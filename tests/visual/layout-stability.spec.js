@@ -44,7 +44,7 @@ test('catalog compare controls keep their space before enhancement', async ({ pa
   } finally { release(); }
 });
 
-test('booking answers do not move the panel or its following action', async ({ page }) => {
+test('booking answers do not move the panel or its following action', async ({ page, isMobile }) => {
   await registerStableNetwork(page);
   let release;
   const ready = new Promise(resolve => { release = resolve; });
@@ -56,26 +56,38 @@ test('booking answers do not move the panel or its following action', async ({ p
     await page.goto('/properties/dockside-dreams/?arrive=2027-03-05&depart=2027-03-12&guests=8');
     await expect(page.locator('.g-form-status')).toHaveText('Checking these dates.');
     await page.evaluate(() => document.fonts.ready);
-    const before = await rect(page.locator('#booking'));
-    const button = await rect(page.locator('.g-booking [data-booking-action]'));
+    const panel = page.locator(isMobile ? '.g-mobile-booking' : '#booking');
+    const action = panel.locator('[data-booking-action]');
+    await expect(panel).toBeVisible();
+    await expect(action).toBeVisible();
+    const before = await rect(panel);
+    const button = await rect(action);
     release();
     await expect(page.locator('.g-form-status')).toContainText('These dates are open.');
-    sameBox(before, await rect(page.locator('#booking')));
-    sameBox(button, await rect(page.locator('.g-booking [data-booking-action]')));
+    sameBox(before, await rect(panel));
+    sameBox(button, await rect(action));
   } finally { release(); }
 });
 
-test('review digits have equal widths when the selected review changes', async ({ page }) => {
+test('review controls keep their bounds when the selected review changes', async ({ page, isMobile }) => {
   await registerStableNetwork(page);
   await page.goto('/properties/dockside-dreams/');
   await page.evaluate(() => document.fonts.ready);
   await page.locator('#reviews').scrollIntoViewIfNeeded();
   const count = page.locator('.review-count');
   await expect(count).toHaveText('01 / 03');
-  const before = await rect(count);
-  await page.getByRole('button', { name: 'Next review', exact: true }).click();
+  const track = page.locator('.review-track');
+  const frame = isMobile ? track : count;
+  await expect(frame).toBeVisible();
+  const before = await rect(frame);
+  if (isMobile) {
+    await expect(page.getByRole('button', { name: 'Next review', exact: true })).toBeHidden();
+    await track.press('ArrowRight');
+  } else {
+    await page.getByRole('button', { name: 'Next review', exact: true }).click();
+  }
   await expect(count).toHaveText('02 / 03');
-  sameBox(before, await rect(count));
+  sameBox(before, await rect(frame));
 });
 
 test('the compare button keeps its bounds when its label changes', async ({ page }) => {

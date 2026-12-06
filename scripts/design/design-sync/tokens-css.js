@@ -1,3 +1,4 @@
+const guestUiFont = require("./fonts-assets");
 "use strict";
 /**
  * tokens.css and the @font-face rules for the design-system bundle, built from
@@ -54,7 +55,7 @@ function tokensCss(wl, stamp) {
   --wl-rule:${C.rule};         /* line alias */
   --wl-soft:${C.soft};         /* surface alias */
   --wl-font-display:'${T.display.fontFamily}',Georgia,serif;
-  --wl-font-body:${T.body.fontFamily},system-ui,sans-serif;
+  --wl-font-body:'${T.body.fontFamily}',system-ui,sans-serif;
   --wl-display-weight:${T.display.fontWeight};
   --wl-display-lh:${T.display.lineHeight};
   --wl-display-ls:${T.display.letterSpacing};
@@ -68,7 +69,7 @@ function tokensCss(wl, stamp) {
 ${scaleTokens(wl)}
 }
 ${fontFace("fonts/")}
-@font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url('fonts/inter-latin-wght-3100e775e861.woff2') format('woff2');}
+${guestUiFont.faceCss}
 `;
 }
 
