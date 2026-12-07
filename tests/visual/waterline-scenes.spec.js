@@ -10,6 +10,17 @@ async function visit(page) {
   await page.goto('/?'+trip, {waitUntil:'networkidle'});
 }
 
+// Desktop previews the home in the hero and opens it from the visible grid.
+async function openPreviewedHome(page) {
+  const scene = page.locator('.g-scene:visible');
+  const name = await scene.getByRole('heading').innerText();
+  const card = page.locator('.g-postcard a').filter({
+    has: page.getByRole('heading', { name, exact: true }),
+  });
+  await expect(card).toHaveAttribute('href', await scene.locator('a').getAttribute('href'));
+  await card.click();
+}
+
 test('every manual scene keeps its identity, own photo, facts and trip link', async ({page}) => {
   await visit(page);
   for (const home of homes) {
@@ -27,7 +38,7 @@ test('every manual scene keeps its identity, own photo, facts and trip link', as
     expect(url.pathname).toBe('/properties/'+home.slug+'/');
     expect(url.searchParams.get('arrive')).toBe('2026-11-07');expect(url.searchParams.get('guests')).toBe('8');
   }
-  await page.locator('.g-scene:visible a').click();
+  await openPreviewedHome(page);
   await expect(page.getByRole('heading',{level:1})).toHaveText(homes[homes.length - 1].name);
   await expect(page.getByLabel('Arrival',{exact:true})).toHaveValue('2026-11-07');
 });
@@ -92,7 +103,7 @@ test('editing the homepage trip carries it into a home even before search is sub
   await closeTripSheet(page);
   await selectScene(page,'dockside-dreams');
   await expect(page.locator('.g-scene:visible')).toHaveAttribute('data-scene','dockside-dreams');
-  await page.locator('.g-scene:visible a').click();
+  await openPreviewedHome(page);
   await expect(page).toHaveURL(/\/properties\/dockside-dreams\/\?/);
   await expect(page.getByLabel('Arrival',{exact:true})).toHaveValue('2026-12-05');
   await expect(page.getByLabel('Departure',{exact:true})).toHaveValue('2026-12-12');
