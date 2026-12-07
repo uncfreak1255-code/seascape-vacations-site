@@ -165,7 +165,7 @@ Open a PR when:
 
 - the task has a reviewable scope
 - the branch is meant to land in `main`
-- the user has reviewed any visible site changes first
+- Sawyer has reviewed visible changes when required by `AGENTS.md` (Business Priorities And Experiments) or `docs/process/design-review-workflow.md`
 
 When a PR needs another PR that has not merged yet, branch it from that PR's
 branch and set its base to that branch, or branch from `origin/main` and have
