@@ -6,7 +6,7 @@ import { installLocalOnlyRoutes, properties } from "./site-flows-network";
 import type { NetworkState } from "./site-flows-network";
 
 const test = base.extend<{ network: NetworkState }>({
-  network: async ({ browser }, use) => {
+  network: [async ({ browser }, use) => {
     const state: NetworkState = {
       availabilityCalls: [],
       availabilityReplies: [],
@@ -33,7 +33,7 @@ const test = base.extend<{ network: NetworkState }>({
     })();`);
     await installLocalOnlyRoutes(browser, state);
     await use(state);
-  },
+  }, { auto: true }],
 });
 
 test("browser date fixture is installed before site date validation runs", async ({ app, browser, screen }) => {
