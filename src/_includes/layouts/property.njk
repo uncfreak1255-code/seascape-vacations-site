@@ -121,3 +121,5 @@ pageScript: "/assets/js/property-gallery.js"
   <div class="g-mobile-booking" hidden><button class="g-mobile-dates" type="button" data-dates-open aria-haspopup="dialog"><span data-mobile-trip>Add dates for prices</span>{% if airbnbRow and not airbnbRow.isNew %}<strong aria-hidden="true">★ {{ airbnbRow.rating }}</strong>{% else %}<strong>{{ property.name }}</strong>{% endif %}</button><a data-property-slug="{{ property.slug }}" class="g-button btn-brand" href="#booking" data-booking-action data-track-event="property_check_availability_click" data-page-slug="{{ property.slug }}" data-placement="property_mobile_booking">Check availability</a></div>
   <dialog class="g-photo-dialog" aria-label="{{ property.name }} photo gallery"><div><h2>{{ property.name }}</h2><button type="button" data-close-gallery>Close</button></div><div class="g-photo-grid">{% for photo in property.photography.photos %}<img data-property-photo="{{ property.slug }}" data-gallery-src="{{ photo.src }}" alt="{{ photo.alt }}" width="{{ photo.width }}" height="{{ photo.height }}">{% endfor %}</div></dialog>
 </div>
+
+<script defer src="/assets/js/property-availability-events.js"></script>
