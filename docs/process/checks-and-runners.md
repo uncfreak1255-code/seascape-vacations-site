@@ -27,6 +27,11 @@ browser run and server shutdown. A competing build or safe-commit proof in
 the same worktree waits, then reports the existing timeout if testing is still
 running. Let the visual run finish before retrying that command.
 
+If a property film plays to the end but fails on Replay, check the local
+server's response to a byte-range request for that MP4. The public host
+returns `206 Partial Content` with `video/mp4` and a `Content-Range`.
+Chromium's seekable range should span the film when it ends.
+
 Before publishing browser JavaScript or CSS changes, run `npm run perf:budget`
 and then `npm run perf:ratchet` against the fresh reports from that same source.
 `verify:release` does not include these performance checks. Inspect byte growth;
