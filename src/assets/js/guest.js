@@ -89,6 +89,7 @@
       if(link)control.href=outbound?(tracking?tracking.buildBookingEngineHandoffUrl(handoff,control):handoff):booked?openHomes:'#booking';
     });
     bookingForm.querySelector('.g-form-status').textContent=message;
+    bookingForm.dataset.availabilityState=state;
   }
   function syncTrip() {
     var stayCheck=null;
@@ -187,7 +188,7 @@
       if(Boolean(arrive.value)!==Boolean(depart.value)||(arrive.value&&depart.value<=arrive.value)){depart.setCustomValidity('Choose a departure after arrival, or clear both dates.');depart.reportValidity();return;}
       if(!form.reportValidity())return;
       var count=Number(guests.value||0),max=Number(form.dataset.maxGuests);
-      if(form.dataset.bookingUrl&&count>max){status.textContent='This home hosts up to '+max+' guests. Compare the collection or ask us about separate homes.';emit('property_group_no_fit',{guest_count:count});return;}
+      if(form.dataset.bookingUrl&&count>max){status.textContent='This home hosts up to '+max+' guests. Compare the collection or ask us about separate homes.';form.dataset.availabilityState='oversized';emit('property_group_no_fit',{guest_count:count});return;}
       var pressed=[trip.arrive,trip.depart,trip.guests].join('|');
       delete trip.arrive;delete trip.depart;delete trip.guests;
       if(arrive.value){trip.arrive=arrive.value;trip.depart=depart.value;}
@@ -202,7 +203,7 @@
       if(bookingState==='invalid'||pressed!==[trip.arrive,trip.depart,trip.guests].join('|')){tripNotice='';syncTrip();}
       else if(bookingState==='open'||bookingState==='failed'){checkoutLink.click();return;}
       else if(bookingState==='booked'){location.assign(openHomes);return;}
-      if(bookingState==='none'){status.textContent='Choose your arrival and departure dates.';arrive.focus();}
+      if(bookingState==='none'){form.dataset.availabilityState='none';status.textContent='Choose your arrival and departure dates.';arrive.focus();}
       else if(bookingState==='needs-guests')guests.focus();
       else if(bookingState==='restricted')arrive.focus();
     });
