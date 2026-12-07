@@ -98,7 +98,10 @@ agent PR carries Sawyer's account, so routing by actor sent them all there.
   routes, reproduced locally on the runner Mac). Before refreshing, run
   `npm run test:visual` on `main`; if the failing routes match merged intended
   changes, refresh them in one PR. A failure that is not a screenshot diff is a
-  stale test, not a baseline: fix the test.
+  stale test, not a baseline: fix the test. On 2026-12-07 all 68 screenshots
+  failed on every PR: #1154 committed pictures rendered outside the workflow
+  (Linux text rendering), which never match hosted macOS. Only the workflow's
+  bot commit may change a baseline.
 - Each `npm run test:visual` (and the CI job summary) ends with "Visual
   failures: new vs inherited", which compares the run with
   `tests/visual/known-failures.json`, the failures `main` already had. Only
