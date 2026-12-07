@@ -8,6 +8,10 @@ const { execFileSync } = require("node:child_process");
 const { createHash } = require("node:crypto");
 const sharp = require("sharp");
 
+// Each distinct raster is decoded once. Retaining libvips operations for this scan
+// costs memory alongside the decoded-format cache below.
+sharp.cache(false);
+
 const projectRoot = path.resolve(__dirname, "..", "..");
 
 // Why this exists: on 2026-07-28, images/anna-maria-island-og.jpg reached main as
@@ -206,23 +210,21 @@ function localImageReferences(entries) {
 test("tracked raster images contain valid image data", async () => {
   const broken = [];
 
-  for (const rel of trackedImages()) {
-    const ext = path.extname(rel).toLowerCase();
-    if (ext === SVG_EXTENSION) {
-      continue;
-    }
-
+  const rasters = trackedImages().filter((rel) => path.extname(rel).toLowerCase() !== SVG_EXTENSION);
+  async function inspect(rel) {
     const absolute = path.join(projectRoot, rel);
-    if (!fs.existsSync(absolute)) {
-      continue; // deleted-but-staged states are the diff's problem, not this test's
-    }
-
+    if (!fs.existsSync(absolute)) return; // Deleted paths are handled by the diff.
     const buffer = fs.readFileSync(absolute);
-
     if (!(await decodeImage(buffer))) {
       broken.push(`${rel}: image does not fully decode (head: ${describeHead(buffer)})`);
     }
   }
+
+  // Limit simultaneous pixel buffers even when the repository contains many large photos.
+  for (let start = 0; start < rasters.length; start += 2) {
+    await Promise.all(rasters.slice(start, start + 2).map(inspect));
+  }
+  broken.sort();
 
   assert.deepEqual(
     broken,

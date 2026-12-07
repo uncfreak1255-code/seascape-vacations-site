@@ -3,7 +3,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const sharp = require("sharp");
-const { test } = require("@playwright/test");
+const { expect, test } = require("@playwright/test");
 const { moneyRoutes } = require("./routes");
 const { gotoMarketingRoute, registerStableNetwork } = require("./test-helpers");
 
@@ -150,8 +150,7 @@ function lum(r, g, b) {
   return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
 }
 
-async function meanBackground(png, box) {
-  const { data, info } = await sharp(png).raw().toBuffer({ resolveWithObject: true });
+function meanBackground({ data, info }, box) {
   const x0 = Math.max(0, Math.floor(box.x));
   const y0 = Math.max(0, Math.floor(box.y));
   const x1 = Math.min(info.width, Math.ceil(box.x + box.width));
@@ -211,21 +210,6 @@ for (const [family, [slug, bodyClass]] of Object.entries(WHOLE_PAGE_FAMILIES)) {
   });
 }
 
-// -- F1: no visible text below the 12px floor --
-
-for (const routeConfig of floorRoutes) {
-  test(`${routeConfig.slug} — F1 no text below 12px`, async ({ page }, testInfo) => {
-    await gotoMarketingRoute(page, routeConfig);
-    const offenders = await page.evaluate(collectSmallText, WHOLE_PAGE_CLASSES);
-    assert.equal(
-      offenders.length,
-      0,
-      `F1 min font size violations on ${routeConfig.slug} @ ${testInfo.project.name} (floor 12px, ${offenders.length} found):\n` +
-        offenders.map((o) => `  ${o.sel} ${o.size}px "${o.text}"`).join("\n")
-    );
-  });
-}
-
 // -- F2: mobile tap targets reach 44x44 --
 
 for (const routeConfig of floorRoutes) {
@@ -260,11 +244,17 @@ for (const routeConfig of floorRoutes) {
   });
 }
 
-// -- F3: no horizontal overflow at 360, 375, 393 (mobile) or the desktop viewport --
-
+// F1 reads the default layout before F3 resizes the same page. A text violation
+// is soft so overflow still runs and CI can report both defects.
 for (const routeConfig of floorRoutes) {
-  test(`${routeConfig.slug} — F3 no horizontal overflow`, async ({ page }, testInfo) => {
+  test(`${routeConfig.slug} — F1 no text below 12px and F3 no horizontal overflow`, async ({ page }, testInfo) => {
     await gotoMarketingRoute(page, routeConfig);
+    const offenders = await page.evaluate(collectSmallText, WHOLE_PAGE_CLASSES);
+    expect.soft(
+      offenders.length,
+      `F1 min font size violations on ${routeConfig.slug} @ ${testInfo.project.name} (floor 12px, ${offenders.length} found):\n` +
+        offenders.map((o) => `  ${o.sel} ${o.size}px "${o.text}"`).join("\n")
+    ).toBe(0);
 
     const base = await page.evaluate(measureOverflow);
     assert.ok(
@@ -333,9 +323,9 @@ if (!homeRoute) {
 
 for (const slug of SCENES) {
   test(`home — F4 hero contrast holds for the ${slug} scene`, async ({ page }, testInfo) => {
-    await gotoMarketingRoute(page, homeRoute);
     const isMobileProject = testInfo.project.name === "mobile-chromium";
     test.skip(isMobileProject, "Phones show the homepage as a list of homes with no hero (PR #892); desktop still covers the hero.");
+    await gotoMarketingRoute(page, homeRoute);
     const selectors = heroTextSelectors();
 
     await selectScene(page,slug);
@@ -403,8 +393,9 @@ for (const slug of SCENES) {
     );
 
     const failures = [];
+    const pixels = await sharp(png).raw().toBuffer({ resolveWithObject: true });
     for (const item of boxes) {
-      const background = await meanBackground(png, item.box);
+      const background = meanBackground(pixels, item.box);
       const contrast = contrastOf(item.color, background);
       const floor = item.size >= 24 ? 3 : 4.5;
       if (contrast === null || contrast < floor) {
