@@ -9,19 +9,19 @@
       "stylesheet": 88615
     },
     "/property-management/": {
-      "script": 95492,
+      "script": 95591,
       "stylesheet": 67202
     },
     "/property-management/vacation-rental-licensing-florida/": {
-      "script": 65325,
+      "script": 65434,
       "stylesheet": 79141
     },
     "/property-management/vacation-rental-management-fees-florida/": {
-      "script": 65325,
+      "script": 65434,
       "stylesheet": 79141
     },
     "/property-management/vrbo-management-services-florida/": {
-      "script": 65325,
+      "script": 65434,
       "stylesheet": 79141
     },
     "/stays/anna-maria-island-beachfront-rentals/": {
@@ -2129,6 +2129,38 @@
       "to": 58648,
       "reason": "Phone home page Airbnb app look (PR #1148, Sawyer 2026-12-02): home-deck.js names the tapped card photo for the card-to-page transition, home-deck.css adds phone card press and three transition names, guest-menu.js adds card press (+18 bytes elsewhere)",
       "date": "2026-12-03"
+    },
+    {
+      "route": "/property-management/",
+      "metric": "script",
+      "from": 95492,
+      "to": 95591,
+      "reason": "Owner intake hidden-prompt correction (agent-issues #203): shared owner-heard-about.js adds 109 bytes to disable hidden optional input. Lighthouse on e712ff9 plus correction, 24 samples across 8 routes: hub +99 bytes, three owner landers +109 each. Timing and transfer ceilings unchanged.",
+      "date": "2026-12-06"
+    },
+    {
+      "route": "/property-management/vacation-rental-management-fees-florida/",
+      "metric": "script",
+      "from": 65325,
+      "to": 65434,
+      "reason": "Owner intake hidden-prompt correction (agent-issues #203): shared owner-heard-about.js adds 109 bytes to disable hidden optional input. Lighthouse on e712ff9 plus correction, 24 samples across 8 routes: hub +99 bytes, three owner landers +109 each. Timing and transfer ceilings unchanged.",
+      "date": "2026-12-06"
+    },
+    {
+      "route": "/property-management/vacation-rental-licensing-florida/",
+      "metric": "script",
+      "from": 65325,
+      "to": 65434,
+      "reason": "Owner intake hidden-prompt correction (agent-issues #203): shared owner-heard-about.js adds 109 bytes to disable hidden optional input. Lighthouse on e712ff9 plus correction, 24 samples across 8 routes: hub +99 bytes, three owner landers +109 each. Timing and transfer ceilings unchanged.",
+      "date": "2026-12-06"
+    },
+    {
+      "route": "/property-management/vrbo-management-services-florida/",
+      "metric": "script",
+      "from": 65325,
+      "to": 65434,
+      "reason": "Owner intake hidden-prompt correction (agent-issues #203): shared owner-heard-about.js adds 109 bytes to disable hidden optional input. Lighthouse on e712ff9 plus correction, 24 samples across 8 routes: hub +99 bytes, three owner landers +109 each. Timing and transfer ceilings unchanged.",
+      "date": "2026-12-06"
     }
   ]
 }

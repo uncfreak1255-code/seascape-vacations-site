@@ -118,7 +118,7 @@
 .g-booking .g-trip-form label{font:600 12px var(--g-sans);color:var(--g-muted)}
 .g-booking .g-trip-form input,.g-booking .g-trip-form select{height:44px;border:0;font-size:15px;background:transparent}
 .g-booking .g-trip-form>button{grid-column:1/-1;margin-top:12px;min-height:52px;border-radius:8px;font:600 16px var(--g-sans)}
-.g-booking .g-trip-form .g-form-status{grid-column:1/-1;margin:12px 0 0}
+.g-booking .g-trip-form .g-form-status{grid-column:1/-1;margin:12px 0 0;min-block-size:3lh}
 .g-booking .g-inline-link{display:inline-flex;min-height:44px;align-items:center;margin-top:4px}
 
 .g-sheets-ready .g-amenities .g-amenity-extra{display:none}

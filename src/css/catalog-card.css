@@ -8,6 +8,10 @@
 .guest-site .catalog-card-body{padding:12px 0 0 48px}
 .guest-site .catalog-card h3{font-size:40px;line-height:1.04}
 .guest-site .catalog-card-specs{font-size:13px}
+.catalog-card-topline{min-block-size:44px}
+.catalog-compare-toggle{inline-size:7rem;flex:none}
+.catalog-shortlist>div{inline-size:14rem;flex-shrink:0;font-variant-numeric:tabular-nums}
+@media(max-width:900px){.catalog-shortlist>div{inline-size:auto;min-inline-size:0;flex:1}}
 .guest-site .catalog-card-reason{border:0;padding:0;margin-top:16px}
 .guest-site .catalog-card-reason .section-tag{display:none}
 .guest-site .catalog-card-reason p{font-size:17px}

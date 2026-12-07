@@ -143,7 +143,8 @@
   .stay-collection .cta-actions { align-items: stretch; }
   .stay-collection .cta-actions a { flex: 1 1 auto; }
   .stay-collection main + .sticky-mobile-cta + p { padding: 24px 16px; }
-  .stay-collection .sticky-mobile-cta { display: flex; position: fixed; bottom: 0; left: 0; right: 0; z-index: 120; align-items: center; gap: 12px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: var(--g-ink); color: var(--g-paper); }
+  /* The 48px booking action may arrive in a later HTML chunk than the 44px phone link. */
+  .stay-collection .sticky-mobile-cta { display: flex; position: fixed; bottom: 0; left: 0; right: 0; z-index: 120; align-items: center; gap: 12px; min-block-size:calc(48px + 24px + env(safe-area-inset-bottom)); padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: var(--g-ink); color: var(--g-paper); }
   .stay-collection .sticky-mobile-cta .btn { flex: 1; min-width: 0; padding: 14px 12px; background: var(--g-citron); border-color: var(--g-citron); color: var(--g-ink); font-size: 13px; }
   .stay-collection .sticky-phone { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 44px; height: 44px; border: 1px solid var(--g-paper); border-radius: 4px; }
 }

@@ -2,12 +2,6 @@
   'use strict';
   if (!document.body.classList.contains('guest-site')) return;
   var tracking = window.SeascapeConversionTracking;
-  if (tracking) document.querySelectorAll('[data-email-capture-root]').forEach(function (root) {
-    var form = root.querySelector('[data-guest-email-form]');
-    if (form) form.hidden = false;
-    var fallback = root.querySelector('[data-email-capture-unavailable]');
-    if (fallback) fallback.hidden = true;
-  });
   // Homepage leave-the-page signup: desktop only, once a week, never after a signup.
   var exitSignup = document.querySelector('[data-home-exit-signup]');
   if (exitSignup && tracking && typeof exitSignup.showModal === 'function' && window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
