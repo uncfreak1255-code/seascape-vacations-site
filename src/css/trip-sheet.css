@@ -180,6 +180,7 @@ body:has(.ts-dialog[open]){overflow:hidden}
   html .guest-site input:not([type=checkbox]):not([type=radio]),html .guest-site select,html .guest-site textarea{border-radius:var(--r-field);font-size:16px}
   /* Photos: hairline neutral edge so light photos keep their shape */
   html .guest-site .ts-strip,.g-postcard-photo,html .guest-site .catalog-page .catalog-card-media{outline:1px solid oklch(0 0 0 / .1);outline-offset:-1px}
+  html .guest-site .ts-strip:focus-visible{outline:2px solid var(--g-ink);outline-offset:-2px}
   /* Cards press like a native tile */
   .g-home .g-postcard,html .guest-site .catalog-page .catalog-card{transition:transform 160ms cubic-bezier(.23,1,.32,1)}
   .g-home .g-postcard:active,html .guest-site .catalog-page .catalog-card:active{transform:scale(.98)}
