@@ -37,8 +37,10 @@
     if (!form || typeof form.querySelector !== "function") return;
     var promptField = form.querySelector(".owner-heard-about-prompt");
     var select = form.querySelector('[name="heard_about"]');
+    var prompt = form.querySelector('[name="heard_about_prompt"]');
     if (!promptField) return;
     var open = isAi(select && select.value);
+    if (prompt) prompt.disabled = !open;
     promptField.classList.toggle("is-open", open);
     if (open) promptField.removeAttribute("hidden");
     else promptField.setAttribute("hidden", "");

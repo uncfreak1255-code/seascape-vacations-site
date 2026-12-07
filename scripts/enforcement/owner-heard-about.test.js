@@ -61,15 +61,24 @@ function fakeForm({ heard = "", prompt = "best vacation rental manager in Braden
       if (name === "hidden") this.hidden = false;
     }
   };
-  const select = { value: heard, addEventListener() {} };
-  const promptInput = { value: prompt, addEventListener() {} };
+  const select = {
+    value: heard,
+    addEventListener(type, handler) {
+      if (type === "change") this.change = handler;
+    }
+  };
+  const promptInput = { value: prompt, disabled: false, addEventListener() {} };
+  const count = { textContent: "" };
   return {
     promptField,
+    promptInput,
+    count,
     select,
     querySelector(selector) {
       if (selector === '[name="heard_about"]') return select;
       if (selector === '[name="heard_about_prompt"]') return promptInput;
       if (selector === ".owner-heard-about-prompt") return promptField;
+      if (selector === "[data-heard-about-count]") return count;
       return null;
     }
   };
@@ -85,6 +94,9 @@ test("both owner form UIs share the optional heard-about partial", () => {
   assert.match(partial, /data-heard-about-count/);
   assert.doesNotMatch(partial, /\brequired\b/);
   assert.doesNotMatch(partial, /owner-heard-about-prompt"[^>]*\bhidden\b/);
+  const promptMarkup = partial.match(/<input\b[^>]*name="heard_about_prompt"[^>]*>/);
+  assert.ok(promptMarkup, "shared prompt input exists for the no-JavaScript fallback");
+  assert.doesNotMatch(promptMarkup[0], /\bdisabled\b/);
   const sourceFields = read("_includes", "partials", "owner-form-source-fields.njk");
   assert.ok(sourceFields.includes('src="/assets/js/owner-heard-about.js"'));
   assert.ok(sourceFields.includes('document.documentElement.classList.add("sv-js")'));
@@ -183,6 +195,7 @@ test("JS shows the prompt only for AI sources", () => {
   heardAboutJs.syncPrompt(aiForm);
   assert.equal(aiForm.promptField.hidden, false);
   assert.equal(aiForm.promptField.classList._open, true);
+  assert.equal(aiForm.promptInput.disabled, false);
   assert.deepEqual(heardAboutJs.readHeardAbout(aiForm), {
     heard_about: "chatgpt",
     heard_about_prompt: "best vacation rental manager in Bradenton"
@@ -191,11 +204,35 @@ test("JS shows the prompt only for AI sources", () => {
   const mapsForm = fakeForm({ heard: "google_maps" });
   heardAboutJs.syncPrompt(mapsForm);
   assert.equal(mapsForm.promptField.hidden, true);
+  assert.equal(mapsForm.promptInput.disabled, true);
   assert.equal(heardAboutJs.readHeardAbout(mapsForm).heard_about_prompt, "");
   assert.equal(heardAboutJs.isAi("google"), false);
   assert.equal(heardAboutJs.isAi("google_ai"), true);
-  for (const value of HEARD_ABOUT_VALUES) {
-    assert.equal(heardAboutJs.readHeardAbout(fakeForm({ heard: value })).heard_about, value);
+  for (const value of ["", ...HEARD_ABOUT_VALUES]) {
+    const form = fakeForm({ heard: value });
+    const open = HEARD_ABOUT_AI_VALUES.includes(value);
+    heardAboutJs.syncPrompt(form);
+    assert.equal(form.promptField.hidden, !open, value || "default");
+    assert.equal(form.promptInput.disabled, !open, value || "default");
+    assert.equal(heardAboutJs.readHeardAbout(form).heard_about, value);
+  }
+});
+
+test("binding and source changes disable only the prompt while retaining its value and count", () => {
+  const prompt = "Synthetic owner-form regression prompt";
+  const form = fakeForm({ prompt });
+  const { win } = trackingWindow(form);
+  heardAboutJs.bind(win);
+  assert.equal(form.promptInput.disabled, true);
+
+  for (const value of ["chatgpt", "referral", "other_ai", "", "google_ai"]) {
+    form.select.value = value;
+    form.select.change();
+    const open = HEARD_ABOUT_AI_VALUES.includes(value);
+    assert.equal(form.promptInput.disabled, !open, value || "default");
+    assert.equal(form.promptField.hidden, !open, value || "default");
+    assert.equal(form.promptInput.value, prompt);
+    assert.equal(form.count.textContent, `${prompt.length}/500`);
   }
 });
 
