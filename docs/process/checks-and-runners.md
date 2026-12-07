@@ -27,6 +27,11 @@ browser run and server shutdown. A competing build or safe-commit proof in
 the same worktree waits, then reports the existing timeout if testing is still
 running. Let the visual run finish before retrying that command.
 
+If a property film plays to the end but fails on Replay, check the local
+server's response to a byte-range request for that MP4. The public host
+returns `206 Partial Content` with `video/mp4` and a `Content-Range`.
+Chromium's seekable range should span the film when it ends.
+
 Before publishing browser JavaScript or CSS changes, run `npm run perf:budget`
 and then `npm run perf:ratchet` against the fresh reports from that same source.
 `verify:release` does not include these performance checks. Inspect byte growth;
@@ -97,8 +102,10 @@ agent PR carries Sawyer's account, so routing by actor sent them all there.
   stale baselines. On 2026-11-23 it failed on every PR for that reason (42
   routes, reproduced locally on the runner Mac). Before refreshing, run
   `npm run test:visual` on `main`; if the failing routes match merged intended
-  changes, refresh them in one PR. A failure that is not a screenshot diff is a
-  stale test, not a baseline: fix the test. On 2026-12-07 all 68 screenshots
+  changes, refresh them in one PR. For an interaction or accessibility failure,
+  reproduce the user action and compare it with the design contract. Fix the
+  page when its behavior is wrong, or update a stale test to exercise the
+  current interaction. On 2026-12-07 all 68 screenshots
   failed on every PR: #1154 committed pictures rendered outside the workflow
   (Linux text rendering), which never match hosted macOS. Only the workflow's
   bot commit may change a baseline.

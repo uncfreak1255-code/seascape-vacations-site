@@ -24,7 +24,7 @@ async function checkFilm(page, slug, story, mobile, testInfo) {
   await expect(page.getByRole('button', { name: 'Replay stay story', exact: true })).toBeVisible({ timeout: 20000 });
   await expect(film).toHaveJSProperty('ended', true);
   await page.getByRole('button', { name: 'Replay stay story', exact: true }).click();
-  await expect.poll(() => film.evaluate(v => !v.paused && v.currentTime < 5)).toBe(true);
+  await expect.poll(() => film.evaluate(v => !v.paused && v.currentTime > 0 && v.currentTime < 5)).toBe(true);
 }
 
 // A 15-second film spends most of its test playing. Overlap up to four films

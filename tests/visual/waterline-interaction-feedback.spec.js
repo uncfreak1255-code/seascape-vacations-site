@@ -25,22 +25,34 @@ test('pointer presses respond without changing the booking destination or reduce
   await page.mouse.up();
 });
 
-test('keyboard card focus stays visible without lifting or enlarging the card', async ({ page }, testInfo) => {
-  test.skip(testInfo.project.name !== 'desktop-chromium', 'Desktop card fan');
+test('keyboard card focus stays visible without lifting or enlarging the card', async ({ page, isMobile }) => {
   await registerStableNetwork(page);
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.goto('/');
-  const card = page.locator('.g-postcard').first();
-  await card.scrollIntoViewIfNeeded();
   await page.mouse.move(1, 1);
-  const resting = await card.evaluate(node => getComputedStyle(node).transform);
-  // Both the photo link and the explicit A CTA must preserve a static focus state.
-  for (const link of await card.locator('a').all()) {
-    await link.focus();
-    await expect.poll(() => card.evaluate(node => getComputedStyle(node).transform)).toBe(resting);
-    expect(await link.evaluate(node => getComputedStyle(node).outlineStyle)).not.toBe('none');
+  const cards = page.locator('[data-home-deck] .g-postcard');
+  await expect(cards).toHaveCount(8);
+  await page.locator('[data-ts-filter]').last().focus();
+  for (const card of await cards.all()) {
+    const photoLink = card.locator('a').first();
+    const explore = card.locator('[data-deck-explore]');
+    await expect(photoLink).toHaveAttribute('href', /^\/properties\/.+/);
+    await expect(explore).toHaveAttribute('href', await photoLink.getAttribute('href'));
+    const resting = await card.evaluate(node => getComputedStyle(node).transform);
+    // On phones Chromium also tabs through the scrollable photo strip and Explore link.
+    const controls = isMobile ? [photoLink, card.locator('[data-ts-strip]'), explore] : [photoLink];
+    for (const control of controls) {
+      await page.keyboard.press('Tab');
+      await expect(control).toBeFocused();
+      await expect(control).toBeVisible();
+      await expect(control).not.toHaveCSS('outline-style', 'none');
+      await expect.poll(() => control.evaluate(node => parseFloat(getComputedStyle(node).outlineWidth))).toBeGreaterThanOrEqual(2);
+      await expect(card).toHaveCSS('transform', resting);
+      expect(await card.evaluate(node => node.getAnimations().length)).toBe(0);
+    }
   }
-  expect(await card.evaluate(node => node.getAnimations().length)).toBe(0);
+  await page.keyboard.press('Tab');
+  await expect(page.getByRole('link', { name: 'Compare our homes' })).toBeFocused();
 });
 
 
