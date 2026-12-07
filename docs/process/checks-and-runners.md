@@ -97,8 +97,10 @@ agent PR carries Sawyer's account, so routing by actor sent them all there.
   stale baselines. On 2026-11-23 it failed on every PR for that reason (42
   routes, reproduced locally on the runner Mac). Before refreshing, run
   `npm run test:visual` on `main`; if the failing routes match merged intended
-  changes, refresh them in one PR. A failure that is not a screenshot diff is a
-  stale test, not a baseline: fix the test. On 2026-12-07 all 68 screenshots
+  changes, refresh them in one PR. For an interaction or accessibility failure,
+  reproduce the user action and compare it with the design contract. Fix the
+  page when its behavior is wrong, or update a stale test to exercise the
+  current interaction. On 2026-12-07 all 68 screenshots
   failed on every PR: #1154 committed pictures rendered outside the workflow
   (Linux text rendering), which never match hosted macOS. Only the workflow's
   bot commit may change a baseline.

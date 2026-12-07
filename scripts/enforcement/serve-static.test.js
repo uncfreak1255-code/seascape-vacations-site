@@ -42,6 +42,31 @@ test("startStaticServer serves files and a health endpoint from an ephemeral por
   }
 });
 
+test("film responses support browser byte-range seeks and replay", async () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "seascape-film-"));
+  try {
+    const bytes = Buffer.from("0123456789");
+    fs.writeFileSync(path.join(root, "film.mp4"), bytes);
+    const { server, url } = await startStaticServer({ port: 0, root });
+    try {
+      const film = await fetch(url + "/film.mp4");
+      assert.equal(film.headers.get("content-type"), "video/mp4");
+      assert.equal(film.headers.get("accept-ranges"), "bytes");
+      assert.deepEqual(Buffer.from(await film.arrayBuffer()), bytes);
+
+      const seek = await fetch(url + "/film.mp4", { headers: { Range: "bytes=3-6" } });
+      assert.equal(seek.status, 206);
+      assert.equal(seek.headers.get("content-range"), "bytes 3-6/10");
+      assert.equal(seek.headers.get("content-length"), "4");
+      assert.deepEqual(Buffer.from(await seek.arrayBuffer()), bytes.subarray(3, 7));
+    } finally {
+      await closeServer(server);
+    }
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+});
+
 test("startStaticServer fails clearly when the static root is missing", async () => {
   const missingRoot = path.join(os.tmpdir(), "seascape-missing-static-root");
 

@@ -126,6 +126,16 @@ function createRequestHandler(root) {
     }
 
     const extension = path.extname(filePath).toLowerCase();
+    if (extension === ".mp4") {
+      // Chromium seeks when replaying an ended film. Match the public CDN's
+      // byte-range responses while retaining the test server's no-store policy.
+      const send = require("send");
+      response.setHeader("cache-control", "no-store");
+      send(request, encodeURIComponent(path.basename(filePath)), {
+        root: path.dirname(filePath),
+      }).pipe(response);
+      return;
+    }
     const contentType = MIME_TYPES[extension] || "application/octet-stream";
     const stream = fs.createReadStream(filePath);
 

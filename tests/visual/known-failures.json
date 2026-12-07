@@ -1,7 +1,4 @@
 {
-  "source": "visual-regression runs 47830894284 and 47832814010 (main at ba14d7fa, 2026-12-07), minus the 68 screenshot tests refreshed by update-visual-baselines run 47847584368",
-  "tests": [
-    "desktop-chromium \u203a waterline-interaction-feedback.spec.js \u203a keyboard card focus stays visible without lifting or enlarging the card",
-    "mobile-chromium \u203a design-floors.spec.js \u203a owner-airbnb-management-sarasota \u2014 F2 tap targets reach 44x44 on mobile"
-  ]
+  "source": "The hosted refresh in #1182 replaced the stale screenshots. The keyboard focus and mobile touch-target failures from run 47850068469 are repaired.",
+  "tests": []
 }
