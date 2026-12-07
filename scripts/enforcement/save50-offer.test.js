@@ -6,7 +6,6 @@ const assert = require("node:assert/strict");
 
 const projectRoot = path.resolve(__dirname, "..", "..");
 const save50PartialPath = path.join(projectRoot, "src", "_includes", "partials", "save50-offer.njk");
-const propertiesCatalogPath = path.join(projectRoot, "src", "properties", "index.njk");
 const propertyPages = [
   "dockside-dreams",
   "the-oasis",
@@ -195,20 +194,10 @@ test("promo fallback still records the canonical SAVE50 campaign", () => {
   );
 });
 
-test("properties catalog and all email-linked property pages include the SAVE50 landing module", () => {
-  const catalog = read(propertiesCatalogPath);
-  assert.equal(catalog.includes('partials/save50-offer.njk'), true, "properties catalog missing SAVE50 partial");
-
-  for (const slug of propertyPages) {
-    const filePath = path.join(projectRoot, "src", "properties", slug, "index.njk");
-    const source = read(filePath);
-    assert.equal(source.includes('partials/save50-offer.njk'), true, `${slug} missing SAVE50 partial`);
-  }
-});
-
 test("SAVE50 reminder is only mounted on the properties catalog and seven email-linked homes", () => {
+  const include = Buffer.from("partials/save50-offer.njk");
   const filesWithInclude = walkFiles(path.join(projectRoot, "src"))
-    .filter((filePath) => read(filePath).includes('partials/save50-offer.njk'))
+    .filter((filePath) => fs.readFileSync(filePath).includes(include))
     .map((filePath) => path.relative(projectRoot, filePath));
 
   assert.deepEqual(filesWithInclude.sort(), [...allowedSave50IncludePaths].sort());

@@ -138,17 +138,6 @@ async function stabilizeVisualFreshnessCopy(page) {
   });
 }
 
-async function stabilizePropertyManagementVisualState(page, routeConfig) {
-  // The Waterline rebuild removed the phrase rotator and ticker this used to pin
-  // ([data-owner-phrases], .sv-pm-h1-phrase-item, [data-owner-ticker],
-  // [data-ticker-dot]). It null-guarded every lookup, so it kept passing while
-  // stabilizing nothing -- a dead stabilizer that read as live coverage. The
-  // route's remaining motion is pinned by screenshot.css instead.
-  if (routeConfig.slug !== "property-management") {
-    return;
-  }
-}
-
 // On phones the trip form lives in the "Dates and guests" bottom sheet (src/assets/js/trip-sheet.js).
 // These open and close it when it is there and do nothing on wider screens, so one test covers both widths.
 async function openTripSheet(page) {
@@ -195,7 +184,6 @@ async function gotoMarketingRoute(page, routeConfig) {
   await page.locator(readySelector).first().waitFor({ state: "visible" });
   await waitForFonts(page);
   await stabilizeVisualFreshnessCopy(page);
-  await stabilizePropertyManagementVisualState(page, routeConfig);
 }
 
 async function prepareFullPageScreenshot(page) {
@@ -244,8 +232,8 @@ async function prepareFullPageScreenshot(page) {
   await waitForFonts(page);
   await waitForStableLayout(page);
 
-  // The first full-page capture causes a browser reflow. Warm it up before the baseline assertion.
-  await page.screenshot({ fullPage: true });
+  // Warm up full-page reflow. Only the subsequent lossless baseline capture is compared.
+  await page.screenshot({ fullPage: true, scale: "css", type: "jpeg", quality: 1 });
   await waitForStableLayout(page);
 }
 
