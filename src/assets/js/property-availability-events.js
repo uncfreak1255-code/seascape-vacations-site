@@ -2,7 +2,10 @@
   var form = document.querySelector('form[data-booking-url]');
   if (!form) return;
 
-  var active = false;
+  function hasDates() {
+    return Boolean(form.querySelector('.g-arrive').value && form.querySelector('.g-depart').value);
+  }
+  var active = hasDates();
   var lastResult;
   var results = ['open', 'needs-guests', 'oversized', 'booked', 'restricted', 'failed', 'none', 'invalid'];
 
@@ -22,13 +25,15 @@
       emit('property_availability_action', 'availability_action',
         control.matches('.g-guests') ? 'party_size_changed' : 'dates_changed');
     }
-    active = Boolean(form.querySelector('.g-arrive').value && form.querySelector('.g-depart').value);
+    active = hasDates();
     lastResult = undefined;
   }, true);
-  new MutationObserver(function () {
+  function recordResult() {
     var result = form.dataset.availabilityState;
     if (!active || result === lastResult || !results.includes(result)) return;
     lastResult = result;
     emit('property_availability_result', 'availability_result', result);
-  }).observe(form, {attributes: true, attributeFilter: ['data-availability-state']});
+  }
+  new MutationObserver(recordResult).observe(form, {attributes: true, attributeFilter: ['data-availability-state']});
+  recordResult();
 })();
