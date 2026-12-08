@@ -96,13 +96,13 @@
   "devDependencies": {
     "@11ty/eleventy": "^3.1.8",
     "@axe-core/playwright": "^4.14.1",
-    "@e2e-dev/web": "0.17.0",
+    "@e2e-dev/web": "0.17.2",
     "@lhci/cli": "^0.16.1",
-    "@playwright/test": "^1.65.1",
-    "e2e": "0.25.0",
+    "@playwright/test": "^1.65.2",
+    "e2e": "0.26.1",
     "js-yaml": "4.3.2",
     "send": "1.2.1",
-    "sharp": "^0.35.5"
+    "sharp": "^0.35.6"
   },
   "dependencies": {
     "@netlify/blobs": "^11.1.12"
