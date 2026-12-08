@@ -2,12 +2,25 @@ const fs = require("fs");
 const path = require("path");
 const test = require("node:test");
 const assert = require("node:assert/strict");
+const yaml = require("js-yaml");
 const { REQUIRED_BRIEF_FIELDS } = require("./brief-contract");
 
 const projectRoot = path.resolve(__dirname, "..", "..");
 
 function read(relativePath) {
   return fs.readFileSync(path.join(projectRoot, relativePath), "utf8");
+}
+
+function rulePaths(source) {
+  const frontmatter = source.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n/);
+  assert.ok(frontmatter, "Claude rule should have YAML frontmatter");
+  const paths = yaml.load(frontmatter[1])?.paths;
+  assert.ok(Array.isArray(paths) && paths.length > 0, "Claude rule should declare path patterns");
+  return paths;
+}
+
+function ruleLoadsFor(patterns, relativePath) {
+  return patterns.some((pattern) => path.matchesGlob(relativePath, pattern));
 }
 
 function assertEditorialStepsInOrder(source, label) {
@@ -56,10 +69,6 @@ test("repo instructions require the content gate and lint command for content PR
 
   assert.equal(agents.includes("docs/agents/rules/content-gate.md"), true);
   assert.equal(claudeContentRule, "../../docs/agents/rules/content-gate.md");
-  assert.match(
-    contentGate,
-    /^---\npaths:\n  - "src\/\*\*\/\*\.njk"\n  - "src\/\*\*\/\*\.html"\n  - "src\/_data\/\*\*"\n  - "src\/assets\/js\/\*\*"\n  - "src\/llms\.txt"\n  - "docs\/briefs\/\*\*"\n---\n/
-  );
   assert.equal(contentGate.includes("docs/process/content-quality-gate.md"), true);
   // The substantive-work route: research before drafting, the writing skills, and the
   // live-smoke update. No lint can check these, so the rule must keep naming them.
@@ -72,4 +81,65 @@ test("repo instructions require the content gate and lint command for content PR
   assertEditorialStepsInOrder(contentGate, "content gate rule");
   assertEditorialStepsInOrder(canonicalWorkflow, "canonical content workflow");
   assertEditorialStepsInOrder(reviewChecklist, "before user review checklist");
+});
+
+test("content and design guidance route by the kind of file being changed", () => {
+  const contentGate = rulePaths(read(path.join(".claude", "rules", "content-gate.md")));
+  const design = rulePaths(read(path.join(".claude", "rules", "design.md")));
+
+  for (const file of [
+    "src/stays/stays.njk",
+    "src/guides/example.html",
+    "src/llms.txt",
+    "docs/briefs/example.md",
+    "src/_data/seoPages.json",
+    "src/_data/guideStayHere.json",
+    "src/_data/properties-fallback.json",
+    "src/_data/ownerOperatorProofAssets.json",
+    "src/_data/ownerProofAssets.json",
+    "src/_data/staysPages.js",
+    "src/_data/stayFacts.js",
+    "src/_data/propertyLocations.js",
+    "src/assets/js/catalog-trip-text.js",
+    "src/assets/js/property-sheets.js",
+    "src/assets/js/trip-sheet.js"
+  ]) {
+    assert.equal(ruleLoadsFor(contentGate, file), true, `reader copy and its producer should load content guidance: ${file}`);
+  }
+
+  for (const file of [
+    "src/_data/airbnbRatings.json",
+    "src/_data/photoHd.json",
+    "src/_data/stayNumberBaseline.json",
+    "src/assets/js/property-availability-events.js"
+  ]) {
+    assert.equal(ruleLoadsFor(contentGate, file), false, `non-copy work should skip content guidance: ${file}`);
+  }
+
+  for (const file of [
+    "DESIGN.md",
+    "src/css/guest.css",
+    "src/_includes/layouts/example.liquid",
+    "src/_includes/partials/guest-header.njk",
+    "src/guides/example.html",
+    "tests/visual/example.spec.js",
+    "src/assets/js/catalog.js",
+    "src/assets/js/conversion-tracking.js",
+    "src/assets/js/guide-contents.js",
+    "src/assets/js/guest-signup.js",
+    "src/assets/js/owner-heard-about.js",
+    "src/assets/js/property-photo-tap.js",
+    "src/assets/js/rainy-day.js",
+    "src/assets/js/trip-sheet.js"
+  ]) {
+    assert.equal(ruleLoadsFor(design, file), true, `visual structure or interaction should load design guidance: ${file}`);
+  }
+
+  for (const file of [
+    "src/assets/js/property-availability-events.js",
+    "src/_data/airbnbRatings.json",
+    "src/_data/seoPages.json"
+  ]) {
+    assert.equal(ruleLoadsFor(design, file), false, `non-design work should skip design guidance: ${file}`);
+  }
 });

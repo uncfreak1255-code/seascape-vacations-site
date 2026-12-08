@@ -534,10 +534,6 @@ test("design workflow docs and claude compatibility layer advertise the local la
 
   assert.match(agents, /docs\/agents\/rules\/design\.md/);
   assert.equal(claudeDesignRule, "../../docs/agents/rules/design.md");
-  assert.match(
-    designRule,
-    /^---\npaths:\n  - "DESIGN\.md"\n  - "src\/css\/\*\*"\n  - "src\/_includes\/\*\*"\n  - "src\/\*\*\/\*\.njk"\n  - "src\/\*\*\/\*\.html"\n  - "src\/assets\/js\/\*\*"\n  - "tests\/visual\/\*\*"\n---\n/
-  );
   assert.match(designRule, /seascape-design-specialist/);
   assert.match(designRule, /npm run design:lane/);
   assert.match(workflow, /seascape-design-critic/);
