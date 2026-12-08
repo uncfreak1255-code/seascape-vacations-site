@@ -2,9 +2,30 @@
 paths:
   - "src/**/*.njk"
   - "src/**/*.html"
-  - "src/_data/**"
-  - "src/assets/js/**"
   - "src/llms.txt"
+  - "src/_data/seoPages.json"
+  - "src/_data/guideStayHere.json"
+  - "src/_data/guidePlaces.json"
+  - "src/_data/properties-fallback.json"
+  - "src/_data/propertyLocations.js"
+  - "src/_data/site.json"
+  - "src/_data/stayFacts.js"
+  - "src/_data/stayStories.json"
+  - "src/_data/staysPages.js"
+  - "src/_data/ownerProofAssets.json"
+  - "src/assets/js/catalog-trip-text.js"
+  - "src/assets/js/catalog.js"
+  - "src/assets/js/guest.js"
+  - "src/assets/js/guest-menu.js"
+  - "src/assets/js/home-deck.js"
+  - "src/assets/js/home-scenes.js"
+  - "src/assets/js/property-booklet.js"
+  - "src/assets/js/property-reviews.js"
+  - "src/assets/js/property-sheets.js"
+  - "src/assets/js/property-topbar.js"
+  - "src/assets/js/stay-story.js"
+  - "src/assets/js/stay-weekly.js"
+  - "src/assets/js/trip-sheet.js"
   - "docs/briefs/**"
 ---
 
@@ -13,6 +34,10 @@ paths:
 Read this before changing public copy in `src/`. `AGENTS.md` points here.
 Claude loads it when it reads a file matching `paths:` above, through the
 `.claude/rules/content-gate.md` symlink.
+
+Data files and scripts are listed by name when they hold or generate reader
+copy. Factual inputs, measurements, and utility code have their own focused
+checks and do not need the writing route unless their change also edits copy.
 
 For new guides, substantive rewrites, and search-presentation changes, read
 `docs/process/openseo.md` before drafting. Confirm the local Seascape project
