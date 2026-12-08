@@ -45,6 +45,15 @@ execution record below.
 - A freshness block stops new expansion branches and impact claims. It does not
   stop bounded rescue work for a confirmed winner or money-page regression under
   `docs/process/ranking-regression-rescue.md`.
+- **Two-Gate Policy (2026-12-08, Sawyer-directed):**
+  1. **Guides (Do-No-Harm Lock):** No title/meta edits on ranking guides unless
+     primary-query position drops `> 2.0` (excluding `?utm_*` and `book.` splits).
+     Held guides stay untouched through `2026-12-21`.
+  2. **Commercial `/stays/`, `/properties/`, `/property-management/` (Intent Gate):**
+     Bounded existing-page CRO, non-held guide link bridges, `/reviews/`, and
+     striking-distance (`pos 4–20`) fixes are not blocked by the `1,000`-impression
+     expansion gate; judge by indexation, rank, handoffs, or qualified owner submits.
+     New expansion URLs still need `open next batch` or a founder exception.
 
 ## Current State — 2026-11-29
 
