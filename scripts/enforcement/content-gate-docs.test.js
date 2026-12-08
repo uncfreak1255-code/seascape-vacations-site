@@ -94,10 +94,8 @@ test("content and design guidance route by the kind of file being changed", () =
     "docs/briefs/example.md",
     "src/_data/seoPages.json",
     "src/_data/guideStayHere.json",
-    "src/_data/guidePlaces.json",
     "src/_data/properties-fallback.json",
-    "src/_data/site.json",
-    "src/_data/stayStories.json",
+    "src/_data/ownerOperatorProofAssets.json",
     "src/_data/ownerProofAssets.json",
     "src/_data/staysPages.js",
     "src/_data/stayFacts.js",
@@ -113,7 +111,7 @@ test("content and design guidance route by the kind of file being changed", () =
     "src/_data/airbnbRatings.json",
     "src/_data/photoHd.json",
     "src/_data/stayNumberBaseline.json",
-    "src/assets/js/conversion-tracking.js"
+    "src/assets/js/property-availability-events.js"
   ]) {
     assert.equal(ruleLoadsFor(contentGate, file), false, `non-copy work should skip content guidance: ${file}`);
   }
@@ -126,6 +124,7 @@ test("content and design guidance route by the kind of file being changed", () =
     "src/guides/example.html",
     "tests/visual/example.spec.js",
     "src/assets/js/catalog.js",
+    "src/assets/js/conversion-tracking.js",
     "src/assets/js/guide-contents.js",
     "src/assets/js/guest-signup.js",
     "src/assets/js/owner-heard-about.js",
@@ -137,7 +136,7 @@ test("content and design guidance route by the kind of file being changed", () =
   }
 
   for (const file of [
-    "src/assets/js/conversion-tracking.js",
+    "src/assets/js/property-availability-events.js",
     "src/_data/airbnbRatings.json",
     "src/_data/seoPages.json"
   ]) {

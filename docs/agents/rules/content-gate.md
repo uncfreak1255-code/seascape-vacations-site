@@ -12,6 +12,7 @@ paths:
   - "src/_data/stayFacts.js"
   - "src/_data/stayStories.json"
   - "src/_data/staysPages.js"
+  - "src/_data/ownerOperatorProofAssets.json"
   - "src/_data/ownerProofAssets.json"
   - "src/assets/js/catalog-trip-text.js"
   - "src/assets/js/catalog.js"
@@ -35,9 +36,8 @@ Read this before changing public copy in `src/`. `AGENTS.md` points here.
 Claude loads it when it reads a file matching `paths:` above, through the
 `.claude/rules/content-gate.md` symlink.
 
-Data files and scripts are listed by name when they hold or generate reader
-copy. Factual inputs, measurements, and utility code have their own focused
-checks and do not need the writing route unless their change also edits copy.
+The named data files and scripts hold or generate reader copy. Use this rule
+for edits elsewhere that change the copy visitors see.
 
 For new guides, substantive rewrites, and search-presentation changes, read
 `docs/process/openseo.md` before drafting. Confirm the local Seascape project

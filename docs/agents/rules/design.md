@@ -6,6 +6,7 @@ paths:
   - "src/**/*.njk"
   - "src/**/*.html"
   - "src/assets/js/catalog.js"
+  - "src/assets/js/conversion-tracking.js"
   - "src/assets/js/guide-contents.js"
   - "src/assets/js/guest-menu.js"
   - "src/assets/js/guest.js"
