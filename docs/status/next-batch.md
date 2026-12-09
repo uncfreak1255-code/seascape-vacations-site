@@ -45,15 +45,14 @@ execution record below.
 - A freshness block stops new expansion branches and impact claims. It does not
   stop bounded rescue work for a confirmed winner or money-page regression under
   `docs/process/ranking-regression-rescue.md`.
-- **Two-Gate Policy (2026-12-08, Sawyer-directed):**
-  1. **Guides (Do-No-Harm Lock):** No title/meta edits on ranking guides unless
-     primary-query position drops `> 2.0` (excluding `?utm_*` and `book.` splits).
-     Held guides stay untouched through `2026-12-21`.
-  2. **Commercial `/stays/`, `/properties/`, `/property-management/` (Intent Gate):**
-     Bounded existing-page CRO, non-held guide link bridges, `/reviews/`, and
-     striking-distance (`pos 4–20`) fixes are not blocked by the `1,000`-impression
-     expansion gate; judge by indexation, rank, handoffs, or qualified owner submits.
-     New expansion URLs still need `open next batch` or a founder exception.
+- Sawyer, 2026-12-09 (#1195): the 1,000-impression gate no longer blocks
+  improving existing `/stays/`, `/properties/` and `/property-management/`
+  pages; log each change in `docs/status/page-ledger.json` and judge it by
+  property-view and booking clicks over 4–6 weeks, not impressions. Guide
+  title/meta edits stay frozen unless that guide's ranking drops more than 2
+  places. The four held guides (best time to visit, weather, Anna Maria vs
+  Siesta Key, shelling) stay untouched until their 2026-12-21 verdicts. New
+  pages still need `open next batch` or a founder exception.
 
 ## Current State — 2026-11-29
 
@@ -144,7 +143,7 @@ If a tracked winner or money page has regressed, use `docs/process/ranking-regre
 The combined-impressions `>= 1000` thresholds below are the ship-eligible
 expansion gate for opening and shipping an expansion batch. Ranked ideas,
 experiment proposals and evidence-backed existing-page drafts may proceed
-while that gate holds.
+while that gate holds; it does not block the 2026-12-09 page work above.
 
 1. default next action (2026-11-29): focus the 90-day lane on guides-to-bookings
    conversion on existing non-held pages; no new guest pages while the gate
@@ -159,7 +158,6 @@ while that gate holds.
    - `/stays/anna-maria-island-vacation-rentals/`
    - `/stays/anna-maria-island-beachfront-rentals/`
 3. open `owner-ctr-rewrite-round-2` only if all three owner money pages have a Search Console last crawl date later than the latest owner-page deploy and the joined 7-day read shows:
-   - combined owner-money impressions `>= 1000`
    - weighted owner-money CTR `< 0.20%`
    - weighted owner-money average position `<= 10`
    - combined `owner_form_submits = 0`
@@ -177,7 +175,7 @@ while that gate holds.
 8. reconsider Holmes Beach only if the two AMI stay winners both have fresh crawls after the stay deploy and the joined 7-day read shows:
    - combined stay-money impressions `>= 1000`
    - combined `stay_view_property_clicks >= 1`
-9. if the AMI stay winners clear `>= 1000` impressions but still show `stay_view_property_clicks = 0`, open `stay-money-cro-round-2` instead of expansion
+9. if the AMI stay winners still show `stay_view_property_clicks = 0`, open `stay-money-cro-round-2` instead of expansion
 10. if any tracked page has GSC impressions `< 100` in the 7-day window, treat that page as too thin to call and do not let it drive the branch choice
 11. keep Phase 4 and other entity-expansion work frozen unless the measured gates above move
 
@@ -214,7 +212,8 @@ clear by waiting — re-reading the same deadlocked cluster only produces anothe
 hold. When the synced `## Latest Execution Read` shows the owner cluster
 sub-gate in the current window, the report keeps `hold-and-reread` and the
 reread status stays below threshold; it never moves to `open next batch` on the
-strength of owner intake. The on-page loop has no lever here, so owner-direct
+strength of owner intake. Waiting has no lever here (owner-page fixes are not
+gated; see Reread Contract), so owner-direct
 intake is the preferred path: qualify a real owner-direct, permissioned signal
 now rather than waiting for an impression number that is not coming or using
 an OTA host-message path.
@@ -270,7 +269,7 @@ Deferred build notes moved to [`docs/status/next-batch-history.md`](next-batch-h
 - another site-wide SEO audit
 - random new guide volume
 - Holmes Beach expansion before the AMI winners prove they can convert better
-- another owner-page rewrite before the post-recrawl read exists
+- another rewrite of an owner page still settling in `page-ledger.json`
 - more agent docs or workflow theater beyond the five-role system
 
 - Copy placing any Seascape home on Anna Maria Island.

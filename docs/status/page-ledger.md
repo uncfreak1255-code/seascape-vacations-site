@@ -7,14 +7,14 @@ Pages settling after a published SEO change. While an entry is inside its settle
 window, `scripts/enforcement/page-settle-gate.js` fails a release range that
 edits its sources unless a commit carries a `Settle-Override: <reason>` trailer.
 Add an entry in the PR that ships a title, meta, heading or body change meant to
-move rankings; the gate reads the JSON at the range base, so the shipping PR is
+move rankings or that improves a `/stays/`, `/properties/` or `/property-management/` page; the gate reads the JSON at the range base, so the shipping PR is
 not blocked by its own entry. Remove an entry once its window has passed and the
 readback is recorded.
 
 Verdict tracking (Sawyer, 2026-11-20, agent-issues #80): each entry also carries
 `kind`, `baseline`, `verdictDue` (rounded up to a Monday; the Monday verdict task
 judges it), optional `finalVerdictDue`, and `verdict` (null until written: keep,
-keep-no-lift, revert, or replaced). A revert needs evidence of harm, such as the
+keep-no-lift, revert, or replaced). Changes under the 2026-12-09 policy in `docs/status/next-batch.md` (`/stays/`, `/properties/`, `/property-management/`) are judged by property-view and booking clicks over 4–6 weeks, not impressions; name that metric in `baseline`. A revert needs evidence of harm, such as the
 brief's position-loss limit or zero clicks above its impression floor; no lift
 means keep-no-lift. One verdict per page: a later change on the same route
 replaces the earlier entry's verdict. A harm verdict on a held guide or new page

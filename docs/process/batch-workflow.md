@@ -63,7 +63,7 @@ accountable owner and a dated next review in the existing handoff. A missing
 source is unverified, not observed zero. For each cluster, read impressions,
 `OWNER_IMPRESSION_GATE` (1000) and equivalent volume weeks from the Analytics
 `hold_diagnostics`. More than eight volume weeks is `structurally blocked`:
-route owner evidence to permissioned intake and other clusters to evidence for
+route owner demand to permissioned intake and every cluster, owner pages included, to evidence for
 existing-page fixes. Rolling-window impressions do not accumulate by waiting;
 volume weeks never promise that the shipping gate will clear.
 
@@ -139,7 +139,7 @@ legacy conversion paths, desktop/mobile behavior and performance. Record the
 rollback revision and the condition that triggers it; use the same owning
 review/release lane for a rollback rather than an ad hoc live edit.
 
-When the action changes a page's title, meta, headings or body to move rankings,
+When the action changes a page's title, meta, headings or body to move rankings, or improves a `/stays/`, `/properties/` or `/property-management/` page,
 add the page to `docs/status/page-ledger.json` in the same PR (route, sources,
 PR, shipped date once published, target query). For 28 days after `shipped`,
 `npm run verify:release` fails any range that edits those sources unless a

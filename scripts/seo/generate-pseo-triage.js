@@ -132,7 +132,7 @@ function classifyStay(page) {
     return {
       classification: "keep",
       evidence: stayKeep.get(page.slug),
-      nextAction: "Keep indexable; improve only through the measured batch gate.",
+      nextAction: "Keep indexable; existing-page fixes follow docs/status/next-batch.md.",
     };
   }
 
@@ -164,7 +164,7 @@ function classifyOwner(page) {
     return {
       classification: "keep",
       evidence: ownerKeep.get(page.slug),
-      nextAction: "Keep indexable; wait for next-batch reread before opening a rewrite branch.",
+      nextAction: "Keep indexable; existing-page fixes follow docs/status/next-batch.md.",
     };
   }
 

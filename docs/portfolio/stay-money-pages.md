@@ -1,5 +1,7 @@
 # Stay Money Pages
 
+The `>= 1000` impression condition below no longer gates CRO on these pages (Sawyer, 2026-12-09, #1195; see `docs/status/next-batch.md`).
+
 | Winner URL | Aliases / retired routes | Feeder pages | Money destination | Primary CTA | Tracked event | Success metric | Schema expectation | Sitemap state |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `/stays/anna-maria-island-vacation-rentals/` | `/stays/holiday-vacation-rentals-anna-maria-island/`, `/stays/christmas-vacation-rentals-florida/`, `/stays/christmas-vacation-rentals-florida-gulf-coast/`, `/stays/thanksgiving-vacation-rentals-florida/` | `/guides/best-time-visit-anna-maria-island/`, `/guides/anna-maria-island-vs-siesta-key/`, `/guides/anna-maria-island-vacation-cost/` | this page is the money destination | `Check Direct Dates` | `stay_view_property_click` | 7-day `stay_view_property_clicks >= 1` once sessions reach `20`; if combined AMI stay impressions hit `>= 1000` and clicks stay at `0`, do CRO not expansion | `Article` + `FAQPage` + `ItemList` of `VacationRental` | canonical page stays in sitemap; retired routes do not |

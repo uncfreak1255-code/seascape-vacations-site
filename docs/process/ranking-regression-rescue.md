@@ -78,7 +78,7 @@ brief:
 | Search fit | Why the existing URL should be rescued for this query, what conversion it should support, or why the rescue should stop. |
 | Local/GBP proof | GBP/category/NAP/map-pack note for local or owner-management intent; otherwise explain why it is `N/A`. |
 | AEO/readback note | AEO score, AI-answer readback, or why it is `N/A` for this route. |
-| Recommended action | Title/meta, intro, new section, proof cleanup, internal links, schema, CTA routing, redirect/canonical fix, or hold. |
+| Recommended action | Title/meta, intro, new section, proof cleanup, internal links, schema, CTA routing, redirect/canonical fix, or hold. On a guide, title/meta only if its ranking dropped more than 2 places (`docs/status/next-batch.md`). |
 
 If the block cannot name the query, visible competitors, and Seascape gap, the
 work is still research, not a source edit.
