@@ -27,6 +27,24 @@ page live in the analytics gen-AI receipts, starting with
 the receipt and its SHA in a verdict that mentions them. They do not change
 keep, keep-no-lift or revert: those criteria stay as written above.
 
+A page's Search Console clicks, impressions or position in a verdict come
+from the analytics results log, `seascape-analytics docs/status/measurements.jsonl`
+(seascape-analytics #498). Three rules hold:
+
+- A baseline counts only if it uses final Search Console data.
+- A baseline and the reading compared to it cover the same number of days.
+- An early read is not a verdict. Only a `final-read` row can support keep,
+  keep-no-lift or revert.
+
+From seascape-analytics, record a reading with
+`./scripts/gsc-search-performance.sh --page <canonical URL> --window-start <date> --window-end <date> --record baseline|early-read|final-read --source-revision <40-char Site SHA>`.
+The command refuses a window that is not fully final. Compare two rows with
+`python3 scripts/gsc_measurement_compare.py <baseline id> <later id>`, which
+refuses unequal windows and labels an early read. A verdict that cites a
+page's Search Console figures names both row ids: the baseline and the
+`final-read`. For an entry whose baseline predates the log, first record that
+same window as a `baseline` row. Query-level figures are outside the log.
+
 `shipped` and `live` are the America/New_York date of the first production
 publish that contains the change; `shipped` is the settle-gate switch; leave it
 null for shared source files and put the live date in `live`. Fact fixes are in
