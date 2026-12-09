@@ -20,6 +20,13 @@ means keep-no-lift. One verdict per page: a later change on the same route
 replaces the earlier entry's verdict. A harm verdict on a held guide or new page
 goes to Sawyer as a proposal.
 
+AI-surface numbers (Google AI Overview and AI Mode, Search Console
+`scope: generativeAi`) are information only. Before/after figures for a ledger
+page live in the analytics gen-AI receipts, starting with
+`seascape-analytics docs/status/gsc-gen-ai-baseline-2026-12-09.md@3f8f0c5`; cite
+the receipt and its SHA in a verdict that mentions them. They do not change
+keep, keep-no-lift or revert: those criteria stay as written above.
+
 `shipped` and `live` are the America/New_York date of the first production
 publish that contains the change; `shipped` is the settle-gate switch; leave it
 null for shared source files and put the live date in `live`. Fact fixes are in
