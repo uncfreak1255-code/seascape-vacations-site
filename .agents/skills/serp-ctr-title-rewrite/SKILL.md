@@ -12,6 +12,7 @@ Use this skill to prepare title rewrite packs from live SERP patterns.
 Before editing production titles or metadata in this repo, check `docs/status/next-batch.md`.
 
 - If `Reread status` is `blocked by freshness`, do not ship title/meta edits.
+- Guide titles and meta descriptions stay frozen unless that guide's ranking dropped more than 2 places (`docs/status/next-batch.md`).
 - In blocked state, return recommendation-only output and wait for gate clearance.
 
 Build keyword-to-page pairs from the active brief and latest measurement inputs.
