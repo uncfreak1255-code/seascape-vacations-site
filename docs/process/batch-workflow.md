@@ -63,7 +63,7 @@ accountable owner and a dated next review in the existing handoff. A missing
 source is unverified, not observed zero. For each cluster, read impressions,
 `OWNER_IMPRESSION_GATE` (1000) and equivalent volume weeks from the Analytics
 `hold_diagnostics`. More than eight volume weeks is `structurally blocked`:
-route owner demand to permissioned intake and every cluster, owner pages included, to evidence for
+route owner evidence to permissioned intake and every cluster, owner pages included, to evidence for
 existing-page fixes. Rolling-window impressions do not accumulate by waiting;
 volume weeks never promise that the shipping gate will clear.
 

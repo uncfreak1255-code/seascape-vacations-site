@@ -91,7 +91,7 @@ matches the window being discussed.
 | `redirect` | Keep redirect ownership explicit. | Do not revive unless the target page family changes and the brief names why. |
 | `consolidate` | Treat as candidate consolidation only. Do not remove or redirect yet. | Redirect, noindex, or merge only after page-level GSC plus SERP evidence proves low distinct value. |
 
-Under `docs/status/next-batch.md` (2026-12-09), existing `/stays/`, `/properties/` and `/property-management/` pages are not held by the 1,000-impression gate; `keep` and `improve` pages may be edited after Gate 0; new pages still wait for `open next batch`.
+Under `docs/status/next-batch.md` (2026-12-09), existing `/stays/`, `/properties/` and `/property-management/` pages are not held by the 1,000-impression gate; `keep` and `improve` pages may be edited; new pages still wait for `open next batch`.
 
 ## Next-Batch Gate
 
