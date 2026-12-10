@@ -74,7 +74,7 @@ test("owner landing page uses a real owner revenue review form instead of generi
   assert.equal(ownerFormPartial.includes('name="proof_label"'), true);
   assert.equal(ownerLanding.includes('name="proof_label"'), true);
   const ownerReceipt = fs.readFileSync(ownerReviewRequestedPath, "utf8");
-  assert.match(ownerReceipt, /Your submission records that you are the property owner or an authorized representative for this property\./);
+  assert.match(ownerReceipt, /We confirm property ownership or authorized management before sharing property-specific details\./);
   assert.match(ownerReceipt, /An owner statement is optional/);
 });
 
@@ -319,7 +319,7 @@ test("owner receipt route canary requires the submitted owner-authority confirma
   const currentReceipt = {
     url: receiptUrl,
     statusCode: 200,
-    body: "Owner revenue review received. Your submission records that you are the property owner or an authorized representative for this property."
+    body: "Owner revenue review received. We confirm property ownership or authorized management before sharing property-specific details."
   };
   assert.doesNotThrow(() => assertOwnerRouteResponse(currentReceipt));
   assert.throws(

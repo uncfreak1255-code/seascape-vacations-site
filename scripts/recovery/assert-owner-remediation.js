@@ -13,7 +13,7 @@ function assertOwnerHeroRemediation({ expectContains, expectNotContains, expectM
   );
   expectContains(
     "_site/property-management/revenue-review-requested/index.html",
-    "Your submission records that you are the property owner or an authorized representative for this property."
+    "We confirm property ownership or authorized management before sharing property-specific details."
   );
   expectMatches(
     "_site/property-management/index.html",
