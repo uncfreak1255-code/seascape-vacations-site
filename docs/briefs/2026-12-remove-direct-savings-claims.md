@@ -1,6 +1,6 @@
 # Brief: remove claims that booking direct saves guests money
 
-- lifecycle: active. This is an accuracy repair from Sawyer's 2026-12-10 decision, recorded on agent-issues#238. Set it to `completed` with the merged PR number when it lands.
+- lifecycle: completed in #1200. This was an accuracy repair from Sawyer's 2026-12-10 decision, recorded on agent-issues#238. The held-guide remainder is #1201.
 - task scope: guest-facing copy in `src/` that says or implies that booking direct with Seascape costs guests less than Airbnb, Vrbo or Booking.com, or avoids platform or service fees. That includes:
   - CTA labels such as "Book Direct & Save";
   - "No platform fees" subtitles;
@@ -41,6 +41,8 @@
 - Rewrite any FAQ answer that says booking direct is how to save money. Its other true tips stay.
 
 ## Held guides: lines left for Sawyer (2026-12-21)
+
+Shared-kit effect: weather, AMI vs Siesta Key and shelling render the conversion kit's default email copy and label. After this change, their email box no longer mentions direct-booking savings or platform service fees, and the label reads "Book Direct". Their titles, meta, headings and body are unchanged. Note this in their 2026-12-21 verdicts. Removing their own lines is #1201.
 
 - `best-time-visit-anna-maria-island.html`: the email copy "without OTA service fees"; "Direct booking stops the OTA from taking a second cut"; the title "Keep OTA service fees out of the trip".
 - `anna-maria-island-weather.html` and `shelling-guide-florida.html`: "separate once Airbnb or Vrbo adds its service fee".
