@@ -9,8 +9,11 @@ and the `docs/agents/rules/` files it points to.
 This section is the operating contract for selecting and evaluating SEO/content
 work. The repair and batch routes below implement the selected action; the
 [enterprise checklist](enterprise-seo-operating-loop.md) supplies diagnostic
-inputs. The existing Friday pilot supplies the cadence. It adds no scheduler,
-paid research, outreach, permission change, publisher or measurement feed.
+inputs. The SEO & AEO Desk decides each week's changes and calls their
+verdicts (Sawyer, 2026-12-10, seascape-hub
+`decisions/2026-12-10-seo-aeo-desk-is-the-strategist.md`); this loop ships and
+records them. This section adds no scheduler, paid research, outreach,
+permission change, publisher or measurement feed.
 
 ### Establish the owner and evidence
 
@@ -27,7 +30,8 @@ paid research, outreach, permission change, publisher or measurement feed.
 3. Reuse the owning GitHub issue/PR as the backlog item. The existing private
    pilot action/worklog links to it and records lifecycle; it is not a second
    queue. `docs/status/next-batch.md` remains the sole search branch decision.
-   Daily oversight reads and reports; the coordinator reconciles the action.
+   Daily oversight reads and reports; the SEO & AEO Desk decides and
+   reconciles the action.
 
 ### Evaluate before selecting
 
@@ -65,7 +69,11 @@ source is unverified, not observed zero. For each cluster, read impressions,
 `hold_diagnostics`. More than eight volume weeks is `structurally blocked`:
 route owner evidence to permissioned intake and every cluster, owner pages included, to evidence for
 existing-page fixes. Rolling-window impressions do not accumulate by waiting;
-volume weeks never promise that the shipping gate will clear.
+volume weeks never promise that the shipping gate will clear. For existing
+pages, Sawyer lifted the gate on 2026-12-09 (#1195) only for `/stays/`,
+`/properties/` and `/property-management/`; the guide title/meta and held-guide
+freezes in `docs/status/next-batch.md` still apply. New pages still need
+`open next batch` or a founder exception.
 
 Use the same report's `ranked_opportunities` section, at most three ideas.
 Each names the revenue lever as a direction (never dollar lift), evidence
@@ -79,7 +87,10 @@ new sections. Carry the fields in the existing private handoff when needed.
 
 At most two experiments may be live across the workflow. Reconcile the existing
 private pilot handoff first; unknown counts block new starts. Retain this pilot's
-stricter rule: do not add a second unresolved pilot action. Changes from another
+stricter rule: do not add a second unresolved pilot action. An existing-page fix logged in
+`docs/status/page-ledger.json` is a tracked fix, not a live experiment
+(`AGENTS.md`, Business Priorities), so it does not count toward either limit;
+the ledger's 28-day settle rule limits it per page. Changes from another
 active lane are recorded
 as concurrent changes and possible confounds, not silently attributed to this
 pilot.

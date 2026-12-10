@@ -1,6 +1,8 @@
 # Next Batch
 
-Friday pilot execution follows `docs/process/batch-workflow.md`. The current
+The SEO & AEO Desk decides each week's changes (seascape-hub
+`decisions/2026-12-10-seo-aeo-desk-is-the-strategist.md`); execution follows
+`docs/process/batch-workflow.md`. The current
 bounded measurement action is described in
 `docs/briefs/2026-10-18-seo-measurement-closure.md`; its private owner handoff
 tracks acknowledgement, source/release evidence and evaluation separately.
@@ -37,6 +39,8 @@ execution record below.
 - At most two experiments may be live; retain the stricter single unresolved
   Friday pilot limit. Read the existing private pilot handoff before starting
   one. Unknown live counts block starts; a ranked opportunity grants no start.
+  Existing-page fixes logged in `page-ledger.json` are tracked fixes, not live
+  experiments, and do not count toward these limits.
 - Allowed reread statuses:
   - `blocked by freshness`
   - `fresh but below threshold`
