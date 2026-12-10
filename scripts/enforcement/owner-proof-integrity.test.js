@@ -22,9 +22,9 @@ const expiredPricingFixture = {
   pricingReviewedDate: "2026-09-17",
   pricingStaleAfter: "2026-10-17"
 };
-const expectedTitle = "Airbnb Host Fees vs Card Processing | Seascape";
-const expectedSocialTitle = "Airbnb Host Fees vs Card Processing";
-const expectedDescription = "Compare Airbnb's published host fee with Stripe's card-processing price, see why they are not all-in equivalents, and learn how Seascape quotes each home.";
+const expectedTitle = "Airbnb & Vrbo Host Fees vs Card Processing | Seascape";
+const expectedSocialTitle = "Airbnb & Vrbo Host Fees vs Card Processing";
+const expectedDescription = "Compare published Airbnb and Vrbo host fees with Stripe card processing, see why they are not all-in equivalents, and learn how Seascape quotes each home.";
 
 const expiredMarkers = [
   "$1.4M",
@@ -145,7 +145,7 @@ test("benchmark asset and rendered HTML do not hide retired or private proof", (
 test("research hub promotes the rescued fee guide instead of the retired benchmark", () => {
   const researchHub = readBuiltRoute(projectRoot, "/research/");
 
-  assert.match(researchHub.visibleBodyText, /Airbnb Host Fees vs Card Processing/);
+  assert.match(researchHub.visibleBodyText, /Airbnb & Vrbo Host Fees vs Card Processing/);
   assert.match(researchHub.visibleBodyText, /not all-in equivalents/);
   assert.match(researchHub.visibleBodyText, /Booking research states its Seascape-only scope and evidence limits/);
   assert.match(researchHub.visibleBodyText, /fee guides name their published sources/);
@@ -245,6 +245,7 @@ test("benchmark metadata, schema, byline, sources, and CTA stay synchronized", (
     benchmarkAsset.basis,
     benchmarkAsset.sourceNote,
     "Airbnb",
+    "Vrbo",
     "Stripe",
     "Anna Maria Island"
   ]) {
@@ -259,6 +260,7 @@ test("benchmark metadata, schema, byline, sources, and CTA stay synchronized", (
     "utf8"
   );
   assert.match(html, /href="https:\/\/www\.airbnb\.com\/help\/article\/1857"/);
+  assert.match(html, /href="https:\/\/www\.vrbo\.com\/help\/articles\/About-the-pay-per-booking-PPB-model"/);
   assert.match(html, /href="https:\/\/stripe\.com\/pricing"/);
   assert.match(
     html,
@@ -272,7 +274,7 @@ test("benchmark metadata, schema, byline, sources, and CTA stay synchronized", (
   );
   assert.equal(
     (html.match(/data-mobile-fee-row/g) || []).length,
-    3,
+    4,
     "mobile readers should receive every published fee row"
   );
   for (const mobileFieldLabel of [

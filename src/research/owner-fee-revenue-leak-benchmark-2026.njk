@@ -9,147 +9,42 @@ permalink: "/research/owner-fee-revenue-leak-benchmark-2026/"
   "Platform commission and card processing cover different services.",
   "Seascape management pricing is property-specific and controlled by the signed agreement."
 ] %}
-{% set heroStackRows = [
-  {
-    "title": "Airbnb host service fee",
-    "detail": "Published single-fee pricing for software-connected listings",
-    "value": "Mostly 15.5%"
-  },
-  {
-    "title": "Stripe card processing",
-    "detail": "Published standard domestic online-card pricing",
-    "value": "2.9% + 30¢"
-  },
-  {
-    "title": "Seascape management",
-    "detail": "Set per property by the signed management agreement",
-    "value": "Property-specific"
-  },
-  {
-    "title": "Other direct-booking costs",
-    "detail": "Marketing, software, labor, refunds, and chargebacks",
-    "value": "Review"
-  }
-] %}
-{% set comparisonCards = [
-  {
-    "label": "Your agreement",
-    "title": "Management pricing",
-    "copy": "Ask which revenue base the fee uses, which services it includes, and which costs remain separate."
-  },
-  {
-    "label": "Booking platform",
-    "title": "Airbnb host service fee",
-    "copy": "Airbnb publishes a host fee for software-connected listings and deducts it from the host payout."
-  },
-  {
-    "label": "Card payment",
-    "title": "Stripe processing",
-    "copy": "Stripe's standard rate covers the card transaction, not the work or marketing required to earn the booking."
-  },
-  {
-    "label": "Full cost",
-    "title": "Everything else",
-    "copy": "Software, marketing, refunds, chargebacks, guest support, and local operations still belong in the comparison."
-  }
-] %}
-{% set feeLayers = [
-  {
-    "title": "Agreement terms",
-    "copy": "The percentage alone is incomplete unless you know the revenue base, included services, and separate charges."
-  },
-  {
-    "title": "Platform charges",
-    "copy": "Airbnb's host service fee covers access to its marketplace, payment handling, marketing, and support."
-  },
-  {
-    "title": "Payment processing",
-    "copy": "A card processor charges for a successful transaction. That is one cost inside a direct-booking operation."
-  },
-  {
-    "title": "Guest acquisition",
-    "copy": "A direct reservation still has to be earned through repeat guests, referrals, advertising, or search."
-  },
-  {
-    "title": "Local operations",
-    "copy": "Guest support, cleaning coordination, maintenance follow-through, and owner reporting are management work, not card processing."
-  }
-] %}
-{% set publishedFeeRows = [
-  {
-    "title": "Airbnb host service fee",
-    "rate": "Most single-fee hosts pay 15.5%; other hosts typically pay 14–16%",
-    "coverage": "Airbnb's booking platform, payment handling, marketing, and support."
-  },
-  {
-    "title": "Stripe card processing",
-    "rate": "2.9% + 30¢ per successful domestic online-card transaction",
-    "coverage": "Payment processing only. Marketing, software, and guest service are separate."
-  },
-  {
-    "title": "Seascape management",
-    "rate": "Property-specific quote",
-    "coverage": "The services and fee basis written into your management agreement."
-  }
-] %}
-{% set scenarioRows = [
-  {
-    "title": "Management proposal",
-    "change": "Ask what revenue the fee applies to and what services it includes.",
-    "implication": "A percentage without its fee basis is not a complete quote."
-  },
-  {
-    "title": "Airbnb reservation",
-    "change": "Confirm the host service fee shown in the payout details.",
-    "implication": "Airbnb controls this charge and can change its published pricing."
-  },
-  {
-    "title": "Direct-card transaction",
-    "change": "Confirm the processor rate and any software or booking-engine charge.",
-    "implication": "Card processing is only one part of the cost of earning and serving a direct guest."
-  },
-  {
-    "title": "Complete review",
-    "change": "Put platform, processing, management, software, marketing, and operating costs on one page.",
-    "implication": "You can compare the real services and charges before you renew."
-  }
-] %}
-{% set fitBullets = [
-  "Homeowners around Anna Maria Island, Bradenton, Sarasota, Siesta Key, and Longboat Key.",
-  "Owners comparing a new proposal with the charges on a current statement.",
-  "Owners who want the fee basis and included services stated in writing.",
-  "Homes where guest support and local follow-through matter as much as the percentage."
-] %}
+{% set heroStackRows = ownerFeeGuide.heroStackRows %}
+{% set comparisonCards = ownerFeeGuide.comparisonCards %}
+{% set feeLayers = ownerFeeGuide.feeLayers %}
+{% set publishedFeeRows = ownerFeeGuide.publishedFeeRows %}
+{% set scenarioRows = ownerFeeGuide.scenarioRows %}
+{% set fitBullets = ownerFeeGuide.fitBullets %}
 <!doctype html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Airbnb Host Fees vs Card Processing | Seascape</title>
-<meta name="description" content="Compare Airbnb's published host fee with Stripe's card-processing price, see why they are not all-in equivalents, and learn how Seascape quotes each home.">
+<title>Airbnb &amp; Vrbo Host Fees vs Card Processing | Seascape</title>
+<meta name="description" content="Compare published Airbnb and Vrbo host fees with Stripe card processing, see why they are not all-in equivalents, and learn how Seascape quotes each home.">
 <meta name="author" content="Sawyer Beckett, Seascape Vacations">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://seascape-vacations.com/research/owner-fee-revenue-leak-benchmark-2026/">
 
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://seascape-vacations.com/research/owner-fee-revenue-leak-benchmark-2026/">
-<meta property="og:title" content="Airbnb Host Fees vs Card Processing">
-<meta property="og:description" content="Compare Airbnb's published host fee with Stripe's card-processing price, see why they are not all-in equivalents, and learn how Seascape quotes each home.">
+<meta property="og:title" content="Airbnb &amp; Vrbo Host Fees vs Card Processing">
+<meta property="og:description" content="Compare published Airbnb and Vrbo host fees with Stripe card processing, see why they are not all-in equivalents, and learn how Seascape quotes each home.">
 <meta property="og:image" content="https://seascape-vacations.com/images/owner-field-hero.webp">
 <meta property="og:locale" content="en_US">
 <meta property="og:site_name" content="Seascape Vacations">
 
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Airbnb Host Fees vs Card Processing">
-<meta name="twitter:description" content="Compare Airbnb's published host fee with Stripe's card-processing price, see why they are not all-in equivalents, and learn how Seascape quotes each home.">
+<meta name="twitter:title" content="Airbnb &amp; Vrbo Host Fees vs Card Processing">
+<meta name="twitter:description" content="Compare published Airbnb and Vrbo host fees with Stripe card processing, see why they are not all-in equivalents, and learn how Seascape quotes each home.">
 <meta name="twitter:image" content="https://seascape-vacations.com/images/owner-field-hero.webp">
 
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Article",
-  "headline": "Airbnb Host Fees vs Card Processing",
-  "description": "Compare Airbnb's published host fee with Stripe's card-processing price, see why they are not all-in equivalents, and learn how Seascape quotes each home.",
+  "headline": "Airbnb & Vrbo Host Fees vs Card Processing",
+  "description": "Compare published Airbnb and Vrbo host fees with Stripe card processing, see why they are not all-in equivalents, and learn how Seascape quotes each home.",
   "mainEntityOfPage": "https://seascape-vacations.com/research/owner-fee-revenue-leak-benchmark-2026/",
   "image": "https://seascape-vacations.com/images/owner-field-hero.webp",
   "datePublished": "2026-05-03",
@@ -173,6 +68,10 @@ permalink: "/research/owner-fee-revenue-leak-benchmark-2026/"
     {
       "@type": "Thing",
       "name": "Airbnb host fees"
+    },
+    {
+      "@type": "Thing",
+      "name": "Vrbo host commission"
     },
     {
       "@type": "Thing",
@@ -799,9 +698,9 @@ a{color:var(--brand-dark);text-decoration:underline}
       <span class="eyebrow">Gulf Coast Owner Fee Guide</span>
       <span class="scope-pill desktop-only">{{ benchmark.scopeLabel }}</span>
       <h1>What Do Vacation Rental Fees Actually Cost?</h1>
-      <p class="hero-lead">Published platform fees are easy to find but hard to compare. Here is what Airbnb and Stripe say they charge today, from their own pricing pages — and why a full-service management fee is a different kind of number, set per property by your agreement.</p>
+      <p class="hero-lead">Published platform fees are easy to find but hard to compare. Here is what Airbnb, Vrbo, and Stripe say they charge today, from their own pricing pages — and why a property-specific management fee is a different kind of number, set by your agreement.</p>
       <p class="hero-support desktop-only"><strong>For homeowners around Anna Maria Island, Bradenton, and Sarasota:</strong> put each charge beside the service it buys before you sign or renew.</p>
-      <p class="hero-caption mobile-only">Airbnb, card processing, and property management cover different services. Compare the terms, not only the percentages.</p>
+      <p class="hero-caption mobile-only">Airbnb, Vrbo, card processing, and property management cover different services. Compare the terms, not only the percentages.</p>
       <figure class="hero-media hero-media--mobile mobile-only">
         <picture>
           <source srcset="/images/owner-field-hero.webp" type="image/webp">
@@ -868,7 +767,7 @@ a{color:var(--brand-dark);text-decoration:underline}
     <div class="section-intro">
       <span class="eyebrow">Start with the right question</span>
       <h2>A percentage only makes sense when you know what it buys.</h2>
-      <p>An Airbnb host service fee pays for a booking platform. A card-processing charge pays for a transaction. A management fee pays for the work defined in your agreement. Put each number beside its service before you compare proposals.</p>
+      <p>An Airbnb host fee or Vrbo commission pays for a booking platform. A card-processing charge pays for a transaction. A management fee pays for the work defined in your agreement. Put each number beside its service before you compare proposals.</p>
       <p class="section-strong">Ask about the fee basis, included work, and separate charges in writing.</p>
       <div class="section-proof-rail">
         <span class="proof-chip proof-chip--soft">Property-specific management pricing</span>
@@ -903,14 +802,14 @@ a{color:var(--brand-dark);text-decoration:underline}
       </article>
       {% endfor %}
     </div>
-    <p class="mini-note">Airbnb says its host service fee is calculated on the booking subtotal, including nightly price and host-set fees. Check the payout details for the charge on a specific reservation.</p>
+    <p class="mini-note">Both Airbnb and Vrbo calculate host commissions on rent plus mandatory host-set fees such as cleaning or pet fees (excluding lodging taxes and refundable deposits). Check your reservation payout details for the exact charge on each booking.</p>
   </section>
 
   <section class="section" id="published-fees">
     <div class="section-intro">
       <span class="eyebrow">Published fees</span>
       <h2>Put the rates side by side, with their limits in view.</h2>
-      <p>These published figures answer what Airbnb and Stripe charge for their own services. Your Seascape management price comes from the property and the signed agreement.</p>
+      <p>These published figures answer what Airbnb, Vrbo, and Stripe charge for their own services. Your Seascape management price comes from your property and the signed agreement.</p>
       <div class="section-proof-rail">
         <span class="proof-chip proof-chip--soft">Published platform pricing</span>
         <span class="proof-chip proof-chip--soft">{{ benchmark.refreshedLabel }}</span>
@@ -945,7 +844,7 @@ a{color:var(--brand-dark);text-decoration:underline}
       </article>
       {% endfor %}
     </div>
-    <p class="mini-note">{{ benchmark.sourceNote }} See <a href="https://www.airbnb.com/help/article/1857">Airbnb's service-fee page</a> and <a href="https://stripe.com/pricing">Stripe's pricing page</a> for the current terms. SkyRun's Anna Maria page states an <a href="https://skyrun.com/anna-maria-island/management/">introductory discount of up to 5% for the first year</a> when switching; eligibility and terms should be confirmed with SkyRun, and this is not a Seascape offer.</p>
+    <p class="mini-note">{{ benchmark.sourceNote }} See <a href="https://www.airbnb.com/help/article/1857">Airbnb's service-fee page</a>, <a href="https://www.vrbo.com/help/articles/About-the-pay-per-booking-PPB-model">Vrbo's pay-per-booking commission page</a>, and <a href="https://stripe.com/pricing">Stripe's pricing page</a> for the current terms. SkyRun's Anna Maria page states an <a href="https://skyrun.com/anna-maria-island/management/">introductory discount of up to 5% for the first year</a> when switching; eligibility and terms should be confirmed with SkyRun, and this is not a Seascape offer.</p>
   </section>
 
   <section class="section">
