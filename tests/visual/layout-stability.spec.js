@@ -221,7 +221,7 @@ test('the phone booking bar reserves its largest action while HTML arrives', asy
   sameBox(before, await rect(bar));
 });
 
-test('owner hero reserves the search and caption before their HTML arrives', async ({ page }) => {
+test('owner hero reserves the 1-step review card and caption before their HTML arrives', async ({ page }) => {
   await registerStableNetwork(page);
   await page.goto('/property-management/');
   await page.evaluate(() => document.fonts.ready);
@@ -236,13 +236,20 @@ test('owner hero reserves the search and caption before their HTML arrives', asy
   sameBox(before, await rect(wrap));
 });
 
-test('owner form uses its initial appearance before an active panel is parsed', async ({ page }) => {
+test('owner 1-step form keeps the hero wrap bounds steady on hydration and contact routing', async ({ page }) => {
   await registerStableNetwork(page);
   await page.goto('/property-management/');
   await page.evaluate(() => document.fonts.ready);
-  const panel = page.locator('.g-owner-panel[data-form-step="0"]');
-  await panel.evaluate(node => node.classList.remove('is-active'));
-  const before = await rect(page.locator('.g-owner-hero>.g-wrap'));
-  await panel.evaluate(node => node.classList.add('is-active'));
-  sameBox(before, await rect(page.locator('.g-owner-hero>.g-wrap')));
+  const docRect = locator => locator.evaluate(node => {
+    const { x, y, width, height } = node.getBoundingClientRect();
+    return { x: x + window.scrollX, y: y + window.scrollY, width, height };
+  });
+  const wrap = page.locator('.g-owner-hero>.g-wrap');
+  const card = page.locator('#owner-cta');
+  const beforeWrap = await docRect(wrap);
+  const beforeCard = await docRect(card);
+  await card.locator('[name="phone_or_email"]').fill('owner@example.com');
+  await card.locator('[name="phone_or_email"]').fill('(941) 555-0142');
+  sameBox(beforeWrap, await docRect(wrap));
+  sameBox(beforeCard, await docRect(card));
 });

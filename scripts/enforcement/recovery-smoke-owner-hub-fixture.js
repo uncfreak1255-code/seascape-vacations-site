@@ -11,10 +11,13 @@ function ownerHubBody({
   extraMain = ""
 } = {}) {
   const form = includeForm
-    ? `<form name=${formName} method="POST"></form>
-      <input type="checkbox" name="submitter_authority" value="owner_or_authorized_representative" required>
-      I confirm I am the property owner or an authorized representative for this property.
-      Owner statement, optional`
+    ? `<form name=${formName} method="POST">
+      <input type="text" name="property_address" required>
+      <input type="text" name="name" required>
+      <input type="text" name="phone_or_email" required>
+      <button type="submit">Get my review</button>
+      <a href="tel:+19417048545" data-placement="hero-call-text">Prefer to call or text? (941) 704-8545</a>
+    </form>`
     : "";
   return `${prefix}
     <main>

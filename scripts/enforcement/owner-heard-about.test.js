@@ -109,9 +109,10 @@ test("both owner form UIs share the optional heard-about partial", () => {
 
   const hub = read("property-management", "index.njk");
   const lander = read("_includes", "partials", "owner-evaluation-form.njk");
-  for (const source of [hub, lander]) {
-    assert.ok(source.includes('{% include "partials/owner-heard-about-field.njk" %}'));
-  }
+  assert.ok(lander.includes('{% include "partials/owner-heard-about-field.njk" %}'));
+  assert.ok(!hub.includes("heard_about"));
+  assert.ok(!hub.includes('partials/owner-heard-about-field.njk'));
+  assert.ok(hub.includes('{% include "partials/owner-form-source-fields.njk" %}'));
 });
 
 test("contacts keep allowlisted sources and drop tampered or non-AI prompts without rejecting the lead", () => {

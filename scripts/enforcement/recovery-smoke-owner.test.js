@@ -111,10 +111,12 @@ test("property-management smoke rejects a non-number-word home count", () => {
       <h1>Know what your home earned <em>and what needs attention.</em></h1>
           <p>Many homes. One local team.</p>
           <a href="#owner-cta">Get my review</a>
-          <form name="owner-revenue-teardown" method="POST"></form>
-          <input type="checkbox" name="submitter_authority" value="owner_or_authorized_representative" required>
-          I confirm I am the property owner or an authorized representative for this property.
-          Owner statement, optional
+          <form name="owner-revenue-teardown" method="POST">
+            <input type="text" name="property_address" required>
+            <input type="text" name="name" required>
+            <input type="text" name="phone_or_email" required>
+            <a href="tel:+19417048545">Prefer to call or text? (941) 704-8545</a>
+          </form>
           <h2>What we do for your home</h2>
           <h2>Why a mystery-home operator</h2>
           <h2>The homes we manage</h2>

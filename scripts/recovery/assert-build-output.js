@@ -426,13 +426,11 @@ if (phase === "remediation") {
   expectContains("_site/property-management/index.html", "What we do for your home");
   expectContains("_site/property-management/index.html", "The homes we manage");
   expectContains("_site/property-management/index.html", "What Gulf Coast owners usually ask first");
-  expectContains("_site/property-management/index.html", 'name="owner-revenue-teardown"');
-  expectContains("_site/property-management/index.html", 'name="submitter_authority" value="owner_or_authorized_representative" required');
-  expectContains("_site/property-management/index.html", "I confirm I am the property owner or an authorized representative for this property.");
-  expectContains("_site/property-management/index.html", "Owner statement, optional");
-  expectNotMatches("_site/property-management/index.html", /<input type="file" name="owner_statement"[^>]*\brequired\b/);
-  expectContains("_site/property-management/airbnb-management-services-sarasota/index.html", 'name="submitter_authority" value="owner_or_authorized_representative" required');
-  expectContains("_site/property-management/revenue-review-requested/index.html", "Your submission records that you are the property owner or an authorized representative for this property.");
+  require("./assert-owner-remediation").assertOwnerHeroRemediation({
+    expectContains,
+    expectNotContains,
+    expectMatches
+  });
   expectNotContains("_site/property-management/index.html", "Reply guaranteed");
   expectNotContains("_site/property-management/index.html", "The Fee Comparison");
   expectNotContains("_site/property-management/index.html", "$119,923");
@@ -452,11 +450,7 @@ if (phase === "remediation") {
     /<a\b(?=[^>]*href="#owner-cta")(?=[^>]*class="(?:[^"]*\s)?g-button(?:\s[^"]*)?")(?=[^>]*data-trip-link)(?=[^>]*data-track-event="owner_primary_cta_click")[^>]*>\s*Revenue Review\b/,
     "property management header CTA must stay a hash jump"
   );
-  expectMatches(
-    "_site/property-management/index.html",
-    /<button class="g-button" type="button" data-form-next data-track-event="owner_primary_cta_click" data-page-slug="property-management">Get my review<\/button>/,
-    "property management hero field button"
-  );
+  // Hero submit button assertion lives in assert-owner-remediation.js.
   expectMatches(
     "_site/property-management/index.html",
     /<a\b(?=[^>]*href="#owner-cta")(?=[^>]*data-track-event="owner_primary_cta_click")(?=[^>]*data-placement="review-section")[^>]*>Request your review<\/a>/,

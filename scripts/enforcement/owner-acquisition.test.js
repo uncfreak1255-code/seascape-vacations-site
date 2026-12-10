@@ -42,20 +42,8 @@ test("owner landing page uses a real owner revenue review form instead of generi
 
   const ownerFormPartial = fs.readFileSync(ownerFormPath, "utf8");
   assert.equal(ownerLanding.includes("Get my review"), true);
-  // novalidate is load-bearing: without it the browser blocks submit on required
-// fields inside hidden step panels and the form dead-ends with no feedback.
+  // 1-step 3-field hero form assertions live in owner-hero-form-simple.test.js.
   assert.equal(ownerLanding.includes('<form class="g-owner-form" novalidate name="owner-revenue-teardown" method="POST" action="/property-management/revenue-review-requested/" enctype="multipart/form-data"'), true);
-  assert.equal(ownerLanding.includes('name="property_address" autocomplete="street-address"'), true);
-  assert.equal(ownerLanding.includes('name="owner_statement"'), true);
-  assert.match(
-    ownerLanding,
-    /<input type="checkbox" name="submitter_authority" value="owner_or_authorized_representative" required data-owner-authority>/,
-    "the form must post an explicit required owner-or-authorized-representative confirmation"
-  );
-  const statementInput = ownerLanding.match(/<input type="file" name="owner_statement"[^>]*>/)?.[0] || "";
-  assert.equal(statementInput.includes("required"), false, "the owner statement upload must remain optional");
-  assert.match(ownerLanding, /data-confirm-authority/, "the final form recap must show the authority confirmation");
-  assert.equal(ownerLanding.includes('data-owner-context-field></textarea>'), true);
   assert.equal(ownerLanding.includes('data-track-event="owner_primary_cta_click"'), true);
   assert.match(
     ownerLanding,
@@ -206,9 +194,8 @@ test("owner revenue review form lowers friction without losing tracking or inten
     /<input type="checkbox" name="submitter_authority" value="owner_or_authorized_representative" required>/,
     "the shared owner form posts to the same receipt, so it must require the same authority confirmation"
   );
-  assert.equal(ownerLanding.includes('name="what_feels_off" rows="3"'), true);
-  assert.equal(ownerLanding.includes("One line in your own words"), true);
-  assert.equal(ownerLanding.includes("The payout feels light and the statements are hard to follow."), true);
+  assert.equal(ownerLanding.includes("Three quick details. A real Seascape person reads your request and sends back a one-page review."), true);
+  assert.equal(ownerLanding.includes("Four short questions take about two minutes."), false);
   assert.match(ownerFormPartial, /An Airbnb or Vrbo link works in place of an address/);
   assert.doesNotMatch(ownerFormPartial, /Got it\./);
   assert.equal(ownerFormPartial.includes("What feels off right now?"), true);
@@ -221,15 +208,14 @@ test("owner revenue review form lowers friction without losing tracking or inten
   assert.equal(ownerFormPartial.includes('data-form-submit-event="owner_form_submit"'), true);
   assert.equal(ownerFormPartial.includes('data-source-page-slug="{{ options.sourcePageSlug or options.pageSlug or \'property-management\' }}"'), true);
   assert.equal(ownerFormPartial.includes('name="source_page_slug" value="{{ options.sourcePageSlug or options.pageSlug or \'property-management\' }}"'), true);
-  assert.equal(ownerLanding.includes('name="current_manager"'), true, "hub form keeps the benchmark fields the shared partial exposes");
-  assert.equal(ownerLanding.includes('name="current_fee_quote"'), true);
   assert.equal(ownerTemplate.includes("showBenchmarkFields: true"), true);
   assert.equal(ownerLanding.includes("<span>Listing link or street address</span>"), true);
+  assert.equal(ownerLanding.includes("<span>Name</span>"), true);
+  assert.equal(ownerLanding.includes("<span>Phone or Email</span>"), true);
   assert.equal(ownerTemplate.includes('propertyFieldLabel: "Listing URL or property address"'), true);
-  assert.equal(ownerLanding.includes("Send my review request"), true);
+  assert.equal(ownerLanding.includes("Get my review"), true);
   assert.equal(ownerLanding.includes("Request My Review"), false);
   assert.equal(ownerLanding.includes("If something is missing we will ask for it rather than fill in the blanks."), true);
-  assert.equal(ownerLanding.includes("We read the listing, look at what feels off, and reply with what we would check next."), true);
   assert.equal(ownerLanding.includes("No sales call"), false);
   assert.equal(conversionTracking.includes("function validateOwnerFormContext(form)"), true);
   assert.equal(conversionTracking.includes('form.dataset.ownerContextRequired !== "true"'), true);
@@ -243,16 +229,12 @@ test("Pat-like Sarasota leads are prompted for the property context and the reas
 
   assert.ok(sarasotaPage, "Sarasota owner page should exist");
   assert.equal(ownerTemplate.includes("Send your listing link or property address."), true);
-  assert.equal(ownerLanding.includes("Paste the Airbnb or Vrbo link, or type the street address."), true);
-  assert.equal(ownerLanding.includes("Revenue feels low for the market"), true);
-  assert.equal(ownerLanding.includes("Booking-site fees feel heavy"), true);
-  assert.equal(ownerLanding.includes("Current manager concerns"), true);
-  assert.equal(ownerLanding.includes("One line in your own words"), true);
-  assert.equal(ownerLanding.includes("function validateOwnerContext()"), true);
-  assert.equal(ownerLanding.includes("var hasListing = listingField && listingField.value.trim();"), true);
-  assert.equal(ownerLanding.includes("var hasConcern = concerns.length > 0 || (concernsInput && concernsInput.value.trim()) || (concernsMirror && concernsMirror.value.trim());"), true);
-  assert.equal(ownerLanding.includes("if (hasListing || hasConcern) return true;"), true);
-  assert.equal(ownerLanding.includes("Send the listing or address, or choose what feels off."), true);
+  assert.equal(ownerLanding.includes("function syncPhoneOrEmail()"), true);
+  assert.equal(ownerLanding.includes("if (emailField) emailField.value = raw;"), true);
+  assert.equal(ownerLanding.includes('if (phoneField) phoneField.value = "";'), true);
+  assert.equal(ownerLanding.includes("if (phoneField) phoneField.value = raw;"), true);
+  assert.equal(ownerLanding.includes('if (emailField) emailField.value = "";'), true);
+  assert.equal(ownerLanding.includes("Enter a phone number with at least 7 digits or an email address."), true);
   assert.equal(sarasotaPage.ctaSubcopy.includes("listing link or address plus what feels off"), true);
   assert.equal(sarasotaPage.ctaNote.includes("one thing that feels off"), true);
 });
@@ -260,12 +242,7 @@ test("Pat-like Sarasota leads are prompted for the property context and the reas
 test("owner field report email payload avoids duplicate listing fields and submit tracking stays single-source", () => {
   assert.equal(ownerLanding.includes('data-skip-global-submit-track="true"'), true);
   assert.equal(ownerLanding.includes('name="listing_url" data-owner-listing-mirror'), false);
-  // The two attributes are no longer adjacent in the markup, so a literal match
-  // can never fire. Count the field instead, which is what "no duplicate" means.
-  assert.equal((ownerLanding.match(/name="what_feels_off"/g) || []).length, 1, "exactly one concerns field, no duplicate mirror");
-  // Count the ATTRIBUTE on an element, not the JS querySelector that reads it.
-  assert.equal((ownerLanding.match(/<textarea[^>]*data-owner-concerns-mirror/g) || []).length, 1, "exactly one concerns mirror element");
-  assert.equal(ownerLanding.includes('<textarea name="what_feels_off" rows="3"'), true);
+  assert.equal(ownerLanding.includes('name="what_feels_off"'), false, "hero form omits secondary concerns textarea");
   assert.equal(ownerLanding.includes("function getSubmitPayload(extra) {"), true);
   assert.equal(ownerLanding.includes("conversionTracking.getSourceContext"), true);
   // Guard the fix: the tracker must be read lazily, never captured at parse time,
@@ -274,7 +251,8 @@ test("owner field report email payload avoids duplicate listing fields and submi
   assert.equal(ownerLanding.includes("function conversionTrackingApi()"), true, "tracker is read lazily");
   assert.equal(ownerLanding.includes('placement: form.dataset.formPlacement || ""'), true);
   assert.equal(ownerLanding.includes('track("owner_form_submit", getSubmitPayload({'), true);
-  assert.equal(ownerLanding.includes('concern_note_present: concernsMirror && concernsMirror.value.trim() ? "true" : "false"'), true);
+  assert.equal(ownerLanding.includes('listing_present: listingField && listingField.value.trim() ? "true" : "false"'), true);
+  assert.equal(ownerLanding.includes("contact_channel: contactChannel"), true);
   assert.equal(conversionTracking.includes('if (form.dataset.skipGlobalSubmitTrack !== "true") {'), true);
 });
 
@@ -479,7 +457,7 @@ test("owner hub removes the retired operator proof pack while the benchmark stan
   assert.equal(ownerBenchmark.includes("Request Your Revenue Review"), true);
 });
 
-test("owner pages keep phone as a lower-trust fallback instead of a competing hero CTA", () => {
+test("owner pages keep hero call/text option alongside mid-page phone fallback", () => {
   const landingHeroMatch = ownerLanding.match(/<section class="[^"]*\bowner-hero\b[^"]*"[^>]*>/);
   const landingHeroStart = landingHeroMatch ? landingHeroMatch.index : -1;
   const landingHeroEnd = ownerLanding.indexOf("</section>", landingHeroStart);
@@ -495,11 +473,15 @@ test("owner pages keep phone as a lower-trust fallback instead of a competing he
 
   assert.notEqual(landingHeroStart, -1, "owner landing hero should exist");
   assert.notEqual(templateHeroStart, -1, "owner template hero should exist");
-  assert.equal(landingHero.includes('data-track-event="owner_phone_click"'), false, "landing hero should not compete with the review CTA");
+  assert.equal(landingHero.includes('data-track-event="owner_phone_click"'), true, "landing hero should include a direct call/text option");
+  assert.equal(landingHero.includes('data-placement="hero-call-text"'), true, "landing hero call/text link should carry hero-call-text placement");
+  assert.equal(landingHero.includes('href="tel:+19417048545"'), true, "landing hero call/text link should dial (941) 704-8545");
   assert.equal(templateHero.includes('data-track-event="owner_phone_click"'), false, "owner page hero should not compete with the review CTA");
-  assert.equal((ownerLanding.match(/data-track-event="owner_phone_click"/g) || []).length, 1, "landing page should keep one lower-trust phone fallback");
+  assert.equal((ownerLanding.match(/data-track-event="owner_phone_click"/g) || []).length, 2, "landing page should carry hero call/text and review-section phone links");
+  assert.equal((ownerLanding.match(/data-track-event="owner_phone_click"[^>]*data-placement="review-section"/g) || []).length, 1, "landing page should keep one review-section phone fallback");
   assert.equal((ownerTemplate.match(/data-track-event="owner_phone_click"/g) || []).length, 1, "owner template should keep one lower-trust phone fallback");
-  assert.equal(ownerLanding.includes("Prefer to talk first?"), true, "landing page should frame phone as a fallback");
+  assert.equal(ownerLanding.includes("Prefer to call or text? (941) 704-8545"), true, "landing hero should offer direct call/text");
+  assert.equal(ownerLanding.includes("Prefer to talk first?"), true, "landing page should frame mid-page phone as a fallback");
   assert.equal(ownerTemplate.includes("Prefer to talk first?"), true, "owner template should frame phone as a fallback");
 });
 

@@ -82,8 +82,16 @@ function buildOwnerLeadContact(rawPayload) {
   if (!submissionId) return null;
 
   const name = normalizeText(data.name);
-  const email = normalizeText(data.email);
-  const phone = normalizeText(data.phone);
+  let email = normalizeText(data.email);
+  let phone = normalizeText(data.phone);
+  const phoneOrEmail = normalizeText(data.phone_or_email);
+  if (!email && !phone && phoneOrEmail) {
+    if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(phoneOrEmail)) {
+      email = phoneOrEmail;
+    } else {
+      phone = phoneOrEmail;
+    }
+  }
   const originalTouch = firstTouch(data);
   const heardAbout = normalizeHeardAbout(data.heard_about);
   const propertyAddress = normalizeText(data.property_address);
