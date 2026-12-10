@@ -43,7 +43,7 @@ test("owner landing page uses a real owner revenue review form instead of generi
   const ownerFormPartial = fs.readFileSync(ownerFormPath, "utf8");
   assert.equal(ownerLanding.includes("Get my review"), true);
   // 1-step 3-field hero form assertions live in owner-hero-form-simple.test.js.
-  assert.equal(ownerLanding.includes('<form class="g-owner-form" novalidate name="owner-revenue-teardown" method="POST" action="/property-management/revenue-review-requested/" enctype="multipart/form-data"'), true);
+  assert.equal(ownerLanding.includes('<form class="g-owner-form" name="owner-revenue-teardown" method="POST" action="/property-management/revenue-review-requested/" enctype="multipart/form-data"'), true);
   assert.equal(ownerLanding.includes('data-track-event="owner_primary_cta_click"'), true);
   assert.match(
     ownerLanding,

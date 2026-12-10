@@ -148,11 +148,19 @@ test.describe("without JavaScript", () => {
   test(`${ownerHub.slug} keeps the 3 hero fields usable without JavaScript`, async ({ page }) => {
     const writes = await gotoOwnerRoute(page, ownerHub);
     const form = page.locator('form[name="owner-revenue-teardown"]');
+    const initialUrl = page.url();
     await expect(page.locator("html")).not.toHaveClass(/\bsv-js\b/);
     await expect(form.locator('[name="property_address"]')).toBeVisible();
     await expect(form.locator('[name="name"]')).toBeVisible();
     await expect(form.locator('[name="phone_or_email"]')).toBeVisible();
+    await expect(form).not.toHaveAttribute("novalidate", "");
+    await form.getByRole("button", { name: "Get my review" }).click();
+    expect(page.url()).toBe(initialUrl);
+    expect(writes).toEqual([]);
+    await form.locator('[name="property_address"]').fill("123 Palm Ave");
+    await form.locator('[name="name"]').fill("Test Owner");
     await form.locator('[name="phone_or_email"]').fill("nojs-owner@example.com");
+    expect(await form.evaluate((node) => node.checkValidity())).toBe(true);
     const contact = await form.evaluate((node) => new FormData(node).get("phone_or_email"));
     expect(contact).toBe("nojs-owner@example.com");
     expect(writes).toEqual([]);
