@@ -4,9 +4,9 @@ These are editorial reference patterns, not a reusable fact bank or approval of 
 
 ## `src/guides/booking-direct-vacation-rentals.html`
 
-- Approved pattern: fast economic framing.
-- Why it works: it opens on the real decision point, the fee stack, instead of wandering through generic vacation copy.
-- Reuse when: a page wins by showing how the math changes, not by romanticizing the market.
+- Approved pattern: a direct answer first, then a neutral comparison checklist.
+- Why it works: it opens on the reader's decision (where to book a home seen on several sites) and says what to compare, without a price or fee-gap claim.
+- Reuse when: a page helps a reader compare options and has no verified price difference to state.
 
 ## `src/guides/bradenton-vs-sarasota.html`
 

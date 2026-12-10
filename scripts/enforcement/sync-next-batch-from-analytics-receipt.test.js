@@ -7,6 +7,12 @@ const { execFileSync, spawnSync } = require("node:child_process");
 
 const { renderLatestExecutionRead, replaceLatestExecutionRead, uncitedAnalyticsLines } = require("./sync-next-batch-from-analytics-receipt");
 
+// Fixture repos must not inherit a commit hook's GIT_DIR or GIT_INDEX_FILE: they
+// would point these git calls at the real repository and can set core.bare there.
+for (const key of Object.keys(process.env)) {
+  if (key.startsWith("GIT_")) delete process.env[key];
+}
+
 const receipt = {
   receipt_type: "next_batch_decision",
   owning_repo: "seascape-analytics",

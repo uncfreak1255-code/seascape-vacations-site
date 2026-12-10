@@ -17,7 +17,7 @@ That means:
 - Lead visible page intros with the visitor's problem, decision, or tradeoff. Do not open guest or owner pages with methodology-note language.
 - Name the tradeoff. Good Seascape copy says what you gain and what you give up.
 - Use trip-fit logic while planning guest pages: beach-first, family-heavy,
-  near-island value, direct-book math, culture-first, and so on. Those are
+  near-island value, direct-book support, culture-first, and so on. Those are
   internal lenses, not phrases to paste into the page. Translate them into what
   a traveler would actually say, such as `quiet mornings`, `room for two
   families`, or `restaurants after the beach`.
@@ -30,7 +30,7 @@ That means:
 ## Guest Voice
 
 - Help the reader decide where to stay, not just admire the destination.
-- Keep the framing practical: drive time, beach access, parking friction, group fit, booking-fee math.
+- Keep the framing practical: drive time, beach access, parking friction, group fit, the full checkout total.
 - When comparing locations, explain who should stay where and why. Do not
   narrate the funnel with phrases such as `trip shape`, `stay base`, `booking
   path`, `named option`, `research mode`, or `right stay`.
