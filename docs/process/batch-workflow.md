@@ -69,11 +69,11 @@ source is unverified, not observed zero. For each cluster, read impressions,
 `hold_diagnostics`. More than eight volume weeks is `structurally blocked`:
 route owner evidence to permissioned intake and every cluster, owner pages included, to evidence for
 existing-page fixes. Rolling-window impressions do not accumulate by waiting;
-volume weeks never promise that the shipping gate will clear. The gate holds
-new pages and expansion, not existing-page fixes: Sawyer, 2026-12-09 (#1195),
-lifted it for existing `/stays/`, `/properties/` and `/property-management/`
-pages, and the freezes in `docs/status/next-batch.md` (guide title/meta,
-held guides) still apply.
+volume weeks never promise that the shipping gate will clear. For existing
+pages, Sawyer lifted the gate on 2026-12-09 (#1195) only for `/stays/`,
+`/properties/` and `/property-management/`; the guide title/meta and held-guide
+freezes in `docs/status/next-batch.md` still apply. New pages still need
+`open next batch` or a founder exception.
 
 Use the same report's `ranked_opportunities` section, at most three ideas.
 Each names the revenue lever as a direction (never dollar lift), evidence
