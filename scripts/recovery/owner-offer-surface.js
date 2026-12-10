@@ -8,9 +8,9 @@ module.exports = function hasOwnerOfferSurface(body, homeCountWord) {
     && body.includes(`Why ${homeOperator(homeCountWord)}`)
     && body.includes("The homes we manage")
     && body.includes("Get my review")
-    && body.includes('name="submitter_authority" value="owner_or_authorized_representative" required')
-    && body.includes("I confirm I am the property owner or an authorized representative for this property.")
-    && body.includes("Owner statement, optional")
+    && /name=["']property_address["']/.test(body)
+    && /name=["']phone_or_email["']/.test(body)
+    && body.includes("tel:+19417048545")
     && /name=["']owner-revenue-teardown["']/.test(body)
     && body.includes('href="#owner-cta"');
 };

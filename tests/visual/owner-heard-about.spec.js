@@ -109,12 +109,16 @@ async function expectHeardAboutToggle(form, page) {
   }
 }
 
-test("owner hub excludes hidden prompts from native FormData", async ({ page }) => {
+test("owner hub keeps source attribution fields and omits heard_about", async ({ page }) => {
   const writes = await gotoOwnerRoute(page, ownerHub);
   const form = page.locator('form[name="owner-revenue-teardown"]');
-  await form.getByRole("button", { name: "Get my review", exact: true }).click();
-  await form.getByRole("button", { name: "Continue", exact: true }).click();
-  await expectHeardAboutToggle(form, page);
+  await expect(form.locator('[name="heard_about"]')).toHaveCount(0);
+  await expect(form.locator('[name="heard_about_prompt"]')).toHaveCount(0);
+  const entries = await nativeEntries(form);
+  expect(entries.fields["form-name"]).toEqual(["owner-revenue-teardown"]);
+  for (const [name, value] of Object.entries(attribution)) {
+    expect(entries.fields[name], name).toEqual([value]);
+  }
   expect(writes).toEqual([]);
 });
 
@@ -127,21 +131,45 @@ test("owner lander excludes hidden prompts from native FormData", async ({ page 
 test.describe("without JavaScript", () => {
   test.use({ javaScriptEnabled: false });
 
-  for (const routeConfig of [ownerHub, ownerLander]) {
-    test(`${routeConfig.slug} preserves the shared prompt's enabled fallback`, async ({ page }) => {
-      const writes = await gotoOwnerRoute(page, routeConfig);
-      const form = page.locator('form[name="owner-revenue-teardown"]');
-      const prompt = form.locator('[name="heard_about_prompt"]');
-      await expect(page.locator("html")).not.toHaveClass(/\bsv-js\b/);
-      await expect(prompt).toBeEnabled();
-      await expect(prompt).not.toHaveAttribute("required", "");
-      await expect(form.locator(".owner-heard-about-prompt")).not.toHaveAttribute("hidden", "");
-      // The hub's pre-existing step panels remain hidden without JavaScript.
-      // This checks the shared field fallback, not the whole wizard's usability.
-      if (routeConfig === ownerLander) await expect(prompt).toBeVisible();
-      await prompt.evaluate((node, value) => { node.value = value; }, syntheticPrompt);
-      expect((await nativeEntries(form)).prompt).toEqual([syntheticPrompt]);
-      expect(writes).toEqual([]);
-    });
-  }
+  test(`${ownerLander.slug} preserves the shared prompt's enabled fallback`, async ({ page }) => {
+    const writes = await gotoOwnerRoute(page, ownerLander);
+    const form = page.locator('form[name="owner-revenue-teardown"]');
+    const prompt = form.locator('[name="heard_about_prompt"]');
+    await expect(page.locator("html")).not.toHaveClass(/\bsv-js\b/);
+    await expect(prompt).toBeEnabled();
+    await expect(prompt).not.toHaveAttribute("required", "");
+    await expect(form.locator(".owner-heard-about-prompt")).not.toHaveAttribute("hidden", "");
+    await expect(prompt).toBeVisible();
+    await prompt.evaluate((node, value) => { node.value = value; }, syntheticPrompt);
+    expect((await nativeEntries(form)).prompt).toEqual([syntheticPrompt]);
+    expect(writes).toEqual([]);
+  });
+
+  test(`${ownerHub.slug} keeps the 3 hero fields usable without JavaScript`, async ({ page }) => {
+    const writes = await gotoOwnerRoute(page, ownerHub);
+    const form = page.locator('form[name="owner-revenue-teardown"]');
+    const initialUrl = page.url();
+    await expect(page.locator("html")).not.toHaveClass(/\bsv-js\b/);
+    await expect(form.locator('[name="property_address"]')).toBeVisible();
+    await expect(form.locator('[name="name"]')).toBeVisible();
+    await expect(form.locator('[name="phone_or_email"]')).toBeVisible();
+    await expect(form).not.toHaveAttribute("novalidate", "");
+    await form.getByRole("button", { name: "Get my review" }).click();
+    expect(page.url()).toBe(initialUrl);
+    expect(writes).toEqual([]);
+    await form.locator('[name="property_address"]').fill("123 Palm Ave");
+    await form.locator('[name="name"]').fill("Test Owner");
+    await form.locator('[name="phone_or_email"]').fill("not-a-contact");
+    await form.getByRole("button", { name: "Get my review" }).click();
+    expect(page.url()).toBe(initialUrl);
+    expect(writes).toEqual([]);
+    expect(await form.evaluate((node) => node.checkValidity())).toBe(false);
+    await form.locator('[name="phone_or_email"]').fill("(941) 555-0142");
+    expect(await form.evaluate((node) => node.checkValidity())).toBe(true);
+    await form.locator('[name="phone_or_email"]').fill("nojs-owner@example.com");
+    expect(await form.evaluate((node) => node.checkValidity())).toBe(true);
+    const contact = await form.evaluate((node) => new FormData(node).get("phone_or_email"));
+    expect(contact).toBe("nojs-owner@example.com");
+    expect(writes).toEqual([]);
+  });
 });

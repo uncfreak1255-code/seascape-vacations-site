@@ -57,12 +57,10 @@ headExtra: |
   </script>
 ---
 {% set homeCountWord = properties | length | numberWord %}
-{% set bandHome = properties | propertyBySlug("dockside-dreams") %}
-{% set heroHome = properties | propertyBySlug("the-oasis") %}
+{% set proofHome = properties | propertyBySlug("dockside-dreams") %}
 <div class="g-owner" data-owner-page>
 
   <section class="g-owner-hero" aria-labelledby="owner-title">
-    {% include "partials/owner-hero-photo.njk" %}
     <div class="g-wrap">
       <div class="g-owner-hero-copy">
         <p class="g-label">Property management &middot; Bradenton &amp; Sarasota</p>
@@ -70,11 +68,13 @@ headExtra: |
         <p class="g-owner-lede">{{ homeCountWord | capitalize }} homes. One local team. We handle listings, pricing, guest care and cleaning for your pool home.</p>
       </div>
 
+      {% include "partials/owner-editorial-proof.njk" %}
+
       <aside class="g-owner-review" id="owner-cta" aria-labelledby="owner-review-title">
         <p class="g-label">48-hour revenue review</p>
         <h2 id="owner-review-title">Send the listing. We send back a one-page review.</h2>
-        <p class="g-owner-review-intro">Four short questions take about two minutes. A real Seascape person reads your reply and sends back a one-page review.</p>
-        <form class="g-owner-form" novalidate name="owner-revenue-teardown" method="POST" action="/property-management/revenue-review-requested/" enctype="multipart/form-data" data-netlify="true" data-netlify-recaptcha="true" netlify-honeypot="bot-field" data-track-form="owner" data-form-start-event="owner_form_start" data-form-submit-event="owner_form_submit" data-skip-global-submit-track="true" data-page-slug="property-management" data-source-page-slug="property-management" data-market="florida-gulf-coast" data-form-placement="hero-review-panel" data-form-direction="forward">
+        <p class="g-owner-review-intro">Three quick details. A real Seascape person reads your request and sends back a one-page review.</p>
+        <form class="g-owner-form" name="owner-revenue-teardown" method="POST" action="/property-management/revenue-review-requested/" enctype="multipart/form-data" data-netlify="true" data-netlify-recaptcha="true" netlify-honeypot="bot-field" data-track-form="owner" data-form-start-event="owner_form_start" data-form-submit-event="owner_form_submit" data-skip-global-submit-track="true" data-page-slug="property-management" data-source-page-slug="property-management" data-market="florida-gulf-coast" data-form-placement="hero-review-panel">
           <input type="hidden" name="form-name" value="owner-revenue-teardown">
           <input type="hidden" name="page_slug" value="property-management">
           <input type="hidden" name="source_page_slug" value="property-management">
@@ -82,83 +82,22 @@ headExtra: |
           <input type="hidden" name="lead_type" value="owner-revenue-teardown">
           <input type="hidden" name="proof_label" value="">
           <input type="hidden" name="form_placement" value="hero-review-panel">
-          <input type="hidden" name="concerns" data-owner-concerns>
+          <input type="hidden" name="email" value="">
+          <input type="hidden" name="phone" value="">
           {% include "partials/owner-form-source-fields.njk" %}
 
-          {% include "partials/owner-form-steps.njk" %}
+          {% include "partials/owner-hero-fields.njk" %}
 
-          <div class="g-owner-panel is-active" data-form-step="0">
-            <h3>Which listing or property?</h3>
-            <p>Paste the Airbnb or Vrbo link, or type the street address.</p>
-            <div class="g-owner-search">
-              <label class="g-owner-field"><span>Listing link or street address</span><input type="text" name="property_address" autocomplete="street-address" placeholder="airbnb.com/h/your-listing"></label>
-              <button class="g-button" type="button" data-form-next data-track-event="owner_primary_cta_click" data-page-slug="property-management">Get my review</button>
-            </div>
-          </div>
-
-          <div class="g-owner-panel" data-form-step="1" hidden>
-            <h3>What feels off right now?</h3>
-            <p>Pick any that apply, then add one line in your own words.</p>
-            <div class="g-owner-choices" role="group" aria-label="What feels off">
-              <button class="g-owner-choice" type="button" aria-pressed="false" data-concern="Revenue feels low for the market">Revenue feels low for the market</button>
-              <button class="g-owner-choice" type="button" aria-pressed="false" data-concern="Booking-site fees feel heavy">Booking-site fees feel heavy</button>
-              <button class="g-owner-choice" type="button" aria-pressed="false" data-concern="Reporting feels weak">Reporting feels weak</button>
-              <button class="g-owner-choice" type="button" aria-pressed="false" data-concern="Owner communication feels weak">Owner communication feels weak</button>
-              <button class="g-owner-choice" type="button" aria-pressed="false" data-concern="Pricing or occupancy concerns">Pricing or occupancy concerns</button>
-              <button class="g-owner-choice" type="button" aria-pressed="false" data-concern="Current manager concerns">Current manager concerns</button>
-            </div>
-            <label class="g-owner-field"><span>One line in your own words</span><textarea name="what_feels_off" rows="3" placeholder="The payout feels light and the statements are hard to follow." data-owner-concerns-mirror data-owner-context-field></textarea></label>
-            <label class="g-owner-field g-owner-file"><span>Owner statement, optional</span><input type="file" name="owner_statement" accept=".pdf,.csv,.xls,.xlsx,.png,.jpg,.jpeg,.webp"><small>PDF, spreadsheet or screenshot.</small></label>
-            <div class="g-owner-panel-actions">
-              <button class="g-button" type="button" data-form-next>Continue</button>
-              <button class="g-owner-text-button" type="button" data-form-back>Back</button>
-            </div>
-          </div>
-
-          <div class="g-owner-panel" data-form-step="2" hidden>
-            <h3>Where should we send it?</h3>
-            <p>Name and email. Add a phone number if you want a text when it is ready.</p>
-            <div class="g-owner-field-grid">
-              <label class="g-owner-field"><span>Your name</span><input type="text" name="name" autocomplete="name" placeholder="First and last name" required></label>
-              <label class="g-owner-field"><span>Email</span><input type="email" name="email" autocomplete="email" placeholder="Where the review should go" required></label>
-              <label class="g-owner-field g-owner-field-full"><span>Phone, optional</span><input type="tel" name="phone" autocomplete="tel" placeholder="For a text when it is ready"></label>
-              {% set heardAboutFieldClass = "g-owner-field g-owner-field-full" %}
-              {% include "partials/owner-heard-about-field.njk" %}
-              <label class="g-owner-field"><span>Current manager</span><input type="text" name="current_manager" placeholder="Manager name, or self-managed"></label>
-              <label class="g-owner-field"><span>Fee quote, if known</span><input type="text" name="current_fee_quote" placeholder="Current rate or fee terms"></label>
-              <label class="g-owner-authority g-owner-field-full"><input type="checkbox" name="submitter_authority" value="owner_or_authorized_representative" required data-owner-authority><span>I confirm I am the property owner or an authorized representative for this property.</span></label>
-            </div>
-            <div class="g-owner-panel-actions">
-              <button class="g-button" type="button" data-form-next>Continue</button>
-              <button class="g-owner-text-button" type="button" data-form-back>Back</button>
-            </div>
-          </div>
-
-          <div class="g-owner-panel" data-form-step="3" hidden>
-            <h3>Ready to send?</h3>
-            <p>We read the listing, look at what feels off, and reply with what we would check next.</p>
-            <dl class="g-owner-recap" aria-label="Your answers">
-              <div><dt>Listing</dt><dd data-confirm-url>Not added yet</dd></div>
-              <div><dt>What feels off</dt><dd data-confirm-concerns>Not added yet</dd></div>
-              <div><dt>Name</dt><dd data-confirm-name>Not added yet</dd></div>
-              <div><dt>Email</dt><dd data-confirm-email>Not added yet</dd></div>
-              <div><dt>Phone</dt><dd data-confirm-phone>Optional</dd></div>
-              <div><dt>Owner authority</dt><dd data-confirm-authority>Not confirmed yet</dd></div>
-            </dl>
-            <div data-netlify-recaptcha="true"></div>
-            <div class="g-owner-panel-actions">
-              <button class="g-button" type="submit">Send my review request</button>
-              <button class="g-owner-text-button" type="button" data-form-back>Back</button>
-            </div>
+          <div data-netlify-recaptcha="true"></div>
+          <div class="g-owner-form-actions">
+            <button class="g-button" type="submit" data-track-event="owner_primary_cta_click" data-page-slug="property-management" data-placement="hero-review-form">Get my review</button>
+            <a class="g-owner-hero-phone" href="tel:+19417048545" data-track-event="owner_phone_click" data-page-slug="property-management" data-placement="hero-call-text">Prefer to call or text? (941) 704-8545</a>
           </div>
         </form>
-        <p class="g-owner-review-foot">If something is missing we will ask for it rather than fill in the blanks. </p>
+        <p class="g-owner-review-foot">If something is missing we will ask for it rather than fill in the blanks.</p>
       </aside>
-      {% if heroHome %}<p class="g-owner-hero-caption">{{ heroHome.name }} &middot; managed by Seascape</p>{% endif %}
     </div>
   </section>
-
-  {% include "partials/owner-band-image.njk" %}
 
   <section class="g-owner-section" id="what-we-do" aria-labelledby="what-we-do-title">
     <div class="g-wrap">
@@ -239,7 +178,7 @@ headExtra: |
           <p>If you send an owner statement too, we go line by line and say what each charge pays for. If we need something else to be useful, we ask rather than guess.</p>
           <div class="g-owner-actions">
             <a class="g-button" href="#owner-cta" data-track-event="owner_primary_cta_click" data-page-slug="property-management" data-placement="review-section">Request your review</a>
-            <a class="g-owner-phone" href="tel:+19417048545" data-track-event="owner_phone_click" data-page-slug="property-management">Prefer to talk first? (941) 704-8545</a>
+            <a class="g-owner-phone" href="tel:+19417048545" data-track-event="owner_phone_click" data-page-slug="property-management" data-placement="review-section">Prefer to talk first? (941) 704-8545</a>
           </div>
         </div>
         <div>
@@ -365,7 +304,6 @@ headExtra: |
   (function () {
     var page = document.querySelector("[data-owner-page]");
     if (!page) return;
-    var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     // conversion-tracking.js is deferred and defines this AFTER this inline block
     // parses, so read it lazily on every use instead of capturing undefined once.
     function conversionTrackingApi() {
@@ -399,48 +337,46 @@ headExtra: |
 
     var form = page.querySelector(".g-owner-form");
     if (!form) return;
-    var step = 0;
-    var dots = form.querySelectorAll("[data-form-goto]");
-    var lines = form.querySelectorAll(".g-owner-step-line");
-    var steps = form.querySelectorAll("[data-form-step]");
-    var meta = form.querySelector("[data-form-meta]");
-    var stepNav = form.querySelector(".g-owner-steps");
-    var concernsInput = form.querySelector("[data-owner-concerns]");
-    var concernsMirror = form.querySelector("[data-owner-concerns-mirror]");
     var listingField = form.querySelector('input[name="property_address"]');
     var nameField = form.querySelector('input[name="name"]');
+    var phoneOrEmailField = form.querySelector('input[name="phone_or_email"]');
     var emailField = form.querySelector('input[name="email"]');
     var phoneField = form.querySelector('input[name="phone"]');
-    var confirmUrl = form.querySelector("[data-confirm-url]");
-    var confirmConcerns = form.querySelector("[data-confirm-concerns]");
-    var confirmName = form.querySelector("[data-confirm-name]");
-    var confirmEmail = form.querySelector("[data-confirm-email]");
-    var confirmPhone = form.querySelector("[data-confirm-phone]");
-    var authorityField = form.querySelector("[data-owner-authority]");
-    var confirmAuthority = form.querySelector("[data-confirm-authority]");
-    var concerns = [];
+    var EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     var submitting = false;
 
-    function syncConfirmPanel() {
-      var concernSummary = concerns.length ? concerns.join(", ") : "";
-      if (concernsMirror && concernsMirror.value.trim()) {
-        concernSummary = concernSummary ? concernSummary + " | " + concernsMirror.value.trim() : concernsMirror.value.trim();
-      }
-      if (confirmUrl) confirmUrl.textContent = listingField && listingField.value.trim() ? listingField.value.trim() : "Not added yet";
-      if (confirmConcerns) confirmConcerns.textContent = concernSummary || "Not added yet";
-      if (confirmName) confirmName.textContent = nameField && nameField.value.trim() ? nameField.value.trim() : "Not added yet";
-      if (confirmEmail) confirmEmail.textContent = emailField && emailField.value.trim() ? emailField.value.trim() : "Not added yet";
-      if (confirmPhone) confirmPhone.textContent = phoneField && phoneField.value.trim() ? phoneField.value.trim() : "Optional";
-      if (confirmAuthority) confirmAuthority.textContent = authorityField && authorityField.checked ? "Confirmed" : "Not confirmed yet";
-    }
+    window.addEventListener("pageshow", function () {
+      submitting = false;
+    });
 
-    function getFormPayload(extra) {
-      return Object.assign({
-        page_slug: form.dataset.pageSlug || "property-management",
-        source_page_slug: form.dataset.sourcePageSlug || "property-management",
-        market: form.dataset.market || "",
-        step_number: step + 1
-      }, extra || {});
+    function syncPhoneOrEmail() {
+      if (!phoneOrEmailField) return "";
+      var raw = phoneOrEmailField.value.trim();
+      if (EMAIL_PATTERN.test(raw)) {
+        if (emailField) emailField.value = raw;
+        if (phoneField) phoneField.value = "";
+        phoneOrEmailField.setCustomValidity("");
+        phoneOrEmailField.setAttribute("aria-invalid", "false");
+        return "email";
+      }
+      if (raw && raw.indexOf("@") === -1) {
+        var digits = raw.replace(/\D/g, "");
+        if (digits.length >= 7) {
+          if (phoneField) phoneField.value = raw;
+          if (emailField) emailField.value = "";
+          phoneOrEmailField.setCustomValidity("");
+          phoneOrEmailField.setAttribute("aria-invalid", "false");
+          return "phone";
+        }
+      }
+      if (emailField) emailField.value = "";
+      if (phoneField) phoneField.value = "";
+      if (raw) {
+        phoneOrEmailField.setCustomValidity("Enter a phone number with at least 7 digits or an email address.");
+      } else {
+        phoneOrEmailField.setCustomValidity("");
+      }
+      return "";
     }
 
     function getSubmitPayload(extra) {
@@ -452,162 +388,73 @@ headExtra: |
       return Object.assign(
         {},
         sourceContext,
-        getFormPayload(Object.assign({
+        {
+          page_slug: form.dataset.pageSlug || "property-management",
+          source_page_slug: form.dataset.sourcePageSlug || "property-management",
+          market: form.dataset.market || "",
           placement: form.dataset.formPlacement || ""
-        }, extra || {}))
+        },
+        extra || {}
       );
     }
 
-    function currentPanelFieldsAreValid() {
-      var panel = steps[step];
-      if (!panel) return true;
-      var requiredFields = panel.querySelectorAll("input[required], textarea[required]");
-      for (var i = 0; i < requiredFields.length; i += 1) {
-        if (!requiredFields[i].checkValidity()) {
-          requiredFields[i].reportValidity();
-          return false;
-        }
-      }
-      return true;
-    }
-
-    function validateAllRequiredFields() {
-      var requiredFields = form.querySelectorAll("input[required], textarea[required]");
-      for (var i = 0; i < requiredFields.length; i += 1) {
-        if (requiredFields[i].checkValidity()) continue;
-        var invalidPanel = requiredFields[i].closest("[data-form-step]");
-        var invalidStep = invalidPanel ? Number(invalidPanel.getAttribute("data-form-step")) : step;
-        showStep(invalidStep, invalidStep < step ? "back" : "forward", { silent: true });
-        requiredFields[i].reportValidity();
+    function validateRequiredText(field, message) {
+      if (!field) return true;
+      var trimmed = field.value.trim();
+      if (!trimmed) {
+        field.setCustomValidity(field.value ? message : "");
+        field.setAttribute("aria-invalid", "true");
+        field.reportValidity();
+        field.focus();
         return false;
       }
+      field.setCustomValidity("");
+      field.setAttribute("aria-invalid", "false");
       return true;
     }
 
-    function validateOwnerContext() {
-      var hasListing = listingField && listingField.value.trim();
-      var hasConcern = concerns.length > 0 || (concernsInput && concernsInput.value.trim()) || (concernsMirror && concernsMirror.value.trim());
-      if (hasListing || hasConcern) return true;
+    [listingField, nameField].forEach(function (field) {
+      if (!field) return;
+      field.setAttribute("aria-invalid", "false");
+      field.addEventListener("input", function () {
+        field.setCustomValidity("");
+        field.setAttribute("aria-invalid", "false");
+      });
+    });
 
-      showStep(0, "back", { silent: true });
-      if (listingField) {
-        listingField.setCustomValidity("Send the listing or address, or choose what feels off.");
-        listingField.reportValidity();
-      }
-      return false;
-    }
-
-    function showStep(nextStep, direction, options) {
-      options = options || {};
-      step = Math.max(0, Math.min(steps.length - 1, nextStep));
-      form.setAttribute("data-form-direction", direction || "forward");
-      steps.forEach(function (panel, index) {
-        var active = index === step;
-        panel.classList.toggle("is-active", active);
-        panel.hidden = !active;
+    if (phoneOrEmailField) {
+      phoneOrEmailField.setAttribute("aria-invalid", "false");
+      phoneOrEmailField.addEventListener("input", function () {
+        syncPhoneOrEmail();
       });
-      if (stepNav) stepNav.inert = step === 0;
-      dots.forEach(function (dot, index) {
-        dot.classList.toggle("is-active", index === step);
-        dot.classList.toggle("is-complete", index < step);
-        dot.textContent = String(index + 1);
-      });
-      lines.forEach(function (line, index) {
-        line.classList.toggle("is-complete", index < step);
-      });
-      if (meta) {
-        meta.textContent = "Question " + (step + 1) + " of 4";
-      }
-      if (step === 3) syncConfirmPanel();
-      if (!options.silent) {
-        track("owner_form_step_view", getFormPayload({ viewed_step: step + 1 }));
-        if (window.matchMedia && window.matchMedia("(max-width: 700px)").matches && steps[step]) {
-          window.setTimeout(function () {
-            steps[step].scrollIntoView({
-              block: "start",
-              behavior: reduceMotion ? "auto" : "smooth"
-            });
-          }, 40);
+      phoneOrEmailField.addEventListener("blur", function () {
+        var channel = syncPhoneOrEmail();
+        if (phoneOrEmailField.value.trim() && !channel) {
+          phoneOrEmailField.setAttribute("aria-invalid", "true");
         }
-      }
-    }
-
-    form.querySelectorAll("[data-form-next]").forEach(function (button) {
-      button.addEventListener("click", function () {
-        if (!currentPanelFieldsAreValid()) return;
-        var nextStep = Math.min(step + 1, steps.length - 1);
-        track("owner_form_step_continue", getFormPayload({ from_step: step + 1, to_step: nextStep + 1 }));
-        showStep(nextStep, "forward");
-      });
-    });
-
-    form.querySelectorAll("[data-form-back]").forEach(function (button) {
-      button.addEventListener("click", function () {
-        var nextStep = Math.max(step - 1, 0);
-        track("owner_form_step_back", getFormPayload({ from_step: step + 1, to_step: nextStep + 1 }));
-        showStep(nextStep, "back");
-      });
-    });
-
-    dots.forEach(function (dot) {
-      dot.addEventListener("click", function () {
-        var targetStep = Number(dot.getAttribute("data-form-goto"));
-        if (targetStep > step && !currentPanelFieldsAreValid()) return;
-        showStep(targetStep, targetStep < step ? "back" : "forward");
-      });
-    });
-
-    form.querySelectorAll("[data-concern]").forEach(function (button) {
-      button.addEventListener("click", function () {
-        var concern = button.getAttribute("data-concern");
-        var index = concerns.indexOf(concern);
-        if (index >= 0) concerns.splice(index, 1);
-        else concerns.push(concern);
-        button.classList.toggle("is-active", index < 0);
-        button.setAttribute("aria-pressed", index < 0 ? "true" : "false");
-        concernsInput.value = concerns.join(", ");
-        syncConfirmPanel();
-        clearOwnerContextValidity();
-        track("owner_form_concern_toggle", getFormPayload({
-          concern: concern,
-          selected: index < 0 ? "true" : "false"
-        }));
-      });
-    });
-
-    if (listingField) {
-      listingField.addEventListener("input", function () {
-        listingField.setCustomValidity("");
-        syncConfirmPanel();
       });
     }
-    function clearOwnerContextValidity() {
-      // The listing field carries the "listing or concern" custom error. It can be
-      // satisfied by EITHER input, so every path that satisfies it must clear it,
-      // not just typing in the listing field.
-      if (listingField) listingField.setCustomValidity("");
-    }
-    if (concernsMirror) concernsMirror.addEventListener("input", function () {
-      clearOwnerContextValidity();
-      syncConfirmPanel();
-    });
-    if (nameField) nameField.addEventListener("input", syncConfirmPanel);
-    if (emailField) emailField.addEventListener("input", syncConfirmPanel);
-    if (phoneField) phoneField.addEventListener("input", syncConfirmPanel);
 
     form.addEventListener("submit", function (event) {
       // preventDefault first: a second click inside the submit window must not
       // fall through to an unprevented native submit.
       event.preventDefault();
       if (submitting) return;
-      if (!validateAllRequiredFields()) return;
-      if (!validateOwnerContext()) return;
+      if (!validateRequiredText(listingField, "Enter a listing link or street address.")) return;
+      if (!validateRequiredText(nameField, "Enter your name.")) return;
+      var contactChannel = syncPhoneOrEmail();
+      if (!phoneOrEmailField || !phoneOrEmailField.checkValidity() || !contactChannel) {
+        if (phoneOrEmailField) {
+          phoneOrEmailField.setAttribute("aria-invalid", "true");
+          phoneOrEmailField.reportValidity();
+          phoneOrEmailField.focus();
+        }
+        return;
+      }
       submitting = true;
-      syncConfirmPanel();
       track("owner_form_submit", getSubmitPayload({
-        concerns_count: String(concerns.length),
-        concern_note_present: concernsMirror && concernsMirror.value.trim() ? "true" : "false",
-        listing_present: listingField && listingField.value.trim() ? "true" : "false"
+        listing_present: listingField && listingField.value.trim() ? "true" : "false",
+        contact_channel: contactChannel
       }));
       window.setTimeout(function () {
         if (typeof HTMLFormElement !== "undefined" && HTMLFormElement.prototype.submit) {
@@ -617,17 +464,5 @@ headExtra: |
         form.submit();
       }, 120);
     });
-
-    showStep(0, "forward", { silent: true });
-    // Deferred: at parse time none of the tracking globals exist yet, so firing
-    // here loses the step-1 view and silently zeroes the top of the funnel.
-    function trackFirstStepView() {
-      track("owner_form_step_view", getFormPayload({ viewed_step: 1 }));
-    }
-    if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", trackFirstStepView, { once: true });
-    } else {
-      trackFirstStepView();
-    }
   })();
 </script>

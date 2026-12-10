@@ -179,37 +179,34 @@ test("oversized groups cannot reach a property checkout and correcting the group
   await expect(browser.locator("[data-property-checkout]")).toHaveAttribute("href", /listings\/206016/);
 });
 
-test("owner revenue review validates authority and posts only to the intercepted local form endpoint", async ({ app, browser, screen, network }) => {
+test("owner revenue review validates contact routing and posts only to the intercepted local form endpoint", async ({ app, browser, screen, network }) => {
   await app.open("/property-management/");
   await screen.getByRole("link", "Revenue Review").tap();
 
   const form = browser.locator('form[name="owner-revenue-teardown"]');
-  await expect(browser.locator('form[name="owner-revenue-teardown"] [data-form-step="0"]')).toBeVisible();
+  await expect(form.getByLabel("Listing link or street address")).toBeVisible();
+  await expect(form.getByLabel("Name")).toBeVisible();
+  await expect(form.getByLabel("Phone or Email")).toBeVisible();
+
   await form.getByLabel("Listing link or street address").fill("4250 Palm Ave, Sarasota");
+  await form.getByLabel("Name").fill("Test Owner");
+  await form.getByLabel("Phone or Email").fill("not-a-contact");
   await form.getByRole("button", "Get my review").tap();
-  await form.getByRole("button", "Booking-site fees feel heavy").tap();
-  await form.getByLabel("One line in your own words").fill("The current payout looks lower than expected.");
-  await form.getByRole("button", "Continue").tap();
-  await form.getByLabel("Your name").fill("Test Owner");
-  await form.getByLabel("Email").fill("owner@example.test");
-  await form.getByRole("button", "Continue").tap();
+  expect(network.ownerPosts).toHaveLength(0);
 
-  const authority = browser.locator('form[name="owner-revenue-teardown"] [name="submitter_authority"]');
-  await expect(browser.locator('form[name="owner-revenue-teardown"] [data-form-step="2"]')).toBeVisible();
-  await expect(browser.locator('form[name="owner-revenue-teardown"] [data-form-step="3"]')).toBeHidden();
-  await form.getByRole("button", "Continue").tap();
-  await expect(browser.locator('form[name="owner-revenue-teardown"] [data-form-step="2"]')).toBeVisible();
-  await authority.check();
-  await form.getByRole("button", "Continue").tap();
-  await expect(browser.locator('form[name="owner-revenue-teardown"] [data-confirm-authority]')).toHaveText("Confirmed");
-  await expect(browser.locator('form[name="owner-revenue-teardown"] [data-confirm-url]')).toHaveText("4250 Palm Ave, Sarasota");
-
-  await form.getByRole("button", "Send my review request").tap();
+  await form.getByLabel("Phone or Email").fill("owner@example.test");
+  await form.getByLabel("Phone or Email").fill("(941) 555-0142");
+  await form.getByRole("button", "Get my review").tap();
   await expect(screen.getByRole("heading", "Mock owner request received")).toBeVisible();
   expect(network.ownerPosts).toHaveLength(1);
   expect(network.ownerPosts[0].method).toBe("POST");
   expect(network.ownerPosts[0].path).toBe("/property-management/revenue-review-requested/");
-  expect(network.ownerPosts[0].body).toContain("owner_or_authorized_representative");
+  const fields = parseMultipartFormFields(network.ownerPosts[0].body);
+  expect(fields.property_address).toBe("4250 Palm Ave, Sarasota");
+  expect(fields.name).toBe("Test Owner");
+  expect(fields.phone_or_email).toBe("(941) 555-0142");
+  expect(fields.phone).toBe("(941) 555-0142");
+  expect(fields.email).toBe("");
   expect(network.blockedExternalRequests).toEqual([]);
 });
 
@@ -251,12 +248,12 @@ test("an owner request that cannot be saved can be retried after returning to th
   await expect(screen.getByRole("heading", "Mock owner request temporarily unavailable")).toBeVisible();
 
   await browser.back();
-  await expect(browser.locator('form[name="owner-revenue-teardown"] [data-form-step="0"]')).toBeVisible();
+  await expect(browser.locator('form[name="owner-revenue-teardown"] [name="phone_or_email"]')).toBeVisible();
   await completeOwnerReview(browser);
 
   await expect(screen.getByRole("heading", "Mock owner request received")).toBeVisible();
   expect(network.ownerPosts).toHaveLength(2);
-  expect(network.ownerPosts.every((post) => post.body.includes("owner_or_authorized_representative"))).toBe(true);
+  expect(network.ownerPosts.every((post) => post.body.includes("owner@example.test"))).toBe(true);
 });
 
 test("guest email capture retries a temporary failure before revealing SAVE50 and browsing homes", async ({ app, browser, screen, network }) => {
@@ -312,25 +309,9 @@ test("phone-sized visitors can open navigation and reach the owner review", asyn
 async function completeOwnerReview(browser: Browser) {
   const form = browser.locator('form[name="owner-revenue-teardown"]');
   await form.getByLabel("Listing link or street address").fill("4250 Palm Ave, Sarasota");
+  await form.getByLabel("Name").fill("Test Owner");
+  await form.getByLabel("Phone or Email").fill("owner@example.test");
   await form.getByRole("button", "Get my review").tap();
-  await form.getByRole("button", "Booking-site fees feel heavy").tap();
-  await form.getByLabel("One line in your own words").fill("The current payout looks lower than expected.");
-  await form.getByRole("button", "Continue").tap();
-  await form.getByLabel("Your name").fill("Test Owner");
-  await form.getByLabel("Email").fill("owner@example.test");
-  await form.getByRole("button", "Continue").tap();
-  const authority = await browser.evaluate(() =>
-    (document.querySelector('form[name="owner-revenue-teardown"] [name="submitter_authority"]') as HTMLInputElement).checked,
-  );
-  if (!authority) {
-    await form.getByRole("button", "Continue").tap();
-    await expect(browser.locator('form[name="owner-revenue-teardown"] [data-form-step="2"]')).toBeVisible();
-    await browser.locator('form[name="owner-revenue-teardown"] [name="submitter_authority"]').check();
-    await form.getByRole("button", "Continue").tap();
-  }
-  await expect(browser.locator('form[name="owner-revenue-teardown"] [data-confirm-authority]')).toHaveText("Confirmed");
-  await expect(browser.locator('form[name="owner-revenue-teardown"] [data-confirm-url]')).toHaveText("4250 Palm Ave, Sarasota");
-  await form.getByRole("button", "Send my review request").tap();
 }
 
 function parseMultipartFormFields(body: string): Record<string, string> {

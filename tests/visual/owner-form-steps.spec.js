@@ -7,47 +7,39 @@ const ownerHub = moneyRoutes.find((route) => route.slug === "property-management
 const FORM_ACCENT = "rgb(27, 27, 27)";
 const FORM_RULE = "rgb(138, 147, 150)";
 
-async function readSegment(locator) {
-  return locator.evaluate((node) => {
-    const bar = getComputedStyle(node, "::after");
-    return {
-      background: bar.backgroundColor,
-      height: bar.height,
-      transform: getComputedStyle(node).transform
-    };
-  });
-}
+const CARD_BG = "rgb(255, 255, 255)";
 
-test("owner form step controls use a thin four-segment bar and keep hit area unscaled", async ({ page }) => {
-  // Pixel baselines for this route live in the macOS visual gate. This spec
-  // asserts computed contrast and reduced-motion so Linux CI cannot land
-  // Mac-incompatible goldens.
+test("owner hero card uses 1-step Direction A surface with >=44px controls and no step chrome", async ({ page }) => {
   await gotoMarketingRoute(page, ownerHub);
 
-  const steps = page.locator(".g-owner-steps");
-  await steps.scrollIntoViewIfNeeded();
-  await expect(steps).toBeVisible();
-  await expect(page.locator(".g-owner-step-dot")).toHaveCount(4);
+  const card = page.locator(".g-owner-review");
+  await card.scrollIntoViewIfNeeded();
+  await expect(card).toBeVisible();
+  await expect(page.locator(".g-owner-steps")).toHaveCount(0);
+  await expect(page.locator("[data-form-step]")).toHaveCount(0);
 
-  const active = page.locator(".g-owner-step-dot.is-active");
-  const activeColors = await readSegment(active);
-  assert.equal(activeColors.background, FORM_ACCENT);
-  assert.equal(activeColors.height, "4px");
-  assert.equal(activeColors.transform, "none");
+  const cardStyles = await card.evaluate((node) => {
+    const cs = getComputedStyle(node);
+    return {
+      backgroundColor: cs.backgroundColor,
+      color: cs.color,
+      borderColor: cs.borderTopColor,
+      borderRadius: cs.borderRadius,
+    };
+  });
+  assert.equal(cardStyles.backgroundColor, CARD_BG);
+  assert.equal(cardStyles.color, FORM_ACCENT);
+  assert.equal(cardStyles.borderColor, FORM_RULE);
+  assert.equal(cardStyles.borderRadius, "12px");
 
-  await page.locator("[data-form-next]").first().click();
-  await expect(page.locator(".g-owner-step-dot.is-complete")).toHaveCount(1);
-  await expect(page.locator(".g-owner-step-dot.is-active")).toHaveAttribute("aria-label", "Go to step 2");
+  await expect(card.locator("#owner-review-title")).toBeVisible();
+  await expect(card.locator(".g-owner-review-intro")).toBeVisible();
+  await expect(card.locator(".g-owner-review-foot")).toBeVisible();
 
-  const completeColors = await readSegment(page.locator(".g-owner-step-dot.is-complete"));
-  assert.equal(completeColors.background, FORM_ACCENT);
-
-  const nextActive = await readSegment(page.locator(".g-owner-step-dot.is-active"));
-  assert.equal(nextActive.background, FORM_ACCENT);
-
-  const idle = page.locator(".g-owner-step-dot").nth(2);
-  const idleColors = await readSegment(idle);
-  assert.equal(idleColors.background, FORM_RULE);
+  const submitBox = await card.locator('button[type="submit"]').boundingBox();
+  const phoneBox = await card.locator('a[data-placement="hero-call-text"]').boundingBox();
+  expect(submitBox.height).toBeGreaterThanOrEqual(48);
+  expect(phoneBox.height).toBeGreaterThanOrEqual(44);
 });
 
 test("header Revenue Review stays a same-page hash after guest.js runs", async ({ page }) => {

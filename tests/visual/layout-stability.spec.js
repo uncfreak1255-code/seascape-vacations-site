@@ -221,28 +221,45 @@ test('the phone booking bar reserves its largest action while HTML arrives', asy
   sameBox(before, await rect(bar));
 });
 
-test('owner hero reserves the search and caption before their HTML arrives', async ({ page }) => {
+test('owner editorial photo keeps the hero and review form steady while loading', async ({ page }) => {
   await registerStableNetwork(page);
-  await page.goto('/property-management/');
-  await page.evaluate(() => document.fonts.ready);
-  const wrap = page.locator('.g-owner-hero>.g-wrap');
-  const fragments = await wrap.evaluate(node => [...node.children].slice(1).map(child => {
-    const html = child.outerHTML;
-    child.remove();
-    return html;
-  }).join(''));
-  const before = await rect(wrap);
-  await wrap.evaluate((node, html) => node.insertAdjacentHTML('beforeend', html), fragments);
-  sameBox(before, await rect(wrap));
+  let release;
+  const ready = new Promise(resolve => { release = resolve; });
+  await page.route(/\/images\/homes\/dockside-dreams\/04(?:-800)?\.webp$/, async route => {
+    await ready;
+    await route.continue();
+  });
+  try {
+    await page.goto('/property-management/', { waitUntil: 'domcontentloaded' });
+    await page.evaluate(() => document.fonts.ready);
+    const wrap = page.locator('.g-owner-hero>.g-wrap');
+    const photo = page.locator('.g-owner-editorial-proof img');
+    const form = page.locator('#owner-cta');
+    const beforeWrap = await rect(wrap);
+    const beforePhoto = await rect(photo);
+    const beforeForm = await rect(form);
+    release();
+    await expect.poll(() => photo.evaluate(image => image.naturalWidth)).toBeGreaterThan(0);
+    sameBox(beforeWrap, await rect(wrap));
+    sameBox(beforePhoto, await rect(photo));
+    sameBox(beforeForm, await rect(form));
+  } finally { release(); }
 });
 
-test('owner form uses its initial appearance before an active panel is parsed', async ({ page }) => {
+test('owner 1-step form keeps the hero wrap bounds steady on hydration and contact routing', async ({ page }) => {
   await registerStableNetwork(page);
   await page.goto('/property-management/');
   await page.evaluate(() => document.fonts.ready);
-  const panel = page.locator('.g-owner-panel[data-form-step="0"]');
-  await panel.evaluate(node => node.classList.remove('is-active'));
-  const before = await rect(page.locator('.g-owner-hero>.g-wrap'));
-  await panel.evaluate(node => node.classList.add('is-active'));
-  sameBox(before, await rect(page.locator('.g-owner-hero>.g-wrap')));
+  const docRect = locator => locator.evaluate(node => {
+    const { x, y, width, height } = node.getBoundingClientRect();
+    return { x: x + window.scrollX, y: y + window.scrollY, width, height };
+  });
+  const wrap = page.locator('.g-owner-hero>.g-wrap');
+  const card = page.locator('#owner-cta');
+  const beforeWrap = await docRect(wrap);
+  const beforeCard = await docRect(card);
+  await card.locator('[name="phone_or_email"]').fill('owner@example.com');
+  await card.locator('[name="phone_or_email"]').fill('(941) 555-0142');
+  sameBox(beforeWrap, await docRect(wrap));
+  sameBox(beforeCard, await docRect(card));
 });

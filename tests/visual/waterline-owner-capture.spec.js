@@ -39,12 +39,14 @@ test('owners have a navigation path and a homepage path to the existing review f
   await expect(form).toBeVisible();
   await expect(form).toHaveAttribute('method', /post/i);
   await expect(form).toHaveAttribute('action', '/property-management/revenue-review-requested/');
-  for (const name of ['property_address', 'owner_statement', 'what_feels_off', 'name', 'email', 'phone', 'heard_about', 'heard_about_prompt']) {
+  for (const name of ['property_address', 'name', 'phone_or_email', 'email', 'phone']) {
     await expect(form.locator('[name="' + name + '"]')).toHaveCount(1);
   }
-  // The existing first step is the listing field; retain the flow into the owner context step.
-  await form.getByRole('button', { name: 'Get my review', exact: true }).click();
-  await expect(form.locator('[name="what_feels_off"]')).toBeVisible();
+  await expect(form.getByLabel('Listing link or street address')).toBeVisible();
+  await expect(form.getByLabel('Name')).toBeVisible();
+  await expect(form.getByLabel('Phone or Email')).toBeVisible();
+  await expect(form.getByRole('button', { name: 'Get my review', exact: true })).toBeVisible();
+  await expect(form.locator('a[data-placement="hero-call-text"]')).toHaveAttribute('href', 'tel:+19417048545');
 });
 
 test('phone signup follows the stacked homes, then the owner band, before reviews and guides (#1104)', async ({ page, isMobile }) => {
@@ -89,39 +91,62 @@ test('phone catalog keeps Owners next to Menu without sideways overflow', async 
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 
-test('owner intake requires and records submitter authority while keeping the statement upload optional', async ({ page }) => {
+test('owner hub hero form validates 3 required fields and routes phone_or_email cleanly without PII in analytics', async ({ page }) => {
   await visit(page);
   await page.locator('.g-home-owners a[href="/property-management/#owner-cta"]').click();
   const form = page.locator('form[name="owner-revenue-teardown"]');
-  const authority = form.locator('[name="submitter_authority"]');
-  const statement = form.locator('[name="owner_statement"]');
+  const listing = form.locator('[name="property_address"]');
+  const name = form.locator('[name="name"]');
+  const contact = form.locator('[name="phone_or_email"]');
+  const hiddenEmail = form.locator('input[type="hidden"][name="email"]');
+  const hiddenPhone = form.locator('input[type="hidden"][name="phone"]');
 
-  await expect(authority).toHaveAttribute('required', '');
-  await expect(authority).toHaveAttribute('value', 'owner_or_authorized_representative');
-  await expect(statement).not.toHaveAttribute('required', '');
+  await expect(listing).toHaveAttribute('required', '');
+  await expect(name).toHaveAttribute('required', '');
+  await expect(contact).toHaveAttribute('required', '');
+  await expect(contact).toHaveAttribute('autocomplete', 'on');
+  await expect(contact).toHaveAttribute('inputmode', 'text');
 
-  await form.getByRole('button', { name: 'Get my review', exact: true }).click();
-  await form.locator('[name="what_feels_off"]').fill('I want to understand my current payout.');
-  await form.getByRole('button', { name: 'Continue', exact: true }).click();
-  await form.locator('[name="name"]').fill('Test Owner');
-  await form.locator('[name="email"]').fill('test-owner@example.com');
-  await form.getByRole('button', { name: 'Continue', exact: true }).click();
+  await listing.fill('4250 Palm Ave, Sarasota');
+  await name.fill('Test Owner');
+  await contact.fill('test-owner@example.com');
+  await expect(hiddenEmail).toHaveValue('test-owner@example.com');
+  await expect(hiddenPhone).toHaveValue('');
 
-  await expect(form.locator('[data-form-step="2"]')).toBeVisible();
-  expect(await authority.evaluate((el) => el.validity.valueMissing)).toBe(true);
-  await authority.check();
-  await form.getByRole('button', { name: 'Continue', exact: true }).click();
-  await expect(form.locator('[data-confirm-authority]')).toHaveText('Confirmed');
+  // Switching from email to phone must clear the opposite hidden input.
+  await contact.fill('(941) 555-0142');
+  await expect(hiddenPhone).toHaveValue('(941) 555-0142');
+  await expect(hiddenEmail).toHaveValue('');
 
   await page.evaluate(() => {
     HTMLFormElement.prototype.submit = function () {
       if (this.getAttribute('name') === 'owner-revenue-teardown') {
-        window.__ownerAuthoritySubmission = new FormData(this).get('submitter_authority');
+        const data = new FormData(this);
+        window.__ownerHeroSubmission = {
+          property_address: data.get('property_address'),
+          name: data.get('name'),
+          phone_or_email: data.get('phone_or_email'),
+          email: data.get('email'),
+          phone: data.get('phone')
+        };
       }
     };
   });
-  await form.getByRole('button', { name: 'Send my review request', exact: true }).click();
-  await expect.poll(() => page.evaluate(() => window.__ownerAuthoritySubmission)).toBe('owner_or_authorized_representative');
+  await form.getByRole('button', { name: 'Get my review', exact: true }).click();
+  await expect.poll(() => page.evaluate(() => window.__ownerHeroSubmission)).toEqual({
+    property_address: '4250 Palm Ave, Sarasota',
+    name: 'Test Owner',
+    phone_or_email: '(941) 555-0142',
+    email: '',
+    phone: '(941) 555-0142'
+  });
+
+  const analytics = await page.evaluate(() => JSON.stringify(window.dataLayer || []));
+  expect(analytics).toContain('owner_form_submit');
+  expect(analytics).not.toContain('4250 Palm Ave, Sarasota');
+  expect(analytics).not.toContain('Test Owner');
+  expect(analytics).not.toContain('941) 555-0142');
+  expect(analytics).not.toContain('test-owner@example.com');
 });
 
 test('generated owner pages require the same submitter authority before the review form submits', async ({ page }) => {

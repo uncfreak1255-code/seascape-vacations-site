@@ -10,6 +10,10 @@ const ownerLanding = fs.readFileSync(
   path.join(projectRoot, "src", "property-management", "index.njk"),
   "utf8"
 );
+const ownerFields = fs.readFileSync(
+  path.join(projectRoot, "src", "_includes", "partials", "owner-hero-fields.njk"),
+  "utf8"
+);
 const catalog = fs.readFileSync(
   path.join(projectRoot, "src", "properties", "index.njk"),
   "utf8"
@@ -56,10 +60,12 @@ test("flagged aria-label hosts use allowed semantics instead of role-less generi
     /<div class="property-trip-context" role="group" aria-label="Your trip">/
   );
 
-  assert.match(ownerLanding, /partials\/owner-form-steps\.njk/);
-  assert.match(ownerLanding, /class="g-owner-choices" role="group" aria-label="What feels off"/);
-  assert.match(ownerLanding, /<dl class="g-owner-recap" aria-label="Your answers">/);
   assert.match(ownerLanding, /<aside class="g-owner-review" id="owner-cta" aria-labelledby="owner-review-title">/);
+  assert.match(ownerLanding, /<form class="g-owner-form"/);
+  assert.match(ownerFields, /name="property_address" autocomplete="street-address"/);
+  assert.match(ownerFields, /name="name" autocomplete="name"/);
+  assert.match(ownerFields, /name="phone_or_email" autocomplete="on" inputmode="text"/);
+  assert.match(ownerLanding, /href="tel:\+19417048545"[^>]*data-placement="hero-call-text"/);
 });
 
 test("built catalog, property, and owner routes keep the named region semantics", () => {
@@ -73,16 +79,17 @@ test("built catalog, property, and owner routes keep the named region semantics"
   assert.equal(countMains(propertyHtml), 1);
   assert.equal(countMains(catalogHtml), 1);
 
-  // The step buttons are hidden at step 1, so the nav ships inert until the form advances.
-  assert.match(ownerHtml, /<nav class="g-owner-steps" aria-label="Form progress" inert>/);
-  assert.match(ownerHtml, /role="group"[^>]*aria-label="What feels off"/);
   assert.match(ownerHtml, /<aside class="g-owner-review" id="owner-cta" aria-labelledby="owner-review-title">/);
+  assert.match(ownerHtml, /<input type="text" name="property_address"/);
+  assert.match(ownerHtml, /<input type="text" name="name"/);
+  assert.match(ownerHtml, /<input type="text" name="phone_or_email"/);
+  assert.match(ownerHtml, /data-placement="hero-call-text"/);
 });
 
-test("owner form step controls use Direction A segments, and no gold anywhere", () => {
+test("owner hero card uses Direction A v4 tokens, >=44px controls, and no gold anywhere", () => {
   const ownerCss = fs.readFileSync(path.join(projectRoot, "src", "css", "owner.css"), "utf8");
-  assert.match(ownerCss, /\.g-owner-step-dot\.is-active::after,\.g-owner-step-dot\.is-complete::after\{background:var\(--g-accent\)\}/);
-  assert.match(ownerCss, /\.g-owner-step-line\{display:none\}/);
+  assert.match(ownerCss, /\.g-owner-review\{[^}]*background:var\(--g-bg\);color:var\(--g-ink\);border:1px solid var\(--g-line-control\);border-radius:12px/);
+  assert.match(ownerCss, /\.g-owner-hero-phone\{[^}]*min-height:44px/);
   assert.doesNotMatch(ownerCss, /--gold|#c9a962|#C9A962/);
   assert.doesNotMatch(ownerCss, /transform:\s*scale/);
   assert.doesNotMatch(ownerLanding, /--gold|#c9a962|#C9A962|<style/i);

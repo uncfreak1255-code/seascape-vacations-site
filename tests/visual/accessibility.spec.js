@@ -71,17 +71,16 @@ test("named catalog, gallery, and owner regions are not role-less aria-label hos
   }
 
   await gotoMarketingRoute(page, ownerHub);
-  await expect(page.locator(".g-owner-steps")).toHaveRole("navigation");
-  await expect(page.locator(".g-owner-steps")).toHaveAccessibleName("Form progress");
   await expect(page.locator(".g-owner-review")).toHaveRole("complementary");
   await expect(page.locator(".g-owner-review")).toHaveAccessibleName("Send the listing. We send back a one-page review.");
-  await page.locator("[data-form-next]").first().click();
-  await expect(page.locator(".g-owner-choices")).toHaveRole("group");
-  await expect(page.locator(".g-owner-choices")).toHaveAccessibleName("What feels off");
-  const firstChip = page.locator(".g-owner-choice").first();
-  await expect(firstChip).toHaveAttribute("aria-pressed", "false");
-  await firstChip.click();
-  await expect(firstChip).toHaveAttribute("aria-pressed", "true");
+  const ownerForm = page.locator('#owner-cta form[name="owner-revenue-teardown"]');
+  await expect(ownerForm.getByLabel("Listing link or street address")).toBeVisible();
+  await expect(ownerForm.getByLabel("Name")).toBeVisible();
+  await expect(ownerForm.getByLabel("Phone or Email")).toBeVisible();
+  await expect(ownerForm.getByRole("button", { name: "Get my review", exact: true })).toBeVisible();
+  const heroPhone = ownerForm.locator('a[data-placement="hero-call-text"]');
+  await expect(heroPhone).toBeVisible();
+  await expect(heroPhone).toHaveAttribute("href", "tel:+19417048545");
 
   const scan = await new AxeBuilder({ page })
     .withRules(["aria-allowed-attr", "aria-prohibited-attr", "aria-roles"])

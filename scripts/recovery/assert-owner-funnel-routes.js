@@ -57,7 +57,7 @@ function assertOwnerRouteResponse(result) {
 
   if (
     new URL(result.url).pathname === "/property-management/revenue-review-requested/"
-    && !result.body.includes("Your submission records that you are the property owner or an authorized representative for this property.")
+    && !result.body.includes("We confirm property ownership or authorized management before sharing property-specific details.")
   ) {
     throw new Error(`${result.url} is missing the submitted owner-authority confirmation`);
   }
