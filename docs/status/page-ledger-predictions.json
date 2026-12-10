@@ -214,7 +214,7 @@
    "direction": "up",
    "band": "small",
    "control": "/stays/anna-maria-island-vacation-rentals/",
-   "baselineRef": "none recorded yet: record the 28-day final window 2026-11-06..12-03 as a baseline row before the verdict",
+   "baselineRef": "m-8e417d3a4f7aba73",
    "earlyReadSeen": true,
    "why": "Distinct catalog title removed a duplicate; early 14-day clicks 4 vs 1.",
    "secondary": {
