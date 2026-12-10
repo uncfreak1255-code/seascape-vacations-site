@@ -221,19 +221,29 @@ test('the phone booking bar reserves its largest action while HTML arrives', asy
   sameBox(before, await rect(bar));
 });
 
-test('owner hero reserves the 1-step review card and caption before their HTML arrives', async ({ page }) => {
+test('owner editorial photo keeps the hero and review form steady while loading', async ({ page }) => {
   await registerStableNetwork(page);
-  await page.goto('/property-management/');
-  await page.evaluate(() => document.fonts.ready);
-  const wrap = page.locator('.g-owner-hero>.g-wrap');
-  const fragments = await wrap.evaluate(node => [...node.children].slice(1).map(child => {
-    const html = child.outerHTML;
-    child.remove();
-    return html;
-  }).join(''));
-  const before = await rect(wrap);
-  await wrap.evaluate((node, html) => node.insertAdjacentHTML('beforeend', html), fragments);
-  sameBox(before, await rect(wrap));
+  let release;
+  const ready = new Promise(resolve => { release = resolve; });
+  await page.route(/\/images\/homes\/dockside-dreams\/04(?:-800)?\.webp$/, async route => {
+    await ready;
+    await route.continue();
+  });
+  try {
+    await page.goto('/property-management/', { waitUntil: 'domcontentloaded' });
+    await page.evaluate(() => document.fonts.ready);
+    const wrap = page.locator('.g-owner-hero>.g-wrap');
+    const photo = page.locator('.g-owner-editorial-proof img');
+    const form = page.locator('#owner-cta');
+    const beforeWrap = await rect(wrap);
+    const beforePhoto = await rect(photo);
+    const beforeForm = await rect(form);
+    release();
+    await expect.poll(() => photo.evaluate(image => image.naturalWidth)).toBeGreaterThan(0);
+    sameBox(beforeWrap, await rect(wrap));
+    sameBox(beforePhoto, await rect(photo));
+    sameBox(beforeForm, await rect(form));
+  } finally { release(); }
 });
 
 test('owner 1-step form keeps the hero wrap bounds steady on hydration and contact routing', async ({ page }) => {

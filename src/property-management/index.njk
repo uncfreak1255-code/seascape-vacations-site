@@ -57,18 +57,18 @@ headExtra: |
   </script>
 ---
 {% set homeCountWord = properties | length | numberWord %}
-{% set bandHome = properties | propertyBySlug("dockside-dreams") %}
-{% set heroHome = properties | propertyBySlug("the-oasis") %}
+{% set proofHome = properties | propertyBySlug("dockside-dreams") %}
 <div class="g-owner" data-owner-page>
 
   <section class="g-owner-hero" aria-labelledby="owner-title">
-    {% include "partials/owner-hero-photo.njk" %}
     <div class="g-wrap">
       <div class="g-owner-hero-copy">
         <p class="g-label">Property management &middot; Bradenton &amp; Sarasota</p>
         <h1 id="owner-title">Know what your home earned <em>and what needs attention.</em></h1>
         <p class="g-owner-lede">{{ homeCountWord | capitalize }} homes. One local team. We handle listings, pricing, guest care and cleaning for your pool home.</p>
       </div>
+
+      {% include "partials/owner-editorial-proof.njk" %}
 
       <aside class="g-owner-review" id="owner-cta" aria-labelledby="owner-review-title">
         <p class="g-label">48-hour revenue review</p>
@@ -100,11 +100,8 @@ headExtra: |
         </form>
         <p class="g-owner-review-foot">If something is missing we will ask for it rather than fill in the blanks.</p>
       </aside>
-      {% if heroHome %}<p class="g-owner-hero-caption">{{ heroHome.name }} &middot; managed by Seascape</p>{% endif %}
     </div>
   </section>
-
-  {% include "partials/owner-band-image.njk" %}
 
   <section class="g-owner-section" id="what-we-do" aria-labelledby="what-we-do-title">
     <div class="g-wrap">

@@ -1,26 +1,33 @@
 /* Owner acquisition page (/property-management/), loaded after guest.css via pageStylesheet. Rules that collide with `.guest-site p` or `.guest-site button` carry the .guest-site prefix. Controls keep the 44px floor, no text under 12px. Evaluation form: v4 tokens (--g-bg, --g-ink, --g-line-control). */
-/* Hero: dusk photo, 1-step 3-field review card. A real managed home under an ink scrim,
-   paper type, and a light Direction A review card. */
+/* Owner landers retain their photographic hero; the owner hub uses an editorial split. */
 .g-owner-hero{position:relative;isolation:isolate;display:grid;align-items:end;min-height:min(760px,calc(100svh - 92px));padding:56px 0 32px;color:var(--g-paper);background:var(--g-ink);border-bottom:1px solid var(--g-rule);overflow:hidden}
-/* Reserve the 1-step review card and caption rows while the HTML is still arriving. */
 .g-owner-hero>.g-wrap{display:grid;grid-template-rows:auto minmax(56px,auto) calc(32px + 12px * 1.55)}
-.g-owner-hero:not(.g-lander-hero)>.g-wrap{grid-template-columns:minmax(0,1fr) minmax(0,520px);grid-template-rows:minmax(518px,auto) calc(32px + 12px * 1.55);gap:0 48px;align-items:end}
 .g-owner-hero-photo{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}
 .g-owner-hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,color-mix(in srgb,var(--g-ink) 92%,transparent) 0%,color-mix(in srgb,var(--g-ink) 78%,transparent) 55%,color-mix(in srgb,var(--g-ink) 45%,transparent) 100%)}
 .g-owner-hero-copy,.g-owner-review{max-width:720px}
-.g-owner-hero:not(.g-lander-hero) .g-owner-hero-copy{grid-column:1;grid-row:1;align-self:end}
 .guest-site .g-owner-hero h1{max-width:14ch;margin:0;color:var(--g-paper);font-size:clamp(44px,5vw,72px)}
 .guest-site .g-owner-hero h1 em{color:var(--g-citron)}
 .g-owner-hero .g-label{margin-bottom:16px;color:var(--g-rule)}
 .guest-site .g-owner-hero .g-owner-lede{font-size:17px;line-height:1.55;max-width:48ch;margin:24px 0 32px;color:var(--g-paper)}
-.guest-site .g-owner-hero:not(.g-lander-hero) .g-owner-lede{margin:24px 0 0}
 .guest-site .g-owner-hero-caption{margin:32px 0 0;font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--g-rule)}
-.guest-site .g-owner-hero:not(.g-lander-hero) .g-owner-hero-caption{grid-column:1;grid-row:2;align-self:end}
+.g-owner-hero:not(.g-lander-hero){display:block;min-height:0;padding:56px 0 48px;color:var(--g-ink);background:var(--g-bg);overflow:visible}
+.g-owner-hero:not(.g-lander-hero)::before{content:none}
+.g-owner-hero:not(.g-lander-hero)>.g-wrap{grid-template-columns:minmax(0,1fr) minmax(0,520px);grid-template-rows:auto auto;gap:28px 56px;align-items:start}
+.g-owner-hero:not(.g-lander-hero) .g-owner-hero-copy{grid-column:1;grid-row:1;align-self:start;padding-top:22px}
+.guest-site .g-owner-hero:not(.g-lander-hero) h1{max-width:14ch;color:var(--g-ink);font-size:clamp(44px,4.3vw,62px);letter-spacing:-.045em}
+.guest-site .g-owner-hero:not(.g-lander-hero) h1 em{font-style:normal;color:inherit}
+.g-owner-hero:not(.g-lander-hero) .g-label{color:var(--g-muted)}
+.guest-site .g-owner-hero:not(.g-lander-hero) .g-owner-lede{font-size:16px;margin:24px 0 0;color:var(--g-muted)}
+.g-owner-editorial-proof{grid-column:1;grid-row:2;max-width:600px;margin:0}
+.g-owner-editorial-proof img{display:block;width:100%;height:234px;object-fit:cover;border-radius:12px}
+.g-owner-editorial-proof .g-photo-unavailable{height:234px;border-radius:12px}
+.g-owner-editorial-proof figcaption{margin-top:9px;font-size:12px;line-height:1.4;color:var(--g-muted)}
 .g-owner-actions{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}
 .g-owner-phone{display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:500;text-decoration:underline;text-underline-offset:5px}
 .g-owner-phone:hover{color:var(--g-accent)}
 /* Review panel: light Direction A card directly in the hero, 1-step 3-field form. */
 .g-owner-review{grid-column:2;grid-row:1;align-self:end;width:100%;scroll-margin-top:24px;background:var(--g-bg);color:var(--g-ink);border:1px solid var(--g-line-control);border-radius:12px;padding:24px}
+.g-owner-hero:not(.g-lander-hero) .g-owner-review{grid-row:1/3;align-self:start;box-shadow:0 1px 2px rgba(0,0,0,.06), 0 6px 20px rgba(0,0,0,.10)}
 .g-owner-hero .g-owner-review>.g-label{margin-bottom:8px;color:var(--g-muted)}
 .guest-site .g-owner-hero .g-owner-review h2{margin:0 0 8px;color:var(--g-ink);font-size:clamp(22px,2.2vw,28px);line-height:1.15}
 .guest-site .g-owner-review-intro{margin:0 0 18px;font-size:14px;line-height:1.5;color:var(--g-muted)}
@@ -57,10 +64,6 @@ html.sv-js .g-owner-form .owner-heard-about-prompt:not(.is-open){display:none}
 .g-owner-review-foot a{color:var(--g-ink)}
 .g-owner-three p a,.g-owner-switchers p a,.g-owner-faq details p a,.g-owner-review-foot a{text-decoration:underline;text-underline-offset:4px}
 .g-owner-three p a:hover,.g-owner-switchers p a:hover,.g-owner-faq details p a:hover{color:var(--g-accent)}
-/* Photo band: a named Seascape home, never a stock scene. */
-.g-owner-band{margin:0}
-.g-owner-band img{width:100%;height:440px;object-fit:cover}
-.g-owner-band figcaption{font-size:12px;color:var(--g-muted);padding:12px 0 0}
 /* Sections */
 .g-owner-section{padding:76px 0;border-bottom:1px solid var(--g-rule)}
 .g-owner-section-last{border-bottom:0}
@@ -127,26 +130,29 @@ html.sv-js .g-owner-form .owner-heard-about-prompt:not(.is-open){display:none}
    so it never covers the form it points to. */
 .g-owner-sticky{display:none}
 @media(max-width:1050px){
-.g-owner-hero:not(.g-lander-hero)>.g-wrap{grid-template-columns:1fr;grid-template-rows:auto minmax(464px,auto) calc(32px + 12px * 1.55);gap:0}
-.g-owner-hero:not(.g-lander-hero) .g-owner-hero-copy,.g-owner-review,.guest-site .g-owner-hero:not(.g-lander-hero) .g-owner-hero-caption{grid-column:1;grid-row:auto}
-.guest-site .g-owner-hero:not(.g-lander-hero) .g-owner-lede{margin:24px 0 32px}
+.g-owner-hero:not(.g-lander-hero)>.g-wrap{grid-template-columns:1fr;grid-template-rows:auto auto auto;gap:24px}
+.g-owner-hero:not(.g-lander-hero) .g-owner-hero-copy{grid-column:1;grid-row:1;padding-top:0}
+.g-owner-editorial-proof{grid-column:1;grid-row:2}
+.g-owner-hero:not(.g-lander-hero) .g-owner-review{grid-column:1;grid-row:3}
 .g-owner-three,.g-owner-homes,.g-owner-guides{grid-template-columns:1fr 1fr}
 .g-owner-home:nth-child(3n+2){margin-top:0}
 .g-owner-home:nth-child(even){margin-top:56px}
 .g-owner-home img,.g-owner-home .g-photo-unavailable{height:340px}
-.g-owner-band img{height:340px}
 }
 @media(max-width:700px){
 .g-owner-hero>.g-wrap{grid-template-rows:auto minmax(124px,auto) calc(32px + 12px * 1.55)}
-.g-owner-hero:not(.g-lander-hero)>.g-wrap{grid-template-rows:auto minmax(591px,auto) calc(32px + 12px * 1.55)}
+.g-owner-hero:not(.g-lander-hero)>.g-wrap{grid-template-rows:auto auto auto}
 .g-owner-hero{min-height:calc(100svh - 92px);padding:36px 0 24px}
+.g-owner-hero:not(.g-lander-hero){min-height:0;padding:32px 0 42px}
 .guest-site .g-owner-hero h1{max-width:none;font-size:44px}
 .guest-site .g-owner-hero .g-owner-lede,.guest-site .g-owner-hero:not(.g-lander-hero) .g-owner-lede{font-size:15px;margin:16px 0 24px}
+.guest-site .g-owner-hero:not(.g-lander-hero) h1{font-size:44px;line-height:1.03}
+.g-owner-editorial-proof img{height:210px}
+.g-owner-editorial-proof .g-photo-unavailable{height:210px}
 .g-owner-review{padding:20px}
 .g-owner-form-actions{flex-direction:column;align-items:stretch}
 .guest-site .g-owner-form .g-button{width:100%}
 .g-owner-hero-phone{justify-content:center;width:100%}
-.g-owner-band img{height:240px}
 .g-owner-section{padding:50px 0}
 .g-owner-section-head{flex-direction:column;align-items:start;gap:10px;margin-bottom:28px}
 .g-owner-rows li{grid-template-columns:44px minmax(0,1fr);gap:16px;padding:22px 0}
