@@ -6,6 +6,12 @@ const { spawn, spawnSync } = require("node:child_process");
 const { setTimeout: delay } = require("node:timers/promises");
 const { test } = require("node:test");
 
+// Fixture repos must not inherit a commit hook's GIT_DIR or GIT_INDEX_FILE: they
+// would point these git calls at the real repository and can set core.bare there.
+for (const key of Object.keys(process.env)) {
+  if (key.startsWith("GIT_")) delete process.env[key];
+}
+
 async function waitUntil(predicate, detail) {
   const deadline = Date.now() + 10000;
   while (!predicate()) {

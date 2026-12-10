@@ -5,6 +5,12 @@ const path = require("node:path");
 const { spawnSync } = require("node:child_process");
 const { test } = require("node:test");
 
+// Fixture repos must not inherit a commit hook's GIT_DIR or GIT_INDEX_FILE: they
+// would point these git calls at the real repository and can set core.bare there.
+for (const key of Object.keys(process.env)) {
+  if (key.startsWith("GIT_")) delete process.env[key];
+}
+
 const HOOK = path.resolve(__dirname, "..", "..", ".githooks", "pre-commit");
 const GUARDRAIL_LINE = 'node "/Users/sawbeck/.codex/guardrail-kit/bin/guardrail-pre-commit.js"\n';
 

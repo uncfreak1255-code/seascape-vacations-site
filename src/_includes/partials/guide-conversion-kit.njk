@@ -535,9 +535,9 @@
   <div class="guide-conversion-grid">
     <div class="guide-conversion-main">
       <div class="guide-book-direct-savings">
-        <p class="guide-conversion-label">{{ config.label or "Book Direct Math" }}</p>
-        <h2 class="guide-conversion-title">{{ config.title or "Use this guide to save money, not just read about it" }}</h2>
-        <p class="guide-conversion-copy">{{ config.copy or "Direct booking only matters if it changes your trip economics. The links below go straight to the homes this guide points to, with no platform service fees on the final price." }}</p>
+        <p class="guide-conversion-label">{{ config.label or "Book Direct" }}</p>
+        <h2 class="guide-conversion-title">{{ config.title or "Take this guide to the homes" }}</h2>
+        <p class="guide-conversion-copy">{{ config.copy or "The links below go straight to the homes this guide points to. You deal with the local team who manages them." }}</p>
         {% if config.savingsBullets and config.savingsBullets | length %}
         <ul class="guide-savings-bullets">
           {% for bullet in config.savingsBullets %}
@@ -655,7 +655,7 @@
       <div data-email-capture-content data-save50-state="cold">
       <p class="guide-conversion-label">{{ config.emailLabel or "Direct Booking List" }}</p>
       <h3 class="guide-conversion-title">{{ config.emailTitle or "Get practical direct-booking tips for your Gulf Coast stay" }}</h3>
-      <p class="guide-email-capture-copy">{{ config.emailCopy or "Join the list for direct-booking savings, shoulder-season ideas, and Seascape stay options without platform service fees setting the final price." }}</p>
+      <p class="guide-email-capture-copy">{{ config.emailCopy or "Join the list for shoulder-season ideas, local planning tips, and Seascape stay options." }}</p>
 
       <form
         class="guide-email-capture-form"
@@ -678,7 +678,7 @@
         <label class="guide-email-capture-field"><span>Email address</span><input type="email" name="email" placeholder="Email address" aria-label="Email address" autocomplete="email" required></label>
         <button type="submit">{{ config.emailButtonLabel or "Join The Direct-Booking List" }}</button>
       </form>
-      <p class="guide-email-capture-note">{{ config.emailNote or "No spam. Just direct-booking savings and useful Gulf Coast stay ideas." }}</p>
+      <p class="guide-email-capture-note">{{ config.emailNote or "No spam. Just useful Gulf Coast stay ideas." }}</p>
       <p class="guide-email-capture-error" data-email-capture-error role="alert" hidden>We could not finish saving your email. Please try again in a moment.</p>
       </div>
       <div class="guide-email-capture-pending" data-email-capture-pending hidden>
