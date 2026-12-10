@@ -49,3 +49,29 @@ same window as a `baseline` row. Query-level figures are outside the log.
 publish that contains the change; `shipped` is the settle-gate switch; leave it
 null for shared source files and put the live date in `live`. Fact fixes are in
 `liveChecks`, which the gate does not read.
+
+## Predictions
+
+Each change logs its expected effect before its verdict (Hub
+`decisions/2026-12-10-seo-aeo-desk-is-the-strategist.md`). Predictions live in
+`docs/status/page-ledger-predictions.json`, which `predictionsFile` names, so
+the ledger stays under the size gate. One prediction per open route, written
+before the verdict; a prediction is never edited after its verdict date.
+
+- `metric`: `gsc-clicks` (guides, results-log rows), `gsc-impressions` (new
+  pages), `property-view-and-booking-clicks` (`/stays/`, `/properties/`),
+  `owner-cta-and-form-start` (`/property-management/`), or a named GA4 event
+  such as `guide_stay_click`.
+- `direction`: `up`, `flat` or `down`.
+- `band`: `none`, `small` or `large`. For a metric with 10 or more in the
+  baseline, none is a change under 20%, small 20–100% and large more than 100%. Below 10,
+  none is a change of 2 or fewer, small 3–9, large 10 or more.
+- `control`: an unchanged page of the same kind, read over the same windows.
+- `baselineRef`: the results-log row id, or where the baseline comes from.
+- `earlyReadSeen`: true when post-change data was read before writing. Score
+  those separately: they are not out-of-sample.
+- `secondary`: an optional second metric with its own direction and band.
+
+The prediction does not change the verdict criteria above. At the verdict, the
+Desk scores it: direction hit, band hit. A window that overlaps a confound in
+the file's `confounds` list is labeled confounded and compared with its control.
