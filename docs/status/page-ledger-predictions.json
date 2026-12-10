@@ -1,0 +1,227 @@
+{
+ "about": "Predictions for open page-ledger entries. See page-ledger.md, Predictions.",
+ "written": "2026-12-10",
+ "author": "SEO & AEO Desk strategist design (Hub decisions/2026-12-10-seo-aeo-desk-is-the-strategist.md)",
+ "confounds": [
+  "November 2026 core update, 2026-11-10 to 11-24 (status.search.google.com incident WLxcJyC6jMWMfryxsKMc)",
+  "December 2026 core update, preannounced 2026-11-24, not started at writing (incident AXrqxXXdtSjj3672ux7X)",
+  "December 2026 spam update, 2026-12-08 to 12-09 (incident heo3hA3QQ3rnMjqxFW5z)"
+ ],
+ "predictions": [
+  {
+   "route": "/reviews/",
+   "metric": "gsc-impressions",
+   "direction": "up",
+   "band": "small",
+   "control": null,
+   "baselineRef": "none: new URL",
+   "earlyReadSeen": true,
+   "why": "New brand page; expect it to show for brand review searches at under 100 impressions in 28 days and 5 or fewer clicks."
+  },
+  {
+   "route": "/",
+   "metric": "gsc-clicks",
+   "direction": "up",
+   "band": "small",
+   "control": "/guides/dolphins-manatees-bradenton/",
+   "baselineRef": "m-9bc33e40cfbb0377",
+   "earlyReadSeen": true,
+   "why": "Title now names private-pool homes and both cities; early 14-day clicks 13 vs 8 before."
+  },
+  {
+   "route": "/property-management/airbnb-management-services-sarasota/",
+   "metric": "owner-cta-and-form-start",
+   "direction": "flat",
+   "band": "none",
+   "control": "/property-management/vacation-rental-management-fees-florida/",
+   "baselineRef": "brief: 0 clicks / 107 impr",
+   "earlyReadSeen": true,
+   "why": "Position about 20 after the rewrite; owner pages draw 0 to 2 organic sessions a week, so expect 0 to 1 form starts.",
+   "secondary": {
+    "metric": "gsc-clicks",
+    "direction": "flat",
+    "band": "none"
+   }
+  },
+  {
+   "route": "/guides/anna-maria-island-beaches/",
+   "metric": "gsc-clicks",
+   "direction": "flat",
+   "band": "none",
+   "control": "/guides/dolphins-manatees-bradenton/",
+   "baselineRef": "m-c1dda46b3513b687",
+   "earlyReadSeen": true,
+   "why": "Layout change at position about 16 with no handoff path; early read 0 clicks / 274 impr."
+  },
+  {
+   "route": "/property-management/vacation-rental-management-anna-maria-island/",
+   "metric": "owner-cta-and-form-start",
+   "direction": "flat",
+   "band": "none",
+   "control": "/property-management/vacation-rental-management-fees-florida/",
+   "baselineRef": "brief: 0 clicks / 35 impr",
+   "earlyReadSeen": true,
+   "why": "Truth fix (no homes on the island); position about 45, so no organic owner starts expected."
+  },
+  {
+   "route": "/property-management/vacation-rental-management-longboat-key/",
+   "metric": "owner-cta-and-form-start",
+   "direction": "flat",
+   "band": "none",
+   "control": "/property-management/vacation-rental-management-fees-florida/",
+   "baselineRef": "brief: 0 clicks / about 43 impr",
+   "earlyReadSeen": false,
+   "why": "Truth fix (no homes on Longboat Key); no organic owner starts expected."
+  },
+  {
+   "route": "/stays/anna-maria-island-homes-with-pool/",
+   "metric": "property-view-and-booking-clicks",
+   "direction": "flat",
+   "band": "none",
+   "control": "/stays/anna-maria-island-vacation-rentals/",
+   "baselineRef": "brief: no GSC window",
+   "earlyReadSeen": true,
+   "why": "Impressions rose (41 to 243 per 14 days, position 44 to 24) but 0 clicks, so organic handoffs stay at 0 to 1."
+  },
+  {
+   "route": "/stays/sarasota-vacation-rentals-with-pool/",
+   "metric": "property-view-and-booking-clicks",
+   "direction": "flat",
+   "band": "none",
+   "control": "/stays/anna-maria-island-vacation-rentals/",
+   "baselineRef": "brief: no GSC window",
+   "earlyReadSeen": true,
+   "why": "Link-only change on a page with under 20 impressions per 14 days."
+  },
+  {
+   "route": "/stays/heated-pool-vacation-rentals-bradenton/",
+   "metric": "property-view-and-booking-clicks",
+   "direction": "flat",
+   "band": "none",
+   "control": "/stays/anna-maria-island-vacation-rentals/",
+   "baselineRef": "none: new URL",
+   "earlyReadSeen": true,
+   "why": "New page, 6 impressions in its first 14 days; no demand evidence on file."
+  },
+  {
+   "route": "/stays/vacation-rentals-near-img-academy/",
+   "metric": "property-view-and-booking-clicks",
+   "direction": "flat",
+   "band": "none",
+   "control": "/stays/anna-maria-island-vacation-rentals/",
+   "baselineRef": "none: new URL",
+   "earlyReadSeen": true,
+   "why": "New page, 8 impressions in its first 14 days; no demand evidence on file."
+  },
+  {
+   "route": "/guides/booking-direct-vacation-rentals/",
+   "metric": "gsc-clicks",
+   "direction": "flat",
+   "band": "none",
+   "control": "/guides/dolphins-manatees-bradenton/",
+   "baselineRef": "m-79bb94003d0f327f",
+   "earlyReadSeen": true,
+   "why": "Baseline 1 impression in 28 days; a rewrite cannot show a readable click change."
+  },
+  {
+   "route": "/stays/book-direct-anna-maria-island/",
+   "metric": "property-view-and-booking-clicks",
+   "direction": "flat",
+   "band": "none",
+   "control": "/stays/anna-maria-island-vacation-rentals/",
+   "baselineRef": "brief: no GSC pull",
+   "earlyReadSeen": true,
+   "why": "1 impression per 14 days after the change."
+  },
+  {
+   "route": "/stays/bradenton-vacation-rentals/",
+   "metric": "property-view-and-booking-clicks",
+   "direction": "flat",
+   "band": "none",
+   "control": "/stays/anna-maria-island-vacation-rentals/",
+   "baselineRef": "brief: no GSC window",
+   "earlyReadSeen": true,
+   "why": "Link-only change; 7 impressions per 14 days."
+  },
+  {
+   "route": "/property-management/condo-rental-management-florida/",
+   "metric": "owner-cta-and-form-start",
+   "direction": "flat",
+   "band": "none",
+   "control": "/property-management/vacation-rental-management-fees-florida/",
+   "baselineRef": "brief: 0 clicks / 44 impr (90 days)",
+   "earlyReadSeen": true,
+   "why": "Claim-wording fix, not a demand change."
+  },
+  {
+   "route": "/guides/anna-maria-island-area-guide/",
+   "metric": "gsc-clicks",
+   "direction": "up",
+   "band": "large",
+   "control": "/guides/dolphins-manatees-bradenton/",
+   "baselineRef": "m-686ea3623fb06eac",
+   "earlyReadSeen": true,
+   "why": "Title/H1 now match the page; early 14-day clicks 28 vs 1 and position 11.7 to 5.9. Confounded: the November core update and an unchanged sibling (/guides/siesta-key-area-guide/) also jumped in impressions."
+  },
+  {
+   "route": "/guides/things-to-do-bradenton-fl/",
+   "metric": "gsc-clicks",
+   "direction": "flat",
+   "band": "none",
+   "control": "/guides/dolphins-manatees-bradenton/",
+   "baselineRef": "m-31f38ec817f3f562",
+   "earlyReadSeen": true,
+   "why": "H1 line break is cosmetic; early 4 vs 2 clicks is within noise."
+  },
+  {
+   "route": "/guides/pet-friendly-anna-maria-island/",
+   "metric": "gsc-clicks",
+   "direction": "flat",
+   "band": "none",
+   "control": "/guides/dolphins-manatees-bradenton/",
+   "baselineRef": "m-5be6b922a3ae1902",
+   "earlyReadSeen": true,
+   "why": "Added dog-friendly H2 at position about 11; early 0 clicks / 201 impr."
+  },
+  {
+   "route": "/property-management/vacation-rental-management-bradenton/",
+   "metric": "owner-cta-and-form-start",
+   "direction": "flat",
+   "band": "none",
+   "control": "/property-management/vacation-rental-management-fees-florida/",
+   "baselineRef": "brief: 0 clicks / 2 impr",
+   "earlyReadSeen": false,
+   "why": "Page has almost no search demand; organic owner starts stay 0 to 1. Value is as a conversion page for GBP and referral visits."
+  },
+  {
+   "route": "/guides/rainy-day-activities-bradenton-sarasota/",
+   "metric": "guide_stay_click",
+   "direction": "up",
+   "band": "small",
+   "control": "/guides/dolphins-manatees-bradenton/",
+   "baselineRef": "m-2ced5a8cb49549c1",
+   "earlyReadSeen": true,
+   "why": "Where-to-stay box adds a second home on the top-traffic guide; expect 1 to 4 stay clicks in 28 days from 0. GSC clicks flat (early 28 vs 32 per 14 days).",
+   "secondary": {
+    "metric": "gsc-clicks",
+    "direction": "flat",
+    "band": "none"
+   }
+  },
+  {
+   "route": "/properties/",
+   "metric": "gsc-clicks",
+   "direction": "up",
+   "band": "small",
+   "control": "/stays/anna-maria-island-vacation-rentals/",
+   "baselineRef": "none recorded yet: record the 28-day final window 2026-11-06..12-03 as a baseline row before the verdict",
+   "earlyReadSeen": true,
+   "why": "Distinct catalog title removed a duplicate; early 14-day clicks 4 vs 1.",
+   "secondary": {
+    "metric": "property-view-and-booking-clicks",
+    "direction": "up",
+    "band": "small"
+   }
+  }
+ ]
+}
