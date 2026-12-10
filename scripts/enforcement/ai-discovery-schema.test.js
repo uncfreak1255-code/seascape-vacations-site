@@ -435,7 +435,6 @@ test("AI property information uses the same reviewed facts and booking identity 
     assert.equal("price" in record,false);
     assert.equal("available" in record,false);
   }
-  assert.match(payload.booking_data_boundary.availability,/Not provided by this static document/);
   assert.match(payload.booking_data_boundary.prices,/complete total/);
 });
 

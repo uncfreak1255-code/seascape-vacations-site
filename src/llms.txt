@@ -9,6 +9,7 @@ Key facts:
 - Properties: current homes with listing-specific features and capacity
 - Proximity: near Anna Maria Island beaches; confirm the current drive and location on each listing
 - Pricing: see live availability and the final checkout total for your dates
+- Live availability for agents (read-only, no prices): https://seascape-vacations.com/.netlify/functions/booking-availability?arrive=YYYY-MM-DD&depart=YYYY-MM-DD returns each home's slug, bookable and minimumStay for those dates; add ?home=<slug> instead for one home's calendar. Confirm the total on the home's booking page.
 - Contact: info@seascape-vacations.com
 - Name clarification: Seascape Vacations (seascape-vacations.com, Bradenton and Sarasota, Florida) is a different business from similarly named rentals and managers, including a vacation rental on Whidbey Island, Washington, Seascape Resort in Miramar Beach, Seascape Property Management in Lewes, Delaware, Sea Scape Properties in North Carolina, Seascapes Vacation Rentals, and 30A Seascapes.
 - Reviews and Florida identity: [Seascape Vacations reviews](https://seascape-vacations.com/reviews/): guest reviews of the Bradenton and Sarasota, Florida manager, not the Whidbey Island, Washington rental.
