@@ -8,9 +8,14 @@ const ownerLandingPath = path.join(projectRoot, "src", "property-management", "i
 
 test("property-management hero owner form stays a 1-step 3-field request with direct call/text option", () => {
   const ownerLanding = fs.readFileSync(ownerLandingPath, "utf8");
-  assert.equal(ownerLanding.includes('name="property_address" autocomplete="street-address"'), true);
-  assert.equal(ownerLanding.includes('name="name" autocomplete="name"'), true);
-  assert.equal(ownerLanding.includes('name="phone_or_email" autocomplete="on" inputmode="text"'), true);
+  const ownerFields = fs.readFileSync(path.join(projectRoot, "src", "_includes", "partials", "owner-hero-fields.njk"), "utf8");
+  assert.equal(ownerLanding.includes('{% include "partials/owner-hero-fields.njk" %}'), true);
+  assert.equal(ownerFields.includes('name="property_address" autocomplete="street-address"'), true);
+  assert.equal(ownerFields.includes('name="name" autocomplete="name"'), true);
+  assert.equal(ownerFields.includes('name="phone_or_email" autocomplete="on" inputmode="text"'), true);
+  assert.equal(ownerFields.includes("<span>Listing link or street address</span>"), true);
+  assert.equal(ownerFields.includes("<span>Name</span>"), true);
+  assert.equal(ownerFields.includes("<span>Phone or Email</span>"), true);
   assert.equal(ownerLanding.includes('<input type="hidden" name="email" value="">'), true);
   assert.equal(ownerLanding.includes('<input type="hidden" name="phone" value="">'), true);
   assert.equal(ownerLanding.includes("data-form-step="), false, "hero form should be 1-step without multi-step panels");

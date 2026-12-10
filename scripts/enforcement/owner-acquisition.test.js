@@ -209,9 +209,6 @@ test("owner revenue review form lowers friction without losing tracking or inten
   assert.equal(ownerFormPartial.includes('data-source-page-slug="{{ options.sourcePageSlug or options.pageSlug or \'property-management\' }}"'), true);
   assert.equal(ownerFormPartial.includes('name="source_page_slug" value="{{ options.sourcePageSlug or options.pageSlug or \'property-management\' }}"'), true);
   assert.equal(ownerTemplate.includes("showBenchmarkFields: true"), true);
-  assert.equal(ownerLanding.includes("<span>Listing link or street address</span>"), true);
-  assert.equal(ownerLanding.includes("<span>Name</span>"), true);
-  assert.equal(ownerLanding.includes("<span>Phone or Email</span>"), true);
   assert.equal(ownerTemplate.includes('propertyFieldLabel: "Listing URL or property address"'), true);
   assert.equal(ownerLanding.includes("Get my review"), true);
   assert.equal(ownerLanding.includes("Request My Review"), false);

@@ -159,6 +159,13 @@ test.describe("without JavaScript", () => {
     expect(writes).toEqual([]);
     await form.locator('[name="property_address"]').fill("123 Palm Ave");
     await form.locator('[name="name"]').fill("Test Owner");
+    await form.locator('[name="phone_or_email"]').fill("not-a-contact");
+    await form.getByRole("button", { name: "Get my review" }).click();
+    expect(page.url()).toBe(initialUrl);
+    expect(writes).toEqual([]);
+    expect(await form.evaluate((node) => node.checkValidity())).toBe(false);
+    await form.locator('[name="phone_or_email"]').fill("(941) 555-0142");
+    expect(await form.evaluate((node) => node.checkValidity())).toBe(true);
     await form.locator('[name="phone_or_email"]').fill("nojs-owner@example.com");
     expect(await form.evaluate((node) => node.checkValidity())).toBe(true);
     const contact = await form.evaluate((node) => new FormData(node).get("phone_or_email"));

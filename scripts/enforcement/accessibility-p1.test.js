@@ -10,6 +10,10 @@ const ownerLanding = fs.readFileSync(
   path.join(projectRoot, "src", "property-management", "index.njk"),
   "utf8"
 );
+const ownerFields = fs.readFileSync(
+  path.join(projectRoot, "src", "_includes", "partials", "owner-hero-fields.njk"),
+  "utf8"
+);
 const catalog = fs.readFileSync(
   path.join(projectRoot, "src", "properties", "index.njk"),
   "utf8"
@@ -58,9 +62,9 @@ test("flagged aria-label hosts use allowed semantics instead of role-less generi
 
   assert.match(ownerLanding, /<aside class="g-owner-review" id="owner-cta" aria-labelledby="owner-review-title">/);
   assert.match(ownerLanding, /<form class="g-owner-form"/);
-  assert.match(ownerLanding, /name="property_address" autocomplete="street-address"/);
-  assert.match(ownerLanding, /name="name" autocomplete="name"/);
-  assert.match(ownerLanding, /name="phone_or_email" autocomplete="on" inputmode="text"/);
+  assert.match(ownerFields, /name="property_address" autocomplete="street-address"/);
+  assert.match(ownerFields, /name="name" autocomplete="name"/);
+  assert.match(ownerFields, /name="phone_or_email" autocomplete="on" inputmode="text"/);
   assert.match(ownerLanding, /href="tel:\+19417048545"[^>]*data-placement="hero-call-text"/);
 });
 

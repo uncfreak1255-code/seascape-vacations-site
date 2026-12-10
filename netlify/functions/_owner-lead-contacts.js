@@ -85,8 +85,12 @@ function buildOwnerLeadContact(rawPayload) {
   let email = normalizeText(data.email);
   let phone = normalizeText(data.phone);
   const phoneOrEmail = normalizeText(data.phone_or_email);
+  const combinedEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(phoneOrEmail);
+  const combinedPhone = !phoneOrEmail.includes("@")
+    && phoneOrEmail.replace(/\D/g, "").length >= 7;
+  if (phoneOrEmail && !combinedEmail && !combinedPhone) return null;
   if (!email && !phone && phoneOrEmail) {
-    if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(phoneOrEmail)) {
+    if (combinedEmail) {
       email = phoneOrEmail;
     } else {
       phone = phoneOrEmail;
@@ -104,7 +108,7 @@ function buildOwnerLeadContact(rawPayload) {
     && URL.canParse(combinedListing);
 
   // No way to follow up on a lead with zero contact handles -> nothing to store.
-  if (!name && !email && !phone) return null;
+  if (!email && !phone) return null;
 
   return {
     submissionId,

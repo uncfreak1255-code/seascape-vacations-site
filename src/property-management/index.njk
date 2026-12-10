@@ -86,11 +86,7 @@ headExtra: |
           <input type="hidden" name="phone" value="">
           {% include "partials/owner-form-source-fields.njk" %}
 
-          <div class="g-owner-fields">
-            <label class="g-owner-field"><span>Listing link or street address</span><input type="text" name="property_address" autocomplete="street-address" placeholder="airbnb.com/h/your-listing or 123 Palm Ave" required></label>
-            <label class="g-owner-field"><span>Name</span><input type="text" name="name" autocomplete="name" placeholder="First and last name" required></label>
-            <label class="g-owner-field"><span>Phone or Email</span><input type="text" name="phone_or_email" autocomplete="on" inputmode="text" placeholder="(941) 555-0100 or you@example.com" required></label>
-          </div>
+          {% include "partials/owner-hero-fields.njk" %}
 
           <div data-netlify-recaptcha="true"></div>
           <div class="g-owner-form-actions">

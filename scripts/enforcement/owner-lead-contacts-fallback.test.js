@@ -45,6 +45,13 @@ test("phone_or_email fallback routes email vs phone only when email and phone ar
   assert.equal(explicitPreserved.email, "explicit@example.com");
   assert.equal(explicitPreserved.phone, "");
 
+  const explicitWithBlankCombined = buildOwnerLeadContact(ownerSubmitPayload({
+    email: "explicit@example.com",
+    phone: "",
+    phone_or_email: ""
+  }));
+  assert.equal(explicitWithBlankCombined.email, "explicit@example.com");
+
   const phoneOnlyContact = buildOwnerLeadContact({
     id: "submission-phone-only",
     created_at: "2026-06-13T12:00:00.000Z",
@@ -58,4 +65,15 @@ test("phone_or_email fallback routes email vs phone only when email and phone ar
   });
   assert.equal(phoneOnlyContact.phone, "(941) 555-0188");
   assert.equal(phoneOnlyContact.email, "");
+});
+
+test("malformed combined contact does not create an unreachable owner lead", () => {
+  for (const phoneOrEmail of ["not-a-contact", ""]) {
+    const invalid = buildOwnerLeadContact(ownerSubmitPayload({
+      email: "",
+      phone: "",
+      phone_or_email: phoneOrEmail
+    }));
+    assert.equal(invalid, null);
+  }
 });
