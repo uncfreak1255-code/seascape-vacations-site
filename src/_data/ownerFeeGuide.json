@@ -1,0 +1,118 @@
+{
+  "heroStackRows": [
+    {
+      "title": "Airbnb host service fee",
+      "detail": "Published single-fee pricing for software-connected listings",
+      "value": "Mostly 15.5%"
+    },
+    {
+      "title": "Vrbo host commission",
+      "detail": "Published pay-per-booking rate on rent plus mandatory fees",
+      "value": "12%"
+    },
+    {
+      "title": "Stripe card processing",
+      "detail": "Published standard domestic online-card pricing",
+      "value": "2.9% + 30¢"
+    },
+    {
+      "title": "Seascape management",
+      "detail": "Set per property by the signed management agreement",
+      "value": "Property-specific"
+    }
+  ],
+  "comparisonCards": [
+    {
+      "label": "Your agreement",
+      "title": "Management pricing",
+      "copy": "Ask which revenue base the fee uses, which services it includes, and which costs remain separate."
+    },
+    {
+      "label": "Booking platforms",
+      "title": "Airbnb and Vrbo host fees",
+      "copy": "Airbnb and Vrbo each publish host commissions calculated on rent and mandatory fees, deducted from or billed against payouts."
+    },
+    {
+      "label": "Card payment",
+      "title": "Stripe processing",
+      "copy": "Stripe's standard rate covers the card transaction, not the work or marketing required to earn the booking."
+    },
+    {
+      "label": "Full cost",
+      "title": "Everything else",
+      "copy": "Software, marketing, refunds, chargebacks, guest support, and local operations still belong in the comparison."
+    }
+  ],
+  "feeLayers": [
+    {
+      "title": "Agreement terms",
+      "copy": "The percentage alone is incomplete unless you know the revenue base, included services, and separate charges."
+    },
+    {
+      "title": "Platform charges",
+      "copy": "Airbnb's host fee and Vrbo's pay-per-booking commission cover marketplace distribution, platform support, and channel rules."
+    },
+    {
+      "title": "Payment processing",
+      "copy": "A card processor charges for a successful transaction. On direct bookings or third-party-processed Vrbo stays, that fee sits alongside other costs."
+    },
+    {
+      "title": "Guest acquisition",
+      "copy": "A direct reservation still has to be earned through repeat guests, referrals, advertising, or search."
+    },
+    {
+      "title": "Local operations",
+      "copy": "Guest support, cleaning coordination, maintenance follow-through, and owner reporting are management work, not card processing."
+    }
+  ],
+  "publishedFeeRows": [
+    {
+      "title": "Airbnb host service fee",
+      "rate": "Most single-fee hosts pay 15.5%; other hosts typically pay 14–16%",
+      "coverage": "Airbnb's booking platform, payment handling, marketing, and support on the booking subtotal including host-set fees."
+    },
+    {
+      "title": "Vrbo pay-per-booking commission",
+      "rate": "12% standard commission on rent plus mandatory traveler fees (up to 15% in select international regions)",
+      "coverage": "Vrbo's booking marketplace; includes payment processing when using Vrbo Payments, while third-party payment processors charge separately."
+    },
+    {
+      "title": "Stripe card processing",
+      "rate": "2.9% + 30¢ per successful domestic online-card transaction",
+      "coverage": "Payment processing only. Marketing, software, and guest service are separate."
+    },
+    {
+      "title": "Seascape management",
+      "rate": "Property-specific quote",
+      "coverage": "The services and fee basis written into your management agreement."
+    }
+  ],
+  "scenarioRows": [
+    {
+      "title": "Management proposal",
+      "change": "Ask what revenue the fee applies to and what services it includes.",
+      "implication": "A percentage without its fee basis is not a complete quote."
+    },
+    {
+      "title": "Airbnb or Vrbo reservation",
+      "change": "Confirm the host commission on both rent and mandatory fees, plus whether card processing is billed separately.",
+      "implication": "Each platform controls its published pricing and can change rates or fee structures."
+    },
+    {
+      "title": "Direct-card transaction",
+      "change": "Confirm the processor rate and any software or booking-engine charge.",
+      "implication": "Card processing is only one part of the cost of earning and serving a direct guest."
+    },
+    {
+      "title": "Complete review",
+      "change": "Put platform, processing, management, software, marketing, and operating costs on one page.",
+      "implication": "You can compare the real services and charges before you renew."
+    }
+  ],
+  "fitBullets": [
+    "Homeowners around Anna Maria Island, Bradenton, Sarasota, Siesta Key, and Longboat Key.",
+    "Owners comparing a new proposal with the charges on a current statement.",
+    "Owners who want the fee basis and included services stated in writing.",
+    "Homes where guest support and local follow-through matter as much as the percentage."
+  ]
+}

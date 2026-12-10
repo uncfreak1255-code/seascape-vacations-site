@@ -99,6 +99,51 @@ Source claims checked July 17, 2026:
 
 ## Retired Proof
 
+### December 10, 2026 Vrbo 12% commission and published-pricing refresh
+
+Source files changed in this batch:
+  - `src/_data/ownerProofAssets.json`
+  - `src/_data/ownerFeeGuide.json`
+  - `src/research/owner-fee-revenue-leak-benchmark-2026.njk`
+  - `src/research/index.njk`
+  - `scripts/enforcement/owner-acquisition.test.js`
+  - `scripts/enforcement/owner-proof-cluster.test.js`
+  - `scripts/enforcement/owner-proof-integrity.test.js`
+  - `docs/briefs/2026-05-owner-fee-revenue-leak-benchmark.md`
+
+Sawyer approved refreshing the published-pricing guide ahead of its `2026-12-17`
+expiry window and adding Vrbo's published `12%` pay-per-booking host commission
+(following Vrbo's October 29, 2026 move for software-connected listings)
+alongside Airbnb's published `15.5%` single-fee rate and Stripe's `2.9% + 30¢`
+domestic online-card pricing.
+
+Primary-source checks on December 10, 2026:
+- Airbnb (`https://www.airbnb.com/help/article/1857`): most single-fee
+  software-connected hosts pay `15.5%` (other hosts typically `14–16%`) on the
+  booking subtotal including host-set fees.
+- Vrbo (`https://www.vrbo.com/help/articles/About-the-pay-per-booking-PPB-model`):
+  standard `12%` commission on rental amount plus mandatory traveler fees such
+  as cleaning and pet fees (up to `15%` in select international regions;
+  excludes traveler service fees, lodging taxes, refundable deposits, and
+  insurance; third-party payment processors bill separately).
+- Stripe (`https://stripe.com/pricing`): `2.9% + 30¢` per successful domestic
+  online-card transaction.
+
+Set `pricingReviewedDate` and `updatedDate` to `2026-12-10` and
+`pricingStaleAfter` to `2027-01-09` (existing 30-day window). Keep the founder
+review date (`2026-05-03`), retired performance proof (`reuseStatus:
+retired-stale`, empty `stats`/`examples`), CTA attribution, and property-specific
+Seascape management fee boundary unchanged. No Seascape software/vendor names,
+no published Seascape fee percentages, and no direct-booking owner-savings
+claims are introduced.
+
+Visible-copy pass: drafted the Vrbo commission copy and updated labels,
+removed internal wording, and checked voice and specificity against
+`docs/style/`. Skipped new OpenSEO keyword research and Compound Writing
+(`cw-draft`/`cw-line-edit`) because this is a bounded factual published-fee
+source update on an existing indexed guide rather than a new guide or offer
+rewrite.
+
 ### November 17, 2026 published-pricing recheck
 
 Sawyer approved refreshing verification dates and source-check labels with
