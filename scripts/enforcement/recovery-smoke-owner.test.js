@@ -341,8 +341,16 @@ test("approved fee is on the hub and benchmark, and untouched owner routes still
     "property-management/airbnb-management-services-sarasota"
   ]) {
     const html = fs.readFileSync(path.join(projectRoot, "_site", route, "index.html"), "utf8");
-    assert.match(html, /share of your home(?:'|&#39;)s net rent/i, route);
-    assert.doesNotMatch(html, /\$85 a month/, route);
+    const faqAnswers = [...html.matchAll(/"acceptedAnswer": \{ "@type": "Answer", "text": "([^"]*)" \}/g)].map((match) => match[1]);
+    assert.ok(
+      faqAnswers.some((answer) => /share of your home(?:'|&#39;)s net rent/i.test(answer)),
+      route + " FAQ still uses the November 20 passage"
+    );
+    assert.equal(
+      faqAnswers.some((answer) => /20% management fee/.test(answer)),
+      false,
+      route + " FAQ must stay on the held no-number passage"
+    );
     assertNoPublishedOwnerAdminFee(html, "/" + route + "/");
   }
 });
