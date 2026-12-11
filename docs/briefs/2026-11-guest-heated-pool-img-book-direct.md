@@ -6,10 +6,10 @@
 - primary keyword: heated pool vacation rentals Bradenton
 - secondary keywords: vacation rentals near IMG Academy; book direct vacation rentals Bradenton Sarasota
 - audience pattern: get a quoteable first answer, compare the named homes, then check dates on a property page and complete checkout on the booking site
-- proof source: hub `context/seascape-properties.md` and `context/pool-heat-billing-policy.md` on hub main (IMG miles/minutes; pool heat $40/night capped at $280; The Coastal no-charge automatic heat unless declined; Relaxing Oasis "private heated above-ground pool"); `src/_data/properties-fallback.json`; Treg ChatGPT check 2026-11-21; free Search Console pull windows ended 2026-11-18
+- proof source: hub `context/seascape-properties.md` and `context/pool-heat-billing-policy.md` on hub main (IMG miles/minutes; pool heat $40/night capped at $280; The Coastal no-charge automatic heat unless declined; Relaxing Oasis "private heated above-ground pool"; direct checkout can include the optional Pool Heating Fee at paid-heat homes, Sawyer 2026-12-08 9:12 AM ET); `src/_data/properties-fallback.json`; Treg ChatGPT check 2026-11-21; free Search Console pull windows ended 2026-11-18
 - required internal links: /stays/heated-pool-vacation-rentals-bradenton/, /stays/vacation-rentals-near-img-academy/, /guides/booking-direct-vacation-rentals/, /stays/book-direct-anna-maria-island/, /guides/things-to-do-bradenton-fl/, /about-us/, /properties/, /properties/bradenton-pool-home/
 - CTA target: the matching property page date panel, then Hostaway checkout at book.seascape-vacations.com/listings/{listingId}; no booking submission in this PR
-- anti-claims: no invented IMG distances; no street addresses; no fixed direct-booking saving; no management-fee figures; no Patrick; no DBPR/licensed-management claim; no official IMG affiliation, shuttle, or campus access; no pool-temperature guarantee; no checkout-toggle for pool heat; no $40/$280 quote on The Coastal; no pet-friendly claim on no-pet homes; no flattening Sarasota Luxe's channel-dependent occupancy; no `/reviews/` page
+- anti-claims: no invented IMG distances; no street addresses; no fixed direct-booking saving; no management-fee figures; no Patrick; no DBPR/licensed-management claim; no official IMG affiliation, shuttle, or campus access; no pool-temperature guarantee; no claim that paid pool heat is missing from direct checkout; pool heat stays optional and guests cannot pick individual nights; no $40/$280 quote on The Coastal or Relaxing Oasis; no pet-friendly claim on no-pet homes; no flattening Sarasota Luxe's channel-dependent occupancy; no `/reviews/` page
 - hypothesis: answering the three ChatGPT guest questions on existing or new citation pages makes Seascape nameable for those prompts; a ranking, click, or booking effect is unproven
 - primary event: `stay_view_property_click` on the new stay landers and `guide_book_direct_click` / catalog handoff from the refreshed guide
 - guardrail event: invented distance or heat price, a second IMG card, homepage stack change, owner-fee copy, or a `/reviews/` route
@@ -83,7 +83,7 @@ Sawyer. Keep source-backed guide answers and revert a factual or route regressio
 
 - Capacities from stay-fact tokens, not hand-typed numbers
 - IMG miles/minutes only for Bradenton Pool Home (2.6 mi / 7 min), The Oasis (5.1 mi / 10 min), Dockside Dreams (5.6 mi), River House (15 min)
-- Pool heat: `{pool-heat-fee}` / $280 whole-stay cap; The Coastal has no charge and turns on unless declined; Relaxing Oasis is a private heated above-ground pool
+- Pool heat: `{pool-heat-fee}` / $280 whole-stay cap; guests can add optional pool heat at checkout on our booking site at paid-heat homes, or contact us if they did not; individual nights cannot be selected; The Coastal has no charge and turns on unless declined; Relaxing Oasis is a private heated above-ground pool with heat at no extra charge. Checkout correction: Sawyer, 2026-12-08 9:12 AM ET, hub `context/pool-heat-billing-policy.md`. was: heat is not a checkout toggle.
 - `/reviews/` is not on main; link `/about-us/` and the homepage reviews section already on the live site
 
 ## Page Builder Tasks
