@@ -549,9 +549,19 @@ test("owner hub restores the fee page and keeps pricing framed as tailored", () 
     "fee page should explain pricing as tailored"
   );
   assert.equal(
-    feePage.geoIntro.includes("Seascape charges a share of your home's net rent, with a lower rate for homes that earn more."),
+    feePage.geoIntro.includes("Seascape Vacations charges most homes a 20% management fee on net rent, not gross."),
     true,
-    "fee page GEO intro explains the fee without a published number"
+    "fee page GEO intro states the approved 20% management fee"
+  );
+  assert.equal(
+    feePage.geoIntro.includes("A separate admin fee of $85 a month pays for booking and accounting software."),
+    true,
+    "fee page GEO intro states the approved admin fee"
+  );
+  assert.equal(
+    feePage.geoIntro.includes("Seascape charges a share of your home's net rent, with a lower rate for homes that earn more."),
+    false,
+    "fee page GEO intro no longer uses the November 20 no-number passage"
   );
   assert.equal(
     feePage.benefits.includes("Clear breakdown of management fee, marketplace booking costs, and direct-booking savings"),

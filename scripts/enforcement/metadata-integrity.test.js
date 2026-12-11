@@ -212,11 +212,12 @@ test("priority owner money-page metadata stays non-empty and query-aligned", () 
   assert.equal(feePage.title, "Florida Vacation Rental Management Fees: What Owners Keep");
   assert.equal(
     feePage.description,
-    "Seascape charges a share of your home's net rent, with a lower rate for homes that earn more. We quote each owner after looking at the home."
+    "Most homes pay a 20% management fee on net rent, not gross, plus $85 a month for booking and accounting software. Lower rates are quoted in writing."
   );
-  assert.match(feePage.description, /share of your home's net rent/i);
-  assert.doesNotMatch(feePage.description, /monthly minimum|admin(?:istrative)? fee/i);
-  assert.equal(/\d+\s*%|\$\d|headline fee|Patrick/i.test(feePage.description), false);
+  assert.match(feePage.description, /20% management fee on net rent/);
+  assert.match(feePage.description, /\$85 a month/);
+  assert.doesNotMatch(feePage.description, /share of your home's net rent|monthly minimum|\b17%|onboarding|surcharge|Patrick/i);
+  assert.notEqual(feePage.description.trim(), "");
 
   assert.match(licensingPage.title, /DBPR/i);
   assert.equal(licensingPage.title, "Florida Vacation Rental License Rules: DBPR + County Risk");

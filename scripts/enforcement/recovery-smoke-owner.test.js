@@ -322,7 +322,13 @@ test("approved fee is on the hub and benchmark, and untouched owner routes still
   const { assertNoPublishedOwnerAdminFee } = require("../recovery/validate-owner-live-surface");
   const approvedRoutes = [
     "property-management",
-    "research/owner-fee-revenue-leak-benchmark-2026"
+    "research/owner-fee-revenue-leak-benchmark-2026",
+    "property-management/vacation-rental-management-fees-florida",
+    "property-management/vacation-rental-management-sarasota",
+    "property-management/vacation-rental-management-siesta-key",
+    "property-management/self-manage-vs-property-management-florida",
+    "property-management/switch-vacation-rental-management-company",
+    "property-management/maximize-vacation-rental-income-florida"
   ];
   for (const route of approvedRoutes) {
     const html = fs.readFileSync(path.join(projectRoot, "_site", route, "index.html"), "utf8");
@@ -331,7 +337,6 @@ test("approved fee is on the hub and benchmark, and untouched owner routes still
     assertNoPublishedOwnerAdminFee(html, "/" + route + "/");
   }
   for (const route of [
-    "property-management/vacation-rental-management-fees-florida",
     "property-management/vacation-rental-management-anna-maria-island",
     "property-management/airbnb-management-services-sarasota"
   ]) {
