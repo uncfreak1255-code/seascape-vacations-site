@@ -93,6 +93,49 @@ test("pool heat preserves included-home exceptions and paid-home nightly and arr
   }
 });
 
+const CHECKOUT_POOL_HEAT = /add optional pool heat at checkout on our booking site/i;
+const STALE_CHECKOUT_DENIAL = /not a checkout toggle|cannot turn it on in the booking form|guests cannot turn it on/i;
+
+test("heated-pool and IMG stay pages offer checkout pool heat instead of denying it", () => {
+  const heated = applyStayFacts(
+    structuredClone(allSeoPages().find((page) => page.slug === "heated-pool-vacation-rentals-bradenton")),
+    fallbackProperties
+  );
+  const img = applyStayFacts(
+    structuredClone(allSeoPages().find((page) => page.slug === "vacation-rentals-near-img-academy")),
+    fallbackProperties
+  );
+  const heatedText = stringLeaves(heated).join(" ");
+  const imgText = stringLeaves(img).join(" ");
+
+  assert.doesNotMatch(heatedText, STALE_CHECKOUT_DENIAL, "heated-pool page must not deny checkout pool heat");
+  assert.doesNotMatch(imgText, STALE_CHECKOUT_DENIAL, "IMG page must not deny checkout pool heat");
+
+  const nightFaq = heated.faqs.find((faq) => /only some of the nights/i.test(faq.question));
+  assert.match(nightFaq.answer, /whole stay/i);
+  assert.match(nightFaq.answer, /all remaining nights if you add it after arrival/i);
+  assert.match(nightFaq.answer, /cannot pick individual nights/i);
+  assert.match(nightFaq.answer, CHECKOUT_POOL_HEAT);
+  assert.match(nightFaq.answer, /If you did not add it at checkout, contact us and we can add it/i);
+
+  const highlight = heated.decisionHighlights.find((item) => item.label === "Whole-stay add-on");
+  assert.match(highlight.value, CHECKOUT_POOL_HEAT);
+  assert.match(highlight.value, /\$40 per night for the whole stay, capped at \$280 per stay/);
+  assert.match(highlight.value, /If you did not add it at checkout, contact us/i);
+
+  assert.match(heated.geoIntro, CHECKOUT_POOL_HEAT);
+  assert.match(heated.geoIntro, /There is no charge for pool heat at The Coastal/);
+  assert.match(heated.geoIntro, /At Relaxing Oasis, pool heat comes with every stay at no extra charge/);
+  assert.match(heated.geoIntro, /individual nights cannot be selected/i);
+
+  assert.match(img.heroBookingAction.note, /The spa and the pool cannot warm at the same time/);
+  assert.match(img.heroBookingAction.note, CHECKOUT_POOL_HEAT);
+  assert.match(img.heroBookingAction.note, /If you did not add it then, contact us/);
+  assert.match(img.heroBookingAction.note, /Pets are not permitted/);
+  assert.match(img.geoIntro, /\$40 per night, capped at \$280 per stay/);
+  assert.match(img.geoIntro, /There is no charge for pool heat at The Coastal/);
+});
+
 test("Relaxing Oasis fee and booking-cohort wording cannot return in shared website copy", () => {
   const page = allSeoPages().find((page) => page.slug === "heated-pool-vacation-rentals-bradenton");
   const rendered = applyStayFacts(structuredClone(page), fallbackProperties);
@@ -153,4 +196,26 @@ test("paid-heat property pages keep the rate and cap without The Coastal free-he
 
   const coastal = built("properties/coastal-stay/index.html");
   assert.match(coastal.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, ""), /There is no charge for pool heat at The Coastal\./);
+});
+
+test("built heated-pool and IMG pages state checkout pool heat in visible copy and FAQ schema", () => {
+  const built = (file) => fs.readFileSync(path.resolve(__dirname, "../../_site", file), "utf8");
+  const heated = built("stays/heated-pool-vacation-rentals-bradenton/index.html");
+  const img = built("stays/vacation-rentals-near-img-academy/index.html");
+
+  for (const html of [heated, img]) {
+    assert.doesNotMatch(html, STALE_CHECKOUT_DENIAL);
+    assert.match(html, CHECKOUT_POOL_HEAT);
+  }
+
+  const schemas = [...heated.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)].map((match) => JSON.parse(match[1]));
+  const faq = schemas.find((schema) => schema["@type"] === "FAQPage");
+  const nights = faq.mainEntity.find((item) => /only some of the nights/i.test(item.name));
+  assert.match(nights.acceptedAnswer.text, CHECKOUT_POOL_HEAT);
+  assert.match(nights.acceptedAnswer.text, /cannot pick individual nights/i);
+  assert.match(nights.acceptedAnswer.text, /If you did not add it at checkout, contact us and we can add it/);
+  assert.doesNotMatch(nights.acceptedAnswer.text, STALE_CHECKOUT_DENIAL);
+
+  const imgVisible = img.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
+  assert.match(imgVisible, /You can add optional pool heat at checkout on our booking site\. If you did not add it then, contact us\./);
 });
