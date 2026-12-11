@@ -22,7 +22,7 @@ function ownerHubBody({
   return `${prefix}
     <main>
       <h2>Is Seascape a local alternative to Vacasa or Evolve?</h2>
-      <p>Seascape Vacations is an owner-operated vacation rental manager</p>
+      <p>Seascape Vacations is an owner-operated vacation rental manager. Most homes pay a 20% management fee on net rent, not gross, plus $85 a month for booking and accounting software.</p>
       <a href="#owner-cta" data-placement="local-alternative">Request your 48-hour revenue review</a>
       <h1>Know what your home earned <em>and what needs attention.</em></h1>
       <p>Eight homes. One local team.</p>

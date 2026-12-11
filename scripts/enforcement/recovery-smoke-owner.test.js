@@ -170,6 +170,15 @@ test("owner smoke rejects a missing local-alternative answer and tracked action"
   ]) {
     assert.throws(() => smoke.validateTargetResponse(target, { statusCode: 200, body: stale }), /local-alternative/);
   }
+  const oldFeeAnswer = body.replace(
+    "Most homes pay a 20% management fee on net rent, not gross, plus $85 a month for booking and accounting software.",
+    "Your management fee is quoted for your property as a share of net rent after a review."
+  );
+  assert.notEqual(oldFeeAnswer, body);
+  assert.throws(
+    () => smoke.validateTargetResponse(target, { statusCode: 200, body: oldFeeAnswer }),
+    /stale live marker|missing current live marker/
+  );
 });
 
 test("owner live-smoke fee-number scan fails closed on empty copy and planted figures", () => {

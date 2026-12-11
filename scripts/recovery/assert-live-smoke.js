@@ -177,6 +177,9 @@ function validateTargetResponse(target, response) {
   if (target.path === "/property-management/") {
     validateOwnerLiveSurface(response.body, { requireIncludes, requireExcludes });
     requireIncludes("/property-management/ live-smoke fee passage", response.body, FEE_PASSAGE_INCLUDES);
+    requireIncludes("/property-management/ live-smoke local-alternative fee", response.body, [
+      "Most homes pay a 20% management fee on net rent, not gross, plus $85 a month for booking and accounting software."
+    ]);
     requireExcludes("/property-management/ live-smoke fee numbers", response.body, FEE_PASSAGE_EXCLUDES);
     assertNoPublishedFeeNumbers(response.body);
     assertNoPublishedOwnerAdminFee(response.body, target.path);
