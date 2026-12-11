@@ -20,7 +20,7 @@
 
 - Sawyer decided on 2026-12-11 that `/property-management/` publishes 20% of net rent for most homes and a separate $85 a month admin fee. The 2026-11-20 no-number rule is historical for that page. It had withdrawn the 2026-11-18 "publish from 17%" instruction. 17% stays unpublished.
 - Hub AEO citation plan (2026-11-04, section 2) still wants a quotable fee answer. The answer is now the basis and the cover list, not a number.
-- Waits: Hub rewrite of `context/owner-offer.md` section 3's "published range" paragraph; fees-page title changes; new owner URLs. Expansion stays held per `docs/status/next-batch.md`. Description/OG/JSON-LD now match the no-number passage.
+- Waits: Hub rewrite of `context/owner-offer.md` section 3's "published range" paragraph; fees-page title changes; new owner URLs. Expansion stays held per `docs/status/next-batch.md`. Unheld owner pages now use the December 11 fee. Held ledger pages stay on the November 20 passage until their windows end.
 
 ## Experiment And Readback Contract
 
@@ -78,6 +78,8 @@ Inventory of links each changed page already carries; not an enforced link map.
 - `scripts/enforcement/owner-acquisition.test.js`
 - `scripts/enforcement/owner-fee-statement.test.js`
 - `scripts/enforcement/recovery-smoke-owner.test.js`
+- `src/llms.txt`
+- `scripts/enforcement/metadata-integrity.test.js`
 
 ## Copy and review contract
 
@@ -86,6 +88,6 @@ copy for `/property-management/` (Sawyer, 2026-12-11): heading "Vacation rental
 management fees in Bradenton and Sarasota". First two sentences: "Seascape
 Vacations charges most homes a 20% management fee on net rent, not gross. A
 separate admin fee of $85 a month pays for booking and accounting software."
-The same two sentences are FAQ 01 and its FAQPage answer. Fees-page description
-in `src/_data/seoPages.json` still uses the November 20 no-number passage.
-Held ledger pages were not rewritten. `src/llms.txt` is unchanged.
+The same two sentences are FAQ 01 and its FAQPage answer. The fees page and
+other unheld owner pages use that fee. Held ledger pages stay on the November
+20 passage until their windows end. `src/llms.txt` names the same 20% and $85.

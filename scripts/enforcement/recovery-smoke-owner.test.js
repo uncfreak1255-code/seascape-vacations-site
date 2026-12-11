@@ -170,6 +170,15 @@ test("owner smoke rejects a missing local-alternative answer and tracked action"
   ]) {
     assert.throws(() => smoke.validateTargetResponse(target, { statusCode: 200, body: stale }), /local-alternative/);
   }
+  const oldFeeAnswer = body.replace(
+    "Most homes pay a 20% management fee on net rent, not gross, plus $85 a month for booking and accounting software.",
+    "Your management fee is quoted for your property as a share of net rent after a review."
+  );
+  assert.notEqual(oldFeeAnswer, body);
+  assert.throws(
+    () => smoke.validateTargetResponse(target, { statusCode: 200, body: oldFeeAnswer }),
+    /stale live marker|missing current live marker/
+  );
 });
 
 test("owner live-smoke fee-number scan fails closed on empty copy and planted figures", () => {
@@ -322,7 +331,13 @@ test("approved fee is on the hub and benchmark, and untouched owner routes still
   const { assertNoPublishedOwnerAdminFee } = require("../recovery/validate-owner-live-surface");
   const approvedRoutes = [
     "property-management",
-    "research/owner-fee-revenue-leak-benchmark-2026"
+    "research/owner-fee-revenue-leak-benchmark-2026",
+    "property-management/vacation-rental-management-fees-florida",
+    "property-management/vacation-rental-management-sarasota",
+    "property-management/vacation-rental-management-siesta-key",
+    "property-management/self-manage-vs-property-management-florida",
+    "property-management/switch-vacation-rental-management-company",
+    "property-management/maximize-vacation-rental-income-florida"
   ];
   for (const route of approvedRoutes) {
     const html = fs.readFileSync(path.join(projectRoot, "_site", route, "index.html"), "utf8");
@@ -331,13 +346,20 @@ test("approved fee is on the hub and benchmark, and untouched owner routes still
     assertNoPublishedOwnerAdminFee(html, "/" + route + "/");
   }
   for (const route of [
-    "property-management/vacation-rental-management-fees-florida",
     "property-management/vacation-rental-management-anna-maria-island",
     "property-management/airbnb-management-services-sarasota"
   ]) {
     const html = fs.readFileSync(path.join(projectRoot, "_site", route, "index.html"), "utf8");
-    assert.match(html, /share of your home(?:'|&#39;)s net rent/i, route);
-    assert.doesNotMatch(html, /\$85 a month/, route);
+    const faqAnswers = [...html.matchAll(/"acceptedAnswer": \{ "@type": "Answer", "text": "([^"]*)" \}/g)].map((match) => match[1]);
+    assert.ok(
+      faqAnswers.some((answer) => /share of your home(?:'|&#39;)s net rent/i.test(answer)),
+      route + " FAQ still uses the November 20 passage"
+    );
+    assert.equal(
+      faqAnswers.some((answer) => /20% management fee/.test(answer)),
+      false,
+      route + " FAQ must stay on the held no-number passage"
+    );
     assertNoPublishedOwnerAdminFee(html, "/" + route + "/");
   }
 });

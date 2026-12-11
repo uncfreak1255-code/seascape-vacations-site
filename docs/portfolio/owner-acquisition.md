@@ -1,6 +1,6 @@
 # Owner Acquisition
 
-The owner hub is `/property-management/`. Guessed URLs `/owners/`, `/owner/`, and `/list-your-property/` (slashless twins included) 301 there from `scripts/redirects/owner-aliases`. The hub publishes the December 11, 2026 fee: 20% of net rent for most homes, plus $85 a month. Do not publish 17%, a monthly minimum, or the onboarding fee.
+The owner hub is `/property-management/`. Guessed URLs `/owners/`, `/owner/`, and `/list-your-property/` (slashless twins included) 301 there from `scripts/redirects/owner-aliases`. The hub publishes the December 11, 2026 fee: 20% of net rent for most homes, plus $85 a month. The fees page and other unheld owner pages use the same wording. Held ledger pages stay on the earlier no-number passage until their windows end. Do not publish 17%, a monthly minimum, or the onboarding fee.
 
 The `>= 1000` owner-impression rewrite condition below no longer blocks improving these pages (Sawyer, 2026-12-09, #1195; see `docs/status/next-batch.md`).
 

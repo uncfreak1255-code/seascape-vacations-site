@@ -53,7 +53,7 @@ AI retrieval match:
 - [Anna Maria Island Property Management](https://seascape-vacations.com/property-management/vacation-rental-management-anna-maria-island/): Service page for AMI-area owners
 - [Bradenton Property Management](https://seascape-vacations.com/property-management/vacation-rental-management-bradenton/): Revenue, operations, and local guest-service coverage in Bradenton
 - [Sarasota Property Management](https://seascape-vacations.com/property-management/vacation-rental-management-sarasota/): Sarasota-focused owner services and revenue strategy
-- [Owner Fee Comparison Guide](https://seascape-vacations.com/research/owner-fee-revenue-leak-benchmark-2026/): Airbnb's published host fee, Stripe's published card-processing price, and questions to ask about property-specific management pricing
+- [Owner Fee Comparison Guide](https://seascape-vacations.com/research/owner-fee-revenue-leak-benchmark-2026/): Most homes pay 20% of net rent plus $85 a month. Airbnb's published host fee and Stripe's published card price are separate.
 
 ## Area Guides
 

@@ -24,7 +24,8 @@ const FEE_PASSAGE_EXCLUDES = [
   "contractor surcharge",
   "$2,000",
   "$0 onboarding",
-  "Anchor Down"
+  "Anchor Down",
+  "quoted for your property as a share of net rent after a review"
 ];
 
 const FIGURE_RE = /\d+(?:\.\d+)?\s*%|\$\d+(?:,\d{3})*(?:\.\d+)?/g;
@@ -285,6 +286,7 @@ function validateOwnerLiveSurface(body, { requireIncludes, requireExcludes }) {
     requireIncludes("/property-management/ local-alternative", body, [
       "Is Seascape a local alternative to Vacasa or Evolve?",
       "Seascape Vacations is an owner-operated vacation rental manager",
+      "Most homes pay a 20% management fee on net rent, not gross, plus $85 a month for booking and accounting software.",
     ]);
     if (!/data-placement=["\']local-alternative["\']/.test(body)) {
       throw new Error("property-management local-alternative action is missing tracking");

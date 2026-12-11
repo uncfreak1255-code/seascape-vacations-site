@@ -4478,7 +4478,7 @@
         "Pricing review that separates true demand from discount-driven occupancy",
         "Direct-booking savings analysis versus marketplace dependence",
         "Turnover and maintenance review that protects premium pricing",
-        "Property-specific fee structure instead of one flat management promise",
+        "20% of net rent for most homes, plus $85 a month, with lower rates for high-earning homes",
         "Clear 30/60/90-day priorities if real upside exists"
       ],
       "proofStats": [
@@ -4606,11 +4606,11 @@
       "destination": null,
       "title": "Florida Vacation Rental Management Fees: What Owners Keep",
       "h1": "Vacation Rental Management Fees in Florida: What Owners Actually Pay",
-      "description": "Seascape charges a share of your home's net rent, with a lower rate for homes that earn more. We quote each owner after looking at the home.",
-      "intro": "Seascape charges a share of your home's net rent, with a lower rate for homes that earn more. We quote your exact fee after looking at your home. Then look at booking-source costs and execution misses before you decide whether switching changes your payout.",
+      "description": "Most homes pay a 20% management fee on net rent, not gross, plus $85 a month for booking and accounting software. Lower rates are quoted in writing.",
+      "intro": "Seascape Vacations charges most homes a 20% management fee on net rent, not gross. A separate admin fee of $85 a month pays for booking and accounting software. Lower rates are available for high-earning homes. Then look at booking-source costs and execution misses before you decide whether switching changes your payout.",
       "proofAssetKey": "gulf-coast-owner-benchmark-2026",
       "benefits": [
-        "Fee comparison grounded in what the owner actually keeps, not a canned public figure",
+        "Fee comparison that starts from 20% of net rent for most homes, plus $85 a month",
         "Clear breakdown of management fees, booking-platform costs, card processing, and included services",
         "Property-specific pricing instead of a fake one-size-fits-all promise",
         "Explanation of why higher-performing homes can qualify for lower fees",
@@ -4621,7 +4621,7 @@
         {
           "value": "Tailored",
           "label": "Management pricing",
-          "detail": "We quote the property, revenue potential, and operating load instead of pretending every home deserves the same fee."
+          "detail": "Most homes pay 20% of net rent. Lower rates are available for high-earning homes, and the rate is quoted in writing after review."
         },
         {
           "value": "15.5%",
@@ -4731,7 +4731,7 @@
       "objections": [
         {
           "question": "How much does Seascape charge to manage a vacation rental?",
-          "answer": "Seascape charges a share of your home's net rent, with a lower rate for homes that earn more. We quote your exact fee after looking at your home. That covers listing on Airbnb, Vrbo, Google, our direct website and more; setting and adjusting nightly rates as demand moves; screening and messaging guests from Bradenton; coordinating cleaning and maintenance, with a note before you have to ask; and paying you monthly with a statement of what your home earned and spent, with tourism and sales taxes remitted for you."
+          "answer": "Seascape Vacations charges most homes a 20% management fee on net rent, not gross. A separate admin fee of $85 a month pays for booking and accounting software. It is billed every month, including months with no bookings. Lower rates are available for high-earning homes. Once a home's rate is set, Seascape does not raise it back up at review. Every home is quoted owner by owner in writing after review. You pay maintenance, repairs, and deep cleans at actual cost, with no markup. You can pay them from your card, or Seascape can pay them and the cost is reimbursed on your monthly owner statement. Our standard agreement includes 90 days of written notice from the owner, or 60 days of written notice from Seascape. Every agreement can be tailored to your home, and your signed agreement spells out your terms."
         },
         {
           "question": "Why is the cheapest fee not automatically the best deal?",
@@ -4739,7 +4739,7 @@
         },
         {
           "question": "Can higher-performing homes really qualify for lower fees?",
-          "answer": "Yes. Better-fit homes with stronger revenue potential and lower-friction operating profiles can qualify for a lower rate than homes that require more support and still produce less."
+          "answer": "Yes. Better-fit homes with stronger revenue potential and lower-friction operating profiles can qualify for a lower rate than homes that require more support and still produce less. Once a home's rate is set, Seascape does not raise it back up at review."
         },
         {
           "question": "How should I compare Seascape against Vacasa, Evolve, or a local manager?",
@@ -4754,11 +4754,11 @@
       "primaryCta": "Request Your Revenue Review",
       "ctaSubcopy": "We map your current fee structure, booking costs, and execution gaps so you can decide whether switching is worth it.",
       "ctaNote": "Useful if you want the real fee comparison, not another canned pitch.",
-      "geoIntro": "<p>Seascape charges a share of your home's net rent, with a lower rate for homes that earn more. We quote your exact fee after looking at your home. That covers listing on Airbnb, Vrbo, Google, our direct website and more; setting and adjusting nightly rates as demand moves; screening and messaging guests from Bradenton; coordinating cleaning and maintenance, with a note before you have to ask; and paying you monthly with a statement of what your home earned and spent, with tourism and sales taxes remitted for you.</p><p>Fee comparisons get distorted fast when owners ignore booking channels and operating quality. A cheaper-looking manager can still leave the owner behind if the home stays too dependent on marketplace commissions or the local execution keeps hurting reviews and pricing.</p><p>The useful fee conversation is what the owner keeps after the management fee, marketplace costs, and the hidden cost of weak execution, not a canned public figure.</p>",
+      "geoIntro": "<p>Seascape Vacations charges most homes a 20% management fee on net rent, not gross. A separate admin fee of $85 a month pays for booking and accounting software. It is billed every month, including months with no bookings. Lower rates are available for high-earning homes. Once a home's rate is set, Seascape does not raise it back up at review. Every home is quoted owner by owner in writing after review. You pay maintenance, repairs, and deep cleans at actual cost, with no markup. You can pay them from your card, or Seascape can pay them and the cost is reimbursed on your monthly owner statement. Our standard agreement includes 90 days of written notice from the owner, or 60 days of written notice from Seascape. Every agreement can be tailored to your home, and your signed agreement spells out your terms.</p><p>Fee comparisons get distorted fast when owners ignore booking channels and operating quality. A cheaper-looking manager can still leave the owner behind if the home stays too dependent on marketplace commissions or the local execution keeps hurting reviews and pricing.</p><p>The useful fee conversation is what you keep after the 20% management fee, the $85 a month admin fee, and marketplace costs.</p>",
       "faqs": [
         {
           "q": "How much does Seascape charge to manage a vacation rental?",
-          "a": "Seascape charges a share of your home's net rent, with a lower rate for homes that earn more. We quote your exact fee after looking at your home. That covers listing on Airbnb, Vrbo, Google, our direct website and more; setting and adjusting nightly rates as demand moves; screening and messaging guests from Bradenton; coordinating cleaning and maintenance, with a note before you have to ask; and paying you monthly with a statement of what your home earned and spent, with tourism and sales taxes remitted for you."
+          "a": "Seascape Vacations charges most homes a 20% management fee on net rent, not gross. A separate admin fee of $85 a month pays for booking and accounting software. It is billed every month, including months with no bookings. Lower rates are available for high-earning homes. Once a home's rate is set, Seascape does not raise it back up at review. Every home is quoted owner by owner in writing after review. You pay maintenance, repairs, and deep cleans at actual cost, with no markup. You can pay them from your card, or Seascape can pay them and the cost is reimbursed on your monthly owner statement. Our standard agreement includes 90 days of written notice from the owner, or 60 days of written notice from Seascape. Every agreement can be tailored to your home, and your signed agreement spells out your terms."
         },
         {
           "q": "Why is the cheapest fee not automatically the best deal?",
@@ -4766,7 +4766,7 @@
         },
         {
           "q": "Can a stronger home qualify for a lower management fee?",
-          "a": "Yes. Higher-performing homes with better fit, lower-friction operations, and stronger revenue potential can justify lower pricing than homes that create more work and still produce less."
+          "a": "Yes. Higher-performing homes with better fit, lower-friction operations, and stronger revenue potential can justify lower pricing than homes that create more work and still produce less. Once a home's rate is set, Seascape does not raise it back up at review."
         },
         {
           "q": "How should I compare Seascape with Vacasa, Evolve, or local managers?",
@@ -4876,7 +4876,7 @@
       "primaryCta": "Request Your Revenue Review",
       "ctaSubcopy": "We will tell you whether the current manager is losing enough value to justify a switch before you create more churn.",
       "ctaNote": "Useful if you are stuck between staying with an underperforming operator and risking a messy handoff.",
-      "geoIntro": "<p>Owners usually do not look for a new manager because of one isolated mistake. They start looking because the misses stack up: pricing feels reactive, owner reporting stays vague, vendors seem unmanaged, and the property works harder than the income suggests it should.</p><p>The takeover question is simpler when the fee basis, included services, and recurring operating problems are all visible: is the current operator earning the price, or is switching friction hiding an avoidable problem?</p><p>We do not quote one flat fee for every property. Pricing depends on the home's revenue potential, fit, and operating demands, which is exactly why the first step is a review instead of a generic pitch.</p>",
+      "geoIntro": "<p>Owners usually do not look for a new manager because of one isolated mistake. They start looking because the misses stack up: pricing feels reactive, owner reporting stays vague, vendors seem unmanaged, and the property works harder than the income suggests it should.</p><p>The takeover question is simpler when the fee basis, included services, and recurring operating problems are all visible: is the current operator earning the price, or is switching friction hiding an avoidable problem?</p><p>Most homes pay a 20% management fee on net rent, not gross, plus $85 a month for booking and accounting software. Lower rates are available for high-earning homes. Every home is quoted in writing after review, which is why the first step is a review instead of a generic pitch.</p>",
       "faqs": [
         {
           "q": "When should I seriously consider switching management companies?",
@@ -5025,7 +5025,7 @@
         {
           "value": "Tailored",
           "label": "Management pricing",
-          "detail": "We do not quote one flat fee for every property because the right structure depends on the home's fit and operating load."
+          "detail": "Most homes pay 20% of net rent, plus $85 a month. Lower rates are available for high-earning homes, and the rate is quoted in writing after review."
         }
       ],
       "marketReality": {
@@ -5079,7 +5079,7 @@
       "primaryCta": "Request Your Revenue Review",
       "ctaSubcopy": "We compare fee savings, marketplace booking costs, owner time, and the real cost of keeping the whole operation on your back.",
       "ctaNote": "Useful if you want to know whether self-manage is still making you money or just saving a fee line while costs rise elsewhere.",
-      "geoIntro": "<p>Self-management usually looks cheaper until you price the whole job. Owners save the management fee on paper, then give it back through underpriced nights, marketplace booking costs, slower response time, and the hours it takes to run the home well.</p><p>The right comparison is the signed management quote against the time, software, marketing, booking-platform, payment, and local operating work the owner carries alone.</p><p>We also do not use one flat management fee for every property. Some homes fit a leaner structure than others. The useful starting point is a review that shows whether self-management is still protecting owner economics or just hiding rising costs.</p>",
+      "geoIntro": "<p>Self-management usually looks cheaper until you price the whole job. Owners save the management fee on paper, then give it back through underpriced nights, marketplace booking costs, slower response time, and the hours it takes to run the home well.</p><p>The right comparison is the signed management quote against the time, software, marketing, booking-platform, payment, and local operating work the owner carries alone.</p><p>Most homes pay a 20% management fee on net rent, not gross, plus $85 a month for booking and accounting software. Lower rates are available for high-earning homes. The useful starting point is a review that shows whether self-management is still protecting what you keep or just hiding rising costs.</p>",
       "faqs": [
         {
           "q": "What are the real time commitments involved in self-managing a Florida vacation rental?",
@@ -5087,7 +5087,7 @@
         },
         {
           "q": "How much more income can I make by switching from self-management to professional management?",
-          "a": "There is no honest canned percentage because the upside depends on where the current setup is losing money. Some homes gain through better pricing, some through stronger booking channels, and some through fewer operational misses. The useful answer comes from the review, not a generic claim. We also do not use one flat management fee for every property, so the pricing structure has to be reviewed against the home's actual fit."
+          "a": "There is no honest canned percentage because the upside depends on where the current setup is losing money. Some homes gain through better pricing, some through stronger booking channels, and some through fewer operational misses. The useful answer comes from the review, not a generic claim. Most homes pay a 20% management fee on net rent, not gross, plus $85 a month for booking and accounting software. Lower rates are available for high-earning homes, and the rate is quoted in writing after review."
         },
         {
           "q": "When does self-management still make sense?",
@@ -5128,7 +5128,7 @@
         "Use neighborhood-aware pricing and stay strategy instead of flattening Sarasota into one rate model",
         "Protect premium listing quality and guest positioning so your nightly rates do not erode",
         "Run tighter local turnover, maintenance, and vendor control for higher-end inventory",
-        "Quote management structure to the home's fit and operating load instead of faking one universal fee",
+        "Most homes pay 20% of net rent, with lower rates for high-earning homes, instead of one universal fee",
         "Build booking channels around direct revenue instead of just keeping occupancy respectable",
         "Give owners clearer reporting tied to rate, booking channels, and income"
       ],
@@ -5149,7 +5149,7 @@
         {
           "value": "Tailored",
           "label": "Management pricing",
-          "detail": "Structured around property fit, revenue potential, and how much operational work the property requires."
+          "detail": "Most homes pay 20% of net rent, plus $85 a month. Lower rates are available for high-earning homes, and the rate is quoted in writing after review."
         },
         {
           "value": "In writing",
@@ -5237,7 +5237,7 @@
       "primaryCta": "Request Your Revenue Review",
       "ctaSubcopy": "Send the listing link or address plus what feels off. We pressure-test the current rate strategy, parcel fit, guest standards, and booking channels before you hand a premium asset to the wrong operator.",
       "ctaNote": "Send the address or listing URL plus the one thing that feels off if you want a straight read on whether the current setup is truly premium or just charging like it is.",
-      "geoIntro": "<p>Sarasota can support premium vacation-rental performance, but premium demand does not automatically create premium owner economics. Homes lose margin when the manager underprices shoulder periods, leans too hard on high-fee channels, or lets generic operations weaken review quality.</p><p>The goal is protecting rate, guest standards, and what the owner actually keeps. Published platform fees and card pricing can inform the review, but the property-specific agreement controls the management quote.</p><p>We do not use one flat management fee for every Sarasota property. The structure depends on revenue potential, location, home quality, and how much operational work the property requires, which is why the first step is a review instead of a canned proposal. If Vrbo is carrying too much of the booking load, our <a href=\"/property-management/vrbo-management-services-florida/\">Florida VRBO management guide</a> shows how channel costs can make a busy calendar less profitable than it looks.</p>",
+      "geoIntro": "<p>Sarasota can support premium vacation-rental performance, but premium demand does not automatically create premium owner economics. Homes lose margin when the manager underprices shoulder periods, leans too hard on high-fee channels, or lets generic operations weaken review quality.</p><p>The goal is protecting rate, guest standards, and what the owner actually keeps. Published platform fees and card pricing can inform the review, but the property-specific agreement controls the management quote.</p><p>Most homes pay a 20% management fee on net rent, not gross, plus $85 a month for booking and accounting software. This is not one flat management fee for every Sarasota property. Lower rates are available for high-earning homes, and every home is quoted in writing after review. If Vrbo is carrying too much of the booking load, our <a href=\"/property-management/vrbo-management-services-florida/\">Florida VRBO management guide</a> shows how channel costs can make a busy calendar less profitable than it looks.</p>",
       "faqs": [
         {
           "q": "What usually goes wrong when a Sarasota home is managed like generic inventory?",
@@ -5245,7 +5245,7 @@
         },
         {
           "q": "How do you decide whether a Sarasota property should carry a lower management fee?",
-          "a": "We review revenue potential, location, home quality, and how much operational work the property requires. A better-fit, higher-performing home with stronger economics can justify a lower fee than a property that needs more hands-on operational work to produce the same result."
+          "a": "Most homes pay 20% of net rent. A high-earning home can qualify for a lower rate. Once that rate is set, Seascape does not raise it back up at review. We look at revenue potential, location, home quality, and how much work the property takes, then quote the rate in writing."
         },
         {
           "q": "Does Sarasota really support premium nightly rates year-round?",
@@ -5292,7 +5292,7 @@
         {
           "value": "Tailored",
           "label": "Management pricing",
-          "detail": "Structured around property fit, revenue potential, location, and operating demands instead of one flat fee."
+          "detail": "Most homes pay 20% of net rent, plus $85 a month. Lower rates are available for high-earning homes, and the rate is quoted in writing after review."
         },
         {
           "value": "In writing",

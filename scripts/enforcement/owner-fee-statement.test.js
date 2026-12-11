@@ -81,6 +81,22 @@ test("owner fee copy still rejects 17 percent, a monthly minimum, and an empty s
   assert.equal(BANNED_PUBLISHED_FEE.test(""), false);
 });
 
+test("unheld fees page repeats the approved fee and drops the November 20 passage", () => {
+  const feePage = require(path.join(root, "src", "_data", "seoPages.json")).owner.find(
+    (entry) => entry.slug === "vacation-rental-management-fees-florida"
+  );
+  const charge = "How much does Seascape charge to manage a vacation rental?";
+  const answer = feePage.faqs.find((faq) => faq.q === charge).a;
+  assert.equal(feePage.objections.find((item) => item.question === charge).answer, answer);
+  assert.match(answer, /Seascape Vacations charges most homes a 20% management fee on net rent, not gross\./);
+  assert.match(answer, /A separate admin fee of \$85 a month pays for booking and accounting software\./);
+  assert.match(answer, /Once a home's rate is set, Seascape does not raise it back up at review\./);
+  assert.match(answer, /90 days of written notice from the owner, or 60 days of written notice from Seascape/);
+  assert.doesNotMatch(answer, /share of your home's net rent|canned public figure|\b17%|onboarding|surcharge|Hostaway|QuickBooks/i);
+  assert.equal(/[—–;]/.test(answer), false);
+  assert.notEqual(answer.trim(), "");
+});
+
 test("Seascape rows in the fee guide match the published hub fee", () => {
   const rows = [...guide.heroStackRows, ...guide.publishedFeeRows].filter((row) => row.title === "Seascape management");
   assert.equal(rows.length, 2);
