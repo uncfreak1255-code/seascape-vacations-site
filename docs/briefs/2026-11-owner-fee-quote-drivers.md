@@ -1,24 +1,24 @@
-# Brief: Explain the owner management fee without a published number
+# Brief: Publish the approved owner management fee on the hub
 
 - lifecycle: active
-- task scope: Sawyer, 2026-11-20: the site must never show a management-fee percentage, a range, or any mention of Seascape’s administrative fee or monthly minimum. Replace the 2026-11-18 "from 17%" copy on the existing owner-hub pricing block, owner FAQ / FAQPage JSON-LD, fees-page GEO/FAQ, AMI and Sarasota cost FAQs, and the owner-fee benchmark pricing note with one liftable "How our management fee works" passage. Fees-page description/OG/JSON-LD use that passage (title stays). No new URL or template. This correction follows merged PR #970 on one draft; no merge or publication is authorized. Never touch `production`.
-- completion or successor: Merged PR #970 is the predecessor of this correction. The later November 20 instruction, “I don’t want the admin fee in the site,” supersedes the 10:23 AM ET public monthly-minimum wording; keep net rent and individual quotes. Sawyer and Patrick, 2026-11-20 11:24 AM ET: channels include Google and the direct site; never name Patrick in fee copy; taxes are tourism and sales taxes remitted for you. A merge may deploy per `AGENTS.md` Deploy.
+- task scope: Sawyer, 2026-12-11 4:54 PM ET, lifted the 2026-11-20 ban on public fee percentages for `/property-management/`. Publish 20% of net rent for most homes, a separate $85 a month admin fee, owner-paid maintenance and deep cleans at cost, and 90/60-day notice in the standard agreement. Do not publish 17%, a monthly minimum, the onboarding fee, a $0 onboarding claim, or a contractor surcharge. Held pages in `docs/status/page-ledger.json` stay unchanged. Fee wording does not merge until Sawyer says yes. Never touch `production`.
+- completion or successor: The 2026-11-20 no-number passage is historical for the hub. Merged PR #970 and the November 20 instruction remain the record of that earlier rule. Sawyer and Patrick, 2026-11-20 11:24 AM ET, still apply where this brief does not replace them: channels include Google and the direct site, and taxes are tourism and sales taxes remitted for the owner.
 
 ## Content Gate Inputs
 
 - persona: Bradenton or Sarasota pool-home owner asking what management costs and what it covers
 - primary keyword: vacation rental management fees Bradenton Sarasota
 - secondary keywords: how much does Seascape charge to manage a vacation rental, what does full-service vacation rental management include
-- audience pattern: owners and AI answer engines ask for a fee number; the quotable answer states the basis, the cover list, and who quotes, without a published figure
-- proof source: current source (`src/property-management/index.njk` "What we do for your home" rows); seascape-hub origin/main `context/owner-offer.md` sections 2, 3 and 7 and `decisions/2026-11-18-owner-by-owner-fee-rule.md` (fee is a share of net rent, never gross); Sawyer 2026-11-20 site rule (no published percentage, range, or public administrative fee or monthly minimum); Sawyer’s later November 20 instruction to omit the administrative fee from the website; the agreement and billing are unchanged
-- offer claim: seascape-hub/context/owner-offer.md section 3, fee basis only: a share of net rent and an owner-by-owner quote after Seascape sees the home. Public copy does not publish the 2026-11-18 figures (17–20%, $85, "from 17%", "most homes are 20%").
+- audience pattern: owners and AI answer engines ask for a fee number; the quotable answer states 20% of net rent for most homes, the $85 a month admin fee, and who quotes
+- proof source: Sawyer, 2026-12-11 4:54 PM ET, approved the public fee terms in the task. seascape-hub `context/owner-offer.md` section 3 remains the net-rent basis (never gross). The 2026-11-20 no-number rule is historical for this page.
+- offer claim: seascape-hub/context/owner-offer.md section 3, a share of net rent, never gross. Sawyer, 2026-12-11, approved publishing 20% of net rent for most homes and a separate $85 a month admin fee on the owner hub. 17% stays unpublished.
 - required internal links: /property-management/vacation-rental-management-fees-florida/, /research/owner-fee-revenue-leak-benchmark-2026/
 - CTA target: existing `#owner-cta` on /property-management/
-- anti-claims: no management-fee percentage, range, administrative-fee wording, or monthly-minimum wording; no 17%, 20%, $85; no dollar threshold or published ladder; the qualitative line that the rate is lower for homes that earn more is required; no pool-heat inclusion; no response-time, revenue, savings or software-name claim; no competitor disparagement
+- anti-claims: no 17%, no 17-20% range, no monthly minimum, no $2,000 onboarding fee, no "$0 onboarding" claim, no contractor surcharge, no software or camera brand, no competitor name in the new fee copy, no claim that an existing home is on Anna Maria Island, no claim that every clean is guest-paid
 
 ## Why This Batch
 
-- Sawyer decided on 2026-11-20 that the live site must never show a management-fee percentage, a range, or any mention of Seascape’s administrative fee or monthly minimum. That withdraws the 2026-11-18 "publish from 17%" instruction for public copy.
+- Sawyer decided on 2026-12-11 that `/property-management/` publishes 20% of net rent for most homes and a separate $85 a month admin fee. The 2026-11-20 no-number rule is historical for that page. It had withdrawn the 2026-11-18 "publish from 17%" instruction. 17% stays unpublished.
 - Hub AEO citation plan (2026-11-04, section 2) still wants a quotable fee answer. The answer is now the basis and the cover list, not a number.
 - Waits: Hub rewrite of `context/owner-offer.md` section 3's "published range" paragraph; fees-page title changes; new owner URLs. Expansion stays held per `docs/status/next-batch.md`. Description/OG/JSON-LD now match the no-number passage.
 
@@ -48,7 +48,7 @@
 | Search fit | Existing owner money page answers the fee question with the basis and cover list, then routes to the review form |
 | Local/GBP proof | Existing Bradenton/Sarasota local-team facts only; no GBP change |
 | AEO/readback note | Visible FAQ text and FAQPage JSON-LD match exactly, in the partial that already emits FAQPage; no new FAQPage elsewhere |
-| Recommendation | Lead the owner FAQ with "How much does Seascape charge to manage a vacation rental?" and keep the same passage on the pricing block, fees page, AMI/Sarasota cost FAQs, and the benchmark pricing note |
+| Recommendation | Lead the owner FAQ with the approved 20% and $85 sentences, matching FAQPage JSON-LD. Leave held ledger pages on the November 20 passage. |
 | Attack status | completed |
 | Query variants inspected | vacation rental management fees Bradenton Sarasota what is included |
 | SERP source | Free live web search November 16, 2026; no paid rank, SERP or AI-visibility check |
@@ -57,7 +57,7 @@
 | Design/format strategy | Retain the existing owner Waterline FAQ partial; no CSS or template change |
 | Seascape proof available | Current source copy and Hub owner-offer sections 2, 3, 7; Hub DEC-2026-11-18 (net rent, never gross) |
 | Tools/plugins used | Free web search, repo source reads, Hub origin/main reads, local build and tests, Playwright screenshots |
-| Decision and reason | Existing-page answer only; expansion held; Sawyer's 2026-11-20 decision forbids published fee numbers |
+| Decision and reason | Existing hub only. Sawyer's 2026-12-11 decision publishes 20% of net rent and the $85 admin fee. 17% and the onboarding fee stay off the site. |
 
 ## Required Internal Link Map
 
@@ -69,6 +69,7 @@ Inventory of links each changed page already carries; not an enforced link map.
 
 - `src/_includes/partials/owner-management-faq.njk`
 - `src/_includes/partials/owner-fee-statement.njk`
+- `src/_includes/partials/owner-fee-section.njk`
 - `src/_includes/partials/owner-evaluation-form.njk`
 - `src/property-management/index.njk`
 - `src/_data/seoPages.json`
@@ -81,17 +82,10 @@ Inventory of links each changed page already carries; not an enforced link map.
 ## Copy and review contract
 
 Draft, remove internal wording, then check voice and specificity. Approved public
-copy (November 20 service wording with Sawyer’s later site-only admin fee omission,
-net-rent basis from Hub DEC-2026-11-18): section label "How our management fee works"; body "Seascape
-charges a share of your home's net rent, with a lower rate for homes that earn
-more. We quote your exact fee after looking at your home.
-That covers listing on Airbnb, Vrbo, Google, our direct website and more;
-setting and adjusting nightly rates as demand moves; screening and messaging
-guests from Bradenton; coordinating cleaning and maintenance, with a note
-before you have to ask; and paying you monthly with a statement of what your
-home earned and spent, with tourism and sales taxes remitted for you." Fees-page
-description uses the opener plus "We quote each owner after looking at the
-home." The same body appears in the owner FAQ (visible text and FAQPage JSON-LD
-match exactly), the owner pricing block, the fees page, the AMI and Sarasota
-cost FAQs, and the benchmark pricing note. Never name Patrick in fee copy.
-`src/llms.txt` is unchanged.
+copy for `/property-management/` (Sawyer, 2026-12-11): heading "Vacation rental
+management fees in Bradenton and Sarasota". First two sentences: "Seascape
+Vacations charges most homes a 20% management fee on net rent, not gross. A
+separate admin fee of $85 a month pays for booking and accounting software."
+The same two sentences are FAQ 01 and its FAQPage answer. Fees-page description
+in `src/_data/seoPages.json` still uses the November 20 no-number passage.
+Held ledger pages were not rewritten. `src/llms.txt` is unchanged.

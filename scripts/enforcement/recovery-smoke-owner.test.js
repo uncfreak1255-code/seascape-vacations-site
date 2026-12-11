@@ -224,39 +224,44 @@ test("owner live-smoke fee-number scan fails closed on empty copy and planted fi
   );
 });
 
-test("owner smoke requires the no-number fee passage and rejects a published percentage", () => {
+test("owner smoke requires the approved fee passage and rejects other published amounts", () => {
   const smoke = loadSmokeModule();
   const target = smoke.targets.find(entry => entry.path === "/property-management/");
   const body = ownerHubBody();
   assert.doesNotThrow(() => smoke.validateTargetResponse(target, { statusCode: 200, body }));
-  const missingLabel = body.replace("How our management fee works", "Pricing");
+  const missingLabel = body.split("Vacation rental management fees in Bradenton and Sarasota").join("Pricing");
   assert.throws(
     () => smoke.validateTargetResponse(target, { statusCode: 200, body: missingLabel }),
     /management fee/
   );
   const numbered = body.replace(
-    "We quote your exact fee after looking at your home.",
-    "Vacation rental management from 17%. We quote your exact fee after looking at your home."
+    "not gross.",
+    "not gross. Vacation rental management from 17%."
   );
   assert.throws(
     () => smoke.validateTargetResponse(target, { statusCode: 200, body: numbered }),
     /stale live marker/
   );
   const percent = body.replace(
-    "We quote your exact fee after looking at your home.",
-    "The management fee is 12% of net rent. We quote your exact fee after looking at your home."
+    "not gross.",
+    "not gross. The management fee is 12% of net rent."
   );
   assert.throws(
     () => smoke.validateTargetResponse(target, { statusCode: 200, body: percent }),
     /fee percentage or dollar amount/
   );
   const dollars = body.replace(
-    "We quote your exact fee after looking at your home.",
-    "There is a $99 monthly minimum. We quote your exact fee after looking at your home."
+    "not gross.",
+    "not gross. There is a $99 monthly minimum."
   );
   assert.throws(
     () => smoke.validateTargetResponse(target, { statusCode: 200, body: dollars }),
     /fee percentage or dollar amount/
+  );
+  const onboarding = body.replace("not gross.", "not gross. The onboarding fee is $2,000.");
+  assert.throws(
+    () => smoke.validateTargetResponse(target, { statusCode: 200, body: onboarding }),
+    /stale live marker|fee percentage or dollar amount/
   );
   const schemaOnly = `${body}<script type="application/ld+json">{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much does Seascape charge to manage a vacation rental?","acceptedAnswer":{"@type":"Answer","text":"The management fee is 12% of net rent."}}]}</script>`;
   assert.throws(
@@ -266,15 +271,15 @@ test("owner smoke requires the no-number fee passage and rejects a published per
   const airbnbHostFee = `${body}<p>Airbnb's own host fee is separate: Airbnb says most listings on its single-fee structure pay 15.5%.</p>`;
   assert.doesNotThrow(() => smoke.validateTargetResponse(target, { statusCode: 200, body: airbnbHostFee }));
   const namedQuote = body.replace(
-    "We quote your exact fee after looking at your home.",
-    "We quote your exact fee after looking at your home. Patrick quotes your exact fee after looking at your home."
+    "not gross.",
+    "not gross. Patrick quotes your exact fee after looking at your home."
   );
   assert.throws(
     () => smoke.validateTargetResponse(target, { statusCode: 200, body: namedQuote }),
     /stale live marker/
   );
   const oldChannels = body.replace(
-    "listing on Airbnb, Vrbo, Google, our direct website and more",
+    "Listing on Airbnb, Vrbo, Google, our direct website and more",
     "listing on Airbnb, Vrbo and our own booking site"
   );
   assert.throws(
@@ -291,33 +296,48 @@ test("owner smoke requires the no-number fee passage and rejects a published per
   );
 });
 
-test("owner fee publication check rejects admin wording in each public surface", () => {
+test("owner fee publication check rejects a monthly minimum and an admin fee without $85", () => {
   const { assertNoPublishedOwnerAdminFee } = require("../recovery/validate-owner-live-surface");
+  assert.throws(() => assertNoPublishedOwnerAdminFee(""), /empty copy/);
+  assert.throws(() => assertNoPublishedOwnerAdminFee("   "), /empty copy/);
   const bad = [
     ["<p>Seascape charges a share of net rent and a monthly minimum.</p>", /visible/],
     ["<p>Airbnb charges a monthly minimum, and our administrative fee is separate.</p>", /visible/],
     ["<script type='application/ld+json'>"+JSON.stringify({"description":"Airbnb charges a monthly minimum, and our administrative fee is separate."})+"</script>", /JSON-LD/],
     ["<script type='application/ld+json'>{\"description\":\"Our administrative fee is separate.\"}</script>", /JSON-LD/],
-    ["<meta property='og:description' content='Seascape charges a monthly admin fee.'>", /meta/]
+    ["<meta property='og:description' content='Seascape charges a monthly admin fee.'>", /meta/],
+    ["<p>Seascape charges an admin fee on top of net rent.</p>", /approved \$85/]
   ];
   for (const [html, error] of bad) assert.throws(() => assertNoPublishedOwnerAdminFee(html), error);
   assert.doesNotThrow(() => assertNoPublishedOwnerAdminFee(
     "<p>Airbnb charges a monthly minimum. You get a monthly statement and nightly minimum stays may apply.</p>"
   ));
+  assert.doesNotThrow(() => assertNoPublishedOwnerAdminFee(
+    "<p>Seascape Vacations charges most homes a 20% management fee on net rent, not gross. A separate admin fee of $85 a month pays for booking and accounting software.</p>"
+  ));
 });
 
-test("all affected rendered owner routes omit Seascape administrative fee wording", () => {
+test("approved fee is on the hub and benchmark, and untouched owner routes still omit it", () => {
   const fs = require("fs");
   const { assertNoPublishedOwnerAdminFee } = require("../recovery/validate-owner-live-surface");
-  for (const route of [
+  const approvedRoutes = [
     "property-management",
+    "research/owner-fee-revenue-leak-benchmark-2026"
+  ];
+  for (const route of approvedRoutes) {
+    const html = fs.readFileSync(path.join(projectRoot, "_site", route, "index.html"), "utf8");
+    assert.match(html, /\$85 a month/, route);
+    assert.match(html, /20%/, route);
+    assertNoPublishedOwnerAdminFee(html, "/" + route + "/");
+  }
+  for (const route of [
     "property-management/vacation-rental-management-fees-florida",
     "property-management/vacation-rental-management-anna-maria-island",
-    "property-management/airbnb-management-services-sarasota",
-    "research/owner-fee-revenue-leak-benchmark-2026"
+    "property-management/airbnb-management-services-sarasota"
   ]) {
     const html = fs.readFileSync(path.join(projectRoot, "_site", route, "index.html"), "utf8");
     assert.match(html, /share of your home(?:'|&#39;)s net rent/i, route);
+    assert.doesNotMatch(html, /\$85 a month/, route);
     assertNoPublishedOwnerAdminFee(html, "/" + route + "/");
   }
 });
