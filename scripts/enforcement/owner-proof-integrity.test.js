@@ -137,7 +137,7 @@ test("benchmark asset and rendered HTML do not hide retired or private proof", (
   assert.doesNotMatch(benchmark.visibleBodyText, /Patrick(?:'s)? portfolio|seascape-hub|\/Users\//i);
   assert.match(
     benchmark.visibleBodyText,
-    /We quote your exact fee after looking at your home/
+    /Seascape Vacations charges most homes a 20% management fee on net rent, not gross/
   );
   assert.doesNotMatch(benchmark.visibleBodyText, /Patrick quotes/);
 });

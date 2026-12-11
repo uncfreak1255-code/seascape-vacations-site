@@ -17,8 +17,8 @@
     },
     {
       "title": "Seascape management",
-      "detail": "Set per property by the signed management agreement",
-      "value": "Property-specific"
+      "detail": "20% of net rent for most homes, plus a separate monthly admin fee",
+      "value": "20% of net rent (most homes) + $85/mo admin fee"
     }
   ],
   "comparisonCards": [
@@ -83,8 +83,8 @@
     },
     {
       "title": "Seascape management",
-      "rate": "Property-specific quote",
-      "coverage": "The services and fee basis written into your management agreement."
+      "rate": "20% of net rent (most homes) + $85/mo admin fee",
+      "coverage": "Listing, nightly pricing, local guest care, cleaning and maintenance coordination, and a monthly owner statement. The signed agreement states your rate."
     }
   ],
   "scenarioRows": [

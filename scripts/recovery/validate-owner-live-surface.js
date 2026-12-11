@@ -1,23 +1,30 @@
 const { catalogHomeCountWord } = require("../enforcement/home-count-word");
 
 const FEE_PASSAGE_INCLUDES = [
-  "How our management fee works",
-  "Seascape charges a share of your home's net rent, with a lower rate for homes that earn more.",
-  "We quote your exact fee after looking at your home.",
-  "listing on Airbnb, Vrbo, Google, our direct website and more",
-  "tourism and sales taxes remitted for you"
+  "Vacation rental management fees in Bradenton and Sarasota",
+  "Seascape Vacations charges most homes a 20% management fee on net rent, not gross.",
+  "A separate admin fee of $85 a month pays for booking and accounting software.",
+  "Listing on Airbnb, Vrbo, Google, our direct website and more",
+  "tourism and sales taxes remitted for you",
+  "Fee details as of December 11, 2026",
+  "Sawyer and Patrick",
+  "(941) 704-8545"
 ];
 
 const FEE_PASSAGE_EXCLUDES = [
   "Vacation rental management from 17%",
   "17–20% of net rent",
   "17-20% of net rent",
-  "$85 a month",
   "most homes are 20%",
   "headline fee",
   "Patrick quotes",
+  "Patrick sets the pricing",
   "listing on Airbnb, Vrbo and our own booking site",
-  "with county taxes remitted"
+  "with county taxes remitted",
+  "contractor surcharge",
+  "$2,000",
+  "$0 onboarding",
+  "Anchor Down"
 ];
 
 const FIGURE_RE = /\d+(?:\.\d+)?\s*%|\$\d+(?:,\d{3})*(?:\.\d+)?/g;
@@ -61,6 +68,7 @@ function findSeascapeFeeFigures(text) {
   while ((match = copy.exec(String(text)))) {
     const owner = classifyFigure(text, match.index);
     if (owner === "third-party") continue;
+    if (isApprovedPublicFeeFigure(text, match.index, match[0])) continue;
     matches.push(match[0]);
   }
   return matches;
@@ -156,26 +164,67 @@ function seascapeFeeVisibleCopy(body) {
   return `${fromRegions} ${extraSentences.join(" ")}`.replace(/\s+/g, " ").trim();
 }
 
-const OWNER_ADMIN_FEE_RE = /\b(?:admin(?:istrative|istration)? fees?|monthly (?:management )?minimum(?: charge| fee)?)\b/i;
+const MONTHLY_MINIMUM_RE = /\bmonthly (?:management )?minimum(?: charge| fee)?\b/i;
+const ADMINISTRATIVE_FEE_RE = /\badministrative fees?\b/i;
+const ADMIN_FEE_RE = /\badmin fees?\b/i;
+
+function sentenceAt(text, index) {
+  const source = String(text);
+  const breaks = [".", "!", "?"].map((mark) => source.lastIndexOf(mark, index));
+  const breakAt = Math.max(-1, ...breaks);
+  const start = breakAt >= 0 ? breakAt + 1 : 0;
+  let end = source.length;
+  for (const mark of [".", "!", "?"]) {
+    const at = source.indexOf(mark, index);
+    if (at >= 0 && at < end) end = at + 1;
+  }
+  return source.slice(start, end);
+}
+
+function isApprovedPublicFeeFigure(text, index, figure) {
+  const sentence = sentenceAt(text, index);
+  if (figure === "20%") {
+    return /20%\s+management fee on net rent|20% of net rent/i.test(sentence) && !/\b17%/.test(sentence);
+  }
+  if (figure === "$85") {
+    return /\$85 a month/i.test(sentence);
+  }
+  return false;
+}
+
+function ownedFeeMatch(sentence, pattern) {
+  for (const match of sentence.matchAll(new RegExp(pattern.source, "gi"))) {
+    const before = sentence.slice(0, match.index);
+    const thirdPartyAt = lastIndex(before, THIRD_PARTY_OWNER_RE);
+    const ownFeeAt = lastIndex(before, /\b(?:seascape|we|our|net rent)\b/i);
+    if (thirdPartyAt > ownFeeAt) continue;
+    return true;
+  }
+  return false;
+}
 
 function assertNoPublishedOwnerAdminFee(body, path = "/property-management/") {
   const visible = visibleText(String(body).replace(/<\/(?:p|div|li|dd|details|section|article|h[1-6])>/gi, ". "));
+  const schemaTexts = jsonLdTexts(body);
+  const meta = metaTexts(body);
+  if (!visible.replace(/\s+/g, " ").trim() && schemaTexts.length === 0 && meta.length === 0) {
+    throw new Error(path + " admin-fee scan received empty copy");
+  }
   const surfaces = [
     ["visible copy", [visible]],
-    ["JSON-LD", jsonLdTexts(body)],
-    ["meta description", metaTexts(body)]
+    ["JSON-LD", schemaTexts],
+    ["meta description", meta]
   ];
   for (const [label, texts] of surfaces) {
-    for (const text of texts) {
-      for (const sentence of text.replace(/\s+/g, " ").trim().split(/(?<=[.!?])\s+/)) {
-        for (const match of sentence.matchAll(new RegExp(OWNER_ADMIN_FEE_RE.source, "gi"))) {
-          const before = sentence.slice(0, match.index);
-          const thirdPartyAt = lastIndex(before, THIRD_PARTY_OWNER_RE);
-          const ownFeeAt = lastIndex(before, /\b(?:seascape|we|our|net rent)\b/i);
-          if (thirdPartyAt > ownFeeAt) continue;
-          throw new Error(path + " still publishes an administrative fee or monthly minimum in " + label);
-        }
+    const flat = texts.join(" ").replace(/\s+/g, " ").trim();
+    if (!flat) continue;
+    for (const sentence of flat.split(/(?<=[.!?])\s+/)) {
+      if (ownedFeeMatch(sentence, MONTHLY_MINIMUM_RE) || ownedFeeMatch(sentence, ADMINISTRATIVE_FEE_RE)) {
+        throw new Error(path + " still publishes an administrative fee or monthly minimum in " + label);
       }
+    }
+    if (ADMIN_FEE_RE.test(flat) && !/\$85 a month/i.test(flat)) {
+      throw new Error(path + " publishes an admin fee without the approved $85 a month amount in " + label);
     }
   }
 }

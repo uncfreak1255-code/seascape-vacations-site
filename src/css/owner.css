@@ -78,9 +78,19 @@ html.sv-js .g-owner-form .owner-heard-about-prompt:not(.is-open){display:none}
 .g-owner-three{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;border-top:1px solid var(--g-ink);padding-top:28px}
 .g-owner-three h3{font-size:28px;margin:0 0 10px}
 .g-owner-three p{margin:0}
-.g-owner-pricing{max-width:64ch;margin-top:56px;padding-top:28px;border-top:1px solid var(--g-rule)}
-.g-owner-pricing .g-label{margin-bottom:12px}
-.g-owner-pricing p{margin:0 0 16px;font-size:17px;line-height:1.6}
+.g-owner-fee h2{max-width:16em;margin:0 0 18px}
+.g-owner-fee h3{margin:28px 0 10px}
+.g-owner-fee p{max-width:68ch}
+.g-owner-fee ul{list-style:none;margin:0 0 16px;padding:0;max-width:68ch}
+.g-owner-fee li{padding:10px 0;border-bottom:1px solid var(--g-rule);font-size:16px;line-height:1.5}
+.g-owner-fee-scroll{max-width:920px;margin:8px 0 4px}
+.g-owner-fee-table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.45}
+.g-owner-fee-table th,.g-owner-fee-table td{text-align:left;vertical-align:top;padding:14px 18px 14px 0;border-bottom:1px solid var(--g-rule)}
+.g-owner-fee-table th{font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--g-muted)}
+.g-owner-fee-table caption{caption-side:bottom;text-align:left;padding:12px 0 0;font-size:14px;line-height:1.4;color:var(--g-muted)}
+.g-owner-fee-key{display:none}
+.g-owner-fee .g-owner-actions{margin:8px 0 20px}
+.g-owner-fee .g-owner-links{max-width:none}
 .g-owner-links{display:flex;flex-wrap:wrap;gap:8px 32px;margin:16px 0 0!important;font-size:14px}
 /* Editorial home cards: tall photo, city label, then name; the middle column sits lower (Sawyer, 2026-11-07, option C). */
 .g-owner-homes{display:grid;grid-template-columns:repeat(3,1fr);gap:40px 32px;align-items:start}
@@ -160,8 +170,11 @@ html.sv-js .g-owner-form .owner-heard-about-prompt:not(.is-open){display:none}
 .g-owner-rows h3{font-size:24px}
 .g-owner-three,.g-owner-homes,.g-owner-guides,.g-owner-two,.g-owner-index{grid-template-columns:1fr;gap:32px}
 .g-owner-three h3{font-size:26px}
-.g-owner-pricing{margin-top:40px}
-.g-owner-pricing p{font-size:16px}
+.g-owner-fee-table thead{display:none}
+.g-owner-fee-table,.g-owner-fee-table tbody,.g-owner-fee-table tr,.g-owner-fee-table td{display:block;width:100%}
+.g-owner-fee-table caption{display:block;width:100%}
+.g-owner-fee-table td{padding:14px 0}
+.g-owner-fee-key{display:block;margin-bottom:4px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--g-muted)}
 .g-owner-home:nth-child(n){margin-top:0}
 .g-owner-home img,.g-owner-home .g-photo-unavailable{height:300px}
 .g-owner-home h3{font-size:26px}
