@@ -222,6 +222,21 @@
     "direction": "up",
     "band": "small"
    }
+  },
+  {
+   "route": "/guides/anna-maria-island-vs-longboat-key/",
+   "metric": "guide_property_check_dates_click",
+   "direction": "up",
+   "band": "small",
+   "control": "/guides/is-anna-maria-island-worth-visiting/",
+   "baselineRef": "pending measurements.jsonl baseline row before merge; live GSC 2026-11-12..2026-12-09: 16 clicks / 909 impressions / pos 6.4",
+   "earlyReadSeen": false,
+   "why": "Where to stay box should add check-dates clicks on a page with 16 GSC clicks in 28 days. Expect a small rise, about 3 to 9 check-dates clicks, from zero. Analytics must log the measurements.jsonl baseline row before merge.",
+   "secondary": {
+    "metric": "guide_stay_click",
+    "direction": "up",
+    "band": "small"
+   }
   }
  ]
 }
