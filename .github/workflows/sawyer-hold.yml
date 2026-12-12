@@ -2,11 +2,13 @@ name: Sawyer hold
 
 # Fails while the PR carries a hold label (needs-sawyer, hold, do-not-merge and the rest of the pattern
 # below) and passes once the label is removed. Label events re-run it, so removing the label clears it.
-# It reads labels through the API and checks out nothing, so a PR's own edits cannot change this run's
-# result except by editing this file, which is a workflow change with its own review.
+#
+# `pull_request_target` makes GitHub run THIS file from the base branch, so a held PR cannot edit the
+# check to pass. That is safe only because nothing from the PR is checked out or run: the PR is read
+# through the API. Do not add a checkout here.
 
 on:
-  pull_request:
+  pull_request_target:
     types: [opened, synchronize, reopened, ready_for_review, labeled, unlabeled]
 
 permissions:
