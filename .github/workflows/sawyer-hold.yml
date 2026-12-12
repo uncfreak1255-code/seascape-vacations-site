@@ -1,0 +1,49 @@
+name: Sawyer hold
+
+# Fails while the PR carries a hold label (needs-sawyer, hold, do-not-merge and the rest of the pattern
+# below) and passes once the label is removed. Label events re-run it, so removing the label clears it.
+# It reads labels through the API and checks out nothing, so a PR's own edits cannot change this run's
+# result except by editing this file, which is a workflow change with its own review.
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review, labeled, unlabeled]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: sawyer-hold-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  sawyer-hold:
+    # GitHub-hosted; free on this public repo.
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Block the merge while a hold label is on
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          # Copied from HOLD_LABEL_RE in guardrail-safe-merge; keep the two in step.
+          hold_re='^[^a-z]*(hold|on[ _-]?hold|do[ _-]?not[ _-]?merge|dont[ _-]?merge|no[ _-]?merge|blocked|waiting|wip|draft|needs[ _-]?(review|decision|approval|discussion|sawyer|human|owner))([^a-z].*)?$'
+          labels="$(gh api --paginate "repos/${REPO}/issues/${PR_NUMBER}/labels" --jq '.[].name')"
+          lower="$(printf '%s\n' "$labels" | tr '[:upper:]' '[:lower:]')"
+          if hold="$(printf '%s\n' "$lower" | grep -E -- "$hold_re")"; then
+            hold="$(printf '%s\n' "$hold" | paste -sd, -)"
+            echo "sawyer-hold: FAIL: hold label on this PR: ${hold}. Sawyer removes it (or an agent removes it quoting his yes), then this re-runs." >&2
+            exit 1
+          else
+            status=$?
+            if [ "$status" -ne 1 ]; then
+              echo "sawyer-hold: FAIL: the label match could not run (grep exit ${status})." >&2
+              exit 1
+            fi
+          fi
+          echo "sawyer-hold: no hold label."
