@@ -41,7 +41,7 @@
     const controller = new AbortController();
     active = { trip, controller };
     timer = setTimeout(clear, 6000);
-    fetch('/.netlify/functions/dockside-quote?' + trip, {
+    fetch('/api/dockside-quote?' + trip, {
       signal: controller.signal, priority: 'low', referrerPolicy: 'no-referrer'
     }).then(response => response.ok ? response.json() : null).then(data => {
       if (active?.controller !== controller || trip !== selection() || !Number.isFinite(data?.total) || data.total <= 0) return;

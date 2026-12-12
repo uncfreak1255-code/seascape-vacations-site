@@ -1,4 +1,4 @@
-const { validateRange } = require("../../scripts/booking/stay-availability");
+const { validateRange } = require("./stay-availability");
 
 const listing = "/v1/listings/206016";
 const eastern = new Intl.DateTimeFormat("en-CA", {
@@ -29,27 +29,52 @@ async function quote(event, request) {
   }
 }
 
-let busy = false;
+let cachedMarkup;
+let running = Promise.resolve();
+let outstanding = 0;
+let starts = [];
 let nextRequest = 0;
 exports.handler = async (event) => {
   // Bound demand per warm instance. Checkout never depends on a quote.
   const token = process.env.HOSTAWAY_ACCESS_TOKEN;
-  if (!token || busy || Date.now() < nextRequest) return reply(503);
-  busy = true;
+  const now = Date.now();
+  starts = starts.filter(t => now - t < 10000);
+  if (!token || outstanding >= 2 || now < nextRequest || starts.length >= 12) return reply(503);
+  outstanding++;
+  starts.push(now);
   const signal = AbortSignal.timeout(5000);
+  // Queue one immediate trip edit behind the first calculation without duplicating the listing read.
+  const previous = running;
+  let release;
+  running = new Promise(resolve => { release = resolve; });
   try {
+    await previous;
+    if (signal.aborted || Date.now() < nextRequest) return reply(503);
     return await quote(event, async (path, body) => {
-      nextRequest = Date.now() + 500;
+      if (!body && cachedMarkup?.expires > Date.now()) {
+        return { bookingEngineMarkup: cachedMarkup.value };
+      }
       const response = await fetch("https://api.hostaway.com" + path, {
         method: body ? "POST" : "GET", redirect: "error", signal,
         headers: { Authorization: "Bearer " + token, "Content-Type": "application/json" },
         body: JSON.stringify(body)
       });
+      if (response.status === 429) {
+        const retry = response.headers.get("retry-after");
+        const until = /^\d+$/.test(retry) ? Date.now() + Number(retry) * 1000 : Date.parse(retry);
+        nextRequest = Math.max(Date.now() + 10000, until || 0);
+      }
       if (!response.ok) throw Error("Quote unavailable");
-      return (await response.json()).result;
+      const { result } = await response.json();
+      const value = result?.bookingEngineMarkup;
+      if (!body && Number.isFinite(value) && value > 0) {
+        cachedMarkup = { value, expires: Date.now() + 60000 };
+      }
+      return result;
     });
   } finally {
-    busy = false;
+    outstanding--;
+    release();
   }
 };
 exports.quote = quote;

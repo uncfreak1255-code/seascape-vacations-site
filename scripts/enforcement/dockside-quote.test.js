@@ -1,6 +1,6 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { quote } = require("../../netlify/functions/dockside-quote");
+const { quote } = require("../booking/dockside-quote");
 const trip = { arrive: "2030-06-21", depart: "2030-06-28", guests: "11" };
 const event = { httpMethod: "GET", queryStringParameters: trip };
 
@@ -35,4 +35,48 @@ test("never publish an unmarked price, invalid total or upstream error", async (
     assert.equal(result.statusCode,503);
     assert.deepEqual(JSON.parse(result.body),{});
   }
+});
+
+test("warm calls reuse only the markup and back off on a rate limit", async t => {
+  const { handler } = require("../booking/dockside-quote");
+  const previous = process.env.HOSTAWAY_ACCESS_TOKEN;
+  process.env.HOSTAWAY_ACCESS_TOKEN = "test-only";
+  t.after(() => {
+    if (previous === undefined) delete process.env.HOSTAWAY_ACCESS_TOKEN;
+    else process.env.HOSTAWAY_ACCESS_TOKEN = previous;
+  });
+  let now = Date.now(), reads = 0, prices = 0;
+  t.mock.method(Date, "now", () => now);
+  t.mock.method(global, "fetch", async (url, init) => {
+    if (init.method === "GET") return Response.json({ result:{ bookingEngineMarkup: ++reads === 1 ? 1.09 : 1.12 } });
+    prices++;
+    if (prices === 4) return new Response(null,{ status:429, headers:{"retry-after":"30"} });
+    return Response.json({ result:{ totalPrice: JSON.parse(init.body).markup * 1000 } });
+  });
+  const burst = await Promise.all([handler(event),
+    handler({...event,queryStringParameters:{...trip,guests:"10"}}),
+    ...Array.from({length:28}, () => handler(event))]);
+  assert.equal(burst.filter(r => r.statusCode === 200).length,2);
+  assert.equal(burst[1].statusCode,200);
+  assert.equal(reads,1);
+  assert.equal(prices,2);
+  now += 60001;
+  assert.equal(JSON.parse((await handler(event)).body).total,1120);
+  now += 1000;
+  assert.equal((await handler(event)).statusCode,503);
+  now += 15000;
+  assert.equal((await handler(event)).statusCode,503);
+  assert.equal(prices,4);
+  now += 16000;
+  for (let i=0; i<12; i++) assert.equal((await handler(event)).statusCode,200);
+  assert.equal((await handler(event)).statusCode,503);
+  now += 10001;
+  assert.equal((await handler(event)).statusCode,200);
+});
+
+test("no alternate function URL bypasses the quote route limit", async () => {
+  const { default: run, config } = await import("../../netlify/functions/dockside-quote.mjs");
+  assert.deepEqual(config.rateLimit, {windowLimit:12, windowSize:60, aggregateBy:["ip","domain"]});
+  const response = await run(new Request("https://example.com/.netlify/functions/dockside-quote"));
+  assert.equal(response.status,404);
 });
