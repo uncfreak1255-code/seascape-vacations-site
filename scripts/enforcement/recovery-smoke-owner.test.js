@@ -317,19 +317,15 @@ test("owner fee publication check rejects a monthly minimum and an admin fee wit
   ));
 });
 
-test("approved fee is on the hub and benchmark, and untouched owner routes still omit it", () => {
+test("the owner hub publishes the approved fee without repeating it in research or on other owner routes", () => {
   const fs = require("fs");
   const { assertNoPublishedOwnerAdminFee } = require("../recovery/validate-owner-live-surface");
-  const approvedRoutes = [
-    "property-management",
-    "research/owner-fee-revenue-leak-benchmark-2026"
-  ];
-  for (const route of approvedRoutes) {
-    const html = fs.readFileSync(path.join(projectRoot, "_site", route, "index.html"), "utf8");
-    assert.match(html, /\$85 a month/, route);
-    assert.match(html, /20%/, route);
-    assertNoPublishedOwnerAdminFee(html, "/" + route + "/");
-  }
+  const read = (route) => fs.readFileSync(path.join(projectRoot, "_site", route, "index.html"), "utf8");
+  const hub = read("property-management");
+  assert.match(hub, /\$85 a month/);
+  assert.match(hub, /20% management fee on net rent/);
+  assertNoPublishedOwnerAdminFee(hub, "/property-management/");
+
   for (const route of [
     "property-management/vacation-rental-management-fees-florida",
     "property-management/vacation-rental-management-anna-maria-island",
