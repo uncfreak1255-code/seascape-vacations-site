@@ -25,19 +25,22 @@ AI discovery files was approved.
 ## Why This Batch
 
 - Sawyer decided on 2026-12-11 that `/property-management/` publishes 20% of net rent for most homes and a separate $85 a month admin fee. The 2026-11-20 no-number rule is historical for that page. It had withdrawn the 2026-11-18 "publish from 17%" instruction. 17% stays unpublished.
-- Hub AEO citation plan (2026-11-04, section 2) still wants a quotable fee answer. The answer is now the basis and the cover list, not a number.
-- Waits: Hub rewrite of `context/owner-offer.md` section 3's "published range" paragraph; fees-page title changes; new owner URLs. Expansion stays held per `docs/status/next-batch.md`. Description/OG/JSON-LD now match the no-number passage.
+- Hub AEO citation plan (2026-11-04, section 2) still wants a quotable fee answer. The owner hub now gives the approved numbers and fee basis. Supporting pages can explain how to compare fees and link to the hub.
+- Separate work: reconcile the written Hub guidance, fees-page title changes, and new owner URLs. Expansion stays held per `docs/status/next-batch.md`.
 
 ## Experiment And Readback Contract
 
-- hypothesis: a standalone how-the-fee-works answer, with a matching FAQ, makes Seascape quotable on owner fee prompts without anchoring a number
+- hypothesis: a clear fee answer and matching FAQ on the owner hub give owners a single place to check exact Seascape terms
 - primary event: owner_primary_cta_click on /property-management/
 - guardrail event: owner_form_start; submit activity alone is not demand
-- entry criteria: Sawyer's 2026-11-20 no-number rule; existing-page edit only; do not merge
+- entry criteria: Sawyer's December 12 hub-only decision; existing-page correction, with no new experiment or changes to offers
 - readback window: existing weekly owner review, four complete weeks after publication, excluding launch day
 - decision rule: keep the same fee wording in the owner hub pricing section and its FAQ; the benchmark refers readers to the hub. AI and commercial effect stay insufficient evidence until compatible observed outcomes
 
 ## Gate 0 Search And Attack Receipt
+
+Historical November 16 search evidence for the owner hub, not a benchmark
+ranking claim or a reason to expand fee publication.
 
 | Field | Evidence |
 | --- | --- |
