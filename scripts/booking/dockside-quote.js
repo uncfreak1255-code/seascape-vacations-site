@@ -29,12 +29,36 @@ async function quote(event, request) {
   }
 }
 
+// One site-wide record, never keyed by guest or trip. Allow at most 20 starts in
+// 15s, including 5s of headroom for a calculation after the listing lookup.
+async function changeBudget(store, now, pauseUntil = 0) {
+  for (let attempt = 0; attempt < 3; attempt++) {
+    const current = await store.getWithMetadata("traffic", {type:"json"});
+    if (current && !current.etag) return false;
+    const data = current ? current.data : {starts:[], paused:0};
+    if (!Array.isArray(data.starts) || !data.starts.every(Number.isFinite) ||
+        !Number.isFinite(data.paused)) return false;
+    const recent = data.starts.filter(t => now - t < 15000);
+    if (!pauseUntil) {
+      if (data.paused > now || recent.length >= 20) return false;
+      recent.push(now);
+    }
+    const condition = current ? {onlyIfMatch:current.etag} : {onlyIfNew:true};
+    const result = await store.setJSON("traffic", {
+      starts:recent, paused:Math.max(data.paused, pauseUntil)
+    }, condition);
+    if (result.modified) return true;
+  }
+  return false;
+}
+exports.changeBudget = changeBudget;
+
 let cachedMarkup;
 let running = Promise.resolve();
 let outstanding = 0;
 let starts = [];
 let nextRequest = 0;
-exports.handler = async (event) => {
+exports.handler = async (event, store) => {
   // Bound demand per warm instance. Checkout never depends on a quote.
   const token = process.env.HOSTAWAY_ACCESS_TOKEN;
   const now = Date.now();
@@ -51,6 +75,8 @@ exports.handler = async (event) => {
     await previous;
     if (signal.aborted || Date.now() < nextRequest) return reply(503);
     return await quote(event, async (path, body) => {
+      if (!body && !await changeBudget(store, Date.now())) throw Error("Quote budget unavailable");
+      signal.throwIfAborted();
       if (!body && cachedMarkup?.expires > Date.now()) {
         return { bookingEngineMarkup: cachedMarkup.value };
       }
@@ -62,7 +88,8 @@ exports.handler = async (event) => {
       if (response.status === 429) {
         const retry = response.headers.get("retry-after");
         const until = /^\d+$/.test(retry) ? Date.now() + Number(retry) * 1000 : Date.parse(retry);
-        nextRequest = Math.max(Date.now() + 10000, until || 0);
+        nextRequest = Math.max(Date.now() + 10000, Number.isFinite(until) ? until : 0);
+        await changeBudget(store, Date.now(), nextRequest);
       }
       if (!response.ok) throw Error("Quote unavailable");
       const { result } = await response.json();

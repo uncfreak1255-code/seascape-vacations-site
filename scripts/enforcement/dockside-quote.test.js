@@ -38,7 +38,9 @@ test("never publish an unmarked price, invalid total or upstream error", async (
 });
 
 test("warm calls reuse only the markup and back off on a rate limit", async t => {
-  const { handler } = require("../booking/dockside-quote");
+  const { handler: run } = require("../booking/dockside-quote");
+  const store = memoryBudget();
+  const handler = event => run(event, store);
   const previous = process.env.HOSTAWAY_ACCESS_TOKEN;
   process.env.HOSTAWAY_ACCESS_TOKEN = "test-only";
   t.after(() => {
@@ -79,4 +81,30 @@ test("no alternate function URL bypasses the quote route limit", async () => {
   assert.deepEqual(config.rateLimit, {windowLimit:12, windowSize:60, aggregateBy:["ip","domain"]});
   const response = await run(new Request("https://example.com/.netlify/functions/dockside-quote"));
   assert.equal(response.status,404);
+});
+
+function memoryBudget() {
+  let record = null, version = 0;
+  return {
+    async getWithMetadata() { return structuredClone(record); },
+    async setJSON(key, data, options) {
+      if (record ? options.onlyIfMatch !== record.etag : !options.onlyIfNew) return { modified: false };
+      record = { data, etag: String(++version) };
+      return { modified: true };
+    }
+  };
+}
+
+test("concurrent instances share the same traffic window and throttle pause", async () => {
+  const { changeBudget } = require("../booking/dockside-quote");
+  const store = memoryBudget();
+  const now = 20000;
+  for (let i=0; i<19; i++) assert.equal(await changeBudget(store,now),true);
+  const burst = await Promise.all(Array.from({length:25}, () => changeBudget(store,now)));
+  assert.equal(burst.filter(Boolean).length,1);
+  assert.equal(await changeBudget(store,now+14999),false);
+  assert.equal(await changeBudget(store,now+15000),true);
+  await changeBudget(store,now+15000,now+60000);
+  assert.equal(await changeBudget(store,now+59000),false);
+  assert.equal(await changeBudget(store,now+60000),true);
 });
