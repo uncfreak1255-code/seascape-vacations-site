@@ -10,42 +10,74 @@ function testKey(projectName, file, title) {
   return `${projectName} › ${file} › ${title}`;
 }
 
+function isScreenshotMismatch(test) {
+  const runs = Array.isArray(test.results) ? test.results : [];
+  const messages = [
+    test.error?.message,
+    ...runs.flatMap((run) => [run.error?.message, ...(run.errors || []).map((error) => error.message)]),
+  ].filter(Boolean).join("\n");
+  return /toHaveScreenshot|Screenshot comparison failed|Expected an image|Screenshot comparison/i.test(messages);
+}
+
 function collectResults(report) {
-  const failed = new Set();
+  const failed = new Map();
   const passed = new Set();
+  let total = 0;
   const walk = (suite) => {
     for (const spec of suite.specs || []) {
       for (const run of spec.tests || []) {
+        if (run.status === "skipped") continue;
+        if (!["expected", "unexpected", "flaky"].includes(run.status) ||
+            !Array.isArray(run.results) || !run.results.length || !spec.file || !spec.title || !run.projectName) {
+          throw new Error("Incomplete test result");
+        }
+        total += 1;
         const key = testKey(run.projectName, spec.file, spec.title);
-        if (run.status === "unexpected") failed.add(key);
-        else if (run.status === "expected" || run.status === "flaky") passed.add(key);
+        if (run.status === "unexpected") {
+          failed.set(key, isScreenshotMismatch(run) ? "screenshot" : "test");
+        } else if (run.status === "expected" && run.results.some((r) => r.status === "passed")) passed.add(key);
       }
     }
     for (const child of suite.suites || []) walk(child);
   };
   for (const suite of report.suites || []) walk(suite);
-  return { failed, passed };
+  return { failed, passed, total };
 }
 
-function compareWithKnown({ failed, passed }, knownTests) {
+function compareWithKnown({ failed, passed, total }, knownTests) {
   const known = new Set(knownTests);
+  const added = [];
+  const inherited = [];
+  const ordinary = [];
+  for (const [key, kind] of failed) {
+    if (kind === "test") ordinary.push(key);
+    else if (known.has(key)) inherited.push(key);
+    else added.push(key);
+  }
   return {
-    added: [...failed].filter((key) => !known.has(key)).sort(),
-    inherited: [...failed].filter((key) => known.has(key)).sort(),
+    total,
+    added: added.sort(),
+    inherited: inherited.sort(),
+    ordinary: ordinary.sort(),
     // Only tests that ran and passed: a filtered run says nothing about the rest.
     nowPassing: [...known].filter((key) => passed.has(key)).sort(),
   };
 }
 
-function formatSummary({ added, inherited, nowPassing }, knownSource) {
+function formatSummary({ added, inherited, ordinary, nowPassing, total }, knownSource) {
   const lines = [
-    "## Visual failures: new vs inherited",
+    "## Visual run observation",
     "",
-    `- New in this run: ${added.length}`,
-    `- Inherited from main (tests/visual/known-failures.json, ${knownSource}): ${inherited.length}`,
+    `- Evidence: ${total > 0 ? total + " reported test(s), excluding skipped" : "incomplete: no test results recorded"}`,
+    `- New screenshot differences: ${added.length}`,
+    `- Screenshot differences on known test names (tests/visual/known-failures.json, ${knownSource}): ${inherited.length}`,
+    `- Other test failures: ${ordinary.length}`,
   ];
   if (added.length > 0) {
     lines.push("", "### New failures", "", ...added.map((key) => `- ${key}`));
+  }
+  if (ordinary.length > 0) {
+    lines.push("", "### Other test failures", "", ...ordinary.map((key) => `- ${key}`));
   }
   if (nowPassing.length > 0) {
     lines.push(
@@ -63,12 +95,19 @@ function summarizeVisualRun({ reportPath, knownPath, sinceMs = 0 }) {
   try {
     stat = fs.statSync(reportPath);
   } catch {
-    return null;
+    return "## Visual run observation\n\n- Evidence: incomplete: visual-results.json is missing\n";
   }
-  if (stat.mtimeMs < sinceMs) return null; // stale report from an earlier run
-  const report = JSON.parse(fs.readFileSync(reportPath, "utf8"));
-  const known = JSON.parse(fs.readFileSync(knownPath, "utf8"));
-  return formatSummary(compareWithKnown(collectResults(report), known.tests), known.source);
+  if (stat.mtimeMs < sinceMs) return "## Visual run observation\n\n- Evidence: incomplete: visual-results.json is stale\n";
+  try {
+    const report = JSON.parse(fs.readFileSync(reportPath, "utf8"));
+    const known = JSON.parse(fs.readFileSync(knownPath, "utf8"));
+    if (!Array.isArray(report.suites) || !Array.isArray(known.tests) || typeof known.source !== "string") {
+      return "## Visual run observation\n\n- Evidence: incomplete: report or known-failures data has an invalid shape\n";
+    }
+    return formatSummary(compareWithKnown(collectResults(report), known.tests), known.source);
+  } catch {
+    return "## Visual run observation\n\n- Evidence: incomplete: report or known-failures data could not be read\n";
+  }
 }
 
 function writeVisualSummary(projectRoot, sinceMs, env = process.env) {
@@ -77,7 +116,6 @@ function writeVisualSummary(projectRoot, sinceMs, env = process.env) {
     knownPath: path.join(projectRoot, "tests", "visual", "known-failures.json"),
     sinceMs,
   });
-  if (!summary) return null;
   console.log(`\n${summary}`);
   if (env.GITHUB_STEP_SUMMARY) fs.appendFileSync(env.GITHUB_STEP_SUMMARY, summary);
   return summary;
