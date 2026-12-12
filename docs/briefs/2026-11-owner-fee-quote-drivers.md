@@ -4,6 +4,12 @@
 - task scope: Sawyer, 2026-12-11 4:54 PM ET, lifted the 2026-11-20 ban on public fee percentages for `/property-management/`. Publish 20% of net rent for most homes, a separate $85 a month admin fee, owner-paid maintenance and deep cleans at cost, and 90/60-day notice in the standard agreement. Do not publish 17%, a monthly minimum, the onboarding fee, a $0 onboarding claim, or a contractor surcharge. Held pages in `docs/status/page-ledger.json` stay unchanged. Fee wording does not merge until Sawyer says yes. Never touch `production`.
 - completion or successor: The 2026-11-20 no-number passage is historical for the hub. Merged PR #970 and the November 20 instruction remain the record of that earlier rule. Sawyer and Patrick, 2026-11-20 11:24 AM ET, still apply where this brief does not replace them: channels include Google and the direct site, and taxes are tourism and sales taxes remitted for the owner.
 
+On 2026-12-12 Sawyer confirmed the public fee stays in the pricing section of
+`/property-management/` (and the matching owner FAQ). The 48-hour revenue
+review remains the lead offer. The research benchmark links to the owner
+page rather than quoting Seascape's terms. No expansion to other pages or
+AI discovery files was approved.
+
 ## Content Gate Inputs
 
 - persona: Bradenton or Sarasota pool-home owner asking what management costs and what it covers
@@ -29,7 +35,7 @@
 - guardrail event: owner_form_start; submit activity alone is not demand
 - entry criteria: Sawyer's 2026-11-20 no-number rule; existing-page edit only; do not merge
 - readback window: existing weekly owner review, four complete weeks after publication, excluding launch day
-- decision rule: keep the same fee wording on every owner page that answers a fee question; AI and commercial effect stay insufficient evidence until compatible observed outcomes
+- decision rule: keep the same fee wording in the owner hub pricing section and its FAQ; the benchmark refers readers to the hub. AI and commercial effect stay insufficient evidence until compatible observed outcomes
 
 ## Gate 0 Search And Attack Receipt
 

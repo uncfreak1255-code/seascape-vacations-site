@@ -14,11 +14,6 @@
       "title": "Stripe card processing",
       "detail": "Published standard domestic online-card pricing",
       "value": "2.9% + 30¢"
-    },
-    {
-      "title": "Seascape management",
-      "detail": "20% of net rent for most homes, plus a separate monthly admin fee",
-      "value": "20% of net rent (most homes) + $85/mo admin fee"
     }
   ],
   "comparisonCards": [
@@ -80,11 +75,6 @@
       "title": "Stripe card processing",
       "rate": "2.9% + 30¢ per successful domestic online-card transaction",
       "coverage": "Payment processing only. Marketing, software, and guest service are separate."
-    },
-    {
-      "title": "Seascape management",
-      "rate": "20% of net rent (most homes) + $85/mo admin fee",
-      "coverage": "Listing, nightly pricing, local guest care, cleaning and maintenance coordination, and a monthly owner statement. The signed agreement states your rate."
     }
   ],
   "scenarioRows": [

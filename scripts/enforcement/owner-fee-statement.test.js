@@ -49,14 +49,13 @@ test("owner hub fee section states the approved terms directly under the heading
   assert.equal(/[—–;]/.test(feeSection), false);
 });
 
-test("owner-fee benchmark pricing note reuses the same statement partial", () => {
+test("owner-fee benchmark links to the owner pricing section without quoting the fee", () => {
   const benchmark = fs.readFileSync(
     path.join(root, "src", "research", "owner-fee-revenue-leak-benchmark-2026.njk"),
     "utf8"
   );
-  assert.equal(benchmark.includes('{% include "partials/owner-fee-statement.njk" %}'), true);
-  assert.equal(benchmark.includes("Seascape charges a share of net rent, lower for homes that earn more"), false);
-  assert.match(benchmark, /Most homes pay 20% of net rent plus \$85 a month/);
+  assert.doesNotMatch(benchmark, /owner-fee-statement\.njk|\$85\b|20% of net rent|admin(?:istrative)? fee/i);
+  assert.match(benchmark, /href="\/property-management\/#how-our-management-fee-works"/);
 });
 
 test("owner FAQ fee answers match the FAQPage JSON-LD and do not add a second FAQPage", () => {
@@ -81,13 +80,11 @@ test("owner fee copy still rejects 17 percent, a monthly minimum, and an empty s
   assert.equal(BANNED_PUBLISHED_FEE.test(""), false);
 });
 
-test("Seascape rows in the fee guide match the published hub fee", () => {
-  const rows = [...guide.heroStackRows, ...guide.publishedFeeRows].filter((row) => row.title === "Seascape management");
-  assert.equal(rows.length, 2);
-  for (const row of rows) {
-    const text = `${row.detail || ""} ${row.value || ""} ${row.rate || ""} ${row.coverage || ""}`;
-    assert.match(text, /20% of net rent \(most homes\) \+ \$85\/mo admin fee/);
-    assert.equal(BANNED_PUBLISHED_FEE.test(text), false);
-    assert.equal(/[—–;]/.test(text), false);
-  }
+test("the benchmark's published-rate rows cover platforms and processing only", () => {
+  assert.deepEqual(guide.heroStackRows.map(({ title }) => title), [
+    "Airbnb host service fee", "Vrbo host commission", "Stripe card processing"
+  ]);
+  assert.deepEqual(guide.publishedFeeRows.map(({ title }) => title), [
+    "Airbnb host service fee", "Vrbo pay-per-booking commission", "Stripe card processing"
+  ]);
 });
