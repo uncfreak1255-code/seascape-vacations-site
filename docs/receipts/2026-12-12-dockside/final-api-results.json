@@ -1,0 +1,122 @@
+[
+  {
+    "mode": "original",
+    "requested": false,
+    "replied": false,
+    "quoteMs": null,
+    "checkoutMs": 1542,
+    "ready": 716,
+    "opened": 3944,
+    "total": 5244
+  },
+  {
+    "mode": "api",
+    "requested": true,
+    "replied": 200,
+    "quoteMs": 914,
+    "checkoutMs": 1093,
+    "ready": 247,
+    "opened": 3515,
+    "total": 4846
+  },
+  {
+    "mode": "api",
+    "requested": true,
+    "replied": 200,
+    "quoteMs": 981,
+    "checkoutMs": 1074,
+    "ready": 232,
+    "opened": 3338,
+    "total": 4644
+  },
+  {
+    "mode": "original",
+    "requested": false,
+    "replied": false,
+    "quoteMs": null,
+    "checkoutMs": 1061,
+    "ready": 228,
+    "opened": 3288,
+    "total": 4583
+  },
+  {
+    "mode": "stall",
+    "requested": true,
+    "replied": false,
+    "quoteMs": null,
+    "checkoutMs": 1175,
+    "ready": 333,
+    "opened": 3436,
+    "total": 4736
+  },
+  {
+    "mode": "failure",
+    "requested": true,
+    "replied": 503,
+    "quoteMs": 91,
+    "checkoutMs": 1079,
+    "ready": 237,
+    "opened": 3358,
+    "total": 4663
+  },
+  {
+    "mode": "original",
+    "requested": false,
+    "replied": false,
+    "quoteMs": null,
+    "checkoutMs": 1178,
+    "ready": 337,
+    "opened": 3399,
+    "total": 4699
+  },
+  {
+    "mode": "api",
+    "requested": true,
+    "replied": 200,
+    "quoteMs": 630,
+    "checkoutMs": 1646,
+    "ready": 832,
+    "opened": 3909,
+    "total": 5213
+  },
+  {
+    "mode": "api",
+    "requested": true,
+    "replied": 200,
+    "quoteMs": 910,
+    "checkoutMs": 1057,
+    "ready": 229,
+    "opened": 3294,
+    "total": 4601
+  },
+  {
+    "mode": "original",
+    "requested": false,
+    "replied": false,
+    "quoteMs": null,
+    "checkoutMs": 1157,
+    "ready": 330,
+    "opened": 3489,
+    "total": 4788
+  },
+  {
+    "mode": "stall",
+    "requested": true,
+    "replied": false,
+    "quoteMs": null,
+    "checkoutMs": 1144,
+    "ready": 330,
+    "opened": 3512,
+    "total": 4807
+  },
+  {
+    "mode": "failure",
+    "requested": true,
+    "replied": 503,
+    "quoteMs": 80,
+    "checkoutMs": 1172,
+    "ready": 334,
+    "opened": 3449,
+    "total": 4744
+  }
+]

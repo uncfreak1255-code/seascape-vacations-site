@@ -1,0 +1,42 @@
+[
+  {
+    "mode": "original",
+    "requested": false,
+    "replied": false,
+    "quoteMs": null,
+    "checkoutMs": 1405,
+    "ready": 567,
+    "opened": 3980,
+    "total": 5273
+  },
+  {
+    "mode": "api",
+    "requested": true,
+    "replied": 200,
+    "quoteMs": 581,
+    "checkoutMs": 1065,
+    "ready": 216,
+    "opened": 3386,
+    "total": 4687
+  },
+  {
+    "mode": "stall",
+    "requested": true,
+    "replied": false,
+    "quoteMs": null,
+    "checkoutMs": 1150,
+    "ready": 321,
+    "opened": 3415,
+    "total": 4705
+  },
+  {
+    "mode": "failure",
+    "requested": true,
+    "replied": 503,
+    "quoteMs": 59,
+    "checkoutMs": 1156,
+    "ready": 315,
+    "opened": 3488,
+    "total": 4796
+  }
+]
