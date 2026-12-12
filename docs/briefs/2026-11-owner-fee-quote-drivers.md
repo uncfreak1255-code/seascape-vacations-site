@@ -98,3 +98,12 @@ separate admin fee of $85 a month pays for booking and accounting software."
 The same two sentences are FAQ 01 and its FAQPage answer. Fees-page description
 in `src/_data/seoPages.json` still uses the November 20 no-number passage.
 Held ledger pages were not rewritten. `src/llms.txt` is unchanged.
+
+## Release proof for the December 12 correction
+
+The benchmark rendered without the fee on desktop and phone. The owner
+pricing link, review call to action and owner inquiry form worked without
+submitting the form. The visual gate also found stale desktop and phone
+references for the owner page (#1214) and Longboat guide (#1213). Both were
+already present on those releases. The [hosted baseline run](https://github.com/uncfreak1255-code/seascape-vacations-site/actions/runs/48997423581)
+updated those four reference images without changing either page's source.
