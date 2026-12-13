@@ -55,7 +55,8 @@ traffic windows below are not reset, and no AEO or booking lift is claimed.
 
 Validation: source policy tests; built visible-copy, description and FAQ schema
 tests; mutation tests rejecting capped checkout, blurred manual terms and
-schema-only answers; desktop/mobile readback; `npm run verify:release`.
+schema-only answers; desktop preview readback and both routes in the existing
+Playwright desktop/phone projects; `npm run verify:release`.
 Production smoke now covers both routes. The existing
 `docs/status/page-ledger-live-checks.json` row for #1212 owns publication readback,
 with a factual keep/revise check due December 14. Source approval and merge do
