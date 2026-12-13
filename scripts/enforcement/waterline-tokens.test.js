@@ -1,4 +1,6 @@
 // Holds guest stylesheets to the scales in DESIGN.md's `system:` block.
+// Colors may come from system.colors or system.legacy (pre-v4 hexes still on
+// unmigrated pages).
 // guest.css may not grow (property-gallery.test.js), so the sheets keep literal
 // values; this test checks each literal belongs to a scale. Off-scale values that
 // already existed are counted debt, and each count may only fall.
@@ -16,7 +18,7 @@ const toMs = (t) => (t.endsWith('ms') ? Number(t.slice(0, -2)) : Number(t.slice(
 const squash = (v) => String(v).toLowerCase().replace(/\s+/g, '');
 
 const palette = new Set(
-  [...Object.values(wl.colors || {}), ...Object.values(wl.live || {})].map(squash)
+  [...Object.values(wl.colors || {}), ...Object.values(wl.legacy || {})].map(squash)
 );
 const durations = new Set(Object.values(wl.motion.duration).map(toMs));
 const easings = new Set(Object.values(wl.motion.easing).map(squash));
