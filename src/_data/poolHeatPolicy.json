@@ -1,0 +1,12 @@
+{
+  "paidHomes": {
+    "the-oasis": "189511",
+    "dockside-dreams": "206016",
+    "river-house": "135880",
+    "bradenton-pool-home": "487798",
+    "sarasota-luxe": "135881",
+    "blue-house": "589288"
+  },
+  "paidPolicy": "At this home, you can add optional pool heat at checkout on our booking site for $40 per selected night, with no per-stay cap. Choose the number of nights at checkout. If you arrange pool heat separately with us, it is $40 per night, capped at $280 per stay. For heat arranged separately, a request before arrival covers the whole stay; a request after arrival covers all remaining nights. For these separate arrangements, individual nights cannot be selected. Approved long-stay flat rates still apply, and inclusions already confirmed in your reservation messages are honored. For heat arranged separately, contact us to confirm the nights, total charge, payment instructions and heating start time. For late-day requests or mid-stay requests on an approved long-stay rate, we confirm the billable nights and price individually before payment. A request alone does not turn on the heat. Water temperature depends on the weather.",
+  "paidBookingNote": "You can add optional pool heat at checkout on our booking site. For heat arranged separately and other optional extras, confirm the terms with us before you book."
+}

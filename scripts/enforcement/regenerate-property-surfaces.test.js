@@ -17,6 +17,8 @@ const projectRoot = path.resolve(__dirname, "..", "..");
 const properties = [
   {
     slug: "dockside-dreams",
+    listingId: "206016",
+    guestFacts: { poolHeat: "Old paid-heat wording." },
     name: "Dockside Dreams",
     city: "Bradenton",
     bedrooms: 4,
@@ -27,6 +29,8 @@ const properties = [
   },
   {
     slug: "bradenton-pool-home",
+    listingId: "487798",
+    guestFacts: { poolHeat: "Old paid-heat wording." },
     name: "Bradenton Pool Home",
     city: "Bradenton",
     bedrooms: 3,
@@ -86,6 +90,13 @@ test("regenerates llms and property template fact surfaces from fallback JSON", 
     ].join("")
   );
 
+  const originalFiles = new Map([fallbackPath, llmsPath, templatePath].map((file) => [file, fs.readFileSync(file, "utf8")]));
+  const preview = regeneratePropertySurfaces({ projectRoot: dir, fallbackPath, llmsPath, dryRun: true });
+  assert.ok(preview.changed.includes("src/_data/properties-fallback.json"), "dry-run reports the stale shared policy");
+  for (const [file, original] of originalFiles) {
+    assert.equal(fs.readFileSync(file, "utf8"), original, `dry-run leaves ${file} untouched`);
+  }
+
   const result = regeneratePropertySurfaces({
     projectRoot: dir,
     fallbackPath,
@@ -93,9 +104,12 @@ test("regenerates llms and property template fact surfaces from fallback JSON", 
   });
 
   assert.deepEqual(result.changed.sort(), [
+    "src/_data/properties-fallback.json",
     "src/llms.txt",
     "src/properties/bradenton-pool-home/index.njk"
   ]);
+  assert.deepEqual(result.changed, preview.changed.sort(), "dry-run predicts the exact writes");
+  assert.deepEqual(regeneratePropertySurfaces({ projectRoot: dir, fallbackPath, llmsPath, dryRun: true }).changed, []);
 
   const llms = fs.readFileSync(llmsPath, "utf8");
   assert.match(llms, /Bradenton Pool Home.*3BR\/3\.5BA.*sleeps 10/);

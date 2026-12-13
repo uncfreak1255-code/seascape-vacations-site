@@ -298,7 +298,7 @@ Moved to [`docs/status/next-batch-history.md`](next-batch-history.md).
 
 ## Truth Remediation Before Expansion — Pool Heat
 
-Expansion stays closed until policy proof in `docs/plans/2026-11-content-priorities.md` §5 and an Analytics receipt open the next batch. Paid heat: **$40/night, capped at $280/stay**; preserve approved exceptions. The Coastal: no charge, automatic unless declined. Rescue work retains its own gates.
+Expansion needs §5 proof in `docs/plans/2026-11-content-priorities.md` and Analytics clearance. Checkout: $40/selected night, no cap. Separate heat: $40/night capped at $280/stay; preserve exceptions. Coastal and Relaxing Oasis: free; only Coastal automatic unless declined. Rescue keeps its gates.
 
 ## Workflow Validation Outcome
 
