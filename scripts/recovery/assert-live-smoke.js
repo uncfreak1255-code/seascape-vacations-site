@@ -83,7 +83,7 @@ function validateTargetResponse(target, response) {
     throw new Error(`${target.path} expected ${target.status}, got ${response.statusCode}`);
   }
 
-  // The shared checkout validator below covers all six paid-home rules and FAQ schema.
+  // The shared checkout validator covers the two stay pages and six paid-home rules, without assuming a working night selector.
   if (target.path === "/stays/vacation-rentals-with-pool-and-hot-tub/") {
     const pageCopy = response.body.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
     requireIncludes(target.path, pageCopy, [

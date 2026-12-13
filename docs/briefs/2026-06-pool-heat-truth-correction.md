@@ -11,7 +11,19 @@
 - CTA target: Each existing property booking destination and its date/guest handoff, unchanged.
 - anti-claims: No free or included heat at the six paid homes except confirmed reservation inclusions. No checkout cap or whole-stay requirement; no calendar-date picker, automatic paid-heat activation, temperature or warm-up guarantee. Separate requests retain $40/night capped at $280/stay, whole stay before arrival or all remaining nights after arrival, no isolated-night selection, approved long-stay flat rates and confirmed inclusions. The Coastal remains free and automatic unless declined; Relaxing Oasis remains free for every guest without that automatic promise. Preserve weather qualifications and distinct hot-tub/spa terms.
 
-## Current correction — December 13, 2026
+## Latest checkout readback — December 13, 2026
+
+Site #1226 also owns the approved follow-up to #1228. In a live Blue House
+prepayment quote for May 10–18, 2027 (one guest), the heat add-on only displayed
+Add/Remove: $0 without heat or $320 for all eight nights. Individual night count
+was not selectable. Do not publish the planned selector or assume a price for
+all routes. Say heat is optional if offered at checkout and direct guests to
+the displayed price before payment. Keep the manual cap, free-home exceptions,
+and eight existing booking destinations. The prior wording and proof below are
+historical; they did not test the hosted checkout control. A later selector
+needs a fresh prepayment proof for no heat, a subset, and the full stay.
+
+## Original shared-source correction — December 13, 2026
 
 Mutation owner: this ChatGPT implementation session, acknowledged on
 [Site #1226](https://github.com/uncfreak1255-code/seascape-vacations-site/issues/1226#issuecomment-7674353342).
