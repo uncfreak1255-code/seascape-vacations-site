@@ -100,7 +100,7 @@ headExtra: |
             <a class="btn btn-brand catalog-check-dates" href="{{ property.bookingUrl }}" data-booking-base="{{ property.bookingUrl }}"{% if property.guestFacts.confirmGuestsAbove %} data-confirm-above="{{ property.guestFacts.confirmGuestsAbove }}"{% endif %} data-track-event="catalog_book_direct_click" data-page-slug="{{ property.slug }}" data-placement="catalog_card" target="_blank" rel="noopener noreferrer" aria-label="Check dates for {{ property.cardName or property.name }}">Check dates</a>
             <a class="catalog-details-link" href="{{ property.pageUrl }}" data-trip-link data-track-event="catalog_view_details_click" data-page-slug="{{ property.slug }}" data-placement="catalog_card_details">Explore this home <span aria-hidden="true">→</span></a>
           </div>
-          <p class="catalog-quote-note">Full price, fees and cancellation terms on the booking page.</p>
+          <p class="catalog-quote-note"><span data-catalog-total="{{ property.slug }}">Full price, fees and cancellation terms on the booking page.</span></p>
           {% if availability and availability.nextAvailable %}
           <details hidden class="catalog-opening" data-opening-start="{{ availability.nextAvailable.startDate }}" data-opening-end="{{ availability.nextAvailable.endDate }}" data-opening-synced="{{ availability.syncedAt }}">
             <summary>Dates flexible? See a recent opening</summary>

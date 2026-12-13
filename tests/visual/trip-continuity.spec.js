@@ -216,3 +216,17 @@ test('no catalog link keeps dates the guest changed or cleared', async ({ page }
   await expect(page.locator('#home-trip-arrive')).toHaveValue('');
   await expect(page.locator('#home-trip-guests')).toHaveValue('8');
 });
+
+test('a comparison returns with its own trip and can be forgotten', async ({ page }) => {
+  await visit(page, '/properties/?' + trip);
+  for (const slug of ['dockside-dreams', 'the-oasis']) await page.locator('[data-compare="' + slug + '"]').click();
+  await open(page, '/properties/');
+  expectTrip(page.url());
+  await expect(page.locator('#shortlist-count')).toHaveText('2 homes selected', {timeout:2000});
+  await open(page, '/properties/?compare=river-house');
+  await expect(page.locator('[data-compare="river-house"]')).toHaveAttribute('aria-pressed','true');
+  await open(page, '/properties/');
+  await page.locator('#clear-comparison').click();
+  await open(page, '/properties/');
+  await expect(page.locator('#catalog-shortlist')).toBeHidden();
+});

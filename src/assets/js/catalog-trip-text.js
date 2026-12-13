@@ -21,5 +21,16 @@
     link.textContent = word;
     link.setAttribute("aria-label", word + " for " + link.getAttribute("aria-label").replace(/^.*? for /,""));
   }
-  window.SeascapeTripText = { bookingLabel: bookingLabel, validDate: validDate, dateLabel: dateLabel, tripText: tripText, emptyAvailability: emptyAvailability };
+  function homeName(card) {
+    var heading = card.querySelector("h3");
+    return heading ? heading.textContent.trim() : card.dataset.property;
+  }
+  function reasonSentence(card, home) {
+    var name = homeName(card);
+    if (home.reason === "minimum-stay" && home.minimumStay) return name + " needs " + home.minimumStay + " nights.";
+    if (home.reason === "closed-arrival") return name + " cannot be checked into that day.";
+    if (home.reason === "closed-departure") return name + " cannot be checked out that day.";
+    return name + " is booked those nights.";
+  }
+  window.SeascapeTripText = { reasonSentence: reasonSentence, bookingLabel: bookingLabel, validDate: validDate, dateLabel: dateLabel, tripText: tripText, emptyAvailability: emptyAvailability };
 })();
