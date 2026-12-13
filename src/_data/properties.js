@@ -49,6 +49,13 @@ const STATIC_PROPERTY_SCHEMA_FACTS_BY_SLUG = {
     latitude: 27.4887612,
     longitude: -82.6364131,
     postalCode: "34209"
+  },
+  // Area-level only: Hostaway 607228's coordinates (read 2026-12-13) rounded to
+  // two decimals (~1 km). Postal code from Hub context/seascape-properties.md.
+  "relaxing-oasis": {
+    latitude: 27.49,
+    longitude: -82.6,
+    postalCode: "34205"
   }
 };
 
