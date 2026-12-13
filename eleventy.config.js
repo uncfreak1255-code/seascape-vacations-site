@@ -288,6 +288,13 @@ module.exports = function(eleventyConfig) {
   eleventyConfig.addFilter("numberWord", require("./scripts/enforcement/home-count-word").numberWord);
   eleventyConfig.addFilter("homeOperator", require("./scripts/enforcement/home-count-word").homeOperator);
   eleventyConfig.addFilter("airbnbRating", (listingId) => require("./scripts/enforcement/airbnb-rating").airbnbRatingLabel(listingId));
+  // Google's VacationRental rule wants 5+ decimal places, so an area-level point
+  // is written as a JSON number literal with five decimals (27.49000).
+  // Values that already carry 5+ decimals are written unchanged.
+  eleventyConfig.addFilter("schemaCoordinate", (value) => {
+    const text = String(value);
+    return (text.split(".")[1] || "").length >= 5 ? text : Number(value).toFixed(5);
+  });
   eleventyConfig.addFilter("propertyBySlug", (properties, slug) => {
     const property = properties.find((entry) => entry.slug === slug);
     if (!property) throw new Error(`Unknown property slug: ${slug}`);

@@ -31,8 +31,8 @@
                         "occupancy": { "@type": "QuantitativeValue", "value": {{ property.guests }} }
                     },
                     {% if property.latitude and property.longitude %}
-                    "latitude": {{ property.latitude }},
-                    "longitude": {{ property.longitude }},
+                    "latitude": {{ property.latitude | schemaCoordinate | safe }},
+                    "longitude": {{ property.longitude | schemaCoordinate | safe }},
                     {% endif %}
                     {% include "partials/stay-property-address-json.njk" %}{% if property.price > 0 %},
                     "offers": {

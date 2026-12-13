@@ -85,7 +85,7 @@ test("stay ItemList schema omits empty coordinates instead of emitting invalid J
   );
   assert.match(
     template,
-    /\{% if property\.latitude and property\.longitude %\}\s*"latitude": \{\{ property\.latitude \}\}/
+    /\{% if property\.latitude and property\.longitude %\}\s*"latitude": \{\{ property\.latitude \| schemaCoordinate \| safe \}\}/
   );
 });
 

@@ -45,7 +45,10 @@ test("every home listed in a built stays ItemList carries coordinates and a post
   for (const page of pages) {
     const builtPath = path.join(siteRoot, "stays", page.slug, "index.html");
     if (!fs.existsSync(builtPath)) continue;
-    const itemList = extractJsonLdObjects(fs.readFileSync(builtPath, "utf8")).find((item) => item["@type"] === "ItemList");
+    const html = fs.readFileSync(builtPath, "utf8");
+    // Google requires 5+ decimal places; check the raw literal because JSON.parse drops trailing zeros.
+    assert.doesNotMatch(html, /"(latitude|longitude)":\s*-?\d+(\.\d{0,4})?[,\s}]/, `/stays/${page.slug}/ has a coordinate under 5 decimals`);
+    const itemList = extractJsonLdObjects(html).find((item) => item["@type"] === "ItemList");
     if (!itemList) continue;
     for (const { item } of itemList.itemListElement) {
       checked += 1;
@@ -55,4 +58,13 @@ test("every home listed in a built stays ItemList carries coordinates and a post
     }
   }
   assert.ok(checked > 0, "no built stays ItemList was checked; run npm run build first");
+});
+
+test("every property page writes VacationRental coordinates with at least five decimals", () => {
+  for (const property of fallbackProperties) {
+    const html = fs.readFileSync(path.join(siteRoot, "properties", property.slug, "index.html"), "utf8");
+    // Raw literal, because JSON.parse drops the trailing zeros of a padded area-level point.
+    assert.match(html, /"latitude":-?\d+\.\d{5,}[,}]/, `${property.slug} latitude needs 5+ decimals`);
+    assert.match(html, /"longitude":-?\d+\.\d{5,}[,}]/, `${property.slug} longitude needs 5+ decimals`);
+  }
 });
