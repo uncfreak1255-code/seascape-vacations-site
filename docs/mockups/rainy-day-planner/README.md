@@ -14,7 +14,7 @@ is a byte-identical copy of that version, so the design survives if the artifact
 
 ## Look at it
 
-    cd docs/design/experiments/rainy-day-planner && python3 -m http.server 8766
+    cd docs/mockups/rainy-day-planner && python3 -m http.server 8766
 
 Then open http://localhost:8766/. `homes/` holds the eight home photos the page uses. `proof/`
 holds phone (375) and desktop (1280) screenshots of the top of the page and the full page.
