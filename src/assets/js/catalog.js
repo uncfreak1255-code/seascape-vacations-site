@@ -41,13 +41,14 @@
   }
 
   var text = window.SeascapeTripText;
+  var tracking = window.SeascapeConversionTracking;
   var validDate = text.validDate;
   function tripText() { return text.tripText(trip); }
   function emit(name, extras) {
-    if (window.SeascapeConversionTracking) window.SeascapeConversionTracking.trackEvent(name, Object.assign({ page_slug:"properties", placement:"catalog_journey" },extras || {}));
+    tracking?.trackEvent(name, Object.assign({ page_slug:"properties", placement:"catalog_journey" },extras || {}));
   }
   function rememberTrip() {
-    if (window.SeascapeConversionTracking && window.SeascapeConversionTracking.rememberTrip) window.SeascapeConversionTracking.rememberTrip(trip);
+    tracking?.rememberTrip?.(trip);
   }
   function itineraryParams() {
     var query = new URLSearchParams();
@@ -74,29 +75,38 @@
       syncItinerary(url.searchParams);
       link.href = url.origin === location.origin ? url.pathname + url.search + url.hash : url.toString();
     });
-    // Only the main CTAs inherit the chosen trip. A recent-opening link owns its own dates.
-    document.querySelectorAll("[data-booking-base]").forEach(function (link) {
-      var url = preserveSave50Params(new URL(link.dataset.bookingBase));
-      if (trip.arrive && trip.depart) { url.searchParams.set("start",trip.arrive); url.searchParams.set("end",trip.depart); }
-      if (trip.guests && Number(trip.guests) <= 16) url.searchParams.set("numberOfGuests",trip.guests);
-      var home = root.contains(link) && link.dataset.pageSlug;
-      if (home) {
-        // An open home is booked here; any other opens its listing page.
-        var open = isOpen(home);
-        var word = open ? "Book these dates" : "Check dates";
-        link.textContent = word;
-        link.setAttribute("aria-label",word + " for " + link.getAttribute("aria-label").replace(/^.*? for /,""));
-        if (open) link.removeAttribute("target"); else link.target = "_blank";
-        if (open && !trip.guests) {
-          // Checkout needs a guest count: ask for it, report no booking click.
-          link.removeAttribute("data-track-event"); link.href = "#trip-guests"; return;
-        }
-        link.dataset.trackEvent = "catalog_book_direct_click";
-        // Rollback: remove this line to send open homes to the listing page.
-        if (open) url.pathname = url.pathname.replace("/listings/","/checkout/");
+    document.querySelectorAll('[data-booking-base],.catalog-opening a').forEach(function (link) {
+      var data = link.dataset;
+      var opening = link.closest(".catalog-opening");
+      var home = root.contains(link) && data.pageSlug;
+      var open = home && !opening && isOpen(home);
+      var assist = Number(trip.guests) > Number(data.confirmAbove);
+      if (home && !opening) {
+        text.bookingLabel(link, assist ? "Confirm group" : open ? "Book these dates" : "Check dates");
+        if (open || assist) link.removeAttribute("target"); else link.target = "_blank";
       }
-      // Apply the same handoff fields as the property pages.
-      link.href = window.SeascapeConversionTracking ? window.SeascapeConversionTracking.buildBookingEngineHandoffUrl(url.toString(),link) : url.toString();
+      if (assist || (open && !trip.guests)) {
+        link.removeAttribute("data-track-event");
+        if (!assist) { link.href = "#trip-guests"; return; }
+        var help = preserveSave50Params(new URL("/properties/" + home + "/#ask-about-home", location.origin));
+        syncItinerary(help.searchParams);
+        if (opening) {
+          help.searchParams.set("arrive", opening.dataset.openingStart);
+          help.searchParams.set("depart", opening.dataset.openingEnd);
+        }
+        link.href = help.href;
+        return;
+      }
+      // Use the opening's dates, even after the guest edits their trip.
+      if (home) data.trackEvent = "catalog_book_direct_click";
+      var url = preserveSave50Params(new URL(data.bookingBase || originalLinks.get(link)));
+      if (!opening && trip.arrive && trip.depart) {
+        url.searchParams.set("start",trip.arrive);
+        url.searchParams.set("end",trip.depart);
+      }
+      if (trip.guests && Number(trip.guests) <= 16) url.searchParams.set("numberOfGuests",trip.guests);
+      if (open) url.pathname = url.pathname.replace("/listings/","/checkout/");
+      link.href = tracking ? tracking.buildBookingEngineHandoffUrl(url.href,link) : url.href;
     });
   }
   function renderComparison() {
@@ -232,7 +242,7 @@
         showCapacityState(visibleCards().length, true);
       });
   }
-  document.querySelectorAll("[data-trip-link]").forEach(function(link) { originalLinks.set(link,link.getAttribute("href")); });
+  document.querySelectorAll("[data-trip-link],.catalog-opening a").forEach(function(link) { originalLinks.set(link,link.getAttribute("href")); });
   document.querySelectorAll('a[href]').forEach(function(link) {
     if (root.contains(link)) return;
     var url;

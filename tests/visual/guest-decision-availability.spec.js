@@ -92,3 +92,18 @@ test("without JavaScript, every home still has real details and a checkout path"
   expect(response.status()).toBe(200);
   await context.close();
 });
+
+test("an unavailable calendar keeps Sarasota groups over eight on the assistance path", async ({ page, isMobile }) => {
+  await registerStableNetwork(page);
+  await page.route("**/.netlify/functions/booking-availability**", route => route.fulfill({ status: 503 }));
+  await page.clock.setFixedTime(new Date("2026-12-13T16:00:00Z"));
+  await page.goto("/properties/sarasota-luxe/?arrive=2027-02-06&depart=2027-02-13&guests=12");
+  await expect(page.locator("form[data-booking-url]")).toHaveAttribute("data-availability-state", "failed");
+  const control = page.locator(isMobile ? ".g-mobile-booking [data-booking-action]" : "form [data-booking-action]");
+  await expect(control).toHaveText("Confirm group", { timeout: 2000 });
+  await control.click();
+  await expect(page).toHaveURL(/#ask-about-home$/);
+  const email = new URL(await page.locator("[data-question-email]").getAttribute("href"));
+  expect(email.searchParams.get("body")).toContain("12 guests");
+  expect(email.searchParams.get("body")).toContain("arrive=2027-02-06&depart=2027-02-13");
+});

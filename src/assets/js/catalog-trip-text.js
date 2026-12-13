@@ -17,5 +17,9 @@
     if (filter !== "all") return "No homes match this filter for these dates.";
     return "No home is open for these dates.";
   }
-  window.SeascapeTripText = { validDate: validDate, dateLabel: dateLabel, tripText: tripText, emptyAvailability: emptyAvailability };
+  function bookingLabel(link, word) {
+    link.textContent = word;
+    link.setAttribute("aria-label", word + " for " + link.getAttribute("aria-label").replace(/^.*? for /,""));
+  }
+  window.SeascapeTripText = { bookingLabel: bookingLabel, validDate: validDate, dateLabel: dateLabel, tripText: tripText, emptyAvailability: emptyAvailability };
 })();

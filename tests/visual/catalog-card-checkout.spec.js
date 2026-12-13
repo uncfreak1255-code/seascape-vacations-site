@@ -300,3 +300,47 @@ test('flexible dates keep "Check dates", and clearing open dates puts it back', 
     expect(link.event).toBe('catalog_book_direct_click');
   }
 });
+
+test('Sarasota party above eight can ask with the original trip and return to checkout at eight', async ({ page, isMobile }) => {
+  await visit(page, dates + '&guests=12');
+  await page.goto('/properties/sarasota-luxe/?' + dates + '&guests=12');
+  const form = page.locator('form[data-booking-url]');
+  await expect(form).toHaveAttribute('data-availability-state', 'open');
+  const action = page.locator(isMobile ? '.g-mobile-booking [data-booking-action]' : 'form [data-booking-action]');
+  expect(await action.innerText()).toMatch(/group/i);
+  await expect(page.locator('[data-property-checkout]')).not.toHaveAttribute('href', /checkout|listings/);
+  await expect(page.locator('a[href*="135881"]')).toHaveCount(0);
+  await action.click();
+  await expect(page).toHaveURL(/#ask-about-home$/);
+  const email = new URL(await page.locator('[data-question-email]').getAttribute('href'));
+  expect(email.searchParams.get('body')).toContain('12 guests');
+  expect(email.searchParams.get('body')).toContain('my group size');
+  expect(email.searchParams.get('body')).toContain('arrive=2026-11-07&depart=2026-11-14');
+  await form.locator('.g-guests').selectOption('8', { force: true });
+  await expect(page.locator('[data-property-checkout]')).toHaveAttribute('href', /checkout\/135881.*numberOfGuests=8/);
+  await expect(action).toHaveText('Book these dates');
+});
+
+test('Sarasota party of nine gets group help from cards and comparison without a booking event', async ({ page }) => {
+  await visit(page, dates + '&guests=9&compare=dockside-dreams,sarasota-luxe');
+  const buttons = page.locator('[data-booking-base][data-page-slug="sarasota-luxe"]');
+  const destinations = await links(buttons);
+  expect(destinations).toHaveLength(2);
+  for (const link of destinations) {
+    const url = new URL(link.href);
+    expect(url.pathname).toBe('/properties/sarasota-luxe/');
+    expect(url.hash).toBe('#ask-about-home');
+    expect(url.searchParams.get('guests')).toBe('9');
+    expect(url.searchParams.get('arrive')).toBe('2026-11-07');
+    expect(link.event).toBeNull();
+  }
+  await expect(page.locator('.catalog-check-dates[data-page-slug="dockside-dreams"]')).toHaveAttribute('href', /checkout\/206016.*numberOfGuests=9/);
+});
+
+test('Sarasota party carried into reviews cannot bypass group confirmation', async ({ page }) => {
+  await registerStableNetwork(page);
+  await page.goto('/reviews/?guests=12');
+  const link = page.locator('a[data-property-slug="sarasota-luxe"][data-property-booking-link]').first();
+  await expect(link).toHaveAttribute('href', /properties\/sarasota-luxe\/\?guests=12#ask-about-home$/, { timeout: 2000 });
+  await expect(link).not.toHaveAttribute('data-track-event', /booking/);
+});

@@ -405,16 +405,17 @@
     return nextHref;
   }
 
+  // Sarasota Luxe hosts 12 directly, but hosted checkout reduces larger parties to eight (#1224).
+  function needsGroupConfirmation(slug, guests) {
+    return slug === "sarasota-luxe" && Number(guests) > 8;
+  }
+
   function buildBookingEngineHandoffUrl(href, node) {
     if (!href || typeof URL !== "function") return href || "";
 
     var currentHref = currentPageHref();
-    var locationSearch = window.location && typeof window.location.search === "string"
-      ? window.location.search
-      : "";
-    var currentParams = typeof URLSearchParams === "function"
-      ? new URLSearchParams(locationSearch)
-      : null;
+    var currentParams = new URLSearchParams(window.location.search || "");
+    var data = node && node.dataset || {};
     var url;
 
     try {
@@ -427,97 +428,88 @@
       return url.toString();
     }
 
-    Array.from(url.searchParams.keys()).forEach(function (key) {
-      var paramValue = url.searchParams.get(key) || "";
+    var query = url.searchParams;
+    Array.from(query.keys()).forEach(function (key) {
+      var paramValue = query.get(key) || "";
       if (isSensitiveAnalyticsKey(key) || isSensitiveAnalyticsValue(paramValue)) {
-        url.searchParams.delete(key);
+        query.delete(key);
       }
     });
 
-    if (currentParams) {
-      BOOKING_ENGINE_HANDOFF_KEYS.forEach(function (key) {
+    BOOKING_ENGINE_HANDOFF_KEYS.forEach(function (key) {
         var value = (currentParams.get(key) || "").trim();
-        if (value && !isSensitiveAnalyticsKey(key) && !isSensitiveAnalyticsValue(value) && !url.searchParams.get(key)) {
-          url.searchParams.set(key, value);
+        if (value && !isSensitiveAnalyticsKey(key) && !isSensitiveAnalyticsValue(value) && !query.get(key)) {
+          query.set(key, value);
         }
-      });
-    }
+    });
 
     // Prefer an explicitly selected destination range; do not mix it with page dates.
     var dateKeys = ["start", "end", "startingDate", "endingDate"];
-    var explicitDates = dateKeys.some(function (key) { return url.searchParams.has(key); });
-    var trip = readTripParams(currentParams || new URLSearchParams());
+    var explicitDates = dateKeys.some(function (key) { return query.has(key); });
+    var trip = readTripParams(currentParams);
     var destinationTrip = readTripParams(new URLSearchParams({
-      arrive: url.searchParams.get("start") || url.searchParams.get("startingDate") || "",
-      depart: url.searchParams.get("end") || url.searchParams.get("endingDate") || "",
-      guests: url.searchParams.get("numberOfGuests") || trip.guests || ""
+      arrive: query.get("start") || query.get("startingDate") || "",
+      depart: query.get("end") || query.get("endingDate") || "",
+      guests: query.get("numberOfGuests") || trip.guests || ""
     }));
     var chosenTrip = explicitDates ? destinationTrip : trip;
-    dateKeys.forEach(function (key) { url.searchParams.delete(key); });
+    dateKeys.forEach(function (key) { query.delete(key); });
     if (chosenTrip.arrive) {
-      url.searchParams.set("start", chosenTrip.arrive);
-      url.searchParams.set("end", chosenTrip.depart);
+      query.set("start", chosenTrip.arrive);
+      query.set("end", chosenTrip.depart);
     }
-    url.searchParams.delete("numberOfGuests");
-    if (destinationTrip.guests) url.searchParams.set("numberOfGuests", destinationTrip.guests);
+    query.delete("numberOfGuests");
+    if (destinationTrip.guests) query.set("numberOfGuests", destinationTrip.guests);
 
-    var currentPagePath = getCurrentPagePath();
-    var currentPropertyMatch = currentPagePath.match(/^\/properties\/([^/]+)/i);
-    var propertySlug = node && node.dataset && node.dataset.propertySlug
-      ? node.dataset.propertySlug
-      : currentPropertyMatch
-        ? currentPropertyMatch[1]
-        : "";
-    var listingMatch = url.pathname.match(/\/(?:listings|checkout)\/([^/?#]+)/i);
-    var pathListingId = listingMatch ? listingMatch[1].trim() : "";
-    var listingId = pathListingId || (node && node.dataset && (node.dataset.listingId || node.dataset.bookingListingId)
-      ? (node.dataset.listingId || node.dataset.bookingListingId)
-      : "");
+    var current = getCurrentPagePath().match(/^\/properties\/([^/]+)/i);
+    var propertySlug = data.propertySlug || (current && current[1]) || "";
+    var match = url.pathname.match(/\/(?:listings|checkout)\/([^/?#]+)/i);
+    var pathListingId = match && match[1].trim();
+    var listingId = pathListingId || data.listingId || data.bookingListingId;
     if (pathListingId) {
       propertySlug = PROPERTY_SLUG_BY_LISTING_ID[pathListingId] || "";
-      url.searchParams.set("listing_id", pathListingId);
+      if (needsGroupConfirmation(propertySlug, destinationTrip.guests)) {
+        var help = new URL("/properties/" + propertySlug + "/#ask-about-home", currentHref);
+        if (chosenTrip.arrive) {
+          help.searchParams.set("arrive", chosenTrip.arrive);
+          help.searchParams.set("depart", chosenTrip.depart);
+        }
+        help.searchParams.set("guests", destinationTrip.guests);
+        return help.href;
+      }
+      query.set("listing_id", pathListingId);
       if (propertySlug) {
-        url.searchParams.set("property_slug", normalizeTrackingValue(propertySlug));
+        query.set("property_slug", normalizeTrackingValue(propertySlug));
       }
     } else {
       if (!propertySlug && listingId) {
         propertySlug = PROPERTY_SLUG_BY_LISTING_ID[String(listingId).trim()] || "";
       }
-      if (listingId && !url.searchParams.get("listing_id")) {
-        url.searchParams.set("listing_id", String(listingId).trim());
+      if (listingId && !query.get("listing_id")) {
+        query.set("listing_id", String(listingId).trim());
       }
-      if (propertySlug && !url.searchParams.get("property_slug")) {
-        url.searchParams.set("property_slug", normalizeTrackingValue(propertySlug));
+      if (propertySlug && !query.get("property_slug")) {
+        query.set("property_slug", normalizeTrackingValue(propertySlug));
       }
     }
 
-    var sourceContext = getSourceContext();
-    if (!url.searchParams.get("utm_source") && sourceContext.ai_platform) {
-      url.searchParams.set("utm_source", normalizeTrackingValue(sourceContext.ai_platform));
+    function add(key, value) {
+      if (value && !query.get(key)) query.set(key, value);
     }
-    if (!url.searchParams.get("utm_medium") && sourceContext.source_context === "ai_referral") {
-      url.searchParams.set("utm_medium", "ai-referral");
+    var source = getSourceContext();
+    if (source.ai_platform) add("utm_source", normalizeTrackingValue(source.ai_platform));
+    if (source.source_context === "ai_referral") {
+      add("utm_medium", "ai-referral");
+      add("utm_campaign", "site-handoff");
+      add("ref", "ai-site-handoff");
     }
-    if (!url.searchParams.get("utm_campaign") && sourceContext.source_context === "ai_referral") {
-      url.searchParams.set("utm_campaign", "site-handoff");
+    var content = data.pageSlug || data.guideSlug || data.trackLabel || data.placement;
+    add("utm_content", normalizeTrackingValue(content || slugFromPath(getCurrentPagePath())));
+    if (!query.get("sv_session_id")) {
+      query.set("sv_session_id", getStoredHandoffSessionId());
     }
-    if (!url.searchParams.get("utm_content")) {
-      var contentSource = node && node.dataset
-        ? node.dataset.pageSlug || node.dataset.guideSlug || node.dataset.trackLabel || node.dataset.placement || ""
-        : "";
-      var normalizedContent = normalizeTrackingValue(contentSource || slugFromPath(getCurrentPagePath()));
-      if (normalizedContent) {
-        url.searchParams.set("utm_content", normalizedContent);
-      }
-    }
-    if (!url.searchParams.get("ref") && sourceContext.source_context === "ai_referral") {
-      url.searchParams.set("ref", "ai-site-handoff");
-    }
-    if (!url.searchParams.get("sv_session_id")) {
-      url.searchParams.set("sv_session_id", getStoredHandoffSessionId());
-    }
-    if (!url.searchParams.get("sv_handoff_id")) {
-      url.searchParams.set("sv_handoff_id", createTrackingId("svh"));
+    if (!query.get("sv_handoff_id")) {
+      query.set("sv_handoff_id", createTrackingId("svh"));
     }
 
     return url.toString();
@@ -545,7 +537,13 @@
 
     Array.prototype.forEach.call(document.querySelectorAll("a[href]"), function (node) {
       preserveTripLink(node);
-      syncBookingEngineLink(node);
+      if (node.dataset && node.dataset.placement === "catalog_recent_opening") return;
+      var destination = syncBookingEngineLink(node);
+      if (destination && destination.endsWith("#ask-about-home") && node.dataset && node.dataset.trackEvent &&
+          !node.hasAttribute("data-booking-base") && !node.closest("[data-property-page]")) {
+        node.removeAttribute("data-track-event");
+        node.removeAttribute("target");
+      }
     });
   }
 
