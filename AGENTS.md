@@ -105,6 +105,8 @@ their measurement ends. Visual redesigns follow
   unchanged full verification. On a dirty worktree, stage new files first:
   the gate then diffs the working tree from where the branch left
   `origin/main`, and it stops and names any untracked file.
+- Before closeout on a booking, guide-handoff, email-capture or owner-inquiry
+  change, load the `verify-seascape-site` skill.
 
 ## Deploy
 
