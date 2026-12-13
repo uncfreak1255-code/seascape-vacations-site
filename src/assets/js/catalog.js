@@ -134,6 +134,7 @@
   function render() {
     // Even a render with no date request supersedes an outstanding response.
     availabilityRequest++;
+    document.dispatchEvent(new CustomEvent("catalog-trip-pending"));
     openHomes = [];
     labels(true);
     document.querySelectorAll("[data-trip-summary]").forEach(function (node) { node.textContent = tripText(); });
@@ -236,6 +237,9 @@
         document.getElementById("catalog-empty-copy").textContent = reasons.slice(0, 6).join(" ") || "Try different dates, or call us.";
         status.textContent = tripText() + ". " + (openCount === 0 ? emptyMessage : "Open homes are shown below.");
         refreshResults();
+        if (openCount) document.dispatchEvent(new CustomEvent("catalog-availability", {
+          detail: { trip: { ...trip }, homes: openHomes.slice() }
+        }));
       })
       .catch(function () {
         if (request !== availabilityRequest) return;
