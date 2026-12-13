@@ -1,7 +1,10 @@
+const { paidHomes } = require("../../src/_data/poolHeatPolicy.json");
+
 const CHECKOUT_POOL_HEAT_TARGETS = [
   { path: "/stays/heated-pool-vacation-rentals-bradenton/", status: 200 },
   { path: "/stays/vacation-rentals-near-img-academy/", status: 200 }
 ];
+const PAID_PROPERTY_ROUTES = Object.keys(paidHomes).map((slug) => `/properties/${slug}/`);
 
 const CHECKOUT_RATE = "$40 per selected night, with no per-stay cap";
 const MANUAL_RATE = "If you arrange pool heat separately with us, it is $40 per night, capped at $280 per stay.";
@@ -18,7 +21,52 @@ function textOnly(html) {
     .replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
 }
 
+function validatePaidPropertyPoolHeat(route, html, requireIncludes, requireExcludes) {
+  const rules = html.match(/<ul\b[^>]*class=["'][^"']*\bg-know-rules\b[^"']*["'][^>]*>([\s\S]*?)<\/ul>/i)?.[1];
+  const cost = html.match(/<p\b[^>]*class=["'][^"']*\bg-know-cost\b[^"']*["'][^>]*>([\s\S]*?)<\/p>/i)?.[1];
+  if (!rules || !cost) throw new Error(`${route} is missing property rules or booking cost copy`);
+  const policy = textOnly(rules);
+  requireIncludes(`${route} house rules`, policy, [
+    "optional pool heat at checkout on our booking site", CHECKOUT_RATE,
+    "Choose the number of nights at checkout.", MANUAL_RATE, MANUAL_NIGHTS,
+    "For these separate arrangements, individual nights cannot be selected.",
+    "Approved long-stay flat rates still apply",
+    "inclusions already confirmed in your reservation messages are honored",
+    "For heat arranged separately, contact us to confirm the nights, total charge, payment instructions and heating start time.",
+    "For late-day requests or mid-stay requests on an approved long-stay rate, we confirm the billable nights and price individually before payment.",
+    "A request alone does not turn on the heat.", "Water temperature depends on the weather."
+  ]);
+  requireIncludes(`${route} booking cost copy`, textOnly(cost), [
+    "You can add optional pool heat at checkout on our booking site.",
+    "For heat arranged separately and other optional extras, confirm the terms with us before you book."
+  ]);
+  requireExcludes(route, html, [
+    ...STALE_CHECKOUT_COPY, "Optional extras, such as pool heat, need confirmation",
+    "Pool heat is optional at $40 per night, capped at $280 per stay.",
+    "There is no charge for pool heat at The Coastal.",
+    "Pool heat is included with every stay at Relaxing Oasis"
+  ]);
+  for (const sentence of textOnly(html).split(/[.!?]/)) {
+    if (/capped at \$280\b/i.test(sentence)) {
+      requireIncludes(`${route} manual cap qualification`, sentence, ["arrange pool heat separately"]);
+    }
+    if (/individual nights cannot be selected/i.test(sentence)) {
+      requireIncludes(`${route} manual night qualification`, sentence, ["separate arrangements"]);
+    }
+  }
+  const schemas = [...html.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)]
+    .map((match) => JSON.parse(match[1]));
+  const answer = schemas.find((schema) => schema["@type"] === "FAQPage")?.mainEntity
+    ?.find((item) => item.name === "Is pool heating included?")?.acceptedAnswer?.text;
+  if (typeof answer !== "string") throw new Error(`${route} is missing pool-heat FAQ schema`);
+  requireIncludes(`${route} FAQ schema`, answer, [CHECKOUT_RATE, MANUAL_RATE, MANUAL_NIGHTS]);
+  requireIncludes(`${route} visible FAQ parity`, policy, [textOnly(answer)]);
+}
+
 function validateCheckoutPoolHeat(route, html, requireIncludes, requireExcludes) {
+  if (PAID_PROPERTY_ROUTES.includes(route)) {
+    return validatePaidPropertyPoolHeat(route, html, requireIncludes, requireExcludes);
+  }
   if (!CHECKOUT_POOL_HEAT_TARGETS.some((target) => target.path === route)) return;
   const visible = textOnly(html);
   requireIncludes(route, visible, [
@@ -51,4 +99,4 @@ function validateCheckoutPoolHeat(route, html, requireIncludes, requireExcludes)
   }
 }
 
-module.exports = { CHECKOUT_POOL_HEAT_TARGETS, validateCheckoutPoolHeat };
+module.exports = { CHECKOUT_POOL_HEAT_TARGETS, PAID_PROPERTY_ROUTES, validateCheckoutPoolHeat };

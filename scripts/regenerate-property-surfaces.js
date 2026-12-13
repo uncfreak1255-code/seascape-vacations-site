@@ -2,6 +2,7 @@
 
 const fs = require("fs");
 const path = require("path");
+const poolHeatPolicy = require("../src/_data/poolHeatPolicy.json");
 
 const DEFAULT_PROJECT_ROOT = path.resolve(__dirname, "..");
 const DEFAULT_FALLBACK_PATH = path.join(DEFAULT_PROJECT_ROOT, "src", "_data", "properties-fallback.json");
@@ -207,14 +208,31 @@ function loadProperties(fallbackPath) {
   return properties;
 }
 
+// Keep the fallback catalog self-contained for every consumer, while editing the
+// common paid-heat wording only once. Free-home policies stay property-specific.
+function applyPaidPoolHeatPolicy(properties) {
+  return properties.map((property) => {
+    const listingId = poolHeatPolicy.paidHomes[property.slug];
+    if (!listingId) return property;
+    if (String(property.listingId || property.id) !== listingId || !property.guestFacts) {
+      throw new Error(`Pool-heat policy identity/facts mismatch for ${property.slug}`);
+    }
+    return {
+      ...property,
+      guestFacts: { ...property.guestFacts, poolHeat: poolHeatPolicy.paidPolicy }
+    };
+  });
+}
+
 function regeneratePropertySurfaces({
   projectRoot = DEFAULT_PROJECT_ROOT,
   fallbackPath = path.join(projectRoot, "src", "_data", "properties-fallback.json"),
   llmsPath = path.join(projectRoot, "src", "llms.txt"),
   dryRun = false
 } = {}) {
-  const properties = loadProperties(fallbackPath);
+  const properties = applyPaidPoolHeatPolicy(loadProperties(fallbackPath));
   const changed = [];
+  writeIfChanged(fallbackPath, `${JSON.stringify(properties, null, 2)}\n`, changed, dryRun, projectRoot);
   const llms = fs.readFileSync(llmsPath, "utf8");
   const nextLlms = replaceLlmsPropertiesBlock(llms, properties);
   writeIfChanged(llmsPath, nextLlms, changed, dryRun, projectRoot);
@@ -253,7 +271,9 @@ function parseArgs(argv) {
 function printHelp() {
   console.log(`Usage: node scripts/regenerate-property-surfaces.js [--dry-run] [--check]
 
-Regenerates property fact surfaces from src/_data/properties-fallback.json:
+Regenerates property fact surfaces:
+- src/_data/poolHeatPolicy.json -> six paid-home policies in properties-fallback.json
+- src/_data/properties-fallback.json -> the following surfaces
 - src/llms.txt property bullets
 - src/properties/<slug>/index.njk counts and JSON-LD amenity facts
 
@@ -291,6 +311,7 @@ if (require.main === module) {
 
 module.exports = {
   AMENITY_LABELS,
+  applyPaidPoolHeatPolicy,
   generateLlmsPropertiesBlock,
   regeneratePropertySurfaces,
   renderAmenityLabels,

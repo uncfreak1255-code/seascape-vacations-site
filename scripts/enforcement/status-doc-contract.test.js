@@ -358,6 +358,8 @@ test("active pool-heat instructions preserve the cap and property exceptions", (
     assert.doesNotMatch(text, /never included|optional extra at \*\*every managed home\*\*/i);
     assert.match(text, /Coastal/);
     assert.match(text, /\$280/);
+    assert.match(text, /checkout[^.\n]*(?:no (?:per-stay )?cap)/i);
+    assert.match(text, /Relaxing Oasis/);
   }
   assert.match(plan, /automatically.*unless.*declines/);
   assert.match(plan, /long-stay flat rates/);

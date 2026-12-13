@@ -1,5 +1,6 @@
 const { test, expect } = require("@playwright/test");
 const { gotoMarketingRoute } = require("./test-helpers");
+const { paidHomes } = require("../../src/_data/poolHeatPolicy.json");
 
 for (const slug of ["heated-pool-vacation-rentals-bradenton", "vacation-rentals-near-img-academy"]) {
   test(`${slug}: checkout and manual heat remain readable on desktop and phone`, async ({ page }) => {
@@ -34,5 +35,39 @@ for (const slug of ["heated-pool-vacation-rentals-bradenton", "vacation-rentals-
     expect(box).not.toBeNull();
     expect(box.x).toBeGreaterThanOrEqual(0);
     expect(box.x + box.width).toBeLessThanOrEqual(dimensions.viewport + 1);
+  });
+}
+
+for (const slug of [...Object.keys(paidHomes), "coastal-stay", "relaxing-oasis"]) {
+  test(`${slug}: property heat rules remain readable on desktop and phone`, async ({ page }) => {
+    await gotoMarketingRoute(page, { slug, path: `/properties/${slug}/?sv_developer=1` });
+    const details = page.locator("#before-booking details").filter({ hasText: "House rules" });
+    await details.locator("summary").click();
+    const rules = details.locator(".g-know-rules");
+    await expect(rules).toBeVisible();
+    const cost = page.locator(".g-know-cost");
+    if (paidHomes[slug]) {
+      await expect(rules).toContainText("$40 per selected night, with no per-stay cap");
+      await expect(rules).toContainText("Choose the number of nights at checkout.");
+      await expect(rules).toContainText("If you arrange pool heat separately with us, it is $40 per night, capped at $280 per stay.");
+      await expect(rules).toContainText("For heat arranged separately, a request before arrival covers the whole stay; a request after arrival covers all remaining nights.");
+      await expect(cost).toContainText("You can add optional pool heat at checkout on our booking site.");
+      await expect(cost).toContainText("For heat arranged separately and other optional extras");
+      await expect(cost).not.toContainText("Optional extras, such as pool heat, need confirmation");
+    } else {
+      await expect(rules).toContainText(slug === "coastal-stay"
+        ? "There is no charge for pool heat at The Coastal."
+        : "Pool heat is included with every stay at Relaxing Oasis, at no extra charge.");
+      await expect(rules).not.toContainText("$40");
+      await expect(rules).not.toContainText("$280");
+      if (slug === "coastal-stay") await expect(rules).toContainText("turns on automatically");
+      if (slug === "relaxing-oasis") await expect(rules).not.toContainText("automatically");
+    }
+    const width = await page.evaluate(() => ({ viewport: document.documentElement.clientWidth, content: document.documentElement.scrollWidth }));
+    expect(width.content).toBeLessThanOrEqual(width.viewport + 1);
+    const box = await rules.boundingBox();
+    expect(box).not.toBeNull();
+    expect(box.x).toBeGreaterThanOrEqual(0);
+    expect(box.x + box.width).toBeLessThanOrEqual(width.viewport + 1);
   });
 }
