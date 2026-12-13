@@ -8,17 +8,19 @@ const { applyStayFacts } = require("../../src/_data/stayFacts");
 const { targets, validateTargetResponse } = require("../recovery/assert-live-smoke");
 
 const SLUGS = ["heated-pool-vacation-rentals-bradenton", "vacation-rentals-near-img-academy"];
-const CHECKOUT_RATE = /\$40 per selected night, with no per-stay cap/;
+const CHECKOUT_OPTION = /If pool heat appears at checkout on our booking site, it is optional\./;
+const CHECKOUT_PRICE_CUE = /Check the price shown before you pay\./;
 const MANUAL_RATE = /If you arrange pool heat separately with us, it is \$40 per night, capped at \$280 per stay\./;
 const MANUAL_NIGHTS = /For heat arranged separately, a request before arrival covers the whole stay; a request after arrival covers all remaining nights\./;
-const STALE_COPY = /not a checkout toggle|cannot turn it on in the booking form|You cannot pick individual nights\.|Whole-stay add-on/;
+const STALE_COPY = /not a checkout toggle|cannot turn it on in the booking form|You cannot pick individual nights\.|Whole-stay add-on|per selected night|choose (?:the number of|how many) nights|no per-stay cap/i;
 
 function page(slug) {
   return applyStayFacts(structuredClone(Object.values(seoPages).flat().find((entry) => entry.slug === slug)), properties);
 }
 
 function assertSeparateTerms(copy) {
-  assert.match(copy, CHECKOUT_RATE);
+  assert.match(copy, CHECKOUT_OPTION);
+  assert.match(copy, CHECKOUT_PRICE_CUE);
   assert.match(copy, MANUAL_RATE);
   assert.match(copy, MANUAL_NIGHTS);
   assert.doesNotMatch(copy, STALE_COPY);
@@ -30,12 +32,11 @@ function stringLeaves(value) {
   return Object.values(value).flatMap(stringLeaves);
 }
 
-test("checkout source separates selected-night pricing from capped manual arrangements", () => {
+test("checkout source separates checkout options from capped manual arrangements without promising night selection", () => {
   const heated = page(SLUGS[0]);
   const img = page(SLUGS[1]);
   for (const entry of [heated, img]) {
     assertSeparateTerms(entry.geoIntro);
-    assert.match(entry.geoIntro, /Choose the number of nights at checkout/);
     assert.match(entry.geoIntro, /For these separate arrangements, individual nights cannot be selected\./);
     assert.match(entry.geoIntro, /Approved long-stay flat rates still apply/);
     assert.match(entry.geoIntro, /inclusions already confirmed in your reservation messages are honored/);
@@ -47,21 +48,21 @@ test("checkout source separates selected-night pricing from capped manual arrang
       assert.match(sentence, /arrange pool heat separately/, `${entry.slug}: every cap must name the manual arrangement`);
     }
   }
-  assert.match(heated.description, /direct-checkout heat.*\$40 per selected night.*no per-stay cap/i);
+  assert.match(heated.description, /check the price of optional pool heat/i);
   assert.doesNotMatch(heated.description, /\$280/);
   assertSeparateTerms(heated.intro);
   const cost = heated.faqs.find((faq) => faq.question === "How much does pool heat cost?");
   const nights = heated.faqs.find((faq) => faq.question === "Can I heat the pool for only some of the nights?");
   assertSeparateTerms(cost.answer);
   assertSeparateTerms(nights.answer);
-  assert.match(nights.answer, /^Yes, when you add optional pool heat at checkout on our booking site\./);
-  assert.match(nights.answer, /Choose the number of nights at checkout/);
+  assert.match(nights.answer, /^Check the options for your stay before you book\./);
   const highlight = heated.decisionHighlights.find((item) => item.label === "Optional checkout heat");
   assert.ok(highlight);
-  assert.match(highlight.value, CHECKOUT_RATE);
-  assert.match(highlight.value, /Choose the number of nights at checkout/);
+  assert.match(highlight.value, CHECKOUT_OPTION);
+  assert.match(highlight.value, CHECKOUT_PRICE_CUE);
   assert.doesNotMatch(highlight.value, /\$280|whole stay|remaining nights/);
-  assert.match(img.heroBookingAction.note, CHECKOUT_RATE);
+  assert.match(img.heroBookingAction.note, CHECKOUT_OPTION);
+  assert.match(img.heroBookingAction.note, CHECKOUT_PRICE_CUE);
   assert.match(img.heroBookingAction.note, /The spa and the pool cannot warm at the same time\./);
   assert.match(img.heroBookingAction.note, /Pets are not permitted\./);
 });
@@ -77,7 +78,7 @@ test("built checkout copy, metadata and FAQ schema agree without changing free-h
       const metadata = [...html.matchAll(/<meta[^>]+(?:name="description"|property="og:description"|name="twitter:description")[^>]*>/g)];
       assert.equal(metadata.length, 3, "description, Open Graph and Twitter descriptions must be checked");
       for (const meta of metadata) {
-        assert.match(meta[0], CHECKOUT_RATE);
+        assert.match(meta[0], /check the price of optional pool heat/i);
         assert.doesNotMatch(meta[0], /\$280/);
       }
       const schemas = [...html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)].map((match) => JSON.parse(match[1]));
@@ -103,8 +104,8 @@ test("checkout smoke rejects wrong prices, blurred manual terms and schema-only 
     const html = fs.readFileSync(path.resolve(__dirname, `../../_site/stays/${slug}/index.html`), "utf8");
     const validate = (body) => validateTargetResponse(target, { statusCode: 200, body });
     for (const [before, after] of [
-      ["$40 per selected night, with no per-stay cap", "$40 per night, capped at $280 per stay"],
-      ["Choose the number of nights at checkout", "You cannot pick individual nights."],
+      ["If pool heat appears at checkout on our booking site, it is optional.", "Pool heat is automatically added to checkout."],
+      ["Check the price shown before you pay.", "Choose the number of nights at checkout."],
       ["If you arrange pool heat separately with us, it is $40 per night, capped at $280 per stay.", "Pool heat is $40 per night, with no cap."],
       ["a request after arrival covers all remaining nights", "a request after arrival covers any nights you select"],
       ["At Relaxing Oasis, pool heat comes with every stay at no extra charge.", "At Relaxing Oasis, pool heat costs $40."]
@@ -112,6 +113,7 @@ test("checkout smoke rejects wrong prices, blurred manual terms and schema-only 
       assert.ok(html.includes(before), `${slug}: mutation must change real output`);
       assert.throws(() => validate(html.replaceAll(before, after)), /missing current live marker|stale live marker/);
     }
+    assert.throws(() => validate(html.replace("</main>", "<p>Choose the number of nights at checkout.</p></main>")), /stale live marker/);
     const headOnly = `<head>${html.replace(/<head\b[^>]*>[\s\S]*?<\/head>/gi, "").replace(/<\/?(?:html|body)\b[^>]*>/gi, "")}</head><body></body>`;
     assert.throws(() => validate(headOnly), /missing current live marker/);
     const scriptOnly = JSON.stringify(html).replaceAll("<", "\\u003c");
@@ -124,11 +126,11 @@ test("checkout smoke rejects wrong prices, blurred manual terms and schema-only 
     }
     if (slug === SLUGS[0]) {
       const schemaOnly = html.replace(/(<script\b[^>]*type="application\/ld\+json"[^>]*>)([\s\S]*?)(<\/script>)/gi,
-        (match, open, json, close) => open + json.replaceAll("$40 per selected night, with no per-stay cap", "$40 per night, capped at $280 per stay") + close);
+        (match, open, json, close) => open + json.replaceAll("If pool heat appears at checkout on our booking site, it is optional.", "Pool heat is mandatory at checkout.") + close);
       assert.notEqual(schemaOnly, html);
       assert.throws(() => validate(schemaOnly), /FAQ schema.*missing current live marker/);
       const differentAnswer = html.replace(/(<script\b[^>]*type="application\/ld\+json"[^>]*>)([\s\S]*?)(<\/script>)/gi,
-        (match, open, json, close) => open + json.replaceAll("Choose the number of nights at checkout.", "Choose the number of nights at checkout. Extra schema-only sentence.") + close);
+        (match, open, json, close) => open + json.replaceAll("Check the price shown before you pay.", "Check the price shown before you pay. Extra schema-only sentence.") + close);
       assert.notEqual(differentAnswer, html);
       assert.throws(() => validate(differentAnswer), /visible FAQ parity.*missing current live marker/);
     }

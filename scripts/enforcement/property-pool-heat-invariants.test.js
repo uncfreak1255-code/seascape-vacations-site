@@ -130,7 +130,7 @@ test("built Relaxing Oasis FAQ, cost answer and AI discovery agree on included p
   assert.match(answer, /Water temperature depends on the weather/);
   assert.ok(built("llms.txt").includes(answer), "LLM answer and AI summary must stay consistent");
   const paid = built("properties/the-oasis/index.html");
-  assert.match(paid, /You can add optional pool heat at checkout on our booking site\./);
+  assert.match(paid, /If pool heat appears at checkout on our booking site, it is optional\./);
   assert.doesNotMatch(paid, /Optional extras, such as pool heat, need confirmation/);
   assert.match(paid, /\$40 per night, capped at \$280 per stay/);
 });
