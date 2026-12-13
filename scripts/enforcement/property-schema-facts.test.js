@@ -21,14 +21,6 @@ test("property template schema facts match fallback counts and amenity labels", 
     const vacationRentalSchema = extractJsonLdObjects(template).find((item) => item["@type"] === "VacationRental");
     const accommodation = vacationRentalSchema?.containsPlace;
 
-    if (property.slug === "relaxing-oasis") {
-      // The page is indexable while VacationRental markup still requires verified coordinates.
-      assert.match(template, /<meta name="robots" content="index, follow">/);
-      assert.equal(vacationRentalSchema, undefined);
-      const canonical = `https://seascape-vacations.com/properties/${property.slug}/`;
-      assert.ok(readBuilt("sitemap.xml").includes(`<loc>${canonical}</loc>`));
-      continue;
-    }
     assert.ok(vacationRentalSchema, `${property.slug} must publish VacationRental schema`);
     assert.ok(accommodation, `${property.slug} VacationRental schema must include containsPlace accommodation facts`);
     assert.equal(accommodation.numberOfBedrooms, property.bedrooms, `${property.slug} schema bedroom count must match fallback`);

@@ -157,9 +157,6 @@ test("built entity graph keeps one org identity and matching VacationRental ids"
   assert.ok(relaxing, "relaxing-oasis must remain in property data");
   const relaxingHtml = readBuilt("properties", "relaxing-oasis", "index.html");
   const relaxingRentals = extractJsonLdObjects(relaxingHtml).filter((node) => node["@type"] === "VacationRental");
-  assert.equal(
-    relaxingRentals.length,
-    0,
-    "Relaxing Oasis has no verified coordinates, so VacationRental stays omitted"
-  );
+  assert.equal(relaxingRentals.length, 1, "Relaxing Oasis publishes one VacationRental from its area-level coordinates");
+  assert.equal(relaxingRentals[0]["@id"], `${site.url}/properties/relaxing-oasis/#rental`);
 });

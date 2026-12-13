@@ -260,7 +260,9 @@ test("property reviews stay nested under one complete VacationRental entity", ()
     const standaloneReviews = schemaObjects.filter((item) => item["@type"] === "Review");
 
     if (property.slug === "relaxing-oasis") {
-      assert.equal(vacationRentals.length, 0);
+      // No guest reviews yet, so the one VacationRental carries none.
+      assert.equal(vacationRentals.length, 1);
+      assert.equal(vacationRentals[0].review, undefined);
       assert.equal(standaloneReviews.length, 0);
       assert.equal(property.guestFacts.reviews.length, 0);
       continue;

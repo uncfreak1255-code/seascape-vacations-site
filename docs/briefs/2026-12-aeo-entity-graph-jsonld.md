@@ -88,7 +88,7 @@ Preserve existing on-page links only (schema repair; no new link work).
 
 ## Source And Proof Constraints
 
-- property truth needed: use existing latitudes/longitudes only; Relaxing Oasis has none, so no VacationRental there
+- property truth needed: use existing latitudes/longitudes only; Relaxing Oasis uses area-level Hostaway coordinates rounded to two decimals (added 2026-12-13 after Search Console reported `Missing field "geo"`)
 - owner proof asset needed: none
 - claims that are off-limits: fee percents, aggregateRating/reviewCount, invented hours, invented coordinates, robots/training-crawler policy, public copy name rewrites
 - Seascape-specific proof: canonical `#organization` node from `site.json`
@@ -139,5 +139,5 @@ Preserve existing on-page links only (schema repair; no new link work).
 - homepage WebSite uses `#website`
 - guides/research include the canonical org node
 - VacationRental ids use `#rental` only
-- Relaxing Oasis still omits VacationRental without inventing coordinates
+- Relaxing Oasis publishes VacationRental from area-level (two-decimal) coordinates, never invented or exact ones
 - entity-graph consistency test and `verify:jsonld` pass
