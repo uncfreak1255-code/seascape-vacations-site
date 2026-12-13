@@ -82,7 +82,10 @@ async function render(slug, { lat, lng }, radiusM = 1609, z = 15, w = 700, h = 5
 }
 
 (async () => {
+  // Optional slugs (node scripts/maps/build-area-maps.js relaxing-oasis) redraw only those maps.
+  const only = process.argv.slice(2);
   for (const [slug, row] of Object.entries(locations)) {
+    if (only.length && !only.includes(slug)) continue;
     await render(slug, row.center);
   }
 })().catch((error) => {

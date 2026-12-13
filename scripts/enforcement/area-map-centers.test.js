@@ -10,7 +10,7 @@ const { normalizeProperties } = require("../../src/_data/properties");
 
 // The repo is public, so it holds only the area-level schema points (Hostaway
 // rounded to two decimals, within ~0.5 mi of the house), never exact ones.
-const MAPPED_SLUGS = ["dockside-dreams", "the-oasis", "sarasota-luxe", "river-house", "bradenton-pool-home", "blue-house", "coastal-stay"];
+const MAPPED_SLUGS = ["dockside-dreams", "the-oasis", "sarasota-luxe", "river-house", "bradenton-pool-home", "blue-house", "coastal-stay", "relaxing-oasis"];
 const HOUSE = Object.fromEntries(
   normalizeProperties(fallbackProperties)
     .filter((property) => MAPPED_SLUGS.includes(property.slug))
