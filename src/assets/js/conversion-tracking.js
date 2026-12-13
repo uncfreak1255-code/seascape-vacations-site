@@ -208,9 +208,7 @@
   }
 
   function isSameDocumentHashNavigation(href) {
-    var locationHref = typeof window !== "undefined" && window.location && window.location.href
-      ? window.location.href
-      : "";
+    var locationHref = window.location?.href;
     if (!href || !locationHref || typeof URL !== "function") return false;
     try {
       var current = new URL(locationHref);
@@ -282,7 +280,7 @@
     if (/^\d+$/.test(guests) && Number.isSafeInteger(Number(guests)) && Number(guests) > 0) trip.guests = String(Number(guests));
     var area = params.get("area") || "";
     if (["anna-maria-island", "ami", "bradenton", "sarasota", "waterfront", "pet-friendly"].indexOf(area) !== -1) trip.area = area;
-    var slugs = Object.keys(PROPERTY_SLUG_BY_LISTING_ID).map(function (id) { return PROPERTY_SLUG_BY_LISTING_ID[id]; });
+    var slugs = Object.values(PROPERTY_SLUG_BY_LISTING_ID);
     var compare = (params.get("compare") || "").split(",").filter(function (slug, index, all) { return slugs.indexOf(slug) !== -1 && all.indexOf(slug) === index; }).slice(0, 3);
     if (compare.length) trip.compare = compare.join(",");
     return trip;
@@ -323,6 +321,11 @@
     var url = new URL(location.href);
     TRIP_MEMORY_FIELDS.forEach(function (key) { if (trip[key]) url.searchParams.set(key, trip[key]); });
     window.history.replaceState(window.history.state, "", url.pathname + url.search + url.hash);
+    try {
+      if (window.sessionStorage.seascapeTripRestored) return;
+      trackEvent("guest_trip_restored", {has_dates: !!trip.arrive, has_guests: !!trip.guests});
+      window.sessionStorage.seascapeTripRestored = "1";
+    } catch { /* Storage or analytics may be blocked. Keep booking available. */ }
   }
 
   function preserveTripLink(node) {
@@ -337,8 +340,7 @@
     if (!["arrive", "depart", "checkin", "checkout"].some(function (key) { return url.searchParams.has(key); })) {
       if (trip.arrive) { url.searchParams.set("arrive", trip.arrive); url.searchParams.set("depart", trip.depart); }
     }
-    if (trip.guests && !url.searchParams.has("guests")) url.searchParams.set("guests", trip.guests);
-    ["area", "compare"].forEach(function (key) { if (trip[key] && !url.searchParams.has(key)) url.searchParams.set(key, trip[key]); });
+    ["guests", "area", "compare"].forEach(function (key) { if (trip[key] && !url.searchParams.has(key)) url.searchParams.set(key, trip[key]); });
     var campaign = (currentParams.get("utm_campaign") || "").trim().toLowerCase();
     var promo = (currentParams.get("promo") || "").trim().toLowerCase();
     var preserveSave50 = ["save50_welcome", "guest_social_proof"].indexOf(campaign) !== -1 || promo === "save50";
@@ -350,6 +352,15 @@
       });
     }
     if (Object.keys(trip).length || preserveSave50) node.setAttribute("href", url.toString());
+  }
+
+  function copyHandoffParams(currentParams, query) {
+    BOOKING_ENGINE_HANDOFF_KEYS.forEach(function (key) {
+      var value = (currentParams.get(key) || "").trim();
+      if (value && !isSensitiveAnalyticsKey(key) && !isSensitiveAnalyticsValue(value) && !query.get(key)) {
+        query.set(key, value);
+      }
+    });
   }
 
   function syncFunnelLineageLink(node) {
@@ -376,12 +387,7 @@
 
     if (!isBookingEngine && typeof URLSearchParams === "function") {
       var currentParams = new URLSearchParams(window.location && typeof window.location.search === "string" ? window.location.search : "");
-      BOOKING_ENGINE_HANDOFF_KEYS.forEach(function (key) {
-        var value = (currentParams.get(key) || "").trim();
-        if (value && !isSensitiveAnalyticsKey(key) && !isSensitiveAnalyticsValue(value) && !url.searchParams.get(key)) {
-          url.searchParams.set(key, value);
-        }
-      });
+      copyHandoffParams(currentParams, url.searchParams);
     }
 
     if (!url.searchParams.get(GUIDE_DIRECT_CLICK_PARAM)) {
@@ -436,12 +442,7 @@
       }
     });
 
-    BOOKING_ENGINE_HANDOFF_KEYS.forEach(function (key) {
-        var value = (currentParams.get(key) || "").trim();
-        if (value && !isSensitiveAnalyticsKey(key) && !isSensitiveAnalyticsValue(value) && !query.get(key)) {
-          query.set(key, value);
-        }
-    });
+    copyHandoffParams(currentParams, query);
 
     // Prefer an explicitly selected destination range; do not mix it with page dates.
     var dateKeys = ["start", "end", "startingDate", "endingDate"];

@@ -10,6 +10,13 @@ export function showTotals(root, trip, homes, dialog) {
   const pending = new Set();
   const timers = [];
   const defaults = new Map(spans.map(span => [span, span.textContent]));
+  function trackResult(slug, status) {
+    try {
+      window.SeascapeConversionTracking?.trackEvent("catalog_quote_result", {
+        page_slug: slug, quote_status: status
+      });
+    } catch { /* A tracking outage must not change the displayed price. */ }
+  }
   const eligible = new Set(homes.filter(slug => {
     const link = root.querySelector('.catalog-card[data-property="' + CSS.escape(slug) + '"] [data-booking-base]');
     return link && !link.closest(".catalog-card").hidden && link.pathname.startsWith("/checkout/");
@@ -38,13 +45,20 @@ export function showTotals(root, trip, homes, dialog) {
       });
       const data = response.ok && await response.json();
       if (!pending.has(controller)) return;
-      if (!Number.isFinite(data?.total) || data.total <= 0) return show(slug);
+      if (!Number.isFinite(data?.total) || data.total <= 0) {
+        trackResult(slug, "unavailable");
+        return show(slug);
+      }
       const result = {text:usd.format(data.total) + " total · Includes mandatory fees and taxes. Confirm at checkout.", expires:Date.now()+60000};
       cache.set(query, result);
       setTimeout(() => { if (cache.get(query) === result) cache.delete(query); }, 60000);
       display(slug, result);
+      trackResult(slug, "success");
     } catch {
-      if (pending.has(controller)) show(slug);
+      if (pending.has(controller)) {
+        trackResult(slug, "unavailable");
+        show(slug);
+      }
     } finally {
       clearTimeout(timer);
       if (pending.delete(controller)) pump();
