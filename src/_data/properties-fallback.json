@@ -1079,8 +1079,8 @@
     "rating": 0,
     "price": 0,
     "image": "https://seascape-vacations.com/images/homes/coastal-stay/01.webp",
-    "latitude": 27.4887612,
-    "longitude": -82.6364131,
+    "latitude": 27.49,
+    "longitude": -82.64,
     "amenities": [
       "pool",
       "hot-tub",

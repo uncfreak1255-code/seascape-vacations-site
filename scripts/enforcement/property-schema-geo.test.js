@@ -31,11 +31,20 @@ test("every published home has schema coordinates and a postal code", () => {
   }
 });
 
-test("Relaxing Oasis schema coordinates stay area-level", () => {
-  const relaxingOasis = normalizeProperties(fallbackProperties).find((property) => property.slug === "relaxing-oasis");
-  assert.ok(Number.isFinite(relaxingOasis.latitude) && Number.isFinite(relaxingOasis.longitude), "Relaxing Oasis needs coordinates");
-  assert.ok(decimalPlaces(relaxingOasis.latitude) <= 2, "latitude must be rounded to about 1 km");
-  assert.ok(decimalPlaces(relaxingOasis.longitude) <= 2, "longitude must be rounded to about 1 km");
+// Public pages are area-level only: never publish a house's exact Hostaway point.
+test("every home's schema coordinates stay area-level (at most two decimals)", () => {
+  const properties = normalizeProperties(fallbackProperties);
+  assert.ok(properties.length >= 8, "expected every published home");
+  for (const property of properties) {
+    assert.ok(decimalPlaces(property.latitude) <= 2, `${property.slug} latitude ${property.latitude} must be rounded to about 1 km`);
+    assert.ok(decimalPlaces(property.longitude) <= 2, `${property.slug} longitude ${property.longitude} must be rounded to about 1 km`);
+  }
+  for (const entry of fallbackProperties) {
+    for (const key of ["latitude", "longitude"]) {
+      if (entry[key] === undefined || entry[key] === null) continue;
+      assert.ok(decimalPlaces(entry[key]) <= 2, `properties-fallback.json ${entry.slug} ${key} must be rounded to about 1 km`);
+    }
+  }
 });
 
 test("every home listed in a built stays ItemList carries coordinates and a postal code", async () => {
