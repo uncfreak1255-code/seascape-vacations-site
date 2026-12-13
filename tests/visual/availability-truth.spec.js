@@ -31,3 +31,19 @@ test("recent openings are optional dated suggestions and disappear once a trip i
   await expect(page.locator(".catalog-opening:visible")).toHaveCount(0);
   await expect(page.locator(".catalog-check-dates").first()).toHaveAttribute("href",/start=2026-11-07/);
 });
+
+test("Sarasota group help keeps the suggested opening's dates for twelve guests", async ({ page }) => {
+  await registerStableNetwork(page);
+  await page.clock.setFixedTime(new Date("2026-05-17T16:00:00Z"));
+  await page.goto("/properties/?visual-test=1&guests=12", { waitUntil: "networkidle" });
+  const opening = page.locator('[data-property="sarasota-luxe"] .catalog-opening');
+  await opening.locator("summary").click();
+  const link = opening.getByRole("link");
+  const url = new URL(await link.getAttribute("href"), page.url());
+  expect(url.origin).toBe(new URL(page.url()).origin);
+  expect(url.pathname + url.hash).toBe("/properties/sarasota-luxe/#ask-about-home");
+  expect(url.searchParams.get("arrive")).toBe("2026-05-30");
+  expect(url.searchParams.get("depart")).toBe("2026-06-06");
+  expect(url.searchParams.get("guests")).toBe("12");
+  await expect(link).not.toHaveAttribute("data-track-event", "catalog_book_direct_click");
+});
