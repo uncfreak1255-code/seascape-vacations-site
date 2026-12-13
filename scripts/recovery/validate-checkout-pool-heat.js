@@ -31,6 +31,9 @@ function validateCheckoutPoolHeat(route, html, requireIncludes, requireExcludes)
     "At Relaxing Oasis, pool heat comes with every stay at no extra charge."
   ]);
   requireExcludes(route, html, STALE_CHECKOUT_COPY);
+  for (const sentence of visible.split(/[.!?]/).filter((part) => /capped at \$280\b/i.test(part))) {
+    requireIncludes(`${route} manual cap qualification`, sentence, ["arrange pool heat separately"]);
+  }
 
   if (route === CHECKOUT_POOL_HEAT_TARGETS[1].path) {
     requireIncludes(route, visible, ["The spa and the pool cannot warm at the same time.", "Pets are not permitted."]);

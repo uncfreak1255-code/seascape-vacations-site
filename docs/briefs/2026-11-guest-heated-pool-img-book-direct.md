@@ -41,7 +41,9 @@ Hub integration is still pending and is not a completed dependency.
 - No Hostaway settings, fees, charges, reservation messages or heater operations
   change. No duplicate manual payment request is added for checkout purchases.
 - Scope includes opening text, description metadata, FAQ answers and FAQPage
-  parity, the checkout highlight, IMG booking note and both policy paragraphs.
+  parity, the checkout highlight, IMG booking note and related-page teaser, and
+  both policy paragraphs. Every capped-price sentence must identify a separate
+  arrangement; the preview readback caught the teaser left by the first pass.
   Titles, H1s, URLs, canonical links, home selection and booking destinations stay
   unchanged. Site #1215 owns its separate owner-page entries in `seoPages.json`.
 

@@ -24,6 +24,12 @@ function assertSeparateTerms(copy) {
   assert.doesNotMatch(copy, STALE_COPY);
 }
 
+function stringLeaves(value) {
+  if (typeof value === "string") return [value.replace(/<[^>]+>/g, " ")];
+  if (!value || typeof value !== "object") return [];
+  return Object.values(value).flatMap(stringLeaves);
+}
+
 test("checkout source separates selected-night pricing from capped manual arrangements", () => {
   const heated = page(SLUGS[0]);
   const img = page(SLUGS[1]);
@@ -37,6 +43,9 @@ test("checkout source separates selected-night pricing from capped manual arrang
     assert.match(entry.geoIntro, /At Relaxing Oasis, pool heat comes with every stay at no extra charge\./);
     assert.match(entry.geoIntro, /A request alone does not turn on the heat/);
     assert.doesNotMatch(JSON.stringify(entry), STALE_COPY);
+    for (const sentence of stringLeaves(entry).flatMap((text) => text.split(/[.!?]/)).filter((part) => /capped at \$280\b/i.test(part))) {
+      assert.match(sentence, /arrange pool heat separately/, `${entry.slug}: every cap must name the manual arrangement`);
+    }
   }
   assert.match(heated.description, /direct-checkout heat.*\$40 per selected night.*no per-stay cap/i);
   assert.doesNotMatch(heated.description, /\$280/);
@@ -107,6 +116,12 @@ test("checkout smoke rejects wrong prices, blurred manual terms and schema-only 
     assert.throws(() => validate(headOnly), /missing current live marker/);
     const scriptOnly = JSON.stringify(html).replaceAll("<", "\\u003c");
     assert.throws(() => validate(`<script type="application/ld+json">${scriptOnly}</script>`), /missing current live marker/);
+    if (slug === SLUGS[1]) {
+      const teaser = "Compare optional checkout heat with separately arranged heat. The Coastal and Relaxing Oasis have no charge.";
+      assert.ok(html.includes(teaser), "IMG heat teaser must describe both paths");
+      const staleTeaser = html.replace(teaser, "Pool heat is $40 a night, capped at $280, with no charge at The Coastal or Relaxing Oasis.");
+      assert.throws(() => validate(staleTeaser), /manual cap qualification.*missing current live marker/);
+    }
     if (slug === SLUGS[0]) {
       const schemaOnly = html.replace(/(<script\b[^>]*type="application\/ld\+json"[^>]*>)([\s\S]*?)(<\/script>)/gi,
         (match, open, json, close) => open + json.replaceAll("$40 per selected night, with no per-stay cap", "$40 per night, capped at $280 per stay") + close);
