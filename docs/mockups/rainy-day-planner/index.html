@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#FFFFFF">
+<title>Seascape rainy day planner</title>
+<meta name="claude:search" content="A design prototype of Seascape Vacations' rainy-day guide for Sarasota and Bradenton, rebuilt as an interactive day planner. Choose how long the rain lasts, where you are staying and who is with you; the plan and a sketch map of the coast update as you tap. White, photo-first travel-guide styling with a live rain window. Also an interactive travel guide or trip chooser.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: ask, answer, stay, read. Three questions sit on a window of weather;
+   the answer is written back as a sentence, a map and three ideas; homes and the
+   full guide follow. */
+:root{
+  color-scheme:light;
+  --bg:#FFFFFF; --surface:#F5F5F5; --ink:#1B1B1B; --muted:#5F6368;
+  --line:#E4E4E4; --line-strong:#8A9396; --link:#1F6AE0; --icon:#2B7FFF;
+  --font:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mark:"Instrument Serif",Georgia,serif;
+  --r-btn:4px; --r-ctl:8px; --r-card:12px; --r-feature:16px;
+  --ease:cubic-bezier(.2,0,0,1); --out:cubic-bezier(.23,1,.32,1);
+  --float:0 1px 2px rgba(0,0,0,.06),0 6px 20px rgba(0,0,0,.10);
+  --gut:16px;
+}
+@media (min-width:600px){:root{--gut:24px}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.55 var(--font);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-weight:600;letter-spacing:-.03em;line-height:1.08;text-wrap:balance}
+p{text-wrap:pretty}
+a{color:var(--link)}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+:focus-visible{outline:2px solid var(--icon);outline-offset:2px}
+img{max-width:100%;display:block}
+.wrap{max-width:1208px;margin:0 auto;padding:0 var(--gut)}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* nav */
+.nav{display:flex;align-items:center;justify-content:space-between;height:56px}
+.mark{font:400 26px/1 var(--mark);letter-spacing:-.01em;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.nav span{font-size:14px;font-weight:500;color:var(--muted)}
+
+/* hero: a window of weather with the three questions resting on its sill */
+.hero-top{position:relative;isolation:isolate;border-radius:var(--r-feature);overflow:hidden;padding:28px 20px 84px;color:#fff;transition:color 300ms var(--ease);background:#52677B}
+.hero[data-rain="shower"] .hero-top{color:#12222D}
+.sky,.sky .layer,.sky canvas{position:absolute;inset:0}
+.sky{z-index:-1}
+.sky .layer{opacity:0;transition:opacity 300ms var(--ease)}
+.sky .l-shower{background:linear-gradient(180deg,#A3C3D9 0%,#C4D9E6 58%,#E4EEF4 100%)}
+.sky .l-afternoon{background:linear-gradient(180deg,#465A6D 0%,#52677B 72%,#8499A9 100%)}
+.sky .l-allday{background:linear-gradient(180deg,#2B3946 0%,#3D4E5E 58%,#75889A 100%)}
+.hero[data-rain="shower"] .l-shower,.hero[data-rain="afternoon"] .l-afternoon,.hero[data-rain="allday"] .l-allday{opacity:1}
+.sun{position:absolute;right:-70px;top:-90px;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,rgba(255,245,217,.95) 0,rgba(255,245,217,.5) 32%,rgba(255,245,217,0) 68%);opacity:0;transform:translate(24px,-24px);transition:opacity 300ms var(--ease),transform 300ms var(--ease)}
+.hero[data-rain="shower"] .sun{opacity:1;transform:none}
+.sky canvas{width:100%;height:100%}
+.kick{font-size:14px;font-weight:500;opacity:.92}
+h1{font-size:clamp(38px,5.6vw,66px);margin-top:10px;max-width:15.5em}
+.hero-sub{font-size:17px;line-height:1.45;margin-top:14px;max-width:34ch;font-weight:500}
+.ask{position:relative;margin:-60px 10px 0;background:var(--bg);border-radius:var(--r-feature);box-shadow:var(--float);padding:16px 14px 6px}
+.qs{display:grid;gap:14px}
+.q-l{display:block;font-size:14px;font-weight:600;letter-spacing:-.01em;margin:0 0 8px 2px}
+@media (min-width:860px){
+  .hero-top{padding:52px 52px 124px}
+  .ask{margin:-80px 28px 0;padding:22px 24px 8px}
+  .hero-sub{max-width:none}
+  .qs{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+}
+
+/* segmented control: one shape for all three questions */
+.seg{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--surface);border-radius:999px;padding:4px}
+.seg .thumb{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/3);border-radius:999px;background:var(--ink);transform:translateX(calc(var(--i,0)*100%));transition:transform 200ms var(--ease)}
+.seg button{position:relative;z-index:1;border:0;background:none;min-height:44px;border-radius:999px;font-size:14px;font-weight:500;letter-spacing:-.005em;white-space:nowrap;padding:0 4px;transition:color 150ms var(--ease),transform 120ms var(--ease)}
+.seg button[aria-checked="true"]{color:#fff}
+.seg button:active,.btn:active,.answer:active .ans-go{transform:scale(.97)}
+
+/* the answer, written back under the questions */
+.answer{display:flex;align-items:center;gap:12px;margin-top:16px;padding:12px 2px;border-top:1px solid var(--line);color:var(--ink);text-decoration:none;min-height:64px;border-radius:0 0 12px 12px}
+.badge{flex:none;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+.ans-t{flex:1;min-width:0;display:block}
+.ans-t small{display:block;font-size:13px;color:var(--muted);font-weight:500}
+.ans-t b{display:block;font-size:17px;font-weight:600;letter-spacing:-.02em;line-height:1.25}
+.ans-t i{display:block;font-style:normal;font-size:13px;color:var(--muted);margin-top:2px}
+.ans-go{flex:none;display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;transition:transform 120ms var(--ease)}
+.ans-go span{display:none}
+.ans-go svg{width:40px;height:40px;padding:12px;border-radius:50%;background:var(--surface);fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:background 150ms var(--ease)}
+@media (min-width:860px){.ans-go span{display:inline}.ans-t b{font-size:19px}.answer{padding:14px 2px}}
+
+/* plan */
+.plan{padding:44px 0 0;scroll-margin-top:8px}
+.sec-k{font-size:14px;font-weight:600;color:var(--muted)}
+.plan h2{font-size:clamp(30px,3.6vw,46px);margin-top:8px;max-width:20em}
+.plan-sum{font-size:17px;color:var(--muted);margin-top:10px}
+.plan-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;margin-top:24px}
+@media (min-width:900px){.plan{padding-top:72px}.plan-grid{grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:48px;align-items:start;margin-top:32px}}
+
+/* map */
+.map{position:relative;border-radius:var(--r-feature);overflow:hidden;background:#E4EFF6;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.map svg{display:block;width:100%;height:auto}
+.map::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08);pointer-events:none}
+@media (max-width:599px){.map{margin-inline:calc(var(--gut)*-1);border-radius:0;box-shadow:none}.map::after{border-radius:0;box-shadow:inset 0 1px 0 rgba(0,0,0,.08),inset 0 -1px 0 rgba(0,0,0,.08)}}
+.map svg.north{position:absolute;right:10px;top:10px;width:34px;height:34px;pointer-events:none}
+.shal{fill:none;stroke:#F1F7FA;stroke-linejoin:round;stroke-linecap:round}
+.land{fill:#FCFCFB;stroke:#BCC6CB;stroke-width:1;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.isl-o{stroke:#BCC6CB;stroke-linecap:round;fill:none}
+.isl{stroke:#FCFCFB;stroke-linecap:round;fill:none}
+.wave{fill:none;stroke:#BDD3E1;stroke-width:1;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.road-o{fill:none;stroke:#D3D7D8;stroke-width:5;stroke-linecap:round}
+.road{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round}
+.brg-o{fill:none;stroke:#B9C2C6;stroke-width:4;stroke-linecap:round}
+.brg{fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round}
+.m.s{transition:opacity 150ms var(--ease)}
+.m.s.off{opacity:0}
+.lbl{font:600 11.5px var(--font);letter-spacing:.12em;fill:#59636A;text-transform:uppercase;paint-order:stroke;stroke:#FCFCFB;stroke-width:3px;stroke-linejoin:round}
+.key{font:500 11.5px var(--font);letter-spacing:.1em;fill:#59636A;text-transform:uppercase}
+.wlbl{font:500 12px var(--font);fill:#416A88;letter-spacing:.06em}
+.shield rect{fill:#fff;stroke:#9AA4A8;stroke-width:1}
+.shield text{font:700 11.5px var(--font);fill:#4E575C;text-anchor:middle}
+.dot{fill:#fff;stroke:var(--line-strong);stroke-width:1.5}
+.zone{fill:transparent;cursor:pointer}
+.route{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-dasharray:1 6;vector-effect:non-scaling-stroke;opacity:0;transition:opacity 220ms var(--ease)}
+.route.on{opacity:1}
+.pick{opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(.6);transition:opacity 220ms var(--ease),transform 220ms var(--out)}
+.pick.on{opacity:1;transform:none}
+.pick circle{fill:var(--ink);stroke:#fff;stroke-width:1.5}
+.pick text.n{font:700 11.5px var(--font);fill:#fff;text-anchor:middle}
+.m text.t{font:600 11.5px var(--font);fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:3.5px;stroke-linejoin:round}
+.pick text.t{font-weight:700}
+.you circle{fill:var(--icon);stroke:#fff;stroke-width:2.5}
+.you .halo{fill:var(--icon);opacity:.18;stroke:none}
+.hm{cursor:pointer;outline:none}
+.hm circle{fill:#fff;stroke:var(--ink);stroke-width:1.4;transition:fill 150ms var(--ease)}
+.hm path{fill:none;stroke:var(--ink);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;transition:stroke 150ms var(--ease)}
+.hm text.t{font-weight:500;fill:#33393C}
+.ld{stroke:var(--ink);stroke-width:.8;opacity:.5}
+.q text.t{font-weight:500;fill:#566065}
+.q .ld{stroke:#8F999D}
+.hm.on circle{fill:var(--ink)}
+.hm.on path{stroke:#fff}
+.hm.on text.t{font-weight:700;fill:var(--ink)}
+.hm:focus-visible circle{stroke:var(--icon);stroke-width:3}
+.hm circle.hit,.hm.on circle.hit,.hm:focus-visible circle.hit{fill:transparent;stroke:none}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin:12px 2px 0;padding:0;list-style:none;font-size:13px;color:var(--muted)}
+.legend li{display:flex;align-items:center;gap:6px}
+.legend svg{flex:none;width:18px;height:18px}
+.map-note{margin:8px 2px 0;font-size:13px;color:var(--muted)}
+
+/* the three ideas: one lead, two that follow */
+.cards{display:grid;gap:4px}
+.idea{display:grid;grid-template-columns:26px minmax(0,1fr);gap:0 14px;padding:20px 0;border-top:1px solid var(--line)}
+.idea.lead{background:var(--surface);border-radius:var(--r-feature);padding:22px 20px 22px 18px;border-top:0;margin-bottom:4px}
+.idea.lead + .idea{border-top:0}
+.idea .badge{margin-top:1px}
+.idea:not(.lead) .badge{background:var(--bg);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.idea .k{font-size:13px;font-weight:600;color:var(--muted);line-height:26px}
+.idea h3{font-size:20px;letter-spacing:-.025em;line-height:1.15;margin-top:4px}
+.idea.lead h3{font-size:26px;line-height:1.1}
+.where{font-size:14px;color:var(--muted);margin-top:6px}
+.blurb{margin-top:10px;font-size:15px}
+.idea.lead .blurb{font-size:16px}
+.why{display:flex;flex-wrap:wrap;gap:4px 14px;margin:12px 0 0;padding:0;list-style:none}
+.why li{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600}
+.why svg{flex:none;width:12px;height:12px;stroke:var(--icon);stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.cost{font-size:13px;color:var(--muted);margin-top:10px}
+@media (max-width:599px){.idea{display:block}.idea .badge{float:left;margin:0 10px 0 0}.idea h3{clear:left;padding-top:6px;margin-top:0}.idea.lead{padding:20px 18px}}
+.enter{animation:enter 220ms var(--out) both}
+@keyframes enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* stay */
+.stay{padding:56px 0 0;min-width:0}
+@media (min-width:900px){.stay{padding-top:88px}}
+.stay-h{display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
+.stay-h h2{font-size:clamp(28px,3vw,42px);margin-top:8px}
+.homes-nav{display:none;gap:8px;flex:none}
+@media (min-width:600px){.homes-nav{display:flex}}
+.homes-nav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);display:grid;place-items:center;transition:border-color 150ms var(--ease),transform 120ms var(--ease),opacity 150ms var(--ease)}
+.homes-nav button:active{transform:scale(.96)}
+.homes-nav button:disabled{opacity:.35;cursor:default}
+.homes-nav svg{width:14px;height:14px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.trip{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0 0;padding:0;border:0;min-width:0;max-width:720px}
+.trip legend{padding:0;font-size:14px;font-weight:600;margin-bottom:10px}
+.trip legend span{font-weight:400;color:var(--muted)}
+@media (min-width:720px){.trip{grid-template-columns:1fr 1fr 1.15fr}}
+.field{position:relative;display:block;min-width:0;height:56px;border:1px solid var(--line-strong);border-radius:var(--r-ctl);background:#fff}
+.field span{position:absolute;left:13px;top:8px;font-size:12px;font-weight:600;color:var(--muted);pointer-events:none}
+.field input{position:absolute;inset:0;width:100%;height:100%;min-width:0;padding:22px 12px 0;border:0;border-radius:inherit;background:none;font:500 16px var(--font);color:var(--ink);-webkit-appearance:none;appearance:none}
+.field input:focus-visible{outline:2px solid var(--icon);outline-offset:1px}
+.field i{position:absolute;left:13px;bottom:9px;font-style:normal;font-size:16px;font-weight:500;color:var(--ink);pointer-events:none;display:none}
+.field.empty input:not(:focus){color:transparent}
+.field.empty input:not(:focus)::-webkit-datetime-edit{opacity:0}
+.field.empty:not(:focus-within) i{display:block}
+.guests{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;height:56px;padding:0 5px 0 13px;border:1px solid var(--line-strong);border-radius:var(--r-ctl);background:#fff}
+@media (min-width:720px){.guests{grid-column:auto}}
+.guests b{font-size:15px;font-weight:600}
+.guests div{display:flex;align-items:center;gap:4px}
+.guests output{min-width:34px;text-align:center;font-weight:600;font-variant-numeric:tabular-nums}
+.guests button{width:44px;height:44px;border-radius:999px;border:1px solid var(--line);background:#fff;font:500 20px/1 var(--font);color:var(--ink);transition:transform 120ms var(--ease),border-color 150ms var(--ease)}
+.guests button:active{transform:scale(.96)}
+.guests button:disabled{opacity:.35;cursor:default}
+.trip-s{margin-top:10px;font-size:13px;color:var(--muted);min-height:20px}
+.trip-s.bad{color:#B42318}
+.trip-s button{border:0;background:none;padding:0;font:inherit;color:var(--link);text-decoration:underline;min-height:24px}
+.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;margin:20px calc(var(--gut)*-1) 0;padding:2px var(--gut) 6px;scroll-padding:0 var(--gut);-webkit-overflow-scrolling:touch}
+.rail::-webkit-scrollbar{display:none}
+.rail:focus-visible{outline-offset:-2px}
+.home-card{flex:0 0 84%;min-width:0;scroll-snap-align:start;color:inherit;text-decoration:none;display:flex;flex-direction:column}
+@media (min-width:600px){.home-card{flex-basis:calc((100% - 16px)/2)}}
+@media (min-width:900px){.home-card{flex-basis:calc((100% - 32px)/3)}}
+.home-card .ph{position:relative;border-radius:var(--r-feature);overflow:hidden;background:var(--surface);aspect-ratio:3/2}
+.home-card .ph::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(0,0,0,.1);pointer-events:none}
+.home-card img{width:100%;height:100%;object-fit:cover;transition:transform 300ms var(--ease)}
+.home-card .flag{position:absolute;left:12px;top:12px;background:var(--bg);border-radius:999px;padding:5px 11px;font-size:13px;font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.home-card .row{display:flex;justify-content:space-between;gap:12px;align-items:baseline;margin-top:14px}
+.home-card b{font-size:17px;font-weight:600;letter-spacing:-.015em}
+.home-card .city{font-size:14px;color:var(--muted);flex:none}
+.home-card .spec{font-size:14px;color:var(--muted);margin-top:2px}
+.home-card .fit{font-size:15px;margin-top:8px;flex:1}
+.home-card .go{display:inline-flex;align-items:center;gap:6px;margin-top:12px;min-height:24px;font-size:14px;font-weight:600}
+.home-card .go svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform 150ms var(--ease)}
+.home-card.small .ph img{filter:saturate(.5);opacity:.75}
+.home-card.small .go{color:var(--muted)}
+.pager{display:flex;align-items:center;justify-content:space-between;margin-top:14px}
+.dots{display:flex;gap:6px}
+.dots i{width:6px;height:6px;border-radius:50%;background:#C9CDCF;transition:background 150ms var(--ease),transform 150ms var(--ease)}
+.dots i.on{background:var(--ink);transform:scale(1.25)}
+@media (min-width:600px){.dots{visibility:hidden}}
+.count{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:14px 22px;border-radius:var(--r-btn);background:var(--ink);color:#fff;font-weight:500;font-size:14px;line-height:1.35;text-decoration:none;border:0;white-space:nowrap;transition:background 150ms var(--ease),transform 120ms var(--ease)}
+@media (hover:hover) and (pointer:fine){
+  .homes-nav button:hover:not(:disabled){border-color:var(--ink)}
+  .home-card:hover img{transform:scale(1.02)}
+  .home-card:hover .go svg{transform:translateX(3px)}
+  .btn:hover{background:#000}
+  .guests button:hover:not(:disabled){border-color:var(--line-strong)}
+  .answer:hover .ans-go svg{background:#EBEBEB}
+  .seg button:hover:not([aria-checked="true"]){color:#000}
+}
+
+/* article */
+.article{border-top:1px solid var(--line);margin-top:64px;padding:56px 0 132px}
+@media (min-width:900px){.article{margin-top:96px;padding-top:72px}}
+.article-in{max-width:680px}
+.lede{font-size:19px;line-height:1.5;letter-spacing:-.01em}
+.byline{font-size:13px;color:var(--muted);margin-top:12px}
+.article h2{font-size:clamp(26px,3vw,36px);margin-top:56px}
+.article h3{font-size:19px;letter-spacing:-.02em;margin-top:28px;line-height:1.25}
+.article p{margin-top:12px;font-size:16px;line-height:1.6}
+.article p.lede{margin-top:0;font-size:19px;line-height:1.5}
+.article p.byline{font-size:13px}
+.tbl{overflow-x:auto;margin-top:20px;border:1px solid var(--line);border-radius:var(--r-card)}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:14px}
+th,td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--muted);font-weight:600;background:var(--surface)}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:600}
+@media (max-width:599px){
+  .tbl{border:0;border-radius:0;overflow:visible;border-top:1px solid var(--line)}
+  table,tbody,tr,td{display:block;min-width:0}
+  thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  tr{padding:14px 0;border-bottom:1px solid var(--line)}
+  td{padding:0;border:0;color:var(--muted)}
+  td:first-child{color:var(--ink);font-size:16px;margin-bottom:2px}
+  td:nth-child(3)::before{content:"Cost: "}
+  td:nth-child(4)::before{content:"Good for: "}
+}
+.note{margin-top:56px!important;padding:16px;border-radius:var(--r-card);background:var(--surface);font-size:13px!important;color:var(--muted)}
+
+/* sticky bar (phone) */
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--bg);box-shadow:0 -6px 22px #00000010;border-top:1px solid var(--line);padding:10px var(--gut) calc(10px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:12px;transform:translateY(110%);visibility:hidden;transition:transform 220ms var(--out),visibility 0s linear 220ms;z-index:5}
+.bar.on{transform:none;visibility:visible;transition:transform 220ms var(--out),visibility 0s}
+.bar div{min-width:0;flex:1}
+.bar small{display:block;font-size:12px;font-weight:500;color:var(--muted)}
+.bar b{display:block;font-size:15px;font-weight:600;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (min-width:900px){.bar{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-delay:0s!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="nav">
+    <a class="mark" href="https://seascape-vacations.com/">Seascape</a>
+    <span>Guides</span>
+  </header>
+
+  <main>
+  <section class="hero" id="hero" data-rain="afternoon">
+    <div class="hero-top">
+      <div class="sky" aria-hidden="true">
+        <div class="layer l-shower"></div><div class="layer l-afternoon"></div><div class="layer l-allday"></div>
+        <div class="sun"></div>
+        <canvas id="rain"></canvas>
+      </div>
+      <p class="kick">Rainy-day ideas on the Gulf Coast</p>
+      <h1>Rainy Day Activities in Sarasota &amp; Bradenton</h1>
+      <p class="hero-sub">Three quick choices. The plan and the map change as you tap.</p>
+    </div>
+    <div class="ask" id="ask">
+      <div class="qs">
+        <div>
+          <span class="q-l" id="q1">How long is the rain?</span>
+          <div class="seg" role="radiogroup" aria-labelledby="q1" id="segRain">
+            <span class="thumb"></span>
+            <button type="button" role="radio" data-v="shower">A shower</button>
+            <button type="button" role="radio" data-v="afternoon">Afternoon</button>
+            <button type="button" role="radio" data-v="allday">All day</button>
+          </div>
+        </div>
+        <div>
+          <span class="q-l" id="q2">Where are you staying?</span>
+          <div class="seg" role="radiogroup" aria-labelledby="q2" id="segBase">
+            <span class="thumb"></span>
+            <button type="button" role="radio" data-v="ami" aria-label="Anna Maria Island">Anna Maria</button>
+            <button type="button" role="radio" data-v="bradenton">Bradenton</button>
+            <button type="button" role="radio" data-v="sarasota">Sarasota</button>
+          </div>
+        </div>
+        <div>
+          <span class="q-l" id="q3">Who is with you?</span>
+          <div class="seg" role="radiogroup" aria-labelledby="q3" id="segWho">
+            <span class="thumb"></span>
+            <button type="button" role="radio" data-v="0">Young kids</button>
+            <button type="button" role="radio" data-v="1">Older kids</button>
+            <button type="button" role="radio" data-v="2">Adults</button>
+          </div>
+        </div>
+      </div>
+      <a class="answer" href="#plan" id="ans">
+        <span class="badge" aria-hidden="true">1</span>
+        <span class="ans-t" id="ansBox"><small>Start with</small><b id="ansT"></b><i id="ansM"></i></span>
+        <span class="ans-go"><span>See the plan</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v11M3.5 9 8 13.5 12.5 9"/></svg></span>
+      </a>
+    </div>
+  </section>
+
+  <section class="plan" id="plan" aria-labelledby="planH">
+    <p class="sr" id="live" aria-live="polite"></p>
+    <p class="sec-k">Your rainy day</p>
+    <h2 id="planH"></h2>
+    <p class="plan-sum" id="sum"></p>
+    <div class="plan-grid">
+      <div>
+        <div class="map">
+          <svg viewBox="0 0 360 400" role="group" aria-label="Sketch map of Anna Maria Island, Bradenton and Sarasota. Seascape homes on the map can be opened below.">
+            <g aria-hidden="true">
+            <rect width="360" height="400" fill="#E4EFF6"/>
+            <path class="wave" d="M28 62q4-3 8 0t8 0M50 168q4-3 8 0t8 0M22 214q4-3 8 0t8 0M66 300q4-3 8 0t8 0M34 352q4-3 8 0t8 0M104 372q4-3 8 0t8 0M150 30q4-3 8 0t8 0M70 22q4-3 8 0t8 0"/>
+            <path class="shal" stroke-width="10" d="M360 0H212C198 32 178 58 160 76L236 90 360 94Z"/>
+            <path class="shal" stroke-width="10" d="M360 110 234 108 152 118C137 148 139 178 150 206 161 240 171 272 180 300 188 330 198 362 206 400H360Z"/>
+            <path class="shal" stroke-width="25" d="M92 60 118 164"/><path class="shal" stroke-width="20" d="M125 184 158 284"/><path class="shal" stroke-width="26" d="M165 300 170 318"/><path class="shal" stroke-width="22" d="M182 340 194 390"/>
+            <path class="land" d="M360 0H212C198 32 178 58 160 76L236 90 360 94Z"/>
+            <path class="land" d="M360 110 234 108 152 118C137 148 139 178 150 206 161 240 171 272 180 300 188 330 198 362 206 400H360Z"/>
+            <path class="isl-o" stroke-width="15" d="M92 60 118 164"/><path class="isl" stroke-width="13" d="M92 60 118 164"/>
+            <path class="isl-o" stroke-width="10" d="M125 184 158 284"/><path class="isl" stroke-width="8" d="M125 184 158 284"/>
+            <path class="isl-o" stroke-width="16" d="M165 300 170 318"/><path class="isl" stroke-width="14" d="M165 300 170 318"/>
+            <path class="isl-o" stroke-width="12" d="M182 340 194 390"/><path class="isl" stroke-width="10" d="M182 340 194 390"/>
+            <path class="brg-o" d="M108 124 147 127M113 145 143 145M169 309 181 306"/><path class="brg" d="M108 124 147 127M113 145 143 145M169 309 181 306"/>
+            <path class="road-o" d="M303 92C300 160 302 226 297 290 294 340 292 372 290 400"/><path class="road" d="M303 92C300 160 302 226 297 290 294 340 292 372 290 400"/>
+            <g id="statics"></g>
+            <g id="dots"></g>
+            <path class="route" id="route"/>
+            <g id="otherL"></g>
+            <circle class="zone" data-b="ami" cx="104" cy="112" r="44"/>
+            <circle class="zone" data-b="bradenton" cx="240" cy="160" r="46"/>
+            <circle class="zone" data-b="sarasota" cx="262" cy="306" r="46"/>
+            <g id="baseL"></g>
+            </g>
+            <g id="homesL"></g>
+            <g id="picks" aria-hidden="true"></g>
+          </svg>
+          <svg class="north" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="#fff" opacity=".9"/><path d="M17 6.5 21 17h-8z" fill="#1B1B1B"/><path d="M17 27.5 13 17h8z" fill="none" stroke="#1B1B1B" stroke-width="1" stroke-linejoin="round"/></svg>
+        </div>
+        <ul class="legend">
+          <li><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="#2B7FFF" opacity=".18"/><circle cx="9" cy="9" r="4.5" fill="#2B7FFF" stroke="#fff" stroke-width="2"/></svg>Where you're staying</li>
+          <li><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="#1B1B1B"/><text x="9" y="12.5" font-size="10" font-weight="700" fill="#fff" text-anchor="middle" font-family="sans-serif">1</text></svg>Your plan</li>
+          <li><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7.5" fill="#fff" stroke="#1B1B1B" stroke-width="1.4"/><path d="M5.4 9.4 9 6l3.6 3.4M6.5 8.6v3.6h5V8.6" fill="none" stroke="#1B1B1B" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>Seascape homes, tap one</li>
+          <li><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="3.5" fill="#fff" stroke="#8A9396" stroke-width="1.5"/></svg>Other ideas in this guide</li>
+        </ul>
+        <p class="map-note">A sketch, not to scale. Home markers show the area, not the address.</p>
+      </div>
+      <div class="cards" id="cards"></div>
+    </div>
+  </section>
+
+  <section class="stay" id="stay" aria-labelledby="homesH">
+    <div class="stay-h">
+      <div><p class="sec-k">Where to stay</p><h2 id="homesH">A place to enjoy a day indoors.</h2></div>
+      <div class="homes-nav"><button type="button" id="hPrev" aria-label="Previous homes"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button><button type="button" id="hNext" aria-label="Next homes"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button></div>
+    </div>
+    <fieldset class="trip">
+      <legend>Planning a trip? <span>Optional</span></legend>
+      <label class="field" id="fA"><span>Arrive</span><input type="date" id="tA"><i aria-hidden="true">Add date</i></label>
+      <label class="field" id="fD"><span>Leave</span><input type="date" id="tD"><i aria-hidden="true">Add date</i></label>
+      <div class="guests"><b id="gL">Guests</b><div><button type="button" id="gMinus" aria-label="Fewer guests">−</button><output id="gOut" aria-live="polite" aria-labelledby="gL gOut">Any</output><button type="button" id="gPlus" aria-label="More guests">+</button></div></div>
+    </fieldset>
+    <p class="trip-s" id="tS"></p>
+    <div class="rail" id="rail" tabindex="0" aria-label="Seascape homes, swipe or use arrow keys"></div>
+    <div class="pager"><span class="dots" id="hDots" aria-hidden="true"></span><span class="count" id="hCount"></span></div>
+  </section>
+  </main>
+
+  <article class="article" id="guide">
+    <div class="article-in">
+      <p class="lede">For a short shower, stay nearby for coffee, lunch, bowling or covered shopping. For a rainy afternoon, plan an aquarium, museum or theater visit in Sarasota or Bradenton.</p>
+      <p class="byline">Updated November 2026 · 8 min read, or three taps</p>
+      <h2>Compare all six indoor activity options</h2>
+      <div class="tbl"><table>
+        <thead><tr><th>Activity</th><th>Location</th><th>Cost</th><th>Good for</th></tr></thead>
+        <tbody>
+          <tr><td>Mote SEA</td><td>UTC / Sarasota</td><td>Check current tickets</td><td>Families, marine life, a half-day visit</td></tr>
+          <tr><td>The Ringling</td><td>Sarasota</td><td>Check current tickets</td><td>Adults, older kids, art and circus history</td></tr>
+          <tr><td>Sarasota Art Museum</td><td>Downtown Sarasota</td><td>Check current tickets</td><td>Couples, art, a quieter afternoon</td></tr>
+          <tr><td>The Bishop Museum</td><td>Bradenton</td><td>Check current tickets</td><td>Bradenton families, science fans</td></tr>
+          <tr><td>Florida Studio Theatre or Sarasota Opera</td><td>Downtown Sarasota</td><td>Varies by show</td><td>Adults, couples, theater fans</td></tr>
+          <tr><td>Bowling, arcades, UTC, or covered shopping</td><td>Bradenton / Sarasota</td><td>Varies</td><td>Short showers, active kids</td></tr>
+        </tbody>
+      </table></div>
+
+      <h2>Best Rainy Day Picks in Sarasota</h2>
+      <h3>1. Mote Science Education Aquarium at UTC</h3>
+      <p>Mote Science Education Aquarium near UTC is a good choice for a half-day outing with children. Add lunch or shopping nearby if the rain continues.</p>
+      <h3>2. The Ringling</h3>
+      <p>The Ringling’s Museum of Art, Circus Museum and indoor galleries offer plenty to see for adults and older children. Explore the grounds when the rain lets up.</p>
+      <h3>3. Sarasota Art Museum or a theater matinee</h3>
+      <p>For an afternoon of art or a live performance, visit Sarasota Art Museum or check the schedules at Florida Studio Theatre, Sarasota Opera and Van Wezel. These are good options for couples, grandparents and anyone who would enjoy a quieter outing.</p>
+      <h3>4. UTC, St. Armands, or downtown dining</h3>
+      <p>If you would rather browse shops and stop for a meal, head to the Mall at UTC for enclosed shopping near Mote. Save St. Armands for lighter rain, when you can walk between shops and cafes during breaks in the weather.</p>
+
+      <h2>Best Rainy Day Picks in Bradenton</h2>
+      <h3>5. The Bishop Museum of Science and Nature</h3>
+      <p>The Bishop Museum of Science and Nature is an indoor option near the Manatee River in Bradenton. It suits families and science fans who would prefer to stay in Bradenton rather than drive to Sarasota.</p>
+      <h3>6. Bowling, arcades, and covered markets</h3>
+      <p>If the kids are ready for something more active, try bowling at Lucky Strike Bradenton or an indoor arcade. Covered markets are another option for browsing between showers.</p>
+
+      <h2>What to Do on Anna Maria Island When It Rains</h2>
+      <p>For a short shower on Anna Maria Island, stop for coffee, browse the shops on Pine Avenue or Bridge Street, or settle in for lunch under cover. The trolley can help you get around between showers. If rain is forecast for most of the day, consider a trip to a museum, aquarium or shopping center in Bradenton, Sarasota or UTC.</p>
+
+      <h2>Rainy Day FAQs</h2>
+      <h3>What are the best rainy day activities in Sarasota?</h3>
+      <p>Mote SEA near UTC, The Ringling and Sarasota Art Museum are good places to start. For a performance, check Florida Studio Theatre’s schedule. The Mall at UTC offers indoor shopping and dining; St. Armands Circle is better suited to lighter rain and breaks between showers.</p>
+      <h3>What should families do in Bradenton when it rains?</h3>
+      <p>Visit The Bishop Museum near downtown Bradenton, or try bowling or an arcade if the kids want something more active. For a longer outing, consider Mote SEA and the Mall at UTC.</p>
+      <h3>Should I stay on Anna Maria Island during a rainy week?</h3>
+      <p>For an occasional shower, there are shops, cafes and places to eat on Anna Maria Island. If the forecast suggests several days of rain, Bradenton or Sarasota may be more convenient for museums, aquarium visits, theaters and indoor shopping.</p>
+
+      <p class="note">Design prototype, not the live page. Every place and description comes from the current Seascape guide, and each home's details from the site's property data; ticket prices and showtimes are left for you to check with each venue. The map is a hand sketch for this prototype.</p>
+    </div>
+  </article>
+</div>
+
+<div class="bar" id="bar" aria-hidden="true">
+  <div><small id="barS">Start with</small><b id="barT"></b></div>
+  <button class="btn" type="button" id="barB">See your plan</button>
+  <a class="btn" id="barA" hidden>Check dates</a>
+</div>
+
+<script>
+(function(){
+  var RAIN=['shower','afternoon','allday'], WHO=['young kids','older kids','adults'];
+  var BASE={ami:{n:'Anna Maria Island',p:'on',x:104,y:112},bradenton:{n:'Bradenton',p:'in',x:240,y:160},sarasota:{n:'Sarasota',p:'in',x:266,y:300}};
+  var SKY={
+    shower:['A short shower','You may not need to change the rest of your day.'],
+    afternoon:['A rainy afternoon','Plan an aquarium, museum or theater visit.'],
+    allday:['Rain most of the day','Make it an outing to a museum, aquarium or shopping center.']
+  };
+  // fit = [young kids, older kids, adults]; rain = [shower, afternoon, most of the day]
+  var OPTS=[
+    {id:'local',region:null,x:0,y:0,fit:[2,2,2],rain:[4,-2,-4],cost:null},
+    {id:'bishop',name:'The Bishop Museum of Science and Nature',short:'The Bishop',where:'Bradenton',region:'bradenton',x:218,y:126,fit:[3,3,1],rain:[-1,2,2],cost:'Check current tickets',
+      blurb:'An indoor option near the Manatee River. It suits families and science fans who would prefer to stay in Bradenton rather than drive to Sarasota.',tag:'Indoors'},
+    {id:'mote',name:'Mote Science Education Aquarium',short:'Mote SEA',where:'UTC, Sarasota',region:'sarasota',x:316,y:256,fit:[3,2,1],rain:[-1,2,3],cost:'Check current tickets',
+      blurb:'A good choice for a half-day outing with children. Add lunch or shopping nearby if the rain continues.',tag:'Fills a half day'},
+    {id:'ringling',name:'The Ringling',short:'The Ringling',where:'Sarasota',region:'sarasota',x:208,y:258,fit:[0,3,3],rain:[-1,2,2],cost:'Check current tickets',
+      blurb:'The Museum of Art, Circus Museum and indoor galleries offer plenty to see for adults and older children. Explore the grounds when the rain lets up.',tag:'Indoor galleries'},
+    {id:'art',name:'Sarasota Art Museum',short:'Art Museum',where:'Downtown Sarasota',region:'sarasota',x:232,y:296,fit:[0,1,3],rain:[-1,2,1],cost:'Check current tickets',
+      blurb:'An afternoon of art, and a good option for couples, grandparents and anyone who would enjoy a quieter outing.',tag:'A quieter outing'},
+    {id:'theater',name:'A theater matinee',short:'Matinee',where:'Downtown Sarasota',region:'sarasota',x:222,y:310,fit:[0,1,3],rain:[-2,2,1],cost:'Varies by show',
+      blurb:'Check the schedules at Florida Studio Theatre, Sarasota Opera and Van Wezel.',tag:'Check showtimes first'},
+    {id:'bowling',name:'Bowling or an arcade',short:'Bowling',where:'Bradenton',region:'bradenton',x:292,y:192,fit:[3,3,1],rain:[2,1,0],cost:'Varies',
+      blurb:'If the kids are ready for something more active, try bowling at Lucky Strike Bradenton or an indoor arcade.',tag:'Good for active kids'},
+    {id:'utc',name:'The Mall at UTC',short:'Mall at UTC',where:'UTC, Sarasota',region:'sarasota',x:330,y:272,fit:[1,2,2],rain:[1,1,2],cost:'Varies',
+      blurb:'Enclosed shopping near Mote, with places to stop for a meal.',tag:'Enclosed shopping'},
+    {id:'starmands',name:'St. Armands Circle',short:'St. Armands',where:'Sarasota',region:'sarasota',x:167,y:309,fit:[0,1,2],rain:[2,-3,-6],cost:'Varies',
+      blurb:'Save St. Armands for lighter rain, when you can walk between shops and cafes during breaks in the weather.',tag:'Best in lighter rain'}
+  ];
+  var S={rain:'afternoon',base:'bradenton',who:0};
+  try{var saved=JSON.parse(localStorage.getItem('seascape-rainy-v1')||'null');
+    if(saved&&RAIN.indexOf(saved.rain)>-1&&Object.prototype.hasOwnProperty.call(BASE,saved.base)&&[0,1,2].indexOf(saved.who)>-1)S={rain:saved.rain,base:saved.base,who:saved.who};}catch(e){}
+
+  var $=function(id){return document.getElementById(id)};
+  var NS='http://www.w3.org/2000/svg';
+  function el(n,a){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);return e}
+  function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+  var still0=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+  // every map mark lives in a .m group that is counter-scaled, so text and pins hold one size on screen
+  function mk(x,y,cls){return el('g',{class:'m'+(cls?' '+cls:''),'data-x':x,'data-y':y})}
+  // fixed names on the sketch: w is the drawn width at scale 1, a the anchor; ob marks the ones labels must avoid
+  var STATIC=[
+    {x:352,y:136,t:'Bradenton',c:'lbl',a:'end',w:92,ob:1},
+    {x:352,y:356,t:'Sarasota',c:'lbl',a:'end',w:80,ob:1},
+    {x:308,y:238,t:'UTC',c:'lbl',a:'start',w:32,ob:1},
+    {x:14,y:100,t:'Anna Maria',t2:'Island',c:'lbl',a:'start',w:98,h:28,ob:1},
+    {x:112,y:36,t:'Tampa Bay',c:'wlbl',a:'start',w:66,ob:1},
+    {x:22,y:250,t:'Gulf of Mexico',c:'wlbl',a:'start',w:96},
+    {x:244,y:103,t:'Manatee River',c:'wlbl',a:'start',w:92,ob:1}
+  ];
+  STATIC.forEach(function(s){var g=mk(s.x,s.y,'s'),t=el('text',{class:s.c,'text-anchor':s.a});t.textContent=s.t;g.appendChild(t);
+    if(s.t2){var t2=el('text',{class:s.c,y:14});t2.textContent=s.t2;g.appendChild(t2)}s.g=g;$('statics').appendChild(g)});
+  (function(){var g=mk(124,252),t=el('text',{class:'key',transform:'rotate(71.7)','text-anchor':'middle'});t.textContent='Longboat Key';g.appendChild(t);$('statics').appendChild(g);
+    var r=mk(300,212),sh=el('g',{class:'shield'});sh.appendChild(el('rect',{x:-15,y:-8.5,width:30,height:17,rx:4}));var st=el('text',{y:4});st.textContent='I-75';sh.appendChild(st);r.appendChild(sh);$('statics').appendChild(r)})();
+  OPTS.forEach(function(o){if(o.id!=='local'){var g=mk(o.x,o.y);g.appendChild(el('circle',{class:'dot',r:3.5}));$('dots').appendChild(g)}});
+  [[96,76],[116,156]].forEach(function(p){var g=mk(p[0],p[1]);g.appendChild(el('circle',{class:'dot',r:3.5}));$('dots').appendChild(g)});
+  var svg=document.querySelector('.map svg'),VB=[0,0,360,400],raf=0,lastPicks=[],curList=[],pickKey='',F=1;
+  // F keeps map type near 12px on screen whether the map is 330px or 640px wide
+  function scaleF(){var w=svg.getBoundingClientRect().width||343;F=Math.max(.6,Math.min(1.12,377/w))}
+  function applyVB(v){VB=v;svg.setAttribute('viewBox',v.join(' '));var k=v[2]/360*F;
+    Array.prototype.forEach.call(svg.querySelectorAll('.m'),function(g){g.setAttribute('transform','translate('+g.dataset.x+' '+g.dataset.y+') scale('+k+')')})}
+  function camera(picks){
+    var b=BASE[S.base],pts=[[b.x,b.y]];
+    if(S.base==='ami')pts.push([30,104]);
+    picks.forEach(function(o){pts.push([o.x,o.y])});
+    // Sarasota frames every home too, so all eight stay named; other areas frame their own homes
+    HOMES.forEach(function(p){if(S.base==='sarasota'||p.c!=='Sarasota')pts.push([p.x,p.y])});
+    var x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;pts.forEach(function(p){x0=Math.min(x0,p[0]);y0=Math.min(y0,p[1]);x1=Math.max(x1,p[0]);y1=Math.max(y1,p[1])});
+    var minW={shower:190,afternoon:230,allday:290}[S.rain];
+    var w=Math.min(360,Math.max(minW,(x1-x0)+130,((y1-y0)+90)*.9)),hh=w/.9;
+    var cx=(x0+x1)/2+14,cy=(y0+y1)/2;
+    return[Math.max(0,Math.min(360-w,cx-w/2)),Math.max(0,Math.min(400-hh,cy-hh/2)),w,hh];
+  }
+  function fly(to,animate){
+    cancelAnimationFrame(raf);var from=VB.slice(),t0=0;
+    if(!animate||still0){applyVB(to);return}
+    (function step(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/300),e=1-Math.pow(1-p,3);
+      applyVB(from.map(function(v,i){return v+(to[i]-v)*e}));if(p<1)raf=requestAnimationFrame(step)})(performance.now());
+  }
+  function drawMap(picks,animate){
+    if(!picks||!picks.length)return;
+    var b=BASE[S.base],to=camera(picks),k=to[2]/360*F,taken=[];
+    function box(x,y,w,h){return{x:x,y:y,w:w,h:h}}
+    function outside(r){return r.x<to[0]+2||r.x+r.w>to[0]+to[2]-2||r.y<to[1]+2||r.y+r.h>to[1]+to[3]-6*k}
+    function over(r){return taken.some(function(q){return r.x<q.x+q.w&&r.x+r.w>q.x&&r.y<q.y+q.h&&r.y+r.h>q.y})}
+    function label(g,x,y,text,off,force,prefLeft,cw){
+      var w=text.length*(cw||6.4)*k+4*k,hh=14*k,c=[],s=prefLeft?-1:1;
+      function add(tx,ty,a,lead){c.push({tx:tx,ty:ty,a:a,lead:lead,b:box(x+tx*k-(a==='end'?w:a==='middle'?w/2:0),y+ty*k-hh/2,w,hh)})}
+      add(s*off,0,s>0?'start':'end');add(-s*off,0,s>0?'end':'start');add(0,off+5,'middle');add(0,-off-5,'middle');
+      [22,34,46,60,76,94].forEach(function(d){var e=d*.72,f=d*.42,u=d*.9;
+        [[s*e,-e],[s*e,e],[-s*e,-e],[-s*e,e],[s*d,0],[-s*d,0],[s*f,-u],[s*f,u],[-s*f,-u],[-s*f,u]].forEach(function(p){add(p[0],p[1],p[0]>0?'start':'end',1)});
+        add(0,d,'middle',1);add(0,-d,'middle',1)});
+      var use=null,best=1e9;
+      c.some(function(o){if(!outside(o.b)&&!over(o.b)){use=o;return true}});
+      // a name that must show takes the spot that covers the least of what is already drawn
+      if(!use&&force)c.forEach(function(o){if(outside(o.b))return;var a=0;taken.forEach(function(q){var ix=Math.min(o.b.x+o.b.w,q.x+q.w)-Math.max(o.b.x,q.x),iy=Math.min(o.b.y+o.b.h,q.y+q.h)-Math.max(o.b.y,q.y);if(ix>0&&iy>0)a+=ix*iy});if(a<best){best=a;use=o}});
+      if(!use)return;taken.push(use.b);
+      if(use.lead)g.insertBefore(el('line',{class:'ld',x1:0,y1:0,x2:use.tx*.92,y2:use.ty*.92}),g.firstChild);
+      var t=el('text',{class:'t',x:use.tx,y:use.ty+3.6,'text-anchor':use.a});t.textContent=text;g.appendChild(t)}
+    // fixed names: one that would be cut by the frame is hidden; the rest are obstacles
+    STATIC.forEach(function(s){var w=s.w*k,h=(s.h||14)*k,r=box(s.a==='end'?s.x-w:s.x,s.y-10*k,w,h),
+      cut=r.x<to[0]+3*k||r.x+r.w>to[0]+to[2]-3*k||r.y<to[1]+3*k||r.y+r.h>to[1]+to[3]-3*k;
+      s.g.classList.toggle('off',cut);if(s.ob&&!cut)taken.push(r)});
+    taken.push(box(300-16*k,212-10*k,32*k,20*k));
+    picks.forEach(function(o){taken.push(box(o.x-10*k,o.y-10*k,20*k,20*k))});
+    // keep names off the dotted line from where you are staying to the first idea
+    (function(){var t0=picks[0],mx=(b.x+t0.x)/2,my=(b.y+t0.y)/2,qx=mx-(t0.y-b.y)*.18,qy=my+(t0.x-b.x)*.18;[.3,.5,.7].forEach(function(t){var u=1-t,x=u*u*b.x+2*u*t*qx+t*t*t0.x,y=u*u*b.y+2*u*t*qy+t*t*t0.y;taken.push(box(x-4*k,y-4*k,8*k,8*k))})})();
+    HOMES.forEach(function(p){taken.push(box(p.x-8*k,p.y-8*k,16*k,16*k))});
+    taken.push(box(b.x-9*k,b.y-9*k,18*k,18*k));
+    OPTS.forEach(function(o){if(o.id!=='local')taken.push(box(o.x-5*k,o.y-5*k,10*k,10*k))});
+    // you
+    var bl=$('baseL');bl.innerHTML='';var y=mk(b.x,b.y,'you');
+    y.appendChild(el('circle',{class:'halo',r:15}));y.appendChild(el('circle',{r:6}));bl.appendChild(y);
+    // picks
+    var g=$('picks');g.innerHTML='';
+    var key=picks.map(function(o){return o.id+o.x+','+o.y}).join('|'),fresh=animate&&key!==pickKey;pickKey=key;
+    picks.forEach(function(o,i){
+      var m=mk(o.x,o.y),p=el('g',{class:fresh?'pick':'pick on'});m.appendChild(p);
+      p.appendChild(el('circle',{r:i?9:10.5}));var n=el('text',{class:'n',y:4});n.textContent=i+1;p.appendChild(n);
+      label(p,o.x,o.y,o.short,14,true,o.x>250,6.8);g.appendChild(m);
+      if(fresh)setTimeout(function(){p.classList.add('on')},40+i*40);
+    });
+    // homes
+    var hl=$('homesL'),ae=document.activeElement,keep=ae&&hl.contains(ae)?ae.dataset.s:null;hl.innerHTML='';var a=act||curList[idx()]||{};
+    HOMES.slice().sort(function(p,c){return (c.s===a.s)-(p.s===a.s)}).forEach(function(p){
+      var m=mk(p.x,p.y,'hm'+(p.s===a.s?' on':''));m.setAttribute('tabindex','0');m.setAttribute('role','button');m.setAttribute('aria-label','Show '+p.n);m.dataset.s=p.s;
+      m.appendChild(el('circle',{class:'hit',r:26}));m.appendChild(el('circle',{r:8.5}));m.appendChild(el('path',{d:'M-3.6 .4 0-3 3.6 .4M-2.5-.4V3.2H2.5V-.4'}));
+      label(m,p.x,p.y,p.m,12,true,p.x<165);hl.appendChild(m);
+    });
+    var top=hl.querySelector('.hm.on');if(top)hl.appendChild(top);
+    // the guide's other places get a quiet name wherever one fits, so no dot is a mystery
+    var ol=$('otherL');ol.innerHTML='';
+    OTHER.forEach(function(o){
+      if(picks.some(function(p){return Math.abs(p.x-o.x)<4&&Math.abs(p.y-o.y)<4}))return;
+      var m=mk(o.x,o.y,'q');label(m,o.x,o.y,o.n,7,false,o.x<165||o.x>300,6.2);if(m.firstChild)ol.appendChild(m)});
+    if(keep){var kf=hl.querySelector('[data-s="'+keep+'"]');if(kf)kf.focus({preventScroll:true})}
+    var t0=picks[0],r=$('route'),mx=(b.x+t0.x)/2,my=(b.y+t0.y)/2,dx=t0.x-b.x,dy=t0.y-b.y;
+    r.setAttribute('d','M'+b.x+' '+b.y+'Q'+(mx-dy*.18)+' '+(my+dx*.18)+' '+t0.x+' '+t0.y);
+    if(animate){r.classList.remove('on');requestAnimationFrame(function(){requestAnimationFrame(function(){r.classList.add('on')})})}else r.classList.add('on');
+    applyVB(VB);fly(to,animate);
+  }
+
+  function local(){
+    var b=BASE[S.base];
+    if(S.base==='ami')return{name:'Coffee, shops and lunch on the island',short:'Stay on the island',where:'Anna Maria Island',x:96,y:76,
+      blurb:'Stop for coffee, browse the shops on Pine Avenue or Bridge Street, or settle in for lunch under cover. The trolley can help you get around between showers.',tag:'Fits a short break'};
+    return{name:'Coffee or lunch nearby',short:'Stay nearby',where:b.n,x:b.x+26,y:b.y+22,
+      blurb:'Stay nearby for coffee or lunch. Bowling or covered shopping can also fill a short break from the beach.',tag:'Fits a short break'};
+  }
+  function rank(){
+    var ri=RAIN.indexOf(S.rain);
+    return OPTS.map(function(o,i){
+      var v=o.id==='local'?Object.assign({},o,local(),{region:S.base}):o;
+      if(!v.fit[S.who])return null;
+      var s=v.fit[S.who]*2+v.rain[ri]+(v.region===S.base?2:0)+(S.base==='ami'&&v.region==='bradenton'?1:0);
+      return{o:v,s:s,i:i};
+    }).filter(Boolean).sort(function(a,b){return b.s-a.s||a.i-b.i}).slice(0,3).map(function(r){return r.o});
+  }
+  function reasons(o){
+    var out=[];
+    if(o.fit[S.who]>=3)out.push(['Good with young kids','Suits older kids','Good for adults'][S.who]);
+    if(o.region===S.base)out.push(o.id==='local'?'No drive':'In '+BASE[S.base].n);
+    else if(S.base==='ami')out.push('On the mainland');
+    else out.push('A drive to '+BASE[o.region].n);
+    if(o.tag)out.push(o.tag);
+    return out;
+  }
+  var OTHER=OPTS.filter(function(o){return o.id!=='local'}).map(function(o){return{x:o.x,y:o.y,n:o.short}}).concat([{x:96,y:76,n:'Pine Ave'},{x:116,y:156,n:'Bridge St'}]);
+  var CHECK='<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5 4.8 9 10 3"/></svg>';
+  var ARROW='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>';
+  function card(o,i){
+    var first=i===0;
+    return '<article class="idea enter'+(first?' lead':'')+'" style="animation-delay:'+(i*45)+'ms">'+
+      '<span class="badge" aria-hidden="true">'+(i+1)+'</span><div>'+
+      '<p class="k">'+(first?'Start here':'Also a good fit')+'</p>'+
+      '<h3>'+esc(o.name)+'</h3><p class="where">'+esc(o.where)+'</p>'+
+      '<p class="blurb">'+esc(o.blurb)+'</p>'+
+      '<ul class="why">'+reasons(o).map(function(r){return '<li>'+CHECK+esc(r)+'</li>'}).join('')+'</ul>'+
+      (o.cost?'<p class="cost">Cost: '+esc(o.cost.charAt(0).toLowerCase()+o.cost.slice(1))+'</p>':'')+'</div></article>';
+  }
+
+  // homes: facts from the site's property data; "fit" lines for The Coastal and Sarasota Luxe are the live guide's own
+  var HOMES=[
+    {s:'coastal-stay',x:157,y:151,m:'The Coastal',n:'The Coastal',c:'Bradenton',g:10,bd:3,ba:'2',game:1,f:'Spend a rainy afternoon in the air-conditioned game room with a pool table, then step out to the private pool and hot tub when the weather clears.',alt:'The Coastal game room with a pool table'},
+    {s:'sarasota-luxe',x:240,y:322,m:'Sarasota Luxe',n:'Sarasota Luxe',c:'Sarasota',g:12,conf:8,ex:10,bd:4,ba:'3',game:0,f:'Downtown Sarasota location close to museums, theaters and dining, with a private pool and hot tub in a screened lanai. Confirm groups over 8 before booking.',alt:'Sarasota Luxe'},
+    {s:'dockside-dreams',x:151,y:170,m:'Dockside Dreams',n:'Dockside Dreams',c:'Bradenton',g:12,ex:10,bd:4,ba:'3',game:1,f:'Private pool and spa, waterfront dock, and a game room.',alt:'Dockside Dreams'},
+    {s:'the-oasis',x:167,y:138,m:'The Oasis',n:'The Oasis',c:'Bradenton',g:16,ex:12,bd:5,ba:'3',game:1,f:'Large pool and two hot tubs, a putting green with kid putters, and a game room.',alt:'The Oasis'},
+    {s:'river-house',x:177,y:121,m:'River House',n:'River House',c:'Bradenton',g:12,bd:4,ba:'3',game:1,f:'Pool and spa, near the boat ramp, and a game room.',alt:'River House'},
+    {s:'relaxing-oasis',x:223,y:194,m:'Relaxing Oasis',n:'Relaxing Oasis',c:'Bradenton',g:11,bd:5,ba:'4',game:1,f:'Game room, covered outdoor dining, a putting green and a private above-ground pool.',alt:'Relaxing Oasis'},
+    {s:'blue-house',x:159,y:127,m:'Pickleball Pool Home',n:'Pickleball Pool Home Retreat',c:'Bradenton',g:11,bd:4,ba:'2',game:1,f:'Private pool and pickleball court, a fenced turf yard with outdoor dining, and a game room.',alt:'Pickleball Pool Home Retreat'},
+    {s:'bradenton-pool-home',x:186,y:163,m:'Bradenton Pool Home',n:'Bradenton Pool Home',c:'Bradenton',g:10,bd:3,ba:'3.5',game:0,f:'Heated pool and in-ground spa. The closest Seascape home to IMG Academy.',alt:'Bradenton Pool Home'}
+  ];
+  var rail=$('rail'),lastBase=null,lastIdx=0,T={a:'',d:'',g:0},seenPlan=false,cardsIn=false,ansIn=true,act=null,pinned=false,pinT=0;
+  try{var ts=JSON.parse(localStorage.getItem('seascape-rainy-trip-v1'));if(ts){T.a=ts.a||'';T.d=ts.d||'';T.g=Math.max(0,Math.min(16,+ts.g||0))}}catch(e){}
+  var NY=new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'});
+  function today(){return NY.format(new Date())}
+  function tripOK(){return /^\d{4}-\d\d-\d\d$/.test(T.a)&&/^\d{4}-\d\d-\d\d$/.test(T.d)&&T.a>=today()&&T.d>T.a}
+  function nice(v){var p=v.split('-');return ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+p[1]-1]+' '+(+p[2])}
+  function span(){return nice(T.a)+' – '+(T.a.slice(0,7)===T.d.slice(0,7)?+T.d.slice(8):nice(T.d))}
+  function link(p){var q=[];if(tripOK())q.push('arrive='+T.a,'depart='+T.d);if(T.g)q.push('guests='+T.g);return 'https://seascape-vacations.com/properties/'+p.s+'/'+(q.length?'?'+q.join('&'):'')}
+  function fits(p){return !T.g||p.g>=T.g}
+  // 'clear' fits with no condition; 'confirm' needs a word with us first; 'extra' carries extra-guest charges
+  function fitState(p){if(!T.g)return'any';if(p.g<T.g)return'no';if(p.conf&&T.g>p.conf)return'confirm';if(p.ex&&T.g>p.ex)return'extra';return'clear'}
+  function fitLine(p){var f=fitState(p);return f==='clear'?'Fits your '+T.g:f==='confirm'?'Confirm groups over '+p.conf:f==='extra'?'Extra-guest charges above '+p.ex:''}
+  function cta(){return tripOK()?'Check '+span():'Check dates'}
+  function homes(){
+    var key=[S.base,S.who,T.g,tripOK()?T.a+T.d:''].join('|');
+    if(lastBase===key)return;lastBase=key;
+    var held=curList.length&&idx()>0?curList[idx()]:null;
+    function rank(p){var f=fitState(p);return (f==='no'?0:f==='confirm'?6:f==='extra'?7:8)+(((S.base==='sarasota')===(p.c==='Sarasota'))?4:0)+(S.who<2&&p.game?1:0)}
+    var list=HOMES.map(function(p,i){return [p,i]}).sort(function(a,b){return rank(b[0])-rank(a[0])||a[1]-b[1]}).map(function(x){return x[0]});
+    curList=list;
+    rail.innerHTML=list.map(function(p,i){
+      var ok=fits(p),flag=!ok?'Sleeps '+p.g+', your group is '+T.g:T.g?fitLine(p):p.c==='Sarasota'&&S.base==='sarasota'?'In Sarasota':p.game?'Game room':'';
+      return '<a class="home-card'+(ok?'':' small')+'" href="'+link(p)+'">'+
+        '<div class="ph"><img src="homes/'+p.s+'.jpg" alt="'+esc(p.alt)+'" width="1400" height="933"'+(i>2?' loading="lazy"':'')+'>'+(flag?'<span class="flag">'+flag+'</span>':'')+'</div>'+
+        '<div class="row"><b>'+esc(p.n)+'</b><span class="city">'+p.c+'</span></div>'+
+        '<div class="spec">Sleeps '+p.g+' · '+p.bd+' bedrooms · '+p.ba+' baths</div>'+
+        '<div class="fit">'+esc(p.f)+'</div><span class="go">'+(ok?cta():'See this home')+ARROW+'</span></a>';
+    }).join('');
+    $('hDots').innerHTML=list.map(function(){return '<i></i>'}).join('');
+    var at=held?list.indexOf(held):-1;
+    rail.scrollLeft=at>0?rail.children[at].offsetLeft-rail.children[0].offsetLeft:0;lastIdx=at>0?at:0;act=list[lastIdx];pos();
+  }
+  function bar(){
+    if(!seenPlan&&!ansIn&&$('cards').getBoundingClientRect().bottom<0)seenPlan=true;
+    var p=act||curList[idx()],home=seenPlan&&p,show=!cardsIn&&!ansIn;
+    $('barB').hidden=!!home;$('barA').hidden=!home;
+    if(home){$('barS').textContent=(fitState(p)==='clear'?'Fits your '+T.g+' · ':fitState(p)==='confirm'?'Confirm over '+p.conf+' · ':'Stay here · ')+'Sleeps '+p.g;$('barT').textContent=p.n;$('barA').href=link(p);$('barA').textContent=cta()}
+    else{$('barS').textContent='Start with';$('barT').textContent=lastPicks.length?lastPicks[0].name:''}
+    $('bar').classList.toggle('on',show);$('bar').setAttribute('aria-hidden',String(!show));
+  }
+  function trip(){
+    var a=$('tA'),d=$('tD'),s=$('tS'),t=today();
+    a.min=t;d.min=T.a&&T.a>=t?T.a:t;a.value=T.a;d.value=T.d;
+    $('fA').classList.toggle('empty',!T.a);$('fD').classList.toggle('empty',!T.d);
+    $('gOut').textContent=T.g||'Any';$('gMinus').disabled=!T.g;$('gPlus').disabled=T.g>=16;
+    var bad=(T.a&&T.a<t)?'Arrival is in the past.':(T.a&&T.d&&T.d<=T.a)?'Leave date needs to be after you arrive.':'';
+    s.classList.toggle('bad',!!bad);
+    if(bad)s.textContent=bad;
+    else if(tripOK()||T.g)s.innerHTML=esc([tripOK()?span():'',T.g?T.g+(T.g===1?' guest':' guests'):''].filter(Boolean).join(' · '))+' will be filled in when you open a home. <button type="button" id="tClear">Clear</button>';
+    else s.textContent='Add dates once and every home below opens with them filled in.';
+    try{localStorage.setItem('seascape-rainy-trip-v1',JSON.stringify(T))}catch(e){}
+    homes();if(lastPicks.length)drawMap(lastPicks,false);bar();
+  }
+  $('tA').addEventListener('change',function(e){T.a=e.target.value;if(T.d&&T.d<=T.a)T.d='';trip()});
+  $('tD').addEventListener('change',function(e){T.d=e.target.value;trip()});
+  $('gMinus').addEventListener('click',function(){T.g=Math.max(0,T.g-1);trip()});
+  $('gPlus').addEventListener('click',function(){T.g=Math.min(16,T.g+1);trip()});
+  $('tS').addEventListener('click',function(e){if(e.target.id==='tClear'){T={a:'',d:'',g:0};trip();$('tA').focus({preventScroll:true})}});
+  function stepW(){var c=rail.children;return c.length>1?c[1].offsetLeft-c[0].offsetLeft:1}
+  function per(){return Math.max(1,Math.round(rail.clientWidth/stepW()))}
+  function idx(){var c=rail.children;if(!c.length)return 0;return Math.max(0,Math.min(c.length-1,Math.round(rail.scrollLeft/stepW())))}
+  function pos(){var i=idx(),n=rail.children.length,k=per(),max=rail.scrollWidth-rail.clientWidth;
+    Array.prototype.forEach.call($('hDots').children,function(d,j){d.classList.toggle('on',j===i)});
+    if(i!==lastIdx){lastIdx=i;if(!pinned){act=curList[i];if(lastPicks.length)drawMap(lastPicks,false)}}
+    bar();
+    $('hCount').textContent=(k>1?(i+1)+'–'+Math.min(n,i+k):(i+1))+' of '+n+' homes';
+    $('hPrev').disabled=rail.scrollLeft<2;$('hNext').disabled=rail.scrollLeft>=max-2}
+  function go(d){var c=rail.children,i=Math.max(0,Math.min(c.length-1,idx()+d*per()));
+    rail.scrollTo({left:c[i].offsetLeft-c[0].offsetLeft,behavior:still0?'auto':'smooth'})}
+  $('hPrev').addEventListener('click',function(){go(-1)});$('hNext').addEventListener('click',function(){go(1)});
+  rail.addEventListener('keydown',function(e){if(e.target!==rail)return;if(e.key==='ArrowRight'){e.preventDefault();go(1)}if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}});
+  function showHome(e){var m=e.target.closest('.hm');if(!m)return;if(e.type==='keydown'&&e.key!=='Enter'&&e.key!==' ')return;e.preventDefault();
+    var i=curList.map(function(p){return p.s}).indexOf(m.dataset.s),c=rail.children;if(i<0)return;
+    act=curList[i];pinned=true;clearTimeout(pinT);pinT=setTimeout(function(){pinned=false},500);
+    rail.scrollTo({left:c[i].offsetLeft-c[0].offsetLeft,behavior:'auto'});lastIdx=idx();pos();drawMap(lastPicks,false);
+    c[i].focus({preventScroll:true});
+    rail.scrollIntoView({behavior:still0?'auto':'smooth',block:'center'})}
+  $('homesL').addEventListener('click',showHome);$('homesL').addEventListener('keydown',showHome);
+  var st;rail.addEventListener('scroll',function(){clearTimeout(st);st=setTimeout(pos,60)},{passive:true});
+  function radios(group,val){
+    Array.prototype.forEach.call(group.querySelectorAll('[role=radio]'),function(b,i){
+      var on=String(b.dataset.v)===String(val);b.setAttribute('aria-checked',on);b.tabIndex=on?0:-1;if(on)group.style.setProperty('--i',i)});
+  }
+  function render(animate){
+    var b=BASE[S.base],picks=rank(),ri=RAIN.indexOf(S.rain);
+    radios($('segRain'),S.rain);radios($('segBase'),S.base);radios($('segWho'),S.who);
+    $('hero').dataset.rain=S.rain;
+    target=density(ri);
+    $('planH').textContent=SKY[S.rain][0]+' '+b.p+' '+b.n+' with '+WHO[S.who]+'.';
+    $('sum').textContent=SKY[S.rain][1];
+    var was=lastPicks.map(function(o){return o.id+o.name});
+    // the answer under the questions: only a changed first pick fades in, so repeat taps stay still
+    var lead=picks[0].name,more='Also a good fit: '+picks.slice(1).map(function(o){return o.short}).join(' · ');
+    if($('ansT').textContent!==lead){$('ansT').textContent=lead;
+      if(animate&&$('ansT').animate)$('ansT').animate(still0?[{opacity:0},{opacity:1}]:[{opacity:0,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:180,easing:'cubic-bezier(.23,1,.32,1)'})}
+    $('ansM').textContent=more;
+    $('cards').innerHTML=picks.map(card).join('');
+    Array.prototype.forEach.call($('cards').children,function(c,i){if(!animate||was[i]===picks[i].id+picks[i].name)c.classList.remove('enter')});
+    if(animate)$('live').textContent='Plan updated. Start with '+picks[0].name+'.';
+    lastPicks=picks;homes();drawMap(picks,animate);bar();
+    try{localStorage.setItem('seascape-rainy-v1',JSON.stringify(S))}catch(e){}
+  }
+  function wire(group,key,num){
+    group.addEventListener('click',function(e){var b=e.target.closest('[role=radio]');if(!b)return;var v=num?+b.dataset.v:b.dataset.v;if(S[key]===v)return;S[key]=v;render(true)});
+    group.addEventListener('keydown',function(e){
+      var d=(e.key==='ArrowRight'||e.key==='ArrowDown')?1:(e.key==='ArrowLeft'||e.key==='ArrowUp')?-1:0;if(!d)return;
+      var bs=Array.prototype.slice.call(group.querySelectorAll('[role=radio]')),i=bs.indexOf(document.activeElement);if(i<0)return;
+      e.preventDefault();var n=bs[(i+d+bs.length)%bs.length];n.focus();n.click();});
+  }
+  wire($('segRain'),'rain');wire($('segBase'),'base');wire($('segWho'),'who',true);
+  Array.prototype.forEach.call(document.querySelectorAll('.zone'),function(z){z.addEventListener('click',function(){if(S.base===z.dataset.b)return;S.base=z.dataset.b;render(true)})});
+  function toPlan(e){if(e)e.preventDefault();$('plan').scrollIntoView({behavior:still0?'auto':'smooth',block:'start'})}
+  $('barB').addEventListener('click',toPlan);$('ans').addEventListener('click',toPlan);
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){cardsIn=es[0].isIntersecting;if(cardsIn||es[0].boundingClientRect.top<0)seenPlan=true;bar()},{rootMargin:'0px 0px -160px 0px'}).observe($('cards'));
+    new IntersectionObserver(function(es){ansIn=es[0].isIntersecting;bar()}).observe($('ans'));
+  }
+
+  // rain: drawn still until the first tap on the questions, then falls at a frame-rate-independent speed
+  var cv=$('rain'),cx=cv.getContext('2d'),drops=[],target=90,W=0,H=0,run=true,moving=false,last=0;
+  function density(ri){return Math.round([26,90,190][ri]*Math.max(1,Math.min(3,W*H/114000)))}
+  function size(){var r=cv.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0)}
+  function drop(top){return{x:Math.random()*(W+80)-20,y:top?-24:Math.random()*H,l:9+Math.random()*15,v:320+Math.random()*320,b:Math.random()*3|0}}
+  function fill(){while(drops.length<target)drops.push(drop(false));drops.length=target}
+  function paint(){
+    cx.clearRect(0,0,W,H);cx.lineWidth=1.2;cx.lineCap='round';
+    var light=S.rain==='shower';
+    // three strokes a frame, one per brightness, however many drops there are
+    for(var b=0;b<3;b++){var a=[.28,.45,.65][b];cx.strokeStyle=light?'rgba(60,96,126,'+a*.8+')':'rgba(255,255,255,'+a+')';cx.beginPath();
+      for(var i=0;i<drops.length;i++){var p=drops[i];if(p.b!==b)continue;cx.moveTo(p.x,p.y);cx.lineTo(p.x-p.l*.16,p.y+p.l)}
+      cx.stroke()}
+  }
+  function frame(t){
+    var dt=last?Math.min(.05,(t-last)/1000):0;last=t;
+    if(drops.length<target)for(var k=0;k<8&&drops.length<target;k++)drops.push(drop(true));
+    else if(drops.length>target)drops.length=Math.max(target,drops.length-8);
+    for(var i=0;i<drops.length;i++){var p=drops[i];p.y+=p.v*dt;p.x-=p.v*.16*dt;if(p.y>H+10)drops[i]=drop(true)}
+    paint();
+    if(run&&moving)requestAnimationFrame(frame);else last=0;
+  }
+  function startRain(){if(moving||still0)return;moving=true;if(run)requestAnimationFrame(frame)}
+  $('segRain').addEventListener('click',function(){if(!moving){fill();paint()}});
+  $('ask').addEventListener('pointerdown',startRain,{once:true});
+  $('ask').addEventListener('keydown',startRain,{once:true});
+  size();scaleF();render(false);trip();fill();paint();
+  var rz;addEventListener('resize',function(){size();target=density(RAIN.indexOf(S.rain));if(!moving){fill();paint()}
+    clearTimeout(rz);rz=setTimeout(function(){var f=F;scaleF();if(Math.abs(f-F)>.01&&lastPicks.length)drawMap(lastPicks,false);pos()},120)});
+  if('IntersectionObserver' in window)new IntersectionObserver(function(es){var was=run;run=es[0].isIntersecting;if(run&&!was&&moving)requestAnimationFrame(frame)}).observe(cv);
+})();
+</script>
+</body>
+</html>
