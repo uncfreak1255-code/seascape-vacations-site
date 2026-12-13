@@ -237,6 +237,21 @@
     "direction": "up",
     "band": "small"
    }
+  },
+  {
+   "route": "/property-management/",
+   "metric": "gsc-position-linked-route",
+   "direction": "up",
+   "band": "small",
+   "control": "/property-management/vacation-rental-management-fees-florida/",
+   "baselineRef": "GSC 8b1ea0eb: Sarasota lead query at position 6 or 7, 0 clicks, last crawl 2026-11-21",
+   "earlyReadSeen": false,
+   "why": "A link from the most-visited owner page should get the Sarasota Airbnb page recrawled within two weeks and lift its lead query by one to three places. Clicks may stay at 0 or 1 because the AI Overview and the local pack sit above it.",
+   "secondary": {
+    "metric": "owner-cta-and-form-start",
+    "direction": "flat",
+    "band": "none"
+   }
   }
  ]
 }

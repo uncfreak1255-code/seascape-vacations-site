@@ -107,9 +107,10 @@ test("Bradenton head-term page is on the settle ledger before publication", () =
   assert.ok(entry, "page-ledger.json must include the new head-term route");
   assert.deepEqual(entry.sources, ["src/_data/seoPages.json"]);
   assert.equal(entry.targetQuery, "bradenton vacation rentals");
-  assert.equal(entry.brief, "docs/briefs/2026-11-bradenton-vacation-rentals.md");
+  assert.equal(entry.brief, "docs/briefs/2026-11-guest-heated-pool-img-book-direct.md");
   assert.equal(entry.shipped, null);
-  assert.equal(entry.pr, 1002);
+  // The launch entry (#1002) was replaced by #1035 and dropped once its window passed.
+  assert.equal(entry.pr, 1035);
 });
 
 test("Bradenton donor guides keep the brief's required stay destinations", () => {
