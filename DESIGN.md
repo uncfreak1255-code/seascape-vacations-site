@@ -220,6 +220,8 @@ The `space`, `motion`, `shadow` and `breakpoints` keys in the `system:` block ar
 This file records current choices, not proof they are good. How to revise it lives in `docs/design/direction-changes.md`.
 
 ## Retired on new surfaces
+Every new Seascape-branded surface, in this repo or outside it (artifacts, prototypes, email, decks), takes colors only from `system.colors` as it stands on `origin/main`. `system.legacy` hexes are retired on new surfaces. `npm run design:check -- <file>` flags both legacy hexes and uppercase tracked eyebrows.
+
 The existing soft-clay highlight icon assets approved in #1152 are limited to property highlights. They do not add a color token, authorize clay surfaces elsewhere, or replace real accommodation photography.
 
 Do not build with citron, clay, gold, cream canvas, tinted section bands, tilted postcard decks, two-tone or italic headlines, uppercase tracked eyebrows, decorative clay numerals, centered hero badge/stats strips, or native `mm/dd/yyyy` placeholders (show “Add date” in a styled field). Gold CTA replacements for leftover legacy routes: `docs/design/legacy-gold-ctas.md`. Weekly photo-card exception: [rule](docs/design/weekly-photo-card.md).

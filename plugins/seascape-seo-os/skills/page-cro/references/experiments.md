@@ -24,7 +24,7 @@ control directly; an experiment is for an uncertain product choice.
 | Recover from an error | Error wording or help placement | Reproduced failure; retained values and accessible feedback |
 
 For field and state checks, use [form checks](forms.md). For a visual comparison,
-use the established design specialist, critic, and rendered review lane. Changes
+use the design flow and rendered review in `docs/process/design-review-workflow.md`. Changes
 to shared navigation or footer links also need the internal-link proof required
 by `AGENTS.md`.
 

@@ -210,8 +210,8 @@ and meaningful rescues. The five responsibilities may need separate specialists.
 2. Search Operator records the attack receipt. `hold` is incomplete unless the
    attack status is `completed` or `none found after named checks`.
 3. SEO Architect turns that receipt into content, routing, and design/format
-   strategy. New guides and meaningful visual rescues invoke
-   `seascape-design-specialist` before Page Builder work.
+   strategy. New guides and meaningful visual rescues run the design flow in
+   `docs/process/design-review-workflow.md` before Page Builder work.
 4. One cluster gets chosen and one brief gets written or updated in
    `docs/briefs/` only after that strategy exists.
 5. Work starts on `codex/<batch>` in `.worktrees/<batch>`.

@@ -23,21 +23,20 @@ That includes:
 
 ## Design Authority
 
-- `DESIGN.md` is the visual source of truth.
-- `seascape-design-specialist` is the required first-pass design lane for
-  meaningful Seascape website visual changes, including homepage, owner pages,
-  guide pages, research pages, article/blog-style pages, landers, and reusable
-  page-section patterns.
-- `seascape-design-critic` is the mandatory taste gate inside that lane. If it
-  says `Reject` or `Needs another pass`, do not implement the same concept.
-- Codex owns the handoff packet before design work starts: repo/source truth,
+- `DESIGN.md` is the visual source of truth. New work, in this repo or on any
+  other Seascape-branded surface, uses `system.colors` only; `system.legacy`
+  is for unmigrated pages and `npm run design:check -- <file>` flags it.
+- Emil Kowalski's skills (vendored in `.claude/skills/`, pin and attribution in
+  `NOTICE.design-skills`) are the design workflow. `ask-emil` routes between
+  them; the main flow is below. `design-review` stays the rendered QA gate.
+- The agent owns the packet before design work starts: repo/source truth,
   page goal, audience, `DESIGN.md` constraints, existing route/component
   patterns, proof and copy boundaries, URLs or screenshots, implementation
   risks, and responsive requirements.
 - Figma, Stitch, and other outside tools are reference surfaces only unless
   Sawyer explicitly approves them as the design source for a specific task.
 - Claude Design is an approved mock surface when, and only when, the mock is
-  built from the "Seascape Vacations Design System" project's Waterline layer,
+  built from the "Seascape Vacations Design System" project's synced layer,
   which `npm run design:sync` generates from this repo (`DESIGN.md`, the live
   guest CSS, the self-hosted fonts and the built shell markup). Prove the cards
   with `npm run design:sync:check` before pushing them with the DesignSync tool.
@@ -56,20 +55,17 @@ That includes:
   `trip-sheet-cards.css`, which is joined into it), a `docs/design/`
   file `DESIGN.md` links, or the guest partials.
   The project's `colors_and_type.css`, `design-system/`, `ui_kits/`,
-  `explorations/` and `live-mockup/` folders are pre-Waterline history and never
+  `explorations/` and `live-mockup/` folders are pre-v4 history and never
   a source. Sawyer's approval of a Claude Design mock is the implementation
-  contract described below; the mock does not skip the critic, the floors or
+  contract described below; the mock does not skip the variant bar, the floors or
   the Playwright proof.
-- The design launcher classifies the page or guide family and scans local Codex
-  and Claude plugin-cache skill metadata for relevant donor capabilities.
-  Interface direction starts from the component catalog and the Emil craft
-  skill, chosen by task (step 4 below); the launcher holds no built-in
-  preference for an outside interface skill and ranks each from its name and
-  description. `visualize`-style donors are preferred for maps, charts,
-  comparisons, and interactive artifacts. The scan is read-only and never
-  installs, copies, globally loads, or promotes a donor. Invoke a donor only
-  when it is available in the current session, and rewrite useful output into
-  Seascape repo truth and `DESIGN.md`.
+- `npm run design:donors -- "<task>"` classifies the guide family (below) and
+  scans local Codex and Claude plugin-cache skill metadata for an outside
+  capability such as a map or chart. It ranks donors from name and description
+  only, prefers `visualize`-style donors for maps, charts, comparisons and
+  interactive artifacts, and never installs, copies or promotes one. Invoke a
+  donor only when the current session exposes it, and rewrite its output into
+  repo truth and `DESIGN.md`.
 - Once Sawyer approves a design direction or mockup, that approved output
   becomes the implementation contract for the visual change. Codex should implement it
   closely, not reinterpret it, simplify it into a generic site pattern, or swap
@@ -79,49 +75,59 @@ That includes:
   accessibility, performance, responsive behavior, or source constraints.
 - If a new pattern, visual direction, or design-system rule is needed, update `DESIGN.md` first.
 
+## Guide Design Families
+
+Guides share Seascape's design language, not one locked template. Pick the
+family before concept work:
+
+| Family | Visitor job | Flexible shape |
+| --- | --- | --- |
+| Comparison guide | Choose between two places | Verdict-led comparison axes, flexible photography, optional map or travel-time artifact |
+| Field journal guide | Understand what a place or season feels like | Observation-led pacing, photography, local callouts |
+| Planning guide | Finish a trip-planning task | Checklist, sequence, itinerary, timeline, or map |
+| Destination overview guide | Orient to an area | Map-led browsing, varied photo rhythm, clear next paths |
+
+Keep typography, palette, spacing, CTA, mobile, proof treatment and the booking
+handoff consistent; let hero, photo placement, section order and the memorable
+moment change with the guide's job.
+
 ## Required Execution Loop
 
-1. Work on a `codex/<task>` branch in a worktree, not root `main`.
-2. Read `DESIGN.md` before touching CSS, layout, templates, or imagery.
-3. Prepare a concise design packet before requesting
-   visual direction. The packet should include:
-   - the route or page family and business goal
-   - the target audience and job the page must do
-   - current repo/source truth and relevant URLs or screenshots
-   - active `DESIGN.md` constraints and existing patterns to preserve
-   - proof, claim, voice, and copy boundaries
-   - responsive, accessibility, performance, and implementation risks
-   Use `docs/process/seascape-design-studio.md` when the task needs a fuller
-   reusable intake and output packet before implementation.
+1. Work on a task branch in a worktree, not root `main`.
+2. Read `DESIGN.md` from `origin/main` before touching CSS, layout, templates,
+   imagery, or any Seascape-branded surface outside the repo.
+3. Prepare a concise packet: route or page family and business goal, audience
+   and the job the page must do, current source truth and URLs or screenshots,
+   the `DESIGN.md` constraints and patterns to keep, proof and copy
+   boundaries, and responsive, accessibility, performance and implementation
+   risks.
 4. Choose by task, as `docs/agents/rules/design.md` sets out: the reader's job
    in each section picks the pattern from the catalog in
    `docs/design/component-patterns.md`, and the packet says why. Name what
-   feels weak, and use relevant Emil guidance before rendering. Report the
-   actual skill and references read, not just those discovered. Show distinct
-   alternatives with one recommendation and desktop/mobile behavior; preserve
-   the existing specialist/critic gates.
-   Exploration is not selection or permission to migrate other pages.
-
-   For meaningful visual changes, run the repo-local
-   `seascape-design-specialist` skill before implementation. It should run
-   `seascape-design-critic` and return a reviewable direction set or approved
-   implementation brief, not just verbal styling advice.
-5. Start a fresh lane with `npm run design:lane -- "<task>"` or
-   `./scripts/design/codex-seascape-design "<task>"` when you want the
-   specialist, critic, and guide-family route prewired in one command. Use the
-   studio's optional donor scan when the task needs an outside capability.
-6. Wait for Sawyer approval when the design output changes layout,
-   hierarchy, art direction, or component treatment. Do not implement a
-   materially different visual direction after approval.
+   feels weak today. Exploration is not selection or permission to migrate
+   other pages.
+5. Render the variants with `.claude/skills/prototype/SKILL.md`: two or three
+   genuinely different versions behind its picker, each anchored to a named
+   reference site you inspected, kept outside publishable `src/`. Each must
+   clear the variant bar in `docs/agents/rules/design.md` before Sawyer sees
+   it. Recommend one. Report the skills and references actually read, not
+   just those discovered.
+6. Wait for Sawyer's pick when the change alters layout, hierarchy, art
+   direction, or component treatment. Do not implement a materially different
+   direction after approval.
 7. If the approved direction changes the visual law, update `DESIGN.md` first,
    then re-run `npm run design:sync` and push so Claude Design follows the law.
-8. Implement the approved mockup or brief closely in source, preferring existing
-   components. Preserve the approved hierarchy, spacing intent, imagery direction,
-   CTA treatment, and interaction
-   intent unless a named constraint requires adjustment.
+8. Implement the pick closely in source, preferring existing components.
+   Build motion with `animate`, several moving parts with `choreograph`, and
+   touch-driven motion with `gestures`, all inside `DESIGN.md` motion limits.
+   Preserve the approved hierarchy, spacing intent, imagery direction, CTA
+   treatment, and interaction intent unless a named constraint requires
+   adjustment.
 9. Rebuild the branch output locally.
-10. Run the repo-local `.agents/skills/design-review/SKILL.md` against the affected routes, or use its
-   diff-aware mode when the change scope is branch-specific.
+10. Try to break it: `break-ui` with worst-case content, `mobile-native` for
+    the phone, and `review-animations` on any motion. Then run the repo-local
+    `.agents/skills/design-review/SKILL.md` against the affected routes, or its
+    diff-aware mode when the change scope is branch-specific.
 11. Fix any high- or medium-impact rendered issues it finds before asking for
     human review.
 12. If the change is being justified as `citation-ready` or `AI-search-ready`,
@@ -135,6 +141,16 @@ That includes:
     and booking handoffs. Run the relevant build and release checks for the lane.
 15. Use `docs/process/before-user-review-checklist.md` before asking Sawyer to
     review.
+16. Before the session ends, run `learn-taste` if Sawyer corrected the design.
+    It proposes rules and writes only the ones he approves, preferring a check
+    in code over a sentence in `DESIGN.md`.
+
+## Upkeep
+
+Outside feature work, Emil's upkeep skills audit what already ships:
+`improve-animations` (bad motion), `find-animation-opportunities` (missing
+motion) and `remove-animations` (too much motion). The first two are
+read-only and file their plans as issues; the third only subtracts.
 
 ## Iconography Rule
 
@@ -181,8 +197,8 @@ If the rendered surface still needs the user to discover basic bugs, the review 
   gate. `npm run test:visual`, committed Playwright baselines, and the CI
   visual proof bundle remain the acceptance proof.
 - Iterate with the in-app Browser while making visual changes. Before
-  claiming the work done, run `npm run test:visual` (which now includes the
-  Waterline design-floor checks) and `npm run test:unit`.
+  claiming the work done, run `npm run test:visual` (which includes the
+  design-floor checks) and `npm run test:unit`.
 - Treat screenshots as receipts, not chat clutter. Keep them in local artifacts,
   CI artifacts, or PR proof when needed; paste them into chat only when the
   visual call is subjective, surprising, or Sawyer asks to see the pixels.

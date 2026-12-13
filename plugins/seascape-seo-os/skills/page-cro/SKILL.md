@@ -23,8 +23,8 @@ placement and hierarchy, scannability, proof, objection handling, and friction.
 Let observed impact determine priority; these are lenses, not a fixed sequence.
 
 - Copy changes follow the active brief and `docs/process/content-quality-gate.md`.
-- Meaningful visual changes use `seascape-design-specialist`, `DESIGN.md`, and
-  `docs/process/design-review-workflow.md`.
+- Meaningful visual changes use `DESIGN.md` and
+  `docs/process/design-review-workflow.md` (Emil's design flow).
 - Owner claims use `owner-proof-integrity`; property claims use canonical facts.
 - Experiment proposals and activation follow `docs/process/learning-contract.md`
   and repository approval rules. A recommendation does not authorize launch.

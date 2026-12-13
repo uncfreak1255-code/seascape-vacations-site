@@ -69,14 +69,6 @@ const DESCRIPTION_TRIGGERS = {
     "JSON-LD",
     "rich results"
   ],
-  "seascape-design-critic": [
-    "visual direction",
-    "design bar"
-  ],
-  "seascape-design-specialist": [
-    "visual concepts",
-    "implementation briefs"
-  ],
   "serp-ctr-title-rewrite": [
     "SERP",
     "CTR",

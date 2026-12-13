@@ -67,8 +67,8 @@ a local skill just because a new model or marketplace package exists.
 
 | Work | Lead | Required evidence and tools | Optional challenger |
 | --- | --- | --- | --- |
-| New guide | Current Codex lead through Search Operator and SEO Architect | Analytics receipt, DataForSEO or current web SERP, inspected competitor URLs, active brief, content rubric, design specialist, copy chain, and rendered proof | Sol or another current design-capable model for a bounded concept/critic pass; Product Design or Creative Production only when format exploration materially helps |
-| Meaningful rescue | Current Codex lead through the regression-rescue lane | Current route proof, live SERP, inspected competitors, source truth, active brief, screenshots, and design specialist when hierarchy or format changes | One bounded design or content challenger when the first pass is materially uncertain |
+| New guide | Current Codex lead through Search Operator and SEO Architect | Analytics receipt, DataForSEO or current web SERP, inspected competitor URLs, active brief, content rubric, design flow, copy chain, and rendered proof | Sol or another current design-capable model for a bounded concept pass; Product Design or Creative Production only when format exploration materially helps |
+| Meaningful rescue | Current Codex lead through the regression-rescue lane | Current route proof, live SERP, inspected competitors, source truth, active brief, screenshots, and the design flow when hierarchy or format changes | One bounded design or content challenger when the first pass is materially uncertain |
 | Existing-guide accuracy repair | Current lead through the repair route in `docs/process/batch-workflow.md` | Approved brief, source facts, style/content gate, consistency proof, required Site checks and one combined voice/release review | One read-only targeted reviewer; use the existing Release Gate card or equivalent native reviewer |
 | Tiny fix | Codex only | Relevant source plus focused content/build/link proof | No fanout or donor plugin unless search intent, page role, or visual hierarchy changes |
 
@@ -261,11 +261,10 @@ entry is the receipt the governance rule requires for any skill change.
   Renamed to `owner-opportunity-intake` on 2026-10-02; this dated entry retains
   the original name as historical evidence.
 - **2026-06-25 — added `seascape-design-specialist` and `seascape-design-critic`.**
-  Trigger: repeated founder dissatisfaction that Codex site design work was too
-  willing to ship clean-but-bland direction and depended too much on remembering
-  a global design bundle. Decision: promote one narrow repo-local design lane
-  plus a blunt critic gate, wire a repo-local launcher, and keep outside design
-  tools donor-only. Approved by Sawyer.
+  Trigger: Codex design work shipped clean-but-bland direction. Decision: one
+  repo-local design lane, a critic gate and a launcher; outside tools donor-only.
+  Approved by Sawyer. Retired 2026-12-13 (Sawyer) for Emil Kowalski's vendored
+  flow (`.claude/skills/ask-emil/SKILL.md`).
 - **2026-07-21 — extended the existing design lane with local donor routing.**
   Trigger: repeated guide-design comparisons showed that different guide jobs
   need different visual structures, while Sawyer should not have to maintain a

@@ -4,7 +4,6 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 
 const projectRoot = path.resolve(__dirname, "..", "..");
-const designLane = require("../design/seascape-design-lane");
 const donorRouter = require("../design/design-donor-router");
 
 const read = (relativePath) => fs.readFileSync(path.join(projectRoot, relativePath), "utf8");
@@ -29,24 +28,15 @@ test("frontend-design ranks no higher than a peer interface skill with the same 
   assert.equal(scoreWhenAlone("frontend-design"), scoreWhenAlone("web-design"));
 });
 
-test("the route, its report and the lane prompt point at the component catalog", () => {
+test("the route and its report point at the component catalog and the Emil flow", () => {
   const route = donorRouter.routeDesignTask("refresh the owner hero", {
     discovery: { roots: [], scannedSkillFiles: 0, candidates: [] },
   });
   assert.match(route.chooseByTask, /Choose by task/);
-  const prompt = designLane.buildPrompt({
-    repoRoot: "/repo",
-    taskText: "refresh the owner hero",
-    taskName: "design-refresh-the-owner-hero",
-    branchName: "codex/design-refresh-the-owner-hero",
-    worktreePath: "/repo/.worktrees/design-refresh-the-owner-hero",
-    designRoute: route,
-  });
-
-  for (const text of [donorRouter.formatRoute(route), prompt]) {
-    assert.match(text, /Choose by task/);
-    assert.match(text, /docs\/design\/component-patterns\.md/);
-  }
+  assert.ok(route.authorities.includes(".claude/skills/ask-emil/SKILL.md"));
+  const report = donorRouter.formatRoute(route);
+  assert.match(report, /Choose by task/);
+  assert.match(report, /docs\/design\/component-patterns\.md/);
 });
 
 test("the design rules carry the choose-by-task step and the process docs prefer no outside interface skill", () => {
@@ -54,7 +44,7 @@ test("the design rules carry the choose-by-task step and the process docs prefer
   assert.match(rule, /Choose by task/);
   assert.match(rule, /say why/);
 
-  for (const doc of ["docs/process/design-review-workflow.md", "docs/process/seascape-design-studio.md"]) {
+  for (const doc of ["docs/process/design-review-workflow.md"]) {
     const text = read(doc);
     assert.match(text, /[Cc]hoose by task/, `${doc} must point at the choose-by-task step`);
     assert.doesNotMatch(
