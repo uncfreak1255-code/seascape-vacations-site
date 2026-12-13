@@ -18,6 +18,24 @@
 - readback window: first 7 complete days after production publish for coverage; 14 complete finalized days before and after the live boundary for outcome, owned by Analytics. No traffic lift is promised.
 - decision rule: keep source-backed answers; report insufficient evidence for citation or booking lift; revert a factual or route regression
 
+## December 13 Checkout Readback — Site #1226
+
+Sawyer approved withholding the night-selection claim after an eight-night live
+Blue House prepayment quote (May 10–18, 2027, one guest) exposed only Add/Remove:
+$0 without pool heat or $320 for the full stay, with no way to select three nights.
+This supersedes the reader-copy instructions below for the two stay guides and
+the six paid-home property pages. State that heat is optional if offered at
+checkout, and point guests to the price displayed for their stay. Neither price
+nor night selection should be promised across routes until verified. Keep the
+manual $40/night and $280 cap, both free homes, and the existing booking links.
+Retain existing FAQ, metadata, and readback checks; reject the superseded promise
+in both visible and machine-readable content. This does not change billing or
+policy, and no checkout was submitted. No new research or visual redesign.
+
+### Source Files Changed
+
+- `src/_data/seoPages.json`: two stay entries, their FAQ and checkout guidance.
+
 ## December 12 Accuracy Repair — Site #1212
 
 The original #1212 head `3b928e2` removed the checkout denial but retained the

@@ -43,8 +43,9 @@ Internal booking and revenue figures are omitted from this public document. Veri
 
 Sawyer's December 9 decision, expressly adopted in Site #1212 and the December
 13 shared-property correction (#1226), supersedes the older checkout rule.
-Optional direct checkout is **$40 per selected night, with no per-stay cap**;
-guests choose the number of nights at checkout, without a calendar-date promise.
+The intended direct-checkout rule is optional heat with no cap. The Dec. 13
+Blue House quote offered only Add/Remove, so withhold night-count and checkout
+price claims until the guest control and quote are verified (Site #1226).
 Heat arranged separately remains **$40 per night, capped at $280 per stay**.
 Before arrival a separate request covers the whole stay; after arrival it covers
 all remaining nights, with no individual-night selection. Preserve approved long-stay flat rates,

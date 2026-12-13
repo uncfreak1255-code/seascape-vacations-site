@@ -20,7 +20,11 @@ test('Relaxing Oasis uses verified facts, exact photos and its own booking ident
   for (const i of [0, 1, 4]) await expect(rooms.nth(i)).toContainText('private bathroom');
   await expect(page.locator('#reviews')).toHaveCount(0);
   await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /5 bedrooms/);
-  expect(await page.locator('script[type="application/ld+json"]').allTextContents()).not.toEqual(expect.arrayContaining([expect.stringMatching(/numberOfBedrooms|numberOfBathroomsTotal/)]));
+  const schema = (await page.locator('script[type="application/ld+json"]').allTextContents()).flatMap(text => [].concat(JSON.parse(text)));
+  const rental = schema.find(node => node['@type'] === 'VacationRental');
+  expect(rental.containsPlace.numberOfBedrooms).toBe(5);
+  expect(rental.containsPlace.numberOfBathroomsTotal).toBe(4);
+  expect(rental.review).toBeUndefined();
   await expect(page.locator('.g-gallery img').first()).toHaveAttribute('src', /\/images\/homes\/relaxing-oasis\//);
   await expect.poll(() => page.locator('.g-gallery img').first().evaluate(i => i.complete && i.naturalWidth > 0)).toBe(true);
   const form = page.locator('[data-guest-trip-form]');
