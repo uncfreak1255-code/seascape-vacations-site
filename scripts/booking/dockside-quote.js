@@ -1,6 +1,8 @@
 const { validateRange } = require("./stay-availability");
-
-const listing = "/v1/listings/206016";
+const { listingIdBySlug } = require("../enforcement/listing-id-owned");
+const properties = require("../../src/_data/properties-fallback.json");
+const homesBySlug = new Map(properties.map(home => [home.slug, home]));
+const listingIds = listingIdBySlug(properties);
 const eastern = new Intl.DateTimeFormat("en-CA", {
   timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit"
 });
@@ -14,8 +16,15 @@ async function quote(event, request) {
   if (event.httpMethod !== "GET") return reply(405);
   const params = event.queryStringParameters || {};
   const { arrive, depart, guests } = params;
-  if (Object.keys(params).length !== 3 || !validateRange(arrive, depart).ok ||
-      arrive < eastern.format(new Date()) || !/^([1-9]|1[0-2])$/.test(guests)) return reply(400);
+  const homeSlug = params.home || "dockside-dreams";
+  const home = homesBySlug.get(homeSlug);
+  const maxGuests = Math.min(home?.guests || 0, home?.guestFacts?.confirmGuestsAbove || home?.guests || 0);
+  const expectedKeys = params.home ? ["arrive", "depart", "guests", "home"] : ["arrive", "depart", "guests"];
+  if (Object.keys(params).length !== expectedKeys.length ||
+      Object.keys(params).some(key => !expectedKeys.includes(key)) || !home ||
+      !/^\d+$/.test(String(listingIds[homeSlug] || "")) || !validateRange(arrive, depart).ok ||
+      arrive < eastern.format(new Date()) || !/^[1-9]\d*$/.test(guests) || Number(guests) > maxGuests) return reply(400);
+  const listing = `/v1/listings/${listingIds[homeSlug]}`;
   try {
     const { bookingEngineMarkup: markup } = await request(listing);
     if (!Number.isFinite(markup) || markup <= 0) return reply(503);
@@ -53,7 +62,7 @@ async function changeBudget(store, now, pauseUntil = 0) {
 }
 exports.changeBudget = changeBudget;
 
-let cachedMarkup;
+const cachedMarkup = new Map();
 let running = Promise.resolve();
 let outstanding = 0;
 let starts = [];
@@ -77,8 +86,8 @@ exports.handler = async (event, store) => {
     return await quote(event, async (path, body) => {
       if (!body && !await changeBudget(store, Date.now())) throw Error("Quote budget unavailable");
       signal.throwIfAborted();
-      if (!body && cachedMarkup?.expires > Date.now()) {
-        return { bookingEngineMarkup: cachedMarkup.value };
+      if (!body && cachedMarkup.get(path)?.expires > Date.now()) {
+        return { bookingEngineMarkup: cachedMarkup.get(path).value };
       }
       const response = await fetch("https://api.hostaway.com" + path, {
         method: body ? "POST" : "GET", redirect: "error", signal,
@@ -95,7 +104,7 @@ exports.handler = async (event, store) => {
       const { result } = await response.json();
       const value = result?.bookingEngineMarkup;
       if (!body && Number.isFinite(value) && value > 0) {
-        cachedMarkup = { value, expires: Date.now() + 60000 };
+        cachedMarkup.set(path, { value, expires: Date.now() + 60000 });
       }
       return result;
     });
