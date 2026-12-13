@@ -50,9 +50,14 @@ function assertPoolHeatClaims(strings, name) {
       assert.doesNotMatch(sentence, /\/\s*day\b|per day|\bfive established homes\b|\bthose five homes\b/i, name);
       assert.doesNotMatch(sentence, /\b(?:included|free)\b/i, `${name}: pool heat is an extra`);
       if (name === "coastal-stay") assert.doesNotMatch(sentence, /\$\s*\d/, `${name}: Coastal pool heat has no price`);
-      for (const rate of sentence.matchAll(/\$(\d+(?:\.\d+)?)\s*(?:\/\s*night|per night)\b/gi)) {
+      for (const rate of sentence.matchAll(/\$(\d+(?:\.\d+)?)\s*(?:\/\s*night|per (?:selected )?night)\b/gi)) {
         assert.equal(Number(rate[1]), 40, `${name}: pool-heat nightly rate`);
-        assert.match(sentence, /capped at \$280 per stay/i, `${name}: each pool-heat quote includes the cap`);
+        if (/per selected night/i.test(rate[0])) {
+          assert.match(sentence, /checkout/i, `${name}: selected-night pricing is checkout-only`);
+          assert.match(sentence, /no per-stay cap/i, `${name}: checkout price is uncapped`);
+        } else {
+          assert.match(sentence, /capped at \$280 per stay/i, `${name}: manual quote keeps its cap`);
+        }
       }
     }
   }
