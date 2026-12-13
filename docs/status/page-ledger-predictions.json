@@ -244,9 +244,14 @@
    "direction": "up",
    "band": "none",
    "control": "/guides/srq-airport-to-anna-maria-island/",
-   "baselineRef": "GA4 export 2026-11-14 to 2026-12-12: 0 events on this page (see page-ledger.json baseline)",
+   "baselineRef": "GA4 export 2026-11-14 to 2026-12-12: 0 events on this page. GSC m-e643f5bb188836b7 (2026-11-13 to 2026-12-10). Control GSC m-de2f964fd841ab82.",
    "earlyReadSeen": false,
-   "why": "Top-of-page and Plan Your Stay links to the near-AMI stay page and /properties/ were missing before the sticky bar and end kit. Only about 22 US sessions a month, so the honest expectation is 1 to 2 clicks, not a lift in bookings. Copilot citations are information only."
+   "why": "Top-of-page and Plan Your Stay links to the near-AMI stay page and /properties/ were missing before the sticky bar and end kit. Only about 22 US sessions a month, so the honest expectation is 1 to 2 clicks, not a lift in bookings. Copilot citations are information only.",
+   "secondary": {
+    "metric": "gsc-clicks",
+    "direction": "flat",
+    "band": "none"
+   }
   },
   {
    "route": "/guides/flights-to-anna-maria-island/",
@@ -254,9 +259,14 @@
    "direction": "up",
    "band": "none",
    "control": "/guides/srq-airport-to-anna-maria-island/",
-   "baselineRef": "GA4 export 2026-11-14 to 2026-12-12: 0 events on this page (see page-ledger.json baseline)",
+   "baselineRef": "GA4 export 2026-11-14 to 2026-12-12: 0 events on this page. GSC m-da1ff48740e8814b (2026-11-13 to 2026-12-10). Control GSC m-de2f964fd841ab82.",
    "earlyReadSeen": false,
-   "why": "Adds a first-screen link. The page already had a mid-body stay link, a CTA block and a sticky bar, all with 0 clicks in 28 days. About 11 US sessions a month, so expect 0 to 1 more clicks. Copilot citations are information only."
+   "why": "Adds a first-screen link. The page already had a mid-body stay link, a CTA block and a sticky bar, all with 0 clicks in 28 days. About 11 US sessions a month, so expect 0 to 1 more clicks. Copilot citations are information only.",
+   "secondary": {
+    "metric": "gsc-clicks",
+    "direction": "flat",
+    "band": "none"
+   }
   }
  ]
 }
