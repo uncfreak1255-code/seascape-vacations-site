@@ -1,128 +1,79 @@
-(function () {
-  "use strict";
-  var root = document.querySelector("[data-catalog-version]");
-  if (!root) return;
-  var spans = Array.from(root.querySelectorAll("[data-catalog-total]"));
-  var visibleSpans = new Set();
-  var eligible = new Map();
-  var queued = new Set();
-  var requested = new Set();
-  var queue = [];
-  var inFlight = new Map();
-  var totals = new Map();
-  var tripKey = "";
-  var usd = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
+// Only loaded for a dated search. A comparison cell and its card share one price.
+const cache = new Map();
+const usd = new Intl.NumberFormat("en-US", {style:"currency", currency:"USD"});
 
-  function isVisible(span) {
-    var rect = span.getBoundingClientRect();
-    return span.getClientRects().length > 0 && rect.bottom > 0 && rect.right > 0 && rect.top < innerHeight && rect.left < innerWidth;
-  }
+export function showTotals(root, trip, homes, dialog) {
+  if (!window.IntersectionObserver) return;
+  const spans = Array.from(root.querySelectorAll("[data-catalog-total]"));
+  const visible = new Set();
+  const requested = new Set();
+  const pending = new Set();
+  const timers = [];
+  const defaults = new Map(spans.map(span => [span, span.textContent]));
+  const eligible = new Set(homes.filter(slug => {
+    const link = root.querySelector('.catalog-card[data-property="' + CSS.escape(slug) + '"] [data-booking-base]');
+    return link && !link.closest(".catalog-card").hidden && link.pathname.startsWith("/checkout/");
+  }));
   function show(slug, value) {
-    spans.filter(function (span) { return span.dataset.catalogTotal === slug; })
-      .forEach(function (span) { span.textContent = value; });
-  }
-  function showDefault(slug) {
-    spans.filter(function (span) { return span.dataset.catalogTotal === slug; })
-      .forEach(function (span) { span.textContent = span.dataset.defaultTotal || "Full price, fees and cancellation terms on the booking page."; });
-  }
-  function restore() {
-    spans.forEach(function (span) {
-      span.textContent = span.dataset.defaultTotal || "Full price, fees and cancellation terms on the booking page.";
-    });
-  }
-  function currentTripKey(trip) {
-    return [trip.arrive, trip.depart, trip.guests].join("|");
-  }
-  function tripPending() {
-    tripKey = "";
-    eligible.clear();
-    queue = [];
-    queued.clear();
-    requested.clear();
-    inFlight.forEach(function (request) { clearTimeout(request.timer); request.controller.abort(); });
-    inFlight.clear();
-    restore();
-  }
-  function isVisibleSlug(slug) {
-    return spans.some(function (span) { return span.dataset.catalogTotal === slug && visibleSpans.has(span) && isVisible(span); });
-  }
-  function enqueue(slug) {
-    if (!tripKey || !eligible.has(slug) || requested.has(slug) || queued.has(slug) || !isVisibleSlug(slug)) return;
-    var key = tripKey + "|" + slug;
-    var cached = totals.get(key);
-    if (cached && cached.expires > Date.now()) {
-      requested.add(slug);
-      show(slug, cached.text);
-      return;
+    for (const span of spans) {
+      if (span.dataset.catalogTotal === slug) span.textContent = value || defaults.get(span);
     }
-    if (cached) totals.delete(key);
+  }
+  function display(slug, result) {
+    show(slug, result.text);
+    timers.push(setTimeout(() => show(slug), result.expires - Date.now()));
+  }
+  async function load(slug) {
     requested.add(slug);
-    queued.add(slug);
-    queue.push({ slug: slug, tripKey: tripKey, trip: eligible.get(slug) });
+    const query = new URLSearchParams({home:slug, ...trip}).toString();
+    const cached = cache.get(query);
+    if (cached?.expires > Date.now()) return display(slug, cached);
+    const controller = new AbortController();
+    pending.add(controller);
+    const timer = setTimeout(() => controller.abort(), 6000);
     show(slug, "Checking total…");
-    startNext();
-  }
-  function startNext() {
-    while (inFlight.size < 2 && queue.length) {
-      var item = queue.shift();
-      queued.delete(item.slug);
-      if (item.tripKey !== tripKey || !eligible.has(item.slug) || !isVisibleSlug(item.slug)) {
-        requested.delete(item.slug);
-        continue;
-      }
-      var controller = new AbortController();
-      var request = { controller: controller, timer: null };
-      inFlight.set(item.slug, request);
-      request.timer = setTimeout(function () { controller.abort(); }, 6000);
-      var query = new URLSearchParams({ home: item.slug, arrive: item.trip.arrive, depart: item.trip.depart, guests: item.trip.guests });
-      fetch("/api/dockside-quote?" + query, { signal: controller.signal, priority: "low", referrerPolicy: "no-referrer" })
-        .then(function (response) { return response.ok ? response.json() : null; })
-        .then(function (data) {
-          if (item.tripKey !== tripKey || inFlight.get(item.slug) !== request) return;
-          if (!Number.isFinite(data && data.total) || data.total <= 0) { showDefault(item.slug); return; }
-          var value = usd.format(data.total) + " total · includes mandatory fees and taxes. Confirm at checkout.";
-          totals.set(item.tripKey + "|" + item.slug, { text: value, expires: Date.now() + 60000 });
-          show(item.slug, value);
-        })
-        .catch(function () {
-          if (item.tripKey === tripKey && inFlight.get(item.slug) === request) showDefault(item.slug);
-        })
-        .finally(function () {
-          clearTimeout(request.timer);
-          if (inFlight.get(item.slug) === request) inFlight.delete(item.slug);
-          if (item.tripKey === tripKey) startNext();
-        });
+    try {
+      const response = await fetch("/api/dockside-quote?" + query, {
+        signal:controller.signal, priority:"low", referrerPolicy:"no-referrer"
+      });
+      const data = response.ok && await response.json();
+      if (!pending.has(controller)) return;
+      if (!Number.isFinite(data?.total) || data.total <= 0) return show(slug);
+      const result = {text:usd.format(data.total) + " total · Includes mandatory fees and taxes. Confirm at checkout.", expires:Date.now()+60000};
+      cache.set(query, result);
+      setTimeout(() => { if (cache.get(query) === result) cache.delete(query); }, 60000);
+      display(slug, result);
+    } catch {
+      if (pending.has(controller)) show(slug);
+    } finally {
+      clearTimeout(timer);
+      if (pending.delete(controller)) pump();
     }
   }
-
-  var observer = "IntersectionObserver" in window ? new IntersectionObserver(function (entries) {
-    entries.forEach(function (entry) {
-      if (entry.isIntersecting) {
-        visibleSpans.add(entry.target);
-        enqueue(entry.target.dataset.catalogTotal);
-      } else visibleSpans.delete(entry.target);
-    });
-  }, { threshold: 0.05 }) : null;
-  spans.forEach(function (span) { observer ? observer.observe(span) : visibleSpans.add(span); });
-
-  document.addEventListener("catalog-trip-pending", tripPending);
-  document.addEventListener("catalog-availability", function (event) {
-    tripPending();
-    var trip = event.detail && event.detail.trip;
-    if (!trip || !trip.arrive || !trip.depart || !/^\d+$/.test(trip.guests) || Number(trip.guests) > 16) return;
-    tripKey = currentTripKey(trip);
-    event.detail.homes.forEach(function (slug) {
-      var card = root.querySelector('.catalog-card[data-property="' + CSS.escape(slug) + '"]');
-      if (!card || card.hidden) return;
-      var max = Number(card.dataset.maxGuests);
-      var button = card.querySelector("[data-confirm-above]");
-      var confirmAbove = Number(button && button.dataset.confirmAbove);
-      if (!Number.isInteger(max) || Number(trip.guests) > Math.min(max, Number.isInteger(confirmAbove) && confirmAbove > 0 ? confirmAbove : max)) return;
-      eligible.set(slug, trip);
-    });
-    spans.forEach(function (span) {
-      if (isVisible(span)) { visibleSpans.add(span); enqueue(span.dataset.catalogTotal); }
-      else visibleSpans.delete(span);
-    });
+  function pump() {
+    for (const span of visible) {
+      if (pending.size >= 2) break;
+      if (dialog.open !== dialog.contains(span) || !span.getClientRects().length) continue;
+      const slug = span.dataset.catalogTotal;
+      if (eligible.has(slug) && !requested.has(slug)) load(slug);
+    }
+  }
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) visible.add(entry.target);
+      else visible.delete(entry.target);
+    }
+    pump();
   });
-})();
+  spans.forEach(span => observer.observe(span));
+  dialog.addEventListener("close", pump);
+  return () => {
+    observer.disconnect();
+    dialog.removeEventListener("close", pump);
+    visible.clear();
+    pending.forEach(controller => controller.abort());
+    pending.clear();
+    timers.forEach(clearTimeout);
+    defaults.forEach((value, span) => { span.textContent = value; });
+  };
+}

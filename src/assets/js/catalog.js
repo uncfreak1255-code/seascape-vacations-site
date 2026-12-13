@@ -2,24 +2,25 @@
   "use strict";
   var root = document.querySelector("[data-catalog-version]");
   if (!root) return;
-  var form = document.getElementById("catalog-trip-form");
-  var arrive = document.getElementById("trip-arrive");
-  var depart = document.getElementById("trip-depart");
-  var guests = document.getElementById("trip-guests");
-  var status = document.getElementById("trip-status");
-  var countLabel = document.getElementById("catalog-count");
-  var emptyPanel = document.getElementById("catalog-empty");
-  var heading = document.getElementById("catalog-heading");
+  function byId(id) { return document.getElementById(id); }
+  var form = byId("catalog-trip-form");
+  var arrive = byId("trip-arrive");
+  var depart = byId("trip-depart");
+  var guests = byId("trip-guests");
+  var status = byId("trip-status");
+  var countLabel = byId("catalog-count");
+  var emptyPanel = byId("catalog-empty");
+  var heading = byId("catalog-heading");
   var cards = Array.from(root.querySelectorAll(".catalog-card"));
   var filters = Array.from(root.querySelectorAll("[data-filter]"));
-  var dialog = document.getElementById("catalog-comparison");
+  var dialog = byId("catalog-comparison");
   var params = new URLSearchParams(location.search);
   var today = new Intl.DateTimeFormat("en-CA", { timeZone:"America/New_York", year:"numeric", month:"2-digit", day:"2-digit" }).format(new Date());
   var trip = { arrive:"", depart:"", guests:"" };
   var selected = [];
   var activeFilter = "all";
   var originalLinks = new Map();
-  var availabilityRequest = 0;
+  var availabilityRequest = 0, clearPrices;
   var visualTestMode = params.get("visual-test") === "1";
   // Homes open for the last search.
   var openHomes = [];
@@ -49,6 +50,7 @@
   }
   function rememberTrip() {
     tracking?.rememberTrip?.(trip);
+    if (selected.length) saveHomes();
   }
   function itineraryParams() {
     var query = new URLSearchParams();
@@ -115,16 +117,16 @@
       button.setAttribute("aria-pressed",String(chosen));
       button.querySelector("span:last-child").textContent = chosen ? "Selected" : "Compare";
     });
-    document.getElementById("catalog-shortlist").hidden = selected.length === 0;
+    byId("catalog-shortlist").hidden = selected.length === 0;
     document.documentElement.classList.toggle("has-catalog-shortlist",selected.length > 0);
-    document.getElementById("shortlist-count").textContent = selected.length + (selected.length === 1 ? " home selected" : " homes selected");
-    document.getElementById("shortlist-hint").textContent = selected.length === 1 ? "Add one more to compare." : "Compare, then share with your group.";
-    document.getElementById("open-comparison").disabled = selected.length < 2;
+    byId("shortlist-count").textContent = selected.length + (selected.length === 1 ? " home selected" : " homes selected");
+    byId("shortlist-hint").textContent = selected.length === 1 ? "Add one more to compare." : "Compare, then share with your group.";
+    byId("open-comparison").disabled = selected.length < 2;
     root.querySelectorAll("[data-compare-column]").forEach(function (cell) { cell.hidden = !selected.includes(cell.dataset.compareColumn); });
     root.querySelectorAll("[data-capacity]").forEach(function (cell) {
       cell.textContent = trip.guests && Number(trip.guests) > Number(cell.dataset.capacity) ? "Too small for your group" : "";
     });
-    document.getElementById("comparison-trip").textContent = tripText() + (isOpen(openHomes[0]) ? " · These dates are open." : " · Dates and prices need confirmation.");
+    byId("comparison-trip").textContent = tripText() + (isOpen(openHomes[0]) ? " · These dates are open." : " · Dates and prices need confirmation.");
   }
   function refreshResults() {
     renderComparison();
@@ -134,7 +136,7 @@
   function render() {
     // Even a render with no date request supersedes an outstanding response.
     availabilityRequest++;
-    document.dispatchEvent(new CustomEvent("catalog-trip-pending"));
+    clearPrices?.();
     openHomes = [];
     labels(true);
     document.querySelectorAll("[data-trip-summary]").forEach(function (node) { node.textContent = tripText(); });
@@ -149,7 +151,7 @@
       var active = button.dataset.filter === activeFilter;
       button.classList.toggle("active",active); button.setAttribute("aria-pressed",String(active));
     });
-    document.getElementById("reset-filter").hidden = activeFilter === "all";
+    byId("reset-filter").hidden = activeFilter === "all";
     var checkDates = trip.arrive && trip.depart && count > 0 && !visualTestMode;
     if (checkDates) {
       countLabel.textContent = status.textContent = "Checking these dates.";
@@ -157,7 +159,7 @@
     } else {
       showCapacityState(count);
     }
-    document.getElementById("clear-dates").hidden = !trip.arrive && !trip.depart;
+    byId("clear-dates").hidden = !trip.arrive && !trip.depart;
     root.querySelectorAll(".catalog-opening").forEach(function (opening) {
       var age = Date.now() - Date.parse(opening.dataset.openingSynced);
       opening.hidden = Boolean(trip.arrive || trip.depart) || !validDate(opening.dataset.openingStart) || !validDate(opening.dataset.openingEnd)
@@ -178,21 +180,10 @@
       : "Check dates on each booking page";
     countLabel.textContent = count + (count === 1 ? " home fits" : " homes fit") + " · " + advice;
     emptyPanel.hidden = count > 0;
-    if (count === 0) document.getElementById("catalog-empty-copy").textContent = emptyCopy();
+    if (count === 0) byId("catalog-empty-copy").textContent = emptyCopy();
     status.textContent = tripText() + (availabilityFailed
       ? ". Availability could not be checked. Confirm it on the booking page."
       : ". Availability, fees and the full total are confirmed on the booking page.");
-  }
-  function homeName(card) {
-    var heading = card.querySelector("h3");
-    return heading ? heading.textContent.trim() : card.dataset.property;
-  }
-  function reasonSentence(card, home) {
-    var name = homeName(card);
-    if (home.reason === "minimum-stay" && home.minimumStay) return name + " needs " + home.minimumStay + " nights.";
-    if (home.reason === "closed-arrival") return name + " cannot be checked into that day.";
-    if (home.reason === "closed-departure") return name + " cannot be checked out that day.";
-    return name + " is booked those nights.";
   }
   function visibleCards() {
     return cards.filter(function (card) { return !card.hidden; });
@@ -218,7 +209,7 @@
           var home = bySlug.get(card.dataset.property);
           if (!home.bookable) {
             card.hidden = true;
-            reasons.push(reasonSentence(card, home));
+            reasons.push(text.reasonSentence(card, home));
           }
         });
         selected = selected.filter(function (slug) {
@@ -234,12 +225,12 @@
           : openCount + (openCount === 1 ? " home is open for these dates." : " homes are open for these dates.")
             + (trip.guests ? " You’ll see the full price before you pay." : " Choose your group size to book.");
         emptyPanel.hidden = openCount > 0;
-        document.getElementById("catalog-empty-copy").textContent = reasons.slice(0, 6).join(" ") || "Try different dates, or call us.";
+        byId("catalog-empty-copy").textContent = reasons.slice(0, 6).join(" ") || "Try different dates, or call us.";
         status.textContent = tripText() + ". " + (openCount === 0 ? emptyMessage : "Open homes are shown below.");
         refreshResults();
-        if (openCount) document.dispatchEvent(new CustomEvent("catalog-availability", {
-          detail: { trip: { ...trip }, homes: openHomes.slice() }
-        }));
+        if (openCount && trip.guests) import("./catalog-quote.js").then(({showTotals}) => {
+          if (request === availabilityRequest && isOpen(openHomes[0])) clearPrices = showTotals(root, trip, openHomes, dialog);
+        }).catch(() => {});
       })
       .catch(function () {
         if (request !== availabilityRequest) return;
@@ -268,7 +259,23 @@
   trip = { arrive:arrive.value, depart:depart.value, guests:guests.value };
   // Preserve old incoming pool / hot-tub links. Every current home has a pool; hot tubs do not.
   if (area === "pool" || area === "hot-tub") activeFilter="all";
-  selected = Array.from(new Set((params.get("compare") || "").split(","))).filter(function(slug) {
+  var shortlist = "seascape_shortlist";
+  function saveHomes() {
+    try {
+      if (selected.length) localStorage.setItem(shortlist, JSON.stringify([Date.now(),trip,selected.join(",")]));
+      else localStorage.removeItem(shortlist);
+    } catch {}
+  }
+  var comparison = params.get("compare");
+  if (comparison === null && !invalidDates) {
+    try {
+      var [saved, stay, names] = JSON.parse(localStorage.getItem(shortlist) || "[]");
+      var age = Date.now() - saved;
+      if (age >= 0 && age < 2592000000 && JSON.stringify(stay) === JSON.stringify(trip) && typeof names === "string") comparison = names;
+      else if (age >= 2592000000) localStorage.removeItem(shortlist);
+    } catch {}
+  }
+  selected = Array.from(new Set((comparison || "").split(","))).filter(function(slug) {
     return cards.some(function(card) { return card.dataset.property === slug; });
   }).slice(0,3);
   root.querySelectorAll("[data-compare]").forEach(function(button) {
@@ -278,6 +285,7 @@
       if (selected.includes(slug)) selected=selected.filter(function(item) { return item!==slug; });
       else if (selected.length < 3) selected.push(slug);
       else { status.textContent="Your comparison has three homes. Remove one with its Selected button or clear the comparison to choose another."; status.scrollIntoView({block:"center"}); return; }
+      saveHomes();
       emit("catalog_compare_select",{page_slug:slug,selected_count:selected.length});
       refreshResults();
     });
@@ -307,33 +315,33 @@
   });
   // For open homes, a group size applies at once.
   guests.addEventListener("change",function() { if (searched() && openHomes.length) submitTrip(); });
-  function datesEdited() { depart.setCustomValidity(""); depart.min=arrive.value || today; labels(); if (openHomes.length) { renderComparison(); syncLinks(); } }
+  function datesEdited() { clearPrices?.(); depart.setCustomValidity(""); depart.min=arrive.value || today; labels(); if (openHomes.length) { renderComparison(); syncLinks(); } }
   depart.addEventListener("input",datesEdited);
   arrive.addEventListener("input",datesEdited);
-  document.getElementById("clear-dates").addEventListener("click",function() {
+  byId("clear-dates").addEventListener("click",function() {
     arrive.value=""; depart.value=""; depart.setCustomValidity(""); depart.min=today; trip.arrive=""; trip.depart=""; rememberTrip(); render();
   });
-  document.getElementById("reset-filter").addEventListener("click",function() {
+  byId("reset-filter").addEventListener("click",function() {
     root.querySelector('[data-filter="all"]').click();
     heading.focus();
   });
-  document.getElementById("clear-comparison").addEventListener("click",function() { selected=[]; refreshResults(); });
-  document.getElementById("open-comparison").addEventListener("click",function() { renderComparison(); dialog.showModal(); emit("catalog_compare_open",{selected_count:selected.length}); });
-  document.getElementById("close-comparison").addEventListener("click",function() { dialog.close(); });
+  byId("clear-comparison").addEventListener("click",function() { selected=[]; saveHomes(); refreshResults(); });
+  byId("open-comparison").addEventListener("click",function() { renderComparison(); dialog.showModal(); emit("catalog_compare_open",{selected_count:selected.length}); });
+  byId("close-comparison").addEventListener("click",function() { dialog.close(); });
   dialog.addEventListener("close",function() {
     if (location.hash === "#compare") history.replaceState(null,"",location.pathname+location.search);
   });
-  document.getElementById("share-comparison").addEventListener("click",async function() {
+  byId("share-comparison").addEventListener("click",async function() {
     // Explicit allowlist prevents campaign/session IDs, unknown params and contact details entering a shared link.
     var url=new URL("/properties/",location.origin); url.search=itineraryParams().toString(); url.hash="compare";
-    var shareStatus=document.getElementById("share-status");
+    var shareStatus=byId("share-status");
     try {
       await navigator.clipboard.writeText(url.toString());
       shareStatus.textContent="Link copied. Paste it into your group chat.";
       emit("catalog_shortlist_copy",{selected_count:selected.length});
     } catch(_error) {
-      document.getElementById("share-fallback-label").hidden=false;
-      var field=document.getElementById("share-fallback"); field.hidden=false; field.value=url.toString(); field.focus(); field.select();
+      byId("share-fallback-label").hidden=false;
+      var field=byId("share-fallback"); field.hidden=false; field.value=url.toString(); field.focus(); field.select();
       shareStatus.textContent="Select and copy the link below.";
     }
   });

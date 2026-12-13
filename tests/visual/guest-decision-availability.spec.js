@@ -224,3 +224,25 @@ test("an unavailable calendar keeps Sarasota groups over eight on the assistance
   expect(email.searchParams.get("body")).toContain("12 guests");
   expect(email.searchParams.get("body")).toContain("arrive=2027-02-06&depart=2027-02-13");
 });
+
+test("a visible price expires and editing dates removes it before submitting", async ({page}) => {
+  await registerStableNetwork(page);
+  await page.clock.install({time: new Date("2026-12-13T16:00:00Z")});
+  await page.route("**/.netlify/functions/booking-availability**", catalogAvailability(
+    require("../../src/_data/properties-fallback.json").map(({slug}) => ({slug,bookable:true}))));
+  await page.route("**/api/dockside-quote?**", route => route.fulfill({json:{total:2222}}));
+  await page.goto("/properties/?arrive=2027-02-06&depart=2027-02-13&guests=4");
+  const price = page.locator('#catalog-grid [data-catalog-total="dockside-dreams"]');
+  await price.scrollIntoViewIfNeeded();
+  await expect(price).toContainText("$2,222");
+  await page.clock.fastForward(61000);
+  await expect(price).not.toContainText("$2,222", {timeout:1500});
+  await page.reload();
+  await price.scrollIntoViewIfNeeded();
+  await expect(price).toContainText("$2,222");
+  await page.locator("#trip-depart").evaluate(input => {
+    input.value="2027-02-14";
+    input.dispatchEvent(new Event("input",{bubbles:true}));
+  });
+  await expect(price).not.toContainText("$2,222");
+});
