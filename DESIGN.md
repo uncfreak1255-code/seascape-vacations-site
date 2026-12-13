@@ -4,8 +4,9 @@ name: "Seascape Vacations Marketing Site"
 status: "v4 2026-12-03, Sawyer approved Plus Jakarta Sans (replaces Inter ALL-SANS). Replaces the Waterline block."
 description: "Photo-first, near-neutral system for direct booking, owner acquisition and Gulf Coast guides. Code: src/css/guest-fonts.css + src/css/guest.css."
 
-# CURRENT SYSTEM — v4. New surfaces use system.colors only. system.live hexes
-# still appear on unmigrated pages; design-lint does not treat them as sanctioned.
+# CURRENT SYSTEM — v4. New surfaces use system.colors only. system.legacy holds
+# pre-v4 hexes that still appear on unmigrated pages; never use them in new work.
+# design-lint does not treat them as sanctioned.
 system:
   colors:
     bg: "#FFFFFF"
@@ -28,7 +29,7 @@ system:
     rule: "#E4E4E4"
     soft: "#F5F5F5"
     white: "#FFFFFF"
-  live:
+  legacy:   # pre-v4 colors on unmigrated pages only; not for new work
     citron: "#D6EB85"
     clay: "#A4533E"
     paper-live: "#F6F3EB"
