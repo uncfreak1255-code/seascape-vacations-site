@@ -293,8 +293,7 @@ test("property reviews stay nested under one complete VacationRental entity", ()
     for (const reviewedImage of reviewedImageCategories.get(property.slug) || []) {
       assert.ok(vacationRentals[0].image.some((url) => url.includes(reviewedImage)), `${property.slug} must retain reviewed bedroom, bathroom, and common-area coverage`);
     }
-    assert.match(String(vacationRentals[0].latitude), /^-?\d+\.\d{5,}$/, `${property.slug} latitude must have at least 5 decimal places`);
-    assert.match(String(vacationRentals[0].longitude), /^-?\d+\.\d{5,}$/, `${property.slug} longitude must have at least 5 decimal places`);
+    // Five-decimal output is checked on the raw page text in property-schema-geo.test.js.
   }
 });
 
@@ -352,8 +351,8 @@ test("Blue House publishes verified Hostaway identity, coordinates, and no spa o
   assert.equal(aiProperty.maximum_guests, 11);
   assert.equal(aiProperty.capacity_reviewed_on, "2026-09-30");
   assert.equal(aiProperty.facts_reviewed_on, "2026-09-13");
-  assert.equal(rental.latitude, 27.50860514);
-  assert.equal(rental.longitude, -82.63215404);
+  assert.equal(rental.latitude, 27.51);
+  assert.equal(rental.longitude, -82.63);
   assert.equal(rental.address.postalCode, "34209");
   assert.ok(rental.image.length >= 8, "blue-house must publish at least 8 rental images");
   assert.match(html, /Guest capacity confirmed on September 30, 2026\. Other home details checked against the/);

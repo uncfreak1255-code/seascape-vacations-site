@@ -5,16 +5,17 @@ const test = require("node:test");
 
 const locations = require("../../src/_data/propertyLocations");
 
-// Same static house coordinates property pages use for schema when Hostaway is offline.
-const HOUSE = {
-  "dockside-dreams": { lat: 27.4681853, lng: -82.6603068 },
-  "the-oasis": { lat: 27.49016452, lng: -82.63729058 },
-  "sarasota-luxe": { lat: 27.33519936, lng: -82.52189636 },
-  "river-house": { lat: 27.51230049, lng: -82.62239838 },
-  "bradenton-pool-home": { lat: 27.4726594, lng: -82.600671 },
-  "blue-house": { lat: 27.50860514, lng: -82.63215404 },
-  "coastal-stay": { lat: 27.4887612, lng: -82.6364131 },
-};
+const fallbackProperties = require("../../src/_data/properties-fallback.json");
+const { normalizeProperties } = require("../../src/_data/properties");
+
+// The repo is public, so it holds only the area-level schema points (Hostaway
+// rounded to two decimals, within ~0.5 mi of the house), never exact ones.
+const MAPPED_SLUGS = ["dockside-dreams", "the-oasis", "sarasota-luxe", "river-house", "bradenton-pool-home", "blue-house", "coastal-stay"];
+const HOUSE = Object.fromEntries(
+  normalizeProperties(fallbackProperties)
+    .filter((property) => MAPPED_SLUGS.includes(property.slug))
+    .map((property) => [property.slug, { lat: property.latitude, lng: property.longitude }])
+);
 
 function miles(a, b) {
   const R = 3958.8;
@@ -34,7 +35,7 @@ test("an empty house-coordinate map fails the area-map contract", () => {
 });
 
 test("each mapped home sits inside its one-mile general-area circle", () => {
-  assert.ok(Object.keys(HOUSE).length > 0, "house coordinates required");
+  assert.deepEqual(Object.keys(HOUSE).sort(), [...MAPPED_SLUGS].sort(), "house coordinates required");
   for (const [slug, house] of Object.entries(HOUSE)) {
     const row = locations[slug];
     assert.ok(row && row.center, `${slug}: missing map center`);
@@ -43,6 +44,8 @@ test("each mapped home sits inside its one-mile general-area circle", () => {
       distance > 0.05,
       `${slug}: center too close to the house (${distance.toFixed(2)} mi); keep a privacy offset`
     );
+    // Rounding moves a point at most ~0.46 mi; on 2026-12-13 every exact house sat
+    // 0.43 mi from its center, so a rounded point within 1 mi stays in the circle check.
     assert.ok(
       distance <= 1,
       `${slug}: house is ${distance.toFixed(2)} mi from map center; one-mile circle would miss it`

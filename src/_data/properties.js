@@ -14,40 +14,42 @@ const CDN_PREFIX = "https://bookingenginecdn.hostaway.com/";
 const BOOKING_ENGINE_PREFIX = "https://book.seascape-vacations.com/listings/";
 const AVAILABILITY_MAX_AGE_MS = 36 * 60 * 60 * 1000;
 const LISTING_ID_BY_SLUG = listingIdBySlug();
+// Public pages are area-level only: every home's schema coordinates are Hostaway's
+// rounded to two decimals (~1 km), never the exact house point.
 const STATIC_PROPERTY_SCHEMA_FACTS_BY_SLUG = {
   "dockside-dreams": {
-    latitude: 27.4681853,
-    longitude: -82.6603068,
+    latitude: 27.47,
+    longitude: -82.66,
     postalCode: "34205"
   },
   "the-oasis": {
-    latitude: 27.49016452,
-    longitude: -82.63729058,
+    latitude: 27.49,
+    longitude: -82.64,
     postalCode: "34209"
   },
   "sarasota-luxe": {
-    latitude: 27.33519936,
-    longitude: -82.52189636,
+    latitude: 27.34,
+    longitude: -82.52,
     postalCode: "34236"
   },
   "river-house": {
-    latitude: 27.51230049,
-    longitude: -82.62239838,
+    latitude: 27.51,
+    longitude: -82.62,
     postalCode: "34209"
   },
   "bradenton-pool-home": {
-    latitude: 27.4726594,
-    longitude: -82.600671,
+    latitude: 27.47,
+    longitude: -82.6,
     postalCode: "34205"
   },
   "blue-house": {
-    latitude: 27.50860514,
-    longitude: -82.63215404,
+    latitude: 27.51,
+    longitude: -82.63,
     postalCode: "34209"
   },
   "coastal-stay": {
-    latitude: 27.4887612,
-    longitude: -82.6364131,
+    latitude: 27.49,
+    longitude: -82.64,
     postalCode: "34209"
   },
   // Area-level only: Hostaway 607228's coordinates (read 2026-12-13) rounded to
