@@ -1,6 +1,6 @@
 # Brief: Shared property pool-heat policy correction
 
-- lifecycle: active
+- lifecycle: completed — scoped source correction in Site PR #1228; deployment and live acceptance remain separate.
 - scope approved: Sawyer, December 13, 2026: "Correct the shared property-policy wording once across all six homes, with regression tests to prevent recurrence." Existing Site #1226 owns this repair. The December 12 instruction in merged Site #1212 expressly adopted the December 9 checkout decision. The older draft-only boundaries below are historical, not a hold on this correction.
 - persona: Guest comparing a paid-heat home and the complete cost before booking.
 - primary keyword: vacation rentals with heated pool
@@ -104,14 +104,18 @@ no search intent or ranking strategy changes. Native editing follows the active
 brief and all three style files. The existing property-truth-regeneration skill
 is used; the shared paid paragraph is the specifically documented new input to
 that existing process. No new visual design or design-skill execution is claimed.
-Independent Voice Editor and final-head native Codex review remain required.
+Independent Voice Editor and final-head native Codex review are required.
 
 Independent source review on December 13: **0 findings; Voice Editor: Approved**.
 The reviewer compared the complete fallback catalog with base 9bdea503 and
 confirmed exactly six pool-heat field changes, both free-home records unchanged,
 and preserved non-heat facts. The focused source/build/mutation/status suite
-passed 58/58. Native PR review, full release and browser execution are separate
-acceptance evidence, recorded on the implementation PR after they finish.
+passed 58/58. A fresh full release then passed 1,806/1,806 tests, property drift,
+content/design gates, 453 redirects, internal links across 168 pages and 713
+JSON-LD blocks. Local HTTP checks passed all eight property routes, their policy
+and FAQ checks, and existing booking destinations. Native review and browser
+execution are recorded on PR #1228 after they finish. No live acceptance is
+claimed by source completion.
 
 Acceptance:
 
