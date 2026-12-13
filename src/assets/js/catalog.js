@@ -180,6 +180,7 @@
       : "Check dates on each booking page";
     countLabel.textContent = count + (count === 1 ? " home fits" : " homes fit") + " · " + advice;
     emptyPanel.hidden = count > 0;
+    if (!count) emit("catalog_no_fit", {reason: "capacity"});
     if (count === 0) byId("catalog-empty-copy").textContent = emptyCopy();
     status.textContent = tripText() + (availabilityFailed
       ? ". Availability could not be checked. Confirm it on the booking page."
@@ -225,6 +226,7 @@
           : openCount + (openCount === 1 ? " home is open for these dates." : " homes are open for these dates.")
             + (trip.guests ? " You’ll see the full price before you pay." : " Choose your group size to book.");
         emptyPanel.hidden = openCount > 0;
+        if (!openCount) emit("catalog_no_fit", {reason: "dates"});
         byId("catalog-empty-copy").textContent = reasons.slice(0, 6).join(" ") || "Try different dates, or call us.";
         status.textContent = tripText() + ". " + (openCount === 0 ? emptyMessage : "Open homes are shown below.");
         refreshResults();

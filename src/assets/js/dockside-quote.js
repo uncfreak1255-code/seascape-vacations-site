@@ -44,11 +44,19 @@
     const trip = selection();
     const controller = new AbortController();
     active = { trip, controller };
-    timer = setTimeout(clear, 6000);
+    function result(status) {
+      if (active?.controller !== controller || active.reported || trip !== selection()) return;
+      active.reported = true;
+      window.SeascapeConversionTracking?.trackEvent('property_quote_result', {
+        page_slug: form.dataset.propertySlug, quote_status: status
+      });
+    }
+    timer = setTimeout(() => { result('unavailable'); clear(); }, 6000);
     fetch('/api/dockside-quote?' + trip, {
       signal: controller.signal, priority: 'low', referrerPolicy: 'no-referrer'
     }).then(response => response.ok ? response.json() : null).then(data => {
-      if (active?.controller !== controller || trip !== selection() || !Number.isFinite(data?.total) || data.total <= 0) return;
+      if (active?.controller !== controller || trip !== selection()) return;
+      if (!Number.isFinite(data?.total) || data.total <= 0) return result('unavailable');
       const show = () => {
         if (active?.controller !== controller || trip !== selection() || form.dataset.availabilityState !== 'open') return;
         const amount = usd.format(data.total);
@@ -58,10 +66,11 @@
         note.textContent = 'Includes mandatory fees and taxes. Optional extras cost more. Confirm at checkout.';
         clearTimeout(timer);
         timer = setTimeout(clear, 60000);
+        result('success');
       };
       active.show = show;
       show();
-    }).catch(() => { /* Keep the original booking copy on failure. */ });
+    }).catch(() => result('unavailable'));
   }
   new MutationObserver(() => {
     if (active && active.trip === selection() && form.dataset.availabilityState === 'open') {
