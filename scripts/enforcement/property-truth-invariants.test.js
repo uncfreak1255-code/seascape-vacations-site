@@ -293,7 +293,7 @@ test("property reviews stay nested under one complete VacationRental entity", ()
     for (const reviewedImage of reviewedImageCategories.get(property.slug) || []) {
       assert.ok(vacationRentals[0].image.some((url) => url.includes(reviewedImage)), `${property.slug} must retain reviewed bedroom, bathroom, and common-area coverage`);
     }
-    // Five-decimal output is checked on the raw page text in property-schema-geo.test.js.
+    // 5-decimal output: raw-text checks in property-schema-geo.test.js.
   }
 });
 
