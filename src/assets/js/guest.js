@@ -27,8 +27,15 @@
     exitSignup.addEventListener('click', function (event) { if (event.target === exitSignup) exitSignup.close(); });
   }
   var parseTrip = tracking && tracking.readTripParams;
-  var trip = parseTrip ? parseTrip(new URLSearchParams(location.search)) : {};
-  function rememberTrip(){if(tracking&&tracking.rememberTrip)tracking.rememberTrip(trip);}
+  var today=new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+  if(!parseTrip)parseTrip=function(params){
+    var result={},a=params.get('arrive'),d=params.get('depart'),g=params.get('guests');
+    if(/^\d+$/.test(g))result.guests=g;
+    if([a,d].every(v=>/^\d{4}-\d{2}-\d{2}$/.test(v)&&isFinite(Date.parse(v)))&&a>=today&&d>a){result.arrive=a;result.depart=d;}
+    return result;
+  };
+  var trip=parseTrip(new URLSearchParams(location.search));
+  function rememberTrip(){tracking?.rememberTrip?.(trip);}
   var pageRoot = document.querySelector('[data-property-page]');
   var originalLinks = new Map();
   function preserveSave50Params(url) {
@@ -44,9 +51,7 @@
   }
   document.querySelectorAll('a[href]').forEach(function (link) {
     var rawHref = link.getAttribute('href') || '';
-    // Same-page hash jumps must stay hashes. Rewriting #owner-cta to
-    // /property-management/#owner-cta makes conversion-tracking treat it as a
-    // real navigation and hold the click ~800ms.
+    // Keep same-page jumps out of tracked navigation.
     if (rawHref.charAt(0) === '#') return;
     var url = new URL(rawHref, location.href);
     if (url.origin === location.origin && (link.hasAttribute('data-trip-link') || /^\/(properties|guides|stays|reviews|about-us)?(\/|$)/.test(url.pathname))) originalLinks.set(link, rawHref);
@@ -55,42 +60,59 @@
   function summary() { return (trip.arrive ? label(trip.arrive)+' – '+label(trip.depart) : 'Flexible dates') + (trip.guests ? ' · '+(trip.guests === '17' ? 'more than 16' : trip.guests)+' guests' : ''); }
   function emit(name, extras) { if (tracking) tracking.trackEvent(name, Object.assign({page_slug:pageRoot ? pageRoot.dataset.propertyPage : 'home',placement:'guest_journey'},extras || {})); }
   // One state sets the word, destination and event of every booking control.
+  var badDates='Choose a departure after arrival, or clear both dates to stay flexible.';
   var bookingForm=document.querySelector('form[data-booking-url]');
   var checkoutLink=document.querySelector('[data-property-checkout]');
   var bookingDefault=bookingForm?bookingForm.querySelector('.g-form-status').textContent:'';
   var bookingState='none',tripNotice='',openHomes='',stayRequest=0,stayResult=null;
   var datesOpen='These dates are open. You’ll see the full price on the next screen, before you pay.';
   var groupNeeded='These dates are open. Choose your group size to book them.';
-  // Hostaway's priced checkout for one home. Return listingUrl unchanged to send guests to the listing page instead.
-  function checkoutUrl(listingUrl){return listingUrl.replace('/listings/','/checkout/');}
   function withStay(base){
     var url=preserveSave50Params(new URL(base));
     if(trip.arrive){url.searchParams.set('start',trip.arrive);url.searchParams.set('end',trip.depart);}
     if(trip.guests)url.searchParams.set('numberOfGuests',trip.guests);
     return url.toString();
   }
+  function tooLarge(max){return 'This home hosts up to '+max+' guests. Compare the collection or ask us about separate homes.';}
+  function confirmGroup(){
+    return Number(trip.guests)>Number(bookingForm.dataset.confirmAbove);
+  }
+  var groupHelp='#ask-about-home';
+  var intro=document.querySelector(groupHelp+' p'),originalIntro=intro?.textContent;
+  var groupMessage='For 9–12 guests, confirm your group size with us before booking. Online checkout stops at 8.';
+  function tracked(url,link){return tracking?tracking.buildBookingEngineHandoffUrl(url,link):url;}
   function renderBooking(state,message){
     bookingState=state;
     var open=state==='open',outbound=open||state==='failed',booked=state==='booked';
     var word=open||state==='needs-guests'?'Book these dates':booked?'See open homes':'Check availability';
-    var handoff=withStay(open?checkoutUrl(bookingForm.dataset.bookingUrl):bookingForm.dataset.bookingUrl);
+    var assist=confirmGroup() && (outbound || state==='none');
+    if(assist){word='Confirm group';message=groupMessage;}
+    var base=bookingForm.dataset.bookingUrl;
+    var handoff=withStay(open?base.replace('/listings/','/checkout/'):base);
     var homes=preserveSave50Params(new URL('/properties/',location.origin));
     ['arrive','depart','guests'].forEach(function(key){if(trip[key])homes.searchParams.set(key,trip[key]);});
     openHomes=homes.pathname+homes.search;
     checkoutLink.textContent=word;checkoutLink.dataset.trackLabel=word;
-    if(state==='oversized'||state==='invalid')checkoutLink.removeAttribute('href');
-    else checkoutLink.href=tracking?tracking.buildBookingEngineHandoffUrl(handoff,checkoutLink):handoff;
+    if(confirmGroup()||state==='oversized'||state==='invalid')checkoutLink.removeAttribute('href');
+    else checkoutLink.href=tracked(handoff,checkoutLink);
     document.querySelectorAll('[data-booking-action]').forEach(function(control){
       var link=control.tagName==='A';
       control.textContent=word;
-      // The panel button hands off through the checkout link, so that link reports the booking click.
-      if(booked||(outbound&&!link))control.removeAttribute('data-track-event');
+      // Only one booking event per press.
+      if(assist||booked||(outbound&&!link))control.removeAttribute('data-track-event');
       else control.dataset.trackEvent=outbound?'property_booking_page_click':'property_check_availability_click';
-      if(link)control.href=outbound?(tracking?tracking.buildBookingEngineHandoffUrl(handoff,control):handoff):booked?openHomes:'#booking';
+      if(link)control.href=assist?groupHelp:outbound?tracked(handoff,control):booked?openHomes:'#booking';
     });
     bookingForm.querySelector('.g-form-status').textContent=message;
     bookingForm.dataset.availabilityState=state;
   }
+  function setTrip(next){
+    ['arrive','depart','guests'].forEach(key=>{delete trip[key];if(next[key])trip[key]=next[key];});
+  }
+  function saveTripUrl(){
+      var current=new URL(location.href);['arrive','depart','checkin','checkout','guests'].forEach(function(key){current.searchParams.delete(key);});Object.keys(trip).forEach(function(key){current.searchParams.set(key,trip[key]);});history.replaceState(null,'',current.pathname+current.search+current.hash);
+  }
+  function showOpen(){renderBooking(trip.guests?'open':'needs-guests',trip.guests?datesOpen:groupNeeded);}
   function syncTrip() {
     var stayCheck=null;
     originalLinks.forEach(function (href, link) {
@@ -100,18 +122,34 @@
       Object.keys(trip).forEach(function (key) { if (key !== 'compare' || !url.searchParams.has('compare')) url.searchParams.set(key,trip[key]); });
       link.href = url.pathname+url.search+url.hash;
     });
-    document.querySelectorAll('[data-trip-summary]').forEach(function (node) { node.textContent=summary(); });
-    document.querySelectorAll('[data-mobile-trip]').forEach(function (node) { node.textContent=summary(); });
+    document.querySelectorAll('[data-trip-summary],[data-mobile-trip]').forEach(node=>node.textContent=summary());
     if (checkoutLink && bookingForm) {
       var listing=withStay(bookingForm.dataset.bookingUrl);
-      document.querySelectorAll('[data-property-booking-link]').forEach(function(link){link.href=tracking ? tracking.buildBookingEngineHandoffUrl(listing,link) : listing;});
+      var help=confirmGroup();
+      if(intro){
+        intro.textContent=help?groupMessage:originalIntro;
+        if(help)topic.value='my group size';
+      }
+      document.querySelectorAll('[data-property-booking-link]').forEach(function(link){
+        if(!link.dataset.originalLabel)link.dataset.originalLabel=link.textContent;
+        link.textContent=help?'Confirm group size':link.dataset.originalLabel;
+        if(help){
+          link.href=groupHelp;
+          link.removeAttribute('target');
+          link.removeAttribute('data-track-event');
+        }else{
+          link.target='_blank';
+          link.dataset.trackEvent='property_booking_page_click';
+          link.href=tracked(listing,link);
+        }
+      });
       var arrive=bookingForm.querySelector('.g-arrive'),depart=bookingForm.querySelector('.g-depart');
       var invalidDates=Boolean(arrive.value)!==Boolean(depart.value)||(arrive.value&&(depart.value<=arrive.value||arrive.value<arrive.min));
-      if(Number(trip.guests||0)>Number(bookingForm.dataset.maxGuests)){stayRequest+=1;renderBooking('oversized','This home hosts up to '+bookingForm.dataset.maxGuests+' guests. Compare the collection or ask us about separate homes.');}
-      else if(invalidDates){stayRequest+=1;renderBooking('invalid','Choose a departure after arrival, or clear both dates to stay flexible.');}
+      if(Number(trip.guests||0)>Number(bookingForm.dataset.maxGuests)){stayRequest+=1;renderBooking('oversized',tooLarge(bookingForm.dataset.maxGuests));}
+      else if(invalidDates){stayRequest+=1;renderBooking('invalid',badDates);}
       else if(trip.arrive&&trip.depart){
         // Visual captures skip the availability request and show these dates as open.
-        if(new URLSearchParams(location.search).get('visual-test')==='1'){stayRequest+=1;renderBooking(trip.guests?'open':'needs-guests',trip.guests?datesOpen:groupNeeded);}
+        if(new URLSearchParams(location.search).get('visual-test')==='1'){stayRequest+=1;showOpen();}
         else stayCheck=requestStayCheck();
       }
       else {stayRequest+=1;renderBooking('none',tripNotice||bookingDefault);}
@@ -126,9 +164,9 @@
     return 'These dates are booked. Choose different dates or compare the other homes.';
   }
   function showStay(home){
-    // Only dates that are taken send the guest to the other homes; a stay rule keeps them choosing dates here.
+    // Stay rules keep the guest here.
     var stayRule=home.reason==='closed-arrival'||home.reason==='closed-departure'||(home.reason==='minimum-stay'&&home.minimumStay);
-    if(home.bookable)renderBooking(trip.guests?'open':'needs-guests',trip.guests?datesOpen:groupNeeded);
+    if(home.bookable)showOpen();
     else renderBooking(stayRule?'restricted':'booked',stayMessage(home));
     return home;
   }
@@ -154,19 +192,17 @@
       });
   }
   function updateQuestion() {
-    var email=document.querySelector('[data-question-email]');
-    var topic=document.getElementById('question-topic');
-    if (!email || !topic || !pageRoot) return;
-    var form=document.querySelector('form[data-property-name]');
+    if(!question||!topic||!pageRoot)return;
+    var name=bookingForm.dataset.propertyName;
     var cleanUrl=new URL(location.pathname,location.origin);
     Object.keys(trip).filter(function(key){return ['arrive','depart','guests'].includes(key);}).forEach(function(key){cleanUrl.searchParams.set(key,trip[key]);});
-    var body='Hi Seascape,\n\nI’m considering '+form.dataset.propertyName+'.\n'+summary()+'.\n\nCould you help me confirm '+topic.value+'?\n\n'+cleanUrl.toString()+'\n\nMy question:\n';
-    email.href='mailto:info@seascape-vacations.com?subject='+encodeURIComponent(form.dataset.propertyName+' — '+topic.value)+'&body='+encodeURIComponent(body);
+    var body='Hi Seascape,\n\nI’m considering '+name+'.\n'+summary()+'.\n\nCould you help me confirm '+topic.value+'?\n\n'+cleanUrl.toString()+'\n\nMy question:\n';
+    question.href='mailto:info@seascape-vacations.com?subject='+encodeURIComponent(name+' — '+topic.value)+'&body='+encodeURIComponent(body);
   }
-  var today=new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
   document.querySelectorAll('[data-guest-trip-form]').forEach(function(form){
     var arrive=form.querySelector('.g-arrive'),depart=form.querySelector('.g-depart'),guests=form.querySelector('.g-guests'),status=form.querySelector('.g-form-status');
     arrive.min=today;depart.min=today;
+    if(form.dataset.confirmAbove)guests.querySelectorAll('option:disabled').forEach(o=>o.disabled=false);
     arrive.value=trip.arrive||'';depart.value=trip.depart||'';
     if(form.dataset.bookingUrl&&Number(trip.guests)>Number(form.dataset.maxGuests)){
       var oversizedOption=document.createElement('option');oversizedOption.value=trip.guests;oversizedOption.textContent=(trip.guests==='17'?'More than 16':trip.guests)+' guests — exceeds this home’s capacity';oversizedOption.disabled=true;guests.appendChild(oversizedOption);
@@ -179,7 +215,7 @@
       clearValidity();
       if(form.dataset.bookingUrl&&(arrive.value!==(trip.arrive||'')||depart.value!==(trip.depart||''))){
         stayRequest+=1;
-        renderBooking('invalid','Choose a departure after arrival, or clear both dates to stay flexible.');
+        renderBooking('invalid',badDates);
       }
     }
     arrive.addEventListener('input',datesEdited);depart.addEventListener('input',datesEdited);
@@ -188,31 +224,28 @@
       if(Boolean(arrive.value)!==Boolean(depart.value)||(arrive.value&&depart.value<=arrive.value)){depart.setCustomValidity('Choose a departure after arrival, or clear both dates.');depart.reportValidity();return;}
       if(!form.reportValidity())return;
       var count=Number(guests.value||0),max=Number(form.dataset.maxGuests);
-      if(form.dataset.bookingUrl&&count>max){status.textContent='This home hosts up to '+max+' guests. Compare the collection or ask us about separate homes.';form.dataset.availabilityState='oversized';emit('property_group_no_fit',{guest_count:count});return;}
+      if(form.dataset.bookingUrl&&count>max){status.textContent=tooLarge(max);form.dataset.availabilityState='oversized';emit('property_group_no_fit',{guest_count:count});return;}
       var pressed=[trip.arrive,trip.depart,trip.guests].join('|');
-      delete trip.arrive;delete trip.depart;delete trip.guests;
-      if(arrive.value){trip.arrive=arrive.value;trip.depart=depart.value;}
-      if(guests.value)trip.guests=guests.value;
+      setTrip({arrive:arrive.value,depart:depart.value,guests:guests.value});
       rememberTrip();
       if(!form.dataset.bookingUrl){
         var target=preserveSave50Params(new URL(form.action));Object.keys(trip).forEach(function(key){target.searchParams.set(key,trip[key]);});
         emit('homepage_search_submit',{guest_count:count,has_dates:Boolean(arrive.value)});location.assign(target.pathname+target.search+target.hash);return;
       }
-      var current=new URL(location.href);['arrive','depart','checkin','checkout','guests'].forEach(function(key){current.searchParams.delete(key);});Object.keys(trip).forEach(function(key){current.searchParams.set(key,trip[key]);});history.replaceState(null,'',current.pathname+current.search+current.hash);
-      // A press acts on the answer already on screen; a finished check never moves the guest by itself.
+      saveTripUrl();
+      // Never navigate on an async result.
       if(bookingState==='invalid'||pressed!==[trip.arrive,trip.depart,trip.guests].join('|')){tripNotice='';syncTrip();}
+      else if(confirmGroup()&&['open','failed','none'].includes(bookingState)){location.hash=groupHelp;return;}
       else if(bookingState==='open'||bookingState==='failed'){checkoutLink.click();return;}
       else if(bookingState==='booked'){location.assign(openHomes);return;}
       if(bookingState==='none'){form.dataset.availabilityState='none';status.textContent='Choose your arrival and departure dates.';arrive.focus();}
       else if(bookingState==='needs-guests')guests.focus();
       else if(bookingState==='restricted')arrive.focus();
     });
-    // Keep valid trip edits with home links and prepared questions.
     form.addEventListener('change',function(){
-      var query=new URLSearchParams();if(arrive.value)query.set('arrive',arrive.value);if(depart.value)query.set('depart',depart.value);if(guests.value)query.set('guests',guests.value);
-      var next=parseTrip ? parseTrip(query) : {};
-      ['arrive','depart','guests'].forEach(function(key){delete trip[key];if(next[key])trip[key]=next[key];});
-      var current=new URL(location.href);['arrive','depart','checkin','checkout','guests'].forEach(function(key){current.searchParams.delete(key);});Object.keys(trip).forEach(function(key){current.searchParams.set(key,trip[key]);});history.replaceState(null,'',current.pathname+current.search+current.hash);
+      var next=parseTrip(new URLSearchParams({arrive:arrive.value,depart:depart.value,guests:guests.value}));
+      setTrip(next);
+      saveTripUrl();
       rememberTrip();
       tripNotice='';
       syncTrip();

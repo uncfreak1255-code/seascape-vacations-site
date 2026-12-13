@@ -77,7 +77,17 @@ test("editing fields requires applying the trip; global booking links update too
   await expect(page.locator(".catalog-card:visible")).toHaveCount(1);
   await expect(page.locator(".catalog-card:visible")).toHaveAttribute("data-property","the-oasis");
   const hrefs = await page.locator('a[data-booking-base]').evaluateAll(nodes=>nodes.map(node=>node.href));
-  for (const href of hrefs) expect(trip(href)).toEqual({start:"2026-12-05",end:"2026-12-12",guests:"14"});
+  for (const href of hrefs) {
+    const url = new URL(href);
+    if (url.pathname === "/properties/sarasota-luxe/") {
+      expect(url.hash).toBe("#ask-about-home");
+      expect(url.searchParams.get("arrive")).toBe("2026-12-05");
+      expect(url.searchParams.get("depart")).toBe("2026-12-12");
+      expect(url.searchParams.get("guests")).toBe("14");
+    } else {
+      expect(trip(href)).toEqual({start:"2026-12-05",end:"2026-12-12",guests:"14"});
+    }
+  }
   const planningHrefs = await page.locator('.catalog-help-links a[data-trip-link]').evaluateAll(nodes=>nodes.map(node=>node.href));
   expect(planningHrefs).toHaveLength(6);
   for (const href of planningHrefs) {
@@ -227,4 +237,17 @@ test("trip controls fit the viewport and the comparison meets automated accessib
   const scan = await new AxeBuilder({page}).include("#catalog-comparison").analyze();
   expect(scan.violations).toEqual([]);
   await page.screenshot({path:testInfo.outputPath("comparison-first-screen.png")});
+});
+
+test('group assistance keeps the trip when tracking is blocked', async ({ page }) => {
+  await visit(page, 'arrive=2026-11-07&depart=2026-11-14&guests=12');
+  await page.route('**/conversion-tracking.js*', route => route.abort());
+  await page.reload({ waitUntil: 'networkidle' });
+  expect(await page.evaluate(() => !!window.SeascapeConversionTracking)).toBe(false);
+  const card = page.locator('.catalog-check-dates[data-page-slug="sarasota-luxe"]');
+  await expect(card).toHaveAttribute('href', /#ask-about-home$/, { timeout: 2000 });
+  await card.click();
+  await expect(page.locator('.g-guests')).toHaveValue('12');
+  await expect(page.locator('.g-arrive')).toHaveValue('2026-11-07');
+  await expect(page.locator('[data-question-email]')).toHaveAttribute('href', /12%20guests/);
 });

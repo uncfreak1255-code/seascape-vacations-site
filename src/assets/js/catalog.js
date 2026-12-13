@@ -74,6 +74,7 @@
       syncItinerary(url.searchParams);
       link.href = url.origin === location.origin ? url.pathname + url.search + url.hash : url.toString();
     });
+    text.syncOpenings(root, trip);
     // Only the main CTAs inherit the chosen trip. A recent-opening link owns its own dates.
     document.querySelectorAll("[data-booking-base]").forEach(function (link) {
       var url = preserveSave50Params(new URL(link.dataset.bookingBase));
@@ -83,9 +84,7 @@
       if (home) {
         // An open home is booked here; any other opens its listing page.
         var open = isOpen(home);
-        var word = open ? "Book these dates" : "Check dates";
-        link.textContent = word;
-        link.setAttribute("aria-label",word + " for " + link.getAttribute("aria-label").replace(/^.*? for /,""));
+        if (text.confirmGroup(link, home, trip, open, preserveSave50Params, syncItinerary)) return;
         if (open) link.removeAttribute("target"); else link.target = "_blank";
         if (open && !trip.guests) {
           // Checkout needs a guest count: ask for it, report no booking click.
