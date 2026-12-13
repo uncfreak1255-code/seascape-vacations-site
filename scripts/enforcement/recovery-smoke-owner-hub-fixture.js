@@ -1,7 +1,7 @@
 "use strict";
 
 const FEE_PASSAGE =
-  "Seascape charges a share of your home's net rent, with a lower rate for homes that earn more. We quote your exact fee after looking at your home. That covers listing on Airbnb, Vrbo, Google, our direct website and more; setting and adjusting nightly rates as demand moves; screening and messaging guests from Bradenton; coordinating cleaning and maintenance, with a note before you have to ask; and paying you monthly with a statement of what your home earned and spent, with tourism and sales taxes remitted for you.";
+  "Vacation rental management fees in Bradenton and Sarasota. Seascape Vacations charges most homes a 20% management fee on net rent, not gross. A separate admin fee of $85 a month pays for booking and accounting software. Listing on Airbnb, Vrbo, Google, our direct website and more. You get a monthly owner statement and payout, with tourism and sales taxes remitted for you. Fee details as of December 11, 2026. Sawyer and Patrick answer at (941) 704-8545.";
 
 function ownerHubBody({
   formName = '"owner-revenue-teardown"',
@@ -26,7 +26,7 @@ function ownerHubBody({
       <a href="#owner-cta" data-placement="local-alternative">Request your 48-hour revenue review</a>
       <h1>Know what your home earned <em>and what needs attention.</em></h1>
       <p>Eight homes. One local team.</p>
-      <p class="g-label">How our management fee works</p>
+      <h2>Vacation rental management fees in Bradenton and Sarasota</h2>
       <p>${FEE_PASSAGE}</p>
       <a href="#owner-cta">Get my review</a>
       ${form}

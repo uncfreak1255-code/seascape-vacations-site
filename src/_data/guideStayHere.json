@@ -45,5 +45,22 @@
     "home": "dockside-dreams",
     "heading": "Chose Anna Maria Island? Check dates at Dockside Dreams",
     "fit": "Four bedrooms with a private pool, spa, and a dock on the water in Bradenton. It is our only waterfront home, and it is on the mainland, so beach days mean a drive."
+  },
+  "anna-maria-island-vs-longboat-key": {
+    "eyebrow": "Where to stay",
+    "homes": [
+      {
+        "home": "dockside-dreams",
+        "heading": "Dockside Dreams",
+        "fit": "Dockside Dreams is in Bradenton on a canal, with a pool, spa and private dock for water access, not fishing. It is on the mainland, so Anna Maria Island and Longboat Key beaches mean a drive. Pool heat is optional.",
+        "photo": "/images/homes/dockside-dreams/02.webp"
+      },
+      {
+        "home": "sarasota-luxe",
+        "heading": "Sarasota Luxe",
+        "fit": "Sarasota Luxe is near downtown Sarasota, with downtown restaurants and arts nearby and a private pool and hot tub. Longboat Key and the island beaches are reached by car. Confirm groups over 8 before booking.",
+        "photo": "/images/homes/sarasota-luxe/03.webp"
+      }
+    ]
   }
 }

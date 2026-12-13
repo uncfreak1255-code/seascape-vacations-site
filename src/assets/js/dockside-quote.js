@@ -1,0 +1,73 @@
+(() => {
+  const form = document.querySelector('form[data-property-slug="dockside-dreams"]');
+  const phone = document.querySelector('.g-mobile-dates strong');
+  const note = document.querySelector('.g-booking-fine');
+  if (!form || !phone || !note || new URLSearchParams(location.search).get('visual-test') === '1') return;
+
+  const heading = document.querySelector('#booking h2');
+  const initialHeading = heading.textContent;
+  const rating = phone.textContent;
+  const hidden = phone.getAttribute('aria-hidden');
+  const fallback = note.textContent;
+  const usd = new Intl.NumberFormat('en-US', {style: 'currency', currency: 'USD'});
+  let active, timer;
+  function clear() {
+    clearTimeout(timer);
+    if (active) active.controller.abort();
+    active = null;
+    heading.textContent = form.querySelector('.g-arrive').value && form.querySelector('.g-depart').value
+      ? 'Your stay' : initialHeading;
+    phone.textContent = rating;
+    if (hidden === null) phone.removeAttribute('aria-hidden');
+    else phone.setAttribute('aria-hidden', hidden);
+    note.textContent = fallback;
+  }
+
+  function selection() {
+    return new URLSearchParams({
+      arrive: form.querySelector('.g-arrive').value,
+      depart: form.querySelector('.g-depart').value,
+      guests: form.querySelector('.g-guests').value
+    }).toString();
+  }
+
+  // Observe the existing booking state. Never change the CTA or await a quote in the handoff.
+  function refresh() {
+    clear();
+    const state = form.dataset.availabilityState;
+    if (state !== 'pending' && state !== 'open') return;
+    if (!form.querySelector('.g-guests').value) return;
+    const trip = selection();
+    const controller = new AbortController();
+    active = { trip, controller };
+    timer = setTimeout(clear, 6000);
+    fetch('/api/dockside-quote?' + trip, {
+      signal: controller.signal, priority: 'low', referrerPolicy: 'no-referrer'
+    }).then(response => response.ok ? response.json() : null).then(data => {
+      if (active?.controller !== controller || trip !== selection() || !Number.isFinite(data?.total) || data.total <= 0) return;
+      const show = () => {
+        if (active?.controller !== controller || trip !== selection() || form.dataset.availabilityState !== 'open') return;
+        const amount = usd.format(data.total);
+        phone.removeAttribute('aria-hidden');
+        phone.textContent = amount + ' total';
+        heading.textContent = amount + ' total';
+        note.textContent = 'Includes mandatory fees and taxes. Optional extras cost more. Confirm at checkout.';
+        clearTimeout(timer);
+        timer = setTimeout(clear, 60000);
+      };
+      active.show = show;
+      show();
+    }).catch(() => { /* Keep the original booking copy on failure. */ });
+  }
+  new MutationObserver(() => {
+    if (active && active.trip === selection() && form.dataset.availabilityState === 'open') {
+      active.show?.();
+    } else {
+      refresh();
+    }
+  }).observe(form, {attributes:true, attributeFilter:['data-availability-state']});
+  form.addEventListener('input', clear);
+  window.addEventListener('pagehide', clear);
+  window.addEventListener('pageshow', event => { if (event.persisted) refresh(); });
+  refresh();
+})();

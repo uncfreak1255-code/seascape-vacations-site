@@ -88,7 +88,7 @@ test("owner landing page keeps the owner revenue review close to the sales argum
   // The offer (seascape-hub/context/owner-offer.md) leads; fee vocabulary lives on the fee guide.
   assert.match(ownerLanding, /\{\{ homeCountWord \| capitalize \}\} homes\. One local team\./);
   assert.equal(ownerLanding.includes("Send the listing. We send back a one-page review."), true);
-  assert.equal(ownerLanding.includes("owner-fee-statement.njk"), true);
+  assert.equal(ownerLanding.includes("owner-fee-section.njk"), true);
   assert.equal(ownerLanding.includes("proven cost, likely cost, and missing information"), false);
   assert.equal(ownerLanding.includes("The Fee Comparison"), false, "fee comparison content belongs to the fee guide, not the offer page");
   assert.equal(ownerLanding.includes("15.5%"), false, "no third-party fee figures above the offer");
@@ -490,7 +490,7 @@ test("week 3 owner pages do not collapse back into fake flat-fee messaging", () 
   assert.ok(sarasotaPage, "Sarasota owner page should exist");
   assert.equal(ownerLanding.includes("10-15% management fees"), false, "owner landing should not hard-code a flat fee band");
   assert.equal(
-    ownerLanding.includes("partials/owner-fee-statement.njk"),
+    ownerLanding.includes("owner-fee-section.njk"),
     true,
     "owner landing should publish the fee"
   );

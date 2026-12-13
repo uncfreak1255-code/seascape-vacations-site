@@ -14,11 +14,6 @@
       "title": "Stripe card processing",
       "detail": "Published standard domestic online-card pricing",
       "value": "2.9% + 30¢"
-    },
-    {
-      "title": "Seascape management",
-      "detail": "Set per property by the signed management agreement",
-      "value": "Property-specific"
     }
   ],
   "comparisonCards": [
@@ -80,11 +75,6 @@
       "title": "Stripe card processing",
       "rate": "2.9% + 30¢ per successful domestic online-card transaction",
       "coverage": "Payment processing only. Marketing, software, and guest service are separate."
-    },
-    {
-      "title": "Seascape management",
-      "rate": "Property-specific quote",
-      "coverage": "The services and fee basis written into your management agreement."
     }
   ],
   "scenarioRows": [

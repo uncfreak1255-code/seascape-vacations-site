@@ -135,9 +135,9 @@ test("benchmark asset and rendered HTML do not hide retired or private proof", (
     assert.equal(benchmark.visibleBodyText.includes(marker), false, `benchmark body contains ${marker}`);
   }
   assert.doesNotMatch(benchmark.visibleBodyText, /Patrick(?:'s)? portfolio|seascape-hub|\/Users\//i);
-  assert.match(
+  assert.doesNotMatch(
     benchmark.visibleBodyText,
-    /We quote your exact fee after looking at your home/
+    /\$85\b|20% (?:management fee on|of) net rent|admin(?:istrative)? fee/i
   );
   assert.doesNotMatch(benchmark.visibleBodyText, /Patrick quotes/);
 });
@@ -262,6 +262,8 @@ test("benchmark metadata, schema, byline, sources, and CTA stay synchronized", (
   assert.match(html, /href="https:\/\/www\.airbnb\.com\/help\/article\/1857"/);
   assert.match(html, /href="https:\/\/www\.vrbo\.com\/help\/articles\/About-the-pay-per-booking-PPB-model"/);
   assert.match(html, /href="https:\/\/stripe\.com\/pricing"/);
+  assert.doesNotMatch(html, /(?:\$|&#36;|&#x24;|&dollar;)\s*85\b|20% of net rent|admin(?:istrative)? fee/i);
+  assert.match(html, /href="\/property-management\/#how-our-management-fee-works"/);
   assert.match(
     html,
     /href="\/property-management\/\?owner_source=owner-fee-revenue-leak-benchmark-2026#owner-cta"/
@@ -274,8 +276,8 @@ test("benchmark metadata, schema, byline, sources, and CTA stay synchronized", (
   );
   assert.equal(
     (html.match(/data-mobile-fee-row/g) || []).length,
-    4,
-    "mobile readers should receive every published fee row"
+    3,
+    "mobile readers should receive every platform and processing rate"
   );
   for (const mobileFieldLabel of [
     "Published rate or quote",
