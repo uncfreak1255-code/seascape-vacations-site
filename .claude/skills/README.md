@@ -8,9 +8,9 @@ The directories under `/.agents/skills/` are the current inventory. This file
 does not duplicate that list; `scripts/enforcement/skills-divergence.js` proves
 that the compatibility links stay aligned with the canonical directory.
 
-For meaningful visual work, start with the repo-local
-`seascape-design-specialist`; its workflow uses the design critic and rendered
-review procedures named in `AGENTS.md`.
+For meaningful visual work, start with `ask-emil` and the main flow in
+`docs/process/design-review-workflow.md`; `design-review` is the rendered QA
+gate.
 
 Use global marketing skills from `/Users/sawbeck/.codex/skills/` as advisory
 helpers when needed. Do not mirror broad marketing, deploy, monthly reset,

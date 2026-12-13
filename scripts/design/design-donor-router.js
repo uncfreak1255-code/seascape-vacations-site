@@ -400,7 +400,7 @@ function routeDesignTask(taskText, options = {}) {
 
   return {
     family,
-    authorities: ["DESIGN.md", "seascape-design-specialist", "seascape-design-critic"],
+    authorities: ["DESIGN.md", "docs/agents/rules/design.md", ".claude/skills/ask-emil/SKILL.md", "design-review"],
     chooseByTask: CHOOSE_BY_TASK,
     taskCapabilities,
     unfilledCapabilities,

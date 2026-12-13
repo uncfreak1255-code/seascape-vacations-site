@@ -42,12 +42,21 @@ Claude loads it when it reads a file matching `paths:` above, through the
   and other outside tools are donors; a new direction from any tool lands as a
   `DESIGN.md` change first. Claude Design is the approved mock surface only
   while synced by `npm run design:sync`.
+- Any Seascape-branded surface, built in this repo or anywhere else (an
+  artifact, a prototype, an email, a deck), takes colors only from
+  `DESIGN.md` `system.colors` on `origin/main`. `system.legacy` holds pre-v4
+  hexes still on unmigrated pages; never copy them into new work, and never
+  pick colors by grepping hexes out of `DESIGN.md`. Run
+  `npm run design:check -- <file>` on a new or restyled file before showing it.
 - Meaningful visual work (mockups, page concepts, layout, type, color,
-  imagery, CTA treatment, motion) starts in the `seascape-design-specialist`
-  lane with `seascape-design-critic` as taste gate (`npm run design:lane --
-  "<task>"`) and ends with the `design-review` rendered QA loop. Visual
-  changes also need `npm run test:visual` and fresh desktop and mobile
-  screenshots; `docs/process/design-review-workflow.md` holds the full route.
+  imagery, CTA treatment, motion) follows Emil Kowalski's main flow
+  (`.claude/skills/ask-emil/SKILL.md`): `prototype` for rendered variants,
+  `animate`, `choreograph` or `gestures` to build motion, then `break-ui`,
+  `mobile-native` and `review-animations` before calling it done, and
+  `learn-taste` at the end of a session with design corrections. It ends with
+  the `design-review` rendered QA loop. Visual changes also need
+  `npm run test:visual` and fresh desktop and mobile screenshots;
+  `docs/process/design-review-workflow.md` holds the full route.
 - An approved mock or direction is the implementation contract: build it
   closely and name any deviation with its source, accessibility, performance,
   or responsive reason.
@@ -90,10 +99,16 @@ Claude loads it when it reads a file matching `paths:` above, through the
   read the page's Search Console queries and position through local OpenSEO
   (`docs/process/openseo.md` -> Read-Only Use) and keep a section that answers
   each query it earns clicks for.
+- The bar each variant must clear before Sawyer sees it: a clear idea of what the
+  page is for, before spacing details; no generic card grids, same-weight sections,
+  badge clutter or anything `DESIGN.md` retires; hover, focus, pressed, empty,
+  loading and error states plus the reduced-motion path checked on the rendered
+  page; no new script or heavy asset past `npm run perf:budget`; reader copy that
+  names no software or vendor. A variant shown only as prose is not ready.
 - Claude: of Emil's sixteen skills only `emil-design-eng` and `mobile-native`
   load on their own. For the other fourteen, open
   `.claude/skills/ask-emil/SKILL.md`, which maps them by task, then read the
-  `SKILL.md` in the folder it names.
+  `SKILL.md` in the folder it names. Codex reads the same files directly.
 - Claude: when you delegate UI or visual work, run that subagent with
   `model: "sonnet"`. Whether to delegate is your call.
 - For visitor-facing work, apply

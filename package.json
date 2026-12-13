@@ -13,7 +13,7 @@
     "git:preflight": "node scripts/enforcement/git-kit-fallback.js preflight",
     "git:safe-commit": "node scripts/enforcement/git-kit-fallback.js safe-commit",
     "git:merge-check": "node scripts/enforcement/git-kit-fallback.js merge-check",
-    "design:lane": "./scripts/design/codex-seascape-design",
+    "design:check": "node scripts/design/design-check.js",
     "design:donors": "node scripts/design/design-donor-router.js",
     "design:sync": "node scripts/design/design-sync/build.js",
     "design:sync:check": "node scripts/design/design-sync/render-check.js",
