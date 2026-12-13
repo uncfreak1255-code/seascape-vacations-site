@@ -41,17 +41,16 @@ for (const p of properties) test(p.name+': identity, sleeping, reviews, real pho
   await expect(page.locator('.g-sleeping-list li')).toHaveText(p.guestFacts.sleeping.map(text=>{const room=roomParts(text);return room.name+room.beds;}));
   const schema=await page.locator('script[type="application/ld+json"]').evaluateAll(nodes=>nodes.flatMap(n=>JSON.parse(n.textContent)));
   const rental=schema.find(n=>n['@type']==='VacationRental');
+  expect(rental.name).toBe(p.name);expect(rental.identifier).toBe('seascape-'+new URL(p.guestFacts.sourceUrl).pathname.split('/').pop());
+  expect(rental.containsPlace.numberOfBedrooms).toBe(p.bedrooms);
+  expect(rental.containsPlace.numberOfBathroomsTotal).toBe(p.bathrooms);
+  expect(rental.containsPlace.occupancy.value).toBe(p.guests);
+  expect(rental.review || []).toHaveLength(p.guestFacts.reviews.length);
   if (p.slug === 'relaxing-oasis') {
-    // Indexable since #1153, but still no VacationRental schema or reviews until coordinates and proof land.
-    expect(rental).toBeUndefined();
+    // Indexable since #1153 with area-level geo since #1235; no reviews until proof lands.
+    expect(rental.review).toBeUndefined();
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /index,\s*follow/);
     await expect(page.locator('#reviews')).toHaveCount(0);
-  } else {
-    expect(rental.name).toBe(p.name);expect(rental.identifier).toBe('seascape-'+new URL(p.guestFacts.sourceUrl).pathname.split('/').pop());
-    expect(rental.containsPlace.numberOfBedrooms).toBe(p.bedrooms);
-    expect(rental.containsPlace.numberOfBathroomsTotal).toBe(p.bathrooms);
-    expect(rental.containsPlace.occupancy.value).toBe(p.guests);
-    expect(rental.review || []).toHaveLength(p.guestFacts.reviews.length);
   }
   expect(schema.filter(n=>n['@type']==='Review')).toHaveLength(0);
   await page.locator('[data-open-gallery]').click();
