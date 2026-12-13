@@ -102,14 +102,14 @@ test("Bradenton head-term Article schema uses the November 2026 publication date
   assert.equal(sibling.datePublished, undefined);
 });
 
-test("Bradenton head-term page is on the settle ledger before publication", () => {
+test("Bradenton head-term page stays on the settle ledger through its current entry (#1035 replaced #1002)", () => {
   const entry = ledger.pages.find((page) => page.route === "/stays/bradenton-vacation-rentals/");
   assert.ok(entry, "page-ledger.json must include the new head-term route");
   assert.deepEqual(entry.sources, ["src/_data/seoPages.json"]);
   assert.equal(entry.targetQuery, "bradenton vacation rentals");
-  assert.equal(entry.brief, "docs/briefs/2026-11-bradenton-vacation-rentals.md");
+  assert.equal(entry.brief, "docs/briefs/2026-11-guest-heated-pool-img-book-direct.md");
   assert.equal(entry.shipped, null);
-  assert.equal(entry.pr, 1002);
+  assert.equal(entry.pr, 1035);
 });
 
 test("Bradenton donor guides keep the brief's required stay destinations", () => {
