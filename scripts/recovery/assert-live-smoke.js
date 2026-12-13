@@ -172,6 +172,7 @@ function validateTargetResponse(target, response) {
     validateOwnerLiveSurface(response.body, { requireIncludes, requireExcludes });
     requireIncludes("/property-management/ live-smoke fee passage", response.body, FEE_PASSAGE_INCLUDES);
     requireExcludes("/property-management/ live-smoke fee numbers", response.body, FEE_PASSAGE_EXCLUDES);
+    requireIncludes("/property-management/ Sarasota Airbnb link", response.body, ['href="/property-management/airbnb-management-services-sarasota/"']);
     assertNoPublishedFeeNumbers(response.body);
     assertNoPublishedOwnerAdminFee(response.body, target.path);
   }
