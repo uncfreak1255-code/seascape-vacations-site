@@ -14,6 +14,8 @@ const HOUSE = {
   "bradenton-pool-home": { lat: 27.4726594, lng: -82.600671 },
   "blue-house": { lat: 27.50860514, lng: -82.63215404 },
   "coastal-stay": { lat: 27.4887612, lng: -82.6364131 },
+  // Area-level schema point (#1235); the house itself is 0.42 mi from this map's center.
+  "relaxing-oasis": { lat: 27.49, lng: -82.6 },
 };
 
 function miles(a, b) {
