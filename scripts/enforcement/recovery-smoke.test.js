@@ -22,25 +22,10 @@ test("live smoke script exposes reusable helpers for unit coverage", () => {
   );
 });
 
-test("pool-heat smoke requires the cap in page copy, not just FAQ schema", () => {
+test("pool-and-hot-tub stay smoke requires the cap in page copy, not just FAQ schema", () => {
   const smoke = loadSmokeModule();
   const cap = "$40 per night, capped at $280 per stay";
   const stayExceptions = "There is no charge for pool heat at The Coastal. At Relaxing Oasis, pool heat comes with every stay at no extra charge. Approved long-stay flat rates still apply.";
-  const paidHeatBody = "Approved long-stay flat rates still apply.";
-  const pets = "<p>Pets are not permitted at this home. Service animals are welcome without a pet fee.</p>";
-
-  const dockside = smoke.targets.find((entry) => entry.path === "/properties/dockside-dreams/");
-  assert.ok(dockside);
-  assert.doesNotThrow(() => smoke.validateTargetResponse(dockside, {
-    statusCode: 200, body: `${pets}<p>${cap}. ${paidHeatBody}</p>`
-  }));
-  assert.throws(() => smoke.validateTargetResponse(dockside, {
-    statusCode: 200, body: `${pets}<p>${cap}. There is no charge for pool heat at The Coastal. ${paidHeatBody}</p>`
-  }), /stale live marker/);
-  assert.throws(() => smoke.validateTargetResponse(dockside, {
-    statusCode: 200, body: `${pets}<script type="application/ld+json">"${cap}"</script><p>${paidHeatBody}</p>`
-  }), /missing current live marker/);
-
   const stay = smoke.targets.find((entry) => entry.path === "/stays/vacation-rentals-with-pool-and-hot-tub/");
   assert.ok(stay);
   assert.doesNotThrow(() => smoke.validateTargetResponse(stay, {

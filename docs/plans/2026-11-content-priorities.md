@@ -41,29 +41,32 @@ Internal booking and revenue figures are omitted from this public document. Veri
 
 ## 5. Pool-heat truth and verification (block expansion, not rescue)
 
-Current policy supersedes the October blanket paid-heat instruction: Site PRs
-[#942](https://github.com/uncfreak1255-code/seascape-vacations-site/pull/942)
-and [#949](https://github.com/uncfreak1255-code/seascape-vacations-site/pull/949).
-Paid pool heat is optional at **$40 per night, capped at $280 per stay**.
-Before arrival it covers the whole stay; after arrival it covers all remaining
-nights, not individual selected nights. Preserve approved long-stay flat rates,
+Sawyer's December 9 decision, expressly adopted in Site #1212 and the December
+13 shared-property correction (#1226), supersedes the older checkout rule.
+Optional direct checkout is **$40 per selected night, with no per-stay cap**;
+guests choose the number of nights at checkout, without a calendar-date promise.
+Heat arranged separately remains **$40 per night, capped at $280 per stay**.
+Before arrival a separate request covers the whole stay; after arrival it covers
+all remaining nights, with no individual-night selection. Preserve approved long-stay flat rates,
 already-confirmed reservation inclusions, and property-specific exceptions.
 The Coastal has no charge: heat turns on automatically unless the guest declines.
 Relaxing Oasis includes pool heat for every guest, at no extra charge (Sawyer,
 2026-11-25; Hub #1141). This supersedes its booking-cohort distinction; do not
 restore a charge for new reservations. Water temperature remains weather-dependent.
 
-The old defect list below this heading was a pre-repair snapshot, not a current
-instruction to overwrite exceptions. Source fixes are merged; this does not
-establish publication or clear expansion. Verify the current source and relevant
-published pages rather than reapplying the obsolete blanket rule:
+Older blanket restrictions are historical. #1212's two stay routes are published;
+#1226 owns the remaining six-property correction. Hub #1242 closed unmerged and
+carried the decision to open #1250; do not call that integration complete.
+Verify the owning PR and deployed revision before claiming publication:
 
-- Property facts: `src/_data/properties-fallback.json`; shared stay facts:
+- Paid-property copy: `src/_data/poolHeatPolicy.json`, projected by the existing
+  `property:truth:regen` into `src/_data/properties-fallback.json`; other property
+  facts and free-home policies remain in the fallback. Shared stay facts:
   `src/_data/seoPages.json`.
 - Focused proof: `scripts/enforcement/property-pool-heat-invariants.test.js`
-  and `scripts/enforcement/recovery-smoke.test.js` cover the cap and exceptions.
-- Confirm the normal published revision and visible copy on the pool/hot-tub
-  stay page, Dockside Dreams and The Coastal before claiming live completion.
+  and `scripts/enforcement/shared-property-pool-heat.test.js` cover both purchase
+  paths, exact-home identity, free exceptions and visible/schema parity.
+- Confirm all six paid-property routes and both free homes after normal publication.
 - Expansion still requires an Analytics receipt opening the next batch,
   except Sawyer's 2026-11-17 authorization of `/stays/bradenton-vacation-rentals/`;
   source corrections alone do not clear that gate.

@@ -1,4 +1,5 @@
 const validateIncludedPoolHeat = require("./validate-included-pool-heat");
+const { CHECKOUT_POOL_HEAT_TARGETS, validateCheckoutPoolHeat } = require("./validate-checkout-pool-heat");
 const { PROPERTY_DETAIL_SMOKE_TARGETS, validateOrdinaryPetInquiry } = require("./validate-ordinary-pet-inquiry");
 const validateAmiAreaGuideSmoke = require("./validate-ami-area-guide-smoke");
 const {
@@ -23,6 +24,7 @@ const targets = [
   { path: "/", status: 200 },
   { path: "/properties/", status: 200 },
   ...PROPERTY_DETAIL_SMOKE_TARGETS,
+  ...CHECKOUT_POOL_HEAT_TARGETS,
   { path: "/property-management/", status: 200 },
   { path: "/guides/", status: 200 },
   { path: "/stays/", status: 200 },
@@ -81,16 +83,7 @@ function validateTargetResponse(target, response) {
     throw new Error(`${target.path} expected ${target.status}, got ${response.statusCode}`);
   }
 
-  if (target.path === "/properties/dockside-dreams/") {
-    const pageCopy = response.body.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
-    requireIncludes(target.path, pageCopy, [
-      "$40 per night, capped at $280 per stay",
-      "Approved long-stay flat rates still apply"
-    ]);
-    requireExcludes(target.path, pageCopy, [
-      "There is no charge for pool heat at The Coastal."
-    ]);
-  }
+  // The shared checkout validator below covers all six paid-home rules and FAQ schema.
   if (target.path === "/stays/vacation-rentals-with-pool-and-hot-tub/") {
     const pageCopy = response.body.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
     requireIncludes(target.path, pageCopy, [
@@ -101,6 +94,7 @@ function validateTargetResponse(target, response) {
   }
   validateOrdinaryPetInquiry(target.path, response.body, requireIncludes, requireExcludes);
   validateIncludedPoolHeat(target.path, response.body, requireIncludes, requireExcludes);
+  validateCheckoutPoolHeat(target.path, response.body, requireIncludes, requireExcludes);
   validateAmiAreaGuideSmoke(target.path, response.body, requireIncludes, requireExcludes);
 
   if (target.path === "/") {
