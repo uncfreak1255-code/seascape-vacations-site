@@ -237,6 +237,26 @@
     "direction": "up",
     "band": "small"
    }
+  },
+  {
+   "route": "/guides/how-to-get-to-anna-maria-island/",
+   "metric": "guide_stay_click+guide_book_direct_click",
+   "direction": "up",
+   "band": "none",
+   "control": "/guides/srq-airport-to-anna-maria-island/",
+   "baselineRef": "GA4 export 2026-11-14 to 2026-12-12: 0 events on this page (see page-ledger.json baseline)",
+   "earlyReadSeen": false,
+   "why": "Top-of-page and Plan Your Stay links to the near-AMI stay page and /properties/ were missing before the sticky bar and end kit. Only about 22 US sessions a month, so the honest expectation is 1 to 2 clicks, not a lift in bookings. Copilot citations are information only."
+  },
+  {
+   "route": "/guides/flights-to-anna-maria-island/",
+   "metric": "guide_stay_click+guide_book_direct_click",
+   "direction": "up",
+   "band": "none",
+   "control": "/guides/srq-airport-to-anna-maria-island/",
+   "baselineRef": "GA4 export 2026-11-14 to 2026-12-12: 0 events on this page (see page-ledger.json baseline)",
+   "earlyReadSeen": false,
+   "why": "Adds a first-screen link. The page already had a mid-body stay link, a CTA block and a sticky bar, all with 0 clicks in 28 days. About 11 US sessions a month, so expect 0 to 1 more clicks. Copilot citations are information only."
   }
  ]
 }
