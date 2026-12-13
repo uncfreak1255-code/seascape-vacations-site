@@ -66,12 +66,13 @@ module.exports = {
   },
   "relaxing-oasis": {
     place: "Bradenton, Florida",
-    areaLabel: "Near IMG Academy",
+    // OpenStreetMap places the home's area-level point (27.49, -82.60) in West Bradenton.
+    areaLabel: "West Bradenton",
     mapSrc: "/images/maps/relaxing-oasis.webp",
     mapWidth: 700,
     mapHeight: 520,
     driveTime: null,
-    center: { lat: 27.4510, lng: -82.5485 }
+    center: { lat: 27.4960, lng: -82.5930 }
   },
   "sarasota-luxe": {
     place: "Sarasota, Florida",
