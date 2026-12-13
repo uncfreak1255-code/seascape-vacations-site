@@ -6,12 +6,14 @@ const CHECKOUT_POOL_HEAT_TARGETS = [
 ];
 const PAID_PROPERTY_ROUTES = Object.keys(paidHomes).map((slug) => `/properties/${slug}/`);
 
-const CHECKOUT_RATE = "$40 per selected night, with no per-stay cap";
+const CHECKOUT_OPTION = "If pool heat appears at checkout on our booking site, it is optional.";
+const CHECKOUT_PRICE_CUE = "Check the price shown before you pay.";
 const MANUAL_RATE = "If you arrange pool heat separately with us, it is $40 per night, capped at $280 per stay.";
 const MANUAL_NIGHTS = "For heat arranged separately, a request before arrival covers the whole stay; a request after arrival covers all remaining nights.";
 const STALE_CHECKOUT_COPY = [
   "not a checkout toggle", "cannot turn it on in the booking form",
-  "You cannot pick individual nights.", "Whole-stay add-on"
+  "You cannot pick individual nights.", "Whole-stay add-on",
+  "per selected night", "choose the number of nights", "choose how many nights", "no per-stay cap"
 ];
 
 function textOnly(html) {
@@ -27,8 +29,7 @@ function validatePaidPropertyPoolHeat(route, html, requireIncludes, requireExclu
   if (!rules || !cost) throw new Error(`${route} is missing property rules or booking cost copy`);
   const policy = textOnly(rules);
   requireIncludes(`${route} house rules`, policy, [
-    "optional pool heat at checkout on our booking site", CHECKOUT_RATE,
-    "Choose the number of nights at checkout.", MANUAL_RATE, MANUAL_NIGHTS,
+    CHECKOUT_OPTION, CHECKOUT_PRICE_CUE, MANUAL_RATE, MANUAL_NIGHTS,
     "For these separate arrangements, individual nights cannot be selected.",
     "Approved long-stay flat rates still apply",
     "inclusions already confirmed in your reservation messages are honored",
@@ -37,7 +38,7 @@ function validatePaidPropertyPoolHeat(route, html, requireIncludes, requireExclu
     "A request alone does not turn on the heat.", "Water temperature depends on the weather."
   ]);
   requireIncludes(`${route} booking cost copy`, textOnly(cost), [
-    "You can add optional pool heat at checkout on our booking site.",
+    CHECKOUT_OPTION,
     "For heat arranged separately and other optional extras, confirm the terms with us before you book."
   ]);
   requireExcludes(route, html, [
@@ -59,7 +60,7 @@ function validatePaidPropertyPoolHeat(route, html, requireIncludes, requireExclu
   const answer = schemas.find((schema) => schema["@type"] === "FAQPage")?.mainEntity
     ?.find((item) => item.name === "Is pool heating included?")?.acceptedAnswer?.text;
   if (typeof answer !== "string") throw new Error(`${route} is missing pool-heat FAQ schema`);
-  requireIncludes(`${route} FAQ schema`, answer, [CHECKOUT_RATE, MANUAL_RATE, MANUAL_NIGHTS]);
+  requireIncludes(`${route} FAQ schema`, answer, [CHECKOUT_OPTION, CHECKOUT_PRICE_CUE, MANUAL_RATE, MANUAL_NIGHTS]);
   requireIncludes(`${route} visible FAQ parity`, policy, [textOnly(answer)]);
 }
 
@@ -70,8 +71,7 @@ function validateCheckoutPoolHeat(route, html, requireIncludes, requireExcludes)
   if (!CHECKOUT_POOL_HEAT_TARGETS.some((target) => target.path === route)) return;
   const visible = textOnly(html);
   requireIncludes(route, visible, [
-    "optional pool heat at checkout on our booking site", CHECKOUT_RATE,
-    "Choose the number of nights at checkout", MANUAL_RATE, MANUAL_NIGHTS,
+    CHECKOUT_OPTION, CHECKOUT_PRICE_CUE, MANUAL_RATE, MANUAL_NIGHTS,
     "For these separate arrangements, individual nights cannot be selected.",
     "Approved long-stay flat rates still apply",
     "inclusions already confirmed in your reservation messages are honored",
@@ -94,7 +94,7 @@ function validateCheckoutPoolHeat(route, html, requireIncludes, requireExcludes)
   for (const question of ["How much does pool heat cost?", "Can I heat the pool for only some of the nights?"]) {
     const answer = faq?.mainEntity?.find((item) => item.name === question)?.acceptedAnswer?.text;
     if (typeof answer !== "string") throw new Error(`${route} is missing pool-heat FAQ schema: ${question}`);
-    requireIncludes(`${route} FAQ schema: ${question}`, answer, [CHECKOUT_RATE, MANUAL_RATE, MANUAL_NIGHTS]);
+    requireIncludes(`${route} FAQ schema: ${question}`, answer, [CHECKOUT_OPTION, CHECKOUT_PRICE_CUE, MANUAL_RATE, MANUAL_NIGHTS]);
     requireIncludes(`${route} visible FAQ parity`, visible, [textOnly(answer)]);
   }
 }

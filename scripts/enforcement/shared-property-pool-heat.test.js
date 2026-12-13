@@ -17,13 +17,14 @@ const PAID_HOMES = {
   "blue-house": "589288"
 };
 
-test("all six paid homes distinguish selected-night checkout from separately arranged heat", () => {
+test("all six paid homes distinguish optional checkout from separately arranged heat", () => {
   for (const [slug, listingId] of Object.entries(PAID_HOMES)) {
     const home = properties.find((entry) => entry.slug === slug);
     assert.equal(home.listingId, listingId, `${slug}: policy must match the exact home`);
     const policy = home.guestFacts.poolHeat;
-    assert.match(policy, /optional pool heat at checkout on our booking site for \$40 per selected night, with no per-stay cap\./, slug);
-    assert.match(policy, /Choose the number of nights at checkout\./, slug);
+    assert.match(policy, /If pool heat appears at checkout on our booking site, it is optional\./, slug);
+    assert.match(policy, /Check the price shown before you pay\./, slug);
+    assert.doesNotMatch(policy, /per selected night|choose (?:the number of|how many) nights|no per-stay cap/i, slug);
     assert.match(policy, /If you arrange pool heat separately with us, it is \$40 per night, capped at \$280 per stay\./, slug);
     assert.match(policy, /For heat arranged separately, a request before arrival covers the whole stay; a request after arrival covers all remaining nights\./, slug);
     assert.match(policy, /For these separate arrangements, individual nights cannot be selected\./, slug);
@@ -106,8 +107,8 @@ for (const slug of Object.keys(PAID_HOMES)) {
     const validate = (body) => validateTargetResponse(target, { statusCode: 200, body });
     assert.doesNotThrow(() => validate(html));
     for (const [before, after] of [
-      ["$40 per selected night, with no per-stay cap", "$40 per night, capped at $280 per stay"],
-      ["Choose the number of nights at checkout.", "Individual nights cannot be selected."],
+      ["If pool heat appears at checkout on our booking site, it is optional.", "Pool heat is automatically added at checkout."],
+      ["Check the price shown before you pay.", "Choose the number of nights at checkout."],
       ["If you arrange pool heat separately with us, it is $40 per night, capped at $280 per stay.", "Separately arranged heat has no cap."],
       ["a request before arrival covers the whole stay", "a request before arrival covers any nights you choose"],
       ["a request after arrival covers all remaining nights", "a request after arrival covers only selected nights"],
