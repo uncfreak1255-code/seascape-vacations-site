@@ -12,7 +12,7 @@ const MANUAL_RATE = "If you arrange pool heat separately with us, it is $40 per 
 const MANUAL_NIGHTS = "For heat arranged separately, a request before arrival covers the whole stay; a request after arrival covers all remaining nights.";
 const STALE_CHECKOUT_COPY = [
   "not a checkout toggle", "cannot turn it on in the booking form",
-  "You cannot pick individual nights.", "Whole-stay add-on",
+  "you cannot pick individual nights.", "whole-stay add-on",
   "per selected night", "choose the number of nights", "choose how many nights", "no per-stay cap"
 ];
 
@@ -42,7 +42,7 @@ function validatePaidPropertyPoolHeat(route, html, requireIncludes, requireExclu
     "For heat arranged separately and other optional extras, confirm the terms with us before you book."
   ]);
   requireExcludes(route, html, [
-    ...STALE_CHECKOUT_COPY, "Optional extras, such as pool heat, need confirmation",
+    "Optional extras, such as pool heat, need confirmation",
     "Pool heat is optional at $40 per night, capped at $280 per stay.",
     "There is no charge for pool heat at The Coastal.",
     "Pool heat is included with every stay at Relaxing Oasis"
@@ -65,10 +65,10 @@ function validatePaidPropertyPoolHeat(route, html, requireIncludes, requireExclu
 }
 
 function validateCheckoutPoolHeat(route, html, requireIncludes, requireExcludes) {
-  if (PAID_PROPERTY_ROUTES.includes(route)) {
-    return validatePaidPropertyPoolHeat(route, html, requireIncludes, requireExcludes);
-  }
-  if (!CHECKOUT_POOL_HEAT_TARGETS.some((target) => target.path === route)) return;
+  const paidProperty = PAID_PROPERTY_ROUTES.includes(route);
+  if (!paidProperty && !CHECKOUT_POOL_HEAT_TARGETS.some((target) => target.path === route)) return;
+  requireExcludes(route, html.toLowerCase(), STALE_CHECKOUT_COPY);
+  if (paidProperty) return validatePaidPropertyPoolHeat(route, html, requireIncludes, requireExcludes);
   const visible = textOnly(html);
   requireIncludes(route, visible, [
     CHECKOUT_OPTION, CHECKOUT_PRICE_CUE, MANUAL_RATE, MANUAL_NIGHTS,
@@ -78,7 +78,6 @@ function validateCheckoutPoolHeat(route, html, requireIncludes, requireExcludes)
     "There is no charge for pool heat at The Coastal.",
     "At Relaxing Oasis, pool heat comes with every stay at no extra charge."
   ]);
-  requireExcludes(route, html, STALE_CHECKOUT_COPY);
   for (const sentence of visible.split(/[.!?]/).filter((part) => /capped at \$280\b/i.test(part))) {
     requireIncludes(`${route} manual cap qualification`, sentence, ["arrange pool heat separately"]);
   }

@@ -123,6 +123,7 @@ for (const slug of Object.keys(PAID_HOMES)) {
     assert.throws(() => validate(html.replace("</main>", "<p>Pool heat is optional at $40 per night, capped at $280 per stay.</p></main>")), /stale live marker/);
     assert.throws(() => validate(html.replace("</main>", "<p>Pool heat is capped at $280 per stay.</p></main>")), /manual cap qualification/);
     assert.throws(() => validate(html.replace("</main>", "<p>Individual nights cannot be selected.</p></main>")), /manual night qualification/);
+    assert.throws(() => validate(html.replace("</main>", "<p>Choose the number of nights at checkout.</p></main>")), /stale live marker/);
     const noVisibleRule = editRules(html, (rules) => rules.replace(shared.paidPolicy, "Ask us about heat."));
     assert.throws(() => validate(noVisibleRule), /house rules/);
     assert.throws(() => validate(noVisibleRule.replace("</main>", `<p>${shared.paidPolicy}</p></main>`)), /house rules/, "a correct unrelated paragraph cannot stand in for house rules");

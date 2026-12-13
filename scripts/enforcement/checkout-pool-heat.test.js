@@ -113,6 +113,7 @@ test("checkout smoke rejects wrong prices, blurred manual terms and schema-only 
       assert.ok(html.includes(before), `${slug}: mutation must change real output`);
       assert.throws(() => validate(html.replaceAll(before, after)), /missing current live marker|stale live marker/);
     }
+    assert.throws(() => validate(html.replace("</main>", "<p>Choose the number of nights at checkout.</p></main>")), /stale live marker/);
     const headOnly = `<head>${html.replace(/<head\b[^>]*>[\s\S]*?<\/head>/gi, "").replace(/<\/?(?:html|body)\b[^>]*>/gi, "")}</head><body></body>`;
     assert.throws(() => validate(headOnly), /missing current live marker/);
     const scriptOnly = JSON.stringify(html).replaceAll("<", "\\u003c");
