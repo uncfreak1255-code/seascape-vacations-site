@@ -1,5 +1,5 @@
 (() => {
-  const form = document.querySelector('form[data-property-slug="dockside-dreams"]');
+  const form = document.querySelector('form[data-property-slug]');
   const phone = document.querySelector('.g-mobile-dates strong');
   const note = document.querySelector('.g-booking-fine');
   if (!form || !phone || !note || new URLSearchParams(location.search).get('visual-test') === '1') return;
@@ -25,6 +25,7 @@
 
   function selection() {
     return new URLSearchParams({
+      home: form.dataset.propertySlug,
       arrive: form.querySelector('.g-arrive').value,
       depart: form.querySelector('.g-depart').value,
       guests: form.querySelector('.g-guests').value
@@ -35,8 +36,11 @@
   function refresh() {
     clear();
     const state = form.dataset.availabilityState;
-    if (state !== 'pending' && state !== 'open') return;
+    if (state !== 'open') return;
     if (!form.querySelector('.g-guests').value) return;
+    const guests = Number(form.querySelector('.g-guests').value);
+    const maxGuests = Number(form.dataset.confirmAbove || form.dataset.maxGuests);
+    if (!Number.isInteger(guests) || !Number.isInteger(maxGuests) || guests > maxGuests) return;
     const trip = selection();
     const controller = new AbortController();
     active = { trip, controller };

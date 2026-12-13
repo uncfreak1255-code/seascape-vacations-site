@@ -1,6 +1,7 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const { quote } = require("../booking/dockside-quote");
+const homes = require("../../src/_data/properties-fallback.json");
 const trip = { arrive: "2030-06-21", depart: "2030-06-28", guests: "11" };
 const event = { httpMethod: "GET", queryStringParameters: trip };
 
@@ -28,6 +29,39 @@ test("invalid trips and writes cannot reach Hostaway", async () => {
   assert.equal(count,0);
 });
 
+test("quotes every source-allowlisted home with its own listing and exact selected party", async () => {
+  for (const home of homes) {
+    const guests = String(Math.min(home.guests, 4));
+    const selected = { arrive: trip.arrive, depart: trip.depart, guests, home: home.slug };
+    const calls = [];
+    const result = await quote({ httpMethod: "GET", queryStringParameters: selected }, async (path, body) => {
+      calls.push([path, body]);
+      if (!body) return { bookingEngineMarkup: 1.06 };
+      return { totalPrice: 1234.56 };
+    });
+    assert.equal(result.statusCode, 200, home.slug);
+    assert.deepEqual(JSON.parse(result.body), { total: 1234.56 }, home.slug);
+    assert.equal(calls[0][0], `/v1/listings/${home.listingId}`, home.slug);
+    assert.equal(calls[1][0], `/v1/listings/${home.listingId}/calendar/priceDetails`, home.slug);
+    assert.equal(calls[1][1].numberOfGuests, Number(guests), home.slug);
+  }
+});
+
+test("unknown homes and parties over each home's booking limit never reach Hostaway", async () => {
+  let count = 0;
+  const request = async () => { count++; };
+  const cases = [
+    { ...trip, home: "not-a-home" },
+    { ...trip, home: "sarasota-luxe", guests: "9" },
+    { ...trip, home: "dockside-dreams", guests: "13" },
+    { ...trip, home: "the-oasis", guests: "17" }
+  ];
+  for (const queryStringParameters of cases) {
+    assert.equal((await quote({ httpMethod: "GET", queryStringParameters }, request)).statusCode, 400);
+  }
+  assert.equal(count, 0);
+});
+
 test("never publish an unmarked price, invalid total or upstream error", async () => {
   for (const request of [async () => ({totalPrice:6855.54}),
     async () => ({bookingEngineMarkup:1.09,totalPrice:0}), async () => { throw Error("private"); }]) {
@@ -50,9 +84,12 @@ test("warm calls reuse only the markup and back off on a rate limit", async t =>
   let now = Date.now(), reads = 0, prices = 0;
   t.mock.method(Date, "now", () => now);
   t.mock.method(global, "fetch", async (url, init) => {
-    if (init.method === "GET") return Response.json({ result:{ bookingEngineMarkup: ++reads === 1 ? 1.09 : 1.12 } });
+    if (init.method === "GET") {
+      reads++;
+      return Response.json({ result:{ bookingEngineMarkup: url.endsWith("/189511") ? 1.06 : reads === 1 ? 1.09 : 1.12 } });
+    }
     prices++;
-    if (prices === 4) return new Response(null,{ status:429, headers:{"retry-after":"30"} });
+    if (prices === 6) return new Response(null,{ status:429, headers:{"retry-after":"30"} });
     return Response.json({ result:{ totalPrice: JSON.parse(init.body).markup * 1000 } });
   });
   const burst = await Promise.all([handler(event),
@@ -65,10 +102,16 @@ test("warm calls reuse only the markup and back off on a rate limit", async t =>
   now += 60001;
   assert.equal(JSON.parse((await handler(event)).body).total,1120);
   now += 1000;
+  const oasis = { ...event, queryStringParameters: { ...trip, home:"the-oasis", guests:"16" } };
+  assert.equal(JSON.parse((await handler(oasis)).body).total,1060);
+  now += 1000;
+  assert.equal(JSON.parse((await handler(event)).body).total,1120);
+  now += 1000;
   assert.equal((await handler(event)).statusCode,503);
   now += 15000;
   assert.equal((await handler(event)).statusCode,503);
-  assert.equal(prices,4);
+  assert.equal(reads,3);
+  assert.equal(prices,6);
   now += 16000;
   for (let i=0; i<12; i++) assert.equal((await handler(event)).statusCode,200);
   assert.equal((await handler(event)).statusCode,503);
@@ -76,7 +119,7 @@ test("warm calls reuse only the markup and back off on a rate limit", async t =>
   assert.equal((await handler(event)).statusCode,200);
 });
 
-test("no alternate function URL bypasses the quote route limit", async () => {
+test("the single Dockside URL keeps its limit and rejects alternate function URLs", async () => {
   const { default: run, config } = await import("../../netlify/functions/dockside-quote.mjs");
   assert.deepEqual(config.rateLimit, {windowLimit:12, windowSize:60, aggregateBy:["ip","domain"]});
   const response = await run(new Request("https://example.com/.netlify/functions/dockside-quote"));
