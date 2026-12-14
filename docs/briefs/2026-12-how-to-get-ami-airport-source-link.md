@@ -38,7 +38,7 @@
 | Attack status | none found after named checks |
 | Query variants inspected | None; factual outbound-link repair |
 | SERP source | Not used |
-| Competitor URLs inspected | `https://www.amiexplorer.com/know/getting-here` (404); `https://www.amiexplorer.com/` and `/plan` (200); OpenStreetMap directions and OSRM route API for SRQ/TPA/PIE to Manatee Public Beach (200) |
+| Competitor URLs inspected | Named checks: source check of `https://www.amiexplorer.com/know/getting-here` (HTTP 404), `https://www.amiexplorer.com/` and `/plan` (HTTP 200), plus OpenStreetMap directions / OSRM for SRQ/TPA/PIE to Manatee Public Beach (HTTP 200). SERP check skipped for this factual outbound-link repair. Competitor-page check skipped; no competitor page establishes the Seascape source citation. |
 | Content gap and Seascape answer | Guests need a working source for the airport estimates already shown |
 | Design/format strategy | Edit the existing proof sentence only |
 | Seascape proof available | OSRM re-check 2026-12-14; existing guide-fact-repairs regression |
