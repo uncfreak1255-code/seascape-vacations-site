@@ -85,12 +85,15 @@ async function writeRateBucket(store, key, record, value) {
 
 async function assertOwnerLeadMailAllowed(store, email, env = process.env, options = {}) {
   const normalizedEmail = normalizeText(email).toLowerCase();
-  if (!normalizedEmail) return { allowed: false, reason: "missing_email" };
+  // Only a qualified phone-only delivery opts out of the recipient bucket.
+  // Its existing global and submission reservations remain atomic below.
+  const internalOnly = options.internalOnly === true;
+  if (!normalizedEmail && !internalOnly) return { allowed: false, reason: "missing_email" };
   if (!store || typeof store.get !== "function" || typeof store.set !== "function") return { allowed: false, reason: "rate_store_unavailable" };
   const limits = getOwnerLeadMailRateLimits(env);
   const bucket = hourBucket();
   const key = buildRateBucketKey(bucket);
-  const emailHash = hashEmail(normalizedEmail);
+  const emailHash = internalOnly ? null : hashEmail(normalizedEmail);
   const submissionId = normalizeText(options.submissionId);
   const encodedSubmissionId = submissionId ? encodeURIComponent(submissionId) : "";
 
@@ -99,18 +102,18 @@ async function assertOwnerLeadMailAllowed(store, email, env = process.env, optio
     if (!record.available) return { allowed: false, reason: record.reason };
     const current = record.value;
     if (encodedSubmissionId && current.submissions[encodedSubmissionId]) return { allowed: true, reserved: true, submissionId };
-    const emailCount = Number(current.emailCounts[emailHash] || 0);
-    if (emailCount >= limits.maxPerEmailPerHour) return { allowed: false, reason: "rate_limited", scope: "email", count: emailCount, limit: limits.maxPerEmailPerHour };
+    const emailCount = emailHash ? Number(current.emailCounts[emailHash] || 0) : 0;
+    if (emailHash && emailCount >= limits.maxPerEmailPerHour) return { allowed: false, reason: "rate_limited", scope: "email", count: emailCount, limit: limits.maxPerEmailPerHour };
     if (current.globalCount >= limits.maxGlobalPerHour) return { allowed: false, reason: "rate_limited", scope: "global", count: current.globalCount, limit: limits.maxGlobalPerHour };
     const next = {
       globalCount: current.globalCount + 1,
-      emailCounts: { ...current.emailCounts, [emailHash]: emailCount + 1 },
+      emailCounts: emailHash ? { ...current.emailCounts, [emailHash]: emailCount + 1 } : current.emailCounts,
       submissions: encodedSubmissionId ? { ...current.submissions, [encodedSubmissionId]: true } : current.submissions
     };
     try {
       const result = await writeRateBucket(store, key, record, next);
       if (result && result.modified === false) continue;
-      return { allowed: true, emailCount: emailCount + 1, globalCount: next.globalCount, bucket };
+      return { allowed: true, emailCount: emailHash ? emailCount + 1 : 0, globalCount: next.globalCount, bucket };
     } catch (_error) {
       if (attempt + 1 < MAX_RATE_WRITE_ATTEMPTS) continue;
       return { allowed: false, reason: "rate_store_conflict" };
