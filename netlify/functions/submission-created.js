@@ -11,21 +11,27 @@ const {
   buildOwnerLeadContact,
   mergeOwnerLeadContacts,
   mutateOwnerLeadContacts,
-  readOwnerLeadConfirmationStamp,
-  resolveContactStore,
-  stampOwnerLeadConfirmationOnContact
+  resolveContactStore
 } = require("./_owner-lead-contacts");
 const { notifyOwnerLead } = require("./_owner-lead-notify");
 const {
   isUsableOwnerEmail,
+  hasUsableOwnerContact,
   sendOwnerLeadConfirmationEmails
 } = require("./_owner-lead-confirmation");
 const {
   claimOwnerLeadDelivery,
+  isOwnerLeadDeliveryComplete,
   isRetryableConfirmationFailure,
-  readOwnerLeadDeliveryState,
-  writeOwnerLeadDeliveryState
+  readOwnerLeadDeliveryState
 } = require("./_owner-lead-delivery");
+const {
+  safeConfirm,
+  resolveKnownDeliveryProgress,
+  persistAcceptedConfirmationDelivery,
+  finalizeDeliveryStateFromKnownProgress,
+  releaseOwnerLeadDeliveryClaimAfterSend
+} = require("./_owner-lead-delivery-progress");
 const { assertOwnerLeadMailAllowed } = require("./_owner-lead-abuse");
 const {
   OWNER_LEAD_FORM_WEBHOOK_SECRET_ENV,
@@ -93,22 +99,6 @@ async function safeNotify(notify, message) {
   }
 }
 
-async function safeConfirm(sendConfirmation, contact, delivery) {
-  try {
-    const result = await sendConfirmation(contact, delivery);
-    if (result && result.sent === true && typeof result.ownerSent !== "boolean") {
-      return { ...result, ownerSent: true, internalSent: true };
-    }
-    return result;
-  } catch (error) {
-    console.error("owner_lead_confirmation_threw", {
-      submissionId: contact && contact.submissionId ? contact.submissionId : undefined,
-      message: error && error.message ? error.message : String(error)
-    });
-    return { sent: false, reason: "confirmation_threw" };
-  }
-}
-
 // Durable full-contact capture for a real owner submission, kept entirely
 // separate from the PII-free attribution metrics blob. The lead must never be
 // silently dropped: if persistence fails, push the raw lead to a human via notify.
@@ -161,14 +151,6 @@ async function captureOwnerLeadContact(event, payload, injectedContactStore, not
       contactStore: null
     };
   }
-}
-
-async function persistOwnerLeadConfirmationDelivery(contactStore, contact, result) {
-  if (!contact || !result) {
-    return { persisted: true, unchanged: true, state: null };
-  }
-
-  return writeOwnerLeadDeliveryState(contactStore, contact.submissionId, result);
 }
 
 function readEventHeader(event, headerName) {
@@ -247,124 +229,6 @@ function buildJsonResponse(statusCode, body) {
   };
 }
 
-async function resolveKnownDeliveryProgress(contactStore, submissionId, delivery) {
-  const blobSent = Boolean(delivery && delivery.ownerSent && delivery.internalSent);
-  if (blobSent) {
-    return { ownerSent: true, internalSent: true, source: "delivery_blob" };
-  }
-
-  let stamp = { ownerSent: false, internalSent: false };
-  try {
-    stamp = await readOwnerLeadConfirmationStamp(contactStore, submissionId);
-  } catch (error) {
-    console.error("owner_lead_confirmation_stamp_read_failed", {
-      submissionId,
-      message: error && error.message ? error.message : String(error)
-    });
-    return {
-      ownerSent: Boolean(delivery && delivery.ownerSent),
-      internalSent: Boolean(delivery && delivery.internalSent),
-      source: "stamp_read_failed",
-      stampReadFailed: true
-    };
-  }
-
-  return {
-    ownerSent: Boolean(delivery && delivery.ownerSent) || stamp.ownerSent === true,
-    internalSent: Boolean(delivery && delivery.internalSent) || stamp.internalSent === true,
-    source: stamp.ownerSent || stamp.internalSent ? "contact_stamp" : "delivery_blob"
-  };
-}
-
-async function persistAcceptedConfirmationDelivery(contactStore, contact, confirmationResult) {
-  const mailAccepted = Boolean(
-    confirmationResult &&
-    (confirmationResult.ownerSent === true || confirmationResult.internalSent === true)
-  );
-
-  let stampPersisted = false;
-  if (mailAccepted) {
-    try {
-      await stampOwnerLeadConfirmationOnContact(
-        contactStore,
-        contact.submissionId,
-        confirmationResult
-      );
-      stampPersisted = true;
-    } catch (error) {
-      console.error("owner_lead_confirmation_stamp_write_failed", {
-        submissionId: contact.submissionId,
-        message: error && error.message ? error.message : String(error)
-      });
-    }
-  }
-
-  try {
-    const persisted = await persistOwnerLeadConfirmationDelivery(
-      contactStore,
-      contact,
-      confirmationResult
-    );
-    return { ...persisted, stampPersisted, mailAccepted };
-  } catch (error) {
-    error.stampPersisted = stampPersisted;
-    error.mailAccepted = mailAccepted;
-    throw error;
-  }
-}
-
-async function finalizeDeliveryStateFromKnownProgress(contactStore, contact, progress) {
-  if (!progress || (!progress.ownerSent && !progress.internalSent)) {
-    return { finalized: false, reason: "nothing_to_finalize" };
-  }
-
-  const bothSent = progress.ownerSent === true && progress.internalSent === true;
-  // Only close the claim when both legs are known sent. Partial progress is
-  // recovered by releasing the claim (pending) from the sender that exits after
-  // Graph accept, or by lease expiry — never by an overlapping in_flight watcher.
-  if (!bothSent) {
-    return { finalized: false, reason: "partial_progress" };
-  }
-
-  await writeOwnerLeadDeliveryState(contactStore, contact.submissionId, {
-    ownerSent: true,
-    internalSent: true,
-    sent: true,
-    deliveryStatus: "sent",
-    reason: "sent"
-  });
-
-  return {
-    finalized: true,
-    ownerSent: true,
-    internalSent: true
-  };
-}
-
-async function releaseOwnerLeadDeliveryClaimAfterSend(contactStore, contact, confirmationResult) {
-  if (!contact || !confirmationResult) return { released: false };
-  const ownerSent = confirmationResult.ownerSent === true;
-  const internalSent = confirmationResult.internalSent === true;
-  if (!ownerSent && !internalSent) return { released: false };
-
-  const ambiguous = confirmationResult.ambiguous === true;
-  const bothSent = ownerSent && internalSent;
-  // Ambiguous Graph transport: never reopen the remaining leg as pending.
-  // Durable partial failures reset remaining legs to pending so a later claim
-  // can finish a clearly failed send.
-  await writeOwnerLeadDeliveryState(contactStore, contact.submissionId, {
-    ownerSent,
-    internalSent,
-    ownerStatus: ownerSent ? "sent" : (ambiguous ? "unknown" : "pending"),
-    internalStatus: internalSent ? "sent" : (ambiguous ? "unknown" : "pending"),
-    sent: bothSent,
-    ambiguous,
-    deliveryStatus: ambiguous ? "unknown" : (bothSent ? "sent" : "pending"),
-    reason: ambiguous ? "delivery_unknown" : (bothSent ? "sent" : "owner_sent_internal_failed")
-  });
-  return { released: true, ownerSent, internalSent, bothSent, ambiguous };
-}
-
 async function maybeRepairOwnerLeadConfirmationAfterCaptureFailure({
   event,
   capture,
@@ -373,9 +237,7 @@ async function maybeRepairOwnerLeadConfirmationAfterCaptureFailure({
   if (!capture || !capture.captureFailed || !capture.contact) {
     return null;
   }
-  if (!isUsableOwnerEmail(capture.contact.email)) {
-    return null;
-  }
+  const ownerRequired = isUsableOwnerEmail(capture.contact.email);
 
   let contactStore;
   try {
@@ -419,7 +281,7 @@ async function maybeRepairOwnerLeadConfirmationAfterCaptureFailure({
 
   const known = await resolveKnownDeliveryProgress(
     contactStore,
-    capture.contact.submissionId,
+    capture.contact,
     delivery
   );
   if (known.stampReadFailed) {
@@ -436,14 +298,14 @@ async function maybeRepairOwnerLeadConfirmationAfterCaptureFailure({
     };
   }
 
-  if (known.ownerSent && known.internalSent) {
+  if (isOwnerLeadDeliveryComplete(known, ownerRequired)) {
     try {
       await finalizeDeliveryStateFromKnownProgress(contactStore, capture.contact, known);
       return {
         attempted: true,
         result: {
           sent: true,
-          ownerSent: true,
+          ownerSent: known.ownerSent,
           internalSent: true,
           reason: "sent"
         },
@@ -460,7 +322,7 @@ async function maybeRepairOwnerLeadConfirmationAfterCaptureFailure({
         attempted: true,
         result: {
           sent: false,
-          ownerSent: true,
+          ownerSent: known.ownerSent,
           internalSent: true,
           reason: "delivery_state_write_failed"
         },
@@ -507,9 +369,10 @@ async function maybeSendOwnerLeadConfirmation({
   injectedContactStore,
   sendConfirmation
 }) {
-  if (!capture.contact || !isUsableOwnerEmail(capture.contact.email)) {
+  if (!hasUsableOwnerContact(capture.contact)) {
     return { attempted: false, result: null, retryable: false };
   }
+  const ownerRequired = isUsableOwnerEmail(capture.contact.email);
 
   if (capture.captureFailed) {
     const repair = await maybeRepairOwnerLeadConfirmationAfterCaptureFailure({
@@ -532,7 +395,7 @@ async function maybeSendOwnerLeadConfirmation({
 
   const known = await resolveKnownDeliveryProgress(
     contactStore,
-    capture.contact.submissionId,
+    capture.contact,
     delivery
   );
 
@@ -552,10 +415,9 @@ async function maybeSendOwnerLeadConfirmation({
     };
   }
 
-  // Graph already accepted once (delivery blob and/or contact stamp). Never send
-  // again — only repair the per-submission delivery blob if it lagged the stamp.
-  if (known.ownerSent && known.internalSent) {
-    if (!(delivery.ownerSent && delivery.internalSent)) {
+  // Repair completed eligible delivery from durable proof, without resending.
+  if (isOwnerLeadDeliveryComplete(known, ownerRequired)) {
+    if (!isOwnerLeadDeliveryComplete(delivery, ownerRequired)) {
       try {
         await finalizeDeliveryStateFromKnownProgress(contactStore, capture.contact, known);
       } catch (error) {
@@ -568,7 +430,7 @@ async function maybeSendOwnerLeadConfirmation({
           attempted: true,
           result: {
             sent: false,
-            ownerSent: true,
+            ownerSent: known.ownerSent,
             internalSent: true,
             reason: "delivery_state_write_failed"
           },
@@ -580,7 +442,9 @@ async function maybeSendOwnerLeadConfirmation({
     return { attempted: false, result: null, retryable: false, delivery };
   }
 
-  const rate = await assertOwnerLeadMailAllowed(contactStore, capture.contact.email, process.env, { submissionId: capture.contact.submissionId });
+  const rate = await assertOwnerLeadMailAllowed(contactStore, capture.contact.email, process.env, {
+    submissionId: capture.contact.submissionId, internalOnly: !ownerRequired
+  });
   if (!rate.allowed) {
     console.error("owner_lead_confirmation_rate_limited", { reason: rate.reason, scope: rate.scope, submissionId: capture.contact.submissionId });
     return {
@@ -593,15 +457,15 @@ async function maybeSendOwnerLeadConfirmation({
 
   const claim = await claimOwnerLeadDelivery(contactStore, capture.contact.submissionId, {
     ownerSent: known.ownerSent,
-    internalSent: known.internalSent
+    internalSent: known.internalSent,
+    ownerRequired
   });
   if (!claim.claimed) {
-    // in_flight after a prior Graph accept: finalize only when both legs are
-    // already proven sent. Partial progress must not clear a live claim.
+    // Partial progress must not clear a live claim.
     if (claim.reason === "in_flight") {
       const progress = await resolveKnownDeliveryProgress(
         contactStore,
-        capture.contact.submissionId,
+        capture.contact,
         claim.state || delivery
       );
       if (progress.stampReadFailed) {
@@ -617,14 +481,14 @@ async function maybeSendOwnerLeadConfirmation({
           delivery: claim.state || delivery
         };
       }
-      if (progress.ownerSent && progress.internalSent) {
+      if (isOwnerLeadDeliveryComplete(progress, ownerRequired)) {
         try {
           await finalizeDeliveryStateFromKnownProgress(contactStore, capture.contact, progress);
           return {
             attempted: true,
             result: {
               sent: true,
-              ownerSent: true,
+              ownerSent: progress.ownerSent,
               internalSent: true,
               reason: "sent"
             },
@@ -641,7 +505,7 @@ async function maybeSendOwnerLeadConfirmation({
             attempted: true,
             result: {
               sent: false,
-              ownerSent: true,
+              ownerSent: progress.ownerSent,
               internalSent: true,
               reason: "delivery_state_write_failed"
             },
@@ -694,10 +558,10 @@ async function maybeSendOwnerLeadConfirmation({
       message: error && error.message ? error.message : String(error)
     });
 
-    // Graph already accepted: release the sending claim into durable leg flags
-    // when possible, then return 503 so Netlify retries without double-sending.
-    // Ambiguous transport must stay at-most-once even if the delivery blob lag
-    // still needs a human/ops follow-up — do not reopen Graph via 503.
+    // Graph already accepted: release the claim into durable sent flags when
+    // possible, then return 503 for state repair without duplicate delivery.
+    // Ambiguous transport must remain at-most-once even if its state write lags;
+    // never reopen an unknown send via a retryable response.
     if (mailAccepted) {
       try {
         await releaseOwnerLeadDeliveryClaimAfterSend(

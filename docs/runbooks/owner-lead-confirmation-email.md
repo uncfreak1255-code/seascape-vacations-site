@@ -2,12 +2,19 @@
 
 ## What this does
 
-When someone completes the public `owner-revenue-teardown` form with a usable
-email, the signed Forms webhook path sends:
+After durable capture of a valid public `owner-revenue-teardown` submission,
+the authenticated delivery path sends:
 
-1. One confirmation ack **from** `info@seascape-vacations.com` **to** the owner
-2. One internal notify **to** `info@seascape-vacations.com` so the lead
-   cannot go silent
+1. One confirmation ack **from** `info@seascape-vacations.com` **to** the owner,
+   when a usable email was supplied.
+2. One internal notify **to** `info@seascape-vacations.com`, including for a
+   phone-only contact. Its text states when no owner email was sent, and its
+   reply-to falls back to `info@` when there is no usable owner email.
+
+The shared `/property-management/revenue-review-requested/` receipt offers
+direct call, text and email links. Replying to a confirmation email is an
+option only if the owner received one. The approved forms and receipt URL
+carry no new contact-dependent query parameters.
 
 This is not a drip, not guest Mailchimp, and not founder-gated sales outreach.
 
@@ -52,11 +59,14 @@ event-named URL rejects external HTTP with 403.
   recipient email and globally per UTC hour (defaults: 3 / 40). Override with
   `OWNER_LEAD_MAIL_RATE_LIMIT_PER_EMAIL_HOUR` and
   `OWNER_LEAD_MAIL_RATE_LIMIT_GLOBAL_HOUR`. Same submission id retries do not
-  re-burn the quota.
+  re-burn the quota. Phone-only internal notifications use the same atomic
+  global/submission reservation without consuming a per-email bucket. No
+  synthetic email or shared blank-email bucket is created.
 
 ## Delivery durability and retries
 
-- Confirmation mail runs only after contact capture succeeds.
+- New mail runs only after contact capture succeeds. A failed duplicate capture
+  can repair already accepted delivery from durable proof, without sending.
 - Delivery flags live in per-submission Blobs keys
   (`owner_lead_confirmation_delivery/<id>.json`), not in the contacts list
   blob, so overlapping submits cannot wipe leads or successful-send state.
@@ -67,6 +77,10 @@ event-named URL rejects external HTTP with 403.
 - Ordering on success: claim `sending` → Graph send → contact stamp → delivery
   blob `sent`. A webhook retry that sees the stamp finalizes the delivery blob
   and **does not** call Graph again.
+- Completion means all eligible legs are sent. Phone-only success records
+  `ownerSent: false`, `ownerStatus: skipped`, `internalSent: true`, and
+  `deliveryStatus: sent`; `confirmationOwnerSent` remains false. A skipped
+  owner leg is never evidence of Graph acceptance.
 - Contact-list writes use etag conditional retry. Delivery-blob writes stay
   conditional (`onlyIfMatch` / `onlyIfNew`) and refuse etag-less updates so a
   concurrent claim cannot be clobbered back to `pending`.
@@ -74,6 +88,10 @@ event-named URL rejects external HTTP with 403.
   delivery-state write failed” return **503** so Netlify redelivers the event.
   Already-sent owner/internal legs (blob or contact stamp) are skipped on retry.
 - Missing Graph env is **not** retryable (logs `missing_env:…`, returns 200).
+- Ambiguous send transport or Graph 5xx remains `unknown` and is not resent.
+  An expired claim with neither actual sent flag set also freezes as unknown,
+  including phone-only claims. This favors avoiding duplicate messages over
+  automatic recovery when Graph acceptance cannot be proved.
 
 ## Delivery blocker (must be green before production send)
 
@@ -115,10 +133,11 @@ invokes fail closed and Graph confirmation will not run.
 
 ## What does not send
 
-- Partial fills with no usable email
+- Partial fills with no usable email or phone contact
+- Owner confirmation emails for phone-only contacts (internal notify still runs)
 - Guest `email_capture` / Mailchimp SAVE50
 - Non-`owner-revenue-teardown` forms
-- Webhook redeliveries after both delivery flags are true
+- Webhook redeliveries after all eligible delivery flags are true
 - Rate-limited abuse attempts (contact still stored for human follow-up)
 - Owner-direct sales packets (still founder-gated / HOLD)
 - Unsigned / forged / secret-missing HTTP hits (`event_only`)
@@ -126,5 +145,11 @@ invokes fail closed and Graph confirmation will not run.
 ## Proof
 
 ```bash
-node --test scripts/enforcement/owner-lead-contacts.test.js scripts/enforcement/owner-lead-confirmation.test.js scripts/enforcement/owner-acquisition.test.js
+node --test scripts/enforcement/owner-lead-contacts.test.js scripts/enforcement/owner-lead-confirmation.test.js scripts/enforcement/owner-lead-delivery-races.test.js scripts/enforcement/owner-phone-lead.test.js scripts/enforcement/owner-phone-lead-recovery.test.js scripts/enforcement/owner-phone-receipt.test.js scripts/enforcement/owner-acquisition.test.js
 ```
+
+The phone-only suites inject stores, notification callbacks and Graph transport;
+they do not submit public forms or send mail. These checks prove source behavior,
+not deployed configuration or inbox delivery. The source repair for Site #1208
+and #1209 changes no environment variables, notification settings or activation
+state. Any later live send requires Sawyer's explicit confirmation.

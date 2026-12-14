@@ -1,6 +1,6 @@
 // One-shot owner-form confirmation + internal notify.
 // Not a drip. Not sales outreach. Not guest Mailchimp.
-// Only fires for owner-revenue-teardown submits that include a usable email.
+// Internal notify accepts phone-only leads; owner ack requires a usable email.
 
 const {
   DEFAULT_FROM,
@@ -9,6 +9,7 @@ const {
   sendMailViaGraph
 } = require("./_owner-lead-mail");
 const { refCode } = require("./_owner-first-touch");
+const { isOwnerLeadDeliveryComplete } = require("./_owner-lead-delivery");
 
 function normalizeText(value) {
   if (typeof value !== "string") return "";
@@ -20,6 +21,12 @@ function isUsableOwnerEmail(email) {
   if (!value || value.length > 254) return false;
   // Practical gate only: require local@domain.tld shape. Do not invent DNS checks.
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+}
+
+function hasUsableOwnerContact(contact) {
+  const phone = normalizeText(contact && contact.phone);
+  return isUsableOwnerEmail(contact && contact.email)
+    || (!phone.includes("@") && phone.replace(/\D/g, "").length >= 7);
 }
 
 function firstNameFromContact(contact) {
@@ -82,14 +89,16 @@ function buildInternalOwnerLeadNotifyEmail(contact, env = process.env) {
     `Market: ${normalizeText(contact && contact.market) || "(none)"}`,
     `Submission ID: ${submissionId}`,
     "",
-    "The owner was sent a confirmation ack only. Sales next steps stay founder-gated."
+    isUsableOwnerEmail(contact && contact.email)
+      ? "The owner was sent a confirmation ack only. Sales next steps stay founder-gated."
+      : "No owner confirmation email was sent because no usable email was provided. Follow up using the phone number above. Sales next steps stay founder-gated."
   ];
 
   return {
     kind: "internal_notify",
     from,
     to: internalTo,
-    replyTo: normalizeText(contact && contact.email) || from,
+    replyTo: isUsableOwnerEmail(contact && contact.email) ? normalizeText(contact.email) : from,
     subject: `New owner lead — revenue review request (${submissionId})`,
     contentType: "Text",
     text: lines.join("\n")
@@ -106,10 +115,11 @@ async function sendOwnerLeadConfirmationEmails(
     return { sent: false, reason: "missing_contact" };
   }
 
-  if (!isUsableOwnerEmail(contact.email)) {
-    return { sent: false, reason: "missing_email" };
+  if (!hasUsableOwnerContact(contact)) {
+    return { sent: false, reason: "missing_contact_handle" };
   }
 
+  const ownerRequired = isUsableOwnerEmail(contact.email);
   const ownerAlreadySent = deliveryState && deliveryState.ownerSent === true;
   const internalAlreadySent = deliveryState && deliveryState.internalSent === true;
   const config = getMsGraphMailConfig(env);
@@ -118,24 +128,26 @@ async function sendOwnerLeadConfirmationEmails(
     console.error("owner_lead_confirmation_not_sent", {
       reason,
       submissionId: normalizeText(contact.submissionId) || undefined,
-      hasEmail: true
+      hasEmail: ownerRequired
     });
     return {
       sent: false,
       ownerSent: ownerAlreadySent,
       internalSent: internalAlreadySent,
+      ownerStatus: ownerRequired ? undefined : "skipped",
       reason
     };
   }
 
-  const ownerMessage = buildOwnerConfirmationEmail(contact, env);
   const internalMessage = buildInternalOwnerLeadNotifyEmail(contact, env);
 
-  const ownerResult = ownerAlreadySent
+  const ownerResult = !ownerRequired
+    ? { sent: false, reason: "missing_email" }
+    : ownerAlreadySent
     ? { sent: true, reason: "already_sent" }
-    : await sendMailViaGraph(ownerMessage, injectedFetch, env);
+    : await sendMailViaGraph(buildOwnerConfirmationEmail(contact, env), injectedFetch, env);
 
-  if (!ownerResult.sent) {
+  if (ownerRequired && !ownerResult.sent) {
     console.error("owner_lead_confirmation_not_sent", {
       reason: ownerResult.reason,
       submissionId: normalizeText(contact.submissionId) || undefined,
@@ -155,9 +167,10 @@ async function sendOwnerLeadConfirmationEmails(
   const internalResult = internalAlreadySent
     ? { sent: true, reason: "already_sent" }
     : await sendMailViaGraph(internalMessage, injectedFetch, env);
-  const ownerSent = true;
+  const ownerSent = ownerAlreadySent || (ownerRequired && ownerResult.sent);
   const internalSent = internalAlreadySent || internalResult.sent;
   const ambiguous = Boolean(ownerResult.ambiguous || internalResult.ambiguous);
+  const sent = isOwnerLeadDeliveryComplete({ ownerSent, internalSent }, ownerRequired);
 
   if (!internalResult.sent && !internalAlreadySent) {
     console.error("owner_lead_internal_notify_not_sent", {
@@ -167,12 +180,13 @@ async function sendOwnerLeadConfirmationEmails(
   }
 
   return {
-    sent: ownerSent && internalSent,
+    sent,
     ownerSent,
     internalSent,
+    ownerStatus: ownerRequired ? undefined : "skipped",
     ambiguous,
-    deliveryStatus: ambiguous ? "unknown" : undefined,
-    reason: internalSent ? "sent" : "owner_sent_internal_failed",
+    deliveryStatus: ambiguous ? "unknown" : (sent ? "sent" : undefined),
+    reason: internalSent ? "sent" : (ownerRequired ? "owner_sent_internal_failed" : internalResult.reason),
     owner: ownerResult,
     internal: internalResult
   };
@@ -180,6 +194,7 @@ async function sendOwnerLeadConfirmationEmails(
 
 module.exports = {
   isUsableOwnerEmail,
+  hasUsableOwnerContact,
   buildOwnerConfirmationEmail,
   buildInternalOwnerLeadNotifyEmail,
   sendOwnerLeadConfirmationEmails
