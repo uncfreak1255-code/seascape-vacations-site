@@ -106,4 +106,4 @@ Changed source: `src/_data/seoPages.json`, `src/property-management/property-man
 
 ## Hub internal link (2026-12-13)
 
-Sawyer approved the first-page push on 2026-12-13. OpenSEO Search Console result `8b1ea0eb` shows the last crawl on 2026-11-21, referrers limited to the sitemap and the Bradenton page, and the lead query at position 6 or 7 with zero clicks. Four built pages link here, and `/property-management/` is not one of them. The fix adds one "Airbnb management in Sarasota" link to the hub's "Specific situations" list. It adds no claim and changes nothing on this page, so the #1121 readback still waits for a crawl.
+Sawyer approved the first-page push on 2026-12-13. OpenSEO Search Console result `8b1ea0eb` shows the last crawl on 2026-11-21, referrers limited to the sitemap and the Bradenton page, and the lead query at position 6 or 7 with zero clicks. Four built pages link here; the hub is not one. The fix adds one "Airbnb management in Sarasota" link to the hub's "Specific situations" list. It adds no claim and changes nothing on this page, so the #1121 readback still waits for a crawl. Baseline run 49183371398 refreshed the hub screenshots.
