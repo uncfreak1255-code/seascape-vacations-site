@@ -29,6 +29,7 @@ function ownerHubBody({
       <h2>Vacation rental management fees in Bradenton and Sarasota</h2>
       <p>${FEE_PASSAGE}</p>
       <a href="#owner-cta">Get my review</a>
+      <a href="/property-management/airbnb-management-services-sarasota/">Airbnb management in Sarasota</a>
       ${form}
       <h2>What we do for your home</h2>
       <h2>${whyTitle}</h2>

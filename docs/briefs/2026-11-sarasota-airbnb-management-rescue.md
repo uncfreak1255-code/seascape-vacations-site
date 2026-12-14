@@ -86,6 +86,8 @@ Evidence receipts (dated; raw JSON not committed): OpenSEO `get_serp_results`, U
 
 ## Required Internal Link Map
 
+- src/property-management/index.njk: /property-management/airbnb-management-services-sarasota/, /property-management/vacation-rental-management-fees-florida/
+
 - src/property-management/property-management.njk: /property-management/, /property-management/vacation-rental-management-fees-florida/, /property-management/switch-vacation-rental-management-company/
 
 - src/property-management/revenue-review-requested.njk: /property-management/, /property-management/vacation-rental-management-fees-florida/
@@ -101,3 +103,7 @@ Voice and specificity pass (2026-11-10): an independent Voice Editor read the en
 Sawyer approved four draft changes after the Waterline comparison. Keep the approved photo hero and the existing titles, descriptions, URLs, schema types and tracking. Shorten the Sarasota hero intro and strengthen the shared lander scrim. Name the actual managed home and city before the island-page headline when the photo shows a nearby market. Use monthly owner statements and the approved one-page review with the usual 48-hour timing. The lander form shows one listing-or-address field, with optional inputs clearly identified. The receipt remains the success state; the form name, field names and attribution stay stable. The historical rescue boundaries above describe the original copy PR.
 
 Changed source: `src/_data/seoPages.json`, `src/property-management/property-management.njk`, `src/property-management/revenue-review-requested.njk`, `src/_includes/partials/owner-evaluation-form.njk`, and `src/css/owner-lander.css`. The recorded Sarasota search baseline still governs readback. This follow-up uses the shared template to correct inquiry clarity and verified claims, without a new ranking experiment or a second search brief.
+
+## Hub internal link (2026-12-13)
+
+Sawyer approved the first-page push on 2026-12-13. OpenSEO Search Console result `8b1ea0eb` shows the last crawl on 2026-11-21, referrers limited to the sitemap and the Bradenton page, and the lead query at position 6 or 7 with zero clicks. Four built pages link here; the hub is not one. The fix adds one "Airbnb management in Sarasota" link to the hub's "Specific situations" list. It adds no claim and changes nothing on this page, so the #1121 readback still waits for a crawl. Baseline run 49183371398 refreshed the hub screenshots.

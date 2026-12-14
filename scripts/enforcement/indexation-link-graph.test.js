@@ -46,7 +46,9 @@ test("guides hub surfaces the stranded guide and stay clusters instead of cappin
 });
 
 test("owner hub links to the long-tail owner pages that were previously orphaned", () => {
-  const ownerHub = fs.readFileSync(path.join(projectRoot, "src", "property-management", "index.njk"), "utf8");
+  const ownerHub = ["src/property-management/index.njk", "src/_includes/partials/owner-hub-operations-links.njk"]
+    .map((file) => fs.readFileSync(path.join(projectRoot, file), "utf8"))
+    .join("\n");
 
   for (const marker of [
     "/property-management/new-vacation-rental-owner-guide-florida/",
