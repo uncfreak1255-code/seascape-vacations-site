@@ -5,7 +5,7 @@ pageTitle: "Vacation Rental Property Management | Seascape Vacations"
 pageDescription: "Seascape manages pool homes in Bradenton and Sarasota. One local team lists, prices, hosts and cleans each home, pays you monthly, and answers the phone."
 pageAuthor: "Seascape Vacations Team"
 pageImage: "https://seascape-vacations.com/images/seascape-og-default.jpg"
-pageUpdated: "2026-12-11"
+pageUpdated: "2026-12-14"
 navActive: "owners"
 navButtonHref: "#owner-cta"
 navButtonLabel: "Revenue Review"
@@ -36,7 +36,7 @@ headExtra: |
     "name": "Vacation Rental Property Management | Seascape Vacations",
     "url": "https://seascape-vacations.com/property-management/",
     "description": "Owner-facing page: what Seascape does for a managed home, who answers the phone, the homes it manages, and how to request a 48-hour revenue review.",
-    "dateModified": "2026-12-11",
+    "dateModified": "2026-12-14",
     "author": { "@id": "https://seascape-vacations.com/#organization" },
     "about": [
       { "@type": "Thing", "name": "Vacation rental management" },
@@ -65,6 +65,8 @@ headExtra: |
       <div class="g-owner-hero-copy">
         <p class="g-label">Property management &middot; Bradenton &amp; Sarasota</p>
         <h1 id="owner-title">Know what your home earned <em>and what needs attention.</em></h1>
+        <p>Seascape Vacations is run by Sawyer and Patrick, the two local owners.</p>
+        <p>Updated December 14, 2026</p>
         <p class="g-owner-lede">{{ homeCountWord | capitalize }} homes. One local team. We handle listings, pricing, guest care and cleaning for your pool home.</p>
       </div>
 
@@ -105,13 +107,7 @@ headExtra: |
         <h2 id="what-we-do-title">What we do for your home</h2>
         <p>The same five jobs, every week, for every home we manage.</p>
       </div>
-      <ol class="g-owner-rows">
-        <li><span aria-hidden="true">01</span><div><h3>List it on Airbnb, Vrbo and our own booking site</h3><p>Photos, description, house rules and calendar are kept current on every channel, and your home gets its own page on this site where guests book direct.</p></div></li>
-        <li><span aria-hidden="true">02</span><div><h3>Reprice your calendar as demand moves</h3><p>Your rates are not set once in the spring and left alone. Every home runs on a demand model: nightly rates and minimum stays move with how the season is actually filling, what comparable Gulf Coast homes are holding for the same week, and what we watch booking across our own {{ homeCountWord }} homes and our direct site. A single night stranded between two reservations gets priced to sell instead of sitting empty, and a holiday week never goes out at a Tuesday rate. Sawyer and Patrick set the pricing and walk you through the reasoning whenever you want it.</p></div></li>
-        <li><span aria-hidden="true">03</span><div><h3>Screen and message every guest, locally</h3><p>A person in Bradenton reads the inquiries, screens the bookings and answers the guests. There is no call center.</p></div></li>
-        <li><span aria-hidden="true">04</span><div><h3>Coordinate cleaning and maintenance, with photos</h3><p>Turnovers are scheduled and checked. When a deep clean or a repair is needed you get a note and a photo before you have to ask.</p></div></li>
-        <li><span aria-hidden="true">05</span><div><h3>Pay you monthly, with a statement</h3><p>Each month you receive a statement of what the home earned and what was spent, along with your payout. County taxes are remitted for you.</p></div></li>
-      </ol>
+      {% include "partials/owner-hub-service-rows.njk" %}
     </div>
   </section>
 
@@ -200,7 +196,7 @@ headExtra: |
         <p>Read these in order before you decide: the <a href="/research/owner-fee-revenue-leak-benchmark-2026/">owner fee guide</a>, <a href="/property-management/vacation-rental-management-fees-florida/">how management fees actually work</a>, <a href="/property-management/vacation-rental-licensing-florida/">Florida licensing risk</a>, <a href="/property-management/vrbo-management-services-florida/">Vrbo handling</a>, then <a href="#owner-cta">request your 48-hour revenue review</a>.</p>
       </div>
       <div class="g-owner-guides">
-        <a class="g-owner-guide" href="/property-management/maximize-vacation-rental-income-florida/">
+        <a class="g-owner-guide" href="/property-management/#pricing">
           <img src="/images/owner-field-bradenton.jpg" alt="Sailboat near a Gulf Coast shoreline at sunset" loading="lazy" decoding="async" width="1200" height="800">
           <span class="g-label">Revenue</span>
           <h3>What cuts into owner income</h3>
@@ -228,14 +224,14 @@ headExtra: |
           <p>For owners weighing a fixable setup against a clean manager switch.</p>
           <b>Read the switch guide</b>
         </a>
-        <a class="g-owner-guide" href="/property-management/vacation-rental-cleaning-services-florida/">
+        <a class="g-owner-guide" href="/property-management/#cleaning-maintenance">
           <img src="/images/owner-field-anna-maria.jpg" alt="Anna Maria Island beach and Gulf water" loading="lazy" decoding="async" width="1200" height="800">
           <span class="g-label">Turnover</span>
           <h3>Cleaning services that protect reviews</h3>
           <p>For bad turns, inspection misses and housekeeping control issues that cost repeat bookings.</p>
           <b>Read the cleaning guide</b>
         </a>
-        <a class="g-owner-guide" href="/property-management/vacation-rental-guest-screening/">
+        <a class="g-owner-guide" href="/property-management/#guest-screening">
           <img src="/images/owner-field-siesta-key.jpg" alt="Aerial view of a white sand Gulf Coast beach and turquoise water" loading="lazy" decoding="async" width="1200" height="800">
           <span class="g-label">Risk</span>
           <h3>Guest screening standards</h3>
@@ -261,7 +257,7 @@ headExtra: |
             <li><a href="/property-management/airbnb-management-services-sarasota/"><span class="n" aria-hidden="true">10</span>Airbnb management in Sarasota</a></li>
             <li><a href="/property-management/vacation-rental-interior-design-florida/"><span class="n" aria-hidden="true">11</span>Interior design for vacation rentals</a></li>
             <li><a href="/property-management/vacation-rental-licensing-florida/"><span class="n" aria-hidden="true">12</span>Florida licensing requirements</a></li>
-            <li><a href="/property-management/vacation-rental-maintenance-florida/"><span class="n" aria-hidden="true">13</span>Maintenance that preserves revenue</a></li>
+            <li><a href="/property-management/#cleaning-maintenance"><span class="n" aria-hidden="true">13</span>Maintenance that preserves revenue</a></li>
             <li><a href="/property-management/vacation-rental-management-siesta-key/"><span class="n" aria-hidden="true">14</span>Siesta Key management</a></li>
             <li><a href="/property-management/vacation-rental-photography-florida/"><span class="n" aria-hidden="true">15</span>Vacation rental photography</a></li>
             <li><a href="/property-management/vrbo-management-services-florida/"><span class="n" aria-hidden="true">16</span>Vrbo management services</a></li>
@@ -279,6 +275,7 @@ headExtra: |
         <p>What Gulf Coast owners usually ask first.</p>
       </div>
       {% include "partials/owner-management-faq.njk" %}
+      {% include "partials/owner-hub-wave1-faq.njk" %}
     </div>
   </section>
 

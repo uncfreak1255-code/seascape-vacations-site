@@ -89,6 +89,14 @@ test("portfolio winner URLs resolve through the current sitemap inputs", () => {
     }
 
     if (entry.kind === "owner") {
+      if (entry.winnerUrl === "/property-management/") {
+        assert.equal(
+          fs.existsSync(path.join(projectRoot, "src", "property-management", "index.njk")),
+          true,
+          `${entry.winnerUrl} needs its static owner hub source`
+        );
+        continue;
+      }
       const ownerPage = seoPages.owner.find((page) => page.slug === entry.slug);
       assert.ok(ownerPage, `${entry.winnerUrl} needs an owner seoPages entry`);
       assert.notEqual(ownerPage.seoIndexable, false, `${entry.winnerUrl} is documented as sitemap-visible but is noindexed`);

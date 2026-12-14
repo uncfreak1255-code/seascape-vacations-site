@@ -17,7 +17,7 @@ at the bottom. `seascape-hub/context/owner-offer.md` is the offer source.
 - audience pattern: the reader wants to see a real operator and real homes, understand the service and the fee basis, and get one clear next step; they do not want fee vocabulary.
 - proof source: `seascape-hub/context/owner-offer.md` (sections 2, 3, 4, 7); `src/_data/properties-fallback.json` for the homes and photographs; `src/about-us/index.njk` for the team; `docs/runbooks/owner-lead-confirmation-email.md` for what happens after the form.
 - offer claim: `seascape-hub/context/owner-offer.md` section 6 (the one sentence), landed through section 4 rows 1 to 4, plus section 2 ("Sets and adjusts the nightly rate per home") for the demand-pricing row and section 5 (what Seascape refuses) for the line that says we turn homes down.
-- required internal links: /properties/, /about-us/, /research/owner-fee-revenue-leak-benchmark-2026/, /property-management/vacation-rental-management-fees-florida/, /property-management/switch-vacation-rental-management-company/, /property-management/maximize-vacation-rental-income-florida/
+- required internal links: /properties/, /about-us/, /research/owner-fee-revenue-leak-benchmark-2026/, /property-management/vacation-rental-management-fees-florida/, /property-management/switch-vacation-rental-management-company/, /property-management/#pricing
 - CTA target: #owner-cta
 - anti-claims: no revenue or occupancy figure, no direct-booking savings, no response-time or review-count number, no universal fee or minimum, no guarantee, no passive income, no hands-off management, no "Reply guaranteed", no AI as a lead claim, no comparison of platform commission and card processing as all-in equivalents, and no naming of the operating stack (PMS or pricing vendor) anywhere in owner-facing copy.
 
@@ -117,6 +117,22 @@ canonical, title and JSON-LD types are unchanged, and no ranking claim is made.
 | Decision and reason | Rebuild the page around the offer because the fee-vocabulary page produced zero owner submits and the positioning in the hub was never used; no competitor angle is copied. |
 
 ## Decisions recorded 2026-09-17
+
+## Wave 1 consolidation follow-up, approved 2026-12-14
+
+- persona: Bradenton or Sarasota pool-home owner comparing how a local manager handles listing, pricing, guests, cleaning, maintenance and payouts.
+- primary keyword: vacation rental property management
+- secondary keywords: vacation rental maintenance, vacation rental cleaning, guest screening, vacation rental pricing, vacation rental marketing
+- audience pattern: the reader wants one complete owner answer instead of six thin service pages.
+- proof source: Sawyer's 2026-12-14 approval and the fact-checked Wave 1 copy in the task, plus the existing owner offer used by this brief.
+- offer claim: `seascape-hub/context/owner-offer.md` section 2, listing and nightly-rate decisions.
+- offer claim: `seascape-hub/context/owner-offer.md` section 4, local guest handling and proactive cleaning and maintenance updates.
+- offer claim: `seascape-hub/context/owner-offer.md` section 6, monthly statements, payouts and written agreement terms.
+- required internal links: /property-management/, /property-management/#listing, /property-management/#pricing, /property-management/#guest-screening, /property-management/#cleaning-maintenance, /property-management/#payouts, /property-management/switch-vacation-rental-management-company/
+- CTA target: #owner-cta
+- anti-claims: no income guarantee, no numeric home count, no vendor names, no ID-verification claim, no 24/7 promise and no fee wording changes.
+
+Wave 1 folds six thin owner routes into the existing hub with one-hop 301s. It adds the approved answers to the hub FAQ and keeps the #1242 hub measurement entry and its 2027-01-11 verdict date intact.
 
 **Vendor names are not owner-facing copy (Sawyer, 2026-09-17).** Owner copy
 describes the capability and never names the software. Sawyer's reason: owners
