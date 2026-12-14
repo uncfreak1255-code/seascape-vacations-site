@@ -76,8 +76,7 @@ test("remaining orphan guides, stays, and owner scenarios are routed into the hu
     "/guides/bradenton-insider-guide/",
     "/guides/snowbirds-guide-extended-stays-florida/",
     "5-bedroom-vacation-rentals-florida",
-    "vacation-rentals-sleeps-16-florida",
-    "vacation-rentals-with-outdoor-grill"
+    "vacation-rentals-sleeps-16-florida"
   ]) {
     assert.equal(guidesHub.includes(marker), true, `guides hub still missing ${marker}`);
   }

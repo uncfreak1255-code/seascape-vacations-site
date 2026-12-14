@@ -26,8 +26,8 @@
 /stays/book-direct-vs-airbnb-vrbo/   /guides/booking-direct-vacation-rentals/   301
 /stays/cortez-village-vacation-rentals   /stays/bradenton-vacation-rentals-near-beaches/   301
 /stays/cortez-village-vacation-rentals/   /stays/bradenton-vacation-rentals-near-beaches/   301
-/stays/memorial-day-weekend-rentals-florida   /stays/long-weekend-getaway-florida/   301
-/stays/memorial-day-weekend-rentals-florida/   /stays/long-weekend-getaway-florida/   301
+/stays/memorial-day-weekend-rentals-florida   /properties/   301
+/stays/memorial-day-weekend-rentals-florida/   /properties/   301
 /stays/palmetto-vacation-rentals-florida   /guides/bradenton-area-guide/   301
 /stays/palmetto-vacation-rentals-florida/   /guides/bradenton-area-guide/   301
 # 2026-07-24: repointed from noindexed stay pages (equity was being dropped) to indexable equivalents
@@ -173,8 +173,8 @@
 /travel-spot-guide/cortez-village/   /stays/bradenton-vacation-rentals-near-beaches/   301
 
 # Golf
-/travel-spot-guide/golf   /stays/golf-vacation-rentals-bradenton/   301
-/travel-spot-guide/golf/   /stays/golf-vacation-rentals-bradenton/   301
+/travel-spot-guide/golf   /stays/bradenton-vacation-rentals/   301
+/travel-spot-guide/golf/   /stays/bradenton-vacation-rentals/   301
 
 # Sunset Cruises
 /travel-spot-guide/sunset-cruise   /guides/things-to-do-bradenton-fl/   301
@@ -494,8 +494,8 @@
 /guidebook   /guides/   301
 /stays/vacation-rentals-with-elevator  /stays/accessible-vacation-rentals-florida/  301
 /stays/vacation-rentals-with-elevator/  /stays/accessible-vacation-rentals-florida/  301
-/stays/vacation-rentals-with-fire-pit  /stays/vacation-rentals-with-outdoor-grill/  301
-/stays/vacation-rentals-with-fire-pit/  /stays/vacation-rentals-with-outdoor-grill/  301
+/stays/vacation-rentals-with-fire-pit  /properties/  301
+/stays/vacation-rentals-with-fire-pit/  /properties/  301
 
 # --- August 2026 monthly audit dead-slug cleanup (2026-08-10) ---
 # Ten /stays/ URLs from the deleted "DEPLOY THIS FOLDER TO NETLIFY" tree still
@@ -518,7 +518,7 @@
 /stays/birdwatching-vacation-rentals-florida/  /stays/dolphin-watching-vacation-rentals-florida/  301
 /stays/de-soto-national-memorial-vacation-rentals  /stays/bradenton-vacation-rentals-near-beaches/  301
 /stays/de-soto-national-memorial-vacation-rentals/  /stays/bradenton-vacation-rentals-near-beaches/  301
-/stays/fourth-of-july-vacation-rentals-florida  /stays/long-weekend-getaway-florida/  301
-/stays/fourth-of-july-vacation-rentals-florida/  /stays/long-weekend-getaway-florida/  301
+/stays/fourth-of-july-vacation-rentals-florida  /properties/  301
+/stays/fourth-of-july-vacation-rentals-florida/  /properties/  301
 /stays/vacation-rentals-with-screened-lanai-florida  /properties/  301
 /stays/vacation-rentals-with-screened-lanai-florida/  /properties/  301
