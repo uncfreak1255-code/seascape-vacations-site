@@ -15,7 +15,7 @@ const guide = require(path.join(root, "src", "_data", "ownerFeeGuide.json"));
 const OPENER =
   "Seascape Vacations charges most homes a 20% management fee on net rent, not gross. A separate admin fee of $85 a month pays for booking and accounting software.";
 const ADMIN_ANSWER =
-  "The $85 a month admin fee pays for booking and accounting software. It is billed every month, including months with no bookings.";
+  "The $85 a month admin fee pays for booking and accounting software. It is flat in busy and slow months and does not grow when your home earns more.";
 const MAINTENANCE_ANSWER =
   "You pay maintenance, repairs, and deep cleans at actual cost, with no markup. You can pay them from your card, or Seascape can pay them and the cost is reimbursed on your monthly owner statement.";
 const NOTICE_ANSWER =
