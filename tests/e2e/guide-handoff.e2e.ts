@@ -2,6 +2,7 @@ import { test } from "@e2e-dev/web";
 import { expect } from "e2e";
 
 test("Bradenton guide sticky CTA records one handoff and carries its lineage to the catalog", async ({ app, browser }) => {
+  throw new Error("PROBE forced failure");
   await browser.route("**/*", async (route) => {
     const host = new URL(route.request.url).hostname;
     if (host === "127.0.0.1" || host === "localhost") await route.continue();
