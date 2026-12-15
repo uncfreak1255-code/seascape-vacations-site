@@ -73,7 +73,12 @@ event-named URL rejects external HTTP with 403.
 - After Graph accepts a send, the handler also stamps
   `confirmationOwnerSent` / `confirmationInternalSent` on the captured contact
   record before (and independently of) the delivery-blob write. That stamp is
-  the durable “already sent” proof if the delivery blob write fails.
+  the durable “already sent” proof if the delivery blob write fails. When the
+  other message ended unclear, it also sets `confirmationAmbiguous`, so an
+  expired claim freezes as `unknown` instead of sending that message again.
+- Each claim stores a `claimId`. A result write from a worker whose claim was
+  released or replaced can add accepted sends (closing the record as `sent` once
+  all are accepted) or freeze an unclear one, but cannot reopen the record.
 - Ordering on success: claim `sending` → Graph send → contact stamp → delivery
   blob `sent`. A webhook retry that sees the stamp finalizes the delivery blob
   and **does not** call Graph again.
@@ -145,7 +150,7 @@ invokes fail closed and Graph confirmation will not run.
 ## Proof
 
 ```bash
-node --test scripts/enforcement/owner-lead-contacts.test.js scripts/enforcement/owner-lead-confirmation.test.js scripts/enforcement/owner-lead-delivery-races.test.js scripts/enforcement/owner-phone-lead.test.js scripts/enforcement/owner-phone-lead-recovery.test.js scripts/enforcement/owner-phone-receipt.test.js scripts/enforcement/owner-acquisition.test.js
+node --test scripts/enforcement/owner-lead-contacts.test.js scripts/enforcement/owner-lead-confirmation.test.js scripts/enforcement/owner-lead-delivery-races.test.js scripts/enforcement/owner-lead-delivery-replays.test.js scripts/enforcement/owner-phone-lead.test.js scripts/enforcement/owner-phone-lead-recovery.test.js scripts/enforcement/owner-phone-receipt.test.js scripts/enforcement/owner-acquisition.test.js
 ```
 
 The phone-only suites inject stores, notification callbacks and Graph transport;

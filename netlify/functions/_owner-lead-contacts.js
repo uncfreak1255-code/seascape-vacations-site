@@ -345,17 +345,18 @@ function resolveContactStore(event, injectedStore) {
 
 function readConfirmationStampFromContact(contact) {
   if (!contact || typeof contact !== "object") {
-    return { ownerSent: false, internalSent: false };
+    return { ownerSent: false, internalSent: false, ambiguous: false };
   }
   return {
     ownerSent: contact.confirmationOwnerSent === true,
-    internalSent: contact.confirmationInternalSent === true
+    internalSent: contact.confirmationInternalSent === true,
+    ambiguous: contact.confirmationAmbiguous === true
   };
 }
 
 async function readOwnerLeadConfirmationStamp(store, submissionId) {
   const id = normalizeText(submissionId);
-  if (!id) return { ownerSent: false, internalSent: false };
+  if (!id) return { ownerSent: false, internalSent: false, ambiguous: false };
   const contacts = await readOwnerLeadContactsOrThrow(store);
   const match = contacts && Array.isArray(contacts.contacts)
     ? contacts.contacts.find((entry) => entry && entry.submissionId === id)
@@ -399,6 +400,8 @@ async function stampOwnerLeadConfirmationOnContact(store, submissionId, result) 
       ...current,
       confirmationOwnerSent: nextOwnerSent,
       confirmationInternalSent: nextInternalSent,
+      // The other leg may have been accepted too, so it must not be sent again.
+      ...(result.ambiguous === true ? { confirmationAmbiguous: true } : {}),
       confirmationUpdatedAt: new Date().toISOString()
     };
     base.totalContacts = base.contacts.length;

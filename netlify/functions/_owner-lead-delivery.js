@@ -2,6 +2,8 @@
 // A conditional pre-send claim prevents concurrent redeliveries from sending
 // the same owner or internal message twice.
 
+const crypto = require("node:crypto");
+
 const OWNER_LEAD_DELIVERY_KEY_PREFIX = "owner_lead_confirmation_delivery/";
 const MAX_DELIVERY_WRITE_ATTEMPTS = 5;
 // Netlify function runtime is short; keep the lease above worst-case Graph+Blobs
@@ -31,6 +33,8 @@ function emptyDeliveryState() {
     // durable). Used so a stale lease cannot reclaim that same remaining leg
     // after Graph may have accepted it without a durable record.
     remainingAttempt: false,
+    // Names the claim that is sending. Only that claim's worker may release it.
+    claimId: null,
     updatedAt: null
   };
 }
@@ -55,6 +59,7 @@ function normalizeDeliveryState(value) {
     internalStatus: normalizeLegStatus(value.internalStatus, internalSent),
     deliveryStatus: normalizeLegStatus(value.deliveryStatus, isOwnerLeadDeliveryComplete(value, value.ownerStatus !== "skipped")),
     remainingAttempt: value.remainingAttempt === true,
+    claimId: normalizeText(value.claimId) || null,
     updatedAt: normalizeText(value.updatedAt) || null
   };
 }
@@ -146,6 +151,23 @@ function mergeDeliveryState(existing, result) {
   const current = normalizeDeliveryState(existing);
   const ownerSent = current.ownerSent || result?.ownerSent === true;
   const internalSent = current.internalSent || result?.internalSent === true;
+  // A retried result write can find that its claim was already released and
+  // another worker holds a new one. It may still add accepted legs or freeze an
+  // unclear send, but must not reopen the record.
+  const claimLost = Boolean(result?.claimId)
+    && !(current.deliveryStatus === "sending" && current.claimId === result.claimId);
+  if (claimLost) {
+    const complete = isOwnerLeadDeliveryComplete({ ownerSent, internalSent }, current.ownerStatus !== "skipped");
+    return {
+      ...current,
+      ownerSent,
+      internalSent,
+      ownerStatus: ownerSent ? "sent" : current.ownerStatus,
+      internalStatus: internalSent ? "sent" : current.internalStatus,
+      deliveryStatus: complete ? "sent" : (result.ambiguous === true ? "unknown" : current.deliveryStatus),
+      updatedAt: current.updatedAt
+    };
+  }
   const ownerStatus = ownerSent ? "sent" : (result?.ownerStatus || current.ownerStatus);
   const internalStatus = internalSent ? "sent" : (result?.internalStatus || current.internalStatus);
   const deliveryStatus = result?.ambiguous === true
@@ -161,6 +183,7 @@ function mergeDeliveryState(existing, result) {
     internalStatus,
     deliveryStatus,
     remainingAttempt,
+    claimId: current.claimId,
     updatedAt: new Date().toISOString()
   };
 }
@@ -217,6 +240,8 @@ async function claimOwnerLeadDelivery(store, submissionId, durableProgress = {})
   const progressOwnerSent = durableProgress && durableProgress.ownerSent === true;
   const progressInternalSent = durableProgress && durableProgress.internalSent === true;
   const ownerRequired = durableProgress.ownerRequired !== false;
+  const progressAmbiguous = durableProgress.ambiguous === true;
+  const claimId = crypto.randomUUID();
 
   for (let attempt = 0; attempt < MAX_DELIVERY_WRITE_ATTEMPTS; attempt += 1) {
     let current;
@@ -269,8 +294,9 @@ async function claimOwnerLeadDelivery(store, submissionId, durableProgress = {})
 
       // Prior claim was already finishing a known-partial remaining leg and the
       // lease expired without a durable record for that leg. Graph may have
-      // accepted — freeze unknown instead of reclaiming a resend.
-      if (state.remainingAttempt === true && startingPartial && !bothSent) {
+      // accepted — freeze unknown instead of reclaiming a resend. The same holds
+      // when the contact stamp says the missing leg ended unclear.
+      if ((state.remainingAttempt === true || progressAmbiguous) && startingPartial && !bothSent) {
         const frozen = {
           ...state,
           ownerSent,
@@ -310,6 +336,7 @@ async function claimOwnerLeadDelivery(store, submissionId, durableProgress = {})
         internalStatus: internalSent ? "sent" : "sending",
         remainingAttempt: startingPartial && !bothSent,
         deliveryStatus: "sending",
+        claimId,
         updatedAt: new Date().toISOString()
       };
       const prepared = buildWriteOptions(store, current);
@@ -337,6 +364,7 @@ async function claimOwnerLeadDelivery(store, submissionId, durableProgress = {})
       internalStatus: internalSent ? "sent" : "sending",
       remainingAttempt: startingPartial && !bothSent,
       deliveryStatus: "sending",
+      claimId,
       updatedAt: new Date().toISOString()
     };
     const prepared = buildWriteOptions(store, current);
