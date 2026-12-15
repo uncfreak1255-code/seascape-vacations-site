@@ -47,4 +47,6 @@ jobs:
         with:
           name: e2e-logs
           path: .e2e/
+          # A dot-folder: without this the action uploads nothing and only warns.
+          include-hidden-files: true
           retention-days: 7

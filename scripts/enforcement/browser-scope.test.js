@@ -99,6 +99,12 @@ test("the three browser checks report on every PR and skip only what the scope s
       assert.match(suite[2], /run-visual-tests\.js|npm run test:e2e/);
       const uploads = rest.filter((step) => /upload-artifact/.test(step.uses || ""));
       assert.ok(uploads.every((step) => ran({ run_browser: "true" }, true).includes(step)), `${name}: failures keep their evidence`);
+      // upload-artifact leaves out dot-folders by default and only warns.
+      for (const { with: upload } of uploads) {
+        if (/(^|[\n/])\.[^./]/.test(upload.path)) {
+          assert.equal(upload["include-hidden-files"], true, `${name}: ${upload.name} would upload nothing`);
+        }
+      }
     }
   }
 });
