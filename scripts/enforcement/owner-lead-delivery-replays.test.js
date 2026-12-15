@@ -93,6 +93,16 @@ test("a last claim write stored despite an error still sends each message once (
   assert.equal(model.storedDelivery().deliveryStatus, "sent");
 });
 
+test("a claim stored despite an error is still found when the last reread fails (#1259)", async () => {
+  const model = await runSchedule({
+    emailLead: true,
+    events: [...Array(3).fill(step(0, "claim.write", "fail")), step(0, "claim.write", "lost"), step(0, "delivery.read", "fail")]
+  });
+  assert.deepEqual([model.legs.owner.accepted, model.legs.internal.accepted], [1, 1]);
+  assert.deepEqual([model.legs.owner.calls, model.legs.internal.calls], [1, 1]);
+  assert.equal(model.storedDelivery().deliveryStatus, "sent");
+});
+
 test("a live claim held by another worker is still refused", async () => {
   const store = memoryStore();
   const first = await claimOwnerLeadDelivery(store, "held");

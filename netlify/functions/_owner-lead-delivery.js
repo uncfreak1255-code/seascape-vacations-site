@@ -248,7 +248,9 @@ async function claimOwnerLeadDelivery(store, submissionId, durableProgress = {})
     try {
       current = await readOwnerLeadDeliveryRecord(store, submissionId, { forWrite: true });
     } catch (_error) {
-      if (attempt + 1 >= MAX_DELIVERY_WRITE_ATTEMPTS) return { claimed: false, reason: "delivery_claim_failed" };
+      // An earlier write in this call may have stored the claim before reporting
+      // an error, so the last failed read still gets one ownership check.
+      if (attempt + 1 >= MAX_DELIVERY_WRITE_ATTEMPTS) return confirmOwnClaim(store, submissionId, claimId);
       continue;
     }
 
@@ -263,7 +265,7 @@ async function claimOwnerLeadDelivery(store, submissionId, durableProgress = {})
       // An earlier attempt in this call stored the claim, but its write reported
       // an error. The claim is ours: treating it as another worker's would leave
       // both emails unsent (#1259).
-      if (state.claimId === claimId) return { claimed: true, state };
+      if (state.claimId === claimId && !isOwnerLeadClaimLeaseExpired(state)) return { claimed: true, state };
 
       if (!isOwnerLeadClaimLeaseExpired(state)) {
         return { claimed: false, reason: "in_flight", state };
@@ -394,8 +396,9 @@ async function claimOwnerLeadDelivery(store, submissionId, durableProgress = {})
 async function confirmOwnClaim(store, submissionId, claimId) {
   try {
     const current = await readOwnerLeadDeliveryRecord(store, submissionId, { forWrite: true });
-    if (current.state.deliveryStatus === "sending" && current.state.claimId === claimId) {
-      return { claimed: true, state: current.state };
+    const state = current.state;
+    if (state.deliveryStatus === "sending" && state.claimId === claimId && !isOwnerLeadClaimLeaseExpired(state)) {
+      return { claimed: true, state };
     }
   } catch (_error) {
     // Fall through: an unreadable record is not proof of ownership.
