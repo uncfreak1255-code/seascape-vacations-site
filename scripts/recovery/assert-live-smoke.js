@@ -11,6 +11,7 @@ const {
   classifyCheckoutText,
   validateRenderedCheckout
 } = require("./live-smoke-rendered-checks");
+const { checkLiveSite } = require("../live/check-live-site");
 const validateOwnerLiveSurface = require("./validate-owner-live-surface");
 const validateCardAirbnbRatings = require("./validate-card-airbnb-ratings");
 const {
@@ -20,6 +21,10 @@ const {
   assertNoPublishedOwnerAdminFee
 } = validateOwnerLiveSurface;
 
+// `npm test` runs the page rules below against every built page listed here.
+// The live run checks status and redirects, then compares every page with its
+// own build, so a copy edit needs no change in this file. Keep rules to approved
+// facts, retired claims and required controls; never pin ordinary wording.
 const targets = [
   { path: "/", status: 200 },
   { path: "/properties/", status: 200 },
@@ -90,7 +95,6 @@ function validateTargetResponse(target, response) {
   validateAmiAreaGuideSmoke(target.path, response.body, requireIncludes, requireExcludes);
 
   if (target.path === "/") {
-    requireIncludes(target.path, response.body, ['Private-Pool Vacation Homes in Bradenton &amp; Sarasota | Seascape Vacations', 'Private-pool vacation homes in Bradenton and Sarasota.', 'Private-pool vacation homes in Bradenton &amp; Sarasota.']);
     if (!response.body.includes("Dockside Dreams") || !response.body.includes("/properties/dockside-dreams/")) {
       throw new Error("homepage is missing stable featured property markup");
     }
@@ -108,15 +112,13 @@ function validateTargetResponse(target, response) {
     }
 
     // Manual hero controls keep their scene-list-derived counter and real home imagery.
-    requireIncludes(target.path, response.body, ['data-guest-version="waterline-v3"', 'id="home-heading"', 'href="/properties/" data-trip-link>Find your home</a>', "Your people.", "Your place.", "Our homes", 'data-guest-trip-form', '/images/homes/the-oasis/01.webp', 'href="/guest-support/"', 'href="/terms/#booking-and-confirmation"', 'Explore', 'Where we are', 'href="/guides/anna-maria-island-area-guide/"', 'id="email-signup"', 'data-inline-email-capture="true"', 'data-placement="home_owner_section"', 'Home 1 of ', 'data-scene-step="-1"', 'data-scene-step="1"', '/images/homes/the-oasis/hero-clarity.webp', 'data-home-deck', 'data-deck-step="-1"', 'data-deck-step="1"', 'See all homes', 'Back to focused deck', 'data-trip-sheet-open', 'Dates and guests', '<p class="g-card-source">Ratings from Airbnb</p>', '<span class="g-card-rating" aria-hidden="true">★ ', 'class="g-header-owners"', 'href="/reviews/" data-trip-link>See all reviews</a>']);
+    requireIncludes(target.path, response.body, ['data-guest-version="waterline-v3"', 'id="home-heading"', 'href="/properties/" data-trip-link', 'data-guest-trip-form', '/images/homes/the-oasis/01.webp', 'href="/guest-support/"', 'href="/terms/#booking-and-confirmation"', 'href="/guides/anna-maria-island-area-guide/"', 'id="email-signup"', 'data-inline-email-capture="true"', 'data-placement="home_owner_section"', 'data-scene-step="-1"', 'data-scene-step="1"', '/images/homes/the-oasis/hero-clarity.webp', 'data-home-deck', 'data-deck-step="-1"', 'data-deck-step="1"', 'data-trip-sheet-open', '<p class="g-card-source">Ratings from Airbnb</p>', '<span class="g-card-rating" aria-hidden="true">★ ', 'class="g-header-owners"', 'href="/reviews/" data-trip-link']);
     requireExcludes(target.path, response.body, ["Best rates guaranteed", "Best Price Guaranteed", "save up to 20%", "Swipe to explore the collection."]);
     validateCardAirbnbRatings(target.path, response.body);
   }
 
   if (target.path === "/properties/") {
-    requireIncludes(target.path, response.body, ['data-trip-sheet-open', 'Dates and guests', '<p class="g-card-source">Ratings from Airbnb</p>', '<span class="g-card-rating" aria-hidden="true">★ ', 'class="g-header-owners"']);
-    requireIncludes(target.path, response.body, ['id="reset-filter" type="button">Show all stays</button>']);
-    requireIncludes(target.path, response.body, ["Boat size, trailer parking, or who sleeps where."]);
+    requireIncludes(target.path, response.body, ['data-trip-sheet-open', '<p class="g-card-source">Ratings from Airbnb</p>', '<span class="g-card-rating" aria-hidden="true">★ ', 'class="g-header-owners"']);
     requireExcludes(target.path, response.body, ["a dog coming along", "Ask about pets", 'data-filter="pet-friendly"']);
     if (!response.body.includes("Dockside Dreams") || !response.body.includes("The Oasis")) {
       throw new Error("properties page is missing premium catalog property cards");
@@ -129,8 +131,7 @@ function validateTargetResponse(target, response) {
 
     requireIncludes(target.path, response.body, [
       'data-catalog-version="waterline-v3"', 'id="catalog-trip-form"',
-      'id="catalog-comparison"', "Find the house.", "Bring your people.",
-      "Full price, fees and cancellation terms on the booking page."
+      'id="catalog-comparison"', 'id="reset-filter"'
     ]);
     requireExcludes(target.path, response.body, ["Availability · live", "catalog-card-price"]);
     const blueHouseCard = response.body.match(/<article\b[^>]*\bdata-property=["']blue-house["'][^>]*>[\s\S]*?<\/article>/i);
@@ -171,8 +172,7 @@ function validateTargetResponse(target, response) {
 
   if (target.path === "/research/gulf-coast-vacation-booking-trends-2026/") {
     requireIncludes(target.path, response.body, [
-      "Seascape Booking Research: Scope and Evidence", "archived reservation export",
-      "inclusion rules", "reviewed calculations", "cannot establish an Anna Maria Island"
+      "cannot establish an Anna Maria Island"
     ]);
     requireExcludes(target.path, response.body, ["$1.7M", "87%", "82%", "74-day"]);
   }
@@ -183,7 +183,6 @@ function validateTargetResponse(target, response) {
 
   if (["/guides/booking-direct-vacation-rentals/", "/guides/anna-maria-island-vacation-cost/",
     "/research/real-cost-florida-beach-vacation-bradenton-sarasota-ami-2026/"].includes(target.path)) {
-    requireIncludes(target.path, response.body, ["complete checkout total"]);
     requireExcludes(target.path, response.body, ["$300", "$600", "10–15%", "30–40%", "$6,000"]);
   }
 
@@ -211,11 +210,9 @@ function validateTargetResponse(target, response) {
 
   if (target.path === "/stays/sarasota-vacation-rentals-with-pool/") {
     requireIncludes(target.path, response.body, [
-      "St. Armands Circle is also reached by car",
-      "are reached by car from Sarasota Luxe",
       "Private pool, sleeps 12",
       "hot tub (confirm heat terms when booking)",
-      "Check dates at Sarasota Luxe"
+      'href="/properties/sarasota-luxe/#booking"'
     ]);
     requireExcludes(target.path, response.body, [
       "short drive or walk",
@@ -235,12 +232,11 @@ function validateTargetResponse(target, response) {
   }
 
   if (target.path === "/guides/florida-gulf-coast-vacation-rental-market-report-2026/") {
-    requireIncludes(target.path, response.body, ["Numeric findings are withheld", "archived reservation export", "reviewed calculations"]);
+    requireIncludes(target.path, response.body, ["Numeric findings are withheld"]);
     requireExcludes(target.path, response.body, ["from five", "545 confirmed", "value of this small dataset", "records the fixed dataset and method"]);
   }
 
   if (target.path === "/guides/bradenton-vs-sarasota-restaurants/") {
-    requireIncludes(target.path, response.body, ["Compare current menus"]);
     requireExcludes(target.path, response.body, ["$15-30", "$25-60", "Average Dinner", "Generally yes. Expect to spend"]);
   }
 
@@ -254,10 +250,7 @@ function validateTargetResponse(target, response) {
 
   if (target.path === "/stays/") {
     const hasStayHubSurface =
-      response.body.includes("Stay Collections")
-      && response.body.includes("Destination collections")
-      && response.body.includes("Compare Gulf Coast private-pool homes by area, group size, and trip priorities")
-      && response.body.includes("/stays/anna-maria-island-vacation-rentals/")
+      response.body.includes("/stays/anna-maria-island-vacation-rentals/")
       && response.body.includes("/stays/bradenton-vacation-rentals-near-beaches/")
       && response.body.includes('href="/stays/bradenton-vacation-rentals/"')
       && response.body.includes("/properties/");
@@ -267,8 +260,7 @@ function validateTargetResponse(target, response) {
     }
 
     requireIncludes(target.path, response.body, [
-      'href="/guides/booking-direct-vacation-rentals/"',
-      "Book direct with a local Bradenton and Sarasota manager"
+      'href="/guides/booking-direct-vacation-rentals/"'
     ]);
     requireExcludes(target.path, response.body, [
       "dead prefix",
@@ -291,13 +283,6 @@ function validateTargetResponse(target, response) {
   }
 
   if (target.path === "/guides/anna-maria-island-vs-siesta-key/") {
-    requireIncludes(target.path, response.body, [
-      "Reviewed June 2026",
-      "Sarasota County",
-      "about 950 free spaces",
-      "Nearly pure quartz crystal",
-      "Early-2026 Seascape rate checks used as planning context, not a live quote"
-    ]);
     requireExcludes(target.path, response.body, [
       "Updated April 2026",
       "99% pure quartz",
@@ -308,23 +293,12 @@ function validateTargetResponse(target, response) {
   }
 
   if (target.path === "/guides/best-vacation-rental-companies-ami/") {
-    requireIncludes(target.path, response.body, [
-      "Reviewed June 20, 2026 using public company pages",
-      "a team you can reach before you book",
-      "Those are not the same job, and bad guides blur them together",
-      "Seascape Vacations is a locally managed Bradenton and Sarasota option with mainland homes near the island"
-    ]);
     requireExcludes(target.path, response.body, [
       "March 2026 walkthroughs of public booking flows"
     ]);
   }
 
   if (target.path === "/guides/srq-airport-to-anna-maria-island/") {
-    requireIncludes(target.path, response.body, [
-      "Reviewed August 19, 2026",
-      "<strong>August 2026 review:</strong>",
-      "planning ranges, not live quotes"
-    ]);
     requireExcludes(target.path, response.body, [
       "Updated March 2026"
     ]);
@@ -364,12 +338,18 @@ async function check(baseUrl, target, currentPath = target.path, redirectDepth =
   validateTargetResponse(target, response);
 }
 
+function isBuiltPage(target) {
+  return target.status === 200 && target.path.endsWith("/");
+}
+
 async function run(baseUrl) {
   if (!baseUrl) {
     throw new Error("Usage: node scripts/recovery/assert-live-smoke.js <base-url>");
   }
 
-  await Promise.all(targets.map((target) => check(baseUrl, target)));
+  await Promise.all(targets.filter((target) => !isBuiltPage(target)).map((target) => check(baseUrl, target)));
+  const live = await checkLiveSite(baseUrl, { request });
+  console.log(`live site matches its build: ${live.checked} files at ${live.commit}`);
   await validateRenderedLiveAvailability(baseUrl);
   await validateRenderedCheckout(baseUrl);
 }

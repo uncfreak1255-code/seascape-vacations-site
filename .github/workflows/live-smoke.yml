@@ -37,8 +37,8 @@ jobs:
       - name: Install Chromium for rendered availability validation
         run: npm run test:visual:install
 
-      # Any PR changing visible copy on smoke-asserted routes must update
-      # scripts/recovery/assert-live-smoke.js in the same PR.
+      # Compares every live page with the build it came from
+      # (scripts/live/check-live-site.js). A copy edit needs no change here.
       - name: Verify recovery live
         run: npm run verify:recovery:live || (sleep 30 && npm run verify:recovery:live)
 
@@ -75,7 +75,7 @@ jobs:
           title="Daily live smoke failed"
           body="$(printf 'The scheduled live smoke finished with result `%s`: %s\n\n%s\n' \
             "$SMOKE_RESULT" "$RUN_URL" \
-            "This means production drift, stale assertions in scripts/recovery/assert-live-smoke.js, or a runner fault, not necessarily an outage. Read the failed step first. Close this issue once a scheduled run passes again.")"
+            "This means the live site differs from its build, a redirect or booking check failed, or the runner had a fault, not necessarily an outage. Read the failed step first. Close this issue once a scheduled run passes again.")"
           existing="$(gh issue list --state open --limit 200 --json number,title,author \
             --jq 'map(select(.title == "Daily live smoke failed" and .author.is_bot and (.author.login | endswith("github-actions")))) | .[0].number // empty')"
           if [ -n "$existing" ]; then

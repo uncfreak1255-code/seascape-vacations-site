@@ -282,10 +282,6 @@ function validateOwnerLiveSurface(body, { requireIncludes, requireExcludes }) {
     requireIncludes("/property-management/ management fee", body, FEE_PASSAGE_INCLUDES);
     requireExcludes("/property-management/", body, FEE_PASSAGE_EXCLUDES);
     assertNoPublishedFeeNumbers(body);
-    requireIncludes("/property-management/ local-alternative", body, [
-      "Is Seascape a local alternative to Vacasa or Evolve?",
-      "Seascape Vacations is an owner-operated vacation rental manager",
-    ]);
     if (!/data-placement=["\']local-alternative["\']/.test(body)) {
       throw new Error("property-management local-alternative action is missing tracking");
     }
