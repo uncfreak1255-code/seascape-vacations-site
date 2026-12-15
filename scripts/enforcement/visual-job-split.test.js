@@ -107,7 +107,8 @@ test("both jobs report their own result with read-only access", () => {
     }
     const step = browserStep(name);
     assert.equal(step["continue-on-error"], undefined, name);
-    assert.equal(step.if, undefined, name);
+    // browser-scope.test.js proves what this condition skips.
+    assert.equal(step.if, "steps.browser_scope.outputs.run_browser == 'true'", name);
     artifacts.push(...job.steps.map((entry) => entry.with?.name).filter(Boolean));
   }
   assert.equal(new Set(artifacts).size, artifacts.length, "jobs in one run cannot share an artifact name");
