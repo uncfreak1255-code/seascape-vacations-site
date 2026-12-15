@@ -23,6 +23,8 @@ paths:
   - "src/assets/js/property-booklet.js"
   - "src/assets/js/property-reviews.js"
   - "src/assets/js/property-sheets.js"
+  - "src/assets/js/property-trip-calendar.js"
+  - "src/assets/js/property-trip-picker.js"
   - "src/assets/js/property-topbar.js"
   - "src/assets/js/stay-story.js"
   - "src/assets/js/stay-weekly.js"
