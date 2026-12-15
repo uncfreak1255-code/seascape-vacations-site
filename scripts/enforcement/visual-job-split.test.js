@@ -83,6 +83,20 @@ test("pixel comparisons run only in the screenshot job", () => {
   }
 });
 
+test("every pictured route also has its images checked in the functional job", () => {
+  const pictured = listTests(jobArgs("visual-regression")).map(({ key }) => key);
+  const checked = listTests(jobArgs("browser-functional"))
+    .filter(({ file }) => file === "route-photos.spec.js")
+    .map(({ key }) => key);
+  // The exact titles also stop a functional test from hiding behind the screenshot tag.
+  assert.deepEqual(
+    checked.sort(),
+    pictured.map((key) => key
+      .replace(" › visual.spec.js › ", " › route-photos.spec.js › ")
+      .replace(/ matches the approved marketing baseline$/, " loads every image and only its own home photos")).sort()
+  );
+});
+
 test("both jobs report their own result with read-only access", () => {
   assert.deepEqual(workflow.permissions, { contents: "read" });
   assert.deepEqual(Object.keys(workflow.jobs), ["browser-functional", "visual-regression"]);

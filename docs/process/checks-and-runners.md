@@ -24,12 +24,17 @@ column before pushing; read the CI column when a PR check is red.
 | `npm run verify:preview-surface -- <url>` | homepage, property and booking-handoff assertions against a served `_site` | `preview-surface` |
 | post-deploy smoke trio in `docs/process/post-merge-runtime-proof-checklist.md` | the live production site | `live-smoke` |
 
-A red `browser-functional` means something on the page stopped working. A red
-`visual-regression` means a page looks different from its committed picture
-(or could not load; `browser-functional` then fails too). A test that compares
-pixels carries the `@screenshot` tag and lives in `tests/visual/visual.spec.js`;
-`scripts/enforcement/visual-job-split.test.js` fails when a test would run in
-neither job or both, or when an untagged test compares pixels.
+Once its tests ran, a red `browser-functional` is never a picture difference:
+a page behavior, image or accessibility check failed. A red `visual-regression`
+usually means a page looks different from its committed picture. It can also be
+a one-off load timeout, which the summary lists under "Other test failures"; a
+lasting load or image failure turns both jobs red. Either job can also fail
+before its tests, on install or build; read the failed step first.
+
+A test that compares pixels carries the `@screenshot` tag and lives in
+`tests/visual/visual.spec.js`. `scripts/enforcement/visual-job-split.test.js`
+fails when a test would run in neither job or both, when an untagged test
+compares pixels, or when a pictured route loses its functional image check.
 
 The visual runner holds the existing `repo-build` lock through its build,
 browser run and server shutdown. A competing build or safe-commit proof in

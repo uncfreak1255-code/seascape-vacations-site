@@ -4,8 +4,7 @@ Use this when `npm run test:visual`, `npm run proof:visual`, or manual
 screenshot review says the visual result is not trustworthy yet.
 
 In CI, start here when `visual-regression` is red. A red `browser-functional`
-is a broken page behavior, not a picture difference: fix the page or the test,
-never a baseline.
+is not a picture difference, so never answer it with a baseline refresh.
 
 ## Immediate Actions
 
