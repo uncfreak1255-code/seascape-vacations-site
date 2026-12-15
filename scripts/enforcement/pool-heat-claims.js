@@ -1,23 +1,25 @@
 "use strict";
 
-// Finds pool-heat prices other than the one approved sentence, which says the
-// nightly rate and stay cap apply to heat arranged separately. Checkout shows
-// its own price. Scans whole built files, so a new page needs no registration.
+// The pool-heat rate and cap may appear only inside the one approved sentence,
+// which says they apply to heat arranged separately. Checkout shows its own
+// price. Outside the guides the two amounts have no other use, so no wording is
+// interpreted. Guides quote local prices ($40 kayaks), so there the amount
+// needs a heat context. Scans whole built files; a new page needs no listing.
 const fs = require("node:fs");
 const path = require("node:path");
-const { nightlyRate, separateStayCap } = require("../../src/_data/poolHeatPolicy.json");
+const { separateStayCap } = require("../../src/_data/poolHeatPolicy.json");
+const { POLICY_AMOUNT } = require("../../src/_data/stayHeatPrices");
 const poolHeat = require("../../src/_data/poolHeat");
 
 const SCANNED_EXTENSIONS = new Set([".html", ".json", ".txt", ".xml", ".md"]);
 const INLINE_TAG = /<\/?(?:a|abbr|b|em|i|mark|small|span|strong|sub|sup|u)\b[^>]*>/gi;
 const APPROVED_PRICE = poolHeat["separate-rate"].replace(/\.$/, "");
 const SEPARATE = /\bseparate arrangements?\b|\barranged separately\b/i;
-const MONEY = /\$\s?(\d[\d,]*(?:\.\d+)?)|\b(\d+)\s?\$(?!\d)|\bUSD\s?(\d+)|\b(\d+|[a-z]+(?:-[a-z]+)?)\s+(?:US\s+)?(?:dollars?|bucks?)\b/gi;
+const MONEY = /\$\s?(\d[\d,]*(?:\.\d+)?)|\b(\d+)\s?\$(?!\d)|\bUSD\s?(\d+)|\b(\d+|[a-z]+(?:-[a-z]+)?)\s+(?:US\s+)?(?:USD|dollars?|bucks?)\b/i;
 const STAY_CAP = new RegExp(`\\bcap(?:ped|s)?\\b[^$]{0,15}\\$\\s?${separateStayCap}\\b(?=[^.!?]*\\bstay\\b)`, "i");
 const CONTEXT_PASSAGES = 3;
-const HEAT = /(?<!\b(?:summer|midday|afternoon|florida)\s)\bheat(?:ing|ers?)?\b|\bwarm(?:ing|ed)?\s+pool/i;
-const HEAT_OR_HEATED = /\bheat(?:ed|ing|ers?)?\b|\bwarm(?:ing|ed)?\s+pool/i;
-const POLICY_AMOUNTS = new Set([String(nightlyRate), String(separateStayCap)]);
+const HEAT = /(?<!\b(?:summer|midday|afternoon|florida)\s)\bheat(?:ing|ers?)?\b|\bwarm(?:ing|ed)?\s+(?:the\s+|your\s+)?pool|\bpool\s+warm/i;
+const HEATED_POOL = /\bheated\b[^.!?]{0,20}\bpool/i;
 const RETIRED = /per selected night|no per-stay cap|not a checkout toggle|cannot turn it on in the booking form|whole-stay add-on|\b(?:choose|pick|select)\b[^.!?]{0,25}\bnights?\b[^.!?]*\b(?:checkout|heat(?:ed)?)\b|choose (?:the number of|how many) nights/i;
 
 function decode(text) {
@@ -67,17 +69,16 @@ function sentencesOf(blocks) {
     .filter((sentence) => /\w/.test(sentence));
 }
 
-// Any amount counts, whatever its unit or wording. Its subject may come first:
-// a question, a table label, a wrapped line.
-function isHeatPrice(sentence, earlier) {
+function isHeatPrice(sentence, earlier, isGuide) {
   if (STAY_CAP.test(sentence)) return true;
-  const amounts = [...sentence.matchAll(MONEY)].map((match) => match.slice(1).find(Boolean));
-  if (amounts.length === 0) return false;
-  return HEAT.test(sentence) || earlier.some((text) => HEAT.test(text)) ||
-    (amounts.some((amount) => POLICY_AMOUNTS.has(amount)) && HEAT_OR_HEATED.test(sentence));
+  const isPolicyAmount = POLICY_AMOUNT.test(sentence);
+  if (isPolicyAmount && !isGuide) return true;
+  if (!MONEY.test(sentence)) return false;
+  // The subject may come first: a question, a table label, a wrapped line.
+  return [...earlier, sentence].some((text) => HEAT.test(text) || (isPolicyAmount && HEATED_POOL.test(text)));
 }
 
-function findPoolHeatClaimErrors(body, extension = ".html") {
+function findPoolHeatClaimErrors(body, extension = ".html", { isGuide = false } = {}) {
   const errors = new Set();
   for (const blocks of publicPassages(body, extension)) {
     let earlier = [];
@@ -86,7 +87,7 @@ function findPoolHeatClaimErrors(body, extension = ".html") {
       if (/individual nights cannot be selected/i.test(sentence) && !SEPARATE.test(sentence)) {
         errors.add(`night limit without "separate arrangements": ${sentence}`);
       }
-      if (isHeatPrice(sentence, earlier)) errors.add(`price without "arranged separately": ${sentence}`);
+      if (isHeatPrice(sentence, earlier, isGuide)) errors.add(`pool-heat amount outside the approved "arranged separately" sentence: ${sentence}`);
       earlier = [...earlier, sentence].slice(-CONTEXT_PASSAGES);
     }
   }
@@ -101,8 +102,10 @@ function scanBuiltPoolHeatClaims(siteRoot) {
     if (!entry.isFile() || !SCANNED_EXTENSIONS.has(extension)) continue;
     const file = path.join(entry.parentPath, entry.name);
     scanned += 1;
-    const errors = findPoolHeatClaimErrors(fs.readFileSync(file, "utf8"), extension);
-    if (errors.length > 0) failures.push({ file: path.relative(siteRoot, file), errors });
+    const relative = path.relative(siteRoot, file);
+    const isGuide = relative.split(path.sep)[0] === "guides";
+    const errors = findPoolHeatClaimErrors(fs.readFileSync(file, "utf8"), extension, { isGuide });
+    if (errors.length > 0) failures.push({ file: relative, errors });
   }
   return { scanned, failures };
 }
