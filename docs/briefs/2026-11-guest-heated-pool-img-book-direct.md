@@ -1,6 +1,7 @@
 # Brief: Guest pages for heated pool, IMG Academy, and book direct
 
 - lifecycle: completed
+- pool-heat wording: historical. The checkout night-count and $40-per-selected-night wording below was withdrawn by #1238; use `docs/briefs/2026-12-pool-heat-one-source-1249.md`.
 - source completion: Site #1212 completes the December 12 accuracy repair. Production publication and live readback remain separate in the existing PR and live-readback ledger.
 - task scope: finish existing Site #1212 under Sawyer's December 12, 2026 instruction. Correct only the heated-pool Bradenton and IMG Academy stay pages, their regression checks and the existing live-readback ledger. The November 21 launch scope below is historical; it does not reopen guide, link or page-expansion work. No owner-page or homepage changes.
 - persona: a guest asking ChatGPT where to rent a heated-pool Bradenton home, where to stay near IMG Academy, or how to book a Bradenton/Sarasota rental directly from the local manager

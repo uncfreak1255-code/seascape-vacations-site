@@ -45,6 +45,8 @@ test("the claim check rejects each unqualified form and accepts the shared passa
     ["<p>The fee is capped at $280 per stay.</p>", ".html"],
     [`<p>${poolHeat["separate-rate"]} Also $45 per night.</p>`, ".html"],
     ["<p>Pool heat:<br>up to $280</p>", ".html"],
+    ["<p>Pool heat runs forty bucks a night.</p>", ".html"],
+    ["<p>Pool heat is 40$ per night.</p>", ".html"],
     ["<p>Pool heat is $40 nightly.</p>", ".html"],
     ["<p>Pool heat is $45 extra per night.</p>", ".html"],
     ["<p>Pool heat is never more than $300 per stay.</p>", ".html"],

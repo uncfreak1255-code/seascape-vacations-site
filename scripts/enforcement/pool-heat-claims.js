@@ -12,7 +12,7 @@ const SCANNED_EXTENSIONS = new Set([".html", ".json", ".txt", ".xml", ".md"]);
 const INLINE_TAG = /<\/?(?:a|abbr|b|em|i|mark|small|span|strong|sub|sup|u)\b[^>]*>/gi;
 const APPROVED_PRICE = poolHeat["separate-rate"].replace(/\.$/, "");
 const SEPARATE = /\bseparate arrangements?\b|\barranged separately\b/i;
-const MONEY = /\$\s?(\d[\d,]*(?:\.\d+)?)|\bUSD\s?(\d+)|\b(\d+|[a-z]+(?:-[a-z]+)?)\s+(?:US\s+)?dollars?\b/gi;
+const MONEY = /\$\s?(\d[\d,]*(?:\.\d+)?)|\b(\d+)\s?\$(?!\d)|\bUSD\s?(\d+)|\b(\d+|[a-z]+(?:-[a-z]+)?)\s+(?:US\s+)?(?:dollars?|bucks?)\b/gi;
 const STAY_CAP = new RegExp(`\\bcap(?:ped|s)?\\b[^$]{0,15}\\$\\s?${separateStayCap}\\b(?=[^.!?]*\\bstay\\b)`, "i");
 const CONTEXT_PASSAGES = 3;
 const HEAT = /(?<!\b(?:summer|midday|afternoon|florida)\s)\bheat(?:ing|ers?)?\b|\bwarm(?:ing|ed)?\s+pool/i;
@@ -71,7 +71,7 @@ function sentencesOf(blocks) {
 // a question, a table label, a wrapped line.
 function isHeatPrice(sentence, earlier) {
   if (STAY_CAP.test(sentence)) return true;
-  const amounts = [...sentence.matchAll(MONEY)].map((match) => match[1] || match[2] || match[3]);
+  const amounts = [...sentence.matchAll(MONEY)].map((match) => match.slice(1).find(Boolean));
   if (amounts.length === 0) return false;
   return HEAT.test(sentence) || earlier.some((text) => HEAT.test(text)) ||
     (amounts.some((amount) => POLICY_AMOUNTS.has(amount)) && HEAT_OR_HEATED.test(sentence));

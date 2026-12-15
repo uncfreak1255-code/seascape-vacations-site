@@ -4,7 +4,7 @@
 // There is no baseline exception.
 const { nightlyRate, separateStayCap } = require("./poolHeatPolicy.json");
 
-const MONEY = /\$\s?\d|\bUSD\s?\d|\bdollars?\b/i;
+const MONEY = /\$\s?\d|\d\s?\$|\bUSD\s?\d|\b(?:dollars?|bucks?)\b/i;
 const HEAT = /\bheat(?:ed|ing|ers?)?\b|pool-heat:/i;
 const POLICY_AMOUNT = new RegExp(`\\$\\s?(?:${nightlyRate}|${separateStayCap})(?!\\d)`);
 
