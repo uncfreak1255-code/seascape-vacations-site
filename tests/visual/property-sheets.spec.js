@@ -158,6 +158,7 @@ for (const { name, from, to, guests, sheet: id, says } of refused) {
     const sheet = page.locator(id);
     await expect(sheet.locator('.g-sheet-sub')).toBeVisible();
     await expect(sheet.locator('.g-sheet-sub')).toHaveText(says);
+    await expect(sheet).toHaveAccessibleName(says);
     if (id === '#g-sheet-guests') await sheet.locator('select').selectOption('4');
     else {
       await sheet.locator(`[data-date="${plus(t, 20)}"]`).click();

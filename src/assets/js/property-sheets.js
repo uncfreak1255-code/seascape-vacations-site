@@ -31,8 +31,8 @@
 
   function make(id) {
     var d = doc.createElement('dialog');
-    d.className = 'g-sheet'; d.id = id; d.setAttribute('aria-labelledby', id + '-title');
-    d.innerHTML = '<div class="g-sheet-head"><button type="button" class="g-sheet-close" aria-label="Close">' + X + '</button></div><h2 class="g-sheet-title" id="' + id + '-title"></h2><p class="g-sheet-sub" aria-live="polite"></p><div class="g-sheet-body"></div><div class="g-sheet-foot" hidden></div>';
+    d.className = 'g-sheet'; d.id = id; d.setAttribute('aria-labelledby', id + '-title ' + id + '-sub');
+    d.innerHTML = '<div class="g-sheet-head"><button type="button" class="g-sheet-close" aria-label="Close">' + X + '</button></div><h2 class="g-sheet-title" id="' + id + '-title"></h2><p class="g-sheet-sub" id="' + id + '-sub" aria-live="polite"></p><div class="g-sheet-body"></div><div class="g-sheet-foot" hidden></div>';
     d.querySelector('.g-sheet-close').addEventListener('click', function () { d.close(); });
     d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
     drag(d, d.querySelector('.g-sheet-head'));
