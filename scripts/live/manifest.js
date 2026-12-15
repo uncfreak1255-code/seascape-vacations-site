@@ -3,10 +3,10 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const { execFileSync } = require("node:child_process");
-const { fingerprint } = require("./page-fingerprint");
+const { builtFingerprint, FINGERPRINT_RULES } = require("./page-fingerprint");
 
 const MANIFEST_PATH = "/live-manifest.json";
-const TEXT_FILE_RE = /\.(?:html|txt|json|xml)$/;
+const TEXT_FILE_RE = /\.(?:html|txt|json|xml|js|css|svg|webmanifest)$/;
 
 function routeFor(root, file) {
   return `/${path.relative(root, file).split(path.sep).join("/")}`.replace(/\/index\.html$/, "/");
@@ -18,10 +18,10 @@ function buildManifest(root, commit) {
     const file = path.join(entry.parentPath, entry.name);
     const route = routeFor(root, file);
     if (!entry.isFile() || !TEXT_FILE_RE.test(entry.name) || route === MANIFEST_PATH) continue;
-    pages[route] = fingerprint(fs.readFileSync(file, "utf8"));
+    pages[route] = builtFingerprint(fs.readFileSync(file, "utf8"));
   }
   if (!pages["/"]) throw new Error(`live manifest: ${root} has no homepage`);
-  return { commit, pages: Object.fromEntries(Object.entries(pages).sort(([a], [b]) => (a < b ? -1 : 1))) };
+  return { commit, rules: FINGERPRINT_RULES, pages: Object.fromEntries(Object.entries(pages).sort(([a], [b]) => (a < b ? -1 : 1))) };
 }
 
 function buildCommit(env = process.env) {

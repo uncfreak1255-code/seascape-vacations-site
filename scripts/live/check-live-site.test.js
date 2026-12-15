@@ -8,13 +8,25 @@ const os = require("node:os");
 const path = require("node:path");
 const { buildManifest, buildCommit, MANIFEST_PATH } = require("./manifest");
 const { checkLiveSite } = require("./check-live-site");
-const { fingerprint } = require("./page-fingerprint");
+const { builtFingerprint, liveFingerprint, FINGERPRINT_RULES } = require("./page-fingerprint");
 
 const BUILT = "a".repeat(40);
 const NEWER = "b".repeat(40);
-const BUILT_FORM = `<main><p>Café</p><form class="lead" name="owner" method="POST" action="/thanks/" data-track-form="owner" data-netlify="true" netlify-honeypot="bot-field"><label>Phone <input type="text" name="phone" required></label><div data-netlify-recaptcha="true"></div><button type="submit">Get my review</button></form></main>`;
-// The shape Netlify served on 2026-12-15 for the same source form.
-const SERVED_FORM = `<main><p>Café</p><form action='/thanks/' class='lead' data-track-form='owner' method='POST' name='owner'><input type='hidden' name='form-name' value='owner' /><label>Phone <input type="text" name="phone" required></label><div><script src='https://www.google.com/recaptcha/api.js'></script><div class='g-recaptcha' data-sitekey='key'></div><noscript><textarea name="g-recaptcha-response"></textarea></noscript></div><button type="submit">Get my review</button></form></main>`;
+const FIELDS = `
+  <input type="hidden" name="form-name" value="owner">
+  <script defer src="/assets/js/owner-first-touch.js"></script>
+  <label>Phone <input type="text" name="phone" required></label>
+  `;
+const BUILT_FORM = `<main><p>Café</p><form class="lead" name="owner" method="POST" action="/thanks/" data-netlify="true" data-netlify-recaptcha="true" netlify-honeypot="bot-field" data-track-form="owner">${FIELDS}<div data-netlify-recaptcha="true"></div><button type="submit">Get my review</button></form></main>`;
+// How Netlify served the owner form on 2026-12-15.
+const WIDGET = `<div><script src='https://www.google.com/recaptcha/api.js'></script>
+<div class='g-recaptcha' data-sitekey='key'></div>
+<noscript>
+  <textarea name="g-recaptcha-response"></textarea>
+</noscript>
+</div>`;
+const SERVED_FORM = `<main><p>Café</p><form action='/thanks/' class='lead' data-netlify-recaptcha='true' data-track-form='owner' method='POST' name='owner'>${FIELDS}${WIDGET}<button type="submit">Get my review</button></form></main>`;
+const SEARCH_FORM = '<form class="trip"><label class="a">Dates</label></form>';
 
 function build(t, files) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "live-manifest-"));
@@ -26,8 +38,8 @@ function build(t, files) {
   return buildManifest(root, BUILT);
 }
 
-const FILES = { "index.html": "<p>Home</p>", "owners/index.html": BUILT_FORM, "llms.txt": "Eight homes", "photo.jpg": "x", "_redirects": "/a /b" };
-const LIVE = { "/": "<p>Home</p>", "/owners/": SERVED_FORM, "/llms.txt": "Eight homes" };
+const FILES = { "index.html": `<p>Home</p>${SEARCH_FORM}`, "owners/index.html": BUILT_FORM, "llms.txt": "Eight homes", "a.js": "go()", "photo.jpg": "x", "_redirects": "/a /b" };
+const LIVE = { "/": `<p>Home</p>${SEARCH_FORM}`, "/owners/": SERVED_FORM, "/a.js": "go()", "/llms.txt": "Eight homes" };
 
 function check(manifest, { live = {}, production = BUILT, changed = [] } = {}) {
   const pages = { [MANIFEST_PATH]: JSON.stringify(manifest), ...LIVE, ...live };
@@ -40,23 +52,30 @@ function check(manifest, { live = {}, production = BUILT, changed = [] } = {}) {
 
 test("a site that serves its own build passes, including a form Netlify rewrote", async (t) => {
   const manifest = build(t, FILES);
-  assert.deepEqual(Object.keys(manifest.pages), ["/", "/llms.txt", "/owners/"]);
-  assert.deepEqual(await check(manifest), { checked: 3, commit: BUILT });
+  assert.deepEqual(Object.keys(manifest.pages), ["/", "/a.js", "/llms.txt", "/owners/"]);
+  assert.deepEqual(await check(manifest), { checked: 4, commit: BUILT });
 });
 
 test("one changed character fails and names the page", async (t) => {
   const manifest = build(t, FILES);
   for (const [route, body] of [
-    ["/", "<p>Homes</p>"],
+    ["/", LIVE["/"].replace("Home", "Homes")],
+    ["/", LIVE["/"].replace('class="a"', 'class="b"')],
+    ["/a.js", "stop()"],
     ["/llms.txt", "Eight home"],
     ["/owners/", SERVED_FORM.replace("Café", "Cafe")],
     ["/owners/", SERVED_FORM.replace("Phone ", "Phones ")],
     ["/owners/", SERVED_FORM.replace('name="phone"', 'name="tel"')],
     ["/owners/", SERVED_FORM.replace("data-track-form='owner'", "data-track-form='guest'")],
+    ["/owners/", SERVED_FORM.replace("owner-first-touch", "other")],
+    ["/owners/", SERVED_FORM.replace(WIDGET, "<div></div>")],
+    ["/owners/", SERVED_FORM.replace("data-sitekey='key'", "")],
+    ["/owners/", BUILT_FORM],
+    ["/owners/", SERVED_FORM.replace(WIDGET, '<div data-netlify-recaptcha="true"></div>')],
     ["/owners/", SERVED_FORM.replace("action='/thanks/'", "action='/other/'")]
   ]) {
     assert.notEqual(body, LIVE[route]);
-    await assert.rejects(check(manifest, { live: { [route]: body } }), (error) => error.message.includes(`- ${route} is not the page that was built`));
+    await assert.rejects(check(manifest, { live: { [route]: body } }), (error) => error.message.includes(`- ${route} is not the file that was built`));
   }
   await assert.rejects(check(manifest, { live: { "/owners/": null } }), /- \/owners\/ expected 200, got 404/);
   await assert.rejects(checkLiveSite("https://example.test", {
@@ -82,8 +101,9 @@ test("a missing, unreadable or empty manifest fails", async () => {
   await assert.rejects(check(null, { live: { [MANIFEST_PATH]: null } }), /expected 200, got 404/);
   await assert.rejects(check(null, { live: { [MANIFEST_PATH]: "<html>" } }), /not valid JSON/);
   await assert.rejects(check({ commit: null, pages: { "/": "x" } }), /does not name the commit/);
-  await assert.rejects(check({ commit: BUILT, pages: {} }), /lists no homepage/);
+  await assert.rejects(check({ commit: BUILT, rules: FINGERPRINT_RULES, pages: {} }), /lists no homepage/);
   await assert.rejects(check(null), /does not name the commit/);
+  await assert.rejects(check({ commit: BUILT, rules: "older", pages: { "/": "x" } }), /fingerprinted with other rules/);
 });
 
 test("the manifest records Netlify's commit and covers every built page", () => {
@@ -91,7 +111,7 @@ test("the manifest records Netlify's commit and covers every built page", () => 
   const root = path.resolve(__dirname, "../../_site");
   const written = JSON.parse(fs.readFileSync(path.join(root, MANIFEST_PATH), "utf8"));
   assert.deepEqual(written.pages, buildManifest(root, written.commit).pages);
-  for (const route of ["/", "/properties/", "/property-management/", "/llms.txt", "/ai/summary.json", "/sitemap.xml"]) {
+  for (const route of ["/", "/properties/", "/property-management/", "/llms.txt", "/ai/summary.json", "/sitemap.xml", "/assets/js/owner-first-touch.js"]) {
     assert.ok(written.pages[route], `${route} is not covered`);
   }
 });
@@ -108,5 +128,5 @@ test("the smoke fetch keeps a character that is split across two chunks", async 
   t.after(() => server.close());
   t.mock.method(https, "get", (url, options, done) => http.get(url, options, done));
   const { body } = await request(`http://127.0.0.1:${server.address().port}`, "/");
-  assert.equal(fingerprint(body), fingerprint("Café"));
+  assert.equal(liveFingerprint(body), builtFingerprint("Café"));
 });

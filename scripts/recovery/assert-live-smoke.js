@@ -290,18 +290,21 @@ function validateTargetResponse(target, response) {
       "$250–$700/night",
       "$250–$800/night"
     ]);
+    requireIncludes(target.path, response.body, ["about 950 free spaces", "not a live quote"]);
   }
 
   if (target.path === "/guides/best-vacation-rental-companies-ami/") {
     requireExcludes(target.path, response.body, [
       "March 2026 walkthroughs of public booking flows"
     ]);
+    requireIncludes(target.path, response.body, ["mainland homes near the island"]);
   }
 
   if (target.path === "/guides/srq-airport-to-anna-maria-island/") {
     requireExcludes(target.path, response.body, [
       "Updated March 2026"
     ]);
+    requireIncludes(target.path, response.body, ["planning ranges, not live quotes"]);
   }
 
   if (target.path === "/guides/anna-maria-island-area-guide/" || target.path === "/guides/bradenton-area-guide/" || target.path === "/guides/sarasota-area-guide/" || target.path === "/guides/siesta-key-area-guide/") {

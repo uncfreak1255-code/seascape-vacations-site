@@ -406,3 +406,19 @@ test("homepage smoke validates the rendered home journey and rejects missing tri
     /\/reviews\//
   );
 });
+
+test("guides keep their price qualifiers, sourced parking count and mainland location", () => {
+  const smoke = loadSmokeModule();
+  for (const [route, facts] of [
+    ["/guides/anna-maria-island-vs-siesta-key/", ["about 950 free spaces", "not a live quote"]],
+    ["/guides/srq-airport-to-anna-maria-island/", ["planning ranges, not live quotes"]],
+    ["/guides/best-vacation-rental-companies-ami/", ["mainland homes near the island"]]
+  ]) {
+    const target = smoke.targets.find((entry) => entry.path === route);
+    const body = fs.readFileSync(path.join(projectRoot, "_site", route, "index.html"), "utf8");
+    for (const fact of facts) {
+      assert.ok(body.includes(fact));
+      assert.throws(() => smoke.validateTargetResponse(target, { statusCode: 200, body: body.replaceAll(fact, "") }), new RegExp(`missing current live marker.*${fact}`));
+    }
+  }
+});

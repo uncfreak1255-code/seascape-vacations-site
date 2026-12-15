@@ -3,7 +3,7 @@
 const { execFileSync } = require("node:child_process");
 const { isSkippablePath } = require("../enforcement/netlify-ignore-build");
 const { MANIFEST_PATH } = require("./manifest");
-const { fingerprint } = require("./page-fingerprint");
+const { liveFingerprint, FINGERPRINT_RULES } = require("./page-fingerprint");
 
 const CONCURRENCY = 8;
 const COMMIT_RE = /^[0-9a-f]{40}$/;
@@ -41,6 +41,9 @@ function parseManifest(response) {
     throw new Error(`${MANIFEST_PATH} is not valid JSON`);
   }
   if (!COMMIT_RE.test(manifest?.commit || "")) throw new Error(`${MANIFEST_PATH} does not name the commit it was built from`);
+  if (manifest.rules !== FINGERPRINT_RULES) {
+    throw new Error("the live build was fingerprinted with other rules than this checkout; run again after the next publish");
+  }
   if (!manifest.pages?.["/"]) throw new Error(`${MANIFEST_PATH} lists no homepage`);
   return manifest;
 }
@@ -67,7 +70,7 @@ async function checkLiveSite(baseUrl, { request, productionCommit = readProducti
       const response = await request(baseUrl, route).catch((error) => ({ error }));
       if (response.error) problems.push(`${route} could not be read: ${response.error.message}`);
       else if (response.statusCode !== 200) problems.push(`${route} expected 200, got ${response.statusCode}`);
-      else if (fingerprint(response.body) !== expected) problems.push(`${route} is not the page that was built`);
+      else if (liveFingerprint(response.body) !== expected) problems.push(`${route} is not the file that was built`);
     }
   }));
 
