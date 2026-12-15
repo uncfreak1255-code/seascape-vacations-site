@@ -61,7 +61,7 @@ function validatePaidPropertyPoolHeat(route, html, requireIncludes, requireExclu
 
 function validateCheckoutPoolHeat(route, html, requireIncludes, requireExcludes) {
   // Every smoked page: no heat price without its separate-arrangement qualifier.
-  const claimErrors = findPoolHeatClaimErrors(html);
+  const claimErrors = findPoolHeatClaimErrors(html, ".html", { isGuide: route.startsWith("/guides/") });
   if (claimErrors.length > 0) {
     throw new Error(`${route} is serving stale live marker(s): ${claimErrors.join("; ")}`);
   }
