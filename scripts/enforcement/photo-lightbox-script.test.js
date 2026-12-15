@@ -1,6 +1,6 @@
 // The photo lightbox's script (docs/design/photo-lightbox.md), run against the markup its own
 // partial prints. Markup and stylesheet: photo-lightbox.test.js. No browser here; the real-browser
-// run is tests/visual/photo-lightbox.spec.js, which the required checks do not run.
+// run is tests/visual/photo-lightbox.spec.js, in the required `browser-functional` check.
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const vm = require('node:vm');
