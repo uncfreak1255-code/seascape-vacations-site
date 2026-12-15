@@ -111,7 +111,7 @@
     ['arrive','depart','guests'].forEach(key=>{delete trip[key];if(next[key])trip[key]=next[key];});
   }
   function saveTripUrl(){
-      var current=new URL(location.href);['arrive','depart','checkin','checkout','guests'].forEach(function(key){current.searchParams.delete(key);});Object.keys(trip).forEach(function(key){current.searchParams.set(key,trip[key]);});history.replaceState(null,'',current.pathname+current.search+current.hash);
+      var current=new URL(location.href);['arrive','depart','checkin','checkout','guests'].forEach(function(key){current.searchParams.delete(key);});Object.keys(trip).forEach(function(key){current.searchParams.set(key,trip[key]);});history.replaceState(history.state,'',current.pathname+current.search+current.hash);
   }
   function showOpen(){renderBooking(trip.guests?'open':'needs-guests',trip.guests?datesOpen:groupNeeded);}
   function syncTrip() {

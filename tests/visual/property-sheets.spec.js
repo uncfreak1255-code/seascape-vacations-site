@@ -29,7 +29,7 @@ test('the dates calendar fills the booking fields and the bottom bar', async ({ 
   const sheet = page.locator('#g-sheet-dates');
   await expect(sheet).toBeVisible();
   await expect(sheet.locator('.g-sheet-title')).toHaveText('Select check-in date');
-  await expect(sheet.locator('.g-sheet-save')).toBeEnabled();
+  await expect(sheet.locator('.g-sheet-save')).toBeDisabled();
   const days = sheet.locator('.g-cal-day:not([disabled])');
   await days.nth(10).click();
   await expect(sheet.locator('.g-sheet-title')).toHaveText('Select check-out date');
@@ -54,6 +54,7 @@ test('the calendar has one tab stop, arrow keys move between days, and a tap bes
   await expect(sheet).toBeVisible();
   await expect(sheet.locator('.g-cal-day[tabindex="0"]')).toHaveCount(1);
   const first = sheet.locator('.g-cal-day[tabindex="0"]');
+  await expect(first).toBeVisible();
   const firstDate = await first.getAttribute('data-date');
   await first.focus();
   await page.keyboard.press('ArrowRight');
@@ -134,7 +135,8 @@ test('dates without a guest count open the guests sheet from the sticky bar', as
   const sheet = page.locator('#g-sheet-guests');
   await expect(sheet).toBeVisible();
   await expect(sheet.locator('.g-sheet-title')).toHaveText(/who/i);
-  await sheet.locator('#g-sheet-guests-select').selectOption('4');
+  for (let n = 1; n < 4; n += 1) await sheet.locator('[data-guest-step="1"]').click();
+  await sheet.locator('.g-sheet-save').click();
   await expect(page.locator('dialog[open]')).toHaveCount(0);
   await expect(page.locator('.g-guests')).toHaveValue('4');
 });
@@ -159,7 +161,12 @@ for (const { name, from, to, guests, sheet: id, says } of refused) {
     await expect(sheet.locator('.g-sheet-sub')).toBeVisible();
     await expect(sheet.locator('.g-sheet-sub')).toHaveText(says);
     await expect(sheet).toHaveAccessibleName(says);
-    if (id === '#g-sheet-guests') await sheet.locator('select').selectOption('4');
+    if (id === '#g-sheet-guests') {
+      // The sheet opens on the most this home takes, so Save alone makes the group fit.
+      await expect(sheet.locator('output')).toHaveText('12');
+      await sheet.locator('.g-sheet-save').click();
+      await expect(page.locator('.g-guests')).toHaveValue('12');
+    }
     else {
       await sheet.locator(`[data-date="${plus(t, 20)}"]`).click();
       await expect(sheet.locator('.g-sheet-sub')).not.toHaveText(says);

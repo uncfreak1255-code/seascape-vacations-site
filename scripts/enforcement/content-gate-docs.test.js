@@ -102,6 +102,8 @@ test("content and design guidance route by the kind of file being changed", () =
     "src/_data/propertyLocations.js",
     "src/assets/js/catalog-trip-text.js",
     "src/assets/js/property-sheets.js",
+    "src/assets/js/property-trip-calendar.js",
+    "src/assets/js/property-trip-picker.js",
     "src/assets/js/trip-sheet.js"
   ]) {
     assert.equal(ruleLoadsFor(contentGate, file), true, `reader copy and its producer should load content guidance: ${file}`);
