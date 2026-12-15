@@ -112,7 +112,7 @@
 
 - tone risks: sounding like a legal disclaimer, attacking other businesses, or padding with tourism adjectives
 - generic or mechanical patterns to kill: curated, seamless, luxury-as-filler, not-just-but-also
-- proof or specificity checks: quotes stay verbatim, including Florian Lasserre's original spelling; Sunbiz document number only if the 2026-11-21 search still showed Active
+- proof or specificity checks: quotes stay verbatim, including the guest's original spelling; Sunbiz document number only if the 2026-11-21 search still showed Active
 - customer wording kept where it sounds natural; SEO-tool phrasing removed where it sounds manufactured
 
 ## Release Gate Checklist
