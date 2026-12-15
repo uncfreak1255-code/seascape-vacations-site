@@ -3,6 +3,7 @@ const os = require("os");
 const path = require("path");
 const test = require("node:test");
 const assert = require("node:assert/strict");
+const poolHeat = require("../../src/_data/poolHeat");
 
 const {
   generateLlmsPropertiesBlock,
@@ -77,7 +78,7 @@ test("regenerates llms and property template fact surfaces from fallback JSON", 
   fs.writeFileSync(fallbackPath, `${JSON.stringify([properties[1]], null, 2)}\n`);
   fs.writeFileSync(
     llmsPath,
-    "# Seascape Vacations\n\n## Properties\n\n- stale property text\n\n## Book Direct\n\n- keep this\n"
+    "# Seascape Vacations\n\n- Heated pool vacation rental in Bradenton: stale heat answer. https://example.com/heated/\n\n## Properties\n\n- stale property text\n\n## Book Direct\n\n- keep this\n"
   );
   fs.writeFileSync(
     templatePath,
@@ -115,6 +116,9 @@ test("regenerates llms and property template fact surfaces from fallback JSON", 
   assert.match(llms, /Bradenton Pool Home.*3BR\/3\.5BA.*sleeps 10/);
   assert.doesNotMatch(llms, /stale property text/);
   assert.match(llms, /## Book Direct\n\n- keep this/);
+  assert.ok(llms.includes(`- Heated pool vacation rental in Bradenton: ${poolHeat.aiAnswer} https://example.com/heated/\n`));
+  fs.writeFileSync(llmsPath, llms.replace("- Heated pool vacation rental in Bradenton:", "- Heated pools:"));
+  assert.throws(() => regeneratePropertySurfaces({ projectRoot: dir, fallbackPath, llmsPath, dryRun: true }), /heated-pool answer/);
 
   const template = fs.readFileSync(templatePath, "utf8");
   assert.match(template, /"numberOfBedrooms": 3/);

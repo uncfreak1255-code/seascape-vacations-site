@@ -122,7 +122,7 @@ test("checkout smoke rejects wrong prices, blurred manual terms and schema-only 
       const teaser = "Compare optional checkout heat with separately arranged heat. The Coastal and Relaxing Oasis have no charge.";
       assert.ok(html.includes(teaser), "IMG heat teaser must describe both paths");
       const staleTeaser = html.replace(teaser, "Pool heat is $40 a night, capped at $280, with no charge at The Coastal or Relaxing Oasis.");
-      assert.throws(() => validate(staleTeaser), /manual cap qualification.*missing current live marker/);
+      assert.throws(() => validate(staleTeaser), /stale live marker.*arranged separately/);
     }
     if (slug === SLUGS[0]) {
       const schemaOnly = html.replace(/(<script\b[^>]*type="application\/ld\+json"[^>]*>)([\s\S]*?)(<\/script>)/gi,

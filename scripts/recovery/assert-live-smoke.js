@@ -84,14 +84,6 @@ function validateTargetResponse(target, response) {
   }
 
   // The shared checkout validator covers the two stay pages and six paid-home rules, without assuming a working night selector.
-  if (target.path === "/stays/vacation-rentals-with-pool-and-hot-tub/") {
-    const pageCopy = response.body.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
-    requireIncludes(target.path, pageCopy, [
-      "$40 per night, capped at $280 per stay",
-      "There is no charge for pool heat at The Coastal.",
-      "Approved long-stay flat rates still apply"
-    ]);
-  }
   validateOrdinaryPetInquiry(target.path, response.body, requireIncludes, requireExcludes);
   validateIncludedPoolHeat(target.path, response.body, requireIncludes, requireExcludes);
   validateCheckoutPoolHeat(target.path, response.body, requireIncludes, requireExcludes);
