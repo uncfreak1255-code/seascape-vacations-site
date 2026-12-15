@@ -125,8 +125,8 @@ test("visual regression cancels superseded pull request runs", () => {
 
 test("visual gate uses two workers and a 60-minute budget on hosted macOS", () => {
   const workflow = readWorkflow("playwright-visual.yml");
-  assert.match(workflow, /run-visual-tests\.js --workers=2\b/);
-  assert.match(workflow, /^    timeout-minutes: 60$/m);
+  assert.equal(workflow.match(/run-visual-tests\.js --workers=2\b/g)?.length, 2, "both jobs");
+  assert.equal(workflow.match(/^    timeout-minutes: 60$/gm)?.length, 2, "both jobs");
 });
 
 test("CI speed lane keeps non-rendering package commands off expensive visual gates", () => {
@@ -220,9 +220,9 @@ function ownerEvent(eventName, overrides = {}) {
 }
 
 test("PR visual and e2e checks always run on hosted macOS, whoever opens the PR", () => {
-  for (const file of ["playwright-visual.yml", "e2e-flows.yml"]) {
+  for (const [file, jobs] of [["playwright-visual.yml", 2], ["e2e-flows.yml", 1]]) {
     const runners = [...readWorkflow(file).matchAll(/^ +runs-on: (.+)$/gm)].map(([, runner]) => runner);
-    assert.deepEqual(runners, ["macos-latest"], file);
+    assert.deepEqual(runners, Array(jobs).fill("macos-latest"), file);
   }
 });
 

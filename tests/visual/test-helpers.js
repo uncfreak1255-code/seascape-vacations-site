@@ -186,7 +186,7 @@ async function gotoMarketingRoute(page, routeConfig) {
   await stabilizeVisualFreshnessCopy(page);
 }
 
-async function prepareFullPageScreenshot(page) {
+async function assertRoutePhotosLoad(page) {
   await page.evaluate(async () => {
     for (const image of document.images) {
       if (image.loading === "lazy") {
@@ -229,6 +229,10 @@ async function prepareFullPageScreenshot(page) {
     })
     .map(node => ({property: node.dataset.propertyPhoto, src: node.currentSrc || node.dataset.src || "unavailable"})));
   if (badPhotos.length) throw new Error("Refusing visual proof: property photos missing or mismatched " + JSON.stringify(badPhotos));
+}
+
+async function prepareFullPageScreenshot(page) {
+  await assertRoutePhotosLoad(page);
   await waitForFonts(page);
   await waitForStableLayout(page);
 
@@ -252,6 +256,7 @@ function axeBlocking(violations) {
 }
 
 module.exports = {
+  assertRoutePhotosLoad,
   axeBlocking,
   withoutPhotoStrips,
   closeTripSheet,

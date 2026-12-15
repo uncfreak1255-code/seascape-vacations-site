@@ -17,10 +17,24 @@ column before pushing; read the CI column when a PR check is red.
 | `npm run audit:deps` | `npm audit` at moderate on production dependencies | `release-safety` |
 | `node scripts/enforcement/run-visual-tests.js tests/visual/accessibility.spec.js` | existing desktop/mobile accessibility assertions with the installed lockfile | inside required `release-safety` when dependency manifests or that workflow change |
 | `npm run test:e2e` | 19 guest-flow journeys (desktop and mobile Chromium) against a fresh build | `e2e-flows` |
-| `npm run test:visual` | Playwright screenshot diffs against `tests/visual/__screenshots__/` plus the axe spec | `visual-regression` |
+| `npm run test:visual` | everything in `tests/visual/`: both rows below in one run | split across the two jobs below |
+| `npm run test:visual -- --grep-invert @screenshot` | clicks, links, overflow, state, images and axe accessibility | `browser-functional` |
+| `npm run test:visual -- --grep @screenshot` | screenshot diffs against `tests/visual/__screenshots__/` | `visual-regression` |
 | `npm run perf:budget` / `npm run perf:ratchet` | Lighthouse budgets in `lighthouserc.js` and the byte-size ratchet | `performance-budget` |
 | `npm run verify:preview-surface -- <url>` | homepage, property and booking-handoff assertions against a served `_site` | `preview-surface` |
 | post-deploy smoke trio in `docs/process/post-merge-runtime-proof-checklist.md` | the live production site | `live-smoke` |
+
+Once its tests ran, a red `browser-functional` is never a picture difference:
+a page behavior, image or accessibility check failed. A red `visual-regression`
+usually means a page looks different from its committed picture. It can also be
+a one-off load timeout, which the summary lists under "Other test failures"; a
+lasting load or image failure turns both jobs red. Either job can also fail
+before its tests, on install or build; read the failed step first.
+
+A test that compares pixels carries the `@screenshot` tag and lives in
+`tests/visual/visual.spec.js`. `scripts/enforcement/visual-job-split.test.js`
+fails when a test would run in neither job or both, when an untagged test
+compares pixels, or when a pictured route loses its functional image check.
 
 The visual runner holds the existing `repo-build` lock through its build,
 browser run and server shutdown. A competing build or safe-commit proof in
@@ -43,14 +57,14 @@ axe accessibility checks.
 
 Dependency-manifest and release-workflow changes also install locked Chromium and run the complete existing accessibility spec inside `release-safety`. A failed browser result fails that required job; optional or cancelled visual results do not substitute for it. The dependency comparison fails when its Git range cannot be read.
 
-The visual workflow uses two workers and a 60-minute budget on hosted macOS.
+Both jobs in the visual workflow use two workers and a 60-minute budget on hosted macOS.
 One worker timed out at 30 minutes on 2026-12-02 (834 tests). A four-run, counterbalanced local trial on 2026-11-03
 reduced median full-suite time from 934.9s to 470.4s (49.7%) with identical
 616 passed / 38 skipped results and no retries. Assertions, baselines and
 tolerances stayed fixed. Local defaults remain one worker; use `--workers=2`
 to reproduce the measured concurrency. CI uploads the native JSON results as
-`visual-results` for seven days on success or failure, alongside the existing
-failure reports. The visual workflow retains its existing checkout because its
+`functional-results` and `visual-results` for seven days on success or failure,
+alongside each job's failure reports. The visual workflow retains its existing checkout because its
 blobless trial did not establish a repeatable benefit.
 
 The hosted release and performance jobs keep full commit history for range
@@ -70,7 +84,7 @@ and a red one does not block a merge by itself; read it anyway.
 | --- | --- | --- | --- | --- |
 | `release-safety.yml` | `release-safety`, then `build` | every PR to `main` and every push to `main` | `ubuntu-latest` | yes, both |
 | `performance-budget.yml` | `performance-budget` | every PR to `main` (no paths filter, so it always reports), daily 09:17 UTC, manual | `ubuntu-latest` | yes; docs/test-only PRs report without running Lighthouse |
-| `playwright-visual.yml` (Playwright Visual Gate) | `visual-regression` | PRs to `main` that touch `src/**`, `eleventy.config.js`, `playwright.config.js`, `tests/visual/**`, the visual scripts or `package-lock.json`; docs-only PRs skip it | `macos-latest` for every PR | no |
+| `playwright-visual.yml` (Playwright Visual Gate) | `browser-functional` and `visual-regression`, in parallel | PRs to `main` that touch `src/**`, `eleventy.config.js`, `playwright.config.js`, `tests/visual/**`, the visual scripts or `package-lock.json`; docs-only PRs skip it | `macos-latest` for every PR | no |
 | `e2e-flows.yml` (E2E Guest Flows) | `e2e-flows` | PRs to `main` that touch `src/**`, `eleventy.config.js`, `e2e.config.ts`, `tests/e2e/**`, `scripts/enforcement/serve-static.js` or `package*.json` | `macos-latest` for every PR | no |
 | `preview-surface.yml` | `preview-surface` | every PR to `main` | `ubuntu-latest` | no, by design |
 | `sawyer-hold.yml` | `sawyer-hold` | every PR event, label added or removed included; runs the base copy (`pull_request_target`) | `ubuntu-latest` | not yet; fails while a hold label such as `needs-sawyer` or `do-not-merge` is on. Joins the `main` ruleset after its first green runs (Sawyer approved, 2026-12-11) |
@@ -110,8 +124,8 @@ agent PR carries Sawyer's account, so routing by actor sent them all there.
   failed on every PR: #1154 committed pictures rendered outside the workflow
   (Linux text rendering), which never match hosted macOS. Only the workflow's
   bot commit may change a baseline.
-- Each `npm run test:visual` (and the CI job summary) ends with "Visual
-  failures: new vs inherited", which compares the run with
+- Each `npm run test:visual` (and each CI job summary) ends with "Visual run
+  observation", which compares the run with
   `tests/visual/known-failures.json`, the failures `main` already had. Only
   "New" ones can come from your PR. The exit code is unchanged. A PR that
   refreshes baselines or fixes a listed test removes those entries in the same
