@@ -2,35 +2,13 @@ import { test as base } from "@e2e-dev/web";
 import { expect } from "e2e";
 import type { Browser } from "@e2e-dev/web";
 
-import { installLocalOnlyRoutes, properties } from "./site-flows-network";
+import { createNetworkState, installFixtureClock, installLocalOnlyRoutes, properties } from "./site-flows-network";
 import type { NetworkState } from "./site-flows-network";
 
 const test = base.extend<{ network: NetworkState }>({
   network: [async ({ browser }, use) => {
-    const state: NetworkState = {
-      availabilityCalls: [],
-      availabilityReplies: [],
-      checkoutRequests: [],
-      ownerPosts: [],
-      ownerPostStatuses: [],
-      guestCaptures: [],
-      guestCaptureStatuses: [],
-      blockedExternalRequests: [],
-    };
-
-    await browser.addInitScript(`(() => {
-      const NativeDate = Date;
-      const fixedTime = NativeDate.parse("2026-10-04T12:00:00.000Z");
-      function FixtureDate(...args) {
-        if (!new.target) return new NativeDate(fixedTime).toString();
-        return new NativeDate(...(args.length ? args : [fixedTime]));
-      }
-      FixtureDate.prototype = NativeDate.prototype;
-      Object.setPrototypeOf(FixtureDate, NativeDate);
-      FixtureDate.now = () => fixedTime;
-      globalThis.Date = FixtureDate;
-      Object.defineProperty(globalThis, "__siteE2eDateFixture", { value: fixedTime });
-    })();`);
+    const state = createNetworkState();
+    await installFixtureClock(browser);
     await installLocalOnlyRoutes(browser, state);
     await use(state);
   }, { auto: true }],

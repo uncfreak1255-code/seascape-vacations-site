@@ -19,6 +19,8 @@ and runs the journeys on desktop and mobile Chromium.
 | Owner inquiry and guest email capture | The same suite exercises validation, interception, and retry against fake responses. |
 | Guide and collection handoff | `tests/e2e/guide-handoff.e2e.ts` and the guide detour case in `site-flows.e2e.ts` check onward navigation and preservation of trip details. |
 
+To see one booking state with a screenshot and receipt, run `npm run drive -- --help`; its states and transitions are in `docs/architecture/state-machines.md` section 2.
+
 Keep the existing network interception enabled. Use synthetic inputs and
 the local runner for checkout and form submission journeys. Keep screenshots,
 traces and server logs from the run when investigating a failure.

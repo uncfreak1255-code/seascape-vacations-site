@@ -7,6 +7,8 @@ export type AvailabilityReply = {
   bookable: boolean;
   reason?: string | null;
   minimumStay?: number | null;
+  /** The answer waits for this, so the page stays in its checking state. */
+  hold?: Promise<void>;
 };
 
 export type NetworkState = {
@@ -18,7 +20,22 @@ export type NetworkState = {
   guestCaptures: Array<Record<string, unknown>>;
   guestCaptureStatuses: number[];
   blockedExternalRequests: string[];
+  /** Homes named in availability answers; defaults to `properties`. */
+  availabilityHomes?: string[];
 };
+
+export function createNetworkState(): NetworkState {
+  return {
+    availabilityCalls: [],
+    availabilityReplies: [],
+    checkoutRequests: [],
+    ownerPosts: [],
+    ownerPostStatuses: [],
+    guestCaptures: [],
+    guestCaptureStatuses: [],
+    blockedExternalRequests: [],
+  };
+}
 
 export const properties = [
   "dockside-dreams",
@@ -28,6 +45,23 @@ export const properties = [
   "bradenton-pool-home",
   "blue-house",
 ];
+
+/** Fixes the page's clock at 2026-10-04 so trip dates never fall into the past. */
+export async function installFixtureClock(browser: Browser) {
+  await browser.addInitScript(`(() => {
+    const NativeDate = Date;
+    const fixedTime = NativeDate.parse("2026-10-04T12:00:00.000Z");
+    function FixtureDate(...args) {
+      if (!new.target) return new NativeDate(fixedTime).toString();
+      return new NativeDate(...(args.length ? args : [fixedTime]));
+    }
+    FixtureDate.prototype = NativeDate.prototype;
+    Object.setPrototypeOf(FixtureDate, NativeDate);
+    FixtureDate.now = () => fixedTime;
+    globalThis.Date = FixtureDate;
+    Object.defineProperty(globalThis, "__siteE2eDateFixture", { value: fixedTime });
+  })();`);
+}
 
 export async function installLocalOnlyRoutes(browser: Browser, state: NetworkState) {
   await browser.route("**/*", async (route) => {
@@ -54,6 +88,7 @@ export async function installLocalOnlyRoutes(browser: Browser, state: NetworkSta
     if (isLocal && url.pathname === "/.netlify/functions/booking-availability") {
       state.availabilityCalls.push(url.href);
       const reply = state.availabilityReplies.shift() ?? { bookable: true, reason: null, minimumStay: 2 };
+      await reply.hold;
       if (reply.status && reply.status >= 400) {
         await route.fulfill({ status: reply.status, json: { ok: false } });
         return;
@@ -64,7 +99,7 @@ export async function installLocalOnlyRoutes(browser: Browser, state: NetworkSta
           ok: true,
           arrive: url.searchParams.get("arrive"),
           depart: url.searchParams.get("depart"),
-          homes: properties.map((slug) => ({
+          homes: (state.availabilityHomes ?? properties).map((slug) => ({
             slug,
             bookable: reply.bookable,
             reason: reply.reason ?? null,

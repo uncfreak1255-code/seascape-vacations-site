@@ -46,6 +46,7 @@
     "seo:links:plan": "python3 .agents/skills/internal-link-targeting/scripts/analyze_internal_link_graph.py --repo . --format markdown",
     "test:visual": "node scripts/enforcement/run-visual-tests.js",
     "proof:visual": "node scripts/enforcement/capture-visual-proof.js",
+    "drive": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/enforcement/drive.js",
     "test:e2e": "npm run build && E2E_TELEMETRY_DISABLED=1 e2e run",
     "test:visual:update": "node scripts/enforcement/run-visual-tests.js --update-snapshots",
     "test:visual:install": "playwright install chromium",
