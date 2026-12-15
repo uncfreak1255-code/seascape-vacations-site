@@ -79,7 +79,7 @@ completion never navigates.
 | pending | HTTP/network/missing calendar | failed; listing fallback, no open claim |
 | pending | obsolete response | ignore |
 | needs-guests | fitting group | reuse same-date answer; open |
-| open/failed | unchanged explicit submit | checkout/listing handoff |
+| open/failed | unchanged explicit submit | checkout/listing handoff; over confirm limit: ask section |
 | invalid | submit after reverting input | recompute state |
 | booked/restricted/none | explicit submit | catalog/arrival focus/arrival focus |
 

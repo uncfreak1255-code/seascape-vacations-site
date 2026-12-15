@@ -35,7 +35,8 @@ function parseArgs(argv) {
     if (arg === "--route") { options.routes.push(argv[++index]); continue; }
 
     if (arg === "--help") {
-      console.log("Usage: node scripts/enforcement/capture-visual-proof.js [--out-dir <path>] [--base-url <url>]");
+      console.log("Usage: node scripts/enforcement/capture-visual-proof.js [--out-dir <path>] [--base-url <url>] [--route <path>]...");
+      console.log("  --route <path>  capture only this route; repeat for more (default: every route in tests/visual/routes.js)");
       process.exit(0);
     }
 
