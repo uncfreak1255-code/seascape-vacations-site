@@ -7,6 +7,7 @@ const {
   sentenceHash
 } = require("../../scripts/enforcement/stay-number-baseline");
 const poolHeat = require("./poolHeat");
+const { collectHandTypedHeatPrices } = require("./stayHeatPrices");
 const { NUMBER, catalogHomeCountWord, numberWord } = require("../../scripts/enforcement/home-count-word");
 
 const SLEEPS_FACT = /\b(?:sleep(?:s|ing)?(?:\s+up\s+to)?|hold)\s+\d+(?:\s*[-–-]\s*\d+)?\b/i;
@@ -34,7 +35,6 @@ const ALL_COUNT_FACT = new RegExp(
   "i"
 );
 const TOKEN = /\{(sleeps-phrase|sleeps-matching|br-matching|ba-matching|sleeps|br|ba|heat|homes|matching|tub-homes|pool-heat)(?::([a-z0-9-]+))?\}/g;
-const POOL_HEAT_PRICE = /(?=[^.!?]*\$\s?\d)(?=[^.!?]*\b(?:heat(?:ed|ing)?|capped)\b)[^.!?]+/i;
 const NUMBER_WORD = /\b(?:zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|dozen|score|\d+(?:\.\d+)?)\b/gi;
 const FACT_TERM = /\b(?:guests?|sleep(?:s|ing)?|bedrooms?|bath(?:s|rooms?)?|homes?|houses?|propert(?:y|ies)|heat(?:ed|ing)?|rooms?)\b/gi;
 const NEAR_WORDS = 4;
@@ -284,13 +284,8 @@ function collectStayNumberCandidates(page) {
 }
 
 function collectHandTypedStayFacts(page) {
-  const hits = [];
+  const hits = collectHandTypedHeatPrices(page);
   visitStrings(page, (text) => {
-    // No baseline exception: a heat price always comes from {pool-heat:...}.
-    const heatPrice = stripStayMarkup(text).match(POOL_HEAT_PRICE);
-    if (heatPrice) {
-      hits.push({ label: "pool-heat price", match: heatPrice[0].trim(), excerpt: heatPrice[0].trim() });
-    }
     for (const hit of collectNearbyNumberFacts(text)) {
       if (allowedStayNumberSentence(hit.excerpt || hit.match, page)) {
         continue;

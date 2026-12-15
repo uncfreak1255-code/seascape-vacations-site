@@ -41,10 +41,18 @@ Copy differences beyond #1238:
   the instruction conflicted with the rest of the answer.
 - Answers that lacked the weather sentence gain it.
 - The pool-and-hot-tub introduction gains the Relaxing Oasis exception.
+- The heated-pool page's own rewording of the free-home facts now uses the shared
+  sentences, so it says "heat" rather than "warming".
+- The heated-pool link line in `llms.txt` drops the price and says the page
+  explains how optional heat works.
+
+Four `$40/day` rows in `stayNumberBaseline.json` matched no current page and are
+removed. Stay pages using the shared passages take their sitemap date from the
+policy files as well as their own entry.
 
 Source files changed in this batch: `src/_data/seoPages.json`,
 `src/_data/poolHeatPolicy.json`, `src/_data/poolHeat.js`,
-`src/_data/stayFacts.js`, `src/_data/stayNumberBaseline.json`,
+`src/_data/stayFacts.js`, `src/_data/stayHeatPrices.js`, `src/_data/stayNumberBaseline.json`,
 `src/_includes/layouts/property.njk`, `src/ai/summary.json.njk`, `src/llms.txt`.
 
 Research and Compound Writing are skipped: the wording is already approved and

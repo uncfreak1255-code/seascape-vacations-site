@@ -1,19 +1,24 @@
 "use strict";
 
-// Finds pool-heat prices that omit how the heat is bought. The nightly rate and
-// the stay cap apply only to heat arranged separately with us; checkout shows
+// Finds pool-heat prices other than the one approved sentence, which says the
+// nightly rate and stay cap apply to heat arranged separately. Checkout shows
 // its own price. Scans whole built files, so a new page needs no registration.
 const fs = require("node:fs");
 const path = require("node:path");
 const { nightlyRate, separateStayCap } = require("../../src/_data/poolHeatPolicy.json");
+const poolHeat = require("../../src/_data/poolHeat");
 
 const SCANNED_EXTENSIONS = new Set([".html", ".json", ".txt", ".xml", ".md"]);
 const INLINE_TAG = /<\/?(?:a|abbr|b|em|i|mark|small|span|strong|sub|sup|u)\b[^>]*>/gi;
-const SEPARATE = /\barrang\w*\b[^.!?]*\bseparately\b|\bseparately arranged\b|\bseparate arrangements?\b/i;
-const CAP = new RegExp(`\\$\\s?${separateStayCap}\\b`);
-const RATE = new RegExp(`\\$\\s?${nightlyRate}(?:\\.00)?\\s*(?:\\/|per|a|each|for each)\\s*(?:selected\\s+)?(?:night|day)\\b`, "i");
-const HEAT_OR_CAP = /\bheat(?:ed|ing)?\b|\bcap(?:ped|s)?\b/i;
-const RETIRED = /per selected night|choose (?:the number of|how many) nights|no per-stay cap|not a checkout toggle|cannot turn it on in the booking form|whole-stay add-on/i;
+const APPROVED_PRICE = poolHeat["separate-rate"].replace(/\.$/, "");
+const SEPARATE = /\bseparate arrangements?\b|\barranged separately\b/i;
+const MONEY = /\$\s?(\d[\d,]*(?:\.\d+)?)|\bUSD\s?(\d+)|\b(\d+|[a-z]+(?:-[a-z]+)?)\s+(?:US\s+)?dollars?\b/gi;
+const PER_TIME = /^[^$.!?]{0,20}?(?:\b|\/)(?:nights?|nightly|nt|days?|daily|stay)\b/i;
+const LIMIT = /\b(?:cap(?:ped|s)?|max(?:imum)?|up to|more than|limit(?:ed)?)\b[^$]{0,15}$/i;
+const HEAT = /(?<!\b(?:summer|midday|afternoon|florida)\s)\bheat(?:ing|ers?)?\b|\bwarm(?:ing|ed)?\s+pool/i;
+const HEAT_OR_HEATED = /\bheat(?:ed|ing|ers?)?\b|\bwarm(?:ing|ed)?\s+pool/i;
+const POLICY_AMOUNTS = new Set([String(nightlyRate), String(separateStayCap)]);
+const RETIRED = /per selected night|no per-stay cap|not a checkout toggle|cannot turn it on in the booking form|whole-stay add-on|\b(?:choose|pick|select)\b[^.!?]{0,25}\bnights?\b[^.!?]*\b(?:checkout|heat(?:ed)?)\b|choose (?:the number of|how many) nights/i;
 
 function decode(text) {
   return text
@@ -39,38 +44,52 @@ function jsonOrRaw(text) {
   }
 }
 
-// Visible text, attribute values (meta descriptions, labels, data attributes)
-// and script bodies are all public copy to a search or answer engine.
-function publicTexts(body, extension) {
-  if (extension === ".json") return jsonOrRaw(body).flatMap((text) => publicTexts(text, ".html"));
-  if (extension !== ".html") return body.split(/\n/);
-  const texts = [];
-  const markup = body.replace(/<(script|style)\b[^>]*>([\s\S]*?)<\/\1>/gi, (match, tag, content) => {
-    if (tag.toLowerCase() === "script") {
-      texts.push(...jsonOrRaw(content).flatMap((text) => text.replace(/<[^>]+>/g, " ").split(/\n/)));
-    }
+// Ordered passages: visible text, each attribute value (meta descriptions,
+// labels) and each script body. All are public copy to a search or answer engine.
+function publicPassages(body, extension) {
+  if (extension === ".json") return [jsonOrRaw(body)];
+  if (extension !== ".html") return [body.split(/\n/)];
+  const passages = [];
+  const markup = body.replace(/<(script|style)\b[^>]*>([\s\S]*?)<\/\1>/gi, (block, tag, content) => {
+    if (tag.toLowerCase() === "script") passages.push(jsonOrRaw(content).flatMap((text) => text.split(/\n/)));
     return "\n";
   });
-  for (const match of markup.matchAll(/=\s*(?:"([^"]*)"|'([^']*)')/g)) texts.push(match[1] || match[2] || "");
-  texts.push(...markup
-    .replace(/\s+/g, " ")
-    .replace(INLINE_TAG, " ")
-    .replace(/<[^>]+>/g, "\n")
-    .split(/\n/));
-  return texts;
+  for (const match of markup.matchAll(/=\s*(?:"([^"]*)"|'([^']*)')/g)) passages.push([match[1] || match[2] || ""]);
+  passages.push(markup.replace(/\s+/g, " ").replace(INLINE_TAG, " ").replace(/<[^>]+>/g, "\n").split(/\n/));
+  return passages;
+}
+
+function sentencesOf(blocks) {
+  return blocks
+    .flatMap((block) => decode(block).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ")
+      .replaceAll(APPROVED_PRICE, " ").split(/[.!?](?=\s|["'<]|$)/))
+    .map((sentence) => sentence.trim())
+    .filter((sentence) => /\w/.test(sentence));
+}
+
+// The price may follow its subject: a question, a table cell, a line wrap.
+function isHeatPrice(sentence, previous) {
+  for (const match of sentence.matchAll(MONEY)) {
+    const before = sentence.slice(0, match.index);
+    const after = sentence.slice(match.index + match[0].length);
+    if (!PER_TIME.test(after) && !LIMIT.test(before)) continue;
+    if (HEAT.test(sentence) || HEAT.test(previous)) return true;
+    if (POLICY_AMOUNTS.has(match[1] || match[2]) && HEAT_OR_HEATED.test(sentence)) return true;
+  }
+  return false;
 }
 
 function findPoolHeatClaimErrors(body, extension = ".html") {
   const errors = new Set();
-  for (const text of publicTexts(body, extension)) {
-    for (const part of decode(text).split(/[.!?](?=\s|["'<]|$)/)) {
-      const sentence = part.replace(/\s+/g, " ").trim();
+  for (const blocks of publicPassages(body, extension)) {
+    let previous = "";
+    for (const sentence of sentencesOf(blocks)) {
       if (RETIRED.test(sentence)) errors.add(`retired checkout wording: ${sentence}`);
       if (/individual nights cannot be selected/i.test(sentence) && !SEPARATE.test(sentence)) {
         errors.add(`night limit without "separate arrangements": ${sentence}`);
       }
-      const priced = HEAT_OR_CAP.test(sentence) && (CAP.test(sentence) || RATE.test(sentence));
-      if (priced && !SEPARATE.test(sentence)) errors.add(`price without "arranged separately": ${sentence}`);
+      if (isHeatPrice(sentence, previous)) errors.add(`price without "arranged separately": ${sentence}`);
+      previous = sentence;
     }
   }
   return [...errors];

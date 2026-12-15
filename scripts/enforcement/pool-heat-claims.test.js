@@ -33,6 +33,20 @@ test("the claim check rejects each unqualified form and accepts the shared passa
     ['<button data-note="Heat is capped at $280"></button>', ".html"],
     ["<p>Individual nights cannot be selected.</p>", ".html"],
     ["<p>Choose the number of nights at checkout.</p>", ".html"],
+    ["<p>Pick the nights you want heated.</p>", ".html"],
+    ["<p>Pool heat is optional. It costs $40 per night.</p>", ".html"],
+    ["<h3>What does pool heat cost?</h3><p>$40 per night, maximum $280.</p>", ".html"],
+    ["<td>Pool heat</td><td>$40 per night</td>", ".html"],
+    ["<p>Pool heat:<br>up to $280</p>", ".html"],
+    ["<p>Pool heat is $40 nightly.</p>", ".html"],
+    ["<p>Pool heat is $45 extra per night.</p>", ".html"],
+    ["<p>Pool heat is never more than $300 per stay.</p>", ".html"],
+    ["<p>Pool heat is forty dollars a night.</p>", ".html"],
+    ["<p>Pool heat is USD 40 per night.</p>", ".html"],
+    ["<p>Pool heater is $40/nt.</p>", ".html"],
+    ["<p>Pool heat at checkout is $40 per night, capped at $280 per stay, or it can be arranged separately.</p>", ".html"],
+    [JSON.stringify({ name: "Pool heat", price: "$40 per night" }), ".json"],
+    ["Pool heat is\n$40 per night", ".txt"],
     [JSON.stringify({ answer: OLD_SENTENCE }), ".json"],
     [`- Heated pools: ${OLD_SENTENCE}`, ".txt"],
     [`<p>${poolHeat["separate-rate"]}</p><p>${OLD_SENTENCE}</p>`, ".html"]
@@ -42,18 +56,27 @@ test("the claim check rejects each unqualified form and accepts the shared passa
   for (const [name, passage] of Object.entries(poolHeat)) {
     assert.deepEqual(findPoolHeatClaimErrors(`<p>${passage}</p>`), [], name);
   }
-  assert.deepEqual(findPoolHeatClaimErrors("<p>Parking is $40 per night. Heated pool.</p>"), []);
+  for (const unrelated of [
+    "<p>Parking is $40 per night. Heated pool.</p>",
+    "<li>Heated pool</li><li>From $280 per night</li>",
+    "<p>E-bikes are $50/day, easier in summer heat.</p>",
+    "<p>Parking tax is capped at $280 a year.</p>"
+  ]) assert.deepEqual(findPoolHeatClaimErrors(unrelated), [], unrelated);
 });
 
 test("stay entries cannot hand-type a pool-heat price, qualified or not", () => {
   const pages = seoPages.vacationer.filter((page) => !page.rehomeTo);
   assert.ok(pages.length > 0);
   for (const page of pages) assert.doesNotThrow(() => assertNoHandTypedStayFacts(page), page.slug);
-  for (const answer of [OLD_SENTENCE, poolHeat["separate-rate"], "Heat costs $45 a night."]) {
+  for (const answer of [OLD_SENTENCE, poolHeat["separate-rate"], "Heat costs $45 a night.",
+    "It is $40 per night, up to $280 per stay.", "{pool-heat:policy} It costs $45 per night.", "Pool heat is forty dollars a night."]) {
     const page = structuredClone(pages.find((entry) => entry.slug === "bradenton-vacation-rentals"));
     page.faqs[0].answer = answer;
     assert.throws(() => assertNoHandTypedStayFacts(page), /hand-typed pool-heat price/, answer);
   }
+  const page = structuredClone(pages.find((entry) => entry.slug === "bradenton-vacation-rentals"));
+  page.decisionHighlights = [{ label: "Optional Pool Heat", value: "$45 per night" }];
+  assert.throws(() => assertNoHandTypedStayFacts(page), /hand-typed pool-heat price/);
 });
 
 test("an unknown pool-heat passage stops the build", () => {

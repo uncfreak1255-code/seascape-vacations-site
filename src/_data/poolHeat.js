@@ -35,6 +35,9 @@ module.exports = {
   "separate-no-night-choice": say("separateNoNightChoice"),
   "separate-terms": say(...SEPARATE_TERMS),
   "free-homes": say(...FREE_HOMES),
+  coastal: say("coastal", "coastalAutomatic"),
+  "coastal-automatic": say("coastalAutomatic"),
+  "relaxing-oasis": say("relaxingOasis"),
   bookingNote: say("checkout", "separateExtras"),
   aiAnswer: [
     "Seascape manages private-pool Bradenton homes where the pool can be heated.",

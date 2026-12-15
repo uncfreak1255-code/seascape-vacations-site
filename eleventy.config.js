@@ -172,11 +172,20 @@ module.exports = function(eleventyConfig) {
     return seoPageHistory;
   }
 
+  // Shared pool-heat copy changes a page without touching its own entry.
+  function usesPoolHeatCopy(group, slug) {
+    const entry = require("./src/_data/seoPages.json")[group]?.find((page) => page.slug === slug);
+    return JSON.stringify(entry || "").includes("{pool-heat:");
+  }
+
   function seoPageContentTimestamp(group, slug, ...fallbackPaths) {
     const history = getSeoPageHistory();
     const entryTimestamp = history.get(`${group}/${slug}`);
     const governanceTimestamp = group === "vacationer"
       ? readLatestGitSearchTimestamp(`"${slug}"`, "src/_data/seoGovernance.js")
+      : null;
+    const poolHeatTimestamp = usesPoolHeatCopy(group, slug)
+      ? readLatestGitTimestamp("src/_data/poolHeatPolicy.json", "src/_data/poolHeat.js")
       : null;
     const ownerProofTimestamp = group === "owner"
       ? readLatestGitTimestamp(
@@ -186,6 +195,7 @@ module.exports = function(eleventyConfig) {
     const pageSpecificTimestamp = latestIsoString(
       entryTimestamp,
       governanceTimestamp,
+      poolHeatTimestamp,
       ownerProofTimestamp
     );
 
