@@ -62,11 +62,13 @@ Verify the owning PR and deployed revision before claiming publication:
 
 - Paid-property copy: `src/_data/poolHeatPolicy.json`, projected by the existing
   `property:truth:regen` into `src/_data/properties-fallback.json`; other property
-  facts and free-home policies remain in the fallback. Shared stay facts:
-  `src/_data/seoPages.json`.
+  facts and free-home policies remain in the fallback. Stay pages, `llms.txt`
+  and `ai/summary.json` render the same file through `src/_data/poolHeat.js`
+  (Site #1249).
 - Focused proof: `scripts/enforcement/property-pool-heat-invariants.test.js`
   and `scripts/enforcement/shared-property-pool-heat.test.js` cover both purchase
-  paths, exact-home identity, free exceptions and visible/schema parity.
+  paths, exact-home identity, free exceptions and visible/schema parity. `scripts/enforcement/pool-heat-claims.test.js`
+  scans every built file for a heat price without its separate-arrangement qualifier.
 - Confirm all six paid-property routes and both free homes after normal publication.
 - Expansion still requires an Analytics receipt opening the next batch,
   except Sawyer's 2026-11-17 authorization of `/stays/bradenton-vacation-rentals/`;

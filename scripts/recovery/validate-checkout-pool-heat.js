@@ -1,15 +1,18 @@
-const { paidHomes } = require("../../src/_data/poolHeatPolicy.json");
+const { findPoolHeatClaimErrors } = require("../enforcement/pool-heat-claims");
+const { paidHomes, sentences } = require("../../src/_data/poolHeatPolicy.json");
+const poolHeat = require("../../src/_data/poolHeat");
 
 const CHECKOUT_POOL_HEAT_TARGETS = [
   { path: "/stays/heated-pool-vacation-rentals-bradenton/", status: 200 },
   { path: "/stays/vacation-rentals-near-img-academy/", status: 200 }
 ];
+const POOL_AND_HOT_TUB_ROUTE = "/stays/vacation-rentals-with-pool-and-hot-tub/";
 const PAID_PROPERTY_ROUTES = Object.keys(paidHomes).map((slug) => `/properties/${slug}/`);
 
-const CHECKOUT_OPTION = "If pool heat appears at checkout on our booking site, it is optional.";
-const CHECKOUT_PRICE_CUE = "Check the price shown before you pay.";
-const MANUAL_RATE = "If you arrange pool heat separately with us, it is $40 per night, capped at $280 per stay.";
-const MANUAL_NIGHTS = "For heat arranged separately, a request before arrival covers the whole stay; a request after arrival covers all remaining nights.";
+const CHECKOUT_OPTION = sentences.checkout;
+const CHECKOUT_PRICE_CUE = sentences.checkoutPrice;
+const MANUAL_RATE = poolHeat["separate-rate"];
+const MANUAL_NIGHTS = sentences.separateNights;
 const STALE_CHECKOUT_COPY = [
   "not a checkout toggle", "cannot turn it on in the booking form",
   "you cannot pick individual nights.", "whole-stay add-on",
@@ -47,14 +50,6 @@ function validatePaidPropertyPoolHeat(route, html, requireIncludes, requireExclu
     "There is no charge for pool heat at The Coastal.",
     "Pool heat is included with every stay at Relaxing Oasis"
   ]);
-  for (const sentence of textOnly(html).split(/[.!?]/)) {
-    if (/capped at \$280\b/i.test(sentence)) {
-      requireIncludes(`${route} manual cap qualification`, sentence, ["arrange pool heat separately"]);
-    }
-    if (/individual nights cannot be selected/i.test(sentence)) {
-      requireIncludes(`${route} manual night qualification`, sentence, ["separate arrangements"]);
-    }
-  }
   const schemas = [...html.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)]
     .map((match) => JSON.parse(match[1]));
   const answer = schemas.find((schema) => schema["@type"] === "FAQPage")?.mainEntity
@@ -65,6 +60,16 @@ function validatePaidPropertyPoolHeat(route, html, requireIncludes, requireExclu
 }
 
 function validateCheckoutPoolHeat(route, html, requireIncludes, requireExcludes) {
+  // Every smoked page: no heat price without its separate-arrangement qualifier.
+  const claimErrors = findPoolHeatClaimErrors(html, ".html", { isGuide: route.startsWith("/guides/") });
+  if (claimErrors.length > 0) {
+    throw new Error(`${route} is serving stale live marker(s): ${claimErrors.join("; ")}`);
+  }
+  if (route === POOL_AND_HOT_TUB_ROUTE) {
+    requireIncludes(route, textOnly(html), [
+      poolHeat.checkout, MANUAL_RATE, sentences.coastal, "Approved long-stay flat rates still apply"
+    ]);
+  }
   const paidProperty = PAID_PROPERTY_ROUTES.includes(route);
   if (!paidProperty && !CHECKOUT_POOL_HEAT_TARGETS.some((target) => target.path === route)) return;
   requireExcludes(route, html.toLowerCase(), STALE_CHECKOUT_COPY);
@@ -78,10 +83,6 @@ function validateCheckoutPoolHeat(route, html, requireIncludes, requireExcludes)
     "There is no charge for pool heat at The Coastal.",
     "At Relaxing Oasis, pool heat comes with every stay at no extra charge."
   ]);
-  for (const sentence of visible.split(/[.!?]/).filter((part) => /capped at \$280\b/i.test(part))) {
-    requireIncludes(`${route} manual cap qualification`, sentence, ["arrange pool heat separately"]);
-  }
-
   if (route === CHECKOUT_POOL_HEAT_TARGETS[1].path) {
     requireIncludes(route, visible, ["The spa and the pool cannot warm at the same time.", "Pets are not permitted."]);
     return;

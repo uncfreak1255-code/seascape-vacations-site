@@ -105,6 +105,7 @@
     });
     bookingForm.querySelector('.g-form-status').textContent=message;
     bookingForm.dataset.availabilityState=state;
+    bookingForm.dataset.notice=tripNotice;
   }
   function setTrip(next){
     ['arrive','depart','guests'].forEach(key=>{delete trip[key];if(next[key])trip[key]=next[key];});

@@ -6,6 +6,8 @@ const {
   loadStayNumberBaseline,
   sentenceHash
 } = require("../../scripts/enforcement/stay-number-baseline");
+const poolHeat = require("./poolHeat");
+const { collectHandTypedHeatPrices } = require("./stayHeatPrices");
 const { NUMBER, catalogHomeCountWord, numberWord } = require("../../scripts/enforcement/home-count-word");
 
 const SLEEPS_FACT = /\b(?:sleep(?:s|ing)?(?:\s+up\s+to)?|hold)\s+\d+(?:\s*[-–-]\s*\d+)?\b/i;
@@ -32,7 +34,7 @@ const ALL_COUNT_FACT = new RegExp(
   `\\b(?:all|both)\\s+${HOME_COUNT}\\b(?!\\s*-?bedrooms?\\b)`,
   "i"
 );
-const TOKEN = /\{(sleeps-phrase|sleeps-matching|br-matching|ba-matching|sleeps|br|ba|heat|homes|matching|tub-homes|pool-heat-fee)(?::([a-z0-9-]+))?\}/g;
+const TOKEN = /\{(sleeps-phrase|sleeps-matching|br-matching|ba-matching|sleeps|br|ba|heat|homes|matching|tub-homes|pool-heat)(?::([a-z0-9-]+))?\}/g;
 const NUMBER_WORD = /\b(?:zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|dozen|score|\d+(?:\.\d+)?)\b/gi;
 const FACT_TERM = /\b(?:guests?|sleep(?:s|ing)?|bedrooms?|bath(?:s|rooms?)?|homes?|houses?|propert(?:y|ies)|heat(?:ed|ing)?|rooms?)\b/gi;
 const NEAR_WORDS = 4;
@@ -140,19 +142,11 @@ function resolveToken(kind, slug, page, catalog) {
   if (kind === "tub-homes") {
     return numberWord(tubHomeCount(catalog));
   }
-  if (kind === "pool-heat-fee") {
-    const fees = [...new Set(
-      (catalog || [])
-        .map((property) => {
-          const match = poolHeatText(property).match(/\$(\d+)/);
-          return match ? match[1] : "";
-        })
-        .filter(Boolean)
-    )];
-    if (fees.length !== 1) {
-      throw new Error(`stayFacts: {pool-heat-fee} needs one catalog dollar fee, found ${fees.join(" and ") || "none"}`);
+  if (kind === "pool-heat") {
+    if (typeof poolHeat[slug] !== "string") {
+      throw new Error(`stayFacts: unknown pool-heat passage {pool-heat:${slug || ""}}`);
     }
-    return `$${fees[0]}`;
+    return poolHeat[slug];
   }
 
   const property = propertyBySlug(catalog, slug);
@@ -290,7 +284,7 @@ function collectStayNumberCandidates(page) {
 }
 
 function collectHandTypedStayFacts(page) {
-  const hits = [];
+  const hits = collectHandTypedHeatPrices(page);
   visitStrings(page, (text) => {
     for (const hit of collectNearbyNumberFacts(text)) {
       if (allowedStayNumberSentence(hit.excerpt || hit.match, page)) {

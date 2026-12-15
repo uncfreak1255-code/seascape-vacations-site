@@ -71,7 +71,7 @@ test("repo instructions require the content gate and lint command for content PR
   assert.equal(claudeContentRule, "../../docs/agents/rules/content-gate.md");
   assert.equal(contentGate.includes("docs/process/content-quality-gate.md"), true);
   // The substantive-work route: research before drafting, the writing skills, and the
-  // live-smoke update. No lint can check these, so the rule must keep naming them.
+  // place the approved-fact page rules live. No lint can check these, so the rule must keep naming them.
   for (const route of ["docs/process/openseo.md", "`cw-draft`", "`cw-line-edit`", "independent voice review", "scripts/recovery/assert-live-smoke.js"]) {
     assert.equal(contentGate.includes(route), true, `content gate rule must keep the route: ${route}`);
   }

@@ -7,6 +7,22 @@
     "sarasota-luxe": "135881",
     "blue-house": "589288"
   },
-  "paidPolicy": "If pool heat appears at checkout on our booking site, it is optional. Check the price shown before you pay. If you arrange pool heat separately with us, it is $40 per night, capped at $280 per stay. For heat arranged separately, a request before arrival covers the whole stay; a request after arrival covers all remaining nights. For these separate arrangements, individual nights cannot be selected. Approved long-stay flat rates still apply, and inclusions already confirmed in your reservation messages are honored. For heat arranged separately, contact us to confirm the nights, total charge, payment instructions and heating start time. For late-day requests or mid-stay requests on an approved long-stay rate, we confirm the billable nights and price individually before payment. A request alone does not turn on the heat. Water temperature depends on the weather.",
-  "paidBookingNote": "If pool heat appears at checkout on our booking site, it is optional. For heat arranged separately and other optional extras, confirm the terms with us before you book."
+  "nightlyRate": 40,
+  "separateStayCap": 280,
+  "sentences": {
+    "checkout": "If pool heat appears at checkout on our booking site, it is optional.",
+    "checkoutPrice": "Check the price shown before you pay.",
+    "separateRate": "If you arrange pool heat separately with us, it is {rate} per night, capped at {cap} per stay.",
+    "separateNights": "For heat arranged separately, a request before arrival covers the whole stay; a request after arrival covers all remaining nights.",
+    "separateNoNightChoice": "For these separate arrangements, individual nights cannot be selected.",
+    "honored": "Approved long-stay flat rates still apply, and inclusions already confirmed in your reservation messages are honored.",
+    "separateConfirm": "For heat arranged separately, contact us to confirm the nights, total charge, payment instructions and heating start time.",
+    "separateReview": "For late-day requests or mid-stay requests on an approved long-stay rate, we confirm the billable nights and price individually before payment.",
+    "activation": "A request alone does not turn on the heat.",
+    "weather": "Water temperature depends on the weather.",
+    "separateExtras": "For heat arranged separately and other optional extras, confirm the terms with us before you book.",
+    "coastal": "There is no charge for pool heat at The Coastal.",
+    "coastalAutomatic": "At The Coastal, heat turns on automatically unless declined.",
+    "relaxingOasis": "At Relaxing Oasis, pool heat comes with every stay at no extra charge."
+  }
 }

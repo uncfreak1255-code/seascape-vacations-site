@@ -21,8 +21,8 @@ finding by how close it sits to one of these outcomes:
   data that search engines index.
 - A renamed cross-repo contract: `/.netlify/functions/*` paths, metrics
   `receipts[]` field names, or `verify:*` script names.
-- Visible copy changed on a smoke-asserted route without the matching update to
-  `scripts/recovery/assert-live-smoke.js`.
+- A page rule in `scripts/recovery/` loosened or removed so changed copy passes,
+  without evidence that the approved fact behind the rule changed.
 
 Internal or process wording that reaches reader copy is a finding. Design taste
 belongs to the rendered design-review lane, not this review.

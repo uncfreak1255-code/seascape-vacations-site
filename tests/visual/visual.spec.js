@@ -7,8 +7,10 @@ if (process.env.CI) {
   test.use({ trace: "retain-on-failure" });
 }
 
+// CI selects the screenshot job with this tag and the functional job with its
+// inverse. Only pixel comparisons carry it.
 for (const routeConfig of moneyRoutes.concat(require("./extra-property-routes"))) {
-  test(`${routeConfig.slug} matches the approved marketing baseline`, async ({ page }) => {
+  test(`${routeConfig.slug} matches the approved marketing baseline`, { tag: "@screenshot" }, async ({ page }) => {
     await gotoMarketingRoute(page, routeConfig);
     await prepareFullPageScreenshot(page);
 

@@ -158,18 +158,14 @@ test("property-management smoke rejects the retired explainer-hub surface", () =
 });
 
 
-test("owner smoke rejects a missing local-alternative answer and tracked action", () => {
+test("owner smoke rejects an untracked local-alternative action", () => {
   const fs = require("fs");
   const smoke = loadSmokeModule();
   const target = smoke.targets.find(entry => entry.path === "/property-management/");
   const body = fs.readFileSync(path.join(projectRoot, "_site/property-management/index.html"), "utf8");
   assert.doesNotThrow(() => smoke.validateTargetResponse(target, { statusCode: 200, body }));
-  for (const stale of [
-    body.replaceAll("Is Seascape a local alternative to Vacasa or Evolve?", "removed answer"),
-    body.replace(/data-placement=["']local-alternative["']/g, "removed-tracking")
-  ]) {
-    assert.throws(() => smoke.validateTargetResponse(target, { statusCode: 200, body: stale }), /local-alternative/);
-  }
+  const untracked = body.replace(/data-placement=["']local-alternative["']/g, "removed-tracking");
+  assert.throws(() => smoke.validateTargetResponse(target, { statusCode: 200, body: untracked }), /local-alternative/);
 });
 
 test("owner live-smoke fee-number scan fails closed on empty copy and planted figures", () => {

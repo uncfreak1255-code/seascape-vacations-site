@@ -122,7 +122,7 @@ test("checkout smoke rejects wrong prices, blurred manual terms and schema-only 
       const teaser = "Compare optional checkout heat with separately arranged heat. The Coastal and Relaxing Oasis have no charge.";
       assert.ok(html.includes(teaser), "IMG heat teaser must describe both paths");
       const staleTeaser = html.replace(teaser, "Pool heat is $40 a night, capped at $280, with no charge at The Coastal or Relaxing Oasis.");
-      assert.throws(() => validate(staleTeaser), /manual cap qualification.*missing current live marker/);
+      assert.throws(() => validate(staleTeaser), /stale live marker.*arranged separately/);
     }
     if (slug === SLUGS[0]) {
       const schemaOnly = html.replace(/(<script\b[^>]*type="application\/ld\+json"[^>]*>)([\s\S]*?)(<\/script>)/gi,
@@ -135,4 +135,23 @@ test("checkout smoke rejects wrong prices, blurred manual terms and schema-only 
       assert.throws(() => validate(differentAnswer), /visible FAQ parity.*missing current live marker/);
     }
   }
+});
+
+test("the live smoke accepts every page of the current build that it reads", () => {
+  const siteRoot = path.resolve(__dirname, "../../_site");
+  const pages = targets.filter((target) => target.status === 200);
+  assert.ok(pages.length > 1);
+  for (const target of pages) {
+    const file = path.join(siteRoot, target.path.endsWith("/") ? `${target.path}index.html` : target.path);
+    assert.ok(fs.existsSync(file), `${target.path} is not in the build`);
+    assert.doesNotThrow(() => validateTargetResponse(target, { statusCode: 200, location: null, body: fs.readFileSync(file, "utf8") }));
+  }
+});
+
+test("the live smoke rejects an unqualified heat price on a guide", () => {
+  const target = targets.find(({ path: route }) => route === "/guides/srq-airport-to-anna-maria-island/");
+  const body = fs.readFileSync(path.resolve(__dirname, "../../_site", `.${target.path}index.html`), "utf8");
+  const wrong = body.replace("</main>", "<p>Pool heat is $40 per night.</p></main>");
+  assert.notEqual(wrong, body);
+  assert.throws(() => validateTargetResponse(target, { statusCode: 200, location: null, body: wrong }), /pool-heat amount/);
 });
