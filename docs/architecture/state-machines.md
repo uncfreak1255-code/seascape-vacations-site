@@ -81,7 +81,7 @@ completion never navigates.
 | needs-guests | fitting group | reuse same-date answer; open |
 | open/failed | unchanged explicit submit | checkout/listing handoff |
 | invalid | submit after reverting input | recompute state |
-| booked/restricted/none | explicit submit | catalog/arrival focus/arrival focus |
+| booked/restricted/none | explicit submit | catalog/arrival focus/arrival focus; phone bar: sheet |
 
 Proof: state-transitions/home-booking-button browser and TesterArmy recovery.
 Limits: same-date cache has no TTL; property bfcache freshness unproven.
