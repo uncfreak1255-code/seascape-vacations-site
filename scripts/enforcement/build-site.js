@@ -33,6 +33,7 @@ function buildSite(options = {}) {
   run(process.execPath, eleventyArgs({ serve }));
   if (!serve) {
     run(process.execPath, ["scripts/enforcement/validate-properties-availability-output.js"]);
+    run(process.execPath, ["scripts/live/manifest.js"]);
   }
 }
 

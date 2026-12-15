@@ -138,3 +138,31 @@ test('dates without a guest count open the guests sheet from the sticky bar', as
   await expect(page.locator('dialog[open]')).toHaveCount(0);
   await expect(page.locator('.g-guests')).toHaveValue('4');
 });
+
+// The booking card that explains a refused stay is hidden on phones, so the sheet has to say it.
+const refused = [
+  { name: 'a stay under the minimum', from: 10, to: 14, guests: 2, sheet: '#g-sheet-dates', says: /needs 10 nights/ },
+  { name: 'a link with its dates reversed', from: 14, to: 10, guests: 2, sheet: '#g-sheet-dates', says: /incomplete, past or out of order/ },
+  { name: 'a group over the limit', from: 10, to: 14, guests: 13, sheet: '#g-sheet-guests', says: /up to 12 guests/ },
+];
+for (const { name, from, to, guests, sheet: id, says } of refused) {
+  test(`the sticky bar explains ${name}`, async ({ page }) => {
+    const t = todayET();
+    await page.route('**/.netlify/functions/booking-availability?home=*', route => route.fulfill({ status: 503, json: { ok: false } }));
+    await page.route('**/.netlify/functions/booking-availability?arrive=*', route => route.fulfill({
+      json: { ok: true, homes: [{ slug: 'dockside-dreams', bookable: false, reason: 'minimum-stay', minimumStay: 10 }] },
+    }));
+    await page.goto(`/properties/dockside-dreams/?arrive=${plus(t, from)}&depart=${plus(t, to)}&guests=${guests}`);
+    await expect(page.locator('.g-form-status')).toHaveText(says);
+    await page.locator('.g-mobile-booking [data-booking-action]').click();
+    const sheet = page.locator(id);
+    await expect(sheet.locator('.g-sheet-sub')).toBeVisible();
+    await expect(sheet.locator('.g-sheet-sub')).toHaveText(says);
+    await expect(sheet).toHaveAccessibleName(says);
+    if (id === '#g-sheet-guests') await sheet.locator('select').selectOption('4');
+    else {
+      await sheet.locator(`[data-date="${plus(t, 20)}"]`).click();
+      await expect(sheet.locator('.g-sheet-sub')).not.toHaveText(says);
+    }
+  });
+}

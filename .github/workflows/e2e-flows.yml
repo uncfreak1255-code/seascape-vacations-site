@@ -1,17 +1,10 @@
 name: E2E Guest Flows
 
 on:
+  # No paths filter: a required check that never reports blocks the PR.
+  # browser-scope.js skips the suite when only docs or unit tests changed.
   pull_request:
     branches: [main]
-    paths:
-      - "src/**"
-      - "eleventy.config.js"
-      - "e2e.config.ts"
-      - "tests/e2e/**"
-      - "scripts/enforcement/serve-static.js"
-      - "package.json"
-      - "package-lock.json"
-      - ".github/workflows/e2e-flows.yml"
 
 permissions:
   contents: read
@@ -29,17 +22,27 @@ jobs:
 
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Determine browser scope
+        id: browser_scope
+        run: node scripts/enforcement/browser-scope.js
 
       - uses: actions/setup-node@v7
+        if: steps.browser_scope.outputs.run_browser == 'true'
         with:
           node-version-file: ".nvmrc"
 
       - run: npm ci
+        if: steps.browser_scope.outputs.run_browser == 'true'
       - run: npx --no-install e2e-web install chromium
+        if: steps.browser_scope.outputs.run_browser == 'true'
       - run: npm run test:e2e
+        if: steps.browser_scope.outputs.run_browser == 'true'
 
       - name: Upload e2e logs
-        if: failure()
+        if: failure() && steps.browser_scope.outputs.run_browser == 'true'
         uses: actions/upload-artifact@v7
         with:
           name: e2e-logs

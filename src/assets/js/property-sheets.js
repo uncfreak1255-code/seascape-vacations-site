@@ -31,8 +31,8 @@
 
   function make(id) {
     var d = doc.createElement('dialog');
-    d.className = 'g-sheet'; d.id = id; d.setAttribute('aria-labelledby', id + '-title');
-    d.innerHTML = '<div class="g-sheet-head"><button type="button" class="g-sheet-close" aria-label="Close">' + X + '</button></div><h2 class="g-sheet-title" id="' + id + '-title"></h2><p class="g-sheet-sub" aria-live="polite"></p><div class="g-sheet-body"></div><div class="g-sheet-foot" hidden></div>';
+    d.className = 'g-sheet'; d.id = id; d.setAttribute('aria-labelledby', id + '-title ' + id + '-sub');
+    d.innerHTML = '<div class="g-sheet-head"><button type="button" class="g-sheet-close" aria-label="Close">' + X + '</button></div><h2 class="g-sheet-title" id="' + id + '-title"></h2><p class="g-sheet-sub" id="' + id + '-sub" aria-live="polite"></p><div class="g-sheet-body"></div><div class="g-sheet-foot" hidden></div>';
     d.querySelector('.g-sheet-close').addEventListener('click', function () { d.close(); });
     d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
     drag(d, d.querySelector('.g-sheet-head'));
@@ -70,7 +70,7 @@
   if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(measureClamps);
 
   // Dates calendar. Dates are plain YYYY-MM-DD strings; real availability is checked by guest.js after Save.
-  var cal = null, start = '', end = '', days = [], avail = null, availAt = 0, loading = false, MAX_NIGHTS = 60;
+  var cal = null, start = '', end = '', days = [], avail = null, availAt = 0, loading = false, reason = '', MAX_NIGHTS = 60;
   var homeEl = doc.querySelector('[data-property-page]'), home = homeEl && homeEl.getAttribute('data-property-page');
   var nyDate = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' });
   var today = nyDate.format(new Date());
@@ -136,6 +136,7 @@
       var b = e.target.closest('.g-cal-day');
       if (!b || b.disabled) return;
       var date = b.getAttribute('data-date');
+      reason = '';
       if (start && !end && date === start) start = '';
       else if (!start || end || date < start) { start = date; end = ''; } else end = date;
       paint();
@@ -154,7 +155,7 @@
       e.preventDefault();
       if (!days[next].disabled) focusDay(days[next]);
     });
-    cal.clear.addEventListener('click', function () { start = ''; end = ''; paint(); });
+    cal.clear.addEventListener('click', function () { reason = ''; start = ''; end = ''; paint(); });
     cal.save.addEventListener('click', saveDates);
   }
 
@@ -197,6 +198,7 @@
       cal.title.textContent = n + (n === 1 ? ' night' : ' nights');
       cal.sub.textContent = span;
     }
+    if (reason) cal.sub.textContent = reason;
     cal.trip.innerHTML = span ? '<strong>' + cal.title.textContent + '</strong><span>' + span + '</span>' : '<span>' + (start ? 'Add a check-out date' : 'Add your dates') + '</span>';
     cal.clear.disabled = !start; cal.save.disabled = !!start && !end;
     var stop = days.filter(function (b) { return b.getAttribute('data-date') === start; })[0] || days.filter(function (b) { return !b.disabled; })[0];
@@ -220,6 +222,7 @@
     start = form.querySelector('.g-arrive').value; end = form.querySelector('.g-depart').value;
     if (start < today) start = '';
     if (!start || end <= start) end = '';
+    reason = phone.matches ? form.dataset.notice || refusal(['invalid', 'restricted']) : '';
     paint(); cal.el.showModal();
     var from = start && cal.body.querySelector('[data-date="' + start + '"]');
     cal.body.scrollTop = from ? Math.max(0, from.closest('.g-cal-month').offsetTop - cal.body.offsetTop - 8) : 0;
@@ -253,13 +256,17 @@
   });
   // Guests sheet: mid-page booking card is hidden on phones, so needs-guests must open here.
   var guestsSheet = null;
+  // guest.js writes why a stay was refused on the booking card, which phones hide.
+  function refusal(states) {
+    return states.indexOf(form.dataset.availabilityState) > -1 ? form.querySelector('.g-form-status').textContent : '';
+  }
   function openGuests() {
     if (!form) return;
     var select = form.querySelector('.g-guests');
     if (!select) return;
     guestsSheet = guestsSheet || make('g-sheet-guests');
     guestsSheet.title.textContent = 'Who’s coming?';
-    guestsSheet.sub.textContent = '';
+    guestsSheet.sub.textContent = refusal(['oversized']);
     guestsSheet.foot.hidden = true;
     guestsSheet.body.innerHTML = '<label class="g-sheet-guests-label" for="g-sheet-guests-select">Guests</label><select class="g-sheet-guests-select" id="g-sheet-guests-select"></select>';
     var sheetSelect = guestsSheet.body.querySelector('select');
@@ -275,14 +282,15 @@
     sheetSelect.focus();
   }
 
-  // Bottom bar: no dates → calendar; dates but no guests → guests sheet; otherwise keep booking.
+  // Bottom bar: group too big → guests sheet; no dates or a refused stay → calendar; no guests → guests sheet; otherwise keep booking.
   var cta = doc.querySelector('.g-mobile-booking [data-booking-action]');
   if (cta && form) cta.addEventListener('click', function (e) {
     if (!phone.matches || cta.getAttribute('href') !== '#booking') return;
     var arrive = form.querySelector('.g-arrive').value;
     var depart = form.querySelector('.g-depart').value;
     var guests = form.querySelector('.g-guests').value;
-    if (!(arrive && depart)) { e.preventDefault(); openDates(); return; }
+    if (refusal(['oversized'])) { e.preventDefault(); openGuests(); return; }
+    if (!(arrive && depart) || refusal(['invalid', 'restricted'])) { e.preventDefault(); openDates(); return; }
     if (!guests) { e.preventDefault(); openGuests(); }
   });
 

@@ -32,12 +32,12 @@ async function safeConfirm(sendConfirmation, contact, delivery) {
   }
 }
 
-async function persistOwnerLeadConfirmationDelivery(contactStore, contact, result) {
+async function persistOwnerLeadConfirmationDelivery(contactStore, contact, result, claimId) {
   if (!contact || !result) {
     return { persisted: true, unchanged: true, state: null };
   }
 
-  return writeOwnerLeadDeliveryState(contactStore, contact.submissionId, result);
+  return writeOwnerLeadDeliveryState(contactStore, contact.submissionId, { ...result, claimId });
 }
 
 async function resolveKnownDeliveryProgress(contactStore, contact, delivery) {
@@ -46,7 +46,7 @@ async function resolveKnownDeliveryProgress(contactStore, contact, delivery) {
     return { ownerSent: delivery.ownerSent === true, internalSent: true, source: "delivery_blob" };
   }
 
-  let stamp = { ownerSent: false, internalSent: false };
+  let stamp = { ownerSent: false, internalSent: false, ambiguous: false };
   try {
     stamp = await readOwnerLeadConfirmationStamp(contactStore, submissionId);
   } catch (error) {
@@ -65,11 +65,12 @@ async function resolveKnownDeliveryProgress(contactStore, contact, delivery) {
   return {
     ownerSent: Boolean(delivery && delivery.ownerSent) || stamp.ownerSent === true,
     internalSent: Boolean(delivery && delivery.internalSent) || stamp.internalSent === true,
+    ambiguous: stamp.ambiguous === true,
     source: stamp.ownerSent || stamp.internalSent ? "contact_stamp" : "delivery_blob"
   };
 }
 
-async function persistAcceptedConfirmationDelivery(contactStore, contact, confirmationResult) {
+async function persistAcceptedConfirmationDelivery(contactStore, contact, confirmationResult, claimId) {
   const mailAccepted = Boolean(
     confirmationResult &&
     (confirmationResult.ownerSent === true || confirmationResult.internalSent === true)
@@ -96,7 +97,8 @@ async function persistAcceptedConfirmationDelivery(contactStore, contact, confir
     const persisted = await persistOwnerLeadConfirmationDelivery(
       contactStore,
       contact,
-      confirmationResult
+      confirmationResult,
+      claimId
     );
     return { ...persisted, stampPersisted, mailAccepted };
   } catch (error) {
@@ -135,7 +137,7 @@ async function finalizeDeliveryStateFromKnownProgress(contactStore, contact, pro
   };
 }
 
-async function releaseOwnerLeadDeliveryClaimAfterSend(contactStore, contact, confirmationResult) {
+async function releaseOwnerLeadDeliveryClaimAfterSend(contactStore, contact, confirmationResult, claimId) {
   if (!contact || !confirmationResult) return { released: false };
   const ownerSent = confirmationResult.ownerSent === true;
   const internalSent = confirmationResult.internalSent === true;
@@ -152,6 +154,7 @@ async function releaseOwnerLeadDeliveryClaimAfterSend(contactStore, contact, con
     internalStatus: internalSent ? "sent" : (ambiguous ? "unknown" : "pending"),
     sent: complete,
     ambiguous,
+    claimId,
     deliveryStatus: ambiguous ? "unknown" : (complete ? "sent" : "pending"),
     reason: ambiguous ? "delivery_unknown" : (complete ? "sent" : "owner_sent_internal_failed")
   });

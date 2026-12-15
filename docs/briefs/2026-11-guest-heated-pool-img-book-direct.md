@@ -1,6 +1,7 @@
 # Brief: Guest pages for heated pool, IMG Academy, and book direct
 
 - lifecycle: completed
+- pool-heat wording: historical. The checkout night-count and $40-per-selected-night wording below was withdrawn by #1238; use `docs/briefs/2026-12-pool-heat-one-source-1249.md`.
 - source completion: Site #1212 completes the December 12 accuracy repair. Production publication and live readback remain separate in the existing PR and live-readback ledger.
 - task scope: finish existing Site #1212 under Sawyer's December 12, 2026 instruction. Correct only the heated-pool Bradenton and IMG Academy stay pages, their regression checks and the existing live-readback ledger. The November 21 launch scope below is historical; it does not reopen guide, link or page-expansion work. No owner-page or homepage changes.
 - persona: a guest asking ChatGPT where to rent a heated-pool Bradenton home, where to stay near IMG Academy, or how to book a Bradenton/Sarasota rental directly from the local manager
@@ -147,7 +148,7 @@ Sawyer. Keep source-backed guide answers and revert a factual or route regressio
 
 - Capacities from stay-fact tokens, not hand-typed numbers
 - IMG miles/minutes only for Bradenton Pool Home (2.6 mi / 7 min), The Oasis (5.1 mi / 10 min), Dockside Dreams (5.6 mi), River House (15 min)
-- Pool heat: direct checkout is optional at `{pool-heat-fee}` per selected night with no per-stay cap; guests choose the number of nights at checkout. Separate manual arrangements retain `{pool-heat-fee}` per night capped at $280/stay, whole stay before arrival or all remaining nights after arrival, with no individual-night selection. The Coastal has no charge and turns on unless declined; Relaxing Oasis has heat at no extra charge without an automatic-start promise. The December 9 8:57 AM ET decision supersedes the older checkout-cap language; Hub #1242 integration remains pending.
+- Pool heat: superseded by `docs/briefs/2026-12-pool-heat-one-source-1249.md`. Heat is optional if offered at checkout, at the price shown there; the $40 rate and $280 cap apply only to heat arranged separately. Use the `{pool-heat:...}` tokens.
 - `/reviews/` is not on main; link `/about-us/` and the homepage reviews section already on the live site
 
 ## Historical November 21 Page Builder Tasks

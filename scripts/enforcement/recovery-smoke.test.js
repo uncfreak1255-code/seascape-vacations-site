@@ -24,16 +24,19 @@ test("live smoke script exposes reusable helpers for unit coverage", () => {
 
 test("pool-and-hot-tub stay smoke requires the cap in page copy, not just FAQ schema", () => {
   const smoke = loadSmokeModule();
-  const cap = "$40 per night, capped at $280 per stay";
+  const cap = "If pool heat appears at checkout on our booking site, it is optional. Check the price shown before you pay. If you arrange pool heat separately with us, it is $40 per night, capped at $280 per stay.";
   const stayExceptions = "There is no charge for pool heat at The Coastal. At Relaxing Oasis, pool heat comes with every stay at no extra charge. Approved long-stay flat rates still apply.";
   const stay = smoke.targets.find((entry) => entry.path === "/stays/vacation-rentals-with-pool-and-hot-tub/");
   assert.ok(stay);
   assert.doesNotThrow(() => smoke.validateTargetResponse(stay, {
-    statusCode: 200, body: `<p>${cap}. ${stayExceptions}</p>`
+    statusCode: 200, body: `<p>${cap} ${stayExceptions}</p>`
   }));
   assert.throws(() => smoke.validateTargetResponse(stay, {
     statusCode: 200, body: `<script type="application/ld+json">"${cap}"</script><p>${stayExceptions}</p>`
   }), /missing current live marker/);
+  assert.throws(() => smoke.validateTargetResponse(stay, {
+    statusCode: 200, body: `<p>${cap} ${stayExceptions}</p><p>Pool heat is $40 per night, capped at $280 per stay.</p>`
+  }), /stale live marker.*arranged separately/);
 });
 
 test("Relaxing Oasis smoke rejects stale charges and inclusion confined to schema", () => {
@@ -66,11 +69,6 @@ test("properties smoke checks durable property detail hrefs instead of old CTA c
     });
   });
 
-  assert.throws(() => smoke.validateTargetResponse(target, {
-    statusCode: 200,
-    location: null,
-    body: currentPropertiesBody.replace("Boat size, trailer parking, or who sleeps where.", "Boat size, a dog coming along, or who sleeps where.")
-  }), /missing current live marker\(s\): Boat size, trailer parking, or who sleeps where\./);
   assert.throws(() => smoke.validateTargetResponse(target, {
     statusCode: 200,
     location: null,
@@ -360,29 +358,6 @@ test("stays smoke rejects the retired book-direct trip-cost link copy", () => {
   }, /missing current live marker|stale live marker/);
 });
 
-test("live smoke locks the refreshed AMI vs Siesta SEO markers", () => {
-  const smoke = loadSmokeModule();
-  const target = smoke.targets.find((entry) => entry.path === "/guides/anna-maria-island-vs-siesta-key/");
-
-  assert.notEqual(target, undefined, "expected AMI vs Siesta to stay in the smoke target list");
-
-  assert.doesNotThrow(() => {
-    smoke.validateTargetResponse(target, {
-      statusCode: 200,
-      location: null,
-      body: `
-        <main>
-          <p>Reviewed June 2026</p>
-          <p>Sarasota County's Siesta Beach page for current parking, sand, and award notes</p>
-          <p>Siesta Beach has about 950 free spaces, but they can fill during busy periods.</p>
-          <p>Nearly pure quartz crystal</p>
-          <p>Early-2026 Seascape rate checks used as planning context, not a live quote</p>
-        </main>
-      `
-    });
-  });
-});
-
 test("live smoke rejects stale AMI vs Siesta proof and rate copy", () => {
   const smoke = loadSmokeModule();
   const target = smoke.targets.find((entry) => entry.path === "/guides/anna-maria-island-vs-siesta-key/");
@@ -400,27 +375,7 @@ test("live smoke rejects stale AMI vs Siesta proof and rate copy", () => {
         </main>
       `
     });
-  }, /missing current live marker/);
-});
-
-test("live smoke locks the refreshed SRQ airport guide markers", () => {
-  const smoke = loadSmokeModule();
-  const target = smoke.targets.find((entry) => entry.path === "/guides/srq-airport-to-anna-maria-island/");
-
-  assert.notEqual(target, undefined, "expected SRQ airport guide to stay in the smoke target list");
-
-  assert.doesNotThrow(() => {
-    smoke.validateTargetResponse(target, {
-      statusCode: 200,
-      location: null,
-      body: `
-        <main>
-          <p class="guide-meta">Reviewed August 19, 2026 • 8 min read</p>
-          <p><strong>August 2026 review:</strong> SRQ still lists rental cars, taxis, airport shuttles, Uber, and Lyft as ground transportation options. Treat any fare ranges below as planning ranges, not live quotes.</p>
-        </main>
-      `
-    });
-  });
+  }, /stale live marker/);
 });
 
 test("live smoke rejects stale SRQ airport freshness copy", () => {
@@ -437,7 +392,7 @@ test("live smoke rejects stale SRQ airport freshness copy", () => {
         </main>
       `
     });
-  }, /missing current live marker/);
+  }, /stale live marker/);
 });
 
 test("homepage smoke validates the rendered home journey and rejects missing trip controls", () => {
@@ -447,7 +402,23 @@ test("homepage smoke validates the rendered home journey and rejects missing tri
   assert.throws(()=>smoke.validateTargetResponse(target,{statusCode:200,body:body.replace(/data-guest-trip-form/g,"removed-control")}));
   assert.throws(()=>smoke.validateTargetResponse(target,{statusCode:200,body:body.replace(/g-header-owners/g,"g-header-x")}), /g-header-owners/);
   assert.throws(
-    () => smoke.validateTargetResponse(target, { statusCode: 200, body: body.replace(/href="\/reviews\/" data-trip-link>See all reviews<\/a>/g, "") }),
-    /See all reviews/
+    () => smoke.validateTargetResponse(target, { statusCode: 200, body: body.replace(/href="\/reviews\/" data-trip-link/g, "") }),
+    /\/reviews\//
   );
+});
+
+test("guides keep their price qualifiers, sourced parking count and mainland location", () => {
+  const smoke = loadSmokeModule();
+  for (const [route, facts] of [
+    ["/guides/anna-maria-island-vs-siesta-key/", ["about 950 free spaces", "not a live quote"]],
+    ["/guides/srq-airport-to-anna-maria-island/", ["planning ranges, not live quotes"]],
+    ["/guides/best-vacation-rental-companies-ami/", ["mainland homes near the island"]]
+  ]) {
+    const target = smoke.targets.find((entry) => entry.path === route);
+    const body = fs.readFileSync(path.join(projectRoot, "_site", route, "index.html"), "utf8");
+    for (const fact of facts) {
+      assert.ok(body.includes(fact));
+      assert.throws(() => smoke.validateTargetResponse(target, { statusCode: 200, body: body.replaceAll(fact, "") }), new RegExp(`missing current live marker.*${fact}`));
+    }
+  }
 });

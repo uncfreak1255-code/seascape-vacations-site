@@ -40,6 +40,12 @@ That includes:
   which `npm run design:sync` generates from this repo (`DESIGN.md`, the live
   guest CSS, the self-hosted fonts and the built shell markup). Prove the cards
   with `npm run design:sync:check` before pushing them with the DesignSync tool.
+  Read the last sync from the `Synced <date> from ... commit <sha>` line in the
+  project's README, not from memory; to roll back, rebuild at the previous sha
+  and push again. Never prompt for a mock inside the design-system project's own
+  chat: it writes files the next sync deletes. Build the mock as a separate
+  design that attaches the system, then copy it to `docs/mockups/`. Subagents did
+  not have the DesignSync tool when last checked (2026-10-11).
   When publishing to the design system artifact instead, read its live
   `components/<Name>/preview.html` files back and run
   `npm run design:sync:file -- --live <dir> --dest <dir>`: it converts the

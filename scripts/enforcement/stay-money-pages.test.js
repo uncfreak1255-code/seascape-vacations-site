@@ -123,7 +123,7 @@ test("AMI vacation rentals page keeps near-island truth, head-term H1, drive fac
   );
   assert.match(
     JSON.stringify(amiPage.faqs),
-    /\$280 per stay|The Coastal|Relaxing Oasis/
+    /\{pool-heat:policy\}/
   );
 
   assert.deepEqual(amiPage.matchingProperties, [

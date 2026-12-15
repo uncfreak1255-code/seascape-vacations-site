@@ -4,6 +4,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const properties = require("../../src/_data/properties-fallback.json");
 const shared = require("../../src/_data/poolHeatPolicy.json");
+const poolHeat = require("../../src/_data/poolHeat");
 const { applyPaidPoolHeatPolicy } = require("../regenerate-property-surfaces");
 const { targets, validateTargetResponse } = require("../recovery/assert-live-smoke");
 const { PAID_PROPERTY_ROUTES } = require("../recovery/validate-checkout-pool-heat");
@@ -48,7 +49,7 @@ test("one authored policy regenerates only six exact-home fields and rejects mis
   for (const home of projected) {
     const original = before.find((entry) => entry.slug === home.slug);
     if (PAID_HOMES[home.slug]) {
-      assert.equal(home.guestFacts.poolHeat, shared.paidPolicy, home.slug);
+      assert.equal(home.guestFacts.poolHeat, poolHeat.property, home.slug);
       assert.deepEqual({ ...home, guestFacts: { ...home.guestFacts, poolHeat: original.guestFacts.poolHeat } }, original,
         `${home.slug}: no other property facts may change`);
     } else {
@@ -88,11 +89,11 @@ test("all eight built rules, FAQ answers and AI property records agree with thei
       home.guestFacts.poolHeat, `${home.slug}: AI property parity`);
     assert.ok(html.includes(home.bookingUrl), `${home.slug}: existing direct-booking destination`);
     if (PAID_HOMES[home.slug]) {
-      assert.ok(html.includes(shared.paidBookingNote), `${home.slug}: shared checkout note`);
+      assert.ok(html.includes(poolHeat.bookingNote), `${home.slug}: shared checkout note`);
     } else {
       assert.doesNotMatch(heatRule, /\$40|\$280|selected night|before arrival|after arrival|checkout/);
       assert.ok(html.includes("Optional extras need confirmation before you book."));
-      assert.ok(!html.includes(shared.paidBookingNote));
+      assert.ok(!html.includes(poolHeat.bookingNote));
       assert.match(rules, /no (?:extra )?charge/);
       if (home.slug === "coastal-stay") assert.match(rules, /turns on automatically.*unless you tell us you don't want it/);
       if (home.slug === "relaxing-oasis") assert.doesNotMatch(rules, /automatically/);
@@ -119,14 +120,14 @@ for (const slug of Object.keys(PAID_HOMES)) {
       assert.ok(html.includes(before), `${slug}: meaningful mutation fixture`);
       assert.throws(() => validate(editRules(html, (rules) => rules.replace(before, after))), /missing current live marker|stale live marker/, `${slug}: ${before}`);
     }
-    assert.throws(() => validate(html.replace(shared.paidBookingNote, "Optional extras, such as pool heat, need confirmation before you book.")), /booking cost copy|stale live marker/);
+    assert.throws(() => validate(html.replace(poolHeat.bookingNote, "Optional extras, such as pool heat, need confirmation before you book.")), /booking cost copy|stale live marker/);
     assert.throws(() => validate(html.replace("</main>", "<p>Pool heat is optional at $40 per night, capped at $280 per stay.</p></main>")), /stale live marker/);
-    assert.throws(() => validate(html.replace("</main>", "<p>Pool heat is capped at $280 per stay.</p></main>")), /manual cap qualification/);
-    assert.throws(() => validate(html.replace("</main>", "<p>Individual nights cannot be selected.</p></main>")), /manual night qualification/);
+    assert.throws(() => validate(html.replace("</main>", "<p>Pool heat is capped at $280 per stay.</p></main>")), /stale live marker.*arranged separately/);
+    assert.throws(() => validate(html.replace("</main>", "<p>Individual nights cannot be selected.</p></main>")), /stale live marker.*separate arrangements/);
     assert.throws(() => validate(html.replace("</main>", "<p>Choose the number of nights at checkout.</p></main>")), /stale live marker/);
-    const noVisibleRule = editRules(html, (rules) => rules.replace(shared.paidPolicy, "Ask us about heat."));
+    const noVisibleRule = editRules(html, (rules) => rules.replace(poolHeat.property, "Ask us about heat."));
     assert.throws(() => validate(noVisibleRule), /house rules/);
-    assert.throws(() => validate(noVisibleRule.replace("</main>", `<p>${shared.paidPolicy}</p></main>`)), /house rules/, "a correct unrelated paragraph cannot stand in for house rules");
+    assert.throws(() => validate(noVisibleRule.replace("</main>", `<p>${poolHeat.property}</p></main>`)), /house rules/, "a correct unrelated paragraph cannot stand in for house rules");
     const badSchema = html.replace(/(<script\b[^>]*type="application\/ld\+json"[^>]*>)([\s\S]*?)(<\/script>)/gi, (_, start, json, end) => {
       const schema = JSON.parse(json);
       if (schema["@type"] === "FAQPage") {
