@@ -70,9 +70,15 @@ preview while preparing the evidence.
   data, and page state. If upload fails, keep draft; label new surfaces as new.
   I put mobile first for phone changes and included desktop and mobile proof
   for each affected visual section as required above.
+- [ ] I embedded a before-and-after recording, made by using the page: the same
+  taps, scrolls and typing in a real browser on the live site, then on this PR's
+  preview. One labeled GIF, before on the left, about 10–20 seconds, phone first.
+  Playwright's `recordVideo` and `ffmpeg` make it; push it to a
+  `review-assets/<task>` branch and embed its raw link. Block analytics and
+  `/.netlify/scripts/`, whose review toolbar covers the phone booking bar. I
+  watched it through, and anything that went wrong while recording is fixed or
+  named in the PR. A new page has no before, so I recorded the after alone.
 - [ ] I included one short instruction to reach any relevant interactive state.
-  If a gesture, transition, or multistep flow needs motion to make the change
-  clear, I attached a short recording of that interaction, about 10–20 seconds.
 - [ ] I stated the review decision in one sentence. The evidence is readable
   from the PR description on a phone, and I refreshed any links or captures
   affected by later changes. Test and release results are in **Proof**.

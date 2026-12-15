@@ -15,7 +15,8 @@
 
 - **Open the preview** — Link directly to each changed route or section.
 - **Before / after** — Embed labeled, matching Playwright screenshots directly in this PR description, with mobile first for phone changes. Artifact or project-thread links can supplement the images but do not replace them. If images cannot be uploaded, keep the PR in draft and do not request review yet.
-- **Try it** — Give one short instruction and attach a brief clip if the interaction needs it.
+- **Recording** — Embed one labeled before-and-after GIF of you using the page, live site then preview, with the same steps.
+- **Try it** — Give one short instruction.
 - **Decision** — State what you want Sawyer to approve in one sentence.
 
 ## Proof
