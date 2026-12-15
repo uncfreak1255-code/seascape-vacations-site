@@ -121,7 +121,9 @@ Primary-source checks on December 10, 2026:
 - Airbnb (`https://www.airbnb.com/help/article/1857`): most single-fee
   software-connected hosts pay `15.5%` (other hosts typically `14–16%`) on the
   booking subtotal including host-set fees.
-- Vrbo (`https://www.vrbo.com/help/articles/About-the-pay-per-booking-PPB-model`):
+- Vrbo (`https://help.vrbo.com/articles/How-is-the-booking-fee-calculated`;
+  the earlier `www.vrbo.com/help/articles/About-the-pay-per-booking-PPB-model`
+  address now shows Vrbo's 404 page, re-checked December 15, 2026):
   standard `12%` commission on rental amount plus mandatory traveler fees such
   as cleaning and pet fees (up to `15%` in select international regions;
   excludes traveler service fees, lodging taxes, refundable deposits, and

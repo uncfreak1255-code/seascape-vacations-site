@@ -260,7 +260,7 @@ test("benchmark metadata, schema, byline, sources, and CTA stay synchronized", (
     "utf8"
   );
   assert.match(html, /href="https:\/\/www\.airbnb\.com\/help\/article\/1857"/);
-  assert.match(html, /href="https:\/\/www\.vrbo\.com\/help\/articles\/About-the-pay-per-booking-PPB-model"/);
+  assert.match(html, /href="https:\/\/help\.vrbo\.com\/articles\/How-is-the-booking-fee-calculated"/);
   assert.match(html, /href="https:\/\/stripe\.com\/pricing"/);
   assert.doesNotMatch(html, /(?:\$|&#36;|&#x24;|&dollar;)\s*85\b|20% of net rent|admin(?:istrative)? fee/i);
   assert.match(html, /href="\/property-management\/#how-our-management-fee-works"/);
