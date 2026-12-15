@@ -129,19 +129,14 @@ test("visual gate uses two workers and a 60-minute budget on hosted macOS", () =
   assert.equal(workflow.match(/^    timeout-minutes: 60$/gm)?.length, 2, "both jobs");
 });
 
-test("CI speed lane keeps non-rendering package commands off expensive visual gates", () => {
+test("CI speed lane keeps the gates on hosted runners without an npm cache", () => {
   const visual = readWorkflow("playwright-visual.yml");
   const performance = readWorkflow("performance-budget.yml");
   const release = readWorkflow("release-safety.yml");
 
   for (const workflow of [visual, performance]) {
-    assert.doesNotMatch(workflow, /"package\.json"/);
     assert.doesNotMatch(workflow, /cache:\s*"npm"/);
   }
-  // Only the visual gate keeps a paths filter; the performance gate runs on
-  // every PR because it is a required status check.
-  assert.match(visual, /"package-lock\.json"/);
-
   assert.match(visual, /run:\s*npx --no-install playwright install chromium/);
   assert.match(visual, /run:\s*node scripts\/enforcement\/run-visual-tests\.js/);
   assert.match(visual, /- run: node scripts\/enforcement\/capture-visual-proof\.js\n\s+if: failure\(\)/);

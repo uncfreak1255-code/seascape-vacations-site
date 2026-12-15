@@ -13,8 +13,8 @@ function isPerformanceNeutral(file) {
     /^docs\/.+\.md$/.test(file);
 }
 
-function shouldRunLighthouse(eventName, event, cwd = process.cwd()) {
-  if (eventName !== "pull_request") return true;
+// Every file the PR's checked-out merge changes. Throws when Git cannot answer.
+function changedFiles(event, cwd) {
   const { base, head } = event.pull_request || {};
   if (![base?.sha, head?.sha].every((sha) => /^[a-f0-9]{40}$/.test(sha || ""))) {
     throw new Error("Performance scope requires the PR's full base and head SHAs");
@@ -23,8 +23,13 @@ function shouldRunLighthouse(eventName, event, cwd = process.cwd()) {
   // Inspect what this job actually builds, including any newer base changes.
   git(["merge-base", "--is-ancestor", head.sha, "HEAD"]);
   // Disabling rename detection includes the old source path when moved into docs.
-  const files = git(["diff", "--no-renames", "--name-only", "-z", base.sha, "HEAD", "--"])
+  return git(["diff", "--no-renames", "--name-only", "-z", base.sha, "HEAD", "--"])
     .split("\0").filter(Boolean);
+}
+
+function shouldRunLighthouse(eventName, event, cwd = process.cwd()) {
+  if (eventName !== "pull_request") return true;
+  const files = changedFiles(event, cwd);
   return files.length === 0 || files.some((file) => !isPerformanceNeutral(file));
 }
 
@@ -43,4 +48,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { shouldRunLighthouse };
+module.exports = { changedFiles, isPerformanceNeutral, shouldRunLighthouse };
