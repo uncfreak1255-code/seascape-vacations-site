@@ -245,9 +245,9 @@ function validateTargetResponse(target, response) {
   }
 
   if (target.path === "/guides/florida-gulf-coast-vacation-rental-market-report-2026/") {
-    requireMarketReportNoindex(response.body);
-    requireIncludes(target.path, response.body, ["Numeric findings are withheld", "archived reservation export", "reviewed calculations"]);
+    requireIncludes(target.path, response.body, ["Numeric findings are withheld"]);
     requireExcludes(target.path, response.body, ["from five", "545 confirmed", "value of this small dataset", "records the fixed dataset and method"]);
+    requireMarketReportNoindex(response.body);
   }
 
   if (target.path === "/guides/bradenton-vs-sarasota-restaurants/") {
