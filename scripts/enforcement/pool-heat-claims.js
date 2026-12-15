@@ -13,8 +13,8 @@ const INLINE_TAG = /<\/?(?:a|abbr|b|em|i|mark|small|span|strong|sub|sup|u)\b[^>]
 const APPROVED_PRICE = poolHeat["separate-rate"].replace(/\.$/, "");
 const SEPARATE = /\bseparate arrangements?\b|\barranged separately\b/i;
 const MONEY = /\$\s?(\d[\d,]*(?:\.\d+)?)|\bUSD\s?(\d+)|\b(\d+|[a-z]+(?:-[a-z]+)?)\s+(?:US\s+)?dollars?\b/gi;
-const PER_TIME = /^[^$.!?]{0,20}?(?:\b|\/)(?:nights?|nightly|nt|days?|daily|stay)\b/i;
-const LIMIT = /\b(?:cap(?:ped|s)?|max(?:imum)?|up to|more than|limit(?:ed)?)\b[^$]{0,15}$/i;
+const STAY_CAP = new RegExp(`\\bcap(?:ped|s)?\\b[^$]{0,15}\\$\\s?${separateStayCap}\\b(?=[^.!?]*\\bstay\\b)`, "i");
+const CONTEXT_PASSAGES = 3;
 const HEAT = /(?<!\b(?:summer|midday|afternoon|florida)\s)\bheat(?:ing|ers?)?\b|\bwarm(?:ing|ed)?\s+pool/i;
 const HEAT_OR_HEATED = /\bheat(?:ed|ing|ers?)?\b|\bwarm(?:ing|ed)?\s+pool/i;
 const POLICY_AMOUNTS = new Set([String(nightlyRate), String(separateStayCap)]);
@@ -62,34 +62,32 @@ function publicPassages(body, extension) {
 function sentencesOf(blocks) {
   return blocks
     .flatMap((block) => decode(block).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ")
-      .replaceAll(APPROVED_PRICE, " ").split(/[.!?](?=\s|["'<]|$)/))
+      .replaceAll(APPROVED_PRICE, " Pool heat arranged separately ").split(/[.!?](?=\s|["'<]|$)/))
     .map((sentence) => sentence.trim())
     .filter((sentence) => /\w/.test(sentence));
 }
 
-// The price may follow its subject: a question, a table cell, a line wrap.
-function isHeatPrice(sentence, previous) {
-  for (const match of sentence.matchAll(MONEY)) {
-    const before = sentence.slice(0, match.index);
-    const after = sentence.slice(match.index + match[0].length);
-    if (!PER_TIME.test(after) && !LIMIT.test(before)) continue;
-    if (HEAT.test(sentence) || HEAT.test(previous)) return true;
-    if (POLICY_AMOUNTS.has(match[1] || match[2]) && HEAT_OR_HEATED.test(sentence)) return true;
-  }
-  return false;
+// Any amount counts, whatever its unit or wording. Its subject may come first:
+// a question, a table label, a wrapped line.
+function isHeatPrice(sentence, earlier) {
+  if (STAY_CAP.test(sentence)) return true;
+  const amounts = [...sentence.matchAll(MONEY)].map((match) => match[1] || match[2] || match[3]);
+  if (amounts.length === 0) return false;
+  return HEAT.test(sentence) || earlier.some((text) => HEAT.test(text)) ||
+    (amounts.some((amount) => POLICY_AMOUNTS.has(amount)) && HEAT_OR_HEATED.test(sentence));
 }
 
 function findPoolHeatClaimErrors(body, extension = ".html") {
   const errors = new Set();
   for (const blocks of publicPassages(body, extension)) {
-    let previous = "";
+    let earlier = [];
     for (const sentence of sentencesOf(blocks)) {
       if (RETIRED.test(sentence)) errors.add(`retired checkout wording: ${sentence}`);
       if (/individual nights cannot be selected/i.test(sentence) && !SEPARATE.test(sentence)) {
         errors.add(`night limit without "separate arrangements": ${sentence}`);
       }
-      if (isHeatPrice(sentence, previous)) errors.add(`price without "arranged separately": ${sentence}`);
-      previous = sentence;
+      if (isHeatPrice(sentence, earlier)) errors.add(`price without "arranged separately": ${sentence}`);
+      earlier = [...earlier, sentence].slice(-CONTEXT_PASSAGES);
     }
   }
   return [...errors];
