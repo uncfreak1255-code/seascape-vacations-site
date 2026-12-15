@@ -58,3 +58,10 @@ test("live smoke rejects the old luxury-beach-homes title and unsourced stats", 
     /stale live marker/
   );
 });
+
+test("live smoke rejects the AMI area guide without its H1", () => {
+  const smoke = loadSmokeModule();
+  const target = smoke.targets.find((entry) => entry.path === "/guides/anna-maria-island-area-guide/");
+  const body = CURRENT_BODY.replace(/<h1[\s\S]*?<\/h1>/, "");
+  assert.throws(() => smoke.validateTargetResponse(target, { statusCode: 200, location: null, body }), /area-hero-title/);
+});

@@ -5,6 +5,7 @@ function validateAmiAreaGuideSmoke(path, body, requireIncludes, requireExcludes)
     return;
   }
   requireIncludes(path, body, [
+    '<h1 class="area-hero-title">',
     "mainland Bradenton"
   ]);
   requireExcludes(path, body, [

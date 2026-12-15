@@ -130,3 +130,22 @@ test("the smoke fetch keeps a character that is split across two chunks", async 
   const { body } = await request(`http://127.0.0.1:${server.address().port}`, "/");
   assert.equal(liveFingerprint(body), builtFingerprint("Café"));
 });
+
+// Netlify removes the spam-trap attribute from the page it serves, so the live
+// comparison cannot see it. These parts are checked on the build instead.
+test("every built form Netlify collects keeps its spam trap, reCAPTCHA box and submit button", () => {
+  const root = path.resolve(__dirname, "../../_site");
+  const { pages } = JSON.parse(fs.readFileSync(path.join(root, MANIFEST_PATH), "utf8"));
+  let forms = 0;
+  for (const route of Object.keys(pages).filter((entry) => entry.endsWith("/"))) {
+    const html = fs.readFileSync(path.join(root, route, "index.html"), "utf8");
+    for (const form of html.match(/<form\b[^>]*\bdata-netlify=[\s\S]*?<\/form>/gi) || []) {
+      forms += 1;
+      assert.match(form, /^<form\b[^>]*\bnetlify-honeypot="bot-field"/, route);
+      assert.match(form, /<input\b[^>]*\bname="bot-field"/, route);
+      assert.ok(form.includes('<div data-netlify-recaptcha="true"></div>'), route);
+      assert.match(form, /<button\b[^>]*\btype="submit"/, route);
+    }
+  }
+  assert.ok(forms > 0);
+});
