@@ -260,6 +260,11 @@ async function claimOwnerLeadDelivery(store, submissionId, durableProgress = {})
     if (isOwnerLeadDeliveryComplete(state, ownerRequired)) return { claimed: false, reason: "already_sent", state };
 
     if (state.deliveryStatus === "sending") {
+      // An earlier attempt in this call stored the claim, but its write reported
+      // an error. The claim is ours: treating it as another worker's would leave
+      // both emails unsent (#1259).
+      if (state.claimId === claimId) return { claimed: true, state };
+
       if (!isOwnerLeadClaimLeaseExpired(state)) {
         return { claimed: false, reason: "in_flight", state };
       }
@@ -349,7 +354,7 @@ async function claimOwnerLeadDelivery(store, submissionId, durableProgress = {})
         if (result && result.modified === false) continue;
         return { claimed: true, state: next };
       } catch (_error) {
-        if (attempt + 1 >= MAX_DELIVERY_WRITE_ATTEMPTS) return { claimed: false, reason: "delivery_claim_failed" };
+        if (attempt + 1 >= MAX_DELIVERY_WRITE_ATTEMPTS) return confirmOwnClaim(store, submissionId, claimId);
         continue;
       }
     }
@@ -378,8 +383,22 @@ async function claimOwnerLeadDelivery(store, submissionId, durableProgress = {})
       if (result && result.modified === false) continue;
       return { claimed: true, state: next };
     } catch (_error) {
-      if (attempt + 1 >= MAX_DELIVERY_WRITE_ATTEMPTS) return { claimed: false, reason: "delivery_claim_failed" };
+      if (attempt + 1 >= MAX_DELIVERY_WRITE_ATTEMPTS) return confirmOwnClaim(store, submissionId, claimId);
     }
+  }
+  return { claimed: false, reason: "delivery_claim_failed" };
+}
+
+// The last claim write reported an error, which can happen after the store kept
+// it. Read once more: if the stored claim is this call's, it may send.
+async function confirmOwnClaim(store, submissionId, claimId) {
+  try {
+    const current = await readOwnerLeadDeliveryRecord(store, submissionId, { forWrite: true });
+    if (current.state.deliveryStatus === "sending" && current.state.claimId === claimId) {
+      return { claimed: true, state: current.state };
+    }
+  } catch (_error) {
+    // Fall through: an unreadable record is not proof of ownership.
   }
   return { claimed: false, reason: "delivery_claim_failed" };
 }
