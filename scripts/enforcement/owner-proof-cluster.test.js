@@ -21,7 +21,7 @@ test("priority owner proof-cluster pages cite the shared benchmark asset and avo
     sharedBenchmark.sources.map((source) => source.url),
     [
       "https://www.airbnb.com/help/article/1857",
-      "https://www.vrbo.com/help/articles/About-the-pay-per-booking-PPB-model",
+      "https://help.vrbo.com/articles/How-is-the-booking-fee-calculated",
       "https://stripe.com/pricing"
     ]
   );
