@@ -24,7 +24,7 @@ metrics failure doesn't discard captured inquiry.
 | sending | stale, no durable progress | unknown |
 | stale first claim | durable partial progress, missing leg not unclear | one flagged remaining-leg attempt |
 | stale first claim | contact stamp says missing leg unclear | unknown; no replay |
-| any | result write from a worker whose claim was released or replaced | keep status; add accepted legs; unclear send freezes |
+| any | result write from a worker whose claim was released or replaced | add accepted legs; sent once all are accepted; unclear send freezes; otherwise keep status |
 | stale remaining attempt | missing leg uncertain | unknown; no replay |
 | sending | both accepted/persisted | sent |
 | sending | owner accepted/internal failure | retain owner flag; safe missing-leg retry |

@@ -2,7 +2,8 @@
 // runs the real webhook handler; the model checks every invariant on every call.
 const assert = require("node:assert/strict");
 const test = require("node:test");
-const { installOfflineGuards } = require("./owner-phone-lead-fixture");
+const { claimOwnerLeadDelivery, writeOwnerLeadDeliveryState } = require("../../netlify/functions/_owner-lead-delivery");
+const { buildOwnerLeadDeliveryKey, installOfflineGuards, memoryStore } = require("./owner-phone-lead-fixture");
 const { runSchedule } = require("./owner-lead-delivery-model");
 
 installOfflineGuards(test);
@@ -73,4 +74,23 @@ test("a rejected internal send recorded only on the contact is still retried onc
   });
   assert.deepEqual([model.legs.owner.accepted, model.legs.internal.accepted], [1, 1]);
   assert.equal(model.storedDelivery().deliveryStatus, "sent");
+});
+
+test("an expired claim stored before claim ids existed is reclaimed and completes", async () => {
+  const store = memoryStore();
+  await store.set(buildOwnerLeadDeliveryKey("legacy"), JSON.stringify({
+    ownerSent: true,
+    internalSent: false,
+    ownerStatus: "sent",
+    internalStatus: "sending",
+    remainingAttempt: false,
+    deliveryStatus: "sending",
+    updatedAt: "2026-12-01T12:00:00.000Z"
+  }));
+  const claim = await claimOwnerLeadDelivery(store, "legacy");
+  assert.equal(claim.claimed, true);
+  const written = await writeOwnerLeadDeliveryState(store, "legacy", {
+    sent: true, ownerSent: true, internalSent: true, claimId: claim.state.claimId
+  });
+  assert.equal(written.state.deliveryStatus, "sent");
 });

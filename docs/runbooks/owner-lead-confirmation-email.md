@@ -77,8 +77,8 @@ event-named URL rejects external HTTP with 403.
   other message ended unclear, it also sets `confirmationAmbiguous`, so an
   expired claim freezes as `unknown` instead of sending that message again.
 - Each claim stores a `claimId`. A result write from a worker whose claim was
-  released or replaced can add accepted sends or freeze an unclear one, but
-  cannot reopen the record.
+  released or replaced can add accepted sends (closing the record as `sent` once
+  all are accepted) or freeze an unclear one, but cannot reopen the record.
 - Ordering on success: claim `sending` → Graph send → contact stamp → delivery
   blob `sent`. A webhook retry that sees the stamp finalizes the delivery blob
   and **does not** call Graph again.
