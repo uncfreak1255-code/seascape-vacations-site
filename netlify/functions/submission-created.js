@@ -455,11 +455,7 @@ async function maybeSendOwnerLeadConfirmation({
     };
   }
 
-  const claim = await claimOwnerLeadDelivery(contactStore, capture.contact.submissionId, {
-    ownerSent: known.ownerSent,
-    internalSent: known.internalSent,
-    ownerRequired
-  });
+  const claim = await claimOwnerLeadDelivery(contactStore, capture.contact.submissionId, { ...known, ownerRequired });
   if (!claim.claimed) {
     // Partial progress must not clear a live claim.
     if (claim.reason === "in_flight") {
@@ -543,7 +539,7 @@ async function maybeSendOwnerLeadConfirmation({
   });
 
   try {
-    await persistAcceptedConfirmationDelivery(contactStore, capture.contact, confirmationResult);
+    await persistAcceptedConfirmationDelivery(contactStore, capture.contact, confirmationResult, claim.state.claimId);
   } catch (error) {
     const mailAccepted = Boolean(
       error && error.mailAccepted !== undefined
@@ -567,7 +563,8 @@ async function maybeSendOwnerLeadConfirmation({
         await releaseOwnerLeadDeliveryClaimAfterSend(
           contactStore,
           capture.contact,
-          confirmationResult
+          confirmationResult,
+          claim.state.claimId
         );
       } catch (releaseError) {
         console.error("owner_lead_confirmation_claim_release_failed", {
