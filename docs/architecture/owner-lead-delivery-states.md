@@ -33,5 +33,5 @@ metrics failure doesn't discard captured inquiry.
 | rate reserved | same submission retry | reuse reservation |
 | rate bucket | concurrent new request | CAS/retry; exhausted failure denies |
 
-Proof: owner-lead-delivery-replays/races/confirmation/contacts/receipts and
+Proof: owner-lead-delivery-properties/replays/races/confirmation/contacts/receipts and
 owner-inquiry-boundary tests.
