@@ -22,6 +22,44 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # Clicks, links, overflow, state and accessibility. Screenshot comparisons run
+  # in visual-regression, so a red result here is never a pixel difference.
+  browser-functional:
+    runs-on: macos-latest
+    timeout-minutes: 60
+
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: ".nvmrc"
+
+      - run: npm ci
+      - run: npx --no-install playwright install chromium
+      - run: node scripts/enforcement/run-visual-tests.js --workers=2 --grep-invert @screenshot
+      - name: Upload functional results
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: functional-results
+          path: artifacts/visual-results.json
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Upload functional Playwright report
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: functional-playwright-report
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 7
+
+  # Screenshot comparisons only.
   visual-regression:
     # Always hosted macOS (free: public repo). Agent PRs carry Sawyer's account, so
     # routing by actor sent them all to his Mac, where they queued when it was off.
@@ -39,7 +77,7 @@ jobs:
 
       - run: npm ci
       - run: npx --no-install playwright install chromium
-      - run: node scripts/enforcement/run-visual-tests.js --workers=2
+      - run: node scripts/enforcement/run-visual-tests.js --workers=2 --grep @screenshot
       - name: Upload visual results
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v7
