@@ -20,6 +20,45 @@
 
 ## Gate 0 Search And Attack Receipt
 
+### December 12 follow-up: receipt and internal notification (#1208 / #1209)
+
+The original form and photo change merged in [#1203](https://github.com/uncfreak1255-code/seascape-vacations-site/pull/1203)
+as `da11cdf6a7924730df75a86151e905be130eec98`. Sawyer authorized one coordinated
+source repair for its deferred [receipt issue #1208](https://github.com/uncfreak1255-code/seascape-vacations-site/issues/1208)
+and [phone-only notification issue #1209](https://github.com/uncfreak1255-code/seascape-vacations-site/issues/1209).
+The following scope extends the original "other pages unchanged" constraint
+only to `src/property-management/revenue-review-requested.njk`:
+
+- Make every follow-up instruction usable without an email: native call/text
+  and email links, with conditional guidance for replying if an email arrived.
+- Permit the existing internal Graph notification for a captured phone-only
+  contact; keep owner email eligibility separate and preserve actual sent flags,
+  conditional claims, retry safety, global rate limits and attribution.
+- Preserve both approved form UIs, Netlify capture, validation, reCAPTCHA,
+  no-JavaScript handling, source fields, `?ref=`, layout and fee wording.
+- Update the confirmation runbook and synthetic regressions on this same patch.
+
+Implementation base: `b335d98c84c6216606130d82500aee8d5f61786c` on December 12.
+The six intervening main commits do not change these receipt/notification
+sources. Open #1212, #1215 and #1220 do not contain this repair. #1215 shares
+`owner-acquisition.test.js`; this patch changes only that file's obsolete
+receipt-copy assertion and preserves the owner-page-only fee scope from #1217.
+
+This is a factual follow-up correction, with no search-positioning rewrite,
+new design or measured conversion claim. Fresh SERP research and substantial
+drafting workflows are not needed for this focused route. Retain the existing
+qualified 48-hour promise, noindex, ownership check and optional statement.
+The initial packet was source/test work only. On December 14 Sawyer explicitly
+authorized pushing the combined repair, opening one PR, requesting independent
+Codex review, and merging only with green required checks and independent
+review at the exact head. Publication uses the normal daily batch. This
+supersedes the earlier no-merge/no-publish instruction only for #1208/#1209.
+No live form submissions, real test emails/webhooks, notification-setting
+changes or early publish are authorized. Source, review, merge, publication
+and production-delivery proof remain distinct statuses.
+
+### Original December 10 implementation context
+
 This batch simplifies the hero form copy and controls, then applies the selected photo hierarchy on `/property-management/` (`src/property-management/index.njk`). Title, meta description, H1, structured data, redirects, and body sections remain intact.
 
 Sawyer's design correction: "the page looks odd. theres duplicate photos of dockside dreams and it uses the homepage hero photo also. this needs a /ask-emil pass on it". After reviewing desktop and phone renderings of two directions, he selected "we can do A for now." Direction A is the white editorial split with one contained, labeled Dockside Dreams screened-patio photo and no full-width photo band.

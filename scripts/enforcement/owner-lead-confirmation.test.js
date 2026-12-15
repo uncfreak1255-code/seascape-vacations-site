@@ -421,7 +421,7 @@ test("owner confirmation copy matches the thank-you page promise", () => {
     "utf8"
   );
   assert.match(thankYou, /usually within 48 hours/);
-  assert.match(thankYou, /reply to the confirmation email/);
+  assert.match(thankYou, /If you received a confirmation email, you can also reply to it/);
 });
 
 test("internal notify email carries lead detail for info@ and stays off public pages", () => {
@@ -494,12 +494,12 @@ test("confirmation send is skipped when Graph env is missing (no fake success)",
   }
 });
 
-test("confirmation send is skipped without a usable email", async () => {
+test("confirmation send is skipped without usable contact", async () => {
   setGraphEnv();
-  const result = await sendOwnerLeadConfirmationEmails(ownerContact({ email: "" }), async () => {
+  const result = await sendOwnerLeadConfirmationEmails(ownerContact({ email: "", phone: "" }), async () => {
     throw new Error("fetch should not run");
   });
-  assert.deepEqual(result, { sent: false, reason: "missing_email" });
+  assert.deepEqual(result, { sent: false, reason: "missing_contact_handle" });
   clearGraphEnv();
 });
 
@@ -557,37 +557,6 @@ test("submission-created sends confirmation on valid owner submit with email", a
   assert.equal(JSON.stringify(metricsStore._values).includes("pat@example.com"), false);
   assert.ok(contactStore._values.has(buildOwnerLeadDeliveryKey("submission-1")));
   void metricsBlob;
-});
-
-test("submission-created does not send confirmation without email", async () => {
-  const metricsStore = createMemoryStore();
-  const contactStore = createMemoryStore();
-  const confirmations = [];
-
-  await handleSubmissionCreated(
-    {
-      body: JSON.stringify({
-        payload: ownerSubmitPayload({
-          email: "",
-          name: "Phone Only",
-          phone: "941-555-0199"
-        }, { id: "no-email" })
-      })
-    },
-    undefined,
-    metricsStore,
-    contactStore,
-    async () => {},
-    async (contact) => {
-      confirmations.push(contact);
-      return { sent: true };
-    }
-  );
-
-  assert.equal(confirmations.length, 0);
-  const contacts = await contactStore.get(OWNER_LEAD_CONTACTS_KEY, { type: "json" });
-  assert.equal(contacts.contacts[0].phone, "941-555-0199");
-  assert.equal(contacts.contacts[0].email, "");
 });
 
 test("submission-created does not send confirmation for guest email_capture forms", async () => {

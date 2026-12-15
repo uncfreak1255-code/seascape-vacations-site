@@ -267,7 +267,7 @@ test("owner review submit path lands on a qualified-owner confirmation route", (
   );
   assert.equal(ownerReviewRequested.includes("listing link or property address"), true);
   assert.equal(ownerReviewRequested.includes("one sentence on what feels off"), true);
-  assert.equal(ownerReviewRequested.includes("If you skipped either one, reply to the confirmation email"), true);
+  assert.equal(ownerReviewRequested.includes("If you received a confirmation email"), true);
   assert.equal(ownerReviewRequested.includes("talk about a transition"), false);
   assert.equal(ownerReviewRequested.includes("No sales call gets booked from this form."), false);
   assert.equal(ownerReviewRequested.includes("listing link or address and a sentence or two about what feels off"), true);

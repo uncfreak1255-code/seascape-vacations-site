@@ -40,6 +40,10 @@ function normalizeLegStatus(value, sent) {
   return DELIVERY_STATUSES.has(value) ? value : "pending";
 }
 
+function isOwnerLeadDeliveryComplete(progress, ownerRequired = true) {
+  return progress?.internalSent === true && (!ownerRequired || progress?.ownerSent === true);
+}
+
 function normalizeDeliveryState(value) {
   if (!value || typeof value !== "object") return emptyDeliveryState();
   const ownerSent = value.ownerSent === true;
@@ -47,9 +51,9 @@ function normalizeDeliveryState(value) {
   return {
     ownerSent,
     internalSent,
-    ownerStatus: normalizeLegStatus(value.ownerStatus, ownerSent),
+    ownerStatus: !ownerSent && value.ownerStatus === "skipped" ? "skipped" : normalizeLegStatus(value.ownerStatus, ownerSent),
     internalStatus: normalizeLegStatus(value.internalStatus, internalSent),
-    deliveryStatus: normalizeLegStatus(value.deliveryStatus, ownerSent && internalSent),
+    deliveryStatus: normalizeLegStatus(value.deliveryStatus, isOwnerLeadDeliveryComplete(value, value.ownerStatus !== "skipped")),
     remainingAttempt: value.remainingAttempt === true,
     updatedAt: normalizeText(value.updatedAt) || null
   };
@@ -146,7 +150,7 @@ function mergeDeliveryState(existing, result) {
   const internalStatus = internalSent ? "sent" : (result?.internalStatus || current.internalStatus);
   const deliveryStatus = result?.ambiguous === true
     ? "unknown"
-    : (ownerSent && internalSent ? "sent" : (result?.deliveryStatus || "pending"));
+    : (isOwnerLeadDeliveryComplete({ ownerSent, internalSent }, ownerStatus !== "skipped") ? "sent" : (result?.deliveryStatus || "pending"));
   // Durable writes clear the in-claim remainingAttempt marker unless the caller
   // is explicitly preserving a live claim shape.
   const remainingAttempt = result?.remainingAttempt === true;
@@ -212,6 +216,7 @@ async function claimOwnerLeadDelivery(store, submissionId, durableProgress = {})
   const key = buildOwnerLeadDeliveryKey(submissionId);
   const progressOwnerSent = durableProgress && durableProgress.ownerSent === true;
   const progressInternalSent = durableProgress && durableProgress.internalSent === true;
+  const ownerRequired = durableProgress.ownerRequired !== false;
 
   for (let attempt = 0; attempt < MAX_DELIVERY_WRITE_ATTEMPTS; attempt += 1) {
     let current;
@@ -225,9 +230,9 @@ async function claimOwnerLeadDelivery(store, submissionId, durableProgress = {})
     const state = current.state;
     const ownerSent = state.ownerSent || progressOwnerSent;
     const internalSent = state.internalSent || progressInternalSent;
-    const bothSent = ownerSent && internalSent;
+    const bothSent = isOwnerLeadDeliveryComplete({ ownerSent, internalSent }, ownerRequired);
     const startingPartial = ownerSent || internalSent;
-    if (state.ownerSent && state.internalSent) return { claimed: false, reason: "already_sent", state };
+    if (isOwnerLeadDeliveryComplete(state, ownerRequired)) return { claimed: false, reason: "already_sent", state };
 
     if (state.deliveryStatus === "sending") {
       if (!isOwnerLeadClaimLeaseExpired(state)) {
@@ -301,7 +306,7 @@ async function claimOwnerLeadDelivery(store, submissionId, durableProgress = {})
         ...state,
         ownerSent,
         internalSent,
-        ownerStatus: ownerSent ? "sent" : "sending",
+        ownerStatus: ownerSent ? "sent" : (ownerRequired ? "sending" : "skipped"),
         internalStatus: internalSent ? "sent" : "sending",
         remainingAttempt: startingPartial && !bothSent,
         deliveryStatus: "sending",
@@ -328,7 +333,7 @@ async function claimOwnerLeadDelivery(store, submissionId, durableProgress = {})
       ...state,
       ownerSent,
       internalSent,
-      ownerStatus: ownerSent ? "sent" : "sending",
+      ownerStatus: ownerSent ? "sent" : (ownerRequired ? "sending" : "skipped"),
       internalStatus: internalSent ? "sent" : "sending",
       remainingAttempt: startingPartial && !bothSent,
       deliveryStatus: "sending",
@@ -356,7 +361,7 @@ function isRetryableConfirmationFailure(result) {
   const reason = String(result.reason || "");
   if (!reason) return false;
   if (reason.startsWith("missing_env:")) return false;
-  if (reason === "missing_email" || reason === "missing_contact" || reason === "rate_limited") return false;
+  if (["missing_email", "missing_contact", "missing_contact_handle", "rate_limited"].includes(reason)) return false;
   if (reason === "delivery_state_write_failed" || reason === "confirmation_threw") return true;
   if (
     reason.startsWith("graph_token_transport_failed:") ||
@@ -389,5 +394,6 @@ module.exports = {
   claimOwnerLeadDelivery,
   isOwnerLeadClaimLeaseExpired,
   isRetryableConfirmationFailure,
+  isOwnerLeadDeliveryComplete,
   deliveryFlagsEqual
 };
