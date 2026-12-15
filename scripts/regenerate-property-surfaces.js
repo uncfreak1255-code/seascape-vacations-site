@@ -3,6 +3,7 @@
 const fs = require("fs");
 const path = require("path");
 const poolHeatPolicy = require("../src/_data/poolHeatPolicy.json");
+const poolHeat = require("../src/_data/poolHeat");
 
 const DEFAULT_PROJECT_ROOT = path.resolve(__dirname, "..");
 const DEFAULT_FALLBACK_PATH = path.join(DEFAULT_PROJECT_ROOT, "src", "_data", "properties-fallback.json");
@@ -117,6 +118,15 @@ function replaceLlmsPropertiesBlock(text, properties) {
   return text.replace(pattern, nextBlock);
 }
 
+const HEATED_POOL_ANSWER = /^(- Heated pool vacation rental in Bradenton: ).*( https:\/\/\S+)$/m;
+
+function replaceLlmsPoolHeatAnswer(text) {
+  if (!HEATED_POOL_ANSWER.test(text)) {
+    throw new Error("Could not find the heated-pool answer in src/llms.txt");
+  }
+  return text.replace(HEATED_POOL_ANSWER, (line, label, url) => `${label}${poolHeat.aiAnswer}${url}`);
+}
+
 function renderJsonValue(value) {
   return JSON.stringify(Number.isFinite(Number(value)) ? Number(value) : value);
 }
@@ -219,7 +229,7 @@ function applyPaidPoolHeatPolicy(properties) {
     }
     return {
       ...property,
-      guestFacts: { ...property.guestFacts, poolHeat: poolHeatPolicy.paidPolicy }
+      guestFacts: { ...property.guestFacts, poolHeat: poolHeat.property }
     };
   });
 }
@@ -234,7 +244,7 @@ function regeneratePropertySurfaces({
   const changed = [];
   writeIfChanged(fallbackPath, `${JSON.stringify(properties, null, 2)}\n`, changed, dryRun, projectRoot);
   const llms = fs.readFileSync(llmsPath, "utf8");
-  const nextLlms = replaceLlmsPropertiesBlock(llms, properties);
+  const nextLlms = replaceLlmsPoolHeatAnswer(replaceLlmsPropertiesBlock(llms, properties));
   writeIfChanged(llmsPath, nextLlms, changed, dryRun, projectRoot);
 
   for (const property of properties) {
@@ -274,7 +284,7 @@ function printHelp() {
 Regenerates property fact surfaces:
 - src/_data/poolHeatPolicy.json -> six paid-home policies in properties-fallback.json
 - src/_data/properties-fallback.json -> the following surfaces
-- src/llms.txt property bullets
+- src/llms.txt property bullets and heated-pool answer
 - src/properties/<slug>/index.njk counts and JSON-LD amenity facts
 
 Options:

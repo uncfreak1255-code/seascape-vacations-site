@@ -248,13 +248,6 @@
       "reason": "grandfathered current stay copy after token swaps"
     },
     {
-      "hash": "2db8e9e0393ececda66b886f41b61fc146ec10da24bd663b1a95313abd26fa1e",
-      "sentence": "Pool heat is an optional $40/day add-on - it's not included by default but available at every home",
-      "slug": "book-direct-anna-maria-island",
-      "tag": "non-claim",
-      "reason": "grandfathered current stay copy after token swaps"
-    },
-    {
       "hash": "a415e8ea57b6b43ef9b545b73086b1a2d889ce627bb6b52d5e53131b48d7fa06",
       "sentence": "River House is about 15 min to AMI via the Palma Sola Causeway",
       "slug": "bradenton-vacation-rentals-near-beaches",
@@ -817,27 +810,6 @@
     {
       "hash": "b7155b53e18aea9b083b48f9d65f4b590f1bc7c63e3053e56f870515b9c64867",
       "sentence": "Hot tub or spa heat is included at the five established homes that have one",
-      "slug": "vacation-rentals-with-pool-and-hot-tub",
-      "tag": "suspected-claim",
-      "reason": "reverted heat-inclusion prose beyond a token swap"
-    },
-    {
-      "hash": "767ff747cfe9ae28843f36d67247f124bd0231dd92d9addd0fe9854268fa80db",
-      "sentence": "Pool heat is $40/day at the five established homes - worth it November through March, rarely needed in summer; confirm the fee for the newest Bradenton home when booking",
-      "slug": "vacation-rentals-with-pool-and-hot-tub",
-      "tag": "suspected-claim",
-      "reason": "reverted heat-inclusion prose beyond a token swap"
-    },
-    {
-      "hash": "4724f1f59810da4f8d4f3bd6c35d60f90d6fce853bd69f4795ff707ceec69830",
-      "sentence": "Pool heat is an optional add-on ($40/day at those five homes) that most guests request November through March - the Gulf runs warm enough the rest of the year that an unheated pool is comfortable",
-      "slug": "vacation-rentals-with-pool-and-hot-tub",
-      "tag": "suspected-claim",
-      "reason": "reverted heat-inclusion prose beyond a token swap"
-    },
-    {
-      "hash": "dcb445870e7344cd9bdd0c4f06324a0f39ed94f7c0cb2c7eb41610dacd467e7b",
-      "sentence": "Pool heat is an optional add-on at $40 per day at those five homes - most useful November through March",
       "slug": "vacation-rentals-with-pool-and-hot-tub",
       "tag": "suspected-claim",
       "reason": "reverted heat-inclusion prose beyond a token swap"
