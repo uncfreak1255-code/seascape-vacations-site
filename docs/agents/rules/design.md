@@ -74,6 +74,8 @@ Claude loads it when it reads a file matching `paths:` above, through the
   before and after without being asked: one image per viewport (desktop and
   phone) with the live site beside the PR's deploy preview. Sawyer, 2026-11-08:
   "Need to quit having me go search for design changes bring me before and after".
+  Bring a before-and-after recording of you using the page too (Sawyer,
+  2026-12-15); `docs/process/before-user-review-checklist.md` section 6 says how.
 - Choose by task. In assigned visual work, name the reader's job in each
   section you design (compare, narrow a set, read numbers, open detail, follow
   a photo sequence, act). Pick the pattern in the
