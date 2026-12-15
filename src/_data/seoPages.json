@@ -1848,6 +1848,10 @@
       "intro": "Bradenton Beach is a town on Anna Maria Island. These homes are in mainland Bradenton, not in that island town. Bradenton puts Anna Maria Island beaches about 10-15 minutes away and offers a mainland home base. Review each listing for its pool, bedroom count, parking, and total.",
       "faqs": [
         {
+          "question": "Where can I book Bradenton vacation rentals with private pools?",
+          "answer": "Seascape Vacations manages private-pool vacation rentals in mainland Bradenton, Florida. Every home has a private pool. Check dates on a home's page to book direct, or compare the complete checkout total for the same dates on Airbnb or Vrbo. These homes are in Bradenton, not on Anna Maria Island."
+        },
+        {
           "question": "How far to Anna Maria Island from Bradenton?",
           "answer": "Bradenton Beach is 2.9 miles from Dockside Dreams (about 10 min). Holmes Beach is 5.4 miles from The Oasis (10-15 min). River House is about 15 min to AMI via the Palma Sola Causeway."
         },
@@ -1897,12 +1901,13 @@
       "collectionCtaLabel": "Open Bradenton + AMI Homes",
       "relatedStaySlugs": [
         "bradenton-vacation-rentals",
+        "heated-pool-vacation-rentals-bradenton",
         "book-direct-anna-maria-island",
         "bradenton-waterfront-vacation-rentals",
         "affordable-vacation-rentals-florida-gulf-coast",
         "anna-maria-island-vacation-rentals"
       ],
-      "geoIntro": "<p>Anna Maria Island beach days and Bradenton-based lodging involve a clear location trade: you give up walking to the water and use a mainland home base. Review each listed home for its pool, bedrooms, parking, drive time, and booking terms.</p><p><strong>Dockside Dreams</strong>, <strong>The Oasis</strong>, and <strong>River House</strong> are Bradenton listings with different layouts and amenities. Their published property pages contain the current capacity, distance, and feature details.</p><p>Holmes Beach and Coquina Beach travel times vary with traffic and season. Check current parking information from the beach or municipality before arrival.</p>"
+      "geoIntro": "<p>Anna Maria Island beach days and Bradenton-based lodging involve a clear location trade: you give up walking to the water and use a mainland home base. Review each listed home for its pool, bedrooms, parking, drive time, and booking terms.</p><p><strong>Dockside Dreams</strong>, <strong>The Oasis</strong>, and <strong>River House</strong> are Bradenton listings with different layouts and amenities. Their published property pages contain the current capacity, distance, and feature details.</p><p>Holmes Beach and Coquina Beach travel times vary with traffic and season. Check current parking information from the beach or municipality before arrival.</p><p>Every Seascape home in mainland Bradenton has a private pool. Compare the other private-pool homes too.</p><p><a href=\"/properties/blue-house/#booking\" data-track-event=\"stay_view_property_click\" data-page-slug=\"blue-house\" data-placement=\"stay_intro\"><strong>Check dates at Pickleball Pool Home Retreat</strong></a>, {sleeps-phrase:blue-house}, with a private pool, a pickleball court and a fenced turf yard. Holmes Beach is 5.8 miles away as listed.</p><p><a href=\"/properties/coastal-stay/#booking\" data-track-event=\"stay_view_property_click\" data-page-slug=\"coastal-stay\" data-placement=\"stay_intro\"><strong>Check dates at The Coastal</strong></a>, {sleeps-phrase:coastal-stay}, with a private pool, a hot tub and a putting green. Holmes Beach is 5.4 miles away as listed.</p><p><a href=\"/properties/relaxing-oasis/#booking\" data-track-event=\"stay_view_property_click\" data-page-slug=\"relaxing-oasis\" data-placement=\"stay_intro\"><strong>Check dates at Relaxing Oasis</strong></a>, {sleeps-phrase:relaxing-oasis}, with a private heated above-ground pool, a putting green and a game room. Holmes Beach is 7.2 miles away as listed.</p><p><a href=\"/properties/bradenton-pool-home/#booking\" data-track-event=\"stay_view_property_click\" data-page-slug=\"bradenton-pool-home\" data-placement=\"stay_intro\"><strong>Check dates at Bradenton Pool Home</strong></a>, {sleeps-phrase:bradenton-pool-home}, with a private pool and spa and screened outdoor dining. It is our closest home to IMG Academy. Holmes Beach is 8.7 miles away as listed.</p><p>For how heat works at each home, see our <a href=\"/stays/heated-pool-vacation-rentals-bradenton/\">Bradenton heated-pool vacation rentals</a> page.</p>"
     },
     {
       "slug": "gulf-coast-vacation-homes-with-dock",
