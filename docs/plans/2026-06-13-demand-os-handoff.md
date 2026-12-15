@@ -125,7 +125,7 @@ The operating system stays open-minded about whether better skills / tools / age
 - Honor the cross-repo contract locks (live `/.netlify/functions/*` paths, metrics `receipts[]` field names, `verify:*` script names) per `docs/plans/2026-06-12-v1-implementation-handoff.md` §5 — none may change.
 - Proof-label invariant is law: no TEST/SENT receipt may flip the demand claim or satisfy the owner gate; real owner proof stays UNLABELED.
 - No Hermes/Telegram wiring (standing decision). No live Hostaway changes. No mass page generation. One brief at a time. Property-truth + owner-proof-integrity gates apply to all visible copy.
-- Any visible-copy change on a smoke-asserted route updates `assert-live-smoke.js` and the visual baseline in the same PR.
+- Any visible-copy change on a smoke-asserted route updates the visual baseline in the same PR.
 - Stop conditions: a visual baseline changes when a card predicts none; an owner event lands in the `owner_money` or `guide_winners` cluster; the Card-2 escalation line breaks `status-doc-contract.test.js`; `npm test` reveals failures unrelated to the diff. In each case: stop, report, do not improvise.
 
 ---

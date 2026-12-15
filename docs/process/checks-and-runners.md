@@ -131,9 +131,9 @@ agent PR carries Sawyer's account, so routing by actor sent them all there.
   refreshes baselines or fixes a listed test removes those entries in the same
   PR; the summary lists known failures that now pass.
 - The post-deploy smoke trio (`docs/process/post-merge-runtime-proof-checklist.md`) also runs daily via `.github/workflows/live-smoke.yml`
-  (dispatchable manually); a red scheduled run means production drift or stale
-  smoke assertions, not necessarily an outage. A scheduled run that does not
-  pass opens a `Daily live smoke failed` issue, or comments on the open one.
+  (dispatchable manually); a red scheduled run means a live page differs from its build,
+  the published build is behind `production`, or a redirect, booking check or runner
+  failed, not necessarily an outage. A scheduled run that does not pass opens a `Daily live smoke failed` issue, or comments on the open one.
 
 ## How production publishes
 

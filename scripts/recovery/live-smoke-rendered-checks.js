@@ -176,6 +176,8 @@ function request(baseUrl, path) {
     const request = https
       .get(`${baseUrl}${path}`, { timeout: 10000 }, (res) => {
         let body = "";
+        // Without this, a character split across two chunks arrives garbled.
+        res.setEncoding("utf8");
         res.on("data", (chunk) => {
           body += chunk;
         });
