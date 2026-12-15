@@ -68,6 +68,10 @@ Claude loads it when it reads a file matching `paths:` above, through the
   show two or three rendered variants (deploy-preview links or screenshots),
   each anchored to a named reference site you inspected, and ask
   only "which one" or "keep X, lose Y".
+- When you open or update a design PR, or ask Sawyer to approve one, bring the
+  before and after without being asked: one image per viewport (desktop and
+  phone) with the live site beside the PR's deploy preview. Sawyer, 2026-11-08:
+  "Need to quit having me go search for design changes bring me before and after".
 - Choose by task. In assigned visual work, name the reader's job in each
   section you design (compare, narrow a set, read numbers, open detail, follow
   a photo sequence, act). Pick the pattern in the

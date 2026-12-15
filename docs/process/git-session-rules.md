@@ -148,6 +148,13 @@ npm run git:merge-check
 
 These commands are the primary workflow. The branch/worktree guidance in this file is coaching, not a substitute for the enforced guardrails.
 
+`git:safe-commit` keeps only the last `-m`, so put the whole message in one.
+If `--stage-source` fails with a pathspec error because deletions are already
+staged (seen 2026-11-10), stage the modified files with `git add -- <paths>` and
+run it without that flag. The content gate counts YAML front matter as reader
+copy, so removing even an unused key from a public page needs its active brief;
+never add a fake brief to pass it.
+
 Commit when all are true:
 
 - the changed unit of work is real

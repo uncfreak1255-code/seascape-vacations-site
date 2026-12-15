@@ -34,6 +34,13 @@ truth the task needs.
 | OS or native-app control | Computer Use | Native apps, permission prompts, QR-code flows, desktop-only workflows, browser surfaces the Browser/Chrome tools cannot control | Default website review or simple localhost checks |
 | External current truth | Web search / live browse | SERPs, competitors, current official docs, pricing, laws, platform behavior, volatile facts | Repo truth, local source behavior, or uncited claims |
 
+## Browser Pane Viewport
+
+Before judging images or layout in the Mac Browser pane, set the size with
+`resize_window` (for example 1280x900), reload and scroll. On 2026-11-01 the pane
+had a 0x0 viewport and the live homepage showed false "Photo unavailable" notices
+although every image URL returned 200. Do not file a site bug from that state.
+
 ## Keep Agent Visits Out Of GA4
 
 For public-site browser QA, add `sv_developer=1` to the first URL on each
