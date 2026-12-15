@@ -1,6 +1,6 @@
 # Brief: One pool-heat source for stay pages and AI files
 
-- lifecycle: active. Source correction for Site #1249; set to completed with the PR number before merge.
+- lifecycle: completed. Source correction for Site #1249, landed by the PR that closes it. Publication and live readback remain in `docs/status/page-ledger-live-checks.json`.
 - scope approved: Sawyer, December 14, 2026: "apply that #1238 wording to the 26 stay pages and both AI files".
 - persona: Guest comparing pool homes who wants to know what pool heat costs before booking.
 - primary keyword: vacation rentals with heated pool
@@ -47,8 +47,7 @@ Copy differences beyond #1238:
   explains how optional heat works.
 
 Four `$40/day` rows in `stayNumberBaseline.json` matched no current page and are
-removed. Stay pages using the shared passages take their sitemap date from the
-policy files as well as their own entry.
+removed.
 
 Source files changed in this batch: `src/_data/seoPages.json`,
 `src/_data/poolHeatPolicy.json`, `src/_data/poolHeat.js`,

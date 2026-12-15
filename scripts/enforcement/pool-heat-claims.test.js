@@ -46,6 +46,11 @@ test("the claim check rejects each unqualified form and accepts the shared passa
     [`<p>${poolHeat["separate-rate"]} Also $45 per night.</p>`, ".html"],
     ["<p>Pool heat:<br>up to $280</p>", ".html"],
     ["<p>Heated pool. $280 per stay.</p>", ".html"],
+    ["<p>Heated pool: $40, paid per night.</p>", ".html"],
+    ["<p>The fee is up to $280, whatever the length of stay.</p>", ".html"],
+    ["<p>The pool can be heated for $40 a night.</p>", ".html"],
+    ['<script type="application/ld+json">{"@type":"Offer","name":"Pool heat","price":40,"priceCurrency":"USD"}</script>', ".html"],
+    ['{"name":"Pool heat","price":"45"}', ".json"],
     ["<ul><li>Heated pool</li><li>$40 per night</li></ul>", ".html"],
     ["<p>Heated pool: forty dollars a night.</p>", ".html"],
     ["<p>Pool heat is 40 USD a night.</p>", ".html"],
@@ -74,6 +79,7 @@ test("the claim check rejects each unqualified form and accepts the shared passa
   }
   for (const unrelated of [
     "<li>Heated pool</li><li>From $450 per night</li>",
+    '<p>Heated pool</p><span class="property-price">From $280/night</span>',
     "<p>The home costs $2,800 or $40,000, not $400.</p>",
     "<p>Call (941) 555-0140. Sleeps 10, 280 reviews.</p>"
   ]) assert.deepEqual(findPoolHeatClaimErrors(unrelated), [], unrelated);
@@ -85,7 +91,7 @@ test("guides may quote local $40 prices but not a pool-heat price", () => {
     "<p>E-bikes are $50/day, easier in summer heat.</p>"]) {
     assert.deepEqual(findPoolHeatClaimErrors(local, ".html", guide), [], local);
   }
-  for (const heat of [OLD_SENTENCE, "Pool heat is $45 a night.", "Heated pool. $40 per night.", "Keep the pool warm for $40 a night."]) {
+  for (const heat of [OLD_SENTENCE, "Pool heat is $45 a night.", "Heated pool. $40 per night.", "The pool can be heated for $40 a night.", "Keep the pool warm for $40 a night."]) {
     assert.notDeepEqual(findPoolHeatClaimErrors(`<p>${heat}</p>`, ".html", guide), [], heat);
   }
 });
@@ -95,11 +101,14 @@ test("stay entries cannot hand-type a pool-heat price, qualified or not", () => 
   assert.ok(pages.length > 0);
   for (const page of pages) assert.doesNotThrow(() => assertNoHandTypedStayFacts(page), page.slug);
   for (const answer of [OLD_SENTENCE, poolHeat["separate-rate"], "Heat costs $45 a night.",
-    "It is $40 per night, up to $280 per stay.", "{pool-heat:policy} It costs $45 per night.", "Heated pool: 40 USD.", "Keep the pool warm for forty bucks.", "Pool heat is forty dollars a night."]) {
+    "It is $40 per night, up to $280 per stay.", "{pool-heat:policy} It costs $45 per night.", "Heated pool: 40 USD.", "The fee is up to $280, whatever the length of stay.", "Keep the pool warm for forty bucks.", "Pool heat is forty dollars a night."]) {
     const page = structuredClone(pages.find((entry) => entry.slug === "bradenton-vacation-rentals"));
     page.faqs[0].answer = answer;
     assert.throws(() => assertNoHandTypedStayFacts(page), /hand-typed pool-heat price/, answer);
   }
+  const unrelated = structuredClone(pages.find((entry) => entry.slug === "bradenton-vacation-rentals"));
+  unrelated.faqs[0].answer = 'The Gulf is warm in May. See <a href="/stays/heated-pool-vacation-rentals-bradenton/">homes</a>. Beach parking costs $15.';
+  assert.doesNotThrow(() => assertNoHandTypedStayFacts(unrelated));
   const page = structuredClone(pages.find((entry) => entry.slug === "bradenton-vacation-rentals"));
   page.decisionHighlights = [{ label: "Optional Pool Heat", value: "$45 per night" }];
   assert.throws(() => assertNoHandTypedStayFacts(page), /hand-typed pool-heat price/);
