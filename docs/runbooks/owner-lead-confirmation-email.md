@@ -79,6 +79,10 @@ event-named URL rejects external HTTP with 403.
 - Each claim stores a `claimId`. A result write from a worker whose claim was
   released or replaced can add accepted sends (closing the record as `sent` once
   all are accepted) or freeze an unclear one, but cannot reopen the record.
+- A claim write can report an error after the store kept it. The worker then
+  rereads the record, and a `sending` record with its own `claimId` counts as
+  its claim, so it sends instead of waiting on itself until the lease freezes
+  the record as `unknown` (#1259). Another worker's live claim is still refused.
 - Ordering on success: claim `sending` → Graph send → contact stamp → delivery
   blob `sent`. A webhook retry that sees the stamp finalizes the delivery blob
   and **does not** call Graph again.
