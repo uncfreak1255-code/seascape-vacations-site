@@ -138,10 +138,6 @@ test("CI speed lane keeps non-rendering package commands off expensive visual ga
     assert.doesNotMatch(workflow, /"package\.json"/);
     assert.doesNotMatch(workflow, /cache:\s*"npm"/);
   }
-  // Only the visual gate keeps a paths filter; the performance gate runs on
-  // every PR because it is a required status check.
-  assert.match(visual, /"package-lock\.json"/);
-
   assert.match(visual, /run:\s*npx --no-install playwright install chromium/);
   assert.match(visual, /run:\s*node scripts\/enforcement\/run-visual-tests\.js/);
   assert.match(visual, /- run: node scripts\/enforcement\/capture-visual-proof\.js\n\s+if: failure\(\)/);

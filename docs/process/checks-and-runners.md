@@ -76,6 +76,12 @@ performance build and Lighthouse. The exact file patterns are in
 workflow configuration, and unknown paths still trigger the full audit.
 Scheduled and manual runs always audit all configured routes.
 
+The three browser jobs decide the same way through
+`scripts/enforcement/browser-scope.js`, except that any change under `tests/`
+runs them. Green with the suite steps skipped means the PR changed only
+documentation or unit tests. When the script cannot read the changed files, the
+job fails at "Determine browser scope".
+
 GitHub rulesets on `main` require exactly three status checks: `build`,
 `release-safety` and `performance-budget`. Every other job is informational
 and a red one does not block a merge by itself; read it anyway.
@@ -84,8 +90,8 @@ and a red one does not block a merge by itself; read it anyway.
 | --- | --- | --- | --- | --- |
 | `release-safety.yml` | `release-safety`, then `build` | every PR to `main` and every push to `main` | `ubuntu-latest` | yes, both |
 | `performance-budget.yml` | `performance-budget` | every PR to `main` (no paths filter, so it always reports), daily 09:17 UTC, manual | `ubuntu-latest` | yes; docs/test-only PRs report without running Lighthouse |
-| `playwright-visual.yml` (Playwright Visual Gate) | `browser-functional` and `visual-regression`, in parallel | PRs to `main` that touch `src/**`, `eleventy.config.js`, `playwright.config.js`, `tests/visual/**`, the visual scripts or `package-lock.json`; docs-only PRs skip it | `macos-latest` for every PR | no |
-| `e2e-flows.yml` (E2E Guest Flows) | `e2e-flows` | PRs to `main` that touch `src/**`, `eleventy.config.js`, `e2e.config.ts`, `tests/e2e/**`, `scripts/enforcement/serve-static.js` or `package*.json` | `macos-latest` for every PR | no |
+| `playwright-visual.yml` (Playwright Visual Gate) | `browser-functional` and `visual-regression`, in parallel | every PR to `main` (no paths filter, so both always report) | `macos-latest` for every PR | no; docs/unit-test-only PRs report without running the suite |
+| `e2e-flows.yml` (E2E Guest Flows) | `e2e-flows` | every PR to `main` (no paths filter, so it always reports) | `macos-latest` for every PR | no; docs/unit-test-only PRs report without running the suite |
 | `preview-surface.yml` | `preview-surface` | every PR to `main` | `ubuntu-latest` | no, by design |
 | `sawyer-hold.yml` | `sawyer-hold` | every PR event, label added or removed included; runs the base copy (`pull_request_target`) | `ubuntu-latest` | not yet; fails while a hold label such as `needs-sawyer` or `do-not-merge` is on. Joins the `main` ruleset after its first green runs (Sawyer approved, 2026-12-11) |
 | `live-smoke.yml` | `live-smoke` (`report-failure` on `ubuntu-latest`) | daily 10:17 UTC; manual dispatch by Sawyer's account only | self-hosted `[self-hosted, macOS, arm64]` | not a PR check |

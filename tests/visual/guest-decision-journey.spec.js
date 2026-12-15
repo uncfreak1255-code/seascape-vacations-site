@@ -123,14 +123,21 @@ test("SAVE50 campaign survives catalog and property trip edits", async ({ page }
     await expect(headerButton).toHaveAttribute("href", "#catalog-trip");
     await expect(headerButton).not.toHaveAttribute("target");
   }
-  var catalogCheckout = new URL(await page.locator('[data-property="dockside-dreams"] .catalog-check-dates').getAttribute("href"));
+  // The address changes before deferred scripts rewrite the booking links, some more than once.
+  await page.waitForLoadState("networkidle");
+  var catalogLink = page.locator('[data-property="dockside-dreams"] .catalog-check-dates');
+  await expect(catalogLink).toHaveAttribute("href", /[?&]promo=save50(&|$)/);
+  var catalogCheckout = new URL(await catalogLink.getAttribute("href"));
   expect(catalogCheckout.searchParams.get("promo")).toBe("save50");
   expect(catalogCheckout.searchParams.get("utm_campaign")).toBe("save50_welcome");
   await page.getByRole("link", {name:"View Dockside Dreams details",exact:true}).click();
   await expect(page).toHaveURL(/\/properties\/dockside-dreams\//);
+  await page.waitForLoadState("networkidle");
   // Phone hides the booking card; force the guests select so both widths update the same fields.
   await page.locator(".g-guests").selectOption("10", { force: true });
-  var propertyCheckout = new URL(await page.locator("[data-property-checkout]").getAttribute("href"));
+  var checkoutLink = page.locator("[data-property-checkout]");
+  await expect(checkoutLink).toHaveAttribute("href", /[?&]numberOfGuests=10(&|$)/);
+  var propertyCheckout = new URL(await checkoutLink.getAttribute("href"));
   expect(propertyCheckout.searchParams.get("promo")).toBe("save50");
   expect(propertyCheckout.searchParams.get("utm_campaign")).toBe("save50_welcome");
   expect(propertyCheckout.searchParams.get("numberOfGuests")).toBe("10");
