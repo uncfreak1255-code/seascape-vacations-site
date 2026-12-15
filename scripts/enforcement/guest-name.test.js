@@ -53,18 +53,23 @@ test("search page review data does not gain more full names", () => {
 });
 
 test("home page, reviews page and home pages show one-word guest names", () => {
-  const checks = [
-    ["index.html", /<figure><blockquote>[\s\S]*?<\/blockquote><figcaption>([^<·]*?)\s*·/g],
-    ["reviews/index.html", /class="g-reviews-name">([^<]*)</g],
-    ...properties.map((home) => [`properties/${home.slug}/index.html`, /class="g-review-name">([^<]*)</g])
+  // Each page set must show at least one name, so a changed class or markup cannot pass by matching nothing.
+  const pageSets = [
+    [["index.html"], /<figure><blockquote>[\s\S]*?<\/blockquote><figcaption>([^<·]*?)\s*·/g],
+    [["reviews/index.html"], /class="g-reviews-name">([^<]*)</g],
+    [properties.map((home) => `properties/${home.slug}/index.html`), /class="g-review-name">([^<]*)</g]
   ];
-  for (const [page, pattern] of checks) {
-    const file = path.join(projectRoot, "_site", page);
-    assert.ok(fs.existsSync(file), `${page} must be built first`);
-    const html = fs.readFileSync(file, "utf8");
-    for (const match of html.matchAll(pattern)) {
-      const name = match[1].trim();
-      assert.equal(/\s/.test(name), false, `${page} shows a guest name with a surname`);
+  for (const [pages, pattern] of pageSets) {
+    let shown = 0;
+    for (const page of pages) {
+      const file = path.join(projectRoot, "_site", page);
+      assert.ok(fs.existsSync(file), `${page} must be built first`);
+      const html = fs.readFileSync(file, "utf8");
+      for (const match of html.matchAll(pattern)) {
+        shown += 1;
+        assert.equal(/\s/.test(match[1].trim()), false, `${page} shows a guest name with a surname`);
+      }
     }
+    assert.ok(shown > 0, `no guest names found on ${pages[0]}${pages.length > 1 ? " and the other home pages" : ""}; the check's pattern may be stale`);
   }
 });
