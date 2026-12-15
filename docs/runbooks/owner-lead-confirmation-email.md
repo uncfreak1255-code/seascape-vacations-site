@@ -150,7 +150,7 @@ invokes fail closed and Graph confirmation will not run.
 ## Proof
 
 ```bash
-node --test scripts/enforcement/owner-lead-contacts.test.js scripts/enforcement/owner-lead-confirmation.test.js scripts/enforcement/owner-lead-delivery-races.test.js scripts/enforcement/owner-lead-delivery-replays.test.js scripts/enforcement/owner-phone-lead.test.js scripts/enforcement/owner-phone-lead-recovery.test.js scripts/enforcement/owner-phone-receipt.test.js scripts/enforcement/owner-acquisition.test.js
+node --test scripts/enforcement/owner-lead-contacts.test.js scripts/enforcement/owner-lead-confirmation.test.js scripts/enforcement/owner-lead-delivery-races.test.js scripts/enforcement/owner-lead-delivery-replays.test.js scripts/enforcement/owner-lead-delivery-properties.test.js scripts/enforcement/owner-phone-lead.test.js scripts/enforcement/owner-phone-lead-recovery.test.js scripts/enforcement/owner-phone-receipt.test.js scripts/enforcement/owner-acquisition.test.js
 ```
 
 The phone-only suites inject stores, notification callbacks and Graph transport;

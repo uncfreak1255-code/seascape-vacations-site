@@ -21,6 +21,9 @@ const READ = ["fail", "hold", "crash"];
 const WRITE = ["fail", "lost", "hold", "crash"];
 const SEND = ["reject400", "reject429", "reject503", "fail", "lost", "hold", "crash"];
 const OUTCOMES = {
+  "contacts.read": READ,
+  "rate.read": READ,
+  "rate.write": WRITE,
   "capture.write": WRITE,
   "delivery.read": READ,
   "claim.write": WRITE,
@@ -220,7 +223,9 @@ async function runSchedule({ emailLead, events }) {
     await model.recover();
     return model;
   } catch (error) {
-    error.message += `\nDelivery calls:\n  ${model.trace.join("\n  ")}`;
+    const calls = `\nDelivery calls:\n  ${model.trace.join("\n  ")}`;
+    error.message += calls;
+    error.stack += calls; // test runners print the stack, which froze the old message
     throw error;
   } finally {
     silenced.mock.restore();
