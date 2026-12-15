@@ -79,7 +79,8 @@ Scheduled and manual runs always audit all configured routes.
 The three browser jobs decide the same way through
 `scripts/enforcement/browser-scope.js`, except that any change under `tests/`
 runs them. Green with the suite steps skipped means the PR changed only
-documentation or unit tests. When the script cannot read the changed files, the
+documentation or the unit tests listed in `performance-scope.js`; other paths,
+`scripts/live/` tests included, run the suite. When the script cannot read the changed files, the
 job fails at "Determine browser scope".
 
 GitHub rulesets on `main` require exactly three status checks: `build`,

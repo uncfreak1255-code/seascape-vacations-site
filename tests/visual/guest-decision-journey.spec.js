@@ -123,7 +123,8 @@ test("SAVE50 campaign survives catalog and property trip edits", async ({ page }
     await expect(headerButton).toHaveAttribute("href", "#catalog-trip");
     await expect(headerButton).not.toHaveAttribute("target");
   }
-  // The address changes before deferred scripts rewrite the booking links, some more than once.
+  // The address changes before deferred scripts rewrite the booking links. A link can carry the
+  // promo and lose it again while they run, so check it only after the page settles.
   await page.waitForLoadState("networkidle");
   var catalogLink = page.locator('[data-property="dockside-dreams"] .catalog-check-dates');
   await expect(catalogLink).toHaveAttribute("href", /[?&]promo=save50(&|$)/);
