@@ -63,11 +63,23 @@ live experiment. Write the verdict on its date; Sawyer gets
 one weekly note of what shipped, what each change did and what was reverted. A merge follows its PR class. A paid lookup follows
 `docs/process/openseo.md` -> Cost Boundary. Sawyer still decides: anything
 sent outside the business (guest/owner sends included), Seascape fee,
-rental-price and legal wording, new pages, spending outside the Cost
-Boundary, Hostaway, the Google Business Profile, early publishes, and the held
-guides (weather, best time to visit, Anna Maria vs Siesta Key, shelling) until
-their measurement ends. Visual redesigns follow
+rental-price and legal wording, new pages except the owner pages below,
+spending outside the Cost Boundary, Hostaway, the Google Business Profile,
+early publishes, and the held guides (weather, best time to visit, Anna Maria
+vs Siesta Key, shelling) until their measurement ends. Visual redesigns follow
 `docs/process/design-review-workflow.md`.
+
+New owner pages (Sawyer, 2026-12-11; Hub
+`decisions/2026-12-11-owner-content-pages-and-social-batch-approval.md`):
+agents may publish three page types without asking him: how management fees
+work, how to choose a vacation-rental manager, and Bradenton and Sarasota
+manager comparisons. Before publish, a reviewer who is not the author must pass
+the page on all four of his tests: it does not read as agent-written, Google
+would index it, it is useful to an owner, and it leads a qualified owner to the
+inquiry path. These pages state no Seascape percentages, fee amounts, admin
+fees or minimums. This is a founder exception to the new-page gate for those
+types only; the brief, content gate, page ledger and keep-or-revert date still
+apply.
 
 ## Non-Negotiable Rules
 
