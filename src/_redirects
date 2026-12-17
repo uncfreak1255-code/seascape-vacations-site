@@ -59,12 +59,12 @@
 /travel-spot-guide/coquina-beach/   /guides/anna-maria-island-beaches/   301
 /travel-spot-guide/manatee-public-beach   /guides/anna-maria-island-beaches/   301
 /travel-spot-guide/manatee-public-beach/   /guides/anna-maria-island-beaches/   301
-/travel-spot-guide/bradenton-beach   /guides/bradenton-beach/   301
-/travel-spot-guide/bradenton-beach/   /guides/bradenton-beach/   301
-/travel-spot-guide/cortez-beach   /guides/bradenton-beach/   301
-/travel-spot-guide/cortez-beach/   /guides/bradenton-beach/   301
-/travel-spot-guide/siesta-key-beach   /guides/siesta-key-beach-guide/   301
-/travel-spot-guide/siesta-key-beach/   /guides/siesta-key-beach-guide/   301
+/travel-spot-guide/bradenton-beach   /guides/bradenton-beach-area-guide/   301
+/travel-spot-guide/bradenton-beach/   /guides/bradenton-beach-area-guide/   301
+/travel-spot-guide/cortez-beach   /guides/bradenton-beach-area-guide/   301
+/travel-spot-guide/cortez-beach/   /guides/bradenton-beach-area-guide/   301
+/travel-spot-guide/siesta-key-beach   /guides/siesta-key-area-guide/   301
+/travel-spot-guide/siesta-key-beach/   /guides/siesta-key-area-guide/   301
 /travel-spot-guide/lido-beach   /guides/sarasota-area-guide/   301
 /travel-spot-guide/lido-beach/   /guides/sarasota-area-guide/   301
 /travel-spot-guide/longboat-key-beach   /guides/longboat-key-area-guide/   301
@@ -262,23 +262,7 @@
 # Old platform content routes
 /pages/*   /   301
 /page/*   /   301
-/category/*   /guides/   301
-/categories/*   /guides/   301
-/tag/*   /guides/   301
-/tags/*   /guides/   301
-/search   /   301
-/search/   /   301
-/search/*   /   301
-
-# Common WordPress/CMS probes (bots + crawlers)
-# /wp-content/* already handled above
-/wp-includes/*   /   301
-/wp-json/*   /   301
-/xmlrpc.php   /   301
-/feed   /   301
-/feed/   /   301
-/rss   /   301
-/rss/   /   301
+# Taxonomy, search and CMS-probe routes live in scripts/redirects/cms-probes.
 
 # Old /destinations/ catch-all (supplement existing specific rules)
 /destinations/*   /guides/   301
@@ -290,9 +274,6 @@
 /listing/spacious-pool-house2-spasminigolfturfbackyard/   /properties/bradenton-pool-home/   301
 /listing/spacious-pool-house2-spasminigolfturfbackyard   /properties/bradenton-pool-home/   301
 /listing/*   /properties/   301
-
-# Legacy author pages (WordPress)
-/author/*   /about-us/   301
 
 # Legacy city/destination URLs -> current guides
 /destinations/siesta-key/*   /guides/siesta-key-area-guide/   301
@@ -460,7 +441,7 @@
 /guides/booking-direct-vacation-rentals.html  /guides/booking-direct-vacation-rentals/  301
 /guides/bradenton-area-guide.html  /guides/bradenton-area-guide/  301
 /guides/bradenton-beach-area-guide.html  /guides/bradenton-beach-area-guide/  301
-/guides/bradenton-beach.html  /guides/bradenton-beach/  301
+/guides/bradenton-beach.html  /guides/bradenton-beach-area-guide/  301
 /guides/bradenton-insider-guide.html  /guides/bradenton-insider-guide/  301
 /guides/bradenton-vs-sarasota-beaches.html  /guides/bradenton-vs-sarasota-beaches/  301
 /guides/bradenton-vs-sarasota-for-families.html  /guides/bradenton-vs-sarasota-for-families/  301
@@ -475,7 +456,7 @@
 /guides/florida-gulf-coast-vacation-rental-market-report-2026.html  /guides/florida-gulf-coast-vacation-rental-market-report-2026/  301
 /guides/holmes-beach-area-guide.html  /guides/holmes-beach-area-guide/  301
 /guides/holmes-beach-vs-bradenton-beach.html  /guides/holmes-beach-vs-bradenton-beach/  301
-/guides/holmes-beach.html  /guides/holmes-beach/  301
+/guides/holmes-beach.html  /guides/holmes-beach-area-guide/  301
 /guides/how-to-get-to-anna-maria-island.html  /guides/how-to-get-to-anna-maria-island/  301
 /guides/hurricane-preparedness-florida-vacation.html  /guides/hurricane-preparedness-florida-vacation/  301
 /guides/is-anna-maria-island-worth-visiting.html  /guides/is-anna-maria-island-worth-visiting/  301
@@ -485,7 +466,13 @@
 /guides/sarasota-area-guide.html  /guides/sarasota-area-guide/  301
 /guides/shelling-guide-florida.html  /guides/shelling-guide-florida/  301
 /guides/siesta-key-area-guide.html  /guides/siesta-key-area-guide/  301
-/guides/siesta-key-beach-guide.html  /guides/siesta-key-beach-guide/  301
+/guides/siesta-key-beach-guide.html  /guides/siesta-key-area-guide/  301
+/guides/holmes-beach  /guides/holmes-beach-area-guide/  301
+/guides/holmes-beach/  /guides/holmes-beach-area-guide/  301
+/guides/bradenton-beach  /guides/bradenton-beach-area-guide/  301
+/guides/bradenton-beach/  /guides/bradenton-beach-area-guide/  301
+/guides/siesta-key-beach-guide  /guides/siesta-key-area-guide/  301
+/guides/siesta-key-beach-guide/  /guides/siesta-key-area-guide/  301
 /guides/snowbirds-guide-extended-stays-florida.html  /guides/snowbirds-guide-extended-stays-florida/  301
 /guides/spring-break-activities-bradenton-anna-maria-island.html  /guides/spring-break-activities-bradenton-anna-maria-island/  301
 /guides/things-to-do-bradenton-fl.html  /guides/things-to-do-bradenton-fl/  301
@@ -525,12 +512,7 @@
 /search-results/   /   301
 /search-results   /   301
 
-# Old WordPress/WooCommerce platform remnants (author/*, listing/*, destinations/* handled above)
-/state/*   /   301
-/comments/feed/   /   301
-/comments/feed   /   301
-/guidebook/   /guides/   301
-/guidebook   /guides/   301
+# Old WordPress remnants (author, state, comments feed, guidebook) live in scripts/redirects/cms-probes.
 /stays/vacation-rentals-with-elevator  /stays/accessible-vacation-rentals-florida/  301
 /stays/vacation-rentals-with-elevator/  /stays/accessible-vacation-rentals-florida/  301
 /stays/vacation-rentals-with-fire-pit  /stays/vacation-rentals-with-outdoor-grill/  301
