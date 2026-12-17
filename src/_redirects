@@ -280,10 +280,6 @@
 /rss   /   301
 /rss/   /   301
 
-# Old /destinations/ catch-all (supplement existing specific rules)
-/destinations/*   /guides/   301
-/destinations   /guides/   301
-
 # Legacy listing pages (singular) - specific redirects first
 /listing/dockside-dreams-w-pool-and-spa/   /properties/dockside-dreams/   301
 /listing/dockside-dreams-w-pool-and-spa   /properties/dockside-dreams/   301
@@ -303,6 +299,9 @@
 /destinations/bradenton   /guides/bradenton-area-guide/   301
 /destinations/anna-maria-island/*   /guides/anna-maria-island-area-guide/   301
 /destinations/anna-maria-island   /guides/anna-maria-island-area-guide/   301
+# /destinations catch-all: keep below town rules (first match wins)
+/destinations/*   /guides/   301
+/destinations   /guides/   301
 
 # Property deep links (legacy)
 /listings/:id   /?listing=:id   301
