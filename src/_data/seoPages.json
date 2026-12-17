@@ -311,6 +311,132 @@
       ]
     },
     {
+      "slug": "spring-training-vacation-rentals-bradenton",
+      "destination": "bradenton",
+      "title": "Bradenton Spring Training Vacation Rentals near LECOM Park",
+      "h1": "Bradenton Spring Training Vacation Rentals near LECOM Park",
+      "description": "Stay in a Bradenton private-pool home for Pittsburgh Pirates spring training at LECOM Park. 15 games run from February 19 through March 20, 2027.",
+      "datePublished": "2026-12-17",
+      "introHeading": "A Bradenton house for games at LECOM Park",
+      "intro": "For Pittsburgh Pirates spring training at LECOM Park, stay in a private-pool home in Bradenton. The Pirates play 15 games there from February 19, 2027 through March 20, 2027. These homes are in Bradenton, not on Anna Maria Island. We do not publish a drive time from each house to the ballpark.",
+      "heroBookingAction": {
+        "eyebrow": "Bradenton, LECOM Park",
+        "heading": "Check dates for a larger group",
+        "description": "The Oasis is the largest Seascape home in Bradenton, with a private pool and two hot tubs. We do not publish a distance from this house to LECOM Park.",
+        "href": "/properties/the-oasis/?guests={sleeps:the-oasis}#booking",
+        "propertySlug": "the-oasis",
+        "label": "Check dates at The Oasis",
+        "note": "Pets are not permitted. Service animals are welcome without a pet fee.",
+        "sharingNote": "Plan to share bedrooms in this {br:the-oasis}-bedroom layout.",
+        "imageAlt": "The Oasis private pool in Bradenton",
+        "imageCaption": "The Oasis, Bradenton",
+        "imageDetail": "Private pool and two hot tubs",
+        "facts": [
+          {
+            "label": "Guests",
+            "value": "{sleeps:the-oasis}"
+          },
+          {
+            "label": "Bedrooms",
+            "value": "{br:the-oasis}"
+          },
+          {
+            "label": "Ballpark",
+            "value": "LECOM Park"
+          }
+        ]
+      },
+      "faqs": [
+        {
+          "question": "When do the Pirates play at LECOM Park in 2027?",
+          "answer": "They play 15 games at LECOM Park in Bradenton, from February 19, 2027 through March 20, 2027. The date list is on this page. The source is the Pirates announcement from September 4, 2026."
+        },
+        {
+          "question": "Are these homes a short walk from LECOM Park?",
+          "answer": "We do not publish a drive time or a walking time from any Seascape house to LECOM Park. The homes on this page are in Bradenton, the same city as the ballpark. Check the map on the home you choose."
+        },
+        {
+          "question": "Are these homes on Anna Maria Island?",
+          "answer": "No. Every home on this page is in Bradenton. Sarasota Luxe is in Sarasota and is not listed here. None of these homes is on Anna Maria Island."
+        },
+        {
+          "question": "Which home fits a larger group?",
+          "answer": "The Oasis {sleeps-phrase:the-oasis} and has a private pool, two hot tubs, a putting green, and a game room. Dockside Dreams {sleeps-phrase:dockside-dreams} and is the only waterfront home, with a private dock. For the large-group comparison, use the Bradenton large-group page."
+        },
+        {
+          "question": "Can I book direct?",
+          "answer": "Yes. Choose dates on the home page at seascape-vacations.com and finish checkout on our booking site. The book-direct guide explains that path."
+        }
+      ],
+      "matchingProperties": [
+        "the-oasis",
+        "dockside-dreams",
+        "river-house",
+        "blue-house",
+        "relaxing-oasis",
+        "coastal-stay",
+        "bradenton-pool-home"
+      ],
+      "decisionHighlights": [
+        {
+          "label": "Bradenton slate",
+          "value": "15 games at LECOM Park in Bradenton, from February 19, 2027 through March 20, 2027. No drive time is published for these homes."
+        },
+        {
+          "label": "Larger groups",
+          "value": "The Oasis {sleeps-phrase:the-oasis}, with a private pool, two hot tubs, a putting green, and a game room."
+        },
+        {
+          "label": "Where the homes are",
+          "value": "Every listed home is in Bradenton. None of these homes is on Anna Maria Island."
+        }
+      ],
+      "geoIntro": "<p>The Pittsburgh Pirates play 15 games at LECOM Park in Bradenton from February 19, 2027 through March 20, 2027.</p><ul><li>February 19, 2027, Toronto Blue Jays, the first game of the Bradenton slate</li><li>February 20, 2027, Detroit Tigers</li><li>February 23, 2027, Atlanta Braves</li><li>February 24, 2027, Boston Red Sox</li><li>February 26, 2027, Baltimore Orioles</li><li>February 28, 2027, Philadelphia Phillies</li><li>March 3, 2027, Atlanta Braves</li><li>March 4, 2027, Toronto Blue Jays</li><li>March 7, 2027, Minnesota Twins</li><li>March 9, 2027, Baltimore Orioles</li><li>March 12, 2027, Boston Red Sox, split-squad</li><li>March 13, 2027, New York Yankees</li><li>March 15, 2027, Philadelphia Phillies</li><li>March 17, 2027, Tampa Bay Rays</li><li>March 20, 2027, Baltimore Orioles, the last game of this Bradenton slate</li></ul><p>Schedule source: <a href=\"https://www.mlb.com/press-release/pirates-announce-2027-spring-training-schedule\">Pirates 2027 spring training schedule announcement</a> (September 4, 2026) and the <a href=\"https://www.mlb.com/pirates/spring-training\">Pirates spring training page</a>.</p><p><a href=\"/properties/the-oasis/#booking\" data-track-event=\"stay_view_property_click\" data-page-slug=\"the-oasis\" data-placement=\"stay_intro\"><strong>Check dates at The Oasis</strong></a>. {sleeps-phrase:the-oasis}. Private pool, two hot tubs, a putting green, and a game room. Pets are not permitted.</p><p><a href=\"/properties/dockside-dreams/#booking\" data-track-event=\"stay_view_property_click\" data-page-slug=\"dockside-dreams\" data-placement=\"stay_intro\"><strong>Check dates at Dockside Dreams</strong></a>. {sleeps-phrase:dockside-dreams}. Private pool and the only waterfront dock in this collection.</p><p><a href=\"/properties/river-house/#booking\" data-track-event=\"stay_view_property_click\" data-page-slug=\"river-house\" data-placement=\"stay_intro\"><strong>Check dates at River House</strong></a>. {sleeps-phrase:river-house}. Private pool and spa, plus a game room. This home does not have a private dock.</p><p>The other Bradenton private-pool homes on this page are Pickleball Pool Home Retreat, Relaxing Oasis, The Coastal, and Bradenton Pool Home. Sarasota Luxe is in Sarasota and is not listed here.</p><p>Larger groups can compare layouts on <a href=\"/stays/large-group-vacation-rentals-bradenton/\">large-group vacation rentals in Bradenton</a>. For how heat works, see <a href=\"/stays/heated-pool-vacation-rentals-bradenton/\">heated-pool vacation rentals in Bradenton</a>. The full Bradenton list is on <a href=\"/stays/bradenton-vacation-rentals/\">Bradenton vacation rentals</a>. To book with the local team, read <a href=\"/guides/booking-direct-vacation-rentals/\">how to book direct</a>. Neighborhood context is in the <a href=\"/guides/bradenton-area-guide/\">Bradenton area guide</a>.</p>",
+      "collectionCtaTitle": "Compare Bradenton homes",
+      "collectionCtaBody": "Open the Bradenton listings and check dates on the home that fits your group.",
+      "collectionCtaHref": "/properties/?area=bradenton",
+      "collectionCtaLabel": "Open Bradenton homes",
+      "relatedGuideLinks": [
+        {
+          "href": "/stays/large-group-vacation-rentals-bradenton/",
+          "title": "Large-group Bradenton homes",
+          "copy": "The Oasis and Dockside Dreams are the large-group layouts."
+        },
+        {
+          "href": "/stays/heated-pool-vacation-rentals-bradenton/",
+          "title": "Pool warming terms in Bradenton",
+          "copy": "Rates and the no-charge homes are on that page."
+        },
+        {
+          "href": "/stays/bradenton-vacation-rentals/",
+          "title": "Bradenton vacation rentals",
+          "copy": "Every mainland Bradenton home Seascape manages."
+        },
+        {
+          "href": "/guides/booking-direct-vacation-rentals/",
+          "title": "Book direct with a local manager",
+          "copy": "Choose dates on the home page and finish checkout on our booking site."
+        },
+        {
+          "href": "/guides/bradenton-area-guide/",
+          "title": "Bradenton area guide",
+          "copy": "Mainland neighborhoods, Riverwalk, and the drive to the beaches."
+        },
+        {
+          "href": "/stays/vacation-rentals-near-img-academy/",
+          "title": "Stays near IMG Academy",
+          "copy": "A separate page for families visiting IMG Academy."
+        }
+      ],
+      "longContent": "<p>A house gives you a kitchen and a private pool between games. It does not put you inside the ballpark, and it does not add a shuttle. Compare <a href=\"/stays/large-group-vacation-rentals-bradenton/\">large-group Bradenton homes</a> when the group is the main filter, or <a href=\"/stays/bradenton-vacation-rentals/\">all Bradenton rentals</a> when the ballpark is only one stop on the trip.</p>",
+      "relatedStaySlugs": [
+        "large-group-vacation-rentals-bradenton",
+        "bradenton-vacation-rentals",
+        "heated-pool-vacation-rentals-bradenton",
+        "vacation-rentals-near-img-academy"
+      ]
+    },
+    {
       "slug": "anna-maria-island-homes-with-pool",
       "destination": "anna-maria-island",
       "title": "Vacation Rentals Near Anna Maria Island with Private Pools",
