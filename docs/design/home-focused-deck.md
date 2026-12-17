@@ -1,4 +1,6 @@
-# Homepage collection: desktop deck and vertical phone list
+# Historical study — Homepage collection: desktop deck and vertical phone list
+
+For current layout, type, controls and states, use [v4 components](v4-components.md). The approvals, holds and rollback notes below apply only to this study.
 
 November 13, 2026. This replaces the open desktop fan, not the hero or booking sheet.
 The approval reference is the saved in-context After A desktop/phone preview.

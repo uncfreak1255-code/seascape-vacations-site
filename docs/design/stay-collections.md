@@ -1,9 +1,9 @@
-# Shared Waterline stay collections
+# Shared stay collections
 
 The shared `src/stays/stays.njk` template uses `guest-site stay-collection` and
 `src/css/stay-collection.css`. Stay bodies have no legacy typography exception:
-use Instrument Serif, paper/ink/soft surfaces, open ruled sections and 4px
-controls from Waterline. Keep every existing collection word, SEO field, photo,
+use Plus Jakarta Sans and v4 surfaces for new work. Preserve open ruled
+sections and existing route-specific controls. Keep every existing collection word, SEO field, photo,
 section anchor, booking destination and tracking attribute. The shared header
 and footer remain the existing guest partials.
 

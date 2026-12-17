@@ -1,4 +1,4 @@
-# Waterline chart patterns
+# Seascape chart patterns
 
 Use this catalog after the four tests in [Guide figures](guide-figures.md) pass.
 Choose the treatment that makes the existing numerical comparison easiest to
@@ -13,7 +13,7 @@ proof are tracked in [the weather B brief](../briefs/2026-11-weather-waterline-b
 the article, SEO, source values and booking contracts must be preserved.
 
 B uses two aligned monthly plots: normal high temperature in marine ink and
-rain days in clay. Every month has its exact value printed above its mark.
+rain days in clay in the original study only. Every month has its exact value printed above its mark.
 The weather preview uses existing guide data and explicit scales of 0–100°F
 and 0–20 rain days. Those are plotting bounds, not new climate facts. Keep the
 original explanation, source note and complete table below the figure.
@@ -41,7 +41,7 @@ This selection adds a reusable visual direction for future guide figures; it
 does not replace the already-approved weather figure or authorize another page
 migration.
 
-Guide Instrument translates Mono Charts' rounded pill geometry into Waterline:
+Guide Instrument translates Mono Charts' rounded pill geometry for Seascape.
 
 - use compact pill pillars when several sourced amounts share a meaningful zero
   baseline;
@@ -49,7 +49,7 @@ Guide Instrument translates Mono Charts' rounded pill geometry into Waterline:
   tooltip;
 - separate measures with different units into aligned plots rather than using
   a dual axis or stacking unlike values;
-- keep Waterline paper, ink, clay, rules, Instrument Serif and Poppins instead
+- keep the root v4 palette and Plus Jakarta Sans instead
   of importing dark dashboard chrome, filters or a donor palette; and
 - render as semantic HTML/CSS or build-time SVG, with no chart framework,
   animation dependency or client-side data requirement.
@@ -64,14 +64,14 @@ The study's **C — Editorial decision card** is retained as a supporting
 composition pattern, not the default chart. It may summarize the choice beside
 or after a complete figure, and may use native `details`/`summary` for source
 context. It must not hide the direct answer, exact values, source note, table or
-booking path. See [Reusable Waterline component patterns](component-patterns.md).
+booking path. See [Reusable Seascape component patterns](component-patterns.md).
 
 ## Choose by the reader's question
 
 | Existing data and decision | Treatment | Design choice |
 | --- | --- | --- |
 | Two seasonal measures with different units: when fits my trip? | **Paired seasonal plots (B)** | Separate aligned plots, explicit scale per measure, exact labels; no overlaid dual axes. |
-| Exact monthly values matter more than the trend shape | **Monthly climate strip (A)** | Open ruled columns, direct labels, ink/clay shading; four columns on phones. |
+| Exact monthly values matter more than the trend shape | **Monthly climate strip (A)** | Open ruled columns, direct labels, distinct shading within the v4 palette; four columns on phones. |
 | Several comparable numerical options: how do amounts compare? | **GuideBars: pill pillars or horizontal bars** | Shared zero baseline, direct value/unit labels, meaningful source order or an explicit sort. Use pillars for compact peer periods; use horizontal bars when labels need more room. Qualitative destination comparisons stay tables. |
 | Published observations over time: how did this change? | **GuideLine: time-series line** | Actual intervals and visible points; gaps stay gaps. No smoothing, forecasts or invented observations. Climate normals remain normals, not a live forecast. |
 | Published lower/upper values: what range should I plan for? | **GuideRange: range marks or band** | Name both endpoints and unit. A range is not a precise average or current quote. If the guide only says price your dates, retain its qualitative tiers. |
@@ -88,9 +88,8 @@ or derive missing parts merely to make the pattern fit.
 
 ## Shared treatment
 
-- Use Waterline paper/soft surfaces, ink marks, clay rain/cautions and quiet
-  rules. Poppins carries values/units; Instrument Serif carries editorial
-  headings. Avoid dashboard chrome, gradient cards and decorative percentages.
+- Use v4 surfaces, ink marks, quiet rules and direct labels for cautions.
+  Set values, units and headings in Plus Jakarta Sans. Avoid dashboard chrome, gradient cards and decorative percentages.
 - Label values, units, period and source. Color supports the answer; direct
   labels carry it. Tint the fill rather than lowering a parent's opacity,
   which also fades its text. No essential hover-only values.

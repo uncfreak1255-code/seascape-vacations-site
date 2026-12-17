@@ -1,4 +1,6 @@
-# Guides index on Waterline
+# Guides index
+
+The November layout below records the original treatment. Preserve the existing page. For new work use the root v4 colors and Plus Jakarta Sans. The original font and color names below are historical.
 
 `/guides/` (`src/guides/index.njk`) is the hub that links every travel guide,
 the stay collections and the owner research. In November 2026 Sawyer chose
