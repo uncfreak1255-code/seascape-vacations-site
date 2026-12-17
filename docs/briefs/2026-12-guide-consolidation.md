@@ -26,11 +26,12 @@
   2026-06-17 to 2026-12-16 by page; OpenSEO SERP results
   `3882ca8d-9d68-472a-b95d-5cf28b3601a8` and `87aee1d9-2d71-484e-a523-5bd271527b8c`,
   observed 2026-12-17.
-- required internal links: /guides/siesta-key-area-guide/, /guides/anna-maria-island-beaches/
-  (the shelling card; the hub and town guides link directly to the Holmes Beach and Bradenton Beach area guides)
+- required internal links: /guides/siesta-key-area-guide/, /stays/bradenton-vacation-rentals-near-beaches/
+  (present on both edited guides; the hub and town guides link directly to the Holmes Beach and Bradenton Beach area guides)
 - CTA target: unchanged; each surviving area guide keeps its existing stays CTA.
-- anti-claims: no new copy, prices, capacity or amenity claims; the retired pages'
-  text is not moved into the survivors in this batch.
+- anti-claims: no new prices, capacity or amenity claims. The only text carried
+  over is the #1166 Coquina pet-rule sentence, moved verbatim from the retired
+  Bradenton Beach guide into `/guides/bradenton-beach-area-guide/` so that fact fix survives.
 
 ## Why This Batch
 

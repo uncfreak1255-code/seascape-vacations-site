@@ -10,6 +10,7 @@ const SEARCH_DECISION_PATH_PATTERNS = [
   /^src\/index\.njk$/i,
   /^src\/_data\/seoPages\.json$/i,
   /^src\/_redirects$/i,
+  /^scripts\/redirects\/[^/]+$/i,
   /^src\/sitemap\.njk$/i
 ];
 
@@ -160,7 +161,7 @@ function hasSearchFacingCopyDiff(baseSource, currentSource) {
 }
 
 function isAlwaysSearchDecisionFile(relativePath) {
-  return /(?:^src\/_data\/seoPages\.json$|^src\/_redirects$|^src\/sitemap\.njk$)/i.test(
+  return /(?:^src\/_data\/seoPages\.json$|^src\/_redirects$|^scripts\/redirects\/[^/]+$|^src\/sitemap\.njk$)/i.test(
     String(relativePath || "")
   );
 }

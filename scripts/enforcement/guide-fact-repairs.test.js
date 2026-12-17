@@ -24,3 +24,9 @@ test('named guide guarantees cannot survive in prose or structured answers', () 
   const answer = 'Manatees are wild animals. Watch from a distance, give them room to move, and never feed, touch or chase them. Keep children close and follow posted wildlife and boating rules.';
   assert.equal(wildlife.split(answer).length - 1, 2, 'visible and structured wildlife answers agree');
 });
+
+test('the Coquina pet rule survives the Bradenton Beach guide consolidation', () => {
+  const guide = read('bradenton-beach-area-guide/index.html');
+  assert.match(guide, /Manatee County prohibits pets at Coquina Beach/);
+  assert.match(guide, /Laurie Crawford Dog Park/);
+});
