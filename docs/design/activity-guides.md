@@ -1,10 +1,10 @@
-# Waterline activity guides
+# Seascape activity guides
 
 ## Rainy Day C — selected November 2, 2026
 
 This approval supersedes Rainy Day B (PR823) for this guide only. Implement the reviewed C: compact title and direct answer; short-shower, rainy-afternoon and afternoon-in choices; contextual outing suggestions; The Coastal’s canonical indoor game-room photograph; early dynamic stay-here card with native dates action; complete Structured six-row table inside a disclosure; full article and desktop contents rail. Phones keep the same reading order in one column. Other guides choose a format under their own approval.
 
-Use existing Waterline paper, ink, muted, clay, rule and soft tokens, Instrument Serif headings and Poppins labels. Controls have visible focus, at least44px targets and at most4px radius. The sticky dates action uses citron on ink and hides while the primary dates control is visible. Provide bottom clearance and full-width phone action.
+The original C treatment is specific to this route. For new work use the root v4 palette and Plus Jakarta Sans. Keep visible focus, targets of at least 44px and the existing 4px radius limit here. The sticky dates action hides while the primary dates control is visible. Provide bottom clearance and full-width phone action.
 
 The plan selector is a progressive enhancement: all suggestions remain readable without JavaScript; enabling it reveals the controls and shows one selected result. The full semantic comparison is available through native details without JavaScript. Preserve reduced-motion and keyboard operation; no framework, paid tool, invented score, chart, price or availability claim.
 

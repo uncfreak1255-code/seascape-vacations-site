@@ -143,8 +143,21 @@ system:
 
 # Seascape design direction (v4)
 
-## The rule in one line
-**Airbnb is the default for every component on every page** (search pill, chips, cards, listing layout, booking card, forms, nav, reviews, map, sticky bars), including owner and guide pages. Seascape adds only its tokens: white canvas, Plus Jakarta Sans for UI and headings (semibold, tight tracking, one color, no italics), and ink `#1B1B1B` as the single action color (Air palette, Sawyer 2026-12-02: white base, `#F5F5F5` panels, blue `#1F6AE0` for links, blue `#2B7FFF` for stars, icons and focus only). Instrument Serif remains only on the wordmark. **Desktop property pages use the Airbnb photo mosaic + sticky booking card** (Sawyer, 2026-12-03); the page-turn booklet is retired as the default hero. Phone property pages and the phone homepage copy the Airbnb app (Sawyer 2026-12-02; see "Phone property pages" below). Component specs: [v4 components](docs/design/v4-components.md).
+## Design for the decision
+
+**Airbnb is the default for every component on every page**, including owner pages and guides. Borrow familiar proportions, controls and interactions. Keep Seascape’s own assets and `system.colors`. Use white for the canvas, light gray for panels, ink for primary actions and the existing blue tokens for links, stars, icons and focus.
+
+Help a group compare real Bradenton and Sarasota homes and reach Hostaway with its dates and guest count intact. Seascape is a small owner-operated collection. Leave out marketplace navigation, invented urgency and decorative badges.
+
+- Let the home photograph lead. Group its name, rating and facts closely. Separate decisions with space or a thin rule before adding a panel or shadow.
+- Give each decision one obvious action. Keep secondary links quiet. Use pills for search and filters, circles for floating photo controls and a persistent booking bar on phone listings.
+- Reveal dates, guests, amenities and full reviews on request. Preserve the guest’s place and saved choices when a sheet or gallery closes.
+
+## Choose the pattern
+
+1. Find the same task and viewport in the [v4 components](docs/design/v4-components.md). Reuse that Seascape component first. Route-specific dimensions and states take precedence over generic examples, including `button-primary` above. Keep the color, accessibility, photography and trust rules here throughout.
+2. Compare the rendered reference with the template, active styles and interaction states. Check the initialized view and its fallback separately. If they disagree with the spec, check the approved change and its tests before copying the difference. Flag unresolved drift.
+3. For an uncovered interaction, use Airbnb as a reference within these constraints. Follow [design review](docs/process/design-review-workflow.md) for changes to the approved pattern.
 
 ### Shipped references for guide design
 
@@ -156,29 +169,14 @@ When designing or redesigning a guide, inspect both shipped pages at phone width
 ## Phone property pages (Sawyer, 2026-12-02)
 For phone property pages and the phone home page, "copy Airbnb" is the spec: his two Airbnb app screen recordings (project Library) and `docs/design/v4-components.md`. Do not ask him to pick among looks for these pages; build the closest-to-Airbnb version and bring one phone check. This is the only carve-out from the two-or-three-variants rule in `docs/agents/rules/design.md`; every other page still shows variants. Phone layouts apply at 700px and below; the current property mosaic and desktop listing styles apply from 701px (`src/css/property-desktop.css`). The 900px `mid` scale is not a booklet breakpoint. Photos stay real, copy and facts follow the content gate, and no platform logos, icons or fonts are copied. Ratings retain explicit Airbnb attribution in the rating/review treatment specified by `docs/design/v4-components.md`; use verified figures only.
 
-## What changed from v3 (Sawyer, 2026-11-27 9:51 and 9:54 AM ET)
-- Desktop homepage: v3 layout with Plus Jakarta Sans 600 display headings. “Flip through homes” becomes a manual hero scene control (Airbnb solid white prev/next circles, bottom dots, visually hidden “Home N of 8”, 250ms crossfade). The homes grid stays visible.
-- Desktop property page: Airbnb listing pattern — compact title, 5-photo mosaic, sticky white booking card (Sawyer, 2026-12-03). The booklet is no longer the default hero.
-- Phone homepage: first built as live layout with tokens only (#1104; email signup right after the home cards). Since #1146 it follows the Airbnb app look; current code and `docs/design/v4-components.md` are the spec, not this line.
-- Phone property page: Airbnb listing pattern with a sticky “Add dates for prices / Check availability” bar (ink pill, not pink).
-- Fonts and accent: Plus Jakarta Sans headings and body (Sawyer approved 2026-12-03; replaces Inter ALL-SANS from 2026-11-28), `#1B1B1B` accent (Air palette, 2026-12-02; replaces teal `#173D42`). Instrument Serif stays on the wordmark only.
+## Desktop home and property pages
 
-## This PR (shell + desktop homepage) — historical, 2026-11 (the phone home layout lines here were superseded by #1146)
-PR 1 shipped the law, CSS custom properties, Inter, and the lint palette. This PR restyles the shared header and footer, and the desktop homepage (manual inset hero, search pill, chips, 4-across cards, owner split). Phone homepage keeps its live layout. Property, owner and guide page layouts stay for later PRs. Visual baselines will change; refresh them on a `codex/*` or `claude/*` branch (Mac-only workflow).
-
-## Diagnosis
-v3 (and Waterline) had title-slide sections, too many colors, skeuomorphic gimmicks (the booklet was briefly an intentional exception, retired as the default on 2026-12-03), extreme type contrast with Poppins, the legacy guide template, and inconsistent radii and spacing.
-
-## Keep
-The wordmark, the real-photography-only rule, the named pictured home, the F1–F6 floors, the trust and usability rules, no fee %, ranges or minimums, the Hostaway handoff, and the phone home list.
-
-## Product promise
-Help a group choose one of the real homes, understand the details that could change its choice, and arrive at Hostaway with dates and guest count intact. Seascape is a small, owner-operated collection in Bradenton and Sarasota. Do not make it look like an island-wide resort or an unlimited marketplace.
+Keep the homepage grid visible while guests change the hero manually. Property pages use the five-photo mosaic and sticky booking card from 701px.
 
 ## Current source routes
-Header, footer and the desktop homepage consume v4 in `src/css/shell-v4.css` and `src/css/home-desktop.css`; the phone home list uses `src/css/home-deck.css`. Property pages use `src/css/property-phone.css` and `src/css/property-desktop.css`, with the component catalog covering reviews, sheets, maps and the current reading order. The approved listing, font and hero-control changes in #1148/#1152/#1154/#1158/#1160 supersede their earlier descriptions; #1150's phone design carve-out remains. Stay collections and guides retain their own approved content/layout contracts until a separate authorized migration:
+Header, footer and the desktop homepage consume v4 in `src/css/shell-v4.css` and `src/css/home-desktop.css`; the phone list combines `home-deck.css`, `trip-sheet.css` and `trip-sheet-cards.css` in that directory. Property pages use `src/css/property-phone.css` and `src/css/property-desktop.css`, with the component catalog covering reviews, sheets, maps and the current reading order. Stay collections and guides retain their own approved content/layout contracts until a separate authorized migration:
 
-[homepage controls](docs/design/homepage-controls.md) · [home deck](docs/design/home-focused-deck.md) · [cards](docs/design/cards-and-phone-surfaces.md) · [stay collections](docs/design/stay-collections.md) · [planning guides](docs/design/planning-guides.md) · [activity guides](docs/design/activity-guides.md) · [component patterns](docs/design/component-patterns.md) · [iconography](docs/design/iconography.md) · [guide figures](docs/design/guide-figures.md) · [chart patterns](docs/design/chart-patterns.md)
+[cards](docs/design/cards-and-phone-surfaces.md) · [stay collections](docs/design/stay-collections.md) · [planning guides](docs/design/planning-guides.md) · [activity guides](docs/design/activity-guides.md) · [component patterns](docs/design/component-patterns.md) · [iconography](docs/design/iconography.md) · [guide figures](docs/design/guide-figures.md) · [chart patterns](docs/design/chart-patterns.md)
 
 Display type is Plus Jakarta Sans 600, tight tracking, one color, no italics (self-hosted variable woff2, weights 400–800, `font-display: swap`). Instrument Serif remains only on the wordmark (SIL OFL). Body italics are for real emphasis in copy only. Never auto-rotate homepage scenes. Controls stay at least 44px tall. No animation may delay booking or be required to reveal essential information.
 
@@ -217,7 +215,7 @@ F1 and F2 apply to the whole page on guest routes (`body.guest-site`, including 
 The `space`, `motion`, `shadow` and `breakpoints` keys in the `system:` block are the scales. How they are used, plus state rules and form patterns, live in `docs/design/scales-states-forms.md`. The owner evaluation form is Direction A on v4 tokens (`--g-bg`, `--g-ink`, `--g-line-control`, accent button and focus, site-wide Plus Jakarta Sans).
 
 ## How this direction changes
-This file records current choices, not proof they are good. How to revise it lives in `docs/design/direction-changes.md`.
+This file records current choices, not proof they are good. See [how to revise it and design history](docs/design/direction-changes.md).
 
 ## Retired on new surfaces
 Every new Seascape-branded surface, in this repo or outside it (artifacts, prototypes, email, decks), takes colors only from `system.colors` as it stands on `origin/main`. `system.legacy` hexes are retired on new surfaces. `npm run design:check -- <file>` flags both legacy hexes and uppercase tracked eyebrows.
@@ -225,12 +223,3 @@ Every new Seascape-branded surface, in this repo or outside it (artifacts, proto
 The existing soft-clay highlight icon assets approved in #1152 are limited to property highlights. They do not add a color token, authorize clay surfaces elsewhere, or replace real accommodation photography.
 
 Do not build with citron, clay, gold, cream canvas, tinted section bands, tilted postcard decks, two-tone or italic headlines, uppercase tracked eyebrows, decorative clay numerals, centered hero badge/stats strips, or native `mm/dd/yyyy` placeholders (show “Add date” in a styled field). Gold CTA replacements for leftover legacy routes: `docs/design/legacy-gold-ctas.md`. Weekly photo-card exception: [rule](docs/design/weekly-photo-card.md).
-
-## Migration history (not current delivery status)
-1. Tokens in `guest-fonts.css` / `guest.css` and the design-lint palette (PR 1, shipped).
-2. Shell (this PR).
-3. Phone home token pass (historical; layout since changed by #1146; live list; ink selected chips; no cream).
-4. Desktop homepage (this PR).
-5. Property pages: desktop mosaic + sticky booking card and phone listing pattern.
-6. Owner pages and forms.
-7. Guides, one at a time.

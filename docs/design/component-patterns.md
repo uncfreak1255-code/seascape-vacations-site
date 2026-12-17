@@ -1,4 +1,4 @@
-# Reusable Waterline component patterns
+# Reusable Seascape component patterns
 
 Sawyer requested this catalog on October 27, 2026. DESIGN.md remains the
 visual law. The patterns below help guests compare and choose; they do not
@@ -6,12 +6,11 @@ authorize migrating another guide or changing a held page.
 
 ## Shared treatment
 
-Use paper and soft surfaces, ink text and primary controls, muted supporting
-text, clay cautions, and rule-colored dividers from the Waterline tokens.
-Instrument Serif carries section headings; Poppins carries facts and controls.
-Keep the existing spacing scale, 4px control radius, visible focus, reduced
-motion, 12px text floor and 44px mobile controls. Citron stays within the
-existing on-dark/selection rules. Keep essential facts, sources and booking
+Use the root v4 palette and Plus Jakarta Sans for headings and controls.
+Group facts with space and separate sections with thin rules. Use the
+[component shapes](v4-components.md) and [control states](scales-states-forms.md).
+Keep visible focus, reduced motion, the 12px text floor and 44px mobile
+controls. Keep essential facts, sources and booking
 links available without JavaScript; labels must describe what an action does.
 
 ## Comparison table
@@ -48,7 +47,7 @@ complete accessible table, and explain uncertainty. Prefer build-time SVG or
 HTML for a static guide. No decorative ratings, fabricated live values or
 chart library solely for appearance. Interaction must earn its loading cost.
 
-Use [Waterline chart patterns](chart-patterns.md) for paired seasonal plots,
+Use [Seascape chart patterns](chart-patterns.md) for paired seasonal plots,
 monthly strips, ranked bars, time-series lines and sourced ranges. Choose from
 the actual reader question and published dataset after the guide-figures tests
 pass. The catalog includes the selected weather B reference.
@@ -60,7 +59,7 @@ figures. Its rounded pill pillars are compact marks inside an editorial guide,
 not a dashboard card system. Keep direct values and units, separate unlike
 measures, preserve the accessible source table, and render without JavaScript.
 Use `GuideBars`, `GuideLine` or `GuideRange` only when the dataset matches the
-question defined in [Waterline chart patterns](chart-patterns.md).
+question defined in [Seascape chart patterns](chart-patterns.md).
 
 `GuideStacked` is a held pattern. It becomes eligible only when published parts
 form a meaningful whole; never stack unlike units or invent a remainder.
@@ -82,7 +81,7 @@ own scope. Rules: `.pick-*` in `src/css/planning-guide.css`.
 The Studio-derived editorial decision card is a supporting hierarchy pattern,
 not the default figure and not a new guide shell. Use it when a short question
 and answer helps the reader interpret a complete comparison. Keep the direct
-answer visible, use a quiet Waterline surface and restrained radius, and place
+answer visible, use a quiet white surface and restrained radius, and place
 optional source context in native `details`/`summary` with a 44px minimum
 target. The card never replaces exact values, the source note, the accessible
 table or the booking action.
@@ -91,7 +90,7 @@ table or the booking action.
 
 [shadcn/ui components](https://ui.shadcn.com/docs/components) provide reference
 patterns, not a replacement brand. Its [theme tokens](https://ui.shadcn.com/docs/theming)
-can map to Waterline; its [charts](https://ui.shadcn.com/docs/components/chart)
+can map to v4; its [charts](https://ui.shadcn.com/docs/components/chart)
 use Recharts. This Eleventy site should reuse its templates, native HTML,
 CSS and existing scripts for equivalent behavior. Actual third-party code
 reuse must retain the upstream license and be evaluated in its own scope.
@@ -99,7 +98,7 @@ This catalog installs no React, Tailwind, Radix, Recharts or other dependency.
 
 [Mono Charts](https://amicro.dev/mono-charts) is likewise a visual donor rather
 than a runtime dependency. Guide Instrument borrows rounded mark geometry while
-retaining Waterline tokens, static rendering and the site's existing Eleventy
+retaining v4 tokens, static rendering and the site's existing Eleventy
 stack. Sawyer's Claude Studio artifact contributed the decision-card hierarchy
 and native disclosure treatment; decorative shaders, orbs, tilt effects,
 chat-style FAQs, loops and its alternate palette are not part of this catalog.
@@ -124,7 +123,7 @@ selected may carry its recorded motion onto a production page:
 | --- | --- | --- |
 | Page-turn booklet — selected | [Amicro Dither Book](https://amicro.dev/3d), Studio `PropertyStorybook`: a deliberate photographic sequence, paper depth and user-directed page turns | [Dockside study](experiments/property-photo-study/README.md). Selected by Sawyer November 17, 2026; reusable for photo stories and visual guides. Two-page desktop, single-photo phone. Full-size and all-photo access stay available. No dither, fake property details or autoplay. Reduced motion swaps directly. |
 | Photographic folio — explored | Amicro CoverFlow: a dominant image with restrained neighboring depth | Same Dockside study; show the whole active photo and thumbnail access. Phone layout preserves photo size. No pointer tilt or parallax; reduced motion swaps directly. |
-| Responsive CTA — reference | Studio `Cta`: clear action hierarchy and an arrow that responds to intent | Explore gallery and editorial actions with Waterline colors, visible focus and stable labels. Press/hover cannot delay activation. No hold-to-book, decorative trails or hover-only meaning. |
+| Responsive CTA — reference | Studio `Cta`: clear action hierarchy and an arrow that responds to intent | Explore gallery and editorial actions with v4 colors, visible focus and stable labels. Press/hover cannot delay activation. No hold-to-book, decorative trails or hover-only meaning. |
 | Filter / selection pill — reference | Studio `Pagination`, Amicro pill controls: unmistakable active state and continuous selection feedback | Real filters or gallery choices. Preserve result counts and keyboard behavior; narrow screens wrap or offer reachable controls. Reduced motion changes selection immediately. Existing radius is not an experiment's limit. |
 | Disclosure — explored | Studio `Collapsible`: expansion feels connected to its trigger | [Guide look study](experiments/guide-look-study/review.md), views `c` and `d`. Native details/summary for a section's longer reading; essential booking facts stay visible; first used on the beaches guide (#1045). No script. Limits and motion record: [Disclosure](#disclosure). |
 | Photo lightbox — selected | Studio `Lightbox`: continuity from thumbnail to a generous photo view | [Photo lightbox](photo-lightbox.md): "Room by room", selected by Sawyer November 14, 2026 from a Claude Design canvas. Native dialog, Escape, focus return, explicit close and original-image access; no page uses it yet. The homes' pages are on hold and none of the canvas's motion is built: both are recorded there. |
