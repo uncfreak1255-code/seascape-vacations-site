@@ -75,6 +75,9 @@
 - decision rule: keep if the surviving guides' impressions hold or rise and clicks
   do not fall; revert the redirects and restore the pages from Git if the
   survivors lose clicks against baseline.
+- visual baselines: the guides hub and shelling guide screenshots changed only
+  by this PR's link removals; `update-visual-baselines.yml` runs 50137881778 and
+  50137895893 refreshed them on 2026-12-17.
 
 ## Gate 0 Search And Attack Receipt
 
