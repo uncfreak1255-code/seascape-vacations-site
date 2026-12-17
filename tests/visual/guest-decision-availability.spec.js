@@ -132,14 +132,14 @@ test("only visible open eligible homes use quote requests, including when compar
     const query = new URL(route.request().url()).searchParams;
     quotes.push(query.get("home"));
     const total = query.get("home") === "dockside-dreams" ? 1234.56 : query.get("home") === "river-house" ? 2345.67 : 3456.78;
-    await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ total }) });
+    await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ total, beforeTax: total === 1234.56 ? 1092.53 : undefined }) });
   });
   await page.goto("/properties/?arrive=2027-02-06&depart=2027-02-13&guests=4&compare=dockside-dreams,river-house,sarasota-luxe");
   await expect(page.locator("#catalog-count")).toContainText("3 homes are open for these dates");
   expect(quotes).not.toContain("sarasota-luxe");
   const dockside = page.locator('#catalog-grid [data-catalog-total="dockside-dreams"]');
   await dockside.scrollIntoViewIfNeeded();
-  await expect(dockside).toContainText("$1,234.56 total");
+  await expect(dockside).toContainText("$1,092.53 before taxes · $1,234.56 with taxes");
 
   await page.locator("#open-comparison").click();
   const sarasotaTotal = page.locator('td[data-compare-column="sarasota-luxe"] [data-catalog-total="sarasota-luxe"]');

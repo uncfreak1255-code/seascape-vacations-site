@@ -18,6 +18,22 @@ test("price the fixed home with its booking markup and return only the total", a
   assert.deepEqual(JSON.parse(result.body), { total: 7393.01 });
 });
 
+function component(type, total, isIncludedInTotalPrice = 1) {
+  return { type, total, isIncludedInTotalPrice };
+}
+
+const dockside = [component("price", 2447.05), component("fee", 383), component("tax", 169.8),
+  component("tax", 198.1), component("fee", 200, 0)];
+
+test("retain the checkout total when itemization is incomplete or inconsistent", async () => {
+  for (const components of [null, [], [null], dockside.slice(0, 3), [...dockside, component("fee", 0.01)],
+    [component("price", 3197.95)], [component("tax", 3197.95)]]) {
+    const response = await quote(event, async (_, body) => body
+      ? {totalPrice:3197.95, components} : {bookingEngineMarkup:1.09});
+    assert.deepEqual(JSON.parse(response.body), {total:3197.95});
+  }
+});
+
 test("invalid trips and writes cannot reach Hostaway", async () => {
   let count = 0;
   const request = async () => { count++; };
@@ -37,10 +53,10 @@ test("quotes every source-allowlisted home with its own listing and exact select
     const result = await quote({ httpMethod: "GET", queryStringParameters: selected }, async (path, body) => {
       calls.push([path, body]);
       if (!body) return { bookingEngineMarkup: 1.06 };
-      return { totalPrice: 1234.56 };
+      return { totalPrice: 3197.95, components: dockside };
     });
     assert.equal(result.statusCode, 200, home.slug);
-    assert.deepEqual(JSON.parse(result.body), { total: 1234.56 }, home.slug);
+    assert.deepEqual(JSON.parse(result.body), { total: 3197.95, beforeTax: 2830.05 }, home.slug);
     assert.equal(calls[0][0], `/v1/listings/${home.listingId}`, home.slug);
     assert.equal(calls[1][0], `/v1/listings/${home.listingId}/calendar/priceDetails`, home.slug);
     assert.equal(calls[1][1].numberOfGuests, Number(guests), home.slug);

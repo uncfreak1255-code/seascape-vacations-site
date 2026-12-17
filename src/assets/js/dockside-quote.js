@@ -59,11 +59,15 @@
       if (!Number.isFinite(data?.total) || data.total <= 0) return result('unavailable');
       const show = () => {
         if (active?.controller !== controller || trip !== selection() || form.dataset.availabilityState !== 'open') return;
-        const amount = usd.format(data.total);
+        const itemized = Number.isFinite(data.beforeTax) && data.beforeTax > 0 && data.beforeTax < data.total;
+        const total = usd.format(data.total);
+        const price = itemized ? usd.format(data.beforeTax) + ' before taxes' : total + ' total';
         phone.removeAttribute('aria-hidden');
-        phone.textContent = amount + ' total';
-        heading.textContent = amount + ' total';
-        note.textContent = 'Includes mandatory fees and taxes. Optional extras cost more. Confirm at checkout.';
+        phone.textContent = price;
+        heading.textContent = price;
+        note.textContent = itemized
+          ? total + ' with taxes. Cleaning and required fees included. Optional extras cost more.'
+          : 'Includes mandatory fees and taxes. Optional extras cost more. Confirm at checkout.';
         clearTimeout(timer);
         timer = setTimeout(clear, 60000);
         result('success');
