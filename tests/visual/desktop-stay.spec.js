@@ -28,6 +28,12 @@ test('a previous long stay does not become a new solo search', async ({page}) =>
 
 for(const path of ['/', '/properties/', '/properties/dockside-dreams/']) {
   test('edit departure and retain arrival on '+path, async ({page})=>{
+    const property = path.includes('dockside-dreams');
+    if (property) {
+      await page.route('**/booking-availability?*', route => route.fulfill({json:{
+        ok:true, days:[], homes:[{slug:'dockside-dreams', bookable:true}]
+      }}));
+    }
     await page.goto(path+'?arrive=2027-01-29&depart=2027-02-25&guests=1');
     const buttons=page.locator('.search-date,.g-dates-hit');
     await buttons.nth(1).click();
@@ -36,6 +42,15 @@ for(const path of ['/', '/properties/', '/properties/dockside-dreams/']) {
     await page.click('.g-sheet-save');
     if(path==='/properties/') await page.click('#catalog-trip-form [type=submit]');
     await expect(page).toHaveURL(/arrive=2027-01-29&depart=2027-02-24&guests=1/);
+    if (property) {
+      await expect(page.locator('form[data-booking-url]')).toHaveAttribute('data-availability-state','open');
+      const url = new URL(await page.locator('[data-property-checkout]').getAttribute('href'));
+      expect(url.pathname).toBe('/checkout/206016');
+      expect(url.searchParams.get('start')).toBe('2027-01-29');
+      expect(url.searchParams.get('end')).toBe('2027-02-24');
+      expect(url.searchParams.get('numberOfGuests')).toBe('1');
+      await expect(page.locator('#booking [data-trip-summary]')).toContainText(/1 guest$/);
+    }
     await buttons.first().click();
     await page.getByRole('button',{name:'Next month'}).click();
     await expect(page.locator('.g-cal-month:visible h3').first()).toHaveText('February 2027');
