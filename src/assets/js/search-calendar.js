@@ -19,6 +19,6 @@ function calendar() {
 export async function choose(input) {
   const turn = ++latest;
   await calendar();
-  if (turn !== latest || !matchMedia('(min-width:701px)').matches) return;
+  if (turn !== latest || window.SeascapeSheets.phone.matches) return;
   window.SeascapeSheets.calendar.open('', dialog => dialog.showModal(), input.name === 'depart');
 }
