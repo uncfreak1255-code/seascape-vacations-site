@@ -49,3 +49,14 @@ A bounded free public check supplies the required homepage context; this is not 
 | Seascape proof available | Real per-home photos, named captions, canonical capacity and working trip links. |
 | Tools/plugins used | Public web read, existing Site build and Playwright; no paid research. |
 | Decision and reason | Proceed with the selected bounded UI; preserve search and booking contracts, and await deployment approval. |
+
+## Desktop artwork and mobile protection, December 18
+
+Sawyer requested the existing dimensional amenity artwork on desktop. Keep the
+same names, destinations and property facts. Decorative artwork only appears
+above 700px. Use the shared amenity mapping and omit a tile if there is no
+match. A resize with the calendar open must keep the active day visible.
+
+Run tests/visual/responsive-trip.spec.js and compare phone captures with main
+for changes to the home, catalog and all eight properties. Investigate any
+difference before updating reference images. Keep design experiments separate.

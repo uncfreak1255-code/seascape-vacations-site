@@ -5,6 +5,7 @@ pageScript: "/assets/js/property-gallery.js"
 ---
 {% from "partials/ui-icon-more.njk" import uiIconMore %}
 {% from "partials/ui-icon.njk" import uiIcon %}
+{% from "partials/clay-icon.njk" import clayIcon %}
 {% if propertyDetails %}{% set property = propertyDetails %}{% else %}{% set property = properties | propertyBySlug(propertySlug) %}{% endif %}
 {% set facts = property.guestFacts %}
 {% set noOrdinaryPets = true %}
@@ -49,7 +50,7 @@ pageScript: "/assets/js/property-gallery.js"
     <section id="overview" class="g-detail-section">
       <h2>About this home</h2>
       {% set highlightRows = property.highlights | highlightRows(property) %}
-      <ul class="g-highlights">{% for row in highlightRows %}<li>{% if row.clayIcon %}<img class="g-highlight-clay" src="/images/icons/clay/{{ row.clayIcon }}.webp" alt="" width="56" height="56" loading="lazy" decoding="async">{% elif row.photo %}<img class="g-highlight-photo" src="{{ row.photo.src | replace('.webp', '-160.webp') }}" alt="" width="56" height="56" loading="lazy" decoding="async">{% else %}{{ uiIconMore(row.icon) }}{% endif %}<span class="g-highlight-copy"><strong>{{ row.title }}</strong>{% if row.detail %}<small>{{ row.detail }}</small>{% endif %}</span></li>{% endfor %}</ul>
+      <ul class="g-highlights">{% for row in highlightRows %}<li>{% if row.clayIcon %}{{ clayIcon(row.clayIcon, true) }}{% elif row.photo %}<img class="g-highlight-photo" src="{{ row.photo.src | replace('.webp', '-160.webp') }}" alt="" width="56" height="56" loading="lazy" decoding="async">{% else %}{{ uiIconMore(row.icon) }}{% endif %}<span class="g-highlight-copy"><strong>{{ row.title }}</strong>{% if row.detail %}<small>{{ row.detail }}</small>{% endif %}</span></li>{% endfor %}</ul>
       <div class="g-about">
         <p class="g-lede" id="overview-lede" data-clamp>{{ facts.summary }}</p>
         <button class="g-more" type="button" data-sheet-open data-sheet-title="About this home" data-sheet-source="#overview-lede" hidden>Show more {{ uiIconMore('chevron-right') }}</button>
