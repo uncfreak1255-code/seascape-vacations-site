@@ -21,7 +21,7 @@ test('homepage keeps its geometry while scene and collection scripts arrive', as
     const before = await rect(page.locator('#home-trip'));
     const card = await rect(page.locator('.g-postcard').first());
     release();
-    await expect(page.locator('.g-postcard').first()).toHaveAttribute('data-active', 'true');
+    await expect(page.locator('.g-postcard').first()).toHaveAttribute('aria-hidden', 'false');
     sameBox(before, await rect(page.locator('#home-trip')));
     sameBox(card, await rect(page.locator('.g-postcard').first()));
   } finally { release(); }

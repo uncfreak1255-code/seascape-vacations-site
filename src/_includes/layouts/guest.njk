@@ -33,15 +33,36 @@
   {% if guestHome %}<link rel="stylesheet" href="/css/home-deck.css"><link rel="stylesheet" href="/css/home-desktop.css">{% endif %}
   {% if propertySlug and metaProperty.guestFacts.reviews.length >= 2 and metaProperty.guestFacts.sourceUrl and metaProperty.guestFacts.verifiedAt %}<link rel="stylesheet" href="/css/property-reviews.css">{% endif %}
   {% if propertySlug and stayStories[propertySlug] %}<link rel="stylesheet" href="/css/stay-story.css">{% endif %}
+  {% if page.url.indexOf("/property-management/") == 0 %}
+  <link rel="stylesheet" href="/css/owner-navigation.css">
+  {% endif %}
+  {% if page.url == "/" or page.url.indexOf("/properties/") == 0 %}
+  <link rel="stylesheet" href="/css/discovery.css">
+  <script defer src="/assets/js/discovery.js"></script>
+  {% if page.url == "/properties/" %}
+  <script defer src="/assets/js/catalog-map.js"></script>
+  {% elif propertySlug %}
+  <link rel="stylesheet" href="/css/room-filters.css">
+  <script defer src="/assets/js/room-filters.js"></script>
+  {% endif %}
+  {% endif %}
 </head>
 <body class="guest-site{% if guestHome %} g-homepage{% endif %}" data-guest-version="waterline-v3">
   <a class="g-skip" href="#main">Skip to content</a>
   {% include "partials/guest-header.njk" %}
+  {% if page.url == "/" or page.url.indexOf("/properties/") == 0 %}
+  {% from "partials/ui-icon.njk" import uiIcon %}
+  <template id="photo-left">{{ uiIcon('chevron-left') }}</template>
+  <template id="photo-right">{{ uiIcon('chevron-right') }}</template>
+  <template id="save-icon">{{ uiIcon('heart') }}</template>
+  {% endif %}
   <main id="main">{{ content | safe }}</main>
   {% include "partials/guest-footer.njk" %}
   {% include "partials/analytics-ga4.njk" %}
   {% if guestHome %}<script defer src="/assets/js/guest-signup.js"></script>{% endif %}
-  <script defer src="/assets/js/guest.js?v=waterline-v5"></script>
+  <script defer src="/assets/js/photo-fallback.js"></script>
+  {# The catalog owns its itinerary, booking links and comparison. #}
+  {% if page.url != "/properties/" %}<script defer src="/assets/js/guest.js?v=waterline-v5"></script>{% endif %}
   {% if guestHome %}<script defer src="/assets/js/home-scenes.js"></script>{% endif %}
   {% if pageScript %}<script defer src="{{ pageScript }}"></script>{% elif propertySlug %}<script defer src="/assets/js/property-gallery.js"></script>{% endif %}{% if propertySlug %}<script defer src="/assets/js/property-photo-tap.js"></script><script defer src="/assets/js/property-topbar.js"></script><script defer src="/assets/js/property-sheets.js"></script><script defer src="/assets/js/property-trip-calendar.js"></script><script defer src="/assets/js/property-trip-picker.js"></script>{% endif %}
   {% if guestHome %}<script defer src="/assets/js/home-deck.js"></script>{% endif %}
