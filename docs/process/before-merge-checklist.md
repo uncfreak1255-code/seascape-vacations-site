@@ -69,6 +69,8 @@ If the task changed layout, CSS, spacing, typography, imagery, component structu
 
 - [ ] I captured fresh desktop screenshots for every changed route or changed visual section
 - [ ] I captured fresh mobile screenshots for every changed route or changed visual section
+- [ ] For desktop presentation changes I compared the same affected views against the approved mobile build at 375, 390, 430 and 700px, then checked the transition at 701px and desktop at 768, 1024, 1280, 1440 and 1920px. I attached the evidence, investigated unexpected differences and kept mobile visual changes separate for approval.
+- [ ] For a shared booking surface I ran the responsive trip and artwork tests in the browser suite. With the calendar open and a stay selected, I verified keyboard focus, dates, guest count, quoted amount and checkout destination across the breakpoint. Use fixtures for availability and pricing. Never submit a reservation.
 - [ ] For long pages, I used enough screenshots to cover the changed sections instead of trusting one giant full-page image
 - [ ] I reviewed the screenshots myself and verified any capture artifact in a live browser before merge
 - [ ] Before merge, I embedded the visual proof set in the PR description (desktop + mobile) so reviewers see the actual design changes; links may supplement but do not replace it.

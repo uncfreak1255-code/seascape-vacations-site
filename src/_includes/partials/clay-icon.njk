@@ -1,0 +1,13 @@
+{# Decorative only. Desktop backgrounds avoid fetching the artwork on phones. #}
+{% macro clayIcon(name, highlight=false) -%}
+  {%- if name and highlight -%}
+    <img class="g-highlight-clay" src="/images/icons/clay/{{ name }}.webp" alt="" width="56" height="56" loading="lazy" decoding="async">
+  {%- elif name -%}
+    <span class="desktop-clay" aria-hidden="true" style="--art:url('/images/icons/clay/{{ name }}.webp')"></span>
+  {%- endif -%}
+{%- endmacro %}
+
+{% macro cardArtwork(home, label) -%}
+  {%- set rows = [label] | highlightRows(home) -%}
+  {%- if rows.length -%}{{ clayIcon(rows[0].clayIcon) }}{%- endif -%}
+{%- endmacro %}
