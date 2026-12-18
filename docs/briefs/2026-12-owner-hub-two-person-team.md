@@ -4,6 +4,10 @@
 - task scope: reader copy on `/property-management/` only: the hero line, the review-panel wording, the "Why" section (moved above the service list) and one new FAQ. No title, H1, layout, CSS, form field, tracking, fee, rental-price or legal wording change. Draft for Sawyer's review (#1290); it stops at a PR.
 - completion or successor: set `completed` with the PR number when Sawyer approves and it merges.
 
+## December 18 revision for #1290
+
+Place the existing fee section after the managed homes and before the revenue review. Keep all figures, qualifications, terms, FAQ answers and schema unchanged. The broader copy hold and measurement window remain in effect. Stop at the updated PR.
+
 ## Content Gate Inputs
 
 - persona: an owner of a Bradenton or Sarasota pool home who has already talked to several managers and is deciding which people to trust with the house
@@ -20,7 +24,7 @@
 
 - What changed: feedback from a prospective owner call said the page reads like every other manager's and does not say why to pick Seascape.
 - Why this page: it is the owner hub.
-- What should wait: fee placement and wording, the "one-page" name of the review, and any agreement term. Each is a question for Sawyer in the PR.
+- What should wait: fee wording, the "one-page" name of the review, and any agreement term. Each is a question for Sawyer in the PR.
 
 ## Copy decisions
 
