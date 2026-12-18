@@ -154,3 +154,37 @@ html:has(.g-sheet[open]){overflow:hidden}
 .g-float:active,.g-amenities-all:active,.g-room-photo:active,.g-topbar-button:active{transform:scale(var(--g-press-scale))}
 .g-float-note{transition:opacity 150ms var(--g-ease-out)}
 }
+
+/* Keep the scrolling phone picker. Desktop shows one navigable pair of months. */
+.cal-nav,.g-cal-week.month-week{display:none}
+@media(min-width:701px){
+  .cal-nav:focus-visible{outline:3px solid var(--g-accent-icon,#2B7FFF);outline-offset:-3px}
+  #g-sheet-dates{width:min(760px,calc(100vw - 32px));max-width:none;height:min(574px,94dvh);max-height:94dvh;box-shadow:0 8px 40px rgb(0 0 0 / .16)}
+  #g-sheet-dates .g-sheet-body{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;padding:8px 24px 20px}
+  #g-sheet-dates .g-cal-wait{grid-column:1/-1}
+  #g-sheet-dates .g-cal-month{padding:0}
+  #g-sheet-dates h3{text-align:center;line-height:44px;margin:0}
+  #g-sheet-dates .g-sheet-body>.g-cal-week{display:none}
+  #g-sheet-dates .month-week{display:grid;margin:0;padding:8px 0;position:static;border:0}
+  #g-sheet-dates .g-cal-day{height:clamp(36px,5.5dvh,46px)}
+  #g-sheet-dates .g-cal-day span{max-height:100%;width:min(44px,100%,5.5dvh)}
+  #g-sheet-dates .cal-preview{background:var(--g-surface)}
+  #g-sheet-dates .g-sheet-trip{display:none}
+  #g-sheet-dates .g-sheet-foot{justify-content:flex-end}
+  #g-sheet-dates:not(.is-waiting) .cal-nav{display:block;position:absolute;top:8px;left:20px;width:44px;height:44px;border:0;border-radius:50%;background:none;color:inherit;font:400 28px var(--g-sans)}
+  #g-sheet-dates:not(.is-waiting) .cal-nav:last-child{left:auto;right:20px}
+  .cal-nav:disabled{opacity:.35}
+  .cal-nav:enabled:hover{background:var(--g-surface)}
+}
+@media(min-width:1100px){
+  body:has(.g-booking) #g-sheet-dates{margin:auto max(24px,calc((100vw - 1280px)/2)) auto auto}
+  body:has(.g-booking) #g-sheet-dates::backdrop{background:transparent}
+}
+
+.g-family-note{display:none}
+@media(min-width:701px){
+  .g-booking:has(.g-dates-hit.is-set) {display:flex;flex-direction:column}
+  .g-booking:has(.g-dates-hit.is-set) h2{order:-2;font-variant-numeric:tabular-nums}
+  .g-booking:has(.g-dates-hit.is-set) .g-booking-fine{order:-1;min-height:2lh;margin:0 0 12px}
+  .g-booking:has(.g-guests option:checked:not([value="1"],[value=""])) .g-family-note{display:block;font:400 14px/1.45 var(--g-sans);color:var(--g-muted);margin:8px 0 0}
+}

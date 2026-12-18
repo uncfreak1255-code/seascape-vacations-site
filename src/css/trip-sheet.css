@@ -205,3 +205,16 @@ body:has(.ts-dialog[open]){overflow:hidden}
 @media(max-width:700px) and (prefers-reduced-motion:reduce){
   .g-home .g-postcard:active,html .guest-site .catalog-page .catalog-card:active{transform:none}
 }
+
+.search-date{display:none}
+.trip-resume{grid-column:1/-1;text-align:left;background:none;border:0;text-decoration:underline;color:inherit;font:500 14px var(--g-sans);min-height:44px;padding:0}
+@media(min-width:701px){
+  #home-trip form>div:has(.search-date),#catalog-trip-form>div:has(.search-date){position:relative}
+  .search-date,#catalog-trip-form .search-date{display:block;position:absolute;inset:0;width:100%;height:100%;background:transparent;border:0;padding:0;cursor:pointer}
+  #empty-date-options summary{cursor:pointer;min-height:44px;padding-block:12px}
+  #catalog-empty #flex-empty-dates{min-height:44px;margin-inline:16px}
+  #home-trip .trip-resume{justify-self:center;margin-top:12px}
+  #home-trip:has(.trip-resume){margin-bottom:56px}
+  .catalog-page #catalog-heading{scroll-margin-top:clamp(320px,45vh,420px)}
+  .search-date:focus-visible{outline:3px solid #2B7FFF;outline-offset:-3px}
+}

@@ -57,9 +57,9 @@
     if (url.origin === location.origin && (link.hasAttribute('data-trip-link') || /^\/(properties|guides|stays|reviews|about-us)?(\/|$)/.test(url.pathname))) originalLinks.set(link, rawHref);
   });
   function label(value) { return new Intl.DateTimeFormat('en-US', {month:'short',day:'numeric',year:'numeric',timeZone:'UTC'}).format(new Date(value+'T12:00:00Z')); }
-  function summary() { return (trip.arrive ? label(trip.arrive)+' – '+label(trip.depart) : 'Flexible dates') + (trip.guests ? ' · '+(trip.guests === '17' ? 'more than 16' : trip.guests)+' guests' : ''); }
+  function summary() { return (trip.arrive ? label(trip.arrive)+' – '+label(trip.depart) : 'Flexible dates') + (trip.guests ? ' · '+(trip.guests === '17' ? 'more than 16' : trip.guests)+(trip.guests==='1'?' guest':' guests') : ''); }
   function emit(name, extras) { if (tracking) tracking.trackEvent(name, Object.assign({page_slug:pageRoot ? pageRoot.dataset.propertyPage : 'home',placement:'guest_journey'},extras || {})); }
-  // One state sets the word, destination and event of every booking control.
+  // One state for every booking control.
   var badDates='Choose a departure after arrival, or clear both dates to stay flexible.';
   var bookingForm=document.querySelector('form[data-booking-url]');
   var checkoutLink=document.querySelector('[data-property-checkout]');

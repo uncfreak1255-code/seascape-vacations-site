@@ -48,8 +48,8 @@
 
   // guest.js writes why a stay was refused on the booking card, which phones hide.
   function refusal(states) { return states.indexOf(form.dataset.availabilityState) > -1 ? status.textContent : ''; }
-  function openDates() {
-    calendar.open(phone.matches ? form.dataset.notice || refusal(['invalid', 'restricted', 'booked']) : '', show);
+  function openDates(departure) {
+    calendar.open(phone.matches ? form.dataset.notice || refusal(['invalid', 'restricted', 'booked']) : '', show, departure === true);
   }
 
   // Guests: a draft count, kept only by Save.
@@ -166,7 +166,7 @@
     var t = e.target.closest('[data-dates-open]');
     if (!t) return;
     // The bar shows the saved trip, so tapping it shows what can be changed.
-    if (phone.matches && t.matches('.g-mobile-dates') && (dateText() || guests.value)) openTrip(); else openDates();
+    if (phone.matches && t.matches('.g-mobile-dates') && (dateText() || guests.value)) openTrip(); else openDates(t === hits[1].hit);
   });
   if (cta) cta.addEventListener('click', function (e) {
     var step = phone.matches && next();

@@ -151,6 +151,7 @@
       var active = button.dataset.filter === activeFilter;
       button.classList.toggle("active",active); button.setAttribute("aria-pressed",String(active));
     });
+    text.dateOptions(false);
     byId("reset-filter").hidden = activeFilter === "all";
     var checkDates = trip.arrive && trip.depart && count > 0 && !visualTestMode;
     if (checkDates) {
@@ -205,12 +206,10 @@
           var home = bySlug.get(card.dataset.property);
           return !home || home.reason === "no-calendar";
         })) throw new Error("availability check incomplete");
-        var reasons = [];
         candidates.forEach(function (card) {
           var home = bySlug.get(card.dataset.property);
           if (!home.bookable) {
             card.hidden = true;
-            reasons.push(text.reasonSentence(card, home));
           }
         });
         selected = selected.filter(function (slug) {
@@ -227,7 +226,8 @@
             + (trip.guests ? " You’ll see the full price before you pay." : " Choose your group size to book.");
         emptyPanel.hidden = openCount > 0;
         if (!openCount) emit("catalog_no_fit", {reason: "dates"});
-        byId("catalog-empty-copy").textContent = reasons.slice(0, 6).join(" ") || "Try different dates, or call us.";
+        text.dateOptions(!openCount, candidates, bySlug);
+        byId("catalog-empty-copy").textContent = tripText() + ". " + emptyMessage;
         status.textContent = tripText() + ". " + (openCount === 0 ? emptyMessage : "Open homes are shown below.");
         refreshResults();
         if (openCount && trip.guests) import("./catalog-quote.js").then(({showTotals}) => {
@@ -302,7 +302,7 @@
     if (!form.reportValidity()) return;
     trip = { arrive:arrive.value, depart:depart.value, guests:guests.value };
     rememberTrip(); render(); emit("catalog_trip_update",{guest_count:Number(guests.value)||0,has_dates:Boolean(arrive.value)});
-    // Closes the phone trip sheet before focus moves to the results heading.
+    // Close before moving focus.
     if (event) document.dispatchEvent(new CustomEvent("trip-applied"));
     if (event) { heading.focus(); heading.scrollIntoView(); }
   }
@@ -321,7 +321,7 @@
   depart.addEventListener("input",datesEdited);
   arrive.addEventListener("input",datesEdited);
   byId("clear-dates").addEventListener("click",function() {
-    arrive.value=""; depart.value=""; depart.setCustomValidity(""); depart.min=today; trip.arrive=""; trip.depart=""; rememberTrip(); render();
+    arrive.value=""; depart.value=""; depart.dispatchEvent(new Event("input", {bubbles:true})); depart.setCustomValidity(""); depart.min=today; trip.arrive=""; trip.depart=""; rememberTrip(); render();
   });
   byId("reset-filter").addEventListener("click",function() {
     root.querySelector('[data-filter="all"]').click();

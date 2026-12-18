@@ -113,6 +113,7 @@ pageScript: "/assets/js/property-gallery.js"
     <div class="property-trip-context" role="group" aria-label="Your trip"><p data-trip-summary>Choose dates or keep them flexible.</p><a href="/properties/" data-trip-link>Change trip / compare homes</a></div>
     {% set tripFormId = 'property-trip' %}{% include "partials/guest-trip-form.njk" %}
     <a data-property-slug="{{ property.slug }}" hidden data-property-checkout href="{{ property.bookingUrl }}" data-track-event="property_booking_page_click" data-page-slug="{{ property.slug }}" data-placement="property_booking_panel" data-track-label="Check availability">Check availability</a>
+    <p class="g-family-note">Traveling with children? Include them in your guest count, then choose Edit beside Guests at checkout to split adults and children.</p>
     <p class="g-booking-fine">You’ll see the full price, including mandatory fees and taxes, before you pay.</p>
     <a class="g-inline-link" href="#ask-about-home">A question before you choose?</a>
   </aside></div>
