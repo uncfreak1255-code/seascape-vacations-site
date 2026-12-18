@@ -121,7 +121,6 @@
 .g-booking .g-trip-form .g-form-status{grid-column:1/-1;margin:12px 0 0;min-block-size:3lh}
 .g-booking .g-inline-link{display:inline-flex;min-height:44px;align-items:center;margin-top:4px}
 
-.g-sheets-ready .g-amenities .g-amenity-extra{display:none}
 .g-sheets-ready .g-amenities-all{display:inline-flex;align-items:center;justify-content:center;min-height:48px;margin-top:20px;padding:0 24px;border:1px solid var(--g-line);border-radius:8px;background:var(--g-bg);color:var(--g-ink);font:600 16px var(--g-sans);cursor:pointer}
 .g-sheets-ready [data-clamp]{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 .g-sheets-ready .g-review [data-clamp]{-webkit-line-clamp:5}

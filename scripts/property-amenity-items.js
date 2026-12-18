@@ -1,18 +1,14 @@
 "use strict";
 
-// Amenity rows on a home's page. Slugs come from property data only (the same
-// lists that feed the page's JSON-LD amenityFeature); this file adds a plain
-// title and an icon name from partials/ui-icon.njk per known slug. Pool heat is
-// a paid option at most homes, so the row says "Private pool" and the heat terms
-// stay in the page FAQ.
+const { inventory, definitions, extras } = require("./amenity-inventory");
 
 // label, icon, sheet category (Seascape labels; Airbnb-style grouping, not scraped)
 const AMENITIES = {
   "private-heated-pool": ["Private pool", "pool", "Outdoor"],
   pool: ["Pool", "pool", "Outdoor"],
-  "hot-tub-spa": ["Hot tub / spa", "hot-tub", "Bathroom"],
-  "hot-tub": ["Hot tub", "hot-tub", "Bathroom"],
-  spa: ["Spa", "hot-tub", "Bathroom"],
+  "hot-tub-spa": ["Hot tub / spa", "hot-tub", "Outdoor"],
+  "hot-tub": ["Hot tub", "hot-tub", "Outdoor"],
+  spa: ["Spa", "hot-tub", "Outdoor"],
   "private-dock": ["Private dock", "dock", "Outdoor"],
   dock: ["Dock", "dock", "Outdoor"],
   waterfront: ["Waterfront", "waves", "Scenic views"],
@@ -31,10 +27,19 @@ const AMENITIES = {
   "pickleball-court": ["Pickleball court", "sports", "Outdoor"]
 };
 
+for (const [id, meta] of Object.entries(definitions)) {
+  AMENITIES[(extras.has(id) ? "hub-" : "ha-") + id] = meta;
+}
+
 const CATEGORY_ORDER = [
   "Scenic views",
-  "Bathroom",
   "Outdoor",
+  "Kitchen and dining",
+  "Bedroom and laundry",
+  "Bathroom",
+  "Heating and cooling",
+  "Parking and access",
+  "Home safety",
   "Entertainment",
   "Internet and office",
   "Family",
@@ -65,7 +70,7 @@ function propertyAmenityItems(property) {
     if (!kept.includes(use)) kept.push(use);
   }
   const rank = (slug) => (LEAD.includes(slug) ? LEAD.indexOf(slug) : LEAD.length);
-  return kept
+  const items = kept
     .map((slug, index) => ({ slug, index }))
     .sort((a, b) => rank(a.slug) - rank(b.slug) || a.index - b.index)
     .map(({ slug }) => {
@@ -77,6 +82,7 @@ function propertyAmenityItems(property) {
         category: known ? known[2] : "Home features"
       };
     });
+  return inventory(property, items);
 }
 
 // Full-sheet list: category headings with the same rows the page shows.

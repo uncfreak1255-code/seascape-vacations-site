@@ -302,3 +302,30 @@ test("verified captions map two-bed, crib, primary and named king/queen rooms wi
   assert.equal(noBorrow[0].photo, null);
   assert.equal(noBorrow[1].photo.src, "/two.webp");
 });
+
+test("every Hostaway flag has a reviewed disposition for the correct listing", () => {
+  const { homes, labels } = require("../hostaway-amenities.json");
+  const { definitions, accounted } = require("../amenity-inventory");
+  const excluded = Object.values(accounted).flat();
+  assert.deepEqual(Object.keys(homes).sort(), properties.map(p => p.slug).sort());
+  for (const home of properties) {
+    const { ids, listingId } = homes[home.slug];
+    assert.equal(listingId, String(home.listingId));
+    assert.equal(new Set(ids).size, ids.length);
+    for (const id of ids) {
+      assert.ok(labels[id]);
+      assert.equal(Number(Boolean(definitions[id])) + Number(excluded.includes(id)), 1, home.slug + " " + id);
+    }
+    const rows = propertyAmenityItems(home);
+    assert.deepEqual(propertyAmenityGroups(home).flatMap(g => g.items).sort((a,b) => a.slug.localeCompare(b.slug)),
+      [...rows].sort((a,b) => a.slug.localeCompare(b.slug)));
+    assert.equal(new Set(rows.map(x => x.label)).size, rows.length);
+    assert.ok(rows.length >= 8);
+    assert.throws(() => propertyAmenityItems({...home, listingId: "other"}), /mismatch/);
+    const pool = rows.find(row => /^(Private pool|Pool)$/.test(row.label));
+    assert.match(pool.detail, ["coastal-stay","relaxing-oasis"].includes(home.slug) ? /heat included/i : /costs extra/);
+    if (home.slug === "dockside-dreams") assert.match(rows.find(r => r.label === "Private dock").detail, /No fishing/);
+    if (home.slug === "coastal-stay") assert.ok(rows.some(r => r.label === "Basketball hoop"));
+    if (home.slug === "relaxing-oasis") assert.ok(!rows.some(r => /\bspa\b|fire pit|balcony/i.test(r.label)));
+  }
+});

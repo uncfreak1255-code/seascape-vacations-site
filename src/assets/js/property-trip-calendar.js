@@ -204,7 +204,7 @@
     }
     var span = !start || !end ? '' : start.slice(0, 4) === end.slice(0, 4) ? dayLabel(start) + ' – ' + dayLabel(end) : fullDay(start) + ' – ' + fullDay(end);
     if (!start) { cal.title.textContent = 'Select check-in date'; cal.sub.textContent = 'Add your trip dates.'; }
-    else if (!end) { cal.title.textContent = 'Select check-out date'; cal.sub.innerHTML = '<span class="g-sr-only">Arriving ' + longDay(start) + '.</span><span aria-hidden="true">' + dayLabel(start) + ' –</span>' + (min > 1 ? '<span class="g-sr-only"> ' + min + '-night minimum.</span>' : ''); }
+    else if (!end) { cal.title.textContent = 'Select check-out date'; cal.sub.innerHTML = '<span class="g-sr-only">Arriving ' + longDay(start) + '.</span><span aria-hidden="true">' + dayLabel(start) + ' –</span>' + (min > 1 ? '<span> ' + min + '-night minimum.</span>' : ''); }
     else {
       var n = nights(start, end);
       cal.title.textContent = n + (n === 1 ? ' night' : ' nights');

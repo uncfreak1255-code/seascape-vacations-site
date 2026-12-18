@@ -127,7 +127,6 @@ html:has(.g-sheet[open]){overflow:hidden}
 .g-float-note{display:block;position:fixed;top:64px;right:12px;z-index:41;padding:8px 12px;border-radius:8px;background:var(--g-ink);color:#ffffff;font:500 13px var(--g-sans);opacity:0;pointer-events:none}
 .g-float-note.is-on{opacity:1}
 /* Amenities: first six rows, the rest in a sheet */
-.g-sheets-ready .g-amenities .g-amenity-extra{display:none}
 .g-sheets-ready .g-amenities-all{display:block;width:100%;min-height:48px;margin-top:20px;padding:0 24px;border:0;border-radius:8px;background:var(--g-surface);color:var(--g-ink);font:600 16px var(--g-sans);-webkit-tap-highlight-color:transparent}
 .g-sheets-ready [data-clamp]{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 .g-sheets-ready .g-review [data-clamp]{-webkit-line-clamp:5}
@@ -188,3 +187,16 @@ html:has(.g-sheet[open]){overflow:hidden}
   .g-booking:has(.g-dates-hit.is-set) .g-booking-fine{order:-1;min-height:2lh;margin:0 0 12px}
   .g-booking:has(.g-guests option:checked:not([value="1"],[value=""])) .g-family-note{display:block;font:400 14px/1.45 var(--g-sans);color:var(--g-muted);margin:8px 0 0}
 }
+
+.g-amenity small{display:block;margin-top:4px;font-size:14px;color:var(--g-muted);line-height:1.45}
+.g-amenity .ui-icon{flex:none}
+.amenity-fallback summary{cursor:pointer;padding:16px 0;font-weight:600}
+.amenity-find{position:sticky;top:0;background:white;padding:10px 0;z-index:1}
+.amenity-find input{box-sizing:border-box;width:100%;min-height:48px;border:1px solid var(--g-muted);border-radius:24px;background:white;color:var(--g-ink);font:inherit;font-size:16px;padding:0 18px}
+.amenity-find p:not(:empty){margin:12px 0 0;font-size:15px}
+.amenity-find p:empty{margin:0}
+.g-sheet .amenity-section h3.g-amenity-group{font-size:19px;font-weight:600;margin:24px 0 4px;letter-spacing:-.02em}
+.g-sheet .amenity-section:first-of-type h3.g-amenity-group{margin-top:12px}
+
+.g-sheets-ready .amenity-fallback,.g-amenity[hidden],.amenity-section[hidden]{display:none}
+.g-highlight-copy:has(>strong:only-child){align-self:center}
