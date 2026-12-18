@@ -35,7 +35,7 @@ test('map only navigates matching homes and keeps the trip', async ({ page }) =>
   await page.locator('[data-filter="sarasota"]').click();
   await expect(map.locator('a')).toHaveAttribute('href',/sarasota-luxe.*guests=12/);
   await expect(map.getByLabel('Next home')).toBeDisabled();
-  await page.locator('[data-filter="pickleball"]').click();
+  await page.locator('[data-filter="pickleball-court"]').click();
   await expect(map).toBeHidden();
   await expect(page.locator('.catalog-card:visible')).toHaveCount(0);
 });
@@ -100,4 +100,18 @@ test('saved filter preserves available comparisons when another home is hidden',
   await page.locator('#open-comparison').click();
   await expect(page.locator('#catalog-comparison thead [data-compare-column]:visible')).toHaveCount(2);
   expect(new URL(page.url()).searchParams.get('compare')).toBe('dockside-dreams,the-oasis');
+});
+
+test('amenity results use property facts even when taglines omit the feature', async ({ page }) => {
+  const homes = () => page.locator('.catalog-card:visible').evaluateAll(cards => cards.map(card => card.dataset.property).sort());
+  await page.goto('/properties/');
+  await page.getByRole('button', { name: 'Putting green', exact: true }).click();
+  expect(await homes()).toEqual(['coastal-stay', 'relaxing-oasis', 'the-oasis']);
+  await page.getByRole('button', { name: 'Pickleball', exact: true }).click();
+  expect(await homes()).toEqual(['blue-house', 'coastal-stay']);
+  for (const guests of [12, 16]) {
+    await page.goto('/properties/?area=putting-green&guests=' + guests);
+    await expect(page.locator('[data-filter="putting-green"]')).toHaveAttribute('aria-pressed', 'true');
+    expect(await homes()).toEqual(['the-oasis']);
+  }
 });
