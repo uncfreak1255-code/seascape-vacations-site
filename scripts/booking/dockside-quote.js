@@ -12,6 +12,25 @@ function reply(statusCode, data = {}) {
     body: JSON.stringify(data) };
 }
 
+// Keep a total-only quote when the itemization cannot explain every cent.
+function stayPrice(total, components) {
+  const fallback = { total };
+  if (!Array.isArray(components)) return fallback;
+  const cents = Math.round(total * 100);
+  let sum = 0, tax = 0, hasRent = false;
+  for (const row of components) {
+    if (row?.isIncludedInTotalPrice === 0) continue;
+    if (row?.isIncludedInTotalPrice !== 1 || row.isDeleted === 1 ||
+        !Number.isFinite(row.total) || !["price", "fee", "discount", "tax"].includes(row.type)) return fallback;
+    const amount = Math.round(row.total * 100);
+    sum += amount;
+    if (row.type === "price" && amount > 0) hasRent = true;
+    if (row.type === "tax") tax += amount;
+  }
+  if (!hasRent || sum !== cents || tax <= 0 || tax >= cents) return fallback;
+  return { total, beforeTax: (cents - tax) / 100 };
+}
+
 async function quote(event, request) {
   if (event.httpMethod !== "GET") return reply(405);
   const params = event.queryStringParameters || {};
@@ -28,11 +47,11 @@ async function quote(event, request) {
   try {
     const { bookingEngineMarkup: markup } = await request(listing);
     if (!Number.isFinite(markup) || markup <= 0) return reply(503);
-    const { totalPrice: total } = await request(listing + "/calendar/priceDetails", {
+    const { totalPrice: total, components } = await request(listing + "/calendar/priceDetails", {
       startingDate: arrive, endingDate: depart, numberOfGuests: Number(guests), version: 2, markup
     });
     if (!Number.isFinite(total) || total <= 0) return reply(503);
-    return reply(200, { total });
+    return reply(200, stayPrice(total, components));
   } catch {
     return reply(503);
   }
