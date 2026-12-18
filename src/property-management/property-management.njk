@@ -16,11 +16,10 @@ eleventyComputed:
 {% set pageUpdatedLabel = seoPageLastModifiedLabel("owner", seoPage.slug, page.inputPath, ownerProofSource) %}
 {% set proofAsset = seoPage.proofAssetKey and ownerProofAssets[seoPage.proofAssetKey] %}
 {% set pageProofStats = seoPage.proofStats or (proofAsset and proofAsset.stats) %}
-{% set ownerNetBridgePage = seoPage.slug == "maximize-vacation-rental-income-florida" %}
 {% set ownerMoneyPage = seoPage.slug == "vacation-rental-management-fees-florida"
   or seoPage.slug == "vacation-rental-licensing-florida"
   or seoPage.slug == "vrbo-management-services-florida" %}
-{% set showOwnerBenchmarkPath = ownerMoneyPage or ownerNetBridgePage %}
+{% set showOwnerBenchmarkPath = ownerMoneyPage %}
 {% set pageQuarantined = seoPage.quarantined == true %}
 <!DOCTYPE html>
 <html lang="en">
@@ -242,7 +241,7 @@ eleventyComputed:
                     {% endif %}
                     {% if proofAsset.benchmarkUrl %}
                     <p><strong>Owner fee guide:</strong> <a href="{{ proofAsset.benchmarkUrl }}">Compare Airbnb, card-processing, and management charges</a></p>
-                    <p>Read the <a href="/property-management/vacation-rental-management-fees-florida/">fee reality page</a> and the <a href="/property-management/maximize-vacation-rental-income-florida/">owner income guide</a> before you compare managers on headline percentage alone.</p>
+                    <p>Read the <a href="/property-management/vacation-rental-management-fees-florida/">fee reality page</a> and the <a href="/property-management/#pricing">Seascape pricing overview</a> before you compare managers on headline percentage alone.</p>
                     {% endif %}
                     {% if proofAsset.methodology %}
                     <p class="g-lander-muted"><strong>Methodology:</strong> {{ proofAsset.methodology }}</p>
