@@ -1,7 +1,7 @@
-# Brief: owner hub says who runs your home (2026-12-17)
+# Brief: owner hub says who runs your home
 
 - lifecycle: draft
-- task scope: reader copy on `/property-management/` only: the hero line, the review-panel wording, the "Why" section (moved above the service list) and one new FAQ. No title, H1, layout, CSS, form field, tracking, fee, rental-price or legal wording change. Sawyer asked for this draft on 2026-12-17; it stops at a PR for his review.
+- task scope: reader copy on `/property-management/` only: the hero line, the review-panel wording, the "Why" section (moved above the service list) and one new FAQ. No title, H1, layout, CSS, form field, tracking, fee, rental-price or legal wording change. Draft for Sawyer's review (#1290); it stops at a PR.
 - completion or successor: set `completed` with the PR number when Sawyer approves and it merges.
 
 ## Content Gate Inputs
@@ -9,7 +9,7 @@
 - persona: an owner of a Bradenton or Sarasota pool home who has already talked to several managers and is deciding which people to trust with the house
 - primary keyword: vacation rental property management (unchanged; this change does not target a new query)
 - secondary keywords: none added
-- audience pattern: feedback from a prospective owner call on 2026-12-17. The owner had compared many managers and said the page lists the same services as everyone else and does not say why to pick Seascape. What decided it for him was the two-person team and how plainly the two of them talk.
+- audience pattern: feedback from a prospective owner call. An owner comparing managers sees the same service list on every page and wants to know who will actually handle the home.
 - proof source: hub `context/owner-offer.md` section 2 (Patrick normally handles pricing; a real local person answers; proactive repair notes), section 4 (Sawyer and Patrick answer; small collection; no response-time metric) and section 7 (the named team is approved for public copy), read at `origin/main` 2026-12-17; hub `people/patrick.md` (Sawyer is the operating source of truth for home management and maintenance handling); `src/_data/ownerProofAssets.json` (no performance proof is approved, so none is used)
 - offer claim: `seascape-hub/context/owner-offer.md` section 6: "A small local team that gives my home direct attention, tells me what it earned and what needs fixing before I ask, and answers the phone."
 - required internal links: /about-us/, /reviews/, and every link the page already carries
@@ -18,8 +18,8 @@
 
 ## Why This Batch
 
-- What changed: a prospective owner told Sawyer and Patrick directly that the page reads like every other manager's and hides the reason he chose them.
-- Why this page: it is the owner hub and the page he was reading.
+- What changed: feedback from a prospective owner call said the page reads like every other manager's and does not say why to pick Seascape.
+- Why this page: it is the owner hub.
 - What should wait: fee placement and wording, the "one-page" name of the review, and any agreement term. Each is a question for Sawyer in the PR.
 
 ## Copy decisions
@@ -59,7 +59,7 @@
 | Attack status | none found after named checks |
 | Query variants inspected | None new; this is a conversion-copy change from direct owner feedback |
 | SERP source | `docs/briefs/2026-11-bradenton-owner-page-refresh.md`, observed 2026-11-26 |
-| Competitor URLs inspected | Named checks: current source (Hub Owner Offer and Site `origin/main` `9d32ed90`). SERP check skipped for this conversion-copy change; the last read is the 2026-11-26 one in the Bradenton owner brief. Competitor pages were not fetched because Seascape's own offer and the owner's feedback determine the claims. |
+| Competitor URLs inspected | Named checks: current source (Hub Owner Offer and Site `origin/main` `9d32ed90`). SERP check skipped for this conversion-copy change; the last read is the 2026-11-26 one in the Bradenton owner brief. Competitor pages were not fetched because Seascape's own offer determines the claims. |
 | Content gap and Seascape answer | Owners ask who will actually handle the home. The page now answers with two names and two jobs. |
 | Design/format strategy | Reuse the existing three-column block and FAQ list |
 | Seascape proof available | Hub owner offer sections 2, 4, 6 and 7 |
