@@ -136,12 +136,15 @@
   }
 
   function focusDay(b) {
-    days.forEach(function (x) { x.tabIndex = -1; });
     if (desktop.matches && b.closest('section').hidden) {
+      var date = b.dataset.date;
       page = months.indexOf(b.closest('section'));
       layout();
+      // Loading more months replaces the original day buttons.
+      b = cal.body.querySelector('[data-date="' + date + '"]');
     }
-    b.tabIndex = 0; b.focus();
+    days.forEach(function (x) { x.tabIndex = x === b ? 0 : -1; });
+    b.focus();
   }
 
   function clearPreview() {

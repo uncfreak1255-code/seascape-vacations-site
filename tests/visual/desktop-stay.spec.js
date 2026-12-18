@@ -114,3 +114,24 @@ test('an unavailable detail module does not block either recovery action', async
   await expect(page.locator('.catalog-card:visible')).toHaveCount(homes.length);
   await expect(page.locator('#trip-guests')).toHaveValue('1');
 });
+
+for (const path of ['/', '/properties/']) {
+  test('keyboard focus survives loading more months on ' + path, async ({page}) => {
+    await page.goto(path);
+    await page.locator('.search-date').first().click();
+    const next = page.getByRole('button', {name:'Next month'});
+    for (let i = 0; i < 9; i++) await next.click();
+    await page.locator('[data-date="2027-10-31"]').focus();
+    await page.keyboard.press('ArrowRight');
+    await expect(page.locator('[data-date="2027-11-01"]')).toBeFocused();
+    await page.keyboard.press('ArrowRight');
+    await expect(page.locator('[data-date="2027-11-02"]')).toBeFocused();
+    await expect(page.locator('.g-cal-day[tabindex="0"]')).toHaveCount(1);
+    await page.keyboard.press('Enter');
+    await page.keyboard.press('ArrowRight');
+    await page.keyboard.press('Enter');
+    await page.click('.g-sheet-save');
+    await expect(page.locator('input[name=arrive]')).toHaveValue('2027-11-02');
+    await expect(page.locator('input[name=depart]')).toHaveValue('2027-11-03');
+  });
+}
