@@ -1,21 +1,20 @@
 const { test, expect } = require('@playwright/test');
 
-// Phone look C, the Airbnb app look (Sawyer's app videos, 2026-12-02 and 2026-12-03): the home's own photos
-// beside its highlights and in a row of rooms, the tapped home card's photo grows into the home page photo
+// Phone look C, the Airbnb app look (Sawyer's app videos, 2026-12-02 and 2026-12-03): highlight tiles and room photos, the tapped home card's photo grows into the home page photo
 // (view transition names), and the bar, reviews and Things to know read like the app.
 const phoneOnly = (testInfo) => test.skip(!testInfo.project.name.includes('mobile'), 'phone only');
 const innerHeightOf = (page) => page.viewportSize().height;
 
-test('phone highlights show clay tiles when a soft-clay icon matches, else photo or line icon', async ({ page }, testInfo) => {
+test('phone highlights use four clay symbols without fallback rows', async ({ page }, testInfo) => {
   phoneOnly(testInfo);
   await page.goto('/properties/dockside-dreams/?visual-test=1');
   const rows = page.locator('.g-highlights li');
-  await expect(rows).toHaveCount(2);
-  await expect(rows.locator('.g-highlight-clay:visible')).toHaveCount(2);
+  await expect(rows).toHaveCount(4);
+  await expect(rows.locator('.g-highlight-clay:visible')).toHaveCount(4);
   await expect(rows.locator('.g-highlight-photo:visible')).toHaveCount(0);
   await expect(rows.locator('.ui-icon:visible')).toHaveCount(0);
   await page.goto('/properties/sarasota-luxe/?visual-test=1');
-  await expect(page.locator('.g-highlights li .g-highlight-clay:visible')).toHaveCount(2);
+  await expect(page.locator('.g-highlights li .g-highlight-clay:visible')).toHaveCount(4);
   await expect(page.locator('.g-highlight-photo')).toHaveCount(0);
   await expect(page.locator('.g-highlights li .ui-icon:visible')).toHaveCount(0);
 });
@@ -53,7 +52,7 @@ test('desktop keeps clay tiles and shows the room photo row', async ({ page }, t
   const roomRow = page.locator('.g-room-photos');
   await expect(roomRow).toBeVisible();
   expect(await roomRow.locator('.g-room-photo').count()).toBeGreaterThanOrEqual(3);
-  await expect(page.locator('.g-highlights li .g-highlight-clay:visible')).toHaveCount(2);
+  await expect(page.locator('.g-highlights li .g-highlight-clay:visible')).toHaveCount(4);
   await expect(page.locator('.g-highlights li .ui-icon:visible')).toHaveCount(0);
 });
 

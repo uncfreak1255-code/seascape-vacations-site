@@ -6,7 +6,7 @@
   if (!sheets || !form) return;
 
   var arrival = form.querySelector('.g-arrive, #trip-arrive'), departure = form.querySelector('.g-depart, #trip-depart');
-  var desktop = window.matchMedia('(min-width:701px)');
+  var phone = sheets.phone;
   var page = 0, months = [], week;
 
   // Dates are plain YYYY-MM-DD strings. `start` and `end` are a draft until Save; `latest` is the last calendar received, `avail` the one on screen.
@@ -122,9 +122,22 @@
       arrow.addEventListener('click', function () { page += dir; layout(); });
       cal.body.appendChild(arrow);
     });
-    desktop.addEventListener('change', function () { if (cal.el.open) layout(); });
+    phone.addEventListener('change', function () {
+      if (!cal.el.open) return;
+      // Changing from paired months to a scrolling list must keep the keyboard day in view.
+      var active = cal.body.querySelector('.g-cal-day:focus');
+      var anchor = active || days.find(function (day) { return day.dataset.date === (end || start); });
+      if (anchor && !phone.matches) page = months.indexOf(anchor.closest('section'));
+      var date = anchor && anchor.dataset.date;
+      layout();
+      var target = date && cal.body.querySelector('[data-date="' + date + '"]');
+      if (target) {
+        if (active) focusDay(target);
+        target.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+      }
+    });
     cal.body.addEventListener('mouseover', function (event) {
-      if (!desktop.matches || !start || end) return;
+      if (phone.matches || !start || end) return;
       var target = event.target.closest('.g-cal-day');
       if (target && target.contains(event.relatedTarget)) return;
       var until = target && !target.disabled && target.dataset.date;
@@ -136,7 +149,7 @@
   }
 
   function focusDay(b) {
-    if (desktop.matches && b.closest('section').hidden) {
+    if (!phone.matches && b.closest('section').hidden) {
       var date = b.dataset.date;
       page = months.indexOf(b.closest('section'));
       layout();
@@ -159,11 +172,11 @@
       paint();
     }
     page = Math.max(0, Math.min(months.length - 2, page));
-    months.forEach(function (month, i) { month.hidden = desktop.matches && i !== page && i !== page + 1; });
+    months.forEach(function (month, i) { month.hidden = !phone.matches && i !== page && i !== page + 1; });
     var arrows = cal.body.querySelectorAll('.cal-nav');
     arrows[0].disabled = firstMonth + page === 0;
     arrows[1].disabled = !!home && page === months.length - 2;
-    cal.save.textContent = desktop.matches ? 'Apply dates' : 'Save';
+    cal.save.textContent = !phone.matches ? 'Apply dates' : 'Save';
     clearPreview();
     cal.body.scrollTop = 0;
     tabStop();
@@ -204,7 +217,7 @@
     }
     var span = !start || !end ? '' : start.slice(0, 4) === end.slice(0, 4) ? dayLabel(start) + ' – ' + dayLabel(end) : fullDay(start) + ' – ' + fullDay(end);
     if (!start) { cal.title.textContent = 'Select check-in date'; cal.sub.textContent = 'Add your trip dates.'; }
-    else if (!end) { cal.title.textContent = 'Select check-out date'; cal.sub.innerHTML = '<span class="g-sr-only">Arriving ' + longDay(start) + '.</span><span aria-hidden="true">' + dayLabel(start) + ' –</span>' + (min > 1 ? '<span class="g-sr-only"> ' + min + '-night minimum.</span>' : ''); }
+    else if (!end) { cal.title.textContent = 'Select check-out date'; cal.sub.innerHTML = '<span class="g-sr-only">Arriving ' + longDay(start) + '.</span><span aria-hidden="true">' + dayLabel(start) + ' –</span>' + (min > 1 ? '<span> ' + min + '-night minimum.</span>' : ''); }
     else {
       var n = nights(start, end);
       cal.title.textContent = n + (n === 1 ? ' night' : ' nights');
@@ -233,7 +246,7 @@
     cal.el.classList.remove('is-waiting');
     var from = start && cal.body.querySelector('[data-date="' + start + '"]');
     layout();
-    cal.body.scrollTop = !desktop.matches && from ? Math.max(0, from.closest('.g-cal-month').offsetTop - cal.body.offsetTop - 8) : 0;
+    cal.body.scrollTop = phone.matches && from ? Math.max(0, from.closest('.g-cal-month').offsetTop - cal.body.offsetTop - 8) : 0;
   }
 
   // `why` is the reason the saved stay was refused, if it was. `show` opens the sheet.

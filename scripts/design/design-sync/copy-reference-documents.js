@@ -9,6 +9,11 @@ const path = require("path");
 const read = (rel) => fs.readFileSync(path.resolve(__dirname, "../../..", rel), "utf8");
 
 module.exports = function copyReferenceDocuments(copy, designMd) {
+  const { CLAY_ICONS } = require("../../property-amenity-items");
+  for (const icon of new Set(Object.values(CLAY_ICONS))) {
+    const asset = `images/icons/clay/${icon}.webp`;
+    copy(asset, asset);
+  }
   copy("DESIGN.md", "waterline/DESIGN.md");
   // Each linked doc, with the file whose link brought it in: a dead link is reported with its holder.
   const holders = new Map([...designMd.matchAll(/docs\/design\/([a-z0-9-]+\.md)/g)].map((m) => [m[1], "DESIGN.md"]));
