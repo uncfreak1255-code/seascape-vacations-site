@@ -4,7 +4,7 @@
 
 The walkthroughs show the live site at left and draft #1297 at right. Search is only available in the draft. All recordings block analytics and external checkout traffic.
 
-The before and after folders contain local Chromium captures of c9a69d8f and the staged design committed as a8da7f50. Each of eight homes was captured at 375, 390, 430, 700, 701, 768, 1024, 1280, 1440 and 1920 CSS pixels. Filenames identify home, width, and section. Relaxing Oasis had only three items and no sheet before, so it has ten additional sheet images in the after folder.
+The before and after folders contain local Chromium captures of c9a69d8f and 78522ecb. Each of eight homes was captured at 375, 390, 430, 700, 701, 768, 1024, 1280, 1440 and 1920 CSS pixels. Filenames identify home, width, and section. Relaxing Oasis had only three items and no sheet before, so it has ten additional sheet images in the after folder.
 
 | Home | Before | After | Full list |
 |---|---|---|---|
