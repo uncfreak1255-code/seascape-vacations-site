@@ -68,3 +68,49 @@ test('flexible search clears both date buttons without losing the guest', async 
   await expect(page.locator('.catalog-card:visible')).toHaveCount(homes.length);
   await expect(page).toHaveURL(/properties\/?\?guests=1/);
 });
+
+for (const path of ['/', '/properties/']) {
+  test('search can cross the first twelve months on '+path, async ({page})=>{
+    await page.goto(path);
+    await page.locator('.search-date').first().click();
+    const next = page.getByRole('button',{name:'Next month'});
+    for (let i=0; i<10; i++) await next.click();
+    await page.click('[data-date="2027-11-28"]');
+    await next.click();
+    await page.click('[data-date="2027-12-05"]');
+    await page.click('.g-sheet-save');
+    await expect(page.locator('input[name=arrive]')).toHaveValue('2027-11-28');
+    await expect(page.locator('input[name=depart]')).toHaveValue('2027-12-05');
+    await page.locator('.search-date').last().click();
+    await expect(page.locator('.g-cal-month:visible h3').first()).toHaveText('December 2027');
+    const prev = page.getByRole('button',{name:'Previous month'});
+    for (let i=0; i<12; i++) await prev.click();
+    await expect(prev).toBeDisabled();
+  });
+}
+
+test('the desktop calendar loads on demand and keeps native entry on a network failure', async ({page})=>{
+  let requests = 0;
+  await page.route('**/property-trip-calendar.js', route => { requests++; return route.abort(); });
+  await page.goto('/');
+  expect(requests).toBe(0);
+  await page.locator('.search-date').first().click();
+  await expect(page.locator('.search-date')).toHaveCount(0);
+  expect(requests).toBe(1);
+  await expect(page.locator('#home-trip-arrive')).toBeFocused();
+  await page.fill('#home-trip-arrive', '2027-12-12');
+  await page.fill('#home-trip-depart', '2027-12-19');
+  await page.click('#home-trip button[type=submit]');
+  await expect(page).toHaveURL(/arrive=2027-12-12&depart=2027-12-19/);
+});
+
+test('an unavailable detail module does not block either recovery action', async ({page})=>{
+  await page.route('**/empty-search.js', route => route.abort());
+  await page.goto('/properties/?arrive=2027-01-29&depart=2027-02-25&guests=1');
+  await page.click('#change-empty-dates');
+  await expect(page.locator('#g-sheet-dates')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await page.click('#flex-empty-dates');
+  await expect(page.locator('.catalog-card:visible')).toHaveCount(homes.length);
+  await expect(page.locator('#trip-guests')).toHaveValue('1');
+});

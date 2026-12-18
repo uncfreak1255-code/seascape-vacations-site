@@ -49,11 +49,13 @@
     return '';
   }
 
-  function buildCalendar() {
-    cal = sheets.make('g-sheet-dates');
-    cal.el.classList.add('g-sheet-dates');
-    var ty = +today.slice(0, 4), tm = +today.slice(5, 7) - 1, html = '<div class="g-cal-week" aria-hidden="true"><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span></div>';
-    for (var i = 0; i < 12; i++) {
+  // Keep at most a year of buttons in the DOM. Search can move the window
+  // forward without extending a property's availability feed.
+  var firstMonth = 0;
+  function renderMonths(offset) {
+    firstMonth = offset;
+    var ty = +today.slice(0, 4), tm = +today.slice(5, 7) - 1, html = '';
+    for (var i = offset; i < offset + 12; i++) {
       var y = ty + Math.floor((tm + i) / 12), m = (tm + i) % 12;
       var lead = new Date(Date.UTC(y, m, 1)).getUTCDay(), count = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
       var iso0 = y + '-' + pad(m + 1) + '-01';
@@ -64,8 +66,23 @@
       }
       html += '</div></section>';
     }
-    cal.body.innerHTML = '<div class="g-cal-wait" role="status"><span class="g-sr-only">Loading the calendar</span><i></i><i></i><i></i></div>' + html;
-    days = [].slice.call(cal.body.querySelectorAll('.g-cal-day'));
+    months.forEach(function (month) { month.remove(); });
+    week.insertAdjacentHTML('afterend', html);
+    days = Array.from(cal.body.querySelectorAll('.g-cal-day'));
+    months = Array.from(cal.body.querySelectorAll('.g-cal-month'));
+    months.forEach(function (m) {
+      var labels = week.cloneNode(true);
+      labels.classList.add('month-week');
+      m.firstChild.after(labels);
+    });
+  }
+
+  function buildCalendar() {
+    cal = sheets.make('g-sheet-dates');
+    cal.el.classList.add('g-sheet-dates');
+    cal.body.innerHTML = '<div class="g-cal-wait" role="status"><span class="g-sr-only">Loading the calendar</span><i></i><i></i><i></i></div><div class="g-cal-week" aria-hidden="true"><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span></div>';
+    week = cal.body.querySelector('.g-cal-week');
+    renderMonths(0);
     cal.title.textContent = 'Select check-in date';
     // Like a booking app: Close and Clear dates at the top, the trip length beside Save at the bottom.
     var head = cal.el.querySelector('.g-sheet-head');
@@ -95,13 +112,6 @@
       if (next < 0 || next >= days.length) return;
       e.preventDefault();
       if (!days[next].disabled) focusDay(days[next]);
-    });
-    months = Array.from(cal.body.querySelectorAll('.g-cal-month'));
-    week = cal.body.querySelector('.g-cal-week');
-    months.forEach(function (m) {
-      var labels = week.cloneNode(true);
-      labels.classList.add('month-week');
-      m.firstChild.after(labels);
     });
     [-1, 1].forEach(function (dir) {
       var arrow = doc.createElement('button');
@@ -139,11 +149,17 @@
   }
 
   function layout() {
+    if (!home && (page < 0 || page + 1 >= months.length)) {
+      var absolute = Math.max(0, firstMonth + page);
+      renderMonths(Math.max(0, absolute - 5));
+      page = absolute - firstMonth;
+      paint();
+    }
     page = Math.max(0, Math.min(months.length - 2, page));
     months.forEach(function (month, i) { month.hidden = desktop.matches && i !== page && i !== page + 1; });
     var arrows = cal.body.querySelectorAll('.cal-nav');
-    arrows[0].disabled = page === 0;
-    arrows[1].disabled = page === months.length - 2;
+    arrows[0].disabled = firstMonth + page === 0;
+    arrows[1].disabled = !!home && page === months.length - 2;
     cal.save.textContent = desktop.matches ? 'Apply dates' : 'Save';
     clearPreview();
     cal.body.scrollTop = 0;
@@ -224,7 +240,7 @@
     start = arrival.value; end = departure.value;
     var anchor = editDeparture && end ? end : start || today;
     if (editDeparture && start) end = '';
-    page = Math.max(0, months.findIndex(function (m) { return m.querySelector('[data-date^="' + anchor.slice(0, 7) + '"]'); }));
+    page = Math.max(0, (+anchor.slice(0, 4) - +today.slice(0, 4)) * 12 + +anchor.slice(5, 7) - +today.slice(5, 7)) - firstMonth;
     saved = !!(start || end); reason = why || '';
     if (start && start < today) { start = ''; reason = reason || 'Your check-in date has passed. Choose new dates.'; }
     if (!start || end <= start) end = '';
@@ -236,29 +252,6 @@
     if (fresh()) { reveal(turn); return; }
     load().then(function () { reveal(turn); });
     setTimeout(function () { reveal(turn); }, LONGEST_WAIT);
-  }
-
-  // Search has no single home's blocked nights. The catalog checks the saved range.
-  if (!home) {
-    [arrival, departure].forEach(function (input) {
-      var button = doc.createElement('button');
-      button.type = 'button';
-      button.className = 'search-date';
-      button.setAttribute('aria-haspopup', 'dialog');
-      input.after(button);
-      function sync() {
-        var text = input.value ? fullDay(input.value) : 'Add date';
-        button.setAttribute('aria-label', input.labels[0].textContent + ': ' + text);
-        input.tabIndex = desktop.matches ? -1 : 0;
-      }
-      button.addEventListener('click', function () {
-        open('', function (dialog) { dialog.showModal(); }, input === departure);
-      });
-      form.addEventListener('input', sync);
-      form.addEventListener('change', sync);
-      desktop.addEventListener('change', sync);
-      sync();
-    });
   }
 
   sheets.calendar = { open: open, load: load, shortDay: shortDay, dayLabel: dayLabel, thisYear: function () { return today.slice(0, 4); } };
