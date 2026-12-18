@@ -18,6 +18,7 @@ headExtra: |
   <script defer src="/assets/js/trip-sheet.js"></script>
 ---
 {% from "partials/ui-icon.njk" import uiIcon %}
+{% from "partials/clay-icon.njk" import clayIcon, cardArtwork %}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -58,9 +59,9 @@ headExtra: |
     </div>
     <div class="catalog-filters" role="group" aria-label="Property filters">
       <button class="catalog-filter active" type="button" data-filter="all" aria-pressed="true">All stays</button>
-      <button class="catalog-filter" type="button" data-filter="waterfront" aria-pressed="false">Waterfront</button>
-      <button class="catalog-filter" type="button" data-filter="bradenton" aria-pressed="false">Near AMI</button>
-      <button class="catalog-filter" type="button" data-filter="sarasota" aria-pressed="false">Sarasota</button>
+      <button class="catalog-filter" type="button" data-filter="waterfront" aria-pressed="false">{{ clayIcon('waterfront-sunset') }}Waterfront</button>
+      <button class="catalog-filter" type="button" data-filter="bradenton" aria-pressed="false">{{ clayIcon('beach-umbrella') }}Near AMI</button>
+      <button class="catalog-filter" type="button" data-filter="sarasota" aria-pressed="false">{{ clayIcon('location-map-pin') }}Sarasota</button>
       {% for token,label in [['pickleball-court','Pickleball'],['large','Sleeps 12+'],['putting-green','Putting green']] %}
       <button class="catalog-filter" type="button" data-filter="{{ token }}" aria-pressed="false">{{ label }}</button>
       {% endfor %}
@@ -97,7 +98,7 @@ headExtra: |
           <p class="catalog-card-specs"><span>{{ property.bedrooms }} bedrooms</span><span>{{ property.bathrooms }} baths</span><span>Up to {{ property.guests }} guests</span></p>
           <div class="catalog-card-reason">
             <p class="section-tag">The draw</p>
-            <p>{{ property.highlights | join(' · ') }}</p>
+            <p>{{ cardArtwork(property) }}{{ property.highlights | join(' · ') }}</p>
           </div>
           <p class="catalog-fit-note">{{ property.guestFacts.fitNote }}</p>
           <p class="catalog-quote-note"><span data-catalog-total="{{ property.slug }}">Full price, fees and cancellation terms on the booking page.</span></p>

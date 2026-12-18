@@ -61,12 +61,12 @@ headExtra: |
 {% set homeCountWord = properties | length | numberWord %}
 {% set proofHome = properties | propertyBySlug("dockside-dreams") %}
 <div class="g-owner owner-hub" data-owner-page>
-  <section class="owner-intro" id="why-seascape" aria-labelledby="owner-title">
+  <section class="owner-intro" aria-labelledby="owner-title">
     <div class="g-wrap">
       {% include "partials/owner-editorial-proof.njk" %}
       <div class="owner-copy">
         <h1 id="owner-title">Local vacation rental management</h1>
-        <p>{{ homeCountWord | capitalize }} homes. One local team. We manage pool homes in Bradenton and Sarasota.</p>
+        <p>{{ homeCountWord | capitalize }} homes. One local team. The two owners run it themselves, with no account manager in between. You reach the person making the decision about your home.</p>
         <a class="g-button" href="#owner-cta" data-track-event="owner_primary_cta_click" data-page-slug="property-management" data-placement="hero">Request a revenue review</a>
         <p class="owner-timing">A one-page review, usually within 48 hours.</p>
       </div>
@@ -76,8 +76,8 @@ headExtra: |
     <div data-review-panel>
       <aside class="g-owner-review" id="owner-cta" aria-labelledby="owner-review-title">
         <p class="g-label">48-hour revenue review</p>
-        <h2 id="owner-review-title">Send the listing. We send back a one-page review.</h2>
-        <p class="g-owner-review-intro">Three quick details. A real Seascape person reads your request and sends back a one-page review.</p>
+        <h2 id="owner-review-title">Send us your listing. We send back a one-page review.</h2>
+        <p class="g-owner-review-intro">Three quick details. Sawyer or Patrick reads your request and sends back a one-page review.</p>
         <form class="g-owner-form" name="owner-revenue-teardown" method="POST" action="/property-management/revenue-review-requested/" enctype="multipart/form-data" data-netlify="true" data-netlify-recaptcha="true" netlify-honeypot="bot-field" data-track-form="owner" data-form-start-event="owner_form_start" data-form-submit-event="owner_form_submit" data-skip-global-submit-track="true" data-page-slug="property-management" data-source-page-slug="property-management" data-market="florida-gulf-coast" data-form-placement="hero-review-panel">
           <input type="hidden" name="form-name" value="owner-revenue-teardown">
           <input type="hidden" name="page_slug" value="property-management">
@@ -101,6 +101,7 @@ headExtra: |
         <p class="g-owner-review-foot">If something is missing we will ask for it rather than fill in the blanks.</p>
       </aside>
     </div>
+    {% include "partials/owner-hub-why.njk" %}
     <section id="what-we-do" aria-labelledby="what-we-do-title">
       <h2 id="what-we-do-title">What we do for your home</h2>
       <details><summary>Your listing</summary><p>Photos, description, house rules and calendar are kept current on every channel, and your home gets its own page on this site where guests book direct.</p></details>
@@ -108,7 +109,6 @@ headExtra: |
       <details><summary>Guest screening and messages</summary><p>A person in Bradenton reads the inquiries, screens the bookings and answers the guests. There is no call center.</p></details>
       <details><summary>Cleaning and repairs</summary><p>Turnovers are scheduled and checked. When a deep clean or a repair is needed you get a note and a photo before you have to ask.</p></details>
       <details><summary>Monthly payouts and statements</summary><p>Each month you receive a statement of what the home earned and what was spent, along with your payout. County taxes are remitted for you.</p></details>
-      <details><summary id="why-title">Why {{ homeCountWord | homeOperator }}?</summary><p>We’re the two owners of Seascape. When you call, you reach one of us.</p><a class="owner-link" href="/about-us/">Meet the team</a></details>
     </section>
     <section id="homes" aria-labelledby="homes-title">
       <h2 id="homes-title">The homes we manage</h2>
@@ -123,7 +123,7 @@ headExtra: |
     {% include "partials/owner-fee-section.njk" %}
     <section id="review" aria-labelledby="review-title">
       <h2 id="review-title">What would we change about your listing?</h2>
-      <p>Send your listing or address. We’ll check your photos, pricing and calendar and tell you what we’d look at first. If you include an owner statement, we’ll explain each charge.</p>
+      <p>Send the listing link or the address, and a sentence on what feels off. Sawyer or Patrick reads it. Back comes a one-page review of what deserves a second look and what we would check next, usually within 48 hours.</p>
       <a class="g-button" href="#owner-cta" data-track-event="owner_primary_cta_click" data-page-slug="property-management" data-placement="review-section">Request a revenue review</a>
       <a class="owner-link" href="tel:+19417048545" data-track-event="owner_phone_click" data-page-slug="property-management" data-placement="review-section">Prefer to talk first? (941) 704-8545</a>
     </section>

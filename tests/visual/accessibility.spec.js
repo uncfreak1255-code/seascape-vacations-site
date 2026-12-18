@@ -73,7 +73,7 @@ test("named catalog, gallery, and owner regions are not role-less aria-label hos
   await gotoMarketingRoute(page, ownerHub);
   await page.locator(".owner-intro .g-button").click();
   await expect(page.locator(".g-owner-review")).toHaveRole("complementary");
-  await expect(page.locator(".g-owner-review")).toHaveAccessibleName("Send the listing. We send back a one-page review.");
+  await expect(page.locator(".g-owner-review")).toHaveAccessibleName("Send us your listing. We send back a one-page review.");
   const ownerForm = page.locator('#owner-cta form[name="owner-revenue-teardown"]');
   await expect(ownerForm.getByLabel("Listing link or street address")).toBeVisible();
   await expect(ownerForm.getByLabel("Name")).toBeVisible();

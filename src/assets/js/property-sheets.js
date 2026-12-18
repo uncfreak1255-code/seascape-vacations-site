@@ -40,6 +40,31 @@
   }
 
   // Content sheets copy what is already on the page, so the facts live in the HTML once.
+  function amenitySearch(list) {
+    var bar = list.querySelector('.amenity-find');
+    var field = bar.querySelector('input');
+    var status = bar.querySelector('[role=status]');
+    bar.hidden = false;
+    function normalize(value) {
+      return value.toLowerCase().replace(/[^a-z0-9]/g, '');
+    }
+    field.addEventListener('input', function () {
+      var query = normalize(field.value).replace(/^internet$/, 'wifi'), count = 0;
+      list.querySelectorAll('section').forEach(function (group) {
+        var before = count;
+        var category = normalize(group.querySelector('h3').textContent);
+        group.querySelectorAll('li').forEach(function (item) {
+          item.hidden = !category.includes(query) && !normalize(item.textContent).includes(query);
+          if (!item.hidden) count++;
+        });
+        group.hidden = count === before;
+      });
+      status.textContent = !query ? '' : !count ? 'No matches. Try another amenity.' :
+        count + (count === 1 ? ' amenity' : ' amenities');
+      info.body.scrollTop = 0;
+    });
+  }
+
   var info = null;
   function openInfo(trigger) {
     var source = doc.querySelector(trigger.getAttribute('data-sheet-source'));
@@ -52,7 +77,9 @@
     copy.removeAttribute('id'); copy.removeAttribute('data-clamp'); copy.hidden = false;
     copy.removeAttribute('hidden');
     copy.querySelectorAll('[id]').forEach(function (n) { n.removeAttribute('id'); });
+    if (copy.hasAttribute('data-amenity-sheet')) amenitySearch(copy);
     info.body.appendChild(copy);
+    info.body.scrollTop = 0;
     info.el.showModal();
   }
 

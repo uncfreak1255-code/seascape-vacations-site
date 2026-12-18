@@ -48,10 +48,13 @@ pageScript: "/assets/js/property-gallery.js"
     <nav class="g-detail-nav" aria-label="Home details"><a href="#overview">The home</a><a href="#sleeping">Sleeping</a><a href="#before-booking">Before you book</a><a href="#all-photos">Photos</a></nav>
     <section id="overview" class="g-detail-section">
       <h2>About this home</h2>
-      {% set highlightRows = property.highlights | highlightRows(property) %}
-      <ul class="g-highlights">{% for row in highlightRows %}<li>{% if row.clayIcon %}<img class="g-highlight-clay" src="/images/icons/clay/{{ row.clayIcon }}.webp" alt="" width="56" height="56" loading="lazy" decoding="async">{% elif row.photo %}<img class="g-highlight-photo" src="{{ row.photo.src | replace('.webp', '-160.webp') }}" alt="" width="56" height="56" loading="lazy" decoding="async">{% else %}{{ uiIconMore(row.icon) }}{% endif %}<span class="g-highlight-copy"><strong>{{ row.title }}</strong>{% if row.detail and row.detail not in facts.summary %}<small>{{ row.detail }}</small>{% endif %}</span></li>{% endfor %}</ul>
+      <ul class="g-highlights" aria-label="Home highlights" role="list">
+        {% for row in property | propertyHighlights %}
+          <li><img class="g-highlight-clay" src="/images/icons/clay/{{ row.clayIcon }}.webp" alt="" width="48" height="48" decoding="async">{{ row.title }}</li>
+        {% endfor %}
+      </ul>
       <div class="g-about">
-        <p class="g-lede" id="overview-lede" data-clamp>{{ facts.summary }}</p>
+        <p class="g-lede" id="overview-lede" data-clamp>{{ facts.summary }}{% if property.slug == "the-oasis" %} Kids’ putters are included.{% elif property.slug == "sarasota-luxe" %} From downtown Sarasota, you can drive to St. Armands Circle or visit the Ringling Museum.{% elif property.slug == "river-house" %} The Warner Bayou boat ramp is nearby.{% endif %}</p>
         <button class="g-more" type="button" data-sheet-open data-sheet-title="About this home" data-sheet-source="#overview-lede" hidden>Show more {{ uiIconMore('chevron-right') }}</button>
         <p class="g-host">Hosted by Seascape Vacations · Local team in Bradenton and Sarasota</p>
         {% if property.slug == "bradenton-pool-home" %}<p>This is our closest home to IMG Academy. Compare <a href="/stays/vacation-rentals-near-img-academy/">vacation rentals near IMG Academy</a>.</p>{% endif %}

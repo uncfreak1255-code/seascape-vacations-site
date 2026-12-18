@@ -25,12 +25,14 @@
   if (menu && menuPanel) {
     function dismissOutside(event) {
       if (menu.getAttribute('aria-expanded') === 'true' &&
-          !menu.contains(event.target) && !menuPanel.contains(event.target)) closeMenu(false);
+          !event.target.closest('[data-menu-open]') && !menu.contains(event.target) && !menuPanel.contains(event.target)) closeMenu(false);
     }
     document.addEventListener('pointerdown', dismissOutside);
     document.addEventListener('focusin', dismissOutside);
     window.addEventListener('resize', function() {
-      if (!menuPanel.hidden && !menu.getClientRects().length) closeMenu(true);
+      if (menuPanel.hidden || menu.getClientRects().length) return;
+      const controls = document.querySelectorAll('[data-menu-open]');
+      if (!Array.from(controls).some(button => button.getClientRects().length)) closeMenu(true);
     });
   }
   /* docs/design/page-transitions.md */

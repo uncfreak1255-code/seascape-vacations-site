@@ -222,6 +222,6 @@ This file records current choices, not proof they are good. See [how to revise i
 ## Retired on new surfaces
 Every new Seascape-branded surface, in this repo or outside it (artifacts, prototypes, email, decks), takes colors only from `system.colors` as it stands on `origin/main`. `system.legacy` hexes are retired on new surfaces. `npm run design:check -- <file>` flags both legacy hexes and uppercase tracked eyebrows.
 
-The existing soft-clay highlight icon assets approved in #1152 are limited to property highlights. They do not add a color token, authorize clay surfaces elsewhere, or replace real accommodation photography.
+Each property opens its overview with one [four-item highlight grid](docs/design/v4-components.md). Use the home's verified features in the same order at every size. Show two columns on phones and beside a narrow booking sidebar, then four across from 1050px. Keep the eight outline amenities and searchable list separate. Soft-clay highlight icons are limited to property highlights. They do not add a color token, authorize clay surfaces elsewhere, or replace real accommodation photography.
 
 Do not build with citron, clay, gold, cream canvas, tinted section bands, tilted postcard decks, two-tone or italic headlines, uppercase tracked eyebrows, decorative clay numerals, centered hero badge/stats strips, or native `mm/dd/yyyy` placeholders (show “Add date” in a styled field). Gold CTA replacements for leftover legacy routes: `docs/design/legacy-gold-ctas.md`. Weekly photo-card exception: [rule](docs/design/weekly-photo-card.md).
