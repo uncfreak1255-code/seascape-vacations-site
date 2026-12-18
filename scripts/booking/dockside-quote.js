@@ -20,11 +20,12 @@ function stayPrice(total, components) {
   let sum = 0, tax = 0, hasRent = false;
   for (const row of components) {
     if (row?.isIncludedInTotalPrice === 0) continue;
+    const rent = row?.type === "accommodation" || row?.type === "price";
     if (row?.isIncludedInTotalPrice !== 1 || row.isDeleted === 1 ||
-        !Number.isFinite(row.total) || !["price", "fee", "discount", "tax"].includes(row.type)) return fallback;
+        !Number.isFinite(row.total) || (!rent && !["fee", "discount", "tax"].includes(row.type))) return fallback;
     const amount = Math.round(row.total * 100);
     sum += amount;
-    if (row.type === "price" && amount > 0) hasRent = true;
+    if (rent && amount > 0) hasRent = true;
     if (row.type === "tax") tax += amount;
   }
   if (!hasRent || sum !== cents || tax <= 0 || tax >= cents) return fallback;
