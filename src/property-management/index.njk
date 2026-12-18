@@ -65,7 +65,7 @@ headExtra: |
       <div class="g-owner-hero-copy">
         <p class="g-label">Property management &middot; Bradenton &amp; Sarasota</p>
         <h1 id="owner-title">Know what your home earned <em>and what needs attention.</em></h1>
-        <p class="g-owner-lede">{{ homeCountWord | capitalize }} homes. One local team. Patrick works your listing and your prices. Sawyer is at your house. You can call either one.</p>
+        <p class="g-owner-lede">{{ homeCountWord | capitalize }} homes. One local team. The two owners run it themselves, with no account manager in between. You reach the person making the decision about your home.</p>
       </div>
 
       {% include "partials/owner-editorial-proof.njk" %}
@@ -126,15 +126,7 @@ headExtra: |
       </div>
       <div class="g-owner-homes">
         {% for property in properties %}
-        <a class="g-owner-home" href="{{ property.pageUrl }}">
-          {% if property.photography and property.photography.photos[0] %}
-          <img src="{{ property.photography.photos[0].src | replace('.webp', '-800.webp') }}" srcset="{{ property.photography.photos[0].src | replace('.webp', '-800.webp') }} 800w, {{ property.photography.photos[0].src }} 1400w" sizes="(min-width: 1051px) 400px, (min-width: 701px) 50vw, calc(100vw - 40px)" width="{{ property.photography.photos[0].width }}" height="{{ property.photography.photos[0].height }}" alt="{{ property.photography.photos[0].alt }}" loading="lazy" decoding="async">
-          {% else %}
-          <span class="g-photo-unavailable">{{ property.name }} photo unavailable</span>
-          {% endif %}
-          <h3>{{ property.name }}</h3>
-          <p>{{ property.city }}</p>
-        </a>
+        {% include "partials/owner-hub-home-card.njk" %}
         {% endfor %}
       </div>
       <p class="g-owner-links"><a class="g-inline-link" href="/properties/">See all {{ homeCountWord }} homes</a></p>

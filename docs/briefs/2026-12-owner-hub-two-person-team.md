@@ -24,8 +24,9 @@
 
 ## Copy decisions
 
-- Hero line: keep "homes. One local team." and say who the two people are and what each does.
-- "Why" section: move it above the service list so the reason to pick Seascape comes before the list every manager has. Three points: Patrick works the listing, Sawyer is at the house, you can call either one.
+- Hero line: keep "homes. One local team." and lead with the outcome, without names: the two owners run it themselves, no account manager sits in between, and the owner reaches the person making the decision about the home. Sawyer asked that names not lead the page (PR #1291 review, 2026-12-17).
+- "Why" section: move it above the service list so the reason to pick Seascape comes before the list every manager has. No names in the headings. Three points: you reach the people who run your home (the live wording, restored), an owner works your listing, and "We tell you before you ask" (the live wording, restored). No point promises that a named person is at the house, because that breaks when the team grows.
+- Names stay where an owner checks trust: the phone line in the first "Why" point, the "meet the team" link, the review panel and the new FAQ.
 - Review panel: "Send us your listing", and name Sawyer or Patrick as the reader in place of "a real Seascape person".
 - FAQ: add "Who will I deal with at Seascape?" in the visible list and the FAQ schema.
 
@@ -60,17 +61,18 @@
 | Query variants inspected | None new; this is a conversion-copy change from direct owner feedback |
 | SERP source | `docs/briefs/2026-11-bradenton-owner-page-refresh.md`, observed 2026-11-26 |
 | Competitor URLs inspected | Named checks: current source (Hub Owner Offer and Site `origin/main` `9d32ed90`). SERP check skipped for this conversion-copy change; the last read is the 2026-11-26 one in the Bradenton owner brief. Competitor pages were not fetched because Seascape's own offer determines the claims. |
-| Content gap and Seascape answer | Owners ask who will actually handle the home. The page now answers with two names and two jobs. |
+| Content gap and Seascape answer | Owners ask who will actually handle the home. The page now says two owners run it with no account manager in between, and the FAQ gives the two names and jobs. |
 | Design/format strategy | Reuse the existing three-column block and FAQ list |
 | Seascape proof available | Hub owner offer sections 2, 4, 6 and 7 |
 | Tools/plugins used | Hub source read, built-site review search, `page-cro`, `owner-proof-integrity` |
-| Decision and reason | Draft for Sawyer's review; the role wording needs his and Patrick's confirmation |
+| Decision and reason | Draft for Sawyer's review; the FAQ's role wording needs his and Patrick's confirmation |
 
 ## Source Files Changed In This Batch
 
 - `src/property-management/index.njk`
 - `src/_includes/partials/owner-management-faq.njk`
 - `src/_includes/partials/owner-hub-why.njk`
+- `src/_includes/partials/owner-hub-home-card.njk`
 - `scripts/enforcement/owner-acquisition.test.js`
 - `tests/visual/accessibility.spec.js`
 - `docs/status/page-ledger.json`
