@@ -38,7 +38,7 @@ export function showTotals(root, trip, homes, dialog) {
     const controller = new AbortController();
     pending.add(controller);
     const timer = setTimeout(() => controller.abort(), 6000);
-    show(slug, "Checking total…");
+    show(slug, "Checking price…");
     try {
       const response = await fetch("/api/dockside-quote?" + query, {
         signal:controller.signal, priority:"low", referrerPolicy:"no-referrer"
@@ -49,7 +49,11 @@ export function showTotals(root, trip, homes, dialog) {
         trackResult(slug, "unavailable");
         return show(slug);
       }
-      const result = {text:usd.format(data.total) + " total · Includes mandatory fees and taxes. Confirm at checkout.", expires:Date.now()+60000};
+      const total = usd.format(data.total);
+      const text = Number.isFinite(data.beforeTax) && data.beforeTax > 0 && data.beforeTax < data.total
+        ? usd.format(data.beforeTax) + " before taxes · " + total + " with taxes. Cleaning and required fees included."
+        : total + " total · Includes mandatory fees and taxes. Confirm at checkout.";
+      const result = {text, expires:Date.now()+60000};
       cache.set(query, result);
       setTimeout(() => { if (cache.get(query) === result) cache.delete(query); }, 60000);
       display(slug, result);
