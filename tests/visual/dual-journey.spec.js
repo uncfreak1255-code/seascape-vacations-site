@@ -115,3 +115,33 @@ test('amenity results use property facts even when taglines omit the feature', a
     expect(await homes()).toEqual(['the-oasis']);
   }
 });
+
+test('the owner page leads with one photo and discloses fees after homes', async ({ page }) => {
+  await page.goto('/property-management/');
+  await expect(page.locator('main img')).toHaveCount(1);
+  await expect(page.locator('.owner-intro img')).toBeVisible();
+  await expect(page.locator('.owner-intro')).not.toContainText(/\$|\d+%/);
+  const sections = page.locator('#why-seascape, #what-we-do, #homes, #how-our-management-fee-works, #review');
+  expect(await sections.evaluateAll(nodes => nodes.map(node => node.id))).toEqual([
+    'why-seascape', 'what-we-do', 'homes', 'how-our-management-fee-works', 'review'
+  ]);
+  await page.locator('#homes summary').click();
+  await expect(page.locator('#homes a[href^="/properties/"]').first()).toBeVisible();
+  await page.locator('#how-our-management-fee-works summary').click();
+  await expect(page.locator('.g-owner-fee-table')).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize().width);
+});
+
+test('a guest can tap outside the menu and immediately reopen it', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/properties/');
+  const button = page.locator('.g-menu-button');
+  await button.click();
+  await expect(page.locator('#guest-menu')).toBeVisible();
+  await page.locator('.g-header .g-wordmark').dispatchEvent('pointerdown', { pointerType: 'touch' });
+  await expect(button).toHaveAttribute('aria-expanded', 'false');
+  await button.click();
+  await expect(page.locator('#guest-menu')).toHaveClass(/is-open/);
+  await page.keyboard.press('Escape');
+  await expect(button).toBeFocused();
+});

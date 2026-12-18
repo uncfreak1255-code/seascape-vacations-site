@@ -212,7 +212,9 @@ Floors (the contract every change to these routes must leave true, enforced in `
 F1 and F2 apply to the whole page on guest routes (`body.guest-site`, including stay collections) and, on every other route, to the shared header, mobile menu and footer only. A converted planning guide (`body.planning-guide`) joins the whole-page scope. Other pages carry the shared shell but keep legacy body typography until redesigned.
 
 ## Scales, states and forms
-The `space`, `motion`, `shadow` and `breakpoints` keys in the `system:` block are the scales. How they are used, plus state rules and form patterns, live in `docs/design/scales-states-forms.md`. The owner evaluation form is Direction A on v4 tokens (`--g-bg`, `--g-ink`, `--g-line-control`, accent button and focus, site-wide Plus Jakarta Sans).
+The `space`, `motion`, `shadow` and `breakpoints` keys in the `system:` block are the scales. How they are used, plus state rules and form patterns, live in `docs/design/scales-states-forms.md`. On the property management hub, use one real managed-home photo, a local team introduction, services and a compact home directory before management fees. Keep fee qualifications and FAQ answers available. Link guides by topic without a second photo grid. Open the existing review form as a bottom sheet through 700px and a centered dialog above it. Keep the inline form without scripts. See [owner experience](docs/design/owner-experience.md).
+
+The owner evaluation form is Direction A on v4 tokens (`--g-bg`, `--g-ink`, `--g-line-control`, accent button and focus, site-wide Plus Jakarta Sans).
 
 ## How this direction changes
 This file records current choices, not proof they are good. See [how to revise it and design history](docs/design/direction-changes.md).

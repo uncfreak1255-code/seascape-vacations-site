@@ -221,7 +221,7 @@ test('the phone booking bar reserves its largest action while HTML arrives', asy
   sameBox(before, await rect(bar));
 });
 
-test('owner editorial photo keeps the hero and review form steady while loading', async ({ page }) => {
+test('owner editorial photo keeps the hero and review action steady while loading', async ({ page }) => {
   await registerStableNetwork(page);
   let release;
   const ready = new Promise(resolve => { release = resolve; });
@@ -232,9 +232,9 @@ test('owner editorial photo keeps the hero and review form steady while loading'
   try {
     await page.goto('/property-management/', { waitUntil: 'domcontentloaded' });
     await page.evaluate(() => document.fonts.ready);
-    const wrap = page.locator('.g-owner-hero>.g-wrap');
+    const wrap = page.locator('.owner-intro>.g-wrap');
     const photo = page.locator('.g-owner-editorial-proof img');
-    const form = page.locator('#owner-cta');
+    const form = page.locator('.owner-intro .g-button');
     const beforeWrap = await rect(wrap);
     const beforePhoto = await rect(photo);
     const beforeForm = await rect(form);
@@ -254,7 +254,8 @@ test('owner 1-step form keeps the hero wrap bounds steady on hydration and conta
     const { x, y, width, height } = node.getBoundingClientRect();
     return { x: x + window.scrollX, y: y + window.scrollY, width, height };
   });
-  const wrap = page.locator('.g-owner-hero>.g-wrap');
+  const wrap = page.locator('.owner-intro>.g-wrap');
+  await page.locator('.owner-intro .g-button').click();
   const card = page.locator('#owner-cta');
   const beforeWrap = await docRect(wrap);
   const beforeCard = await docRect(card);

@@ -1,0 +1,59 @@
+/* The management hub shares the site shell and primary action. */
+.owner-hub{color:var(--g-ink);padding:0 0 40px}
+.owner-intro>.g-wrap{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(32px,5vw,84px);padding-block:48px;max-width:1200px}
+.owner-intro .g-owner-editorial-proof{position:relative;grid-area:auto;margin:0;max-width:none}
+.owner-intro .g-owner-editorial-proof img{aspect-ratio:1.4;width:100%;height:auto;object-fit:cover;border-radius:16px}
+.owner-intro figcaption{position:absolute;bottom:10px;left:10px;border-radius:7px;background:var(--g-bg);color:var(--g-ink);font:600 12px/1.4 var(--g-sans);padding:5px 9px}
+.guest-site .owner-copy h1{font:700 clamp(36px,4vw,56px)/1.08 var(--g-sans);letter-spacing:-.05em;text-wrap:balance;margin:0}
+.guest-site .owner-copy p,.owner-content>section>p,.owner-content details p{font:400 16px/1.52 var(--g-sans);color:var(--g-muted);margin:12px 0 0}
+.owner-copy .g-button,.owner-content>.g-button,.owner-content #review .g-button{display:flex;width:fit-content;min-height:50px;margin:19px 0 0;border-radius:var(--g-button-radius,6px);justify-content:center}
+.guest-site .owner-copy .owner-timing{font-size:13px;margin-top:9px}
+.owner-content{width:min(760px,100% - 40px);margin:auto}
+.owner-content>section{margin:0;padding:28px 0 16px;border-top:1px solid var(--g-line);scroll-margin-top:84px}
+.owner-content .g-owner-fee{padding:0;width:100%;max-width:none}
+.guest-site .owner-content h2{font:700 clamp(23px,3vw,30px)/1.2 var(--g-sans);letter-spacing:-.04em;margin:0 0 14px;max-width:none}
+.owner-content summary,.owner-content .owner-link{font:600 16px/1.4 var(--g-sans);display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:54px;padding:13px 0;cursor:pointer;color:var(--g-ink);list-style:none;text-decoration:none}
+.owner-content summary::-webkit-details-marker{display:none}
+.owner-content .n{display:none}
+.owner-content details,.owner-content .owner-link{border:0;border-bottom:1px solid var(--g-line)}
+.owner-content details:last-child,.owner-content .owner-link:last-child{border-bottom:0}
+.owner-content .g-owner-faq details{border-top:0}
+.owner-content summary:after,.owner-content .owner-link:after,.owner-content .g-owner-faq details summary:after{content:"";width:9px;height:9px;flex:none;border-right:1.6px solid;border-bottom:1.6px solid;color:var(--g-ink);transform:rotate(45deg);margin:0 5px 4px}
+.owner-content details[open]>summary:after,.owner-content .g-owner-faq details[open]>summary:after{transform:rotate(225deg);margin-bottom:-4px}
+.owner-content .owner-link:after{transform:rotate(-45deg);margin-bottom:0}
+.owner-content details>p,.owner-content .g-owner-faq details p{margin:0;padding:0 0 18px;font-size:15px}
+.owner-content .g-owner-index{margin:12px 0 0;gap:24px}
+.owner-hub .owner-sheet{width:min(520px,100%);max-width:100%;max-height:92dvh;border:0;border-radius:20px;padding:0;color:var(--g-ink);background:var(--g-bg);margin:auto;overscroll-behavior:contain}
+.owner-sheet::backdrop{background:rgb(0 0 0 / .48)}
+html:has(.owner-sheet[open]){overflow:hidden}
+.owner-sheet>button{position:absolute;top:8px;right:8px;border:0;background:var(--g-bg);height:44px;width:44px;border-radius:50%;font:400 28px/1 var(--g-sans);cursor:pointer;color:inherit}
+.owner-sheet .g-owner-review{padding:26px 22px max(22px,env(safe-area-inset-bottom))}
+.owner-sheet .g-label{margin:0 42px 18px 0}
+.owner-hub :focus-visible{outline:3px solid var(--g-focus,var(--g-link));outline-offset:3px}
+@media(hover:hover){.owner-content summary:hover,.owner-content .owner-link:hover{text-decoration:underline;text-underline-offset:4px}.owner-sheet>button:hover{background:var(--g-surface)}}
+@media(max-width:900px){body:has(.owner-hub) .owner-shortcuts{display:none}}
+@media(max-width:700px){
+ .owner-intro>.g-wrap{grid-template-columns:minmax(0,1fr);gap:22px;width:calc(100% - 40px);padding:18px 0 28px;margin:auto}
+ .owner-intro .g-owner-editorial-proof img{aspect-ratio:1.9}
+ .guest-site .owner-copy h1{font-size:clamp(32px,9vw,40px)}
+ .owner-copy .g-button,.owner-content>.g-button,#review .g-button{width:100%}
+ .guest-site .owner-copy .owner-timing{text-align:center}
+ .owner-hub .owner-sheet{margin:auto auto 0;border-radius:22px 22px 0 0}
+ .owner-content .g-owner-index{grid-template-columns:1fr}
+ .owner-content summary,.owner-content .owner-link{font-size:15px}
+ body:has(.owner-hub) .g-header .g-header-phone{display:none}
+ body:has(.owner-hub) .g-header .g-menu-button{width:auto;white-space:nowrap}
+}
+@media(prefers-reduced-motion:no-preference){
+ .owner-content summary:after{transition:transform 160ms var(--g-ease-out)}
+ .owner-hub .owner-sheet{opacity:0;transform:translateY(14px) scale(.98);transition:transform 150ms var(--g-ease-out),opacity 150ms ease-out,display 150ms allow-discrete,overlay 150ms allow-discrete}
+ .owner-hub .owner-sheet[open]{opacity:1;transform:none;transition-duration:220ms}
+ .owner-sheet::backdrop{opacity:0;transition:opacity 150ms ease-out,display 150ms allow-discrete,overlay 150ms allow-discrete}
+ .owner-sheet[open]::backdrop{opacity:1}
+ @starting-style{.owner-hub .owner-sheet[open]{opacity:0;transform:translateY(14px) scale(.98)}.owner-sheet[open]::backdrop{opacity:0}}
+ @media(max-width:700px){
+  .owner-hub .owner-sheet:not([open]){opacity:1;transform:translateY(100%)}
+  .owner-hub .owner-sheet[open]{transition-duration:300ms}
+  @starting-style{.owner-hub .owner-sheet[open]{opacity:1;transform:translateY(100%)}}
+ }
+}
