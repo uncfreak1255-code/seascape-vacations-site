@@ -76,4 +76,4 @@
 - `scripts/enforcement/owner-acquisition.test.js`
 - `tests/visual/accessibility.spec.js`
 - `docs/status/page-ledger.json`
-- `tests/visual/__screenshots__/{desktop,mobile}-chromium/visual.spec.js/property-management.png` (refreshed by the `update-visual-baselines` workflow, run 50198468105)
+- `tests/visual/__screenshots__/{desktop,mobile}-chromium/visual.spec.js/property-management.png` (refreshed by the `update-visual-baselines` workflow, runs 50198468105 and 50304664128)
