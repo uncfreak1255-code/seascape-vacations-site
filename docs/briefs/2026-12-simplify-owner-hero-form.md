@@ -97,3 +97,7 @@ Sawyer's design correction: "the page looks odd. theres duplicate photos of dock
 - `tests/visual/layout-stability.spec.js` and the two property-management visual baselines
 - `netlify/functions/_owner-lead-contacts.js`
 - `docs/briefs/2026-12-simplify-owner-hero-form.md`
+
+## December 18 follow-up in #1295
+
+Sawyer chose the single-photo owner layout. Apply the later fee placement from #1290, keeping the existing terms and FAQ. The owner hub introduces the local team without names in the hero and opens the same three-field form on request. Preserve direct links, referral fields and validation. The separate copy review in #1291 and the consolidation in #1245 remain on hold. No publication or change to the measurement window.

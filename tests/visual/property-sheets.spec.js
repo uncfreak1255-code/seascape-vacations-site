@@ -8,9 +8,9 @@ test.beforeEach(async ({ page }, testInfo) => {
 });
 
 test('the amenity sheet lists every amenity and closes with Escape', async ({ page }) => {
-  const total = await page.locator('[data-amenity-list] .g-amenity').count();
+  const total = await page.locator('[data-amenity-sheet] .g-amenity').count();
   expect(total).toBeGreaterThan(6);
-  await expect(page.locator('[data-amenity-list] .g-amenity:visible')).toHaveCount(6);
+  await expect(page.locator('[data-amenity-list] .g-amenity:visible')).toHaveCount(8);
   await page.locator('.g-amenities-all').scrollIntoViewIfNeeded();
   await page.locator('.g-amenities-all').click();
   const sheet = page.locator('#g-sheet-info');

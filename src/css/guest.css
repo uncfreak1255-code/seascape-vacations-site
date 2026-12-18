@@ -132,7 +132,6 @@
 .g-detail-nav a{text-decoration:none;min-height:44px;min-width:44px;padding:10px 0}
 .g-detail-section{padding:36px 0;border-bottom:1px solid var(--g-rule);scroll-margin-top:24px}
 .g-detail-section h2{font-size:38px;margin-bottom:22px}
-.g-highlights{display:flex;flex-wrap:wrap;gap:12px 32px;padding-left:20px}
 .g-sleeping-list{list-style:none;margin:28px 0 0;padding:0}
 .g-sleeping-list li{border-top:1px solid var(--g-rule);padding:18px 0;display:flex;gap:22px;font-size:14px}
 .g-sleeping-list span{font:22px 'Instrument Serif',serif;color:var(--g-accent)}
@@ -222,7 +221,6 @@
 .g-detail-section{padding:24px 0}
 .g-detail-section h2{font-size:28px}
 .g-detail-section .g-lede{font-size:16px}
-.g-highlights{font-size:13px;gap:8px 22px}
 .g-sleeping-list li{font-size:13px;gap:16px}
 .g-photo-grid{grid-template-columns:1fr;gap:12px;margin-top:24px}
 .g-photo-grid img{height:auto}

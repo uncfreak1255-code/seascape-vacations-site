@@ -64,8 +64,8 @@ function parseDeclarations(body) {
   return declarations;
 }
 
-// Classes the initialized phone homepage actually carries: home-deck.js adds
-// hd-ready on init and toggles hd-open whenever showingList() is true, which is
+// Classes the initialized phone homepage actually carries: home-deck.js keeps
+// hd-ready and hd-open in both layouts, which is
 // always true at phone width. Rules for other states (:not(.hd-ready), the
 // desktop deck without hd-open, filtered cards) must not feed the cascade.
 const PHONE_ACTIVE_CLASSES = new Set(['g-home', 'hd-deck', 'hd-ready', 'hd-open', 'g-postcards', 'g-postcard']);
@@ -174,12 +174,10 @@ test('homepage progressively enhances the complete property list into approved A
 test('deck controls are manual, scoped and progressively enhanced', () => {
   const js = fs.readFileSync('src/assets/js/home-deck.js', 'utf8');
   assert.doesNotMatch(js, /setInterval|touchmove|preventDefault\(\).*scroll/);
-  assert.match(js, /prefers-reduced-motion/);
   assert.match(js, /ts-filtered/);
-  assert.match(js, /ResizeObserver/);
-  assert.match(js, /function showingList\(\) \{ return true; \}/);
-  assert.match(js, /var listMode = showingList\(\);\s*root\.classList\.toggle\('hd-open', listMode\);/);
-  assert.match(js, /root\.classList\.add\('hd-ready'\)/);
+  assert.match(js, /root\.classList\.add\('hd-ready', 'hd-open'\)/);
+  assert.match(js, /card\.setAttribute\('aria-hidden'/);
+  assert.doesNotMatch(js, /hd-angle|hd-scale|card\.style\.zIndex/);
 });
 test('homepage postcard extras defer src until strip interaction', () => {
   const source = fs.readFileSync('src/index.njk', 'utf8');

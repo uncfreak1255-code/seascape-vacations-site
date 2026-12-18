@@ -1,0 +1,52 @@
+// Enhance the existing form in place. Without dialog support the anchor stays inline.
+(function () {
+  'use strict';
+  const panel = document.querySelector('[data-review-panel]');
+  if (!panel || !window.HTMLDialogElement || !HTMLDialogElement.prototype.showModal) return;
+  const sheet = document.createElement('dialog');
+  sheet.className = 'owner-sheet';
+  sheet.setAttribute('aria-labelledby', 'owner-review-title');
+  const dismiss = document.createElement('button');
+  dismiss.type = 'button';
+  dismiss.setAttribute('aria-label', 'Close review');
+  dismiss.textContent = '×';
+  panel.before(sheet);
+  sheet.append(dismiss, panel);
+  let opener;
+  function sync() {
+    if (location.hash === '#owner-cta') {
+      if (!sheet.open) {
+        sheet.showModal();
+        sheet.scrollTop = 0;
+      }
+    } else if (sheet.open) sheet.close();
+  }
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a');
+    if (!link || event.defaultPrevented || event.button || event.metaKey || event.ctrlKey ||
+        event.shiftKey || event.altKey || link.origin !== location.origin ||
+        link.pathname !== location.pathname || link.hash !== '#owner-cta') return;
+    event.preventDefault();
+    opener = link.closest('#guest-menu') ? document.querySelector('.g-menu-button') : link;
+    // Keep attribution parameters and the underlying scroll position.
+    history.pushState(history.state, '', '#owner-cta');
+    sync();
+  });
+  dismiss.addEventListener('click', () => sheet.close());
+  sheet.addEventListener('click', event => {
+    if (event.target === sheet) sheet.close();
+  });
+  sheet.addEventListener('close', () => {
+    if (sheet.open) return;
+    if (location.hash === '#owner-cta') {
+      if (opener) history.back();
+      else history.replaceState(history.state, '', location.pathname + location.search);
+    }
+    const target = opener || document.querySelector('.owner-intro .g-button');
+    target.focus({preventScroll:true});
+    opener = null;
+  });
+  window.addEventListener('hashchange', sync);
+  window.addEventListener('pageshow', sync);
+  sync();
+})();

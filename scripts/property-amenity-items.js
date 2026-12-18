@@ -1,18 +1,14 @@
 "use strict";
 
-// Amenity rows on a home's page. Slugs come from property data only (the same
-// lists that feed the page's JSON-LD amenityFeature); this file adds a plain
-// title and an icon name from partials/ui-icon.njk per known slug. Pool heat is
-// a paid option at most homes, so the row says "Private pool" and the heat terms
-// stay in the page FAQ.
+const { inventory, definitions, extras } = require("./amenity-inventory");
 
 // label, icon, sheet category (Seascape labels; Airbnb-style grouping, not scraped)
 const AMENITIES = {
   "private-heated-pool": ["Private pool", "pool", "Outdoor"],
   pool: ["Pool", "pool", "Outdoor"],
-  "hot-tub-spa": ["Hot tub / spa", "hot-tub", "Bathroom"],
-  "hot-tub": ["Hot tub", "hot-tub", "Bathroom"],
-  spa: ["Spa", "hot-tub", "Bathroom"],
+  "hot-tub-spa": ["Hot tub / spa", "hot-tub", "Outdoor"],
+  "hot-tub": ["Hot tub", "hot-tub", "Outdoor"],
+  spa: ["Spa", "hot-tub", "Outdoor"],
   "private-dock": ["Private dock", "dock", "Outdoor"],
   dock: ["Dock", "dock", "Outdoor"],
   waterfront: ["Waterfront", "waves", "Scenic views"],
@@ -31,10 +27,19 @@ const AMENITIES = {
   "pickleball-court": ["Pickleball court", "sports", "Outdoor"]
 };
 
+for (const [id, meta] of Object.entries(definitions)) {
+  AMENITIES[(extras.has(id) ? "hub-" : "ha-") + id] = meta;
+}
+
 const CATEGORY_ORDER = [
   "Scenic views",
-  "Bathroom",
   "Outdoor",
+  "Kitchen and dining",
+  "Bedroom and laundry",
+  "Bathroom",
+  "Heating and cooling",
+  "Parking and access",
+  "Home safety",
   "Entertainment",
   "Internet and office",
   "Family",
@@ -65,7 +70,7 @@ function propertyAmenityItems(property) {
     if (!kept.includes(use)) kept.push(use);
   }
   const rank = (slug) => (LEAD.includes(slug) ? LEAD.indexOf(slug) : LEAD.length);
-  return kept
+  const items = kept
     .map((slug, index) => ({ slug, index }))
     .sort((a, b) => rank(a.slug) - rank(b.slug) || a.index - b.index)
     .map(({ slug }) => {
@@ -77,6 +82,7 @@ function propertyAmenityItems(property) {
         category: known ? known[2] : "Home features"
       };
     });
+  return inventory(property, items);
 }
 
 // Full-sheet list: category headings with the same rows the page shows.
@@ -92,50 +98,47 @@ function propertyAmenityGroups(property) {
   }));
 }
 
-// A highlight from property data gets the icon of the first feature it names; the words stay as written.
-const HIGHLIGHT_ICONS = [
-  [/\bpool\b(?! table)/i, "pool"],
-  [/\bhot tubs?\b|\bspa\b/i, "hot-tub"],
-  [/\bdock\b|\bboat\b/i, "dock"],
-  [/\bwaterfront\b|\bwater\b/i, "waves"],
-  [/\bpickleball\b|\bbasketball\b|\bcourt\b/i, "sports"],
-  [/\bputting\b|\bgolf\b/i, "golf"],
-  [/\bgames?\b|\bgame room\b/i, "game-room"],
-  [/\bdining\b/i, "dining"],
-  [/\bfenced?\b|\byard\b|\bturf\b/i, "fence"],
-  [/\bdowntown\b|\bnear\b|\bclosest\b|\blocation\b/i, "location"]
-];
-function highlightIcon(text) {
-  let best = null;
-  for (const [pattern, icon] of HIGHLIGHT_ICONS) {
-    const at = String(text || "").search(pattern);
-    if (at > -1 && (!best || at < best.at)) best = { at, icon };
-  }
-  return best ? best.icon : "check";
-}
+// Ordered by the guest decision for each home. Match the reviewed inventory
+// exactly so a pool table, indoor kitchen or grilling utensils cannot qualify.
+const CLAY_ICONS = {
+  "Private pool": "private-pool",
+  "Pool": "private-pool",
+  "Private dock": "boat-dock",
+  "Hot tub / spa": "hot-tub",
+  "Putting green": "putting-green",
+  "Game room": "game-room",
+  "Outdoor kitchen": "outdoor-kitchen",
+  "Grill": "outdoor-grill",
+  "Pickleball court": "pickleball"
+};
+const kitchen = ["Private pool", "Hot tub / spa", "Outdoor kitchen", "Grill"];
+const highlights = {
+  "dockside-dreams": ["Private pool", "Private dock", "Hot tub / spa", "Grill"],
+  "the-oasis": ["Private pool", "Hot tub / spa", "Putting green", "Game room"],
+  "sarasota-luxe": kitchen,
+  "bradenton-pool-home": kitchen,
+  "river-house": ["Private pool", "Hot tub / spa", "Game room", "Grill"],
+  "blue-house": ["Private pool", "Pickleball court", "Game room", "Grill"],
+  "coastal-stay": ["Private pool", "Hot tub / spa", "Pickleball court", "Putting green"],
+  "relaxing-oasis": ["Pool", "Putting green", "Game room", "Grill"]
+};
 
-// Soft-clay tile art for highlight rows (images/icons/clay/*.webp). First left-to-right match wins.
-const CLAY_ICONS = [
-  [/\bpickleball\b/i, "pickleball"],
-  [/\bputting\b/i, "putting-green"],
-  [/\bgame room\b|\barcade\b/i, "game-room"],
-  [/\bwaterfront dock\b|\bdock\b/i, "boat-dock"],
-  [/\bwaterfront\b/i, "waterfront-sunset"],
-  [/\bhot tubs?\b|\bspa\b/i, "hot-tub"],
-  [/\b(heated )?pools?\b|\babove-ground pool\b/i, "private-pool"],
-  [/\b(downtown|location|armands|img academy|boat\s*ramp|near)\b/i, "location-map-pin"],
-  [/\bbeach\b/i, "beach-umbrella"],
-  [/\bpet\b/i, "pet-friendly"],
-  [/\bwifi\b/i, "fast-wifi"],
-  [/\bcheck-?in\b|\bkey\b/i, "self-check-in-key"]
-];
-function highlightClayIcon(text) {
-  let best = null;
-  for (const [pattern, icon] of CLAY_ICONS) {
-    const at = String(text || "").search(pattern);
-    if (at > -1 && (!best || at < best.at)) best = { at, icon };
-  }
-  return best ? best.icon : null;
+function propertyHighlights(property) {
+  const selected = highlights[property.slug];
+  if (!selected) throw new Error('Review highlights for ' + property.slug);
+  const items = propertyAmenityItems(property);
+  const titles = {
+    Pool: "Above-ground pool",
+    "Hot tub / spa": property.slug === "the-oasis" ? "2 hot tubs" : "Hot tub",
+    "Pickleball court": "Pickleball",
+    Grill: "Outdoor grill"
+  };
+  return selected.map(label => {
+    if (!CLAY_ICONS[label] || !items.some(item => item.label === label)) {
+      throw new Error(property.slug + ": unverified highlight " + label);
+    }
+    return { title: titles[label] || label, clayIcon: CLAY_ICONS[label] };
+  });
 }
 
 // "Things to know": a note's first sentence is its bold title, the rest its grey line, with the icon of the first thing it names (Airbnb-style rows). The words stay as written.
@@ -170,191 +173,11 @@ function roomParts(text) {
   return { name: match[1], beds: match[2].replace(/^./, (c) => c.toUpperCase()) };
 }
 
-// The phone page shows the home's own photos: beside a highlight, and in a row of rooms.
 // A caption is the photo's alt text after "<home> — ".
 function photoCaption(photo) {
   const alt = String((photo && photo.alt) || "");
   const at = alt.indexOf(" — ");
   return (at > -1 ? alt.slice(at + 3) : alt).trim();
-}
-
-// Feature words only, so "green bedding" or a "pool table" never stands in for a putting green or a pool.
-const FEATURE_WORDS = new Set(["pool", "spa", "hottub", "dock", "boat", "waterfront", "putting", "golf", "basketball", "hoop", "pickleball", "court", "game", "arcade", "dining", "outdoor", "yard", "turf", "patio", "lanai", "grill", "kitchen", "volleyball"]);
-function featureWords(text) {
-  const words = String(text || "").toLowerCase()
-    .replace(/pool tables?/g, "pooltable").replace(/hot tubs?/g, "hottub").replace(/putting greens?/g, "putting")
-    .match(/[a-z]+/g) || [];
-  return new Set(words.filter((word) => FEATURE_WORDS.has(word)));
-}
-
-// For each highlight, the photo whose caption shares the most feature words with it, or null (the icon stays).
-// A photo is used once; on a tie the earlier photo wins.
-function highlightPhotos(highlights, photos) {
-  const used = new Set();
-  return (highlights || []).map((text) => {
-    const wanted = featureWords(text);
-    let best = null;
-    let bestScore = 0;
-    for (const photo of photos || []) {
-      if (used.has(photo.src)) continue;
-      const have = featureWords(photoCaption(photo));
-      const score = [...wanted].filter((word) => have.has(word)).length;
-      if (score > bestScore) { best = photo; bestScore = score; }
-    }
-    if (best) used.add(best.src);
-    return best;
-  });
-}
-
-const LOCATION_WORDS = /\b(downtown|location|sarasota|bradenton|armands|img|boat\s*ramp|near|closest|warner|bayou)\b/i;
-const PROPER_WORDS = /\b(armands|img|warner|bayou|pickleball|putting|dock|spa|game room|downtown|hottub|hot tubs?|waterfront|turf|dining)\b/gi;
-
-function splitSentences(text) {
-  // Keep common abbreviations (St. Armands) together; also split fitNote clauses on ";".
-  return String(text || "")
-    .replace(/\b(St|Mr|Mrs|Ms|Dr)\./g, "$1\u2024")
-    .split(/(?<=[.!;])\s+/)
-    .map((part) => part.replace(/\u2024/g, ".").replace(/;$/, "").trim())
-    .filter(Boolean);
-}
-
-function highlightCandidates(property) {
-  const facts = property?.guestFacts || {};
-  const tagline = String(facts.tagline || "").trim();
-  const seen = new Set();
-  const candidates = [];
-  for (const part of [
-    ...splitSentences(facts.fitNote),
-    ...splitSentences(facts.summary),
-    ...splitSentences(property?.description),
-    tagline
-  ]) {
-    const key = part.toLowerCase();
-    if (!part || seen.has(key)) continue;
-    seen.add(key);
-    candidates.push({ text: part, isTagline: Boolean(tagline) && key === tagline.toLowerCase() });
-  }
-  return { tagline, candidates };
-}
-
-// Score how well an existing sentence supports one highlight title versus the others.
-function scoreHighlightDetail(title, candidate, otherTitles) {
-  const text = typeof candidate === "string" ? candidate : candidate.text;
-  if (!text) return 0;
-  if (text.toLowerCase() === String(title || "").toLowerCase()) return 0;
-  const wanted = featureWords(title);
-  const have = featureWords(text);
-  const lower = text.toLowerCase();
-  const titleIsLocation = LOCATION_WORDS.test(title);
-  let score = [...wanted].filter((word) => have.has(word)).length * 4;
-  if (titleIsLocation && LOCATION_WORDS.test(text)) score += 8;
-  const proper = String(title || "").toLowerCase().match(PROPER_WORDS) || [];
-  for (const word of proper) {
-    const needle = word.replace(/\s+/g, "");
-    if (lower.replace(/\s+/g, "").includes(needle) || lower.includes(word)) score += 5;
-  }
-  // Prefer the sentence that names this highlight's features, not a sibling highlight's.
-  // Location rows keep a lighter penalty so a boat-ramp sentence that also names the pool still wins.
-  const foreignPenalty = titleIsLocation ? 1 : 3;
-  for (const other of otherTitles || []) {
-    const foreign = [...featureWords(other)].filter((word) => !wanted.has(word));
-    score -= foreign.filter((word) => have.has(word)).length * foreignPenalty;
-  }
-  if (candidate && candidate.isTagline) score -= 6;
-  return score;
-}
-
-// Real second line for a highlight from existing copy only. Empty when nothing matches.
-function highlightDetail(highlight, property, options = {}) {
-  const title = String(highlight || "").trim();
-  if (!title) return "";
-  const { candidates } = highlightCandidates(property);
-  const otherTitles = options.otherTitles || (property?.highlights || []).filter((item) => item !== highlight);
-  const used = options.used || new Set();
-  let best = "";
-  let bestScore = 0;
-  for (const candidate of candidates) {
-    if (used.has(candidate.text.toLowerCase())) continue;
-    const score = scoreHighlightDetail(title, candidate, otherTitles);
-    if (score > bestScore) {
-      best = candidate.text;
-      bestScore = score;
-    }
-  }
-  return bestScore > 0 ? best : "";
-}
-
-// Title + unique second line from existing copy + photo/icon. Never repeats a sentence or the tagline across rows.
-function highlightRows(highlights, property) {
-  const titles = (highlights || []).map((title) => String(title || "").trim()).filter(Boolean);
-  const photos = highlightPhotos(titles, property?.photography?.photos);
-  const { tagline, candidates } = highlightCandidates(property);
-  const taglineKey = tagline.toLowerCase();
-
-  // Rank every title×sentence pair, then greedily assign each sentence once.
-  const pairs = [];
-  titles.forEach((title, index) => {
-    const others = titles.filter((item) => item !== title);
-    for (const candidate of candidates) {
-      const score = scoreHighlightDetail(title, candidate, others);
-      if (score > 0) pairs.push({ index, title, text: candidate.text, isTagline: candidate.isTagline, score });
-    }
-  });
-  pairs.sort((a, b) => b.score - a.score || a.index - b.index);
-
-  const details = new Array(titles.length).fill("");
-  const used = new Set();
-  for (const pair of pairs) {
-    const key = pair.text.toLowerCase();
-    if (details[pair.index] || used.has(key)) continue;
-    details[pair.index] = pair.text;
-    used.add(key);
-  }
-
-  // Tagline is a last resort for one row only. Prefer dropping a weak duplicate over repeating it.
-  const taglineIndexes = details
-    .map((detail, index) => (detail && detail.toLowerCase() === taglineKey ? index : -1))
-    .filter((index) => index > -1);
-  if (taglineIndexes.length > 1) {
-    const keep = taglineIndexes
-      .map((index) => ({
-        index,
-        score: scoreHighlightDetail(titles[index], { text: tagline, isTagline: true }, titles.filter((item) => item !== titles[index]))
-      }))
-      .sort((a, b) => b.score - a.score)[0].index;
-    for (const index of taglineIndexes) {
-      if (index !== keep) details[index] = "";
-    }
-  }
-
-  const rows = titles.map((title, index) => ({
-    title,
-    detail: details[index],
-    // Clay tile replaces the feature photo when a matching clay icon exists.
-    clayIcon: highlightClayIcon(title),
-    photo: photos[index] || null,
-    icon: highlightIcon(title)
-  }));
-
-  // When a row has no distinct second line and another row already carries the only shared sentence/tagline, omit it.
-  const keptDetails = new Set(rows.map((row) => row.detail.toLowerCase()).filter(Boolean));
-  return rows.filter((row, index) => {
-    if (row.detail) return true;
-    const others = titles.filter((item) => item !== row.title);
-    const onlyTagline = candidates.some((candidate) => {
-      if (!candidate.isTagline) return false;
-      return scoreHighlightDetail(row.title, candidate, others) > 0;
-    });
-    const hadUnique = candidates.some((candidate) => {
-      if (candidate.isTagline) return false;
-      return scoreHighlightDetail(row.title, candidate, others) > 0 && !keptDetails.has(candidate.text.toLowerCase());
-    });
-    // Keep title-only rows when they still name a distinct feature; drop only tagline-only leftovers.
-    if (onlyTagline && !hadUnique && rows.some((other, otherIndex) => otherIndex !== index && other.detail)) {
-      return false;
-    }
-    return true;
-  });
 }
 
 // Up to eight photos with their captions, each caption once, leaving out the opening photo.
@@ -433,14 +256,11 @@ function sleepingRooms(rooms, photos) {
 module.exports = {
   propertyAmenityItems,
   propertyAmenityGroups,
-  highlightIcon,
-  highlightClayIcon,
-  highlightDetail,
-  highlightRows,
+  propertyHighlights,
+  CLAY_ICONS,
   noteParts,
   roomParts,
   photoCaption,
-  highlightPhotos,
   roomPhotos,
   sleepingRooms,
   AMENITIES,

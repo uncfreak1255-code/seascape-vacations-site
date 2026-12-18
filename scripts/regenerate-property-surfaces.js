@@ -9,7 +9,11 @@ const DEFAULT_PROJECT_ROOT = path.resolve(__dirname, "..");
 const DEFAULT_FALLBACK_PATH = path.join(DEFAULT_PROJECT_ROOT, "src", "_data", "properties-fallback.json");
 const DEFAULT_LLMS_PATH = path.join(DEFAULT_PROJECT_ROOT, "src", "llms.txt");
 
+const { AMENITIES } = require("./property-amenity-items");
 const AMENITY_LABELS = {
+  ...Object.fromEntries(Object.entries(AMENITIES)
+    .filter(([slug]) => /^(ha|hub)-/.test(slug))
+    .map(([slug, [label]]) => [slug, label])),
   "private-heated-pool": "private heated pool",
   "hot-tub-spa": "hot tub/spa",
   "private-dock": "private dock",

@@ -12,6 +12,7 @@ const CARD_BG = "rgb(255, 255, 255)";
 test("owner hero card uses 1-step Direction A surface with >=44px controls and no step chrome", async ({ page }) => {
   await gotoMarketingRoute(page, ownerHub);
 
+  await page.locator(".owner-intro .g-button").click();
   const card = page.locator(".g-owner-review");
   await card.scrollIntoViewIfNeeded();
   await expect(card).toBeVisible();
@@ -52,20 +53,53 @@ test("header Revenue Review stays a same-page hash after guest.js runs", async (
 
   const elapsedMs = await page.evaluate(() => {
     const header = document.querySelector(".g-header-actions a.g-button");
-    return new Promise((resolve) => {
-      const start = performance.now();
-      const finish = () => {
-        window.removeEventListener("hashchange", onHash);
-        resolve(performance.now() - start);
-      };
-      const onHash = () => finish();
-      window.addEventListener("hashchange", onHash);
-      header.click();
-      window.setTimeout(finish, 1200);
-    });
+    const start = performance.now();
+    header.click();
+    return document.querySelector(".owner-sheet").open && location.hash === "#owner-cta"
+      ? performance.now() - start : Infinity;
   });
 
   expect(elapsedMs).toBeLessThan(150);
   await expect(page).toHaveURL(/#owner-cta$/);
   await expect(page.locator("#owner-cta")).toBeInViewport();
+});
+
+test("review returns to the same place and keeps an unfinished inquiry", async ({ page }) => {
+  await gotoMarketingRoute(page, ownerHub);
+  const trigger = page.locator('#review a[href="#owner-cta"]');
+  await trigger.evaluate(el => el.scrollIntoView({ block: "center", behavior: "instant" }));
+  const start = await page.evaluate(() => scrollY);
+  await trigger.click();
+  const sheet = page.getByRole("dialog");
+  await expect(sheet).toBeVisible();
+  const address = sheet.locator('[name="property_address"]');
+  await address.fill("Test home");
+  await page.keyboard.press("Escape");
+  await expect(page).not.toHaveURL(/#owner-cta$/);
+  await expect(trigger).toBeFocused();
+  await expect.poll(() => page.evaluate(() => scrollY)).toBe(start);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await trigger.click();
+  await expect(address).toHaveValue("Test home");
+  await expect(sheet).toHaveCSS("transition-duration", "0s");
+  await page.goBack();
+  await expect(sheet).toBeHidden();
+  await expect(trigger).toBeFocused();
+});
+
+test("menu dismisses outside, on Escape and at the desktop breakpoint", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await gotoMarketingRoute(page, ownerHub);
+  const button = page.locator(".g-menu-button");
+  const menu = page.locator("#guest-menu");
+  await button.click();
+  await page.keyboard.press("Escape");
+  await expect(button).toBeFocused();
+  await button.click();
+  await page.locator(".owner-intro .g-button").focus();
+  await expect(menu).toBeHidden();
+  await button.click();
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await expect(menu).toBeHidden();
+  await expect(button).toHaveAttribute("aria-expanded", "false");
 });

@@ -185,11 +185,11 @@ card({
   group: "Colors",
   name: "Retired colours (do not use)",
   subtitle: "Pre-Waterline teal, gold and cream · Playfair",
-  viewport: [760, 300],
+  viewport: [760, 520],
   css: GUEST,
   title: "The old palette is retired",
   note: `These survive only as non-clickable accents on the 51 legacy guide routes and the owner pages until each is migrated. <strong>Do not build a new surface from anything here.</strong> The gold pill CTA measured 2.25:1 white-on-gold and is gone from every button.`,
-  body: `<div class="ds-grid" style="grid-template-columns:repeat(6,1fr);opacity:.55">
+  body: `<div class="ds-grid" style="grid-template-columns:repeat(3,1fr);opacity:.55">
 ${swatch("#5F8A8B", "Teal (brand)", "retired", true)}
 ${swatch("#3D5C5D", "Teal dark", "retired", true)}
 ${swatch("#C9A962", "Gold", "retired CTA", false)}

@@ -48,10 +48,13 @@ pageScript: "/assets/js/property-gallery.js"
     <nav class="g-detail-nav" aria-label="Home details"><a href="#overview">The home</a><a href="#sleeping">Sleeping</a><a href="#before-booking">Before you book</a><a href="#all-photos">Photos</a></nav>
     <section id="overview" class="g-detail-section">
       <h2>About this home</h2>
-      {% set highlightRows = property.highlights | highlightRows(property) %}
-      <ul class="g-highlights">{% for row in highlightRows %}<li>{% if row.clayIcon %}<img class="g-highlight-clay" src="/images/icons/clay/{{ row.clayIcon }}.webp" alt="" width="56" height="56" loading="lazy" decoding="async">{% elif row.photo %}<img class="g-highlight-photo" src="{{ row.photo.src | replace('.webp', '-160.webp') }}" alt="" width="56" height="56" loading="lazy" decoding="async">{% else %}{{ uiIconMore(row.icon) }}{% endif %}<span class="g-highlight-copy"><strong>{{ row.title }}</strong>{% if row.detail %}<small>{{ row.detail }}</small>{% endif %}</span></li>{% endfor %}</ul>
+      <ul class="g-highlights" aria-label="Home highlights" role="list">
+        {% for row in property | propertyHighlights %}
+          <li><img class="g-highlight-clay" src="/images/icons/clay/{{ row.clayIcon }}.webp" alt="" width="48" height="48" decoding="async">{{ row.title }}</li>
+        {% endfor %}
+      </ul>
       <div class="g-about">
-        <p class="g-lede" id="overview-lede" data-clamp>{{ facts.summary }}</p>
+        <p class="g-lede" id="overview-lede" data-clamp>{{ facts.summary }}{% if property.slug == "the-oasis" %} Kids’ putters are included.{% elif property.slug == "sarasota-luxe" %} From downtown Sarasota, you can drive to St. Armands Circle or visit the Ringling Museum.{% elif property.slug == "river-house" %} The Warner Bayou boat ramp is nearby.{% endif %}</p>
         <button class="g-more" type="button" data-sheet-open data-sheet-title="About this home" data-sheet-source="#overview-lede" hidden>Show more {{ uiIconMore('chevron-right') }}</button>
         <p class="g-host">Hosted by Seascape Vacations · Local team in Bradenton and Sarasota</p>
         {% if property.slug == "bradenton-pool-home" %}<p>This is our closest home to IMG Academy. Compare <a href="/stays/vacation-rentals-near-img-academy/">vacation rentals near IMG Academy</a>.</p>{% endif %}
@@ -114,7 +117,7 @@ pageScript: "/assets/js/property-gallery.js"
     {% set tripFormId = 'property-trip' %}{% include "partials/guest-trip-form.njk" %}
     <a data-property-slug="{{ property.slug }}" hidden data-property-checkout href="{{ property.bookingUrl }}" data-track-event="property_booking_page_click" data-page-slug="{{ property.slug }}" data-placement="property_booking_panel" data-track-label="Check availability">Check availability</a>
     <p class="g-family-note">Traveling with children? Include them in your guest count, then choose Edit beside Guests at checkout to split adults and children.</p>
-    <p class="g-booking-fine">You’ll see the full price, including mandatory fees and taxes, before you pay.</p>
+    <p class="g-booking-fine">Review the full price, including mandatory fees and taxes, and the cancellation terms at checkout before you pay.</p>
     <a class="g-inline-link" href="#ask-about-home">A question before you choose?</a>
   </aside></div>
   <section id="all-photos" class="g-section g-all-photos" aria-labelledby="photos-heading"><h2 id="photos-heading">{{ property.name }}, in pictures</h2><div class="g-photo-grid">{% for photo in property.photography.photos.slice(3,9) %}<figure><img data-property-photo="{{ property.slug }}" src="{{ photo.src }}" srcset="{{ photo.src | replace('.webp', '-800.webp') }} 800w, {{ photo.src }} {{ photo.width }}w{{ photo.src | hdSrcset }}" sizes="(min-width: 900px) 60vw, calc(100vw - 40px)" alt="{{ photo.alt }}" width="{{ photo.width }}" height="{{ photo.height }}" loading="lazy"><figcaption>{{ photo.alt }}</figcaption></figure>{% endfor %}</div><noscript><div class="g-photo-grid">{% for photo in property.photography.photos %}<figure><a href="{{ photo.src }}"><img src="{{ photo.src | replace('.webp', '-160.webp') }}" alt="{{ photo.alt }}" width="160" height="107" loading="lazy"></a><figcaption>{{ photo.alt }}</figcaption></figure>{% endfor %}</div></noscript><a data-property-slug="{{ property.slug }}" class="g-inline-link" href="{{ property.bookingUrl }}" data-property-booking-link data-track-event="property_booking_page_click" data-page-slug="{{ property.slug }}" data-placement="property_gallery" target="_blank" rel="noopener noreferrer">See the complete gallery on the booking page</a></section>

@@ -190,6 +190,7 @@ test("owner revenue review validates contact routing and posts only to the inter
 
 test("owner hub form captures letter ref and utm fields in the submitted payload", async ({ app, browser, screen, network }) => {
   await app.open("/property-management/?utm_source=letter&utm_campaign=batch2&ref=abc234");
+  await browser.locator(".owner-intro .g-button").tap();
   await completeOwnerReview(browser);
 
   await expect(screen.getByRole("heading", "Mock owner request received")).toBeVisible();
@@ -281,6 +282,7 @@ test("phone-sized visitors can open navigation and reach the owner review", asyn
   await expect(browser.locator("#guest-menu")).toBeVisible();
   await browser.locator('#guest-menu a[href="/property-management/"]').tap();
   await expect(browser).toHaveURL(/\/property-management\/$/);
+  await browser.locator(".owner-intro .g-button").tap();
   await expect(browser.locator("#owner-cta form[name=\"owner-revenue-teardown\"]")).toBeVisible();
 });
 

@@ -23,7 +23,10 @@ export function showTotals(root, trip, homes, dialog) {
   }));
   function show(slug, value) {
     for (const span of spans) {
-      if (span.dataset.catalogTotal === slug) span.textContent = value || defaults.get(span);
+      if (span.dataset.catalogTotal === slug) {
+        span.textContent = value || defaults.get(span);
+        span.toggleAttribute('data-priced', Boolean(value && value.includes('$')));
+      }
     }
   }
   function display(slug, result) {
@@ -92,6 +95,6 @@ export function showTotals(root, trip, homes, dialog) {
     pending.forEach(controller => controller.abort());
     pending.clear();
     timers.forEach(clearTimeout);
-    defaults.forEach((value, span) => { span.textContent = value; });
+    defaults.forEach((value, span) => { span.textContent = value; span.removeAttribute('data-priced'); });
   };
 }

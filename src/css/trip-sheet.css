@@ -218,3 +218,9 @@ body:has(.ts-dialog[open]){overflow:hidden}
   .catalog-page #catalog-heading{scroll-margin-top:clamp(320px,45vh,420px)}
   .search-date:focus-visible{outline:3px solid #2B7FFF;outline-offset:-3px}
 }
+
+.desktop-clay{display:none}
+@media(min-width:701px){
+ .desktop-clay{display:inline-block;width:28px;height:28px;vertical-align:middle;margin-right:7px;background:var(--art) center/contain no-repeat}
+ .catalog-filter:has(.desktop-clay){padding-block:7px}
+}

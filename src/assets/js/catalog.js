@@ -128,10 +128,16 @@
     });
     byId("comparison-trip").textContent = tripText() + (isOpen(openHomes[0]) ? " · These dates are open." : " · Dates and prices need confirmation.");
   }
+  var favorites = null;
+  document.addEventListener("saved-filter", function (event) {
+    favorites = event.detail;
+    render();
+  });
   function refreshResults() {
     renderComparison();
     syncUrl();
     syncLinks();
+    document.dispatchEvent(new Event("catalog-results"));
   }
   function render() {
     // Even a render with no date request supersedes an outstanding response.
@@ -144,7 +150,7 @@
     cards.forEach(function (card) {
       var fitsArea = activeFilter === "all" || card.dataset.filters.split("|").includes(activeFilter);
       var fitsGroup = !trip.guests || Number(card.dataset.maxGuests) >= Number(trip.guests);
-      card.hidden = !(fitsArea && fitsGroup);
+      card.hidden = !(fitsArea && fitsGroup && (!favorites || favorites.has(card.dataset.property)));
       if (!card.hidden) count++;
     });
     filters.forEach(function (button) {
@@ -170,22 +176,9 @@
     refreshResults();
     if (checkDates) applyDateAvailability();
   }
-  function emptyCopy() {
-    return Number(trip.guests) > 16
-      ? "Our largest home sleeps 16. Call us to discuss separate homes for a larger group; availability and suitability need confirmation."
-      : "Try another area or check your group size. Changing dates will not change a home’s maximum capacity.";
-  }
   function showCapacityState(count, availabilityFailed) {
-    var advice = availabilityFailed
-      ? "Availability could not be checked. Confirm it on each booking page"
-      : "Check dates on each booking page";
-    countLabel.textContent = count + (count === 1 ? " home fits" : " homes fit") + " · " + advice;
-    emptyPanel.hidden = count > 0;
+    text.showCapacityState(count, availabilityFailed, trip, favorites);
     if (!count) emit("catalog_no_fit", {reason: "capacity"});
-    if (count === 0) byId("catalog-empty-copy").textContent = emptyCopy();
-    status.textContent = tripText() + (availabilityFailed
-      ? ". Availability could not be checked. Confirm it on the booking page."
-      : ". Availability, fees and the full total are confirmed on the booking page.");
   }
   function visibleCards() {
     return cards.filter(function (card) { return !card.hidden; });
@@ -213,13 +206,17 @@
           }
         });
         selected = selected.filter(function (slug) {
-          return cards.some(function (card) { return card.dataset.property === slug && !card.hidden; });
+          // A favorite filter only narrows browsing. Still check selected homes for the trip.
+          const home = bySlug.get(slug);
+          return home?.bookable && cards.some(function (card) {
+            return card.dataset.property === slug && (!trip.guests || Number(card.dataset.maxGuests) >= Number(trip.guests));
+          });
         });
         if (selected.length < 2 && dialog.open) dialog.close();
         openHomes = visibleCards().map(function (card) { return card.dataset.property; });
         labels();
         var openCount = openHomes.length;
-        var emptyMessage = text.emptyAvailability(activeFilter);
+        var emptyMessage = favorites ? "No saved homes match these dates and filters." : text.emptyAvailability(activeFilter);
         countLabel.textContent = openCount === 0
           ? emptyMessage
           : openCount + (openCount === 1 ? " home is open for these dates." : " homes are open for these dates.")
