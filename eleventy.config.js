@@ -281,7 +281,7 @@ module.exports = function(eleventyConfig) {
   eleventyConfig.addFilter("propertySchemaAmenities", require("./scripts/regenerate-property-surfaces").renderSchemaAmenityLabels);
   eleventyConfig.addFilter("propertyAmenityItems", require("./scripts/property-amenity-items").propertyAmenityItems);
   eleventyConfig.addFilter("propertyAmenityGroups", require("./scripts/property-amenity-items").propertyAmenityGroups);
-  eleventyConfig.addFilter("highlightRows", require("./scripts/property-amenity-items").highlightRows);
+  eleventyConfig.addFilter("propertyHighlights", require("./scripts/property-amenity-items").propertyHighlights);
   eleventyConfig.addFilter("roomPhotos", require("./scripts/property-amenity-items").roomPhotos);
   eleventyConfig.addFilter("sleepingRooms", require("./scripts/property-amenity-items").sleepingRooms);
   eleventyConfig.addFilter("guestFirstName", require("./scripts/guest-name").guestFirstName);

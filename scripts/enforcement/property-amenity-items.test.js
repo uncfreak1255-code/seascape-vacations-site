@@ -4,7 +4,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const test = require("node:test");
-const { propertyAmenityItems, propertyAmenityGroups, highlightIcon, highlightClayIcon, highlightRows, noteParts, roomParts, highlightPhotos, roomPhotos, sleepingRooms, photoCaption, AMENITIES, CATEGORY_ORDER } = require("../property-amenity-items");
+const { propertyAmenityItems, propertyAmenityGroups, propertyHighlights, noteParts, roomParts, roomPhotos, sleepingRooms, photoCaption, AMENITIES, CATEGORY_ORDER } = require("../property-amenity-items");
 const propertyLocations = require("../../src/_data/propertyLocations");
 const { AMENITY_LABELS } = require("../regenerate-property-surfaces");
 
@@ -56,21 +56,6 @@ test("water, pool and spa lead the list and a plain slug keeps its partner's pla
   assert.deepEqual(items.map((item) => item.slug), ["waterfront", "private-heated-pool", "game-room", "pickleball-court"]);
 });
 
-test("each highlight gets the icon of the first feature it names, and the icon exists", () => {
-  assert.equal(highlightIcon("Private Pool & Spa"), "pool");
-  assert.equal(highlightIcon("Fenced Turf Yard & Outdoor Dining"), "fence");
-  assert.equal(highlightIcon("Closest Home to IMG Academy"), "location");
-  assert.equal(highlightIcon("Something new"), "check");
-  assert.equal(highlightIcon("Courtyard and pool table"), "check");
-  assert.equal(highlightIcon("Nearby beaches"), "check");
-  for (const home of properties) {
-    for (const highlight of home.highlights || []) {
-      const icon = highlightIcon(highlight);
-      assert.match(iconSource, new RegExp(`name == "${icon}"`), `${home.slug}: no icon named ${icon}`);
-    }
-  }
-});
-
 test("each note splits into a title and a grey line without losing words, with a known icon", () => {
   assert.deepEqual(noteParts("Driveway parking only. Ask us about boat size and vehicle or trailer fit before booking."), { title: "Driveway parking only.", rest: "Ask us about boat size and vehicle or trailer fit before booking.", icon: "car" });
   assert.deepEqual(noteParts("Planning for 9–12 guests? Confirm the group size with us before booking."), { title: "Planning for 9–12 guests?", rest: "Confirm the group size with us before booking.", icon: "guests" });
@@ -99,40 +84,6 @@ test("each room splits into a name and its beds without losing words", () => {
   }
 });
 
-test("highlight rows keep real titles and only add a second line from existing copy", () => {
-  const luxe = properties.find((home) => home.slug === "sarasota-luxe");
-  const rows = highlightRows(luxe.highlights, luxe);
-  assert.equal(rows.length, 2);
-  assert.equal(rows[0].title, "Downtown Location");
-  assert.match(rows[0].detail, /downtown Sarasota/i);
-  assert.equal(rows[0].photo, null);
-  assert.equal(rows[1].title, "Near St. Armands");
-  assert.match(rows[1].detail, /St\. Armands/i);
-  for (const home of properties) {
-    for (const row of highlightRows(home.highlights, home)) {
-      assert.ok(row.title, `${home.slug}: missing highlight title`);
-      assert.ok(row.icon, `${home.slug}: missing highlight icon`);
-      if (!row.detail) continue;
-      const haystack = [home.guestFacts?.fitNote, home.guestFacts?.tagline, home.guestFacts?.summary, home.description].join(" ");
-      assert.ok(haystack.includes(row.detail), `${home.slug}: invented detail "${row.detail}"`);
-    }
-  }
-});
-
-test("highlight rows prefer a clay tile when a matching soft-clay icon exists", () => {
-  assert.equal(highlightClayIcon("Private Pool & Spa"), "private-pool");
-  assert.equal(highlightClayIcon("Waterfront Dock"), "boat-dock");
-  assert.equal(highlightClayIcon("Downtown Location"), "location-map-pin");
-  assert.equal(highlightClayIcon("Basketball Hoop & Putting Green"), "putting-green");
-  assert.equal(highlightClayIcon("Something unknown"), null);
-  for (const home of properties) {
-    for (const row of highlightRows(home.highlights, home)) {
-      if (!row.clayIcon) continue;
-      assert.match(row.clayIcon, /^[a-z0-9-]+$/, `${home.slug}: bad clay slug ${row.clayIcon}`);
-    }
-  }
-});
-
 test("every published home has a neighborhood map centered away from any house coordinate", () => {
   for (const home of properties) {
     const location = propertyLocations[home.slug];
@@ -146,44 +97,6 @@ test("every published home has a neighborhood map centered away from any house c
       const dLng = Math.abs(location.center.lng - home.longitude);
       assert.ok(dLat > 0.002 || dLng > 0.002, `${home.slug}: map center too close to house`);
     }
-  }
-});
-
-test("highlight second lines stay unique and do not repeat the tagline across rows", () => {
-  const dockside = properties.find((home) => home.slug === "dockside-dreams");
-  const docksideRows = highlightRows(dockside.highlights, dockside);
-  assert.equal(docksideRows.length, 2);
-  assert.notEqual(docksideRows[0].detail, docksideRows[1].detail);
-  assert.notEqual(docksideRows[0].detail, dockside.guestFacts.tagline);
-  assert.notEqual(docksideRows[1].detail, dockside.guestFacts.tagline);
-  assert.match(docksideRows.find((row) => /pool/i.test(row.title)).detail, /pool/i);
-  assert.match(docksideRows.find((row) => /dock/i.test(row.title)).detail, /dock|waterfront|water/i);
-
-  for (const home of properties) {
-    const rows = highlightRows(home.highlights, home);
-    const details = rows.map((row) => row.detail).filter(Boolean);
-    assert.equal(new Set(details.map((detail) => detail.toLowerCase())).size, details.length, `${home.slug}: repeated detail ${details.join(" | ")}`);
-    const taglineHits = details.filter((detail) => detail === home.guestFacts?.tagline);
-    assert.ok(taglineHits.length <= 1, `${home.slug}: tagline used more than once`);
-  }
-});
-
-test("a highlight shows the home's own photo of that feature, or keeps its icon", () => {
-  const photos = [
-    { src: "/a.webp", alt: "Home — Pool and patio at dusk" },
-    { src: "/b.webp", alt: "Home — Game room with a pool table" },
-    { src: "/c.webp", alt: "Home — Queen bedroom with green and blue bedding" },
-    { src: "/d.webp", alt: "Home — Putting green beside the basketball hoop" },
-    { src: "/e.webp", alt: "Home — Dock seating" }
-  ];
-  const picked = highlightPhotos(["Private Pool & Spa", "Waterfront Dock", "Basketball Hoop & Putting Green", "Downtown Location"], photos);
-  assert.deepEqual(picked.map((photo) => photo && photo.src), ["/a.webp", "/e.webp", "/d.webp", null]);
-  // A pool table is not a pool, green bedding is not a putting green, and a photo is used once.
-  assert.deepEqual(highlightPhotos(["Pool & Spa", "Putting green"], photos.slice(1, 3)), [null, null]);
-  assert.deepEqual(highlightPhotos(["Private pool", "Large pool"], photos.slice(0, 1)).map((photo) => photo && photo.src), ["/a.webp", null]);
-  for (const home of properties) {
-    const chosen = highlightPhotos(home.highlights, home.photography.photos).filter(Boolean);
-    assert.equal(new Set(chosen.map((photo) => photo.src)).size, chosen.length, `${home.slug}: a photo repeats`);
   }
 });
 
@@ -327,5 +240,28 @@ test("every Hostaway flag has a reviewed disposition for the correct listing", (
     if (home.slug === "dockside-dreams") assert.match(rows.find(r => r.label === "Private dock").detail, /No fishing/);
     if (home.slug === "coastal-stay") assert.ok(rows.some(r => r.label === "Basketball hoop"));
     if (home.slug === "relaxing-oasis") assert.ok(!rows.some(r => /\bspa\b|fire pit|balcony/i.test(r.label)));
+  }
+});
+
+test("each home's four highlights keep the approved reading order and original artwork", () => {
+  const expected = {
+    "dockside-dreams": ["Private pool", "Private dock", "Hot tub", "Outdoor grill"],
+    "the-oasis": ["Private pool", "2 hot tubs", "Putting green", "Game room"],
+    "sarasota-luxe": ["Private pool", "Hot tub", "Outdoor kitchen", "Outdoor grill"],
+    "bradenton-pool-home": ["Private pool", "Hot tub", "Outdoor kitchen", "Outdoor grill"],
+    "river-house": ["Private pool", "Hot tub", "Game room", "Outdoor grill"],
+    "blue-house": ["Private pool", "Pickleball", "Game room", "Outdoor grill"],
+    "coastal-stay": ["Private pool", "Hot tub", "Pickleball", "Putting green"],
+    "relaxing-oasis": ["Above-ground pool", "Putting green", "Game room", "Outdoor grill"]
+  };
+  assert.deepEqual(properties.map(h => h.slug).sort(), Object.keys(expected).sort());
+  for (const home of properties) {
+    const rows = propertyHighlights(home);
+    assert.deepEqual(rows.map(r => r.title), expected[home.slug]);
+    assert.equal(new Set(rows.map(r => r.clayIcon)).size, 4);
+    for (const row of rows) {
+      assert.ok(fs.existsSync(path.join(root, "images/icons/clay", row.clayIcon + ".webp")), row.title);
+    }
+    assert.ok(propertyAmenityItems(home).some(item => item.label === "Grill"));
   }
 });
