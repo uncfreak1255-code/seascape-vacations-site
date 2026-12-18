@@ -25,9 +25,18 @@ function component(type, total, isIncludedInTotalPrice = 1) {
 const dockside = [component("price", 2447.05), component("fee", 383), component("tax", 169.8),
   component("tax", 198.1), component("fee", 200, 0)];
 
+test("Hostaway accommodation includes the weekly discount and cleaning before taxes", async () => {
+  // Dockside checkout, Aug 7–14, 2027, four guests. The provider uses accommodation for baseRate.
+  const components = [component("accommodation", 3905.47), component("discount", -195.27),
+    component("fee", 383), component("tax", 245.59), component("tax", 286.52)];
+  const response = await quote({...event, queryStringParameters: {...trip, guests: "4"}}, async (_, body) => body
+    ? {totalPrice: 4625.31, components} : {bookingEngineMarkup: 1.09});
+  assert.deepEqual(JSON.parse(response.body), {total: 4625.31, beforeTax: 4093.20});
+});
+
 test("retain the checkout total when itemization is incomplete or inconsistent", async () => {
   for (const components of [null, [], [null], dockside.slice(0, 3), [...dockside, component("fee", 0.01)],
-    [component("price", 3197.95)], [component("tax", 3197.95)]]) {
+    [component("unknown", 2830.05), component("tax", 367.9)], [component("price", 3197.95)], [component("tax", 3197.95)]]) {
     const response = await quote(event, async (_, body) => body
       ? {totalPrice:3197.95, components} : {bookingEngineMarkup:1.09});
     assert.deepEqual(JSON.parse(response.body), {total:3197.95});
