@@ -286,8 +286,7 @@
     return trip;
   }
 
-  // Trip memory: only the last dates and guest count, in this browser.
-  // The address wins: memory only fills one that names no trip.
+  // Explicit trip links win.
   function rememberTrip(source) {
     var query = new URLSearchParams();
     TRIP_MEMORY_FIELDS.forEach(function (key) { if (source && source[key]) query.set(key, String(source[key])); });
@@ -296,7 +295,7 @@
       if (!trip.arrive && !trip.guests) { window.localStorage.removeItem(TRIP_MEMORY_KEY); return; }
       window.localStorage.setItem(TRIP_MEMORY_KEY, JSON.stringify({ arrive: trip.arrive || "", depart: trip.depart || "", guests: trip.guests || "", saved: Date.now() }));
     } catch (_error) {
-      // Storage can be blocked or full; the address still has the trip.
+      // Storage is optional.
     }
   }
 
@@ -306,7 +305,7 @@
     var params = new URLSearchParams(location.search);
     var current = readTripParams(params);
     if (current.arrive || current.guests) { rememberTrip(current); return; }
-    // An address naming its own trip or shortlist is intentional, even with rejected dates.
+    // Respect even rejected trip links.
     if (TRIP_MEMORY_FIELDS.concat(["checkin", "checkout", "compare"]).some(function (key) { return params.has(key); })) return;
     if (!TRIP_PAGE_PATTERN.test(location.pathname || "") || !window.history || typeof window.history.replaceState !== "function") return;
     var stored;
@@ -320,6 +319,11 @@
     if (!trip.arrive && !trip.guests) return;
     var url = new URL(location.href);
     TRIP_MEMORY_FIELDS.forEach(function (key) { if (trip[key]) url.searchParams.set(key, trip[key]); });
+    // Offer dates on home.
+    if (location.pathname === "/" && trip.arrive) {
+      previousTrip = trip;
+      return;
+    }
     window.history.replaceState(window.history.state, "", url.pathname + url.search + url.hash);
     try {
       if (window.sessionStorage.seascapeTripRestored) return;
@@ -1183,7 +1187,8 @@
     bindTrackedForms();
   }
 
-  // Runs before any link is decorated and before guest.js or catalog.js reads the address.
+  // Before link decoration.
+  var previousTrip;
   restoreRememberedTrip();
 
   if (document.readyState === "loading") {
@@ -1193,6 +1198,7 @@
   }
 
   window.SeascapeConversionTracking = {
+    previousTrip: previousTrip,
     readTripParams: readTripParams,
     rememberTrip: rememberTrip,
     trackEvent: trackEvent,

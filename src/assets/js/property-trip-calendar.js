@@ -1,9 +1,13 @@
-/* Dates calendar on a home's page. Days appear once, after the open nights are known, and never change while the sheet is up. It only fills the date fields on Save; guest.js then checks the stay, and the booking page decides. */
+/* Shared dates calendar for search and home details. Days appear once, after the open nights are known, and never change while the sheet is up. It only fills the date fields on Save; guest.js then checks the stay, and the booking page decides. */
 (function () {
   'use strict';
   var doc = document, sheets = window.SeascapeSheets;
-  var form = doc.querySelector('form[data-booking-url]');
+  var form = doc.querySelector('form[data-booking-url], form[data-guest-trip-form], #catalog-trip-form');
   if (!sheets || !form) return;
+
+  var arrival = form.querySelector('.g-arrive, #trip-arrive'), departure = form.querySelector('.g-depart, #trip-depart');
+  var desktop = window.matchMedia('(min-width:701px)');
+  var page = 0, months = [], week;
 
   // Dates are plain YYYY-MM-DD strings. `start` and `end` are a draft until Save; `latest` is the last calendar received, `avail` the one on screen.
   var cal = null, start = '', end = '', saved = false, days = [], avail = null, latest = null, latestAt = 0, request = null, opening = 0, reason = '', MAX_NIGHTS = 60, LONGEST_WAIT = 8000;
@@ -92,16 +96,68 @@
       e.preventDefault();
       if (!days[next].disabled) focusDay(days[next]);
     });
+    months = Array.from(cal.body.querySelectorAll('.g-cal-month'));
+    week = cal.body.querySelector('.g-cal-week');
+    months.forEach(function (m) {
+      var labels = week.cloneNode(true);
+      labels.classList.add('month-week');
+      m.firstChild.after(labels);
+    });
+    [-1, 1].forEach(function (dir) {
+      var arrow = doc.createElement('button');
+      arrow.type = 'button';
+      arrow.className = 'cal-nav';
+      arrow.textContent = dir < 0 ? '‹' : '›';
+      arrow.setAttribute('aria-label', dir < 0 ? 'Previous month' : 'Next month');
+      arrow.addEventListener('click', function () { page += dir; layout(); });
+      cal.body.appendChild(arrow);
+    });
+    desktop.addEventListener('change', function () { if (cal.el.open) layout(); });
+    cal.body.addEventListener('mouseover', function (event) {
+      if (!desktop.matches || !start || end) return;
+      var target = event.target.closest('.g-cal-day');
+      if (target && target.contains(event.relatedTarget)) return;
+      var until = target && !target.disabled && target.dataset.date;
+      days.forEach(function (day) { day.classList.toggle('cal-preview', !!until && day.dataset.date > start && day.dataset.date <= until); });
+    });
+    cal.body.addEventListener('mouseleave', clearPreview);
     cal.clear.addEventListener('click', function () { reason = ''; start = ''; end = ''; paint(); });
     cal.save.addEventListener('click', save);
   }
 
   function focusDay(b) {
     days.forEach(function (x) { x.tabIndex = -1; });
+    if (desktop.matches && b.closest('section').hidden) {
+      page = months.indexOf(b.closest('section'));
+      layout();
+    }
     b.tabIndex = 0; b.focus();
   }
 
+  function clearPreview() {
+    cal.body.querySelectorAll('.cal-preview').forEach(function (day) { day.classList.remove('cal-preview'); });
+  }
+
+  function layout() {
+    page = Math.max(0, Math.min(months.length - 2, page));
+    months.forEach(function (month, i) { month.hidden = desktop.matches && i !== page && i !== page + 1; });
+    var arrows = cal.body.querySelectorAll('.cal-nav');
+    arrows[0].disabled = page === 0;
+    arrows[1].disabled = page === months.length - 2;
+    cal.save.textContent = desktop.matches ? 'Apply dates' : 'Save';
+    clearPreview();
+    cal.body.scrollTop = 0;
+    tabStop();
+  }
+
+  function tabStop() {
+    var visible = days.filter(function (b) { return !b.disabled && !b.closest('section').hidden; });
+    var stop = visible.find(function (b) { return b.dataset.date === start; }) || visible[0];
+    days.forEach(function (b) { b.tabIndex = b === stop ? 0 : -1; });
+  }
+
   function paint() {
+    clearPreview();
     var picking = !!start && !end;
     days.forEach(function (b) {
       var date = b.getAttribute('data-date'), isStart = date === start, isEnd = date === end;
@@ -138,12 +194,11 @@
     if (reason) cal.sub.textContent = reason;
     cal.trip.innerHTML = span ? '<strong>' + cal.title.textContent + '</strong><span>' + span + '</span>' : '<span>' + (start ? 'Add a check-out date' : 'Add your dates') + '</span>';
     cal.clear.disabled = !start; cal.save.disabled = start ? !end : !saved;
-    var stop = days.filter(function (b) { return b.getAttribute('data-date') === start; })[0] || days.filter(function (b) { return !b.disabled; })[0];
-    days.forEach(function (b) { b.tabIndex = b === stop ? 0 : -1; });
+    tabStop();
   }
 
   function save() {
-    var arrive = form.querySelector('.g-arrive'), depart = form.querySelector('.g-depart');
+    var arrive = arrival, depart = departure;
     arrive.value = start; depart.value = end;
     arrive.dispatchEvent(new Event('input', { bubbles: true }));
     depart.dispatchEvent(new Event('input', { bubbles: true }));
@@ -158,14 +213,18 @@
     paint();
     cal.el.classList.remove('is-waiting');
     var from = start && cal.body.querySelector('[data-date="' + start + '"]');
-    cal.body.scrollTop = from ? Math.max(0, from.closest('.g-cal-month').offsetTop - cal.body.offsetTop - 8) : 0;
+    layout();
+    cal.body.scrollTop = !desktop.matches && from ? Math.max(0, from.closest('.g-cal-month').offsetTop - cal.body.offsetTop - 8) : 0;
   }
 
   // `why` is the reason the saved stay was refused, if it was. `show` opens the sheet.
-  function open(why, show) {
+  function open(why, show, editDeparture) {
     if (!cal) buildCalendar();
     today = nyDate.format(new Date());
-    start = form.querySelector('.g-arrive').value; end = form.querySelector('.g-depart').value;
+    start = arrival.value; end = departure.value;
+    var anchor = editDeparture && end ? end : start || today;
+    if (editDeparture && start) end = '';
+    page = Math.max(0, months.findIndex(function (m) { return m.querySelector('[data-date^="' + anchor.slice(0, 7) + '"]'); }));
     saved = !!(start || end); reason = why || '';
     if (start && start < today) { start = ''; reason = reason || 'Your check-in date has passed. Choose new dates.'; }
     if (!start || end <= start) end = '';
@@ -177,6 +236,29 @@
     if (fresh()) { reveal(turn); return; }
     load().then(function () { reveal(turn); });
     setTimeout(function () { reveal(turn); }, LONGEST_WAIT);
+  }
+
+  // Search has no single home's blocked nights. The catalog checks the saved range.
+  if (!home) {
+    [arrival, departure].forEach(function (input) {
+      var button = doc.createElement('button');
+      button.type = 'button';
+      button.className = 'search-date';
+      button.setAttribute('aria-haspopup', 'dialog');
+      input.after(button);
+      function sync() {
+        var text = input.value ? fullDay(input.value) : 'Add date';
+        button.setAttribute('aria-label', input.labels[0].textContent + ': ' + text);
+        input.tabIndex = desktop.matches ? -1 : 0;
+      }
+      button.addEventListener('click', function () {
+        open('', function (dialog) { dialog.showModal(); }, input === departure);
+      });
+      form.addEventListener('input', sync);
+      form.addEventListener('change', sync);
+      desktop.addEventListener('change', sync);
+      sync();
+    });
   }
 
   sheets.calendar = { open: open, load: load, shortDay: shortDay, dayLabel: dayLabel, thisYear: function () { return today.slice(0, 4); } };

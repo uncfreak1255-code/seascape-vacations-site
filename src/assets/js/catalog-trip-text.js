@@ -32,5 +32,28 @@
     if (home.reason === "closed-departure") return name + " cannot be checked out that day.";
     return name + " is booked those nights.";
   }
-  window.SeascapeTripText = { reasonSentence: reasonSentence, bookingLabel: bookingLabel, validDate: validDate, dateLabel: dateLabel, tripText: tripText, emptyAvailability: emptyAvailability };
+  // The family guide also uses the catalog, without the desktop search panel.
+  var options = document.getElementById("empty-date-options");
+  function dateOptions(show, homes, bySlug) {
+    if (!options) return;
+    options.hidden = !show;
+    if (!show) return;
+    options.querySelector("details").open = false;
+    options.querySelector("p").textContent = homes.map(function (card) {
+      return reasonSentence(card, bySlug.get(card.dataset.property));
+    }).join(" ");
+  }
+  if (options) {
+    document.getElementById("change-empty-dates").addEventListener("click", function () {
+      var trigger = document.querySelector("#catalog-trip-form .search-date");
+      if (!trigger?.offsetWidth) trigger = document.querySelector(".ts-pill");
+      if (trigger?.offsetWidth) trigger.click();
+      else document.getElementById("trip-arrive").focus();
+    });
+    document.getElementById("flex-empty-dates").addEventListener("click", function () {
+      document.getElementById("clear-dates").click();
+      document.getElementById("catalog-heading").focus();
+    });
+  }
+  window.SeascapeTripText = { dateOptions: dateOptions, reasonSentence: reasonSentence, bookingLabel: bookingLabel, validDate: validDate, dateLabel: dateLabel, tripText: tripText, emptyAvailability: emptyAvailability };
 })();
