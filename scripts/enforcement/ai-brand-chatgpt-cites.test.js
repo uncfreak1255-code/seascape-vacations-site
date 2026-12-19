@@ -29,9 +29,25 @@ test("ChatGPT-cited stay pages name Seascape Vacations in intro and FAQ extracts
   assertNamedSeascape(largeGroup.intro, "large-group intro");
   assertNamedSeascape(largeGroup.geoIntro, "large-group geoIntro");
   assertNamedSeascape(largeGroup.faqs[0].answer, "large-group largest-group FAQ");
+  assertNamedSeascape(largeGroup.heroBookingAction.description, "large-group hero description");
+  assertNamedSeascape(largeGroup.heroBookingAction.imageCaption, "large-group hero caption");
+  assert.match(largeGroup.intro, /The Oasis/);
+  assert.match(largeGroup.intro, /Dockside Dreams/);
+  assert.match(largeGroup.intro, /Anna Maria Island beaches/);
+  assert.doesNotMatch(largeGroup.intro, /\bon Anna Maria Island\b/);
+  assert.doesNotMatch(largeGroup.heroBookingAction.imageAlt, /[\u2013\u2014]/);
+  assert.match(largeGroup.heroBookingAction.note, /more than 12 pay an extra charge/);
+  assert.match(
+    largeGroup.heroBookingAction.note,
+    /Enter your dates and full guest count to see the full total before you pay\./
+  );
   assert.match(largeGroup.faqs[1].question, /Seascape Vacations home/);
   assert.match(largeGroup.geoIntro, /href="\/properties\/dockside-dreams\/"/);
   assert.match(largeGroup.heroBookingAction.href, /\/properties\/the-oasis\/\?guests=\{sleeps:the-oasis\}#booking/);
+  for (const faq of largeGroup.faqs) {
+    assert.doesNotMatch(faq.answer, / - /, `${faq.question} still uses a hyphen dash`);
+    assert.doesNotMatch(faq.answer, /[\u2013\u2014;]/, `${faq.question} still uses a dash or semicolon`);
+  }
 
   const nearAmi = vacationer("vacation-rentals-near-anna-maria-island");
   assert.ok(nearAmi, "near-AMI collection exists");
@@ -57,6 +73,14 @@ test("unnamed extracts fail the brand contract", () => {
   assert.throws(() => assertNamedSeascape("", "intro"), /intro is required/);
   assert.throws(
     () => assertNamedSeascape("These mainland Bradenton homes offer a private pool.", "intro"),
+    /Seascape Vacations/
+  );
+  assert.throws(
+    () =>
+      assertNamedSeascape(
+        "The Oasis has a private pool and two hot tubs. There's a game room and a putting green for time together.",
+        "large-group hero description"
+      ),
     /Seascape Vacations/
   );
 });
