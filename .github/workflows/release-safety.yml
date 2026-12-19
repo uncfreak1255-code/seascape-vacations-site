@@ -50,6 +50,10 @@ jobs:
             echo "RANGE=${{ github.event.before }}..${{ github.sha }}" >> "$GITHUB_ENV"
           fi
 
+      - name: Keep pricing issues open through live verification
+        if: github.event_name == 'pull_request'
+        run: node scripts/enforcement/pricing-issue.js
+
       - name: Detect dependency manifest changes
         id: dependency_changes
         shell: bash

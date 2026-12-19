@@ -80,6 +80,7 @@ required checks.
 | Task | Source to inspect | Existing proof |
 | --- | --- | --- |
 | Catalog search, comparison, shortlist | `src/properties/index.njk`, `src/assets/js/catalog.js`, `src/css/catalog.css` | `scripts/enforcement/properties-catalog-layout.test.js`, `tests/visual/guest-decision-journey.spec.js` |
+| Before-tax prices and checkout | `scripts/booking/dockside-quote.js`, `src/assets/js/dockside-quote.js` | `scripts/live/stay-price.test.js` (saved examples), `npm run verify:pricing:live` (all eight live checkouts) |
 | Property details and booking panel | `src/properties/`, `src/_includes/layouts/property.njk`, `src/assets/js/guest.js` | `scripts/enforcement/ui-runtime.test.js`, `tests/visual/open-house-journey.spec.js` |
 | Dates, guest count, tracking and booking continuity | `src/assets/js/guest.js`, `src/assets/js/conversion-tracking.js`, `src/_includes/partials/guest-trip-form.njk` | `scripts/enforcement/trip-continuity.test.js`, `tests/visual/trip-continuity.spec.js` |
 | Shared guest shell and styling | `src/_includes/layouts/guest.njk`, `src/_includes/partials/guest-header.njk`, `src/_includes/partials/guest-footer.njk`, `src/css/guest.css`, `src/css/shell-v4.css` | `scripts/enforcement/shared-shell.test.js`, `scripts/enforcement/internal-link-floor.test.js`, `scripts/enforcement/home-desktop-shell.test.js`, `tests/visual/design-floors.spec.js` |
