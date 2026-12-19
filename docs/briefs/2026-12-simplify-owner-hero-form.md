@@ -108,5 +108,5 @@ Sawyer selected the boutique layout with performance evidence. Use the existing
 Dockside Dreams image with its listing-specific guest rating and review count from
 `src/_data/airbnbRatings.json` via the shared rating filter. Link directly to
 the existing costs section. Preserve the three fields, team explanation,
-fees, FAQ, schema, attribution and review holds. The options are compared in
-the draft PR. No owner income example or new financial claim is authorized.
+fees, FAQ, schema and attribution. Sawyer approved the combined design and
+team FAQ on December 19 in #1302. The #1245 hold remains separate. No owner income example or new financial claim is authorized.
