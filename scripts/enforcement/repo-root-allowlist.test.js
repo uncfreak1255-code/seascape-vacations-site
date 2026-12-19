@@ -31,6 +31,7 @@ const ALLOWED_ROOT_ENTRIES = new Set([
   "GLOSSARY.md",
   "REVIEW.md",
   "_headers",
+  "brand",
   "config",
   "content-priorities-2026-10.md",
   "docs",

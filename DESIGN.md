@@ -220,7 +220,7 @@ The owner evaluation form is Direction A on v4 tokens (`--g-bg`, `--g-ink`, `--g
 This file records current choices, not proof they are good. See [how to revise it and design history](docs/design/direction-changes.md).
 
 ## Retired on new surfaces
-Every new Seascape-branded surface, in this repo or outside it (artifacts, prototypes, email, decks), takes colors only from `system.colors` as it stands on `origin/main`. `system.legacy` hexes are retired on new surfaces. `npm run design:check -- <file>` flags both legacy hexes and uppercase tracked eyebrows.
+Every new Seascape-branded surface, in this repo or outside it (artifacts, prototypes, email, decks), takes colors only from `system.colors` as it stands on `origin/main`. `system.legacy` hexes are retired on new surfaces. `npm run design:check -- <file>` flags both legacy hexes and uppercase tracked eyebrows. For a surface that is not a website page (owner statement, email, document, deck), start from the generated kit in [`brand/`](brand/README.md).
 
 Each property opens its overview with one [four-item highlight grid](docs/design/v4-components.md). Use the home's verified features in the same order at every size. Show two columns on phones and beside a narrow booking sidebar, then four across from 1050px. Keep the eight outline amenities and searchable list separate. Keep soft-clay icons in the four property highlights and the approved desktop-only home and catalog filters and card captions. Preserve the phone filter and card treatment. They do not add a color token, authorize clay surfaces elsewhere, or replace real accommodation photography.
 
