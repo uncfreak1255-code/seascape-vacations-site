@@ -450,17 +450,6 @@ if (phase === "remediation") {
     /<a\b(?=[^>]*href="#owner-cta")(?=[^>]*class="(?:[^"]*\s)?g-button(?:\s[^"]*)?")(?=[^>]*data-trip-link)(?=[^>]*data-track-event="owner_primary_cta_click")[^>]*>\s*Revenue Review\b/,
     "property management header CTA must stay a hash jump"
   );
-  // Hero submit button assertion lives in assert-owner-remediation.js.
-  expectMatches(
-    "_site/property-management/index.html",
-    /<a\b(?=[^>]*href="#owner-cta")(?=[^>]*data-track-event="owner_primary_cta_click")(?=[^>]*data-placement="review-section")[^>]*>Request your review<\/a>/,
-    "property management mid-page review CTA"
-  );
-  expectMatches(
-    "_site/property-management/index.html",
-    /<a\b(?=[^>]*href="#owner-cta")(?=[^>]*data-track-event="owner_primary_cta_click")(?=[^>]*data-placement="sticky")[^>]*>Request review<\/a>/,
-    "property management sticky CTA"
-  );
   expectNotMatches(
     "_site/property-management/index.html",
     /<a\b(?=[^>]*href="\/")(?=[^>]*class="btn")[^>]*>View All Properties<\/a>/,

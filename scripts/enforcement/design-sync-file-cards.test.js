@@ -195,3 +195,13 @@ test('main copies the photos of written cards from the built site and fails on a
   }
   assert.equal(fs.readFileSync(path.join(tmp, 'd1', 'images/homes/a/01.webp'), 'utf8'), 'webp-bytes');
 });
+
+test('desktop card artwork resolves inside the preview bundle and the filed card', () => {
+  const { absolutize } = require('../design/design-sync/markup');
+  const asset = 'images/icons/clay/private-pool.webp';
+  const markup = absolutize(`<span style="--art:url('/${asset}')"></span>`);
+  assert.ok(markup.includes(`url('../${asset}')`));
+  const filed = fileCard(bundleCard(markup), header);
+  assert.ok(filed.includes(`url('../../${asset}')`));
+  assert.deepEqual(cardImages(filed), [asset]);
+});

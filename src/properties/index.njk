@@ -8,7 +8,7 @@ pageImage: "https://seascape-vacations.com/images/homes/sarasota-luxe/22.webp"
 pageUpdated: "2026-09-04T12:00:00-04:00"
 navActive: "properties"
 navButtonHref: "#catalog-trip"
-pageStylesheet: "/css/catalog-card.css?v=waterline-v3"
+pageStylesheet: "/css/catalog-grid.css"
 headExtra: |
   <link rel="stylesheet" href="/css/catalog.css">
   <link rel="stylesheet" href="/css/trip-sheet.css">
@@ -18,6 +18,7 @@ headExtra: |
   <script defer src="/assets/js/trip-sheet.js"></script>
 ---
 {% from "partials/ui-icon.njk" import uiIcon %}
+{% from "partials/clay-icon.njk" import clayIcon, cardArtwork %}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -44,48 +45,52 @@ headExtra: |
 </script>
 
 <div class="catalog-page" data-catalog-version="waterline-v3">
-  <nav class="catalog-breadcrumb" aria-label="Breadcrumb"><a href="/" data-trip-link>Home</a><span aria-hidden="true"> / </span><span aria-current="page">Our homes</span></nav>
+  <nav hidden class="catalog-breadcrumb" aria-label="Breadcrumb"><a href="/" data-trip-link>Home</a><span aria-hidden="true"> / </span><span aria-current="page">Our homes</span></nav>
   {% include "partials/save50-offer.njk" %}
-  <header class="catalog-intro">
-    <div class="catalog-intro-copy">
-      <p class="section-tag">The Seascape Collection</p>
-      <h1>Find the house.<br><em>Bring your people.</em></h1>
-      <p>Pool days, a private dock, or room for the whole crew. Find your favorite among our homes in Bradenton and Sarasota.</p>
-      <a class="btn-link" href="#catalog-heading">Meet the homes <span class="arr" aria-hidden="true">→</span></a>
-    </div>
-    <figure class="catalog-intro-photo g-catalog-postcard">
-      <img data-property-photo="sarasota-luxe" src="/images/homes/sarasota-luxe/22.webp" srcset="/images/homes/sarasota-luxe/22-800.webp 800w, /images/homes/sarasota-luxe/22.webp 1400w" sizes="(min-width: 900px) 45vw, calc(100vw - 40px)" alt="Sarasota Luxe living room" width="1400" height="933" fetchpriority="high">
-      <figcaption>Sarasota Luxe · Sarasota <span>Make room for time together</span></figcaption>
-    </figure>
-  </header>
-
   {% set tripSheet = true %}{% include "partials/catalog-trip.njk" %}{% include "partials/trip-sheet-pill.njk" %}
 
   <section class="catalog-collection" aria-labelledby="catalog-heading">
-    <div class="catalog-collection-heading">
-      <div><p class="section-tag">Our homes. Different ways to stay.</p><h2 id="catalog-heading" tabindex="-1">Find your kind of getaway.</h2></div>
-      <p>All have private pools.<br>Our Bradenton homes are near Anna Maria Island, on the mainland.</p>
+    <div class="discovery-heading">
+      <h1 id="catalog-heading" tabindex="-1">Pool homes on the Gulf Coast</h1>
+      <div class="discovery-tools">
+        <button type="button" id="saved" data-saved-toggle aria-pressed="false" hidden>{{ uiIcon('heart') }} <span data-saved-label>Saved</span></button>
+        <button type="button" data-map-toggle aria-expanded="false" aria-controls="area-map" hidden>Show map</button>
+      </div>
     </div>
     <div class="catalog-filters" role="group" aria-label="Property filters">
       <button class="catalog-filter active" type="button" data-filter="all" aria-pressed="true">All stays</button>
-      <button class="catalog-filter" type="button" data-filter="waterfront" aria-pressed="false">Waterfront</button>
-      <button class="catalog-filter" type="button" data-filter="bradenton" aria-pressed="false">Near AMI</button>
-      <button class="catalog-filter" type="button" data-filter="sarasota" aria-pressed="false">Sarasota</button>
+      <button class="catalog-filter" type="button" data-filter="waterfront" aria-pressed="false">{{ clayIcon('waterfront-sunset') }}Waterfront</button>
+      <button class="catalog-filter" type="button" data-filter="bradenton" aria-pressed="false">{{ clayIcon('beach-umbrella') }}Near AMI</button>
+      <button class="catalog-filter" type="button" data-filter="sarasota" aria-pressed="false">{{ clayIcon('location-map-pin') }}Sarasota</button>
+      {% for token,label in [['pickleball-court','Pickleball'],['large','Sleeps 12+'],['putting-green','Putting green']] %}
+      <button class="catalog-filter" type="button" data-filter="{{ token }}" aria-pressed="false">{{ label }}</button>
+      {% endfor %}
     </div>
     <p class="g-card-source">Ratings from Airbnb</p>
     <p id="catalog-count" class="catalog-count" role="status">{{ properties | length }} homes · Availability confirmed on the booking page</p>
     <noscript><p>Explore our homes below. Open a home’s booking page to select dates and guests. Interactive filters and comparisons need JavaScript.</p></noscript>
 
+    <div class="discovery-results">
+    <aside hidden id="area-map" aria-label="Neighborhood maps">
+      <h2 aria-live="polite"></h2>
+      <img width="700" height="520" alt="">
+      <small>Approximate area · © OpenStreetMap contributors</small>
+      <div><button type="button" data-step="-1" aria-label="Previous home">{{ uiIcon('chevron-left') }}</button>
+      <button type="button" data-step="1" aria-label="Next home">{{ uiIcon('chevron-right') }}</button>
+      <a></a></div>
+    </aside>
     <div class="catalog-grid" id="catalog-grid">
       {% for property in properties %}
       {% set filterTokens = ((property.amenities or []) | join('|') ~ '|' ~ ((property.marketing_amenities or []) | join('|')) ~ '|' ~ property.destination ~ '|' ~ property.city) | lower %}
       {% set availability = property.availability %}
-      <article class="catalog-card" data-property="{{ property.slug }}" data-filters="{{ filterTokens }}" data-max-guests="{{ property.guests }}" data-availability-mode="checkout">
+      <article class="catalog-card" data-property="{{ property.slug }}" data-filters="{{ filterTokens }}{% if property.guests >= 12 %}|large{% endif %}" data-max-guests="{{ property.guests }}" data-availability-mode="checkout">
         {% set photos = property.photography.photos.slice(0, 5) %}<a class="catalog-card-media" href="{{ property.pageUrl }}" data-trip-link data-track-event="catalog_view_details_click" data-page-slug="{{ property.slug }}" data-placement="catalog_photo" aria-label="View {{ property.cardName or property.name }} photos and details">
           <div class="ts-strip" data-ts-strip><img data-transition-home="{{ property.slug }}" data-property-photo="{{ property.slug }}" src="{{ property.photography.photos[0].src }}" srcset="{{ property.photography.photos[0].src | replace('.webp', '-800.webp') }} 800w, {{ property.photography.photos[0].src }} 1400w" sizes="(min-width: 900px) 30vw, calc(100vw - 40px)" alt="{{ property.cardName or property.name }} vacation home in {{ property.city }}" width="900" height="620" loading="{{ 'eager' if loop.first else 'lazy' }}" decoding="async">{% for photo in photos %}{% if not loop.first %}<img class="ts-extra" data-src="{{ photo.src | replace('.webp', '-800.webp') }}" width="{{ photo.width }}" height="{{ photo.height }}" alt="" decoding="async">{% endif %}{% endfor %}</div>
           <div class="ts-overlay" aria-hidden="true"><span class="ts-count" data-ts-count data-n="1" data-of="{{ photos | length }}"></span><span class="ts-dots">{% for photo in photos %}<i{% if loop.first %} class="on"{% endif %}></i>{% endfor %}</span></div>
         </a>
         <div class="catalog-card-body">
+          {% set neighborhood = propertyLocations[property.slug] %}
+          <button type="button" class="view-area" data-area-name="{{ neighborhood.areaLabel }}" data-area-map="{{ neighborhood.mapSrc }}" hidden>View area</button>
           <div class="catalog-card-topline"><span>{{ property.city }}, Florida</span><button class="catalog-compare-toggle" type="button" data-compare="{{ property.slug }}" aria-pressed="false" aria-label="Compare {{ property.cardName or property.name }}" hidden>{{ uiIcon('plus', 'catalog-compare-add') }}{{ uiIcon('check', 'catalog-compare-selected') }} <span>Compare</span></button></div>
           {% set rating = property.listingId | airbnbRating %}<div class="g-card-name"><h3><a class="catalog-title-link" href="{{ property.pageUrl }}" data-trip-link aria-label="View {{ property.cardName or property.name }} details" data-track-event="catalog_view_details_click" data-page-slug="{{ property.slug }}" data-placement="catalog_card_title">{{ property.cardName or property.name }}</a></h3>{% set ratingPart = "line" %}{% include "partials/card-rating.njk" %}</div>
           {% set ratingPart = "spoken" %}{% include "partials/card-rating.njk" %}
@@ -93,14 +98,14 @@ headExtra: |
           <p class="catalog-card-specs"><span>{{ property.bedrooms }} bedrooms</span><span>{{ property.bathrooms }} baths</span><span>Up to {{ property.guests }} guests</span></p>
           <div class="catalog-card-reason">
             <p class="section-tag">The draw</p>
-            <p>{{ property.highlights | join(' · ') }}</p>
+            <p>{{ cardArtwork(property) }}{{ property.highlights | join(' · ') }}</p>
           </div>
           <p class="catalog-fit-note">{{ property.guestFacts.fitNote }}</p>
+          <p class="catalog-quote-note"><span data-catalog-total="{{ property.slug }}">Full price, fees and cancellation terms on the booking page.</span></p>
           <div class="catalog-card-foot">
             <a class="btn btn-brand catalog-check-dates" href="{{ property.bookingUrl }}" data-booking-base="{{ property.bookingUrl }}"{% if property.guestFacts.confirmGuestsAbove %} data-confirm-above="{{ property.guestFacts.confirmGuestsAbove }}"{% endif %} data-track-event="catalog_book_direct_click" data-page-slug="{{ property.slug }}" data-placement="catalog_card" target="_blank" rel="noopener noreferrer" aria-label="Check dates for {{ property.cardName or property.name }}">Check dates</a>
             <a class="catalog-details-link" href="{{ property.pageUrl }}" data-trip-link data-track-event="catalog_view_details_click" data-page-slug="{{ property.slug }}" data-placement="catalog_card_details">Explore this home <span aria-hidden="true">→</span></a>
           </div>
-          <p class="catalog-quote-note"><span data-catalog-total="{{ property.slug }}">Full price, fees and cancellation terms on the booking page.</span></p>
           {% if availability and availability.nextAvailable %}
           <details hidden class="catalog-opening" data-opening-start="{{ availability.nextAvailable.startDate }}" data-opening-end="{{ availability.nextAvailable.endDate }}" data-opening-synced="{{ availability.syncedAt }}">
             <summary>Dates flexible? See a recent opening</summary>
@@ -111,6 +116,7 @@ headExtra: |
         </div>
       </article>
       {% endfor %}
+    </div>
     </div>
 
     <div class="catalog-empty" id="catalog-empty" hidden>

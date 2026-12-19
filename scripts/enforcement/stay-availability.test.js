@@ -180,8 +180,10 @@ test("catalog leaves homes visible when the calendar check is incomplete or fail
   assert.match(catalog, /count > 0 && !visualTestMode/);
   assert.match(catalog, /home\.reason === "no-calendar"/);
   assert.match(catalog, /showCapacityState\(visible/);
-  assert.match(catalog, /Availability could not be checked\. Confirm it on each booking page/);
-  assert.match(catalog, /function emptyCopy\(\)/);
+  const copy = fs.readFileSync(path.join(__dirname, "..", "..", "src", "assets", "js", "catalog-trip-text.js"), "utf8");
+  assert.match(catalog, /text\.showCapacityState/);
+  assert.match(copy, /Availability could not be checked\. Confirm it on each booking page/);
+  assert.match(copy, /function emptyCopy\(trip, favorites\)/);
 });
 
 test("an unreadable calendar is not shown as open dates on a home's page", () => {

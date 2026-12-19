@@ -40,5 +40,22 @@
     };
     import('./empty-search.js').then(m => m.showReasons(homes, bySlug)).catch(() => {});
   }
-  window.SeascapeTripText = {dateOptions, bookingLabel, validDate, dateLabel, tripText, emptyAvailability};
+  function emptyCopy(trip, favorites) {
+    if (favorites) return "No saved homes match. Tap Saved to browse all homes, then use the heart to save your favorites.";
+    return Number(trip.guests) > 16
+      ? "Our largest home sleeps 16. Call us to discuss separate homes for a larger group; availability and suitability need confirmation."
+      : "Try another area or check your group size. Changing dates will not change a home’s maximum capacity.";
+  }
+  function showCapacityState(count, availabilityFailed, trip, favorites) {
+    var advice = availabilityFailed
+      ? "Availability could not be checked. Confirm it on each booking page"
+      : "Check dates on each booking page";
+    find('#catalog-count').textContent = count + (count === 1 ? " home fits" : " homes fit") + " · " + advice;
+    find('#catalog-empty').hidden = count > 0;
+    if (count === 0) find('#catalog-empty-copy').textContent = emptyCopy(trip, favorites);
+    find('#trip-status').textContent = tripText(trip) + (availabilityFailed
+      ? ". Availability could not be checked. Confirm it on the booking page."
+      : ". Availability, fees and the full total are confirmed on the booking page.");
+  }
+  window.SeascapeTripText = {showCapacityState, dateOptions, bookingLabel, validDate, dateLabel, tripText, emptyAvailability};
 })();

@@ -41,6 +41,8 @@ function extract(html, cls, nth = 0) {
 // Root-relative URLs -> live site, so cards show the approved photography.
 function absolutize(html) {
   return html
+    // Desktop artwork ships in the bundle, one level above preview/*.html.
+    .replace(/url\((['"]?)\/images\/icons\/clay\//g, "url($1../images/icons/clay/")
     .replace(/(src|href|poster)="\//g, `$1="${LIVE}/`)
     .replace(/srcset="([^"]*)"/g, (_, v) => `srcset="${v.replace(/(^|,\s*)\//g, `$1${LIVE}/`)}"`);
 }

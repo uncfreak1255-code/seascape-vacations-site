@@ -125,6 +125,19 @@
       tripSheet.body.innerHTML = ['Dates', 'Guests'].map(function (name) {
         return '<div class="g-trip-row"><div><strong>' + name + '</strong><span></span></div><button type="button" class="g-trip-change" data-trip-change="' + name.toLowerCase() + '" aria-haspopup="dialog"></button></div>';
       }).join('');
+      var quote = doc.querySelector('.g-booking-fine');
+      if (quote) {
+        var total = doc.createElement('p');
+        total.setAttribute('role', 'status');
+        total.className = 'g-trip-total';
+        tripSheet.body.appendChild(total);
+        function updateTotal() {
+          total.textContent = quote.dataset.stayTotal || '';
+          total.hidden = !total.textContent;
+        }
+        new MutationObserver(updateTotal).observe(quote, { attributes: true, attributeFilter: ['data-stay-total'] });
+        updateTotal();
+      }
       tripSheet.foot.hidden = false;
       tripSheet.foot.innerHTML = '<button type="button" class="g-button btn-brand g-sheet-save"></button>';
       tripSheet.go = tripSheet.foot.querySelector('button');

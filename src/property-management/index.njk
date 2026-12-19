@@ -11,7 +11,9 @@ navButtonHref: "#owner-cta"
 navButtonLabel: "Revenue Review"
 navButtonAttributes: 'data-track-event="owner_primary_cta_click" data-page-slug="property-management"'
 pageStylesheet: "/css/owner.css?v=fee-v1"
+pageScript: "/assets/js/owner-review.js"
 headExtra: |
+  <link rel="stylesheet" href="/css/owner-hub.css">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -58,22 +60,27 @@ headExtra: |
 ---
 {% set homeCountWord = properties | length | numberWord %}
 {% set proofHome = properties | propertyBySlug("dockside-dreams") %}
-<div class="g-owner" data-owner-page>
-
-  <section class="g-owner-hero" aria-labelledby="owner-title">
+<div class="g-owner owner-hub" data-owner-page>
+  <section class="owner-intro" aria-labelledby="owner-title">
     <div class="g-wrap">
-      <div class="g-owner-hero-copy">
-        <p class="g-label">Property management &middot; Bradenton &amp; Sarasota</p>
-        <h1 id="owner-title">Know what your home earned <em>and what needs attention.</em></h1>
-        <p class="g-owner-lede">{{ homeCountWord | capitalize }} homes. One local team. We handle listings, pricing, guest care and cleaning for your pool home.</p>
-      </div>
-
       {% include "partials/owner-editorial-proof.njk" %}
-
+      <div class="owner-copy">
+        <h1 id="owner-title">Local vacation rental management</h1>
+        <p>{{ homeCountWord | capitalize }} homes. One local team. The two owners run it themselves, with no account manager in between.</p>
+        <div class="owner-actions">
+          <a class="g-button" href="#owner-cta" data-track-event="owner_primary_cta_click" data-page-slug="property-management" data-placement="hero">Request a revenue review</a>
+          <a class="owner-cost-link" href="#how-our-management-fee-works">See management fees</a>
+        </div>
+        <p class="owner-timing">A one-page review, usually within 48 hours.</p>
+      </div>
+    </div>
+  </section>
+  <div class="owner-content">
+    <div data-review-panel>
       <aside class="g-owner-review" id="owner-cta" aria-labelledby="owner-review-title">
         <p class="g-label">48-hour revenue review</p>
-        <h2 id="owner-review-title">Send the listing. We send back a one-page review.</h2>
-        <p class="g-owner-review-intro">Three quick details. A real Seascape person reads your request and sends back a one-page review.</p>
+        <h2 id="owner-review-title">Send us your listing. We send back a one-page review.</h2>
+        <p class="g-owner-review-intro">Three quick details. Sawyer or Patrick reads your request and sends back a one-page review.</p>
         <form class="g-owner-form" name="owner-revenue-teardown" method="POST" action="/property-management/revenue-review-requested/" enctype="multipart/form-data" data-netlify="true" data-netlify-recaptcha="true" netlify-honeypot="bot-field" data-track-form="owner" data-form-start-event="owner_form_start" data-form-submit-event="owner_form_submit" data-skip-global-submit-track="true" data-page-slug="property-management" data-source-page-slug="property-management" data-market="florida-gulf-coast" data-form-placement="hero-review-panel">
           <input type="hidden" name="form-name" value="owner-revenue-teardown">
           <input type="hidden" name="page_slug" value="property-management">
@@ -97,160 +104,44 @@ headExtra: |
         <p class="g-owner-review-foot">If something is missing we will ask for it rather than fill in the blanks.</p>
       </aside>
     </div>
-  </section>
-
-  <section class="g-owner-section" id="what-we-do" aria-labelledby="what-we-do-title">
-    <div class="g-wrap">
-      <div class="g-owner-section-head">
-        <h2 id="what-we-do-title">What we do for your home</h2>
-        <p>The same five jobs, every week, for every home we manage.</p>
-      </div>
-      <ol class="g-owner-rows">
-        <li><span aria-hidden="true">01</span><div><h3>List it on Airbnb, Vrbo and our own booking site</h3><p>Photos, description, house rules and calendar are kept current on every channel, and your home gets its own page on this site where guests book direct.</p></div></li>
-        <li><span aria-hidden="true">02</span><div><h3>Reprice your calendar as demand moves</h3><p>Your rates are not set once in the spring and left alone. Every home runs on a demand model: nightly rates and minimum stays move with how the season is actually filling, what comparable Gulf Coast homes are holding for the same week, and what we watch booking across our own {{ homeCountWord }} homes and our direct site. A single night stranded between two reservations gets priced to sell instead of sitting empty, and a holiday week never goes out at a Tuesday rate. Sawyer and Patrick set the pricing and walk you through the reasoning whenever you want it.</p></div></li>
-        <li><span aria-hidden="true">03</span><div><h3>Screen and message every guest, locally</h3><p>A person in Bradenton reads the inquiries, screens the bookings and answers the guests. There is no call center.</p></div></li>
-        <li><span aria-hidden="true">04</span><div><h3>Coordinate cleaning and maintenance, with photos</h3><p>Turnovers are scheduled and checked. When a deep clean or a repair is needed you get a note and a photo before you have to ask.</p></div></li>
-        <li><span aria-hidden="true">05</span><div><h3>Pay you monthly, with a statement</h3><p>Each month you receive a statement of what the home earned and what was spent, along with your payout. County taxes are remitted for you.</p></div></li>
-      </ol>
-    </div>
-  </section>
-
-  <section class="g-owner-section" id="why-seascape" aria-labelledby="why-title">
-    <div class="g-wrap">
-      <div class="g-owner-section-head">
-        <h2 id="why-title">Why {{ homeCountWord | homeOperator }}</h2>
-        <p>Attention is the one thing a small company can offer that a large one cannot.</p>
-      </div>
-      <div class="g-owner-three">
-        <div>
-          <h3>You reach the people who run your home</h3>
-          <p>Sawyer and Patrick answer the phone. There is no account manager between you and the people making decisions about your home. <a href="tel:+19417048545">(941) 704-8545</a>, or <a href="/about-us/">meet the team</a>.</p>
-        </div>
-        <div>
-          <h3>One of {{ homeCountWord }}, not one of six hundred</h3>
-          <p>We keep the collection small on purpose. {{ homeCountWord | capitalize }} homes is few enough that we know each house, its quirks and its guests.</p>
-        </div>
-        <div>
-          <h3>We tell you before you ask</h3>
-          <p>Revenue, payout, reviews, deep-cleaning and maintenance notes come to you as they happen, not when you chase them.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  {% include "partials/owner-fee-section.njk" %}
-
-  <section class="g-owner-section" id="homes" aria-labelledby="homes-title">
-    <div class="g-wrap">
-      <div class="g-owner-section-head">
-        <h2 id="homes-title">The homes we manage</h2>
-        <p>Real homes, real photographs. Every one has its own page on this site.</p>
-      </div>
-      <div class="g-owner-homes">
+    {% include "partials/owner-hub-why.njk" %}
+    <section id="what-we-do" aria-labelledby="what-we-do-title">
+      <h2 id="what-we-do-title">What we do for your home</h2>
+      <details><summary>Your listing</summary><p>Photos, description, house rules and calendar are kept current on every channel, and your home gets its own page on this site where guests book direct.</p></details>
+      <details><summary>Nightly rates</summary><p>Your rates are not set once in the spring and left alone. Every home runs on a demand model: nightly rates and minimum stays move with how the season is actually filling, what comparable Gulf Coast homes are holding for the same week, and what we watch booking across our own {{ homeCountWord }} homes and our direct site. A single night stranded between two reservations gets priced to sell instead of sitting empty, and a holiday week never goes out at a Tuesday rate. Sawyer and Patrick set the pricing and walk you through the reasoning whenever you want it.</p></details>
+      <details><summary>Guest screening and messages</summary><p>A person in Bradenton reads the inquiries, screens the bookings and answers the guests. There is no call center.</p></details>
+      <details><summary>Cleaning and repairs</summary><p>Turnovers are scheduled and checked. When a deep clean or a repair is needed you get a note and a photo before you have to ask.</p></details>
+      <details><summary>Monthly payouts and statements</summary><p>Each month you receive a statement of what the home earned and what was spent, along with your payout. County taxes are remitted for you.</p></details>
+    </section>
+    <section id="homes" aria-labelledby="homes-title">
+      <h2 id="homes-title">The homes we manage</h2>
+      <details>
+        <summary>See all {{ homeCountWord }} homes</summary>
         {% for property in properties %}
-        <a class="g-owner-home" href="{{ property.pageUrl }}">
-          {% if property.photography and property.photography.photos[0] %}
-          <img src="{{ property.photography.photos[0].src | replace('.webp', '-800.webp') }}" srcset="{{ property.photography.photos[0].src | replace('.webp', '-800.webp') }} 800w, {{ property.photography.photos[0].src }} 1400w" sizes="(min-width: 1051px) 400px, (min-width: 701px) 50vw, calc(100vw - 40px)" width="{{ property.photography.photos[0].width }}" height="{{ property.photography.photos[0].height }}" alt="{{ property.photography.photos[0].alt }}" loading="lazy" decoding="async">
-          {% else %}
-          <span class="g-photo-unavailable">{{ property.name }} photo unavailable</span>
-          {% endif %}
-          <h3>{{ property.name }}</h3>
-          <p>{{ property.city }}</p>
-        </a>
+          <a class="owner-link" href="{{ property.pageUrl }}">{{ property.name }} · {{ property.city }}</a>
         {% endfor %}
-      </div>
-      <p class="g-owner-links"><a class="g-inline-link" href="/properties/">See all {{ homeCountWord }} homes</a></p>
-    </div>
-  </section>
-
-  <section class="g-owner-section" id="review" aria-labelledby="review-title">
-    <div class="g-wrap">
-      <div class="g-owner-section-head">
-        <h2 id="review-title">What comes back in 48 hours</h2>
-      </div>
-      <div class="g-owner-two">
-        <div>
-          <p class="g-owner-lede">Send the listing link or the address, and a sentence on what feels off. A real Seascape person reads it. Back comes a one-page review of what deserves a second look and what we would check next, usually within 48 hours.</p>
-          <p>If you send an owner statement too, we go line by line and say what each charge pays for. If we need something else to be useful, we ask rather than guess.</p>
-          <div class="g-owner-actions">
-            <a class="g-button" href="#owner-cta" data-track-event="owner_primary_cta_click" data-page-slug="property-management" data-placement="review-section">Request your review</a>
-            <a class="g-owner-phone" href="tel:+19417048545" data-track-event="owner_phone_click" data-page-slug="property-management" data-placement="review-section">Prefer to talk first? (941) 704-8545</a>
-          </div>
-        </div>
-        <div>
-          <p class="g-label">What we look at</p>
-          <ol class="g-owner-checklist">
-            <li><span aria-hidden="true">1</span>The listing: photos, description, pricing and calendar settings.</li>
-            <li><span aria-hidden="true">2</span>The statement, if you send one: what each line pays for.</li>
-            <li><span aria-hidden="true">3</span>What we would check next, in plain language.</li>
-          </ol>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="g-owner-section" id="guides" aria-labelledby="guides-title">
-    <div class="g-wrap">
-      <div class="g-owner-section-head">
-        <h2 id="guides-title">Owner guides</h2>
-        <p>For the specific problem, when cleaning, taxes, screening, insurance or buying is the real blocker.</p>
-      </div>
-      <div class="g-owner-switchers">
-        <p class="g-label">Start here if you are switching managers</p>
-        <p>Read these in order before you decide: the <a href="/research/owner-fee-revenue-leak-benchmark-2026/">owner fee guide</a>, <a href="/property-management/vacation-rental-management-fees-florida/">how management fees actually work</a>, <a href="/property-management/vacation-rental-licensing-florida/">Florida licensing risk</a>, <a href="/property-management/vrbo-management-services-florida/">Vrbo handling</a>, then <a href="#owner-cta">request your 48-hour revenue review</a>.</p>
-      </div>
-      <div class="g-owner-guides">
-        <a class="g-owner-guide" href="/property-management/maximize-vacation-rental-income-florida/">
-          <img src="/images/owner-field-bradenton.jpg" alt="Sailboat near a Gulf Coast shoreline at sunset" loading="lazy" decoding="async" width="1200" height="800">
-          <span class="g-label">Revenue</span>
-          <h3>What cuts into owner income</h3>
-          <p>Fees, booking-source costs and operating issues, before a property-specific review.</p>
-          <b>Read the guide</b>
-        </a>
-        <a class="g-owner-guide" href="/research/owner-fee-revenue-leak-benchmark-2026/">
-          <img src="/images/owner-field-sarasota.jpg" alt="Palm-lined waterfront bridge at sunset" loading="lazy" decoding="async" width="1200" height="800">
-          <span class="g-label">Fee guide</span>
-          <h3>Airbnb host fees vs card processing</h3>
-          <p>Published fee definitions, their limits, and the questions to put beside a management quote.</p>
-          <b>Read the fee comparison</b>
-        </a>
-        <a class="g-owner-guide" href="/property-management/vacation-rental-management-fees-florida/">
-          <img src="/images/owner-field-sarasota-sunset.jpg" alt="Sunset over the water in Sarasota" loading="lazy" decoding="async" width="1200" height="800">
-          <span class="g-label">Fees</span>
-          <h3>Vacation rental management fee reality</h3>
-          <p>Compare property-management proposals and the services behind each quote.</p>
-          <b>Read the management guide</b>
-        </a>
-        <a class="g-owner-guide" href="/property-management/switch-vacation-rental-management-company/">
-          <img src="/images/owner-field-ami-cottages.jpg" alt="Colorful Anna Maria Island cottages with palms and bicycles" loading="lazy" decoding="async" width="1200" height="800">
-          <span class="g-label">Switching</span>
-          <h3>How to switch without wrecking momentum</h3>
-          <p>For owners weighing a fixable setup against a clean manager switch.</p>
-          <b>Read the switch guide</b>
-        </a>
-        <a class="g-owner-guide" href="/property-management/vacation-rental-cleaning-services-florida/">
-          <img src="/images/owner-field-anna-maria.jpg" alt="Anna Maria Island beach and Gulf water" loading="lazy" decoding="async" width="1200" height="800">
-          <span class="g-label">Turnover</span>
-          <h3>Cleaning services that protect reviews</h3>
-          <p>For bad turns, inspection misses and housekeeping control issues that cost repeat bookings.</p>
-          <b>Read the cleaning guide</b>
-        </a>
-        <a class="g-owner-guide" href="/property-management/vacation-rental-guest-screening/">
-          <img src="/images/owner-field-siesta-key.jpg" alt="Aerial view of a white sand Gulf Coast beach and turquoise water" loading="lazy" decoding="async" width="1200" height="800">
-          <span class="g-label">Risk</span>
-          <h3>Guest screening standards</h3>
-          <p>For owners whose real concern is property damage, neighbor friction or low-quality bookings.</p>
-          <b>Read the screening guide</b>
-        </a>
-        <a class="g-owner-guide" href="/property-management/buy-vacation-rental-property-florida/">
-          <img src="/images/owner-field-longboat.jpg" alt="Gulf beach sunset with a swimmer near the shore" loading="lazy" decoding="async" width="1200" height="800">
-          <span class="g-label">Buying</span>
-          <h3>Buy the right vacation rental property</h3>
-          <p>Before another purchase, when a listing agent is selling the dream faster than the operating truth.</p>
-          <b>Read the acquisition guide</b>
-        </a>
-      </div>
-
+        <a class="owner-link" href="/properties/">Compare homes</a>
+      </details>
+    </section>
+    {% include "partials/owner-fee-section.njk" %}
+    <section id="review" aria-labelledby="review-title">
+      <h2 id="review-title">What would we change about your listing?</h2>
+      <p>Send the listing link or the address, and a sentence on what feels off. Sawyer or Patrick reads it. Back comes a one-page review of what deserves a second look and what we would check next, usually within 48 hours.</p>
+      <a class="g-button" href="#owner-cta" data-track-event="owner_primary_cta_click" data-page-slug="property-management" data-placement="review-section">Request a revenue review</a>
+      <a class="owner-link" href="tel:+19417048545" data-track-event="owner_phone_click" data-page-slug="property-management" data-placement="review-section">Prefer to talk first? (941) 704-8545</a>
+    </section>
+    <section id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">What Gulf Coast owners usually ask first</h2>
+      {% include "partials/owner-management-faq.njk" %}
+    </section>
+    <section id="guides" aria-labelledby="guides-title">
+      <h2 id="guides-title">Owner guides</h2>
+      <a class="owner-link" href="/property-management/vacation-rental-management-fees-florida/">How management fees work</a>
+      <a class="owner-link" href="/property-management/switch-vacation-rental-management-company/">Switching property managers</a>
+      <details>
+        <summary>More owner guides</summary>
+        <a class="owner-link" href="/property-management/maximize-vacation-rental-income-florida/">What cuts into owner income</a>
+        <a class="owner-link" href="/research/owner-fee-revenue-leak-benchmark-2026/">Airbnb host fees vs card processing</a>
       <div class="g-owner-index">
         {% include "partials/owner-hub-operations-links.njk" %}
         <div>
@@ -269,22 +160,9 @@ headExtra: |
           </ol>
         </div>
       </div>
-    </div>
-  </section>
-
-<section class="g-owner-section g-owner-section-last" id="faq" aria-labelledby="faq-title">
-    <div class="g-wrap">
-      <div class="g-owner-section-head">
-        <h2 id="faq-title">Selected FAQ</h2>
-        <p>What Gulf Coast owners usually ask first.</p>
-      </div>
-      {% include "partials/owner-management-faq.njk" %}
-    </div>
-  </section>
-
-  <div class="g-owner-sticky" data-owner-sticky hidden>
-    <span><strong>48-hour revenue review</strong>A listing link or address is enough.</span>
-    <a class="g-button" href="#owner-cta" data-track-event="owner_primary_cta_click" data-page-slug="property-management" data-placement="sticky">Request review</a>
+      </details>
+    </section>
+    <a class="g-button" href="#owner-cta" data-track-event="owner_primary_cta_click" data-page-slug="property-management" data-placement="guides">Request a revenue review</a>
   </div>
 </div>
 
@@ -312,15 +190,6 @@ headExtra: |
       if (typeof window.gtag === "function") {
         window.gtag("event", eventName, payload || {});
       }
-    }
-
-    var sticky = page.querySelector("[data-owner-sticky]");
-    var reviewPanel = document.getElementById("owner-cta");
-    if (sticky && reviewPanel && "IntersectionObserver" in window) {
-      var stickyObserver = new IntersectionObserver(function (entries) {
-        sticky.hidden = entries[entries.length - 1].isIntersecting;
-      }, { threshold: 0.15 });
-      stickyObserver.observe(reviewPanel);
     }
 
     var form = page.querySelector(".g-owner-form");

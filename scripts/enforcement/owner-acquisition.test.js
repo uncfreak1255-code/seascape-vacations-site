@@ -52,8 +52,8 @@ test("owner landing page uses a real owner revenue review form instead of generi
   );
   assert.match(
     ownerLanding,
-    /data-track-event="owner_primary_cta_click"[^>]*data-placement="sticky"/,
-    "mobile sticky bar must stay on the 30-day owner_primary_cta_click read"
+    /data-track-event="owner_primary_cta_click"[^>]*data-placement="hero"/,
+    "track the hero action"
   );
   assert.equal(ownerFormPartial.includes("owner-revenue-teardown"), true);
   assert.equal(ownerFormPartial.includes('data-netlify="true"'), true);
@@ -80,15 +80,11 @@ test("owner landing page uses a real owner revenue review form instead of generi
 
 test("owner landing page keeps the owner revenue review close to the sales argument instead of burying it under the library", () => {
   const reviewIndex = ownerLanding.indexOf('id="owner-cta"');
-  const faqIndex = ownerLanding.indexOf("Selected FAQ");
-  const libraryIndex = ownerLanding.indexOf("Owner guides");
+  const faqIndex = ownerLanding.indexOf('id="faq"');
+  const libraryIndex = ownerLanding.indexOf('id="guides"');
   const specialSituationsIndex = ownerLanding.indexOf("Specific situations");
 
   assert.notEqual(reviewIndex, -1, "owner hub needs the revenue review anchor");
-  // The offer (seascape-hub/context/owner-offer.md) leads; fee vocabulary lives on the fee guide.
-  assert.match(ownerLanding, /\{\{ homeCountWord \| capitalize \}\} homes\. One local team\./);
-  assert.equal(ownerLanding.includes("Send the listing. We send back a one-page review."), true);
-  assert.equal(ownerLanding.includes("owner-fee-section.njk"), true);
   assert.equal(ownerLanding.includes("proven cost, likely cost, and missing information"), false);
   assert.equal(ownerLanding.includes("The Fee Comparison"), false, "fee comparison content belongs to the fee guide, not the offer page");
   assert.equal(ownerLanding.includes("15.5%"), false, "no third-party fee figures above the offer");
@@ -194,7 +190,7 @@ test("owner revenue review form lowers friction without losing tracking or inten
     /<input type="checkbox" name="submitter_authority" value="owner_or_authorized_representative" required>/,
     "the shared owner form posts to the same receipt, so it must require the same authority confirmation"
   );
-  assert.equal(ownerLanding.includes("Three quick details. A real Seascape person reads your request and sends back a one-page review."), true);
+  assert.equal(ownerLanding.includes("Three quick details. Sawyer or Patrick reads your request and sends back a one-page review."), true);
   assert.equal(ownerLanding.includes("Four short questions take about two minutes."), false);
   assert.match(ownerFormPartial, /An Airbnb or Vrbo link works in place of an address/);
   assert.doesNotMatch(ownerFormPartial, /Got it\./);
@@ -455,9 +451,9 @@ test("owner hub removes the retired operator proof pack while the benchmark stan
 });
 
 test("owner pages keep hero call/text option alongside mid-page phone fallback", () => {
-  const landingHeroMatch = ownerLanding.match(/<section class="[^"]*\bowner-hero\b[^"]*"[^>]*>/);
+  const landingHeroMatch = ownerLanding.match(/<div data-review-panel>/);
   const landingHeroStart = landingHeroMatch ? landingHeroMatch.index : -1;
-  const landingHeroEnd = ownerLanding.indexOf("</section>", landingHeroStart);
+  const landingHeroEnd = ownerLanding.indexOf("</aside>", landingHeroStart);
   const landingHero = ownerLanding.slice(landingHeroStart, landingHeroEnd);
 
   // Match the band by its class the way the landing hero above is matched, rather
