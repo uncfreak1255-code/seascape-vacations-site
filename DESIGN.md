@@ -199,7 +199,7 @@ If an image cannot load, show a neutral named unavailable state. Never substitut
 - Use clear labels, keyboard-operable controls, visible focus, native date inputs/dialog behavior, and reduced motion. Test 390px, a narrower 375px, tablet, and desktop.
 - A sticky action must not cover the form, navigation, or content. No unsolicited popup should interrupt the core guest journey.
 - Exception (Sawyer, 2026-10-24): the desktop-only homepage exit-intent email signup in `src/assets/js/guest.js`, shown once per 7 days when the cursor leaves the page. Audits do not flag it.
-- No fee percentages, ranges or minimums in public copy. Never name Patrick.
+- Keep the existing owner hub fee statement and owner names scoped to the reviewed owner material. See the owner hub brief and [owner experience](docs/design/owner-experience.md). Do not extend those fee or naming exceptions to guest pages.
 
 Floors (the contract every change to these routes must leave true, enforced in `tests/visual/design-floors.spec.js`, `scripts/enforcement/shared-shell.test.js` and `scripts/enforcement/internal-link-floor.test.js`):
 - F1 — Minimum font size: no visible text renders below 12px, on desktop or mobile, including decorative eyebrows.
@@ -222,6 +222,6 @@ This file records current choices, not proof they are good. See [how to revise i
 ## Retired on new surfaces
 Every new Seascape-branded surface, in this repo or outside it (artifacts, prototypes, email, decks), takes colors only from `system.colors` as it stands on `origin/main`. `system.legacy` hexes are retired on new surfaces. `npm run design:check -- <file>` flags both legacy hexes and uppercase tracked eyebrows.
 
-Each property opens its overview with one [four-item highlight grid](docs/design/v4-components.md). Use the home's verified features in the same order at every size. Show two columns on phones and beside a narrow booking sidebar, then four across from 1050px. Keep the eight outline amenities and searchable list separate. Soft-clay highlight icons are limited to property highlights. They do not add a color token, authorize clay surfaces elsewhere, or replace real accommodation photography.
+Each property opens its overview with one [four-item highlight grid](docs/design/v4-components.md). Use the home's verified features in the same order at every size. Show two columns on phones and beside a narrow booking sidebar, then four across from 1050px. Keep the eight outline amenities and searchable list separate. Keep soft-clay icons in the four property highlights and the approved desktop-only home and catalog filters and card captions. Preserve the phone filter and card treatment. They do not add a color token, authorize clay surfaces elsewhere, or replace real accommodation photography.
 
 Do not build with citron, clay, gold, cream canvas, tinted section bands, tilted postcard decks, two-tone or italic headlines, uppercase tracked eyebrows, decorative clay numerals, centered hero badge/stats strips, or native `mm/dd/yyyy` placeholders (show “Add date” in a styled field). Gold CTA replacements for leftover legacy routes: `docs/design/legacy-gold-ctas.md`. Weekly photo-card exception: [rule](docs/design/weekly-photo-card.md).

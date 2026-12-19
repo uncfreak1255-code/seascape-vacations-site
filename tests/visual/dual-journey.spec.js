@@ -145,3 +145,36 @@ test('a guest can tap outside the menu and immediately reopen it', async ({ page
   await page.keyboard.press('Escape');
   await expect(button).toBeFocused();
 });
+
+test('direct saved link opens only the stored home on first load', async ({page}) => {
+  await page.addInitScript(() => localStorage.setItem('seascape_saved_homes', JSON.stringify(['dockside-dreams'])));
+  await page.goto('/properties/#saved');
+  await expect(page.locator('.catalog-card:visible')).toHaveCount(1);
+  await expect(page.locator('.catalog-card:visible')).toHaveAttribute('data-property', 'dockside-dreams');
+});
+
+test('owner evidence stays with the home and the fee link reaches the existing terms', async ({page}) => {
+  const {airbnbRatingLabel} = require('../../scripts/enforcement/airbnb-rating');
+  const homes = require('../../src/_data/properties-fallback.json');
+  const home = homes.find(h => h.slug === 'dockside-dreams');
+  const rating = airbnbRatingLabel(home.listingId);
+  await page.goto('/property-management/');
+  await expect(page.locator('main img')).toHaveCount(1);
+  const caption = page.locator('.owner-intro figcaption');
+  await expect(caption).toContainText(home.name);
+  await expect(caption).toContainText(rating && !rating.isNew ? rating.text : 'Managed by Seascape');
+  if (rating && !rating.isNew) {
+    const {readAt} = require('../../src/_data/airbnbRatings.json');
+    const month = new Date(readAt).toLocaleDateString('en-US', {month:'long',year:'numeric',timeZone:'UTC'});
+    await expect(caption).toContainText(month);
+  }
+  const gap = await page.locator('.owner-copy').evaluate(hero =>
+    hero.querySelector('.g-button').getBoundingClientRect().top - hero.querySelector('p').getBoundingClientRect().bottom);
+  expect(gap).toBeGreaterThanOrEqual(16);
+  await page.locator('.owner-cost-link').click();
+  await expect(page.locator('#fee-title')).toBeInViewport();
+  await page.locator('.g-owner-fee summary').click();
+  await expect(page.locator('.g-owner-fee-table')).toBeVisible();
+  await expect(page.locator('form[name="owner-revenue-teardown"]')).toHaveCount(1);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize().width);
+});

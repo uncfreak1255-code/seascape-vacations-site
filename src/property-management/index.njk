@@ -66,8 +66,11 @@ headExtra: |
       {% include "partials/owner-editorial-proof.njk" %}
       <div class="owner-copy">
         <h1 id="owner-title">Local vacation rental management</h1>
-        <p>{{ homeCountWord | capitalize }} homes. One local team. The two owners run it themselves, with no account manager in between. You reach the person making the decision about your home.</p>
-        <a class="g-button" href="#owner-cta" data-track-event="owner_primary_cta_click" data-page-slug="property-management" data-placement="hero">Request a revenue review</a>
+        <p>{{ homeCountWord | capitalize }} homes. One local team. The two owners run it themselves, with no account manager in between.</p>
+        <div class="owner-actions">
+          <a class="g-button" href="#owner-cta" data-track-event="owner_primary_cta_click" data-page-slug="property-management" data-placement="hero">Request a revenue review</a>
+          <a class="owner-cost-link" href="#how-our-management-fee-works">See management fees</a>
+        </div>
         <p class="owner-timing">A one-page review, usually within 48 hours.</p>
       </div>
     </div>

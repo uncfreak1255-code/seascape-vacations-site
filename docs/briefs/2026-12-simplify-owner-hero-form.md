@@ -101,3 +101,12 @@ Sawyer's design correction: "the page looks odd. theres duplicate photos of dock
 ## December 18 follow-up in #1295
 
 Sawyer chose the single-photo owner layout. Apply the later fee placement from #1290, keeping the existing terms and FAQ. The owner hub introduces the local team without names in the hero and opens the same three-field form on request. Preserve direct links, referral fields and validation. The separate copy review in #1291 and the consolidation in #1245 remain on hold. No publication or change to the measurement window.
+
+## December 19 combined preview on #1295
+
+Sawyer selected the boutique layout with performance evidence. Use the existing
+Dockside Dreams image with its listing-specific guest rating and review count from
+`src/_data/airbnbRatings.json` via the shared rating filter. Link directly to
+the existing costs section. Preserve the three fields, team explanation,
+fees, FAQ, schema, attribution and review holds. The options are compared in
+the draft PR. No owner income example or new financial claim is authorized.
