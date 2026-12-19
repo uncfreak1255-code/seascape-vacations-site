@@ -10,7 +10,7 @@ column before pushing; read the CI column when a PR check is red.
 | Local command | What it proves | CI job that repeats it |
 | --- | --- | --- |
 | `npm run build` | Eleventy build under the worktree lock plus availability-output validation | inside `release-safety`, `performance-budget`, `preview-surface` |
-| `npm test` (`test:unit`) | `node --test` over `scripts/enforcement`, `scripts/recovery`, `scripts/evals` and `scripts/perf` tests, after a fresh build | inside `release-safety` via `verify:release` |
+| `npm test` (`test:unit`) | `node --test` over `scripts/live`, `scripts/enforcement`, `scripts/recovery`, `scripts/evals` and `scripts/perf` tests, after a fresh build | inside `release-safety` via `verify:release` |
 | `node --test scripts/enforcement/<name>.test.js` | one gate from the `docs/status/current-state.md` -> Code map table, without rebuilding | same |
 | `npm run lint:content` | `content-voice.test.js` and sourced-claim enforcement against the fresh build | inside `release-safety` via `verify:release` |
 | `npm run verify:release` | build, full suite and release checks under one lock | `release-safety` |
@@ -22,7 +22,7 @@ column before pushing; read the CI column when a PR check is red.
 | `npm run test:visual -- --grep @screenshot` | screenshot diffs against `tests/visual/__screenshots__/` | `visual-regression` |
 | `npm run perf:budget` / `npm run perf:ratchet` | Lighthouse budgets in `lighthouserc.js` and the byte-size ratchet | `performance-budget` |
 | `npm run verify:preview-surface -- <url>` | homepage, property and booking-handoff assertions against a served `_site` | `preview-surface` |
-| post-deploy smoke trio in `docs/process/post-merge-runtime-proof-checklist.md` | the live production site | `live-smoke` |
+| post-deploy smoke checks in `docs/process/post-merge-runtime-proof-checklist.md` | the live production site | `live-smoke` |
 
 Once its tests ran, a red `browser-functional` is never a picture difference:
 a page behavior, image or accessibility check failed. A red `visual-regression`
@@ -140,7 +140,7 @@ agent PR carries Sawyer's account, so routing by actor sent them all there.
   "New" ones can come from your PR. The exit code is unchanged. A PR that
   refreshes baselines or fixes a listed test removes those entries in the same
   PR; the summary lists known failures that now pass.
-- The post-deploy smoke trio (`docs/process/post-merge-runtime-proof-checklist.md`) also runs daily via `.github/workflows/live-smoke.yml`
+- The post-deploy smoke checks (`docs/process/post-merge-runtime-proof-checklist.md`) also run daily via `.github/workflows/live-smoke.yml`
   (dispatchable manually); a red scheduled run means a live page differs from its build,
   the published build is behind `production`, or a redirect, booking check or runner
   failed, not necessarily an outage. A scheduled run that does not pass opens a `Daily live smoke failed` issue, or comments on the open one.

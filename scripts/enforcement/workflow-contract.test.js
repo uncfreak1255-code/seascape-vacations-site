@@ -299,3 +299,21 @@ test("a failed scheduled production publish is reported, and only publish can pu
     /\n    if: always\(\) && github\.event_name == 'schedule' && needs\.publish\.result != 'success'\n/);
   assert.match(reportJob, /gh issue create --title "\$title"/);
 });
+
+test("pricing proof runs on Live Smoke and pricing changes retain the issue", () => {
+  const {checkIssue} = require("./pricing-issue");
+  const jobs = file => require("js-yaml").load(readWorkflow(file)).jobs;
+  const live = jobs("live-smoke.yml")["live-smoke"];
+  const release = jobs("release-safety.yml")["release-safety"];
+  assert.ok(live.steps.some(s => s.run === "npm run verify:pricing:live" && !s["continue-on-error"]));
+  assert.ok(release.steps.some(s => s.run === "node scripts/enforcement/pricing-issue.js" && s.if === "github.event_name == 'pull_request'"));
+  assert.equal(require("../../package.json").scripts["verify:pricing:live"], "node scripts/live/verify-pricing.js");
+  for (const file of ["scripts/booking/dockside-quote.js", "netlify/functions/dockside-quote.mjs",
+    "src/assets/js/catalog-quote.js", "scripts/live/verify-pricing.js"]) {
+    checkIssue([file], "Refs #123");
+    for (const msg of ["Closes #123", "FIXED: owner/site#22", "resolve https://github.com/a/b/issues/44"]) {
+      assert.throws(() => checkIssue([file], msg), /Refs/);
+    }
+  }
+  checkIssue(["README.md"], "Fixes #1");
+});
