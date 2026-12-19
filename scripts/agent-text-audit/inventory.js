@@ -16,7 +16,7 @@ const outDir = __dirname;
 // In scope: text written to steer agents, and the docs those files route to.
 const IN_SCOPE = [
   { set: "root", match: /^(AGENTS|CLAUDE|GEMINI|REVIEW)\.md$/ },
-  { set: "domain", match: /^(GLOSSARY|DESIGN)\.md$/ },
+  { set: "domain", match: /^(GLOSSARY|DESIGN|CONTENT)\.md$/ },
   { set: "domain", match: /^docs\/(style|architecture)\// },
   { set: "domain", match: /^docs\/(source-of-truth\.md|agents\/domain\.md)$/ },
   { set: "domain", match: /^\.agents\/(product-marketing-context\.md|seascape-control\/)/ },

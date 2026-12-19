@@ -26,6 +26,7 @@ const ALLOWED_ROOT_ENTRIES = new Set([
   ".nvmrc",
   "AGENTS.md",
   "CLAUDE.md",
+  "CONTENT.md",
   "DESIGN.md",
   "GLOSSARY.md",
   "REVIEW.md",

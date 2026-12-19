@@ -79,6 +79,10 @@ const DESCRIPTION_TRIGGERS = {
     "visual sitemaps",
     "excludes XML sitemaps"
   ],
+  "seascape-content": [
+    "visible words",
+    "CONTENT.md"
+  ],
 };
 
 function readDescription(skill) {

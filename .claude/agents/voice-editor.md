@@ -18,11 +18,12 @@ Read-only critique pass for customer-facing copy.
 
 ## Read First
 
-1. `docs/style/voice.md`
-2. `docs/style/approved-examples.md`
-3. `docs/style/banned-patterns.md`
-4. the changed source file
-5. the active brief
+1. `CONTENT.md` (voice, page patterns, trust lines, pre-publish checklist)
+2. `docs/style/voice.md`
+3. `docs/style/approved-examples.md`
+4. `docs/style/banned-patterns.md`
+5. the changed source file
+6. the active brief
 
 ## What To Look For
 
@@ -33,6 +34,9 @@ Read-only critique pass for customer-facing copy.
 - `Use this when`, `Use this if`, `Read this if`, `Open this page if`, and similar helper-note framing
 - copy that sounds interchangeable with any Florida site
 - owner pages that talk about "service" instead of owner economics
+- disclaimer, method note, count or check date above the fold instead of a short source line under the proof
+- the same fact or exception stated more than once on a page
+- a headline that would still work if pasted onto a competitor's site
 
 ## Hard Rules
 
