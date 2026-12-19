@@ -1,5 +1,7 @@
 # Seascape writing: start here
 
+Start with `/CONTENT.md`. This file and the files it links hold the detailed lists.
+
 ## Sources and scope
 
 Read [voice](voice.md), [banned patterns](banned-patterns.md), and

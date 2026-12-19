@@ -2,6 +2,8 @@
 
 <!-- One or two sentences on the outcome. Name the brief for public copy. -->
 
+<!-- Public copy: confirm you ran the CONTENT.md section 9 checklist. List any fact you could not verify. -->
+
 <!-- For a visual PR with a primary route, uncomment and replace this example
      in the opening description so Netlify links to that route.
 @netlify /path/
