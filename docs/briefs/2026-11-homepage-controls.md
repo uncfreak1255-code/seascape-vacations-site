@@ -64,3 +64,11 @@ difference before updating reference images. Keep design experiments separate.
 ## Source files changed in this batch
 
 - `src/index.njk` and `src/properties/index.njk` use desktop artwork for filters and home cards. Preserve the phone controls and verify saved homes and comparisons across both routes.
+
+## Combined release verification
+
+Keep #1302 open through production verification. For each of the eight homes,
+compare the same stay and guest count on desktop, in the mobile booking bar
+and at the hosted checkout. Run `npm run verify:pricing:live` from the merged
+revision and attach the results before closing. Stop before submitting a
+reservation or payment. A passing screenshot alone cannot verify a total.
