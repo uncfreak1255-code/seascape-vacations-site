@@ -103,3 +103,19 @@ test("menu dismisses outside, on Escape and at the desktop breakpoint", async ({
   await expect(menu).toBeHidden();
   await expect(button).toHaveAttribute("aria-expanded", "false");
 });
+
+test("closing a review after visiting fees restores the opener and reading position", async ({ page }) => {
+  await gotoMarketingRoute(page, ownerHub);
+  await page.locator(".owner-cost-link").click();
+  await expect(page.locator("#fee-title")).toBeInViewport();
+  const trigger = page.locator(".owner-intro .g-button");
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await trigger.focus();
+  const start = await page.evaluate(() => scrollY);
+  await trigger.press("Enter");
+  await expect(page.locator(".owner-sheet")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page).toHaveURL(/#how-our-management-fee-works$/);
+  await expect(trigger).toBeFocused();
+  await expect.poll(() => page.evaluate(() => scrollY)).toBe(start);
+});
