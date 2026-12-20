@@ -156,10 +156,12 @@ test('direct saved link opens only the stored home on first load', async ({page}
 test('owner evidence stays with the home and the fee link reaches the existing terms', async ({page}) => {
   const {airbnbRatingLabel} = require('../../scripts/enforcement/airbnb-rating');
   const homes = require('../../src/_data/properties-fallback.json');
-  const home = homes.find(h => h.slug === 'dockside-dreams');
+  const home = homes.find(h => h.slug === 'sarasota-luxe');
   const rating = airbnbRatingLabel(home.listingId);
   await page.goto('/property-management/');
   await expect(page.locator('main img')).toHaveCount(1);
+  await expect(page.locator('.owner-intro img')).toHaveAttribute('data-property-photo', home.slug);
+  await expect(page.locator('#owner-title')).toContainText('understand what you keep.');
   const caption = page.locator('.owner-intro figcaption');
   await expect(caption).toContainText(home.name);
   await expect(caption).toContainText(rating && !rating.isNew ? rating.text : 'Managed by Seascape');

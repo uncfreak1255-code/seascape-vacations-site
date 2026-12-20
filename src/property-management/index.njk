@@ -59,14 +59,20 @@ headExtra: |
   </script>
 ---
 {% set homeCountWord = properties | length | numberWord %}
-{% set proofHome = properties | propertyBySlug("dockside-dreams") %}
+{% set proofHome = properties | propertyBySlug("sarasota-luxe") %}
 <div class="g-owner owner-hub" data-owner-page>
   <section class="owner-intro" aria-labelledby="owner-title">
     <div class="g-wrap">
-      {% include "partials/owner-editorial-proof.njk" %}
+      <div class="owner-cover">
+        {% include "partials/owner-editorial-proof.njk" %}
+        <div class="owner-cover-copy">
+          <p class="g-label">Property management · Bradenton &amp; Sarasota</p>
+          <h1 id="owner-title">Before you renew,<br><em>understand what you keep.</em></h1>
+          <p>Own a pool vacation home in Bradenton or Sarasota? Start with one stay. Can you follow it from your calendar to your bank account?</p>
+        </div>
+      </div>
       <div class="owner-copy">
-        <h1 id="owner-title">Local vacation rental management</h1>
-        <p>{{ homeCountWord | capitalize }} homes. One local team. The two owners run it themselves, with no account manager in between.</p>
+        <h2>{{ homeCountWord | capitalize }} homes. One local team.</h2><p>The two owners run it themselves, with no account manager in between. Send your listing link or street address for a one-page review.</p>
         <div class="owner-actions">
           <a class="g-button" href="#owner-cta" data-track-event="owner_primary_cta_click" data-page-slug="property-management" data-placement="hero">Request a revenue review</a>
           <a class="owner-cost-link" href="#how-our-management-fee-works">See management fees</a>

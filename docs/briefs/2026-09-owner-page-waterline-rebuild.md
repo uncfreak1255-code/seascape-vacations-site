@@ -155,3 +155,9 @@ make the five calls himself, so the agent made them:
 Direction: the Claude Design mock with the council fixes, treated as approved;
 Sawyer's pick point is the rendered PR preview, per his "show me, do not ask me
 to describe it" rule.
+
+## 2026-12-20 · Approved design follow-up
+
+Sawyer selected the editorial direction for src/property-management/index.njk. Pair the Sarasota Luxe photograph and its own caption with “Before you renew, understand what you keep.” Connect one stay to the owner's payout. Keep the current revenue review dialog, access to fees, contact routing, claims and terms. Check the phone layout, keyboard return, photo identity and form behavior with intercepted submissions.
+
+This request covers presentation on the existing route. It leaves the SEO batch, metadata, and measurement plan unchanged.

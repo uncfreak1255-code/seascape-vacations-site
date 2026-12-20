@@ -1,6 +1,7 @@
 {% if proofHome %}
 <figure class="g-owner-editorial-proof">
-  <img src="/images/homes/dockside-dreams/04.webp" srcset="/images/homes/dockside-dreams/04-800.webp 800w, /images/homes/dockside-dreams/04.webp 1400w" sizes="(max-width: 1050px) 100vw, 600px" width="1400" height="933" alt="Dockside Dreams — Screened patio" data-property-photo="dockside-dreams" decoding="async">
+  {% set photo = proofHome.photography.photos[0] %}
+  <img src="{{ photo.src }}" srcset="{{ photo.src | replace('.webp', '-800.webp') }} 800w, {{ photo.src }} 1400w" sizes="(max-width: 700px) 100vw, 600px" width="{{ photo.width }}" height="{{ photo.height }}" alt="{{ photo.alt }}" data-property-photo="{{ proofHome.slug }}" fetchpriority="high">
   {% set proofRating = proofHome.listingId | airbnbRating %}
   <figcaption>
     <strong>{{ proofHome.name }}</strong>

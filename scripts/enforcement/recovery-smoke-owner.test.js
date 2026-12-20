@@ -158,6 +158,20 @@ test("property-management smoke rejects the retired explainer-hub surface", () =
 });
 
 
+test("the renewed owner heading cannot mask a retired rotating offer", () => {
+  const smoke = loadSmokeModule();
+  const target = smoke.targets.find(entry => entry.path === "/property-management/");
+  const body = require("fs").readFileSync(path.join(projectRoot, "_site/property-management/index.html"), "utf8");
+  const heading = '<h1 id="owner-title">Before you renew,<br><em>understand what you keep.</em></h1>';
+  assert.ok(body.includes(heading));
+  const validate = html => smoke.validateTargetResponse(target, {statusCode: 200, body: html});
+  assert.doesNotThrow(() => validate(body));
+  for (const retired of ['<h1 id="owner-field-title">Before you renew,<br>what does your</h1>', '<p>Before you renew,</p>']) {
+    assert.throws(() => validate(body.replace(heading, retired)), /retired owner copy/);
+    assert.throws(() => validate(body + retired), /retired owner copy/);
+  }
+});
+
 test("owner smoke rejects an untracked local-alternative action", () => {
   const fs = require("fs");
   const smoke = loadSmokeModule();

@@ -268,7 +268,9 @@ function validateOwnerLiveSurface(body, { requireIncludes, requireExcludes }) {
       || body.includes("13.4%")
       || body.includes("Reply guaranteed")
       || body.includes("The Fee Comparison")
-      || body.includes("Before you renew,")
+      // The approved editorial heading shares its opening with the retired rotating headline.
+      || body.replace('<h1 id="owner-title">Before you renew,<br><em>understand what you keep.</em></h1>', '').includes("Before you renew,")
+      || body.includes('id="owner-field-title"')
     ) {
       throw new Error("property-management hub is serving retired owner copy");
     }
