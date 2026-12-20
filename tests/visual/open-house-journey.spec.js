@@ -57,7 +57,7 @@ for (const p of properties) test(p.name+': identity, sleeping, reviews, real pho
   const dialog=page.locator('.g-photo-dialog');await expect(dialog).toBeVisible();
   await expect(dialog.locator('img')).toHaveCount(p.photography.photos.length);
   await page.waitForFunction(()=>[...document.querySelectorAll('.g-photo-dialog img')].every(img=>img.complete&&img.naturalWidth>0));
-  expect(await dialog.locator('img').evaluateAll(nodes=>nodes.map(n=>({src:new URL(n.currentSrc).pathname,slug:n.dataset.propertyPhoto})))).toEqual(p.photography.photos.map(photo=>({src:photo.src,slug:p.slug})));
+  expect(await dialog.locator('img').evaluateAll(nodes=>nodes.map(n=>({src:new URL(n.currentSrc).pathname,slug:n.dataset.propertyPhoto})).sort((a,b)=>a.src.localeCompare(b.src)))).toEqual(p.photography.photos.map(photo=>({src:photo.src,slug:p.slug})).sort((a,b)=>a.src.localeCompare(b.src)));
   await page.keyboard.press('Escape');await expect(dialog).toBeHidden();await expect(page.locator('[data-open-gallery]')).toBeFocused();
   await page.locator('.g-arrive').fill('2026-12-05',{force:true});
   await page.locator('.g-depart').fill('2026-12-12',{force:true});

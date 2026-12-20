@@ -156,6 +156,7 @@ function installGallery({ reducedMotion = false, complete = [true, false], mobil
   const slides = images.map((image) => ({ image, querySelector() { return image; } }));
   const count = { textContent: "" };
   const root = {
+    children: slides,
     clientWidth: 390,
     scrollLeft: 0,
     scrolled: 0,
