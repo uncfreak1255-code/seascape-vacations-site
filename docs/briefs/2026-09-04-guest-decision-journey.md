@@ -182,9 +182,7 @@ Preserve the approved Waterline composition and property facts. Raise undersized
 
 ## October 1 guide booking links and phone fit
 
-Sawyer approved the booking-path direction on 2026-10-01; this is its first slice. Every guide link that opened the booking engine's empty search page now opens `/properties/` in the same tab: 44 hard-coded links in 33 guide files plus the default second link in `src/_includes/partials/guide-conversion-kit.njk`. Link words are unchanged. The four winner guides' source files are untouched; their second link in the shared block changes through the partial. The retargeted links fire `guide_book_direct_click`; the kit's second link adds `placement=guide_kit_secondary`. Guides therefore stop firing `booking_engine_handoff`, so the funnel count in "Measurement and proof boundaries" reads that event from non-guide pages only.
-
-Phone fit: 21 guides were wider than the phone screen, which pushed the fixed bottom booking bar's button off screen. 24 wide tables in 20 guides now scroll inside an `overflow-x:auto` wrapper, the Anna Maria Island area guide's stats row wraps, and one hero image is capped at the screen width. `tests/visual/design-floors.spec.js` now checks every built guide for sideways scroll at 360, 375 and 393px. No header, home-page button, price, policy or property fact changes in this slice.
+[Historical decision and verification](../design/2026-10-01-guide-booking-links.md)
 
 ## September 30 capacity repair — source files changed
 
@@ -268,3 +266,9 @@ Reader copy added or changed: the count line after an open-dates answer ends `Yo
 Source: `src/assets/js/catalog.js`, plus one rule in `src/css/catalog.css` that keeps the comparison's button at its phone size. No event is added or renamed; `catalog_book_direct_click` reports the checkout press and is sent before the same-tab navigation. Pressing `Book direct` without a group size reports no booking click. Proof: `tests/visual/catalog-card-checkout.spec.js` and the daily checkout-address check in `scripts/recovery/assert-live-smoke.js`, whose rollback message now names both the home page and the catalog.
 
 Anti-claims: the same as the home page button. Open dates come from a cached calendar and are not a quote or a reservation; nothing is reserved until the guest pays on Hostaway.
+
+## 2026-12-20 · Approved design follow-up
+
+Sawyer selected the editorial homepage for src/index.njk. Use “Your place. Your people.” over the real Oasis evening photograph, feature The Oasis and The Coastal first, and keep the phone search and swipe controls. The owner link introduces the renewal review. Preserve the eight homes and all trip parameters. Check title legibility and guest counts across phone and desktop.
+
+This request covers presentation on the existing route. It leaves the SEO batch, metadata, and measurement plan unchanged.
