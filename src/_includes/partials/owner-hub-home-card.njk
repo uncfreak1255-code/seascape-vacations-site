@@ -1,9 +1,0 @@
-<a class="g-owner-home" href="{{ property.pageUrl }}">
-  {% if property.photography and property.photography.photos[0] %}
-  <img src="{{ property.photography.photos[0].src | replace('.webp', '-800.webp') }}" srcset="{{ property.photography.photos[0].src | replace('.webp', '-800.webp') }} 800w, {{ property.photography.photos[0].src }} 1400w" sizes="(min-width: 1051px) 400px, (min-width: 701px) 50vw, calc(100vw - 40px)" width="{{ property.photography.photos[0].width }}" height="{{ property.photography.photos[0].height }}" alt="{{ property.photography.photos[0].alt }}" loading="lazy" decoding="async">
-  {% else %}
-  <span class="g-photo-unavailable">{{ property.name }} photo unavailable</span>
-  {% endif %}
-  <h3>{{ property.name }}</h3>
-  <p>{{ property.city }}</p>
-</a>

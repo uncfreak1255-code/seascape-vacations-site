@@ -128,10 +128,16 @@
     });
     byId("comparison-trip").textContent = tripText() + (isOpen(openHomes[0]) ? " · These dates are open." : " · Dates and prices need confirmation.");
   }
+  var favorites = null;
+  document.addEventListener("saved-filter", function (event) {
+    favorites = event.detail;
+    render();
+  });
   function refreshResults() {
     renderComparison();
     syncUrl();
     syncLinks();
+    document.dispatchEvent(new Event("catalog-results"));
   }
   function render() {
     // Even a render with no date request supersedes an outstanding response.
@@ -144,13 +150,14 @@
     cards.forEach(function (card) {
       var fitsArea = activeFilter === "all" || card.dataset.filters.split("|").includes(activeFilter);
       var fitsGroup = !trip.guests || Number(card.dataset.maxGuests) >= Number(trip.guests);
-      card.hidden = !(fitsArea && fitsGroup);
+      card.hidden = !(fitsArea && fitsGroup && (!favorites || favorites.has(card.dataset.property)));
       if (!card.hidden) count++;
     });
     filters.forEach(function (button) {
       var active = button.dataset.filter === activeFilter;
       button.classList.toggle("active",active); button.setAttribute("aria-pressed",String(active));
     });
+    text.dateOptions(false);
     byId("reset-filter").hidden = activeFilter === "all";
     var checkDates = trip.arrive && trip.depart && count > 0 && !visualTestMode;
     if (checkDates) {
@@ -169,22 +176,9 @@
     refreshResults();
     if (checkDates) applyDateAvailability();
   }
-  function emptyCopy() {
-    return Number(trip.guests) > 16
-      ? "Our largest home sleeps 16. Call us to discuss separate homes for a larger group; availability and suitability need confirmation."
-      : "Try another area or check your group size. Changing dates will not change a home’s maximum capacity.";
-  }
   function showCapacityState(count, availabilityFailed) {
-    var advice = availabilityFailed
-      ? "Availability could not be checked. Confirm it on each booking page"
-      : "Check dates on each booking page";
-    countLabel.textContent = count + (count === 1 ? " home fits" : " homes fit") + " · " + advice;
-    emptyPanel.hidden = count > 0;
+    text.showCapacityState(count, availabilityFailed, trip, favorites);
     if (!count) emit("catalog_no_fit", {reason: "capacity"});
-    if (count === 0) byId("catalog-empty-copy").textContent = emptyCopy();
-    status.textContent = tripText() + (availabilityFailed
-      ? ". Availability could not be checked. Confirm it on the booking page."
-      : ". Availability, fees and the full total are confirmed on the booking page.");
   }
   function visibleCards() {
     return cards.filter(function (card) { return !card.hidden; });
@@ -205,29 +199,32 @@
           var home = bySlug.get(card.dataset.property);
           return !home || home.reason === "no-calendar";
         })) throw new Error("availability check incomplete");
-        var reasons = [];
         candidates.forEach(function (card) {
           var home = bySlug.get(card.dataset.property);
           if (!home.bookable) {
             card.hidden = true;
-            reasons.push(text.reasonSentence(card, home));
           }
         });
         selected = selected.filter(function (slug) {
-          return cards.some(function (card) { return card.dataset.property === slug && !card.hidden; });
+          // A favorite filter only narrows browsing. Still check selected homes for the trip.
+          const home = bySlug.get(slug);
+          return home?.bookable && cards.some(function (card) {
+            return card.dataset.property === slug && (!trip.guests || Number(card.dataset.maxGuests) >= Number(trip.guests));
+          });
         });
         if (selected.length < 2 && dialog.open) dialog.close();
         openHomes = visibleCards().map(function (card) { return card.dataset.property; });
         labels();
         var openCount = openHomes.length;
-        var emptyMessage = text.emptyAvailability(activeFilter);
+        var emptyMessage = favorites ? "No saved homes match these dates and filters." : text.emptyAvailability(activeFilter);
         countLabel.textContent = openCount === 0
           ? emptyMessage
           : openCount + (openCount === 1 ? " home is open for these dates." : " homes are open for these dates.")
             + (trip.guests ? " You’ll see the full price before you pay." : " Choose your group size to book.");
         emptyPanel.hidden = openCount > 0;
         if (!openCount) emit("catalog_no_fit", {reason: "dates"});
-        byId("catalog-empty-copy").textContent = reasons.slice(0, 6).join(" ") || "Try different dates, or call us.";
+        text.dateOptions(!openCount, candidates, bySlug);
+        byId("catalog-empty-copy").textContent = tripText() + ". " + emptyMessage;
         status.textContent = tripText() + ". " + (openCount === 0 ? emptyMessage : "Open homes are shown below.");
         refreshResults();
         if (openCount && trip.guests) import("./catalog-quote.js").then(({showTotals}) => {
@@ -302,7 +299,7 @@
     if (!form.reportValidity()) return;
     trip = { arrive:arrive.value, depart:depart.value, guests:guests.value };
     rememberTrip(); render(); emit("catalog_trip_update",{guest_count:Number(guests.value)||0,has_dates:Boolean(arrive.value)});
-    // Closes the phone trip sheet before focus moves to the results heading.
+    // Close before moving focus.
     if (event) document.dispatchEvent(new CustomEvent("trip-applied"));
     if (event) { heading.focus(); heading.scrollIntoView(); }
   }
@@ -321,7 +318,7 @@
   depart.addEventListener("input",datesEdited);
   arrive.addEventListener("input",datesEdited);
   byId("clear-dates").addEventListener("click",function() {
-    arrive.value=""; depart.value=""; depart.setCustomValidity(""); depart.min=today; trip.arrive=""; trip.depart=""; rememberTrip(); render();
+    arrive.value=""; depart.value=""; depart.dispatchEvent(new Event("input", {bubbles:true})); depart.setCustomValidity(""); depart.min=today; trip.arrive=""; trip.depart=""; rememberTrip(); render();
   });
   byId("reset-filter").addEventListener("click",function() {
     root.querySelector('[data-filter="all"]').click();

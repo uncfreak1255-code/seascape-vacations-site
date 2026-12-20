@@ -40,7 +40,7 @@ test("home-desktop.css keeps the grid visible and never autoplays", () => {
   assert.match(css, /box-shadow:0 1px 2px rgba\(0,0,0,\.06\), 0 6px 20px rgba\(0,0,0,\.10\)/);
   assert.doesNotMatch(js, /setInterval|setTimeout/);
   assert.match(js, /duration:250/);
-  assert.match(deck, /function showingList\(\) \{ return true; \}/);
+  assert.match(deck, /root\.classList\.add\('hd-ready', 'hd-open'\)/);
   assert.match(visualDeck, /keeps the full home grid visible without flip-through controls/);
   assert.doesNotMatch(visualDeck, /See all homes', exact: true \}\)\.click\(/);
   assert.doesNotMatch(transitions, /See all homes/);

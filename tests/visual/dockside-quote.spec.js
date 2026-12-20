@@ -19,7 +19,7 @@ test('Dockside handoff is ready with a pending quote and stale prices disappear 
   await page.route('**/dockside-quote?*', async route => {
     if (new URL(route.request().url()).searchParams.get('guests') === '11') {
       await pending;
-      return route.fulfill({json:{total:7393.01}});
+      return route.fulfill({json:{total:7393.01,beforeTax:6542.49}});
     }
     return route.fulfill({status:503,body:'{}'});
   });
@@ -32,13 +32,17 @@ test('Dockside handoff is ready with a pending quote and stale prices disappear 
   await expect(link).toHaveAttribute('href', /checkout\/206016.*numberOfGuests=11/);
   const box = await link.boundingBox();
   release();
-  await expect(bar).toContainText('$7,393.01 total');
+  await expect(bar).toContainText('$6,542.49 before taxes');
   expect(await link.boundingBox()).toEqual(box);
+  await page.locator('.g-mobile-dates').click();
+  await expect(page.locator('#g-sheet-trip .g-trip-total')).toContainText('7 nights · 11 guests · $7,393.01');
+  await page.locator('#g-sheet-trip .g-sheet-close').click();
   const failed = page.waitForResponse('**/dockside-quote?*');
   await page.locator('form[data-booking-url] .g-guests').selectOption('10',{force:true});
   await failed;
+  await expect(page.locator('#g-sheet-trip .g-trip-total')).toHaveText('');
   expect(await page.evaluate(() => window.quoteStarts)).toEqual(['11', '10']);
-  await expect(bar).not.toContainText('$7,393.01');
+  await expect(bar).not.toContainText('$6,542.49');
   await expect(link).toHaveAttribute('href', /checkout\/206016.*numberOfGuests=10/);
 });
 

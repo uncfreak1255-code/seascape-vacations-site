@@ -30,6 +30,7 @@
     "verify:recovery:live": "node scripts/recovery/assert-live-smoke.js https://seascape-vacations.com",
     "verify:preview-surface": "node scripts/recovery/assert-preview-surface.js",
     "verify:recovery:entity-live": "node scripts/recovery/assert-live-entity-schema-coverage.js https://seascape-vacations.com",
+    "verify:pricing:live": "node scripts/live/verify-pricing.js",
     "verify:direct-booking-events": "node scripts/recovery/assert-direct-booking-event-smoke.js https://seascape-vacations.com",
     "verify:owner-funnel-routes": "node scripts/recovery/assert-owner-funnel-routes.js",
     "verify:merge-live": "node scripts/recovery/merge-live-state.js",

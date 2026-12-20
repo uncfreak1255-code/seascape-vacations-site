@@ -16,7 +16,7 @@ const moneyRoutes = [
   {
     slug: "property-management",
     path: "/property-management/",
-    readySelector: "#owner-cta",
+    readySelector: "#owner-title",
     screenshot: {
       maxDiffPixels: 30_000,
       maxDiffPixelRatio: 0.003,

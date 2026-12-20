@@ -48,8 +48,8 @@
 
   // guest.js writes why a stay was refused on the booking card, which phones hide.
   function refusal(states) { return states.indexOf(form.dataset.availabilityState) > -1 ? status.textContent : ''; }
-  function openDates() {
-    calendar.open(phone.matches ? form.dataset.notice || refusal(['invalid', 'restricted', 'booked']) : '', show);
+  function openDates(departure) {
+    calendar.open(phone.matches ? form.dataset.notice || refusal(['invalid', 'restricted', 'booked']) : '', show, departure === true);
   }
 
   // Guests: a draft count, kept only by Save.
@@ -125,6 +125,19 @@
       tripSheet.body.innerHTML = ['Dates', 'Guests'].map(function (name) {
         return '<div class="g-trip-row"><div><strong>' + name + '</strong><span></span></div><button type="button" class="g-trip-change" data-trip-change="' + name.toLowerCase() + '" aria-haspopup="dialog"></button></div>';
       }).join('');
+      var quote = doc.querySelector('.g-booking-fine');
+      if (quote) {
+        var total = doc.createElement('p');
+        total.setAttribute('role', 'status');
+        total.className = 'g-trip-total';
+        tripSheet.body.appendChild(total);
+        function updateTotal() {
+          total.textContent = quote.dataset.stayTotal || '';
+          total.hidden = !total.textContent;
+        }
+        new MutationObserver(updateTotal).observe(quote, { attributes: true, attributeFilter: ['data-stay-total'] });
+        updateTotal();
+      }
       tripSheet.foot.hidden = false;
       tripSheet.foot.innerHTML = '<button type="button" class="g-button btn-brand g-sheet-save"></button>';
       tripSheet.go = tripSheet.foot.querySelector('button');
@@ -166,7 +179,7 @@
     var t = e.target.closest('[data-dates-open]');
     if (!t) return;
     // The bar shows the saved trip, so tapping it shows what can be changed.
-    if (phone.matches && t.matches('.g-mobile-dates') && (dateText() || guests.value)) openTrip(); else openDates();
+    if (phone.matches && t.matches('.g-mobile-dates') && (dateText() || guests.value)) openTrip(); else openDates(t === hits[1].hit);
   });
   if (cta) cta.addEventListener('click', function (e) {
     var step = phone.matches && next();

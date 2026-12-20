@@ -1,12 +1,16 @@
 # Brief: owner hub says who runs your home
 
-- lifecycle: draft
+- lifecycle: completed
 - task scope: reader copy on `/property-management/` only: the hero line, the review-panel wording, the "Why" section (moved above the service list) and one new FAQ. No title, H1, layout, CSS, form field, tracking, fee, rental-price or legal wording change. Draft for Sawyer's review (#1290); it stops at a PR.
-- completion or successor: set `completed` with the PR number when Sawyer approves and it merges.
+- completion or successor: Combined into #1295 with the approved single-photo layout. Track release in #1302.
 
 ## December 18 revision for #1290
 
-Place the existing fee section after the managed homes and before the revenue review. Keep all figures, qualifications, terms, FAQ answers and schema unchanged. The broader copy hold and measurement window remain in effect. Stop at the updated PR.
+Place the existing fee section after the managed homes and before the revenue review. Keep all figures, qualifications, terms, FAQ answers and schema unchanged. This revision held the broader copy for review until the December 19 decision below.
+
+## Combined preview on #1295
+
+Use the single-photo layout with the team explanation before services, home links before fees and the same inquiry form. The original three-column and photo-card instructions below describe #1291 only. On December 19 Sawyer approved the design, team copy and FAQ assigning roles in #1295. See #1302 for the release request. Keep #1245 redirects, noindex changes and new service text separate until its measurement hold is resolved. Retain the #1291 measurement plan when the final source is approved.
 
 ## Content Gate Inputs
 
@@ -69,15 +73,13 @@ Place the existing fee section after the managed homes and before the revenue re
 | Design/format strategy | Reuse the existing three-column block and FAQ list |
 | Seascape proof available | Hub owner offer sections 2, 4, 6 and 7 |
 | Tools/plugins used | Hub source read, built-site review search, `page-cro`, `owner-proof-integrity` |
-| Decision and reason | Draft for Sawyer's review; the FAQ's role wording needs his and Patrick's confirmation |
+| Decision and reason | Sawyer approved the team and FAQ wording on December 19 in the combined review. The six-week measurement starts on publication. |
 
 ## Source Files Changed In This Batch
 
 - `src/property-management/index.njk`
 - `src/_includes/partials/owner-management-faq.njk`
 - `src/_includes/partials/owner-hub-why.njk`
-- `src/_includes/partials/owner-hub-home-card.njk`
+- `src/css/owner-hub.css`
 - `scripts/enforcement/owner-acquisition.test.js`
 - `tests/visual/accessibility.spec.js`
-- `docs/status/page-ledger.json`
-- `tests/visual/__screenshots__/{desktop,mobile}-chromium/visual.spec.js/property-management.png` (refreshed by the `update-visual-baselines` workflow, runs 50198468105 and 50304664128)

@@ -97,7 +97,7 @@ before review or merge. Use native reasoning with the active brief and
 
 1. **Draft the copy** around the reader decision, argument, and CTA
 2. **Remove internal wording** to strip repo notes, internal labels, and process-heavy wording out of visible copy
-3. **Check voice and specificity** for the final anti-slop pass on rhythm, fake specificity, and obvious AI texture
+3. **Check voice and specificity** for the final anti-slop pass on rhythm, fake specificity, and obvious AI texture. Run the `CONTENT.md` pre-publish checklist before the Voice Editor.
 
 If the copy still sounds like a review template or repo note after step 3, rewrite it before you ask lint or a human to bless it.
 If Page Builder can trace a sentence back to a role card, session prompt, or helper-note template more easily than to the brief, rewrite it before it lands in source.

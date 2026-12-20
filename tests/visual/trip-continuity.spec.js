@@ -145,6 +145,9 @@ async function open(page, route) {
 test('a remembered trip follows the guest to pages opened without one', async ({ page }) => {
   await visit(page, '/properties/dockside-dreams/?' + trip);
   await open(page, '/');
+  await expect(page.locator('#home-trip-arrive')).toHaveValue('');
+  await openTripSheet(page);
+  await page.locator('.trip-resume').click();
   expectTrip(page.url());
   await expect(page.locator('#home-trip-arrive')).toHaveValue('2026-12-05');
   await expect(page.locator('#home-trip-depart')).toHaveValue('2026-12-12');
@@ -192,6 +195,8 @@ test('a shared shortlist or a rejected trip link is not given the remembered dat
   await expect(page.locator('#trip-arrive')).toHaveValue('');
   // Neither visit replaced the trip this guest chose earlier.
   await open(page, '/');
+  await openTripSheet(page);
+  await page.locator('.trip-resume').click();
   await expect(page.locator('#home-trip-arrive')).toHaveValue('2026-12-05');
 });
 

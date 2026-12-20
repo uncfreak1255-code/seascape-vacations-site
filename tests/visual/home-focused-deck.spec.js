@@ -85,7 +85,7 @@ test('keyboard focus on a listing card never hides the rest of the grid', async 
 test('home card keeps its CTA arrow aligned', async ({ page, isMobile }) => {
   await registerStableNetwork(page); await page.goto('/');
   const root = page.locator('[data-home-deck]');
-  const link = root.locator('.g-postcard[data-active="true"] [data-deck-explore]');
+  const link = root.locator('.g-postcard [data-deck-explore]').first();
   if (!isMobile) {
     await expect(link).toBeHidden();
     return;

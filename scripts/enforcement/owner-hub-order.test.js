@@ -14,3 +14,11 @@ test("owner hub introduces the team and work, then homes, fees and review", () =
     previous = index;
   }
 });
+
+test("owner offer identifies who reads the request", () => {
+  // The offer leads. Fees follow the portfolio.
+  assert.match(ownerLanding, /homeCountWord.*two owners run it themselves/);
+  assert.equal(ownerLanding.includes("Send us your listing. We send back a one-page review."), true);
+  assert.equal(ownerLanding.includes("owner-fee-section.njk"), true);
+  assert.match(ownerLanding, /Sawyer or Patrick reads your request/);
+});

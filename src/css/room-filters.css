@@ -1,0 +1,8 @@
+.guest-site .g-gallery-frame .home-heart{right:16px;top:16px}
+@media(max-width:700px){
+ .guest-site .g-gallery-frame .home-heart{right:112px;top:8px}
+}
+.room-tabs{display:flex;gap:10px;overflow:auto;margin:4px 0 18px}
+.room-tabs button{flex:none;white-space:nowrap}
+.guest-site .room-tabs button[aria-pressed=true]{color:white;background:var(--g-ink)}
+.g-booklet-focus .room-tabs,.g-photo-dialog .g-photo-grid img[hidden]{display:none}

@@ -30,6 +30,9 @@ This is required for deploy-sensitive site work.
 ## 2. Run production smoke
 
 - [ ] `npm run verify:recovery:live`
+- [ ] For pricing changes, run `npm run verify:pricing:live` after confirming the deployed revision. The existing daily Live Smoke also runs it. Compare each home's desktop heading and phone bar for four guests with that stay's checkout charges after discounts and before taxes. Check the tax-inclusive total too. Stop before payment. Missing availability, changed dates, a new charge format or even a one-cent difference leaves proof incomplete.
+- [ ] The pricing PR author owns verification through deployment. Post the source merge and pending status on the original issue, then attach the deployed revision, dates, eight results and run link before closing. Investigate failures on the same issue and link the daily failure report if present.
+
 - [ ] `npm run verify:direct-booking-events`
 - [ ] `npm run verify:owner-funnel-routes`
 - [ ] For a change to one page, also fetch that production URL and confirm
