@@ -34,7 +34,7 @@ test('open dates with a group size send every open card to the priced checkout i
   await page.exposeFunction('__recordOutbound', event => { events.push(event); });
   await visit(page, dates + '&guests=6&compare=dockside-dreams,sarasota-luxe,the-oasis');
   await expect(count(page)).toHaveText('3 homes are open for these dates. You’ll see the full price before you pay.');
-  await expect(cardButtons(page)).toHaveText(['Book these dates', 'Book these dates', 'Book these dates']);
+  await expect(cardButtons(page)).toHaveText(['Book direct', 'Book direct', 'Book direct']);
 
   const cards = await links(cardButtons(page));
   expect(cards.map(link => link.slug).sort()).toEqual([...open].sort());
@@ -49,7 +49,7 @@ test('open dates with a group size send every open card to the priced checkout i
     expect(url.searchParams.get('sv_handoff_id')).toBeTruthy();
     expect(link.target).toBeNull();
     expect(link.event).toBe('catalog_book_direct_click');
-    expect(link.label).toMatch(/^Book these dates for \S/);
+    expect(link.label).toMatch(/^Book direct for \S/);
   }
 
   // The comparison keeps only the open homes and its buttons match the cards.
@@ -59,7 +59,7 @@ test('open dates with a group size send every open card to the priced checkout i
   expect(compared.map(link => link.slug)).toEqual(['dockside-dreams', 'sarasota-luxe']);
   for (const link of compared) {
     expect(new URL(link.href).pathname).toBe('/checkout/' + listingIds[link.slug]);
-    expect(link.text).toBe('Book these dates');
+    expect(link.text).toBe('Book direct');
     expect(link.target).toBeNull();
   }
   await page.locator('#close-comparison').click();
@@ -86,7 +86,7 @@ test('open dates without a group size ask for the group, then book', async ({ pa
   await page.exposeFunction('__recordOutbound', event => { events.push(event); });
   await visit(page, dates);
   await expect(count(page)).toHaveText('3 homes are open for these dates. Choose your group size to book.');
-  await expect(cardButtons(page)).toHaveText(['Book these dates', 'Book these dates', 'Book these dates']);
+  await expect(cardButtons(page)).toHaveText(['Book direct', 'Book direct', 'Book direct']);
   for (const link of await links(cardButtons(page))) {
     expect(link.raw).toBe('#trip-guests');
     expect(link.event).toBeNull();
@@ -113,7 +113,7 @@ test('open dates without a group size ask for the group, then book', async ({ pa
 
 test('a group size chosen while dates are open applies at once, every time it changes', async ({ page }) => {
   await visit(page, dates);
-  await expect(cardButtons(page)).toHaveText(['Book these dates', 'Book these dates', 'Book these dates']);
+  await expect(cardButtons(page)).toHaveText(['Book direct', 'Book direct', 'Book direct']);
   await openTripSheet(page);
   for (const size of ['6', '4']) {
     await page.locator('#trip-guests').selectOption(size);
@@ -127,7 +127,7 @@ test('a group size chosen while dates are open applies at once, every time it ch
 
 test('dates edited but not searched again take the booking buttons back to "Check dates"', async ({ page }) => {
   await visit(page, dates + '&guests=6&compare=dockside-dreams,sarasota-luxe');
-  await expect(cardButtons(page)).toHaveText(['Book these dates', 'Book these dates', 'Book these dates']);
+  await expect(cardButtons(page)).toHaveText(['Book direct', 'Book direct', 'Book direct']);
   await expect(availableLabels(page)).toHaveCount(3);
   await openTripSheet(page);
   await page.locator('#trip-depart').fill('2026-11-16');
@@ -153,7 +153,7 @@ test('dates edited but not searched again take the booking buttons back to "Chec
   // Searching again with the new dates books the new dates.
   await openTripSheet(page);
   await page.locator('#catalog-trip-form [type="submit"]').click();
-  await expect(cardButtons(page)).toHaveText(['Book these dates', 'Book these dates', 'Book these dates']);
+  await expect(cardButtons(page)).toHaveText(['Book direct', 'Book direct', 'Book direct']);
   for (const link of await links(cardButtons(page))) {
     expect(new URL(link.href).pathname).toBe('/checkout/' + listingIds[link.slug]);
     expect(new URL(link.href).searchParams.get('end')).toBe('2026-11-16');
@@ -198,7 +198,7 @@ test('with no group size, an unsearched date edit does not ask for the group siz
 
 test('a group size changed while edited dates wait is not booked until the next search', async ({ page }) => {
   await visit(page, dates + '&guests=6&compare=dockside-dreams,sarasota-luxe');
-  await expect(cardButtons(page)).toHaveText(['Book these dates', 'Book these dates', 'Book these dates']);
+  await expect(cardButtons(page)).toHaveText(['Book direct', 'Book direct', 'Book direct']);
   await openTripSheet(page);
   await page.locator('#trip-depart').fill('2026-11-16');
   await page.locator('#trip-guests').selectOption('4');
@@ -220,7 +220,7 @@ test('a group size changed while edited dates wait is not booked until the next 
 
   await openTripSheet(page);
   await page.locator('#catalog-trip-form [type="submit"]').click();
-  await expect(cardButtons(page)).toHaveText(['Book these dates', 'Book these dates', 'Book these dates']);
+  await expect(cardButtons(page)).toHaveText(['Book direct', 'Book direct', 'Book direct']);
   for (const link of await links(cardButtons(page))) {
     expect(new URL(link.href).pathname).toBe('/checkout/' + listingIds[link.slug]);
     expect(new URL(link.href).searchParams.get('numberOfGuests')).toBe('4');
@@ -229,7 +229,7 @@ test('a group size changed while edited dates wait is not booked until the next 
 
 test('a first group size chosen while edited dates wait does not bring back the ask', async ({ page }) => {
   await visit(page, dates);
-  await expect(cardButtons(page)).toHaveText(['Book these dates', 'Book these dates', 'Book these dates']);
+  await expect(cardButtons(page)).toHaveText(['Book direct', 'Book direct', 'Book direct']);
   await openTripSheet(page);
   await page.locator('#trip-depart').fill('2026-11-16');
   await page.locator('#trip-guests').selectOption('6');
@@ -254,7 +254,7 @@ test('a group size changed while the dates check is running is not booked with t
 
   await openTripSheet(page);
   await page.locator('#catalog-trip-form [type="submit"]').click();
-  await expect(cardButtons(page)).toHaveText(['Book these dates', 'Book these dates', 'Book these dates']);
+  await expect(cardButtons(page)).toHaveText(['Book direct', 'Book direct', 'Book direct']);
   for (const link of await links(cardButtons(page))) {
     expect(new URL(link.href).pathname).toBe('/checkout/' + listingIds[link.slug]);
     expect(new URL(link.href).searchParams.get('numberOfGuests')).toBe('4');
@@ -288,7 +288,7 @@ test('flexible dates keep "Check dates", and clearing open dates puts it back', 
   }
 
   await page.goto('/properties/?' + dates + '&guests=6', { waitUntil: 'networkidle' });
-  await expect(cardButtons(page)).toHaveText(['Book these dates', 'Book these dates', 'Book these dates']);
+  await expect(cardButtons(page)).toHaveText(['Book direct', 'Book direct', 'Book direct']);
   await openTripSheet(page);
   await page.locator('#clear-dates').click();
   const cleared = await links(cardButtons(page));
@@ -318,7 +318,7 @@ test('Sarasota party above eight can ask with the original trip and return to ch
   expect(email.searchParams.get('body')).toContain('arrive=2026-11-07&depart=2026-11-14');
   await form.locator('.g-guests').selectOption('8', { force: true });
   await expect(page.locator('[data-property-checkout]')).toHaveAttribute('href', /checkout\/135881.*numberOfGuests=8/);
-  await expect(action).toHaveText('Book these dates');
+  await expect(action).toHaveText('Book direct');
 });
 
 test('Sarasota party of nine gets group help from cards and comparison without a booking event', async ({ page }) => {

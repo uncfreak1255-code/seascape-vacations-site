@@ -27,7 +27,7 @@ test('weather keeps the correct Dockside trip and booking destination',async({pa
   const sticky=page.locator('.g-mobile-booking [data-booking-action]');
   await expect(sticky).toHaveAttribute('href',/book\.seascape-vacations\.com\/checkout\/206016/);
   await sticky.click();
- }else{await page.getByRole('button',{name:'Book these dates',exact:true}).click();}
+ }else{await page.getByRole('button',{name:'Book direct',exact:true}).click();}
  await page.waitForURL(/book\.seascape-vacations\.com\/checkout\/206016/);const target=new URL(page.url());expect(target.searchParams.get('start')).toBe('2026-11-30');expect(target.searchParams.get('end')).toBe('2026-12-05');expect(target.searchParams.get('numberOfGuests')).toBe('4');
 });
 test('weather B retains every monthly value without JavaScript',async({browser})=>{

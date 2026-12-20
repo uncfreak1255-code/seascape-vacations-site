@@ -15,7 +15,7 @@ test('family guide restores a returning guest trip before initializing its form'
   await expect(page.locator('#trip-guests')).toHaveValue('12');
   await expect(page.locator('[data-property="bradenton-pool-home"]')).toBeHidden();
   const action = page.locator('[data-property="dockside-dreams"] .catalog-check-dates');
-  await expect(action).toHaveText('Book these dates');
+  await expect(action).toHaveText('Book direct');
   const target = new URL(await action.getAttribute('href'));
   expect(target.pathname).toBe('/checkout/206016');
   expect(target.searchParams.get('numberOfGuests')).toBe('12');
@@ -47,7 +47,7 @@ test('family guide carries the trip to Dockside and compares only its four homes
   await page.locator('#trip-guests').selectOption('4');
   await page.locator('#catalog-trip-form button[type=submit]').click();
   const dockside = page.locator('[data-property="dockside-dreams"] .catalog-check-dates');
-  await expect(dockside).toHaveText('Book these dates');
+  await expect(dockside).toHaveText('Book direct');
   await page.locator('[data-compare="dockside-dreams"]').click();
   await page.locator('[data-compare="the-oasis"]').click();
   await page.locator('#open-comparison').click();

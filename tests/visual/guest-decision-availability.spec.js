@@ -62,7 +62,7 @@ test("a Sarasota availability miss can show all stays without changing the trip"
   await reset.click();
   await expect(page).toHaveURL(new RegExp("/properties/\\?" + itinerary + "$"));
   await expect(page.locator("#catalog-heading")).toBeFocused();
-  const coastal = page.getByRole("link", { name: "Book these dates for The Coastal" });
+  const coastal = page.getByRole("link", { name: "Book direct for The Coastal" });
   await expect(coastal).toBeVisible();
   expect(trip(await coastal.getAttribute("href"))).toEqual({ start: "2027-05-04", end: "2027-05-08", guests: "4" });
 });
@@ -108,7 +108,7 @@ test("a slow catalog quote shows for an open home without delaying its exact-tri
   expect(request.searchParams.get("guests")).toBe("4");
   await expect(page.locator('#catalog-grid [data-catalog-total="dockside-dreams"]')).toContainText("Checking");
 
-  await page.getByRole("link", { name: "Book these dates for Dockside Dreams" }).click();
+  await page.getByRole("link", { name: "Book direct for Dockside Dreams" }).click();
   await expect(page).toHaveTitle("Checkout");
   const checkout = new URL(page.url());
   expect(checkout.searchParams.get("start")).toBe("2027-02-06");
@@ -167,7 +167,7 @@ test("a quote outage restores the full-price disclosure and leaves checkout avai
   await dockside.locator("[data-catalog-total]").scrollIntoViewIfNeeded();
   await quoteRequested;
   await expect(dockside.locator("[data-catalog-total]")).toHaveText("Full price, fees and cancellation terms on the booking page.");
-  await dockside.getByRole("link", { name: "Book these dates for Dockside Dreams" }).click();
+  await dockside.getByRole("link", { name: "Book direct for Dockside Dreams" }).click();
   await expect(page).toHaveTitle("Checkout");
   const checkout = new URL(page.url());
   expect(checkout.searchParams.get("numberOfGuests")).toBe("4");
