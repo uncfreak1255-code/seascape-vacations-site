@@ -2,6 +2,12 @@
 
 This file is for every agent, bot or person who writes or edits words on seascape-vacations.com. It does for words what `DESIGN.md` does for looks.
 
+Use Seascape's brand voice for the site and for both owner and guest marketing. Reserve Sawyer's
+personal voice for messages he sends. For a campaign landing page, continue the existing brief
+and follow [Hub's marketing guide](https://github.com/uncfreak1255-code/seascape-hub/blob/main/docs/agent-rails/marketing-brand-settings.md).
+Keep the campaign's audience and action aligned. Advertising layouts can vary. Site pages still
+follow `DESIGN.md` and the checks below. Routine page edits need no marketing plugin.
+
 It sits on top of the rules that already exist. Read them in this order:
 
 1. This file, for the voice, the patterns and the hard rules.
