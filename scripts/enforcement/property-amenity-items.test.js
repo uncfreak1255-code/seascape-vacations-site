@@ -165,6 +165,25 @@ test("sleeping cards keep every room and assign each bedroom photo at most once"
   }
 });
 
+test("every published home assigns a unique bedroom photo to each sleeping card", () => {
+  for (const home of properties) {
+    const rooms = sleepingRooms(home.guestFacts?.sleeping || [], home.photography.photos);
+    const srcs = rooms.map((room) => room.photo && room.photo.src);
+    assert.ok(srcs.every(Boolean), `${home.slug}: a sleeping card is still icon-only`);
+    assert.equal(new Set(srcs).size, srcs.length, `${home.slug}: a sleeping photo repeats`);
+  }
+  const dockside = properties.find((home) => home.slug === "dockside-dreams");
+  const docksideRooms = sleepingRooms(dockside.guestFacts.sleeping, dockside.photography.photos);
+  assert.equal(docksideRooms[1].photo.src, "/images/homes/dockside-dreams/28.webp");
+  assert.equal(docksideRooms[2].photo.src, "/images/homes/dockside-dreams/31.webp");
+  assert.equal(docksideRooms[3].photo.src, "/images/homes/dockside-dreams/24.webp");
+  const river = properties.find((home) => home.slug === "river-house");
+  const riverRooms = sleepingRooms(river.guestFacts.sleeping, river.photography.photos);
+  assert.equal(riverRooms[0].photo.src, "/images/homes/river-house/17.webp");
+  assert.equal(riverRooms[2].photo.src, "/images/homes/river-house/25.webp");
+  assert.equal(river.photography.photos.some((photo) => photo.src.endsWith("/17.webp") || photo.src.endsWith("/25.webp")), false);
+});
+
 test("an unmatched sleeping room keeps the bed icon instead of borrowing another bedroom photo", () => {
   const rooms = sleepingRooms(
     ["Bedroom 1: one king bed with ensuite bathroom", "Bedroom 4: two full-over-full bunk beds"],

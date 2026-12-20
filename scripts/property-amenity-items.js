@@ -230,9 +230,79 @@ function sleepingPhotoScore(parts, photo) {
   return score;
 }
 
-// One card per sleeping room: name, beds, and a verified bedroom/bunk photo when the caption matches.
+// Airbnb "Where you'll sleep" photos, used when the site caption is generic.
+// Same-bed rooms whose site numbers do not match Airbnb stay interchangeable.
+const SLEEPING_PHOTO_ASSIGNMENTS = {
+  "dockside-dreams": {
+    "Bedroom 2": "/images/homes/dockside-dreams/28.webp",
+    "Bedroom 3": "/images/homes/dockside-dreams/31.webp",
+    "Bedroom 4": "/images/homes/dockside-dreams/24.webp"
+  },
+  "the-oasis": {
+    "Bedroom 2": "/images/homes/the-oasis/23.webp",
+    "Bedroom 4": "/images/homes/the-oasis/25.webp"
+  },
+  "sarasota-luxe": {
+    "Bedroom 1": "/images/homes/sarasota-luxe/18.webp",
+    "Bedroom 2": "/images/homes/sarasota-luxe/07.webp",
+    "Bedroom 3": "/images/homes/sarasota-luxe/04.webp"
+  },
+  "river-house": {
+    "Bedroom 1": "/images/homes/river-house/17.webp",
+    "Bedroom 2": "/images/homes/river-house/14.webp",
+    "Bedroom 3": "/images/homes/river-house/25.webp"
+  },
+  "bradenton-pool-home": {
+    "Bedroom 2": "/images/homes/bradenton-pool-home/15.webp"
+  }
+};
+
+// River House king and queen shots stay off the curated gallery (#1308).
+const SLEEPING_EXTRA_PHOTOS = {
+  "/images/homes/river-house/17.webp": {
+    src: "/images/homes/river-house/17.webp",
+    sourceUrl: "https://bookingenginecdn.hostaway.com/listing/51916-135880-Jluyx39g6SUT5ptLznYnKQF--JJeMA2oOn--7P6kHfXz0-6762100a90ffb",
+    alt: "River House — King bedroom with blue bedding",
+    width: 1400,
+    height: 933
+  },
+  "/images/homes/river-house/25.webp": {
+    src: "/images/homes/river-house/25.webp",
+    sourceUrl: "https://bookingenginecdn.hostaway.com/listing/51916-135880-2EdnBP5NgblNV4--JgxLOmuakAHoNsyi3sS12FPvGPVY-676210755edc4",
+    alt: "River House — Queen bedroom with striped bedding",
+    width: 1400,
+    height: 934
+  }
+};
+
+function homeSlugFromPhotos(photos) {
+  const src = photos && photos[0] && photos[0].src;
+  const match = String(src || "").match(/\/images\/homes\/([^/]+)\//);
+  return match ? match[1] : null;
+}
+
+function sleepingPhotoPool(photos) {
+  const pool = [...(photos || [])];
+  const seen = new Set(pool.map((photo) => photo.src));
+  const slug = homeSlugFromPhotos(photos);
+  const assigned = SLEEPING_PHOTO_ASSIGNMENTS[slug] || {};
+  for (const src of Object.values(assigned)) {
+    if (seen.has(src)) continue;
+    const extra = SLEEPING_EXTRA_PHOTOS[src];
+    if (extra) {
+      pool.push(extra);
+      seen.add(src);
+    }
+  }
+  return pool;
+}
+
+// One card per sleeping room: caption match first, then a verified Airbnb room photo.
 function sleepingRooms(rooms, photos) {
-  const bedPhotos = (photos || []).filter((photo) => /\b(bed|bunk|sleep)/i.test(photoCaption(photo)));
+  const pool = sleepingPhotoPool(photos);
+  const bedPhotos = pool.filter((photo) => /\b(bed|bunk|sleep)/i.test(photoCaption(photo)));
+  const bySrc = new Map(pool.map((photo) => [photo.src, photo]));
+  const assigned = SLEEPING_PHOTO_ASSIGNMENTS[homeSlugFromPhotos(photos)] || {};
   const used = new Set();
   return (rooms || []).map((room) => {
     const parts = roomParts(room);
@@ -248,6 +318,11 @@ function sleepingRooms(rooms, photos) {
     }
     // Require a verified match; an unmatched room keeps the bed icon.
     if (best < 50) photo = null;
+    if (!photo) {
+      const src = assigned[parts.name];
+      const candidate = src && bySrc.get(src);
+      if (candidate && !used.has(candidate.src)) photo = candidate;
+    }
     if (photo) used.add(photo.src);
     return { name: parts.name, beds: parts.beds, photo };
   });
@@ -263,6 +338,7 @@ module.exports = {
   photoCaption,
   roomPhotos,
   sleepingRooms,
+  SLEEPING_PHOTO_ASSIGNMENTS,
   AMENITIES,
   CATEGORY_ORDER
 };
