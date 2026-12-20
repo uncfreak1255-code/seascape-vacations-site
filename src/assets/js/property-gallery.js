@@ -2,7 +2,7 @@
   'use strict';
   var root = document.querySelector('.g-gallery');
   if (!root) return;
-  var slides = root.querySelectorAll('.g-gallery-photo');
+  var slides = root.children;
   var count = document.querySelector('[data-gallery-count]');
   var total = slides.length;
   var mq = window.matchMedia && window.matchMedia('(max-width:700px)');
@@ -31,7 +31,7 @@
         if (entry.isIntersecting) setCount([].indexOf.call(slides, entry.target) + 1);
       });
     }, { root: root, threshold: 0.6 });
-    slides.forEach(function (slide) { io.observe(slide); });
+    for (var slide of slides) io.observe(slide);
   } else for (var i = 0; i < total; i++) around(i);
   if (mq && mq.addEventListener) mq.addEventListener('change', sync);
   root.addEventListener('keydown', function (event) {

@@ -44,14 +44,16 @@ test('the phone room row names each photo and opens the photo viewer', async ({ 
   await expect(page.locator('.g-photo-dialog[open]')).toHaveCount(1);
 });
 
-test('desktop keeps clay tiles and shows the room photo row', async ({ page }, testInfo) => {
+test('desktop keeps clay tiles and puts room photos in the gallery', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name.includes('mobile'), 'desktop only');
   await page.goto('/properties/dockside-dreams/?visual-test=1');
   await expect(page.locator('.g-highlight-photo:visible')).toHaveCount(0);
-  // Airbnb-style polish: room photos stay visible on desktop (not phone-only).
-  const roomRow = page.locator('.g-room-photos');
-  await expect(roomRow).toBeVisible();
-  expect(await roomRow.locator('.g-room-photo').count()).toBeGreaterThanOrEqual(3);
+  await expect(page.locator('.g-room-photos')).toBeHidden();
+  await page.locator('[data-sleep-gallery]').click();
+  await page.getByRole('button', { name: 'Bedrooms', exact: true }).click();
+  const bedrooms = page.locator('.g-photo-dialog img:visible');
+  expect(await bedrooms.count()).toBeGreaterThanOrEqual(3);
+  await page.keyboard.press('Escape');
   await expect(page.locator('.g-highlights li .g-highlight-clay:visible')).toHaveCount(4);
   await expect(page.locator('.g-highlights li .ui-icon:visible')).toHaveCount(0);
 });

@@ -283,6 +283,14 @@ module.exports = function(eleventyConfig) {
   eleventyConfig.addFilter("propertyAmenityGroups", require("./scripts/property-amenity-items").propertyAmenityGroups);
   eleventyConfig.addFilter("propertyHighlights", require("./scripts/property-amenity-items").propertyHighlights);
   eleventyConfig.addFilter("roomPhotos", require("./scripts/property-amenity-items").roomPhotos);
+  eleventyConfig.addFilter("galleryOrder", (photos, ids) => {
+    if (!ids) return photos;
+    const lead = ids.split(" ").map(id => photos.find(photo => photo.src.endsWith(`/${id}.webp`)));
+    if (lead.includes(undefined) || new Set(lead).size !== lead.length) {
+      throw new Error(`Invalid property gallery selection: ${ids}`);
+    }
+    return [...lead, ...photos.filter(photo => !lead.includes(photo))];
+  });
   eleventyConfig.addFilter("sleepingRooms", require("./scripts/property-amenity-items").sleepingRooms);
   eleventyConfig.addFilter("guestFirstName", require("./scripts/guest-name").guestFirstName);
   eleventyConfig.addFilter("numberWord", require("./scripts/enforcement/home-count-word").numberWord);
