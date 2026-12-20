@@ -29,12 +29,15 @@ test('Dockside handoff is ready with a pending quote and stale prices disappear 
   const link = page.locator('[data-placement="property_mobile_booking"]');
   const bar = page.locator('.g-mobile-booking');
   await expect(link).toBeVisible();
+  await expect(link).toHaveText('Book direct');
   await expect(link).toHaveAttribute('href', /checkout\/206016.*numberOfGuests=11/);
   const box = await link.boundingBox();
   release();
   await expect(bar).toContainText('$6,542.49 before taxes');
   expect(await link.boundingBox()).toEqual(box);
   await page.locator('.g-mobile-dates').click();
+  await expect(page.locator('#g-sheet-trip .g-sheet-sub')).toContainText('Book with Seascape’s local team.');
+  await expect(page.locator('#g-sheet-trip .g-sheet-save')).toHaveText('Book direct');
   await expect(page.locator('#g-sheet-trip .g-trip-total')).toContainText('7 nights · 11 guests · $7,393.01');
   await page.locator('#g-sheet-trip .g-sheet-close').click();
   const failed = page.waitForResponse('**/dockside-quote?*');

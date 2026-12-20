@@ -61,8 +61,8 @@ test('open dates turn every booking button into the priced checkout in the same 
   await page.exposeFunction('__recordOutbound', event => { events.push(event); });
   page.on('request', request => { if (request.url().includes('/booking-availability')) checks.push(request.url()); });
   await visit(page, dates + '&guests=6');
-  await expect(controls(page)).toHaveText(['Book these dates', 'Book these dates', 'Book these dates']);
-  await expect(status(page)).toHaveText('These dates are open. You’ll see the full price on the next screen, before you pay.');
+  await expect(controls(page)).toHaveText(['Book direct', 'Book direct', 'Book direct']);
+  await expect(status(page)).toHaveText('These dates are open. Book with Seascape’s local team. Review the full price before you pay.');
   await page.locator('.g-guests').selectOption('8', { force: true });
   await expect(page.locator('[data-property-checkout]')).toHaveAttribute('href', /numberOfGuests=8/);
   // A changed group size reuses the answer already given for the same dates.
@@ -112,7 +112,7 @@ test('open dates turn every booking button into the priced checkout in the same 
 
 test('open dates without a group size ask for the group before the checkout', async ({ page }, testInfo) => {
   await visit(page, dates);
-  await expect(controls(page)).toHaveText(['Book these dates', 'Book these dates', 'Book these dates']);
+  await expect(controls(page)).toHaveText(['Book direct', 'Book direct', 'Book direct']);
   await expect(status(page)).toHaveText('These dates are open. Choose your group size to book them.');
   expect(await hrefs(anchors(page))).toEqual(['#booking', '#booking']);
   await page.locator('button[data-booking-action]').evaluate((btn) => btn.click());

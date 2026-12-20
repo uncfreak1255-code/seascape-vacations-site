@@ -136,14 +136,14 @@ test('the button answers while the dates are still being checked', async ({ page
   await expect(trip(page).locator('.g-sheet-sub')).toHaveText('Checking these dates.');
   release();
   await expect(trip(page).locator('.g-sheet-sub')).toHaveText(/dates are open/);
-  await expect(trip(page).locator('.g-sheet-save')).toHaveText('Book these dates');
+  await expect(trip(page).locator('.g-sheet-save')).toHaveText('Book direct');
 });
 
 test('the trip sheet books through the same link as the bottom bar, once', async ({ page }) => {
   await calendar(page);
   await stay(page);
   await visit(page, savedTrip);
-  await expect(cta(page)).toHaveText('Book these dates');
+  await expect(cta(page)).toHaveText('Book direct');
   await cta(page).evaluate(node => {
     window.presses = [];
     node.addEventListener('click', event => { event.preventDefault(); event.stopImmediatePropagation(); window.presses.push(node.href); }, true);

@@ -84,7 +84,7 @@
       var open = home && !opening && isOpen(home);
       var assist = Number(trip.guests) > Number(data.confirmAbove);
       if (home && !opening) {
-        text.bookingLabel(link, assist ? "Confirm group" : open ? "Book these dates" : "Check dates");
+        text.bookingLabel(link, assist ? "Confirm group" : open ? "Book direct" : "Check dates");
         if (open || assist) link.removeAttribute("target"); else link.target = "_blank";
       }
       if (assist || (open && !trip.guests)) {
