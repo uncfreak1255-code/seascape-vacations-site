@@ -233,11 +233,6 @@ function sleepingPhotoScore(parts, photo) {
 // Unique leftover bedroom photos. Same-bed rooms stay icon-only until a
 // host-side inventory or property confirmation binds the photo to that room.
 const SLEEPING_PHOTO_ASSIGNMENTS = {
-  "dockside-dreams": {
-    "Bedroom 2": "/images/homes/dockside-dreams/28.webp",
-    "Bedroom 3": "/images/homes/dockside-dreams/31.webp",
-    "Bedroom 4": "/images/homes/dockside-dreams/24.webp"
-  },
   "river-house": {
     "Bedroom 3": "/images/homes/river-house/25.webp"
   },

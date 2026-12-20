@@ -167,7 +167,7 @@ test("sleeping cards keep every room and assign each bedroom photo at most once"
 
 test("verified leftover bedroom photos fill unique rooms and same-bed rooms stay icon-only", () => {
   const expected = {
-    "dockside-dreams": ["/images/homes/dockside-dreams/33.webp", "/images/homes/dockside-dreams/28.webp", "/images/homes/dockside-dreams/31.webp", "/images/homes/dockside-dreams/24.webp"],
+    "dockside-dreams": ["/images/homes/dockside-dreams/33.webp", null, null, null],
     "bradenton-pool-home": ["/images/homes/bradenton-pool-home/14.webp", "/images/homes/bradenton-pool-home/15.webp", "/images/homes/bradenton-pool-home/13.webp"],
     "river-house": [null, null, "/images/homes/river-house/25.webp", "/images/homes/river-house/28.webp"]
   };
