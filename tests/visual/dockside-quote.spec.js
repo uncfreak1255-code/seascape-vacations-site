@@ -1,8 +1,9 @@
 const { test, expect } = require('@playwright/test');
 
-test('Dockside handoff is ready with a pending quote and stale prices disappear on guest change', async ({ page }) => {
+for (const width of [320, 375]) {
+test(`Dockside handoff stays put at ${width}px and stale prices disappear on guest change`, async ({ page }) => {
   await page.clock.setFixedTime(new Date('2027-01-01T12:00:00Z'));
-  await page.setViewportSize({width:375,height:812});
+  await page.setViewportSize({width,height:812});
   await page.route('**/booking-availability?*', r => r.fulfill({json:{
     ok:true, homes:[{slug:'dockside-dreams',bookable:true}]
   }}));
@@ -48,6 +49,7 @@ test('Dockside handoff is ready with a pending quote and stale prices disappear 
   await expect(bar).not.toContainText('$6,542.49');
   await expect(link).toHaveAttribute('href', /checkout\/206016.*numberOfGuests=10/);
 });
+}
 
 test('The Oasis sends its own listing and full selected party', async ({ page }) => {
   await page.clock.setFixedTime(new Date('2027-01-01T12:00:00Z'));
