@@ -230,26 +230,15 @@ function sleepingPhotoScore(parts, photo) {
   return score;
 }
 
-// Airbnb "Where you'll sleep" photos, used when the site caption is generic.
-// Same-bed rooms whose site numbers do not match Airbnb stay interchangeable.
+// Unique leftover bedroom photos. Same-bed rooms stay icon-only until a
+// host-side inventory or property confirmation binds the photo to that room.
 const SLEEPING_PHOTO_ASSIGNMENTS = {
   "dockside-dreams": {
     "Bedroom 2": "/images/homes/dockside-dreams/28.webp",
     "Bedroom 3": "/images/homes/dockside-dreams/31.webp",
     "Bedroom 4": "/images/homes/dockside-dreams/24.webp"
   },
-  "the-oasis": {
-    "Bedroom 2": "/images/homes/the-oasis/23.webp",
-    "Bedroom 4": "/images/homes/the-oasis/25.webp"
-  },
-  "sarasota-luxe": {
-    "Bedroom 1": "/images/homes/sarasota-luxe/18.webp",
-    "Bedroom 2": "/images/homes/sarasota-luxe/07.webp",
-    "Bedroom 3": "/images/homes/sarasota-luxe/04.webp"
-  },
   "river-house": {
-    "Bedroom 1": "/images/homes/river-house/17.webp",
-    "Bedroom 2": "/images/homes/river-house/14.webp",
     "Bedroom 3": "/images/homes/river-house/25.webp"
   },
   "bradenton-pool-home": {
@@ -257,15 +246,8 @@ const SLEEPING_PHOTO_ASSIGNMENTS = {
   }
 };
 
-// River House king and queen shots stay off the curated gallery (#1308).
+// River House queen shot stays off the curated gallery (#1308).
 const SLEEPING_EXTRA_PHOTOS = {
-  "/images/homes/river-house/17.webp": {
-    src: "/images/homes/river-house/17.webp",
-    sourceUrl: "https://bookingenginecdn.hostaway.com/listing/51916-135880-Jluyx39g6SUT5ptLznYnKQF--JJeMA2oOn--7P6kHfXz0-6762100a90ffb",
-    alt: "River House — King bedroom with blue bedding",
-    width: 1400,
-    height: 933
-  },
   "/images/homes/river-house/25.webp": {
     src: "/images/homes/river-house/25.webp",
     sourceUrl: "https://bookingenginecdn.hostaway.com/listing/51916-135880-2EdnBP5NgblNV4--JgxLOmuakAHoNsyi3sS12FPvGPVY-676210755edc4",
@@ -297,7 +279,7 @@ function sleepingPhotoPool(photos) {
   return pool;
 }
 
-// One card per sleeping room: caption match first, then a verified Airbnb room photo.
+// One card per sleeping room: caption match first, then a verified leftover photo.
 function sleepingRooms(rooms, photos) {
   const pool = sleepingPhotoPool(photos);
   const bedPhotos = pool.filter((photo) => /\b(bed|bunk|sleep)/i.test(photoCaption(photo)));
