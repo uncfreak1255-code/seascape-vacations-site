@@ -65,7 +65,7 @@
   var checkoutLink=document.querySelector('[data-property-checkout]');
   var bookingDefault=bookingForm?bookingForm.querySelector('.g-form-status').textContent:'';
   var bookingState='none',tripNotice='',openHomes='',stayRequest=0,stayResult=null;
-  var datesOpen='These dates are open. You’ll see the full price on the next screen, before you pay.';
+  var datesOpen='These dates are open. Book with Seascape’s local team. Review the full price before you pay.';
   var groupNeeded='These dates are open. Choose your group size to book them.';
   function withStay(base){
     var url=preserveSave50Params(new URL(base));
@@ -84,7 +84,7 @@
   function renderBooking(state,message){
     bookingState=state;
     var open=state==='open',outbound=open||state==='failed',booked=state==='booked';
-    var word=open||state==='needs-guests'?'Book these dates':booked?'See open homes':'Check availability';
+    var word=open||state==='needs-guests'?'Book direct':booked?'See open homes':'Check availability';
     var assist=confirmGroup() && (outbound || state==='none');
     if(assist){word='Confirm group';message=groupMessage;}
     var base=bookingForm.dataset.bookingUrl;

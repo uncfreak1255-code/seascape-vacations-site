@@ -120,10 +120,15 @@ html:has(.g-photo-dialog[open]) .g-mobile-booking{display:none!important}
 }
 @media(max-width:700px) and (prefers-reduced-motion:no-preference){[id=before-booking] .g-faq-chevron{transition:transform 200ms var(--g-ease-out)}}
 @media(max-width:700px){
+  /* Reserve the same button space while availability resolves so the trip summary stays put. */
+  [data-quote-home]:has([data-availability-state="pending"],[data-availability-state="open"]) .g-mobile-booking .g-button{min-inline-size:10em;padding-inline:8px}
   [data-quote-home]:has([data-availability-state="pending"],[data-availability-state="open"]) .g-mobile-dates>span{white-space:normal;text-wrap:balance;font-size:13px}
   [data-quote-home]:has([data-availability-state="pending"],[data-availability-state="open"]) .g-mobile-dates strong{font-size:15px;overflow-wrap:anywhere}
 }
 @media(max-width:380px){
   [data-quote-home]:has([data-availability-state="pending"],[data-availability-state="open"]) .g-mobile-booking{gap:10px;padding-inline:12px}
-  [data-quote-home]:has([data-availability-state="pending"],[data-availability-state="open"]) .g-mobile-booking .g-button{padding-inline:14px}
+}
+@media(max-width:359px){
+  /* Leave room for both the dates and the price to wrap to two lines. */
+  [data-quote-home]:has([data-availability-state="pending"],[data-availability-state="open"]) .g-mobile-dates{min-block-size:74px}
 }

@@ -56,7 +56,7 @@ test("guest searches, chooses the matching home, and reaches only the intercepte
   if (phone) {
     await browser.locator(".g-mobile-booking [data-booking-action]").tap();
   } else {
-    await screen.getByRole("button", /book these dates/i).tap();
+    await screen.getByRole("button", /book direct/i).tap();
   }
   await expect(screen.getByRole("heading", "Simulated secure checkout")).toBeVisible();
   expect(network.checkoutRequests).toHaveLength(1);
