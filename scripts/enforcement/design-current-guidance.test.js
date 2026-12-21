@@ -26,6 +26,7 @@ const ACTIVE_GUIDANCE = [
   "AGENTS.md",
   "CLAUDE.md",
   "REVIEW.md",
+  "brand/README.md",
   ".claude/skills/README.md",
   "docs/portfolio/golden-routes.md",
   ...list("docs/agents", /\.md$/),

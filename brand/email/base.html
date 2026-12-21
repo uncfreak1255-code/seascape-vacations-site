@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>{{subject}}</title>
+<!-- Seascape guest email base (Mailchimp). Every style is inline because email clients drop
+     <style> blocks and web fonts. Colors are DESIGN.md system.colors; brand/README.md has the rules.
+     Replace each {{placeholder}}. Keep the Mailchimp merge tags in the footer. -->
+</head>
+<body style="margin:0;padding:0;background:#F5F5F5;">
+<div style="display:none;mso-hide:all;font-size:0;line-height:0;max-height:0;overflow:hidden;">{{preview_text}}</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#F5F5F5;">
+  <tr>
+    <td align="center" style="padding:24px 12px;">
+      <!--[if mso]><table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" align="center"><tr><td><![endif]-->
+      <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;background:#FFFFFF;border:1px solid #E4E4E4;border-radius:12px;">
+        <tr>
+          <td style="padding:28px 32px 0;">
+            <a href="https://seascape-vacations.com/" style="text-decoration:none;color:#1B1B1B;font-family:'Instrument Serif',Georgia,serif;font-size:26px;line-height:1.15;">seascape<br><span style="font-family:'Plus Jakarta Sans',Helvetica,Arial,sans-serif;font-size:12px;font-weight:500;letter-spacing:0.14em;line-height:1.6;">VACATIONS</span></a>
+          </td>
+        </tr>
+        <tr>
+          <td style="padding:24px 32px 0;">
+            <!-- A real photograph of the named home only, with alt text naming it. Never another home or a generated image. -->
+            <img src="{{home_photo_url}}" alt="{{home_photo_alt}}" width="536" style="display:block;width:100%;max-width:536px;height:auto;border:0;border-radius:12px;">
+          </td>
+        </tr>
+        <tr>
+          <td style="padding:24px 32px 0;font-family:'Plus Jakarta Sans',Helvetica,Arial,sans-serif;color:#1B1B1B;">
+            <h1 style="margin:0 0 12px;font-size:26px;font-weight:600;line-height:1.15;letter-spacing:-0.02em;">{{headline}}</h1>
+            <p style="margin:0 0 16px;font-size:16px;line-height:1.55;">{{body_paragraph}}</p>
+          </td>
+        </tr>
+        <tr>
+          <td style="padding:8px 32px 32px;">
+            <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+              <tr>
+                <td style="background:#1B1B1B;border-radius:4px;mso-padding-alt:14px 24px;">
+                  <a href="{{button_url}}" style="display:inline-block;padding:14px 24px;font-family:'Plus Jakarta Sans',Helvetica,Arial,sans-serif;font-size:14px;font-weight:500;line-height:1.35;color:#FFFFFF;text-decoration:none;">{{button_label}}</a>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+        <tr>
+          <td style="padding:20px 32px 28px;border-top:1px solid #E4E4E4;font-family:'Plus Jakarta Sans',Helvetica,Arial,sans-serif;font-size:13px;line-height:1.5;color:#5F6368;">
+            Seascape Vacations · Bradenton and Sarasota, Florida · <a href="tel:9417048545" style="color:#5F6368;">(941) 704-8545</a><br>
+            *|LIST:ADDRESSLINE|*<br>
+            <a href="*|UPDATE_PROFILE|*" style="color:#5F6368;">Update preferences</a> · <a href="*|UNSUB|*" style="color:#5F6368;">Unsubscribe</a>
+          </td>
+        </tr>
+      </table>
+      <!--[if mso]></td></tr></table><![endif]-->
+    </td>
+  </tr>
+</table>
+</body>
+</html>

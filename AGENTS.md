@@ -12,6 +12,7 @@ approval recorded in the owning repo. No agent issues a refund, even with approv
 ## Load context for the task
 
 - UI, CSS, templates or layout: `DESIGN.md`, then `docs/process/design-review-workflow.md`
+- An output that is not a website page (owner statement, email, document, deck): `brand/README.md` (the `seascape-brand` skill)
 - Public copy or SEO copy: `CONTENT.md` first, then select the brief through `docs/briefs/README.md`, then the content gate
 - Behavior diagnosis, a focused fix or tests: `docs/status/current-state.md` -> Code map names each flow's source and existing tests
 - Measured SEO expansion, title or meta rewrites, or prioritizing from analytics: `docs/status/next-batch.md`, the canonical reread handoff surface for measurement truth, `docs/status/current-state.md`, the matching brief and `docs/portfolio/` file, and the `next-batch-gate` skill
