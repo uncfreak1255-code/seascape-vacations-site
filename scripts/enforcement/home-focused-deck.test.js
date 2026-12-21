@@ -192,7 +192,7 @@ test('homepage postcard extras defer src until strip interaction', () => {
     assert.doesNotMatch(tag, /\ssrc="/);
   });
   assert.match(home, /<img data-property-photo="dockside-dreams"[^>]*\ssrc="/);
-  assert.match(home, /<img data-property-photo="dockside-dreams"[^>]*loading="eager"/);
+  assert.match(home, /<img data-property-photo="the-oasis"[^>]*loading="eager"/);
 });
 
 test('built homepage at phone width stacks home cards as a vertical list', () => {

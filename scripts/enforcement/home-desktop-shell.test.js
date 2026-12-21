@@ -82,7 +82,7 @@ test("homepage polish is a white canvas with gated hover, press, and instant red
   const css = read("src/css/home-desktop.css");
   const arrival = read("src/css/arrival.css");
   const layout = read("src/_includes/layouts/guest.njk");
-  assert.match(css, /clamp\(44px,5vw,72px\)/);
+  assert.match(css, /clamp\(53px,6\.6vw,110px\)/);
   assert.match(css, /@media\(hover:hover\) and \(pointer:fine\)/);
   assert.match(css, /prefers-reduced-motion:reduce/);
   assert.match(css, /scale\(var\(--g-press-scale,\.97\)\)/);
@@ -110,7 +110,7 @@ test("homepage keeps Hostaway trip search, real photos, and owner links without 
   assert.doesNotMatch(source, /\d+\s*%/);
   assert.doesNotMatch(source, /minimum fee|fee range|Patrick/i);
   assert.match(source, /id="home-heading"/);
-  assert.match(source, /Your people\./);
+  assert.match(source, /Your place\.<br><em>Your people\.<\/em>/);
   assert.match(source, /data-ts-filter/);
   assert.match(source, /href="\/guides\/anna-maria-island-area-guide\/"/);
   assert.match(source, /href="\/guides\/bradenton-vs-sarasota\/"/);
