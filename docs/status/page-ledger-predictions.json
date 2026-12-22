@@ -282,21 +282,6 @@
     "direction": "flat",
     "band": "none"
    }
-  },
-  {
-   "route": "/stays/spring-training-vacation-rentals-bradenton/",
-   "metric": "property-view-and-booking-clicks",
-   "direction": "flat",
-   "band": "none",
-   "control": "/stays/bradenton-vacation-rentals/",
-   "baselineRef": "none: new URL, 404 on 2026-12-17",
-   "earlyReadSeen": false,
-   "why": "New URL. No Search Console rows yet. Fewer than 10 real sessions in 28 days is insufficient evidence. No ranking lift is claimed. Merge still needs open next batch or a founder exception.",
-   "secondary": {
-    "metric": "gsc-impressions",
-    "direction": "flat",
-    "band": "none"
-   }
   }
  ]
 }
