@@ -2,7 +2,7 @@
 
 - lifecycle: completed
 - task scope: restore the `<title>` and meta description of `/guides/shelling-guide-florida/` to the strings that were live before 2026-09-19 (one change type, metadata only). No layout, body, FAQ, JSON-LD source field, URL or canonical change. Approved by Sawyer on 2026-10-25 ("Rescue"); governed by ticket R2 and the regression guards in `docs/plans/2026-10-25-guide-portfolio-reorder.md`.
-- completion: #806 restored the metadata from before #604. The guide remains held after the [November 30 readback](../status/shelling-2026-11-30-readback.json).
+- completion: #806 restored the metadata from before #604. [November 30 readback](../status/shelling-2026-11-30-readback.json) recorded `keep-no-lift`; released from the held-guide freeze on 2026-12-21 (see [Dec 21 readback](../status/held-guides-2026-12-21-readback.json)).
 
 Lane: `docs/process/ranking-regression-rescue.md` (trigger: 30%+ click decline on a winner URL, Appendix B). Portfolio member: `docs/portfolio/winner-guides.md`.
 
