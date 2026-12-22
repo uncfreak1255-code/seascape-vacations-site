@@ -1,5 +1,6 @@
 # Brief: Bradenton spring training vacation rentals near LECOM Park
 
+- December 22, 2026 — Withdrawal requested (#1316). The page went live with #1284 before the expansion gate opened. Keep this proposal for reconsideration and recheck the gate and schedule before restoring it.
 - lifecycle: draft pending the expansion gate. Source is ready for review. Do not merge while `docs/status/next-batch.md` stays `fresh but below threshold` (refreshed 2026-11-29) unless Sawyer records a founder exception or the analytics receipt moves that file to `open next batch`. This brief does not change `docs/status/next-batch.md`.
 - SEO gate: `fresh but below threshold`. Canonical reread is `docs/status/next-batch.md`, refreshed 2026-11-29. New pages still need `open next batch` or a founder exception. This page is one proposed stay URL, not an opened batch.
 - task scope: add one new stay page, `/stays/spring-training-vacation-rentals-bradenton/`, in `src/_data/seoPages.json`, plus the ledger row, prediction, pSEO inventory row, and regression test that enforcement requires. Do not edit IMG Academy, the large-group stay pages, the four held guides, or any settling page's copy.

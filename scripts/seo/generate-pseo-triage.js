@@ -23,7 +23,6 @@ const stayKeep = new Map([
   ["vacation-rentals-near-anna-maria-island", "Core near-AMI commercial page; useful positioning because homes are near AMI, not on-island."],
   ["heated-pool-vacation-rentals-bradenton", "Founder-authorized citation-gap stay lander (2026-11-21) for heated-pool Bradenton homes."],
   ["vacation-rentals-near-img-academy", "Founder-authorized citation-gap stay lander (2026-11-21) for IMG Academy lodging."],
-  ["spring-training-vacation-rentals-bradenton", "2027 LECOM Park stay page drafted 2026-12-17. Expansion remains fresh but below threshold in next-batch.md (refreshed 2026-11-29). Do not merge until open next batch or a founder exception."],
 ]);
 
 const stayImprove = new Map([
