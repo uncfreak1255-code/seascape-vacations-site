@@ -26,7 +26,7 @@ test("guides hub surfaces the stranded guide and stay clusters instead of cappin
     "/guides/fishing-guide-anna-maria-sarasota/",
     "/guides/where-to-stay-near-anna-maria-island/",
     "/guides/florida-gulf-coast-vacation-rental-market-report-2026/",
-    "/guides/holmes-beach/",
+    "/guides/holmes-beach-area-guide/",
     "/services/concierge-services/",
     "accessible-vacation-rentals-florida",
     "week-long-vacation-rentals-florida"
