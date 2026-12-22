@@ -215,9 +215,17 @@ function ownerEvent(eventName, overrides = {}) {
 }
 
 test("PR visual and e2e checks always run on hosted macOS, whoever opens the PR", () => {
-  for (const [file, jobs] of [["playwright-visual.yml", 2], ["e2e-flows.yml", 1]]) {
-    const runners = [...readWorkflow(file).matchAll(/^ +runs-on: (.+)$/gm)].map(([, runner]) => runner);
-    assert.deepEqual(runners, Array(jobs).fill("macos-latest"), file);
+  for (const [file, runners] of [
+    ["playwright-visual.yml", {
+      "browser-functional-shard": "macos-latest",
+      // Opens no browser: it only reports the split's result.
+      "browser-functional": "ubuntu-latest",
+      "visual-regression": "macos-latest",
+    }],
+    ["e2e-flows.yml", { "e2e-flows": "macos-latest" }],
+  ]) {
+    const { jobs } = require("js-yaml").load(readWorkflow(file));
+    assert.deepEqual(Object.fromEntries(Object.entries(jobs).map(([name, job]) => [name, job["runs-on"]])), runners, file);
   }
 });
 

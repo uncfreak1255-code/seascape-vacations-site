@@ -17,8 +17,8 @@ column before pushing; read the CI column when a PR check is red.
 | `npm run audit:deps` | `npm audit` at moderate on production dependencies | `release-safety` |
 | `node scripts/enforcement/run-visual-tests.js tests/visual/accessibility.spec.js` | existing desktop/mobile accessibility assertions with the installed lockfile | inside required `release-safety` when dependency manifests or that workflow change |
 | `npm run test:e2e` | 19 guest-flow journeys (desktop and mobile Chromium) against a fresh build | `e2e-flows` |
-| `npm run test:visual` | everything in `tests/visual/`: both rows below in one run | split across the two jobs below |
-| `npm run test:visual -- --grep-invert @screenshot` | clicks, links, overflow, state, images and axe accessibility | `browser-functional` |
+| `npm run test:visual` | everything in `tests/visual/`: both rows below in one run | split across the jobs below |
+| `npm run test:visual -- --grep-invert @screenshot` | clicks, links, overflow, state, images and axe accessibility | `browser-functional-shard` (three machines), reported by `browser-functional` |
 | `npm run test:visual -- --grep @screenshot` | screenshot diffs against `tests/visual/__screenshots__/` | `visual-regression` |
 | `npm run perf:budget` / `npm run perf:ratchet` | Lighthouse budgets in `lighthouserc.js` and the byte-size ratchet | `performance-budget` |
 | `npm run verify:preview-surface -- <url>` | homepage, property and booking-handoff assertions against a served `_site` | `preview-surface` |
@@ -31,9 +31,15 @@ a one-off load timeout, which the summary lists under "Other test failures"; a
 lasting load or image failure turns both jobs red. Either job can also fail
 before its tests, on install or build; read the failed step first.
 
+`browser-functional` runs no tests. It is green only when all three
+`browser-functional-shard` jobs passed, so open the red shard for the failure.
+Reproduce one shard with
+`npm run test:visual -- --grep-invert @screenshot --shard=2/3`.
+Re-running failed jobs repeats only the red shard and this check.
+
 A test that compares pixels carries the `@screenshot` tag and lives in
 `tests/visual/visual.spec.js`. `scripts/enforcement/visual-job-split.test.js`
-fails when a test would run in neither job or both, when an untagged test
+fails when a test would run on no machine or on two, when an untagged test
 compares pixels, or when a pictured route loses its functional image check.
 
 The visual runner holds the existing `repo-build` lock through its build,
@@ -57,13 +63,16 @@ axe accessibility checks.
 
 Dependency-manifest and release-workflow changes also install locked Chromium and run the complete existing accessibility spec inside `release-safety`. A failed browser result fails that required job; optional or cancelled visual results do not substitute for it. The dependency comparison fails when its Git range cannot be read.
 
-Both jobs in the visual workflow use two workers and a 60-minute budget on hosted macOS.
+The visual workflow's browser jobs use two workers and a 60-minute budget on hosted macOS.
+The functional suite took 12-16 minutes per PR in one job, so since 2026-12-22 it
+runs as three shards (#1318). To change the count, edit only the `shard` list in
+`playwright-visual.yml`; Playwright splits the tests by it.
 One worker timed out at 30 minutes on 2026-12-02 (834 tests). A four-run, counterbalanced local trial on 2026-11-03
 reduced median full-suite time from 934.9s to 470.4s (49.7%) with identical
 616 passed / 38 skipped results and no retries. Assertions, baselines and
 tolerances stayed fixed. Local defaults remain one worker; use `--workers=2`
 to reproduce the measured concurrency. CI uploads the native JSON results as
-`functional-results` and `visual-results` for seven days on success or failure,
+`functional-results-<shard>` and `visual-results` for seven days on success or failure,
 alongside each job's failure reports. The visual workflow retains its existing checkout because its
 blobless trial did not establish a repeatable benefit.
 
@@ -94,7 +103,7 @@ before that check can report.
 | --- | --- | --- | --- | --- |
 | `release-safety.yml` | `release-safety`, then `build` | every PR to `main` and every push to `main` | `ubuntu-latest` | yes, both |
 | `performance-budget.yml` | `performance-budget` | every PR to `main` (no paths filter, so it always reports), daily 09:17 UTC, manual | `ubuntu-latest` | yes; docs/test-only PRs report without running Lighthouse |
-| `playwright-visual.yml` (Playwright Visual Gate) | `browser-functional` and `visual-regression`, in parallel | every PR to `main` (no paths filter, so both always report) | `macos-latest` for every PR | `browser-functional` yes, `visual-regression` no; docs/unit-test-only PRs report without running the suite |
+| `playwright-visual.yml` (Playwright Visual Gate) | `browser-functional-shard` (three) and `visual-regression`, in parallel, then `browser-functional` | every PR to `main` (no paths filter, so both always report) | `macos-latest` for every PR; `browser-functional` itself on `ubuntu-latest` | `browser-functional` yes, the shards only through it, `visual-regression` no; docs/unit-test-only PRs report without running the suite |
 | `e2e-flows.yml` (E2E Guest Flows) | `e2e-flows` | every PR to `main` (no paths filter, so it always reports) | `macos-latest` for every PR | yes; docs/unit-test-only PRs report without running the suite |
 | `preview-surface.yml` | `preview-surface` | every PR to `main` | `ubuntu-latest` | no, by design |
 | `sawyer-hold.yml` | `sawyer-hold` | every PR event, label added or removed included; runs the base copy (`pull_request_target`) | `ubuntu-latest` | not yet; fails while a hold label such as `needs-sawyer` or `do-not-merge` is on. Joins the `main` ruleset after its first green runs (Sawyer approved, 2026-12-11) |
