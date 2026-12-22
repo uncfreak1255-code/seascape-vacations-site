@@ -25,6 +25,7 @@ const LOCKED_NPM_SCRIPTS = [
   "verify:recovery:live",
   "verify:preview-surface",
   "verify:recovery:entity-live",
+  "verify:pricing:live",
   "verify:direct-booking-events",
   "verify:owner-funnel-routes",
   "verify:merge-live",

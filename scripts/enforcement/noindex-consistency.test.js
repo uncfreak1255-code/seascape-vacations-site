@@ -240,7 +240,6 @@ const KNOWN_GUIDE_NOINDEX_LINK_COUNTS = new Map([
   ["src/guides/best-restaurants-anna-maria-island.html|/stays/anniversary-trip-rentals-florida/", 1],
   ["src/guides/best-time-visit-anna-maria-island.html|/stays/new-years-eve-rentals-florida/", 1],
   ["src/guides/best-time-visit-anna-maria-island.html|/stays/beach-wedding-vacation-rentals-florida/", 1],
-  ["src/guides/bradenton-beach.html|/stays/pet-friendly-vacation-rentals-bradenton/", 1],
   ["src/guides/family-vacation-anna-maria-island.html|/stays/babymoon-vacation-rentals-florida/", 1],
   ["src/guides/pet-friendly-anna-maria-island.html|/stays/pet-friendly-vacation-rentals-bradenton/", 2],
   ["src/guides/spring-break-activities-bradenton-anna-maria-island/index.html|/stays/spring-break-rentals-anna-maria-island/", 1],
@@ -319,7 +318,7 @@ test("property-template noindex links are detectable outside the guide corpus", 
 });
 
 test("guide noindex pins are exact file-and-route pairs", () => {
-  const rel = "src/guides/bradenton-beach.html";
+  const rel = "src/guides/anna-maria-island-area-guide/index.html";
   const knownRoute = "/stays/pet-friendly-vacation-rentals-bradenton/";
   const newRoute = "/stays/spring-break-rentals-anna-maria-island/";
   assert.equal(KNOWN_GUIDE_NOINDEX_LINKS.has(`${rel}|${knownRoute}`), true);
@@ -353,7 +352,7 @@ test("same-site alternate origins normalize to noindex routes", () => {
 });
 
 test("guide noindex pins reject extra occurrences of an existing pair", () => {
-  const rel = "src/guides/bradenton-beach.html";
+  const rel = "src/guides/anna-maria-island-area-guide/index.html";
   const route = "/stays/pet-friendly-vacation-rentals-bradenton/";
   const source = `<a href="${route}">one</a><a href="${route}">two</a>`;
   const { offenders } = findPublicTemplateNoindexFindings([{ rel, source }]);

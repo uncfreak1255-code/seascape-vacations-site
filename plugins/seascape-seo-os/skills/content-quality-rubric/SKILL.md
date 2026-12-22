@@ -10,6 +10,8 @@ Assess information gain and extractability after the visible-copy lane in
 before Voice Editor or human review. Owner proof claims remain with
 `owner-proof-integrity`; this rubric assumes factual proof has been checked.
 
+Score against the page pattern in `/CONTENT.md` section 6.
+
 This is advisory: return specific fixes, not a merge block or CI score.
 The rationale is in `docs/research/2026-06-13-ai-seo-stack-audit.md`.
 

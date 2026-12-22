@@ -215,9 +215,17 @@ function ownerEvent(eventName, overrides = {}) {
 }
 
 test("PR visual and e2e checks always run on hosted macOS, whoever opens the PR", () => {
-  for (const [file, jobs] of [["playwright-visual.yml", 2], ["e2e-flows.yml", 1]]) {
-    const runners = [...readWorkflow(file).matchAll(/^ +runs-on: (.+)$/gm)].map(([, runner]) => runner);
-    assert.deepEqual(runners, Array(jobs).fill("macos-latest"), file);
+  for (const [file, runners] of [
+    ["playwright-visual.yml", {
+      "browser-functional-shard": "macos-latest",
+      // Opens no browser: it only reports the split's result.
+      "browser-functional": "ubuntu-latest",
+      "visual-regression": "macos-latest",
+    }],
+    ["e2e-flows.yml", { "e2e-flows": "macos-latest" }],
+  ]) {
+    const { jobs } = require("js-yaml").load(readWorkflow(file));
+    assert.deepEqual(Object.fromEntries(Object.entries(jobs).map(([name, job]) => [name, job["runs-on"]])), runners, file);
   }
 });
 
@@ -298,4 +306,22 @@ test("a failed scheduled production publish is reported, and only publish can pu
   assert.match(reportJob,
     /\n    if: always\(\) && github\.event_name == 'schedule' && needs\.publish\.result != 'success'\n/);
   assert.match(reportJob, /gh issue create --title "\$title"/);
+});
+
+test("pricing proof runs on Live Smoke and pricing changes retain the issue", () => {
+  const {checkIssue} = require("./pricing-issue");
+  const jobs = file => require("js-yaml").load(readWorkflow(file)).jobs;
+  const live = jobs("live-smoke.yml")["live-smoke"];
+  const release = jobs("release-safety.yml")["release-safety"];
+  assert.ok(live.steps.some(s => s.run === "npm run verify:pricing:live" && !s["continue-on-error"]));
+  assert.ok(release.steps.some(s => s.run === "node scripts/enforcement/pricing-issue.js" && s.if === "github.event_name == 'pull_request'"));
+  assert.equal(require("../../package.json").scripts["verify:pricing:live"], "node scripts/live/verify-pricing.js");
+  for (const file of ["scripts/booking/dockside-quote.js", "netlify/functions/dockside-quote.mjs",
+    "src/assets/js/catalog-quote.js", "scripts/live/verify-pricing.js"]) {
+    checkIssue([file], "Refs #123");
+    for (const msg of ["Closes #123", "FIXED: owner/site#22", "resolve https://github.com/a/b/issues/44"]) {
+      assert.throws(() => checkIssue([file], msg), /Refs/);
+    }
+  }
+  checkIssue(["README.md"], "Fixes #1");
 });

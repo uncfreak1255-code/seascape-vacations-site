@@ -1,6 +1,6 @@
 // The photo lightbox (docs/design/photo-lightbox.md): its macro's markup and its stylesheet's rules.
 // Its script: photo-lightbox-script.test.js. No browser here; the real-browser run is
-// tests/visual/photo-lightbox.spec.js, which the required checks do not run.
+// tests/visual/photo-lightbox.spec.js, in the required `browser-functional` check.
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const assertStateMotionOnly = require('./css-motion');

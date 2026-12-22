@@ -182,9 +182,7 @@ Preserve the approved Waterline composition and property facts. Raise undersized
 
 ## October 1 guide booking links and phone fit
 
-Sawyer approved the booking-path direction on 2026-10-01; this is its first slice. Every guide link that opened the booking engine's empty search page now opens `/properties/` in the same tab: 44 hard-coded links in 33 guide files plus the default second link in `src/_includes/partials/guide-conversion-kit.njk`. Link words are unchanged. The four winner guides' source files are untouched; their second link in the shared block changes through the partial. The retargeted links fire `guide_book_direct_click`; the kit's second link adds `placement=guide_kit_secondary`. Guides therefore stop firing `booking_engine_handoff`, so the funnel count in "Measurement and proof boundaries" reads that event from non-guide pages only.
-
-Phone fit: 21 guides were wider than the phone screen, which pushed the fixed bottom booking bar's button off screen. 24 wide tables in 20 guides now scroll inside an `overflow-x:auto` wrapper, the Anna Maria Island area guide's stats row wraps, and one hero image is capped at the screen width. `tests/visual/design-floors.spec.js` now checks every built guide for sideways scroll at 360, 375 and 393px. No header, home-page button, price, policy or property fact changes in this slice.
+[Historical decision and verification](../design/2026-10-01-guide-booking-links.md)
 
 ## September 30 capacity repair — source files changed
 
@@ -237,15 +235,15 @@ Fourth slice of the booking-path direction Sawyer approved on 2026-10-01. On a h
 | What the page knows | Button | Where it goes |
 | --- | --- | --- |
 | No dates yet | `Check dates` | The date fields |
-| Dates open, group size chosen | `Book these dates` | Hostaway's priced checkout for this home and stay, in the same tab |
-| Dates open, no group size | `Book these dates` | The group-size field |
+| Dates open, group size chosen | `Book direct` | Hostaway's priced checkout for this home and stay, in the same tab |
+| Dates open, no group size | `Book direct` | The group-size field |
 | Dates booked | `See open homes` | `/properties/` with the dates and group size kept |
 | Minimum stay, or a closed arrival or departure day | `Check dates` | The date fields, with the existing message |
 | The dates check failed or the calendar could not be read | `Check dates` | The home's booking page with the trip filled in, in the same tab |
 
 The separate text link `Open the booking page` is removed. On a phone the button beside the heading is hidden, so the bottom bar is the one booking button; desktop keeps the heading button.
 
-Reader copy added or changed: `Check dates` (was `Check dates & total`), `Book these dates`, `See open homes`, `Choose your dates and group size. You’ll see the full price before you pay.`, `These dates are open. You’ll see the full price on the next screen, before you pay.`, `These dates are open. Choose your group size to book them.` and `Choose your arrival and departure dates.`
+Reader copy added or changed: `Check dates` (was `Check dates & total`), `Book direct`, `See open homes`, `Choose your dates and group size. You’ll see the full price before you pay.`, `These dates are open. Book with Seascape’s local team. Review the full price before you pay.`, `These dates are open. Choose your group size to book them.` and `Choose your arrival and departure dates.`
 
 Source: `src/assets/js/guest.js`, `src/_includes/layouts/property.njk`, `src/_includes/partials/guest-trip-form.njk`, `src/css/guest.css`, and `src/assets/js/conversion-tracking.js` (a checkout address now carries the same home and listing fields as a listing address). No event is added or renamed; `property_booking_page_click` reports the checkout press. Proof: `tests/visual/home-booking-button.spec.js`, `scripts/recovery/assert-direct-booking-event-smoke.js`, and a daily live-smoke check in `scripts/recovery/assert-live-smoke.js` that loads the checkout address for an open stay and fails when the priced checkout stops appearing.
 
@@ -258,13 +256,19 @@ Fifth slice of the booking-path direction Sawyer approved on 2026-10-01. On `/pr
 | What the catalog knows | Button | Where it goes |
 | --- | --- | --- |
 | No dates yet | `Check dates` | The home's booking page, in a new tab (unchanged) |
-| Dates open, group size chosen | `Book these dates` | Hostaway's priced checkout for that home and stay, in the same tab |
-| Dates open, no group size | `Book these dates` | The group-size field; the size chosen there applies at once |
+| Dates open, group size chosen | `Book direct` | Hostaway's priced checkout for that home and stay, in the same tab |
+| Dates open, no group size | `Book direct` | The group-size field; the size chosen there applies at once |
 | Dates booked, or a stay rule not met | none | The card is hidden, as before |
 | The dates check failed or a calendar could not be read | `Check dates` | The home's booking page with the trip filled in, in a new tab (unchanged) |
 
-Reader copy added or changed: the count line after an open-dates answer ends `You’ll see the full price before you pay.` with a group size and `Choose your group size to book.` without one (was `Price and cancellation terms are on the booking page.`); the trip status says `These dates are open. Choose your group size to book them.` when a guest presses `Book these dates` without a group size; the comparison's trip line ends `These dates are open.` when the dates check confirmed the homes shown (otherwise `Dates and prices need confirmation.`, unchanged). The card note `Full price, fees and cancellation terms on the booking page.` is unchanged; Hostaway's checkout screen shows the total and the cancellation policy (read on 2026-10-02, load and read only).
+Reader copy added or changed: the count line after an open-dates answer ends `You’ll see the full price before you pay.` with a group size and `Choose your group size to book.` without one (was `Price and cancellation terms are on the booking page.`); the trip status says `These dates are open. Choose your group size to book them.` when a guest presses `Book direct` without a group size; the comparison's trip line ends `These dates are open.` when the dates check confirmed the homes shown (otherwise `Dates and prices need confirmation.`, unchanged). The card note `Full price, fees and cancellation terms on the booking page.` is unchanged; Hostaway's checkout screen shows the total and the cancellation policy (read on 2026-10-02, load and read only).
 
-Source: `src/assets/js/catalog.js`, plus one rule in `src/css/catalog.css` that keeps the comparison's button at its phone size so the longer word fits on two lines. No event is added or renamed; `catalog_book_direct_click` reports the checkout press and is sent before the same-tab navigation. Pressing `Book these dates` without a group size reports no booking click. Proof: `tests/visual/catalog-card-checkout.spec.js` and the daily checkout-address check in `scripts/recovery/assert-live-smoke.js`, whose rollback message now names both the home page and the catalog.
+Source: `src/assets/js/catalog.js`, plus one rule in `src/css/catalog.css` that keeps the comparison's button at its phone size. No event is added or renamed; `catalog_book_direct_click` reports the checkout press and is sent before the same-tab navigation. Pressing `Book direct` without a group size reports no booking click. Proof: `tests/visual/catalog-card-checkout.spec.js` and the daily checkout-address check in `scripts/recovery/assert-live-smoke.js`, whose rollback message now names both the home page and the catalog.
 
 Anti-claims: the same as the home page button. Open dates come from a cached calendar and are not a quote or a reservation; nothing is reserved until the guest pays on Hostaway.
+
+## 2026-12-20 · Approved design follow-up
+
+Sawyer selected the editorial homepage for src/index.njk. Use “Your place. Your people.” over the real Oasis evening photograph, feature The Oasis and The Coastal first, and keep the phone search and swipe controls. The owner link introduces the renewal review. Preserve the eight homes and all trip parameters. Check title legibility and guest counts across phone and desktop.
+
+This request covers presentation on the existing route. It leaves the SEO batch, metadata, and measurement plan unchanged.

@@ -159,8 +159,8 @@ test("legacy guide alias redirects point directly at slash canonicals instead of
 
   for (const canonicalTarget of [
     "/guides/anna-maria-island-beaches/",
-    "/guides/bradenton-beach/",
-    "/guides/siesta-key-beach-guide/",
+    "/guides/bradenton-beach-area-guide/",
+    "/guides/siesta-key-area-guide/",
     "/guides/fishing-guide-anna-maria-sarasota/",
     "/guides/things-to-do-bradenton-fl/",
     "/guides/do-you-need-a-car-anna-maria-island/",
@@ -425,8 +425,7 @@ test("guide metadata no longer ships stale 2025 date tags on current travel page
   const freshnessGuidePaths = [
     path.join(projectRoot, "src", "guides", "anna-maria-island-beaches.html"),
     path.join(projectRoot, "src", "guides", "best-restaurants-anna-maria-island.html"),
-    path.join(projectRoot, "src", "guides", "dolphins-manatees-bradenton.html"),
-    path.join(projectRoot, "src", "guides", "siesta-key-beach-guide.html")
+    path.join(projectRoot, "src", "guides", "dolphins-manatees-bradenton.html")
   ];
 
   for (const guidePath of freshnessGuidePaths) {

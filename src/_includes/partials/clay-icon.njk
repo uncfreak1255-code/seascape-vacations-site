@@ -1,0 +1,9 @@
+{# Decorative only. Desktop backgrounds avoid fetching the artwork on phones. #}
+{% macro clayIcon(name) -%}
+  <span class="desktop-clay" aria-hidden="true" style="--art:url('/images/icons/clay/{{ name }}.webp')"></span>
+{%- endmacro %}
+
+{% macro cardArtwork(home) -%}
+  {%- set rows = home | propertyHighlights -%}
+  {%- if rows.length -%}{{ clayIcon(rows[0].clayIcon) }}{%- endif -%}
+{%- endmacro %}

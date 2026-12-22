@@ -36,6 +36,8 @@
 
 ## Voice
 
+Use the Seascape brand voice in `CONTENT.md` for both audiences. A personal message from a founder is a separate writing assignment.
+
 - Sound like a sharp local operator, not a tourism board and not a content mill.
 - Be direct, useful, and specific.
 - Explain tradeoffs instead of hiding them.

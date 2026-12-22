@@ -10,14 +10,6 @@
 .g-owner-hero .g-label{margin-bottom:16px;color:var(--g-rule)}
 .guest-site .g-owner-hero .g-owner-lede{font-size:17px;line-height:1.55;max-width:48ch;margin:24px 0 32px;color:var(--g-paper)}
 .guest-site .g-owner-hero-caption{margin:32px 0 0;font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--g-rule)}
-.g-owner-hero:not(.g-lander-hero){display:block;min-height:0;padding:56px 0 48px;color:var(--g-ink);background:var(--g-bg);overflow:visible}
-.g-owner-hero:not(.g-lander-hero)::before{content:none}
-.g-owner-hero:not(.g-lander-hero)>.g-wrap{grid-template-columns:minmax(0,1fr) minmax(0,520px);grid-template-rows:auto auto;gap:28px 56px;align-items:start}
-.g-owner-hero:not(.g-lander-hero) .g-owner-hero-copy{grid-column:1;grid-row:1;align-self:start;padding-top:22px}
-.guest-site .g-owner-hero:not(.g-lander-hero) h1{max-width:14ch;color:var(--g-ink);font-size:clamp(44px,4.3vw,62px);letter-spacing:-.045em}
-.guest-site .g-owner-hero:not(.g-lander-hero) h1 em{font-style:normal;color:inherit}
-.g-owner-hero:not(.g-lander-hero) .g-label{color:var(--g-muted)}
-.guest-site .g-owner-hero:not(.g-lander-hero) .g-owner-lede{font-size:16px;margin:24px 0 0;color:var(--g-muted)}
 .g-owner-editorial-proof{grid-column:1;grid-row:2;max-width:600px;margin:0}
 .g-owner-editorial-proof img{display:block;width:100%;height:234px;object-fit:cover;border-radius:12px}
 .g-owner-editorial-proof .g-photo-unavailable{height:234px;border-radius:12px}
@@ -27,7 +19,6 @@
 .g-owner-phone:hover{color:var(--g-accent)}
 /* Review panel: light Direction A card directly in the hero, 1-step 3-field form. */
 .g-owner-review{grid-column:2;grid-row:1;align-self:end;width:100%;scroll-margin-top:24px;background:var(--g-bg);color:var(--g-ink);border:1px solid var(--g-line-control);border-radius:12px;padding:24px}
-.g-owner-hero:not(.g-lander-hero) .g-owner-review{grid-row:1/3;align-self:start;box-shadow:0 1px 2px rgba(0,0,0,.06), 0 6px 20px rgba(0,0,0,.10)}
 .g-owner-hero .g-owner-review>.g-label{margin-bottom:8px;color:var(--g-muted)}
 .guest-site .g-owner-hero .g-owner-review h2{margin:0 0 8px;color:var(--g-ink);font-size:clamp(22px,2.2vw,28px);line-height:1.15}
 .guest-site .g-owner-review-intro{margin:0 0 18px;font-size:14px;line-height:1.5;color:var(--g-muted)}
@@ -92,15 +83,6 @@ html.sv-js .g-owner-form .owner-heard-about-prompt:not(.is-open){display:none}
 .g-owner-fee .g-owner-actions{margin:8px 0 20px}
 .g-owner-fee .g-owner-links{max-width:none}
 .g-owner-links{display:flex;flex-wrap:wrap;gap:8px 32px;margin:16px 0 0!important;font-size:14px}
-/* Editorial home cards: tall photo, city label, then name; the middle column sits lower (Sawyer, 2026-11-07, option C). */
-.g-owner-homes{display:grid;grid-template-columns:repeat(3,1fr);gap:40px 32px;align-items:start}
-.g-owner-home{display:flex;flex-direction:column;text-decoration:none}
-.g-owner-home:nth-child(3n+2){margin-top:56px}
-.g-owner-home img{width:100%;height:400px;object-fit:cover;border-radius:4px}
-.g-owner-home .g-photo-unavailable{height:400px;border-radius:4px}
-.g-owner-home p{order:1;margin:14px 0 4px;font:500 12px/1.4 var(--g-sans);letter-spacing:.13em;text-transform:uppercase;color:var(--g-muted)}
-.g-owner-home h3{order:2;font-size:30px;margin:0}
-.g-owner-home:hover h3{color:var(--g-accent)}
 .g-owner-two{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:start}
 .g-owner-two .g-owner-lede{margin-top:0}
 .g-owner-two .g-owner-actions{margin-top:28px}
@@ -110,14 +92,6 @@ html.sv-js .g-owner-form .owner-heard-about-prompt:not(.is-open){display:none}
 .g-owner-switchers{background:var(--g-soft);border:1px solid var(--g-rule);padding:24px 28px;margin:0 0 48px;font-size:14px}
 .g-owner-switchers .g-label{margin-bottom:8px}
 .g-owner-switchers p{margin:0}
-.g-owner-guides{display:grid;grid-template-columns:repeat(3,1fr);gap:40px 32px}
-.g-owner-guide{display:flex;flex-direction:column;text-decoration:none}
-.g-owner-guide img{width:100%;height:200px;object-fit:cover}
-.g-owner-guide .g-label{margin:16px 0 8px}
-.g-owner-guide h3{font-size:24px;line-height:1.15;margin:0 0 8px}
-.g-owner-guide p{font-size:14px;color:var(--g-muted);margin:0 0 6px}
-.g-owner-guide b{margin-top:auto;display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:500;text-decoration:underline;text-underline-offset:5px}
-.g-owner-guide:hover h3{color:var(--g-accent)}
 .g-owner-index{display:grid;grid-template-columns:1fr 1fr;gap:64px;margin-top:64px}
 .g-owner-index .g-label{margin-bottom:14px}
 .g-owner-index ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--g-ink)}
@@ -136,27 +110,15 @@ html.sv-js .g-owner-form .owner-heard-about-prompt:not(.is-open){display:none}
 .g-owner-faq summary::after{content:"+";margin-left:auto;font:26px/1 'Instrument Serif',Georgia,serif;color:var(--g-muted)}
 .g-owner-faq details[open] summary::after{content:"\2013"}
 .g-owner-faq details p{font-size:14px;margin:0;padding:0 0 22px 38px;max-width:60ch}
-/* Mobile bar: only below 700px, and hidden while the review panel is on screen
-   so it never covers the form it points to. */
-.g-owner-sticky{display:none}
 @media(max-width:1050px){
-.g-owner-hero:not(.g-lander-hero)>.g-wrap{grid-template-columns:1fr;grid-template-rows:auto auto auto;gap:24px}
-.g-owner-hero:not(.g-lander-hero) .g-owner-hero-copy{grid-column:1;grid-row:1;padding-top:0}
 .g-owner-editorial-proof{grid-column:1;grid-row:2}
-.g-owner-hero:not(.g-lander-hero) .g-owner-review{grid-column:1;grid-row:3}
-.g-owner-three,.g-owner-homes,.g-owner-guides{grid-template-columns:1fr 1fr}
-.g-owner-home:nth-child(3n+2){margin-top:0}
-.g-owner-home:nth-child(even){margin-top:56px}
-.g-owner-home img,.g-owner-home .g-photo-unavailable{height:340px}
+.g-owner-three{grid-template-columns:1fr 1fr}
 }
 @media(max-width:700px){
 .g-owner-hero>.g-wrap{grid-template-rows:auto minmax(124px,auto) calc(32px + 12px * 1.55)}
-.g-owner-hero:not(.g-lander-hero)>.g-wrap{grid-template-rows:auto auto auto}
 .g-owner-hero{min-height:calc(100svh - 92px);padding:36px 0 24px}
-.g-owner-hero:not(.g-lander-hero){min-height:0;padding:32px 0 42px}
 .guest-site .g-owner-hero h1{max-width:none;font-size:44px}
-.guest-site .g-owner-hero .g-owner-lede,.guest-site .g-owner-hero:not(.g-lander-hero) .g-owner-lede{font-size:15px;margin:16px 0 24px}
-.guest-site .g-owner-hero:not(.g-lander-hero) h1{font-size:44px;line-height:1.03}
+.guest-site .g-owner-hero .g-owner-lede{font-size:15px;margin:16px 0 24px}
 .g-owner-editorial-proof img{height:210px}
 .g-owner-editorial-proof .g-photo-unavailable{height:210px}
 .g-owner-review{padding:20px}
@@ -168,24 +130,14 @@ html.sv-js .g-owner-form .owner-heard-about-prompt:not(.is-open){display:none}
 .g-owner-rows li{grid-template-columns:44px minmax(0,1fr);gap:16px;padding:22px 0}
 .g-owner-rows li>span{font-size:30px}
 .g-owner-rows h3{font-size:24px}
-.g-owner-three,.g-owner-homes,.g-owner-guides,.g-owner-two,.g-owner-index{grid-template-columns:1fr;gap:32px}
+.g-owner-three,.g-owner-two,.g-owner-index{grid-template-columns:1fr;gap:32px}
 .g-owner-three h3{font-size:26px}
 .g-owner-fee-table thead{display:none}
 .g-owner-fee-table,.g-owner-fee-table tbody,.g-owner-fee-table tr,.g-owner-fee-table td{display:block;width:100%}
 .g-owner-fee-table caption{display:block;width:100%}
 .g-owner-fee-table td{padding:14px 0}
 .g-owner-fee-key{display:block;margin-bottom:4px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--g-muted)}
-.g-owner-home:nth-child(n){margin-top:0}
-.g-owner-home img,.g-owner-home .g-photo-unavailable{height:300px}
-.g-owner-home h3{font-size:26px}
 .g-owner-index{margin-top:44px}
 .g-owner-faq summary{font-size:14px}
 .g-owner-faq details p{padding-left:0}
-.g-owner-sticky{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:14px;background:var(--g-ink);color:var(--g-paper);padding:10px 20px;padding-bottom:calc(10px + env(safe-area-inset-bottom));box-shadow:0 -1px 0 #ffffff26}
-.g-owner-sticky[hidden]{display:none!important}
-.g-owner-sticky span{font-size:12px;line-height:1.4;color:#d5dfdc}
-.g-owner-sticky strong{display:block;font-weight:500;color:var(--g-paper);font-size:13px}
-.guest-site .g-owner-sticky .g-button{background:var(--g-citron);color:var(--g-ink);border-color:var(--g-citron);min-height:44px;padding:12px 18px;white-space:nowrap}
-.guest-site .g-owner-sticky .g-button:hover{background:#e4e4e4;color:var(--g-ink)}
-.g-owner{padding-bottom:72px}
 }

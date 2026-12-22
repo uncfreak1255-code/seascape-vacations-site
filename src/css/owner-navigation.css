@@ -1,0 +1,12 @@
+.owner-shortcuts{display:flex;gap:20px;overflow:auto;padding-block:8px;border-block:1px solid var(--g-line)}
+.owner-shortcuts a{display:flex;align-items:center;white-space:nowrap;font-size:14px;min-height:44px;font-weight:600}
+.owner-shortcuts a:hover{text-decoration:underline}
+@media(max-width:900px){
+ .owner-shortcuts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+ .owner-shortcuts a{white-space:normal;border-bottom:1px solid var(--g-line);padding:6px 0}
+}
+
+@media(max-width:360px){
+ .guest-site .g-header .g-header-phone{display:none}
+}
+.g-mobile-menu{max-height:75dvh;overflow:auto}

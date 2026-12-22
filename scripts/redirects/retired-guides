@@ -1,0 +1,7 @@
+# Guides retired by 301 in the December 2026 consolidation
+# (docs/briefs/2026-12-guide-consolidation.md). The slash and no-slash rules
+# sit in src/_redirects ahead of /guides/:slug; these index.html aliases match
+# no earlier rule, so appending them here keeps one hop.
+/guides/holmes-beach/index.html  /guides/holmes-beach-area-guide/  301
+/guides/bradenton-beach/index.html  /guides/bradenton-beach-area-guide/  301
+/guides/siesta-key-beach-guide/index.html  /guides/siesta-key-area-guide/  301

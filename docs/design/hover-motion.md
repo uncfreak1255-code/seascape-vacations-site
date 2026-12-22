@@ -18,8 +18,7 @@ Desktop hover feedback for the guest header nav and the guides index
 
 ## Header nav (`src/css/motion.css`)
 
-- Text turns clay (`--g-accent`). On the homepage hero, where the header sits
-  on a photograph, it turns citron (`--g-citron`) so contrast holds.
+- Use `--g-accent` for text hover, including on the homepage. Check contrast against the rendered header.
 - A 1px underline in the text color draws in from the left (`scaleX` 0 to 1).
   It sits a few pixels below where the current-page text underline sits.
 - The current-page link gets only the color change, no drawn underline. On
@@ -34,11 +33,11 @@ Desktop hover feedback for the guest header nav and the guides index
 Layout and tokens: [guides index design](guides-index.md).
 
 - Featured and side story cards: the 1px rule darkens to ink (`--g-ink`) and
-  the title turns clay. The card itself does not move.
+  the title uses `--g-accent`. The card itself does not move.
 - Card photos scale to 1.03 inside the card's `overflow: hidden`; the card has
   `isolation: isolate` so Safari keeps the clip while the photo scales.
-- Start-here items: the title and "Read this first" turn clay.
-- Guide links and resource links: the color moves to clay and an underline
+- Start-here items: the title and "Read this first" use `--g-accent`.
+- Guide links and resource links: the color moves to `--g-accent` and an underline
   fades in through `text-decoration-color`, so nothing reflows.
 - Stay-collection chips: the fill turns soft (`--g-soft`) and the border ink.
   On fine pointers with motion allowed, a press scales the chip to 0.97 over

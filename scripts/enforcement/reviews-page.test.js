@@ -191,7 +191,7 @@ test("built reviews page is indexable, quotes first-party reviews, and omits agg
   assert.match(pageCopy, /\bTracy\b/);
   assert.match(pageCopy, /\bDavid\b/);
   assert.match(pageCopy, /\bStanley\b/);
-  for (const surname of ["Bunce", "Kohley", "Giudice", "GIUDICE"]) assert.equal(html.includes(surname), false, `${surname} must not be published`);
+  for (const [, name] of html.matchAll(/class="g-reviews-name">([^<]*)</g)) assert.equal(/\s/.test(name.trim()), false, "guest names must not carry a surname");
   assert.match(pageCopy, /well equiped/);
   assert.match(pageCopy, /href="\/properties\/the-oasis\/#reviews"/);
   assert.match(pageCopy, /href="\/properties\/"/);

@@ -48,6 +48,9 @@ jobs:
       - name: Verify owner funnel routes
         run: npm run verify:owner-funnel-routes || (sleep 30 && npm run verify:owner-funnel-routes)
 
+      - name: Compare eight live stay prices with checkout
+        run: npm run verify:pricing:live
+
   report-failure:
     # A red scheduled run otherwise sits unseen in the Actions tab. Open one
     # issue, or comment on the open one, when the daily readback does not pass.
@@ -75,7 +78,7 @@ jobs:
           title="Daily live smoke failed"
           body="$(printf 'The scheduled live smoke finished with result `%s`: %s\n\n%s\n' \
             "$SMOKE_RESULT" "$RUN_URL" \
-            "This means the live site differs from its build, a redirect or booking check failed, or the runner had a fault, not necessarily an outage. Read the failed step first. Close this issue once a scheduled run passes again.")"
+            "This means the live site differs from its build, a redirect or booking check failed, or the runner had a fault, not necessarily an outage. Read the failed step first. For pricing failures, see the per-home table in the run summary and link the passing replacement run. Close this issue once a scheduled run passes again.")"
           existing="$(gh issue list --state open --limit 200 --json number,title,author \
             --jq 'map(select(.title == "Daily live smoke failed" and .author.is_bot and (.author.login | endswith("github-actions")))) | .[0].number // empty')"
           if [ -n "$existing" ]; then

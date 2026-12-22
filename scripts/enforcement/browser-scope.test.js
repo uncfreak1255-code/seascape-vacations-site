@@ -67,14 +67,16 @@ test("an unreadable change list fails the check instead of skipping the suite", 
   }
 });
 
-test("the three browser checks report on every PR and skip only what the scope says", () => {
-  for (const [file, jobs] of [["playwright-visual.yml", ["browser-functional", "visual-regression"]], ["e2e-flows.yml", ["e2e-flows"]]]) {
+test("the browser suites report on every PR and skip only what the scope says", () => {
+  for (const [file, jobs] of [["playwright-visual.yml", ["browser-functional-shard", "visual-regression"]], ["e2e-flows.yml", ["e2e-flows"]]]) {
     const workflow = require("js-yaml").load(
       fs.readFileSync(path.join(__dirname, "..", "..", ".github", "workflows", file), "utf8")
     );
     assert.deepEqual(workflow.on, { pull_request: { branches: ["main"] } }, `${file}: no paths filter`);
-    assert.deepEqual(Object.keys(workflow.jobs), jobs);
-    for (const [name, job] of Object.entries(workflow.jobs)) {
+    // visual-job-split.test.js covers browser-functional, which only reports the split.
+    const suites = Object.entries(workflow.jobs).filter(([name]) => name !== "browser-functional");
+    assert.deepEqual(suites.map(([name]) => name), jobs);
+    for (const [name, job] of suites) {
       assert.equal(job.if, undefined, `${name} always reports`);
       assert.equal(job.name, undefined, `${name} is the check name`);
       const [checkout, scope, ...rest] = job.steps;

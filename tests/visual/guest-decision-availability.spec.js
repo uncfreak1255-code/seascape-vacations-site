@@ -62,7 +62,7 @@ test("a Sarasota availability miss can show all stays without changing the trip"
   await reset.click();
   await expect(page).toHaveURL(new RegExp("/properties/\\?" + itinerary + "$"));
   await expect(page.locator("#catalog-heading")).toBeFocused();
-  const coastal = page.getByRole("link", { name: "Book these dates for The Coastal" });
+  const coastal = page.getByRole("link", { name: "Book direct for The Coastal" });
   await expect(coastal).toBeVisible();
   expect(trip(await coastal.getAttribute("href"))).toEqual({ start: "2027-05-04", end: "2027-05-08", guests: "4" });
 });
@@ -108,7 +108,7 @@ test("a slow catalog quote shows for an open home without delaying its exact-tri
   expect(request.searchParams.get("guests")).toBe("4");
   await expect(page.locator('#catalog-grid [data-catalog-total="dockside-dreams"]')).toContainText("Checking");
 
-  await page.getByRole("link", { name: "Book these dates for Dockside Dreams" }).click();
+  await page.getByRole("link", { name: "Book direct for Dockside Dreams" }).click();
   await expect(page).toHaveTitle("Checkout");
   const checkout = new URL(page.url());
   expect(checkout.searchParams.get("start")).toBe("2027-02-06");
@@ -132,14 +132,14 @@ test("only visible open eligible homes use quote requests, including when compar
     const query = new URL(route.request().url()).searchParams;
     quotes.push(query.get("home"));
     const total = query.get("home") === "dockside-dreams" ? 1234.56 : query.get("home") === "river-house" ? 2345.67 : 3456.78;
-    await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ total }) });
+    await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ total, beforeTax: total === 1234.56 ? 1092.53 : undefined }) });
   });
   await page.goto("/properties/?arrive=2027-02-06&depart=2027-02-13&guests=4&compare=dockside-dreams,river-house,sarasota-luxe");
   await expect(page.locator("#catalog-count")).toContainText("3 homes are open for these dates");
   expect(quotes).not.toContain("sarasota-luxe");
   const dockside = page.locator('#catalog-grid [data-catalog-total="dockside-dreams"]');
   await dockside.scrollIntoViewIfNeeded();
-  await expect(dockside).toContainText("$1,234.56 total");
+  await expect(dockside).toContainText("$1,092.53 before taxes · $1,234.56 with taxes");
 
   await page.locator("#open-comparison").click();
   const sarasotaTotal = page.locator('td[data-compare-column="sarasota-luxe"] [data-catalog-total="sarasota-luxe"]');
@@ -167,7 +167,7 @@ test("a quote outage restores the full-price disclosure and leaves checkout avai
   await dockside.locator("[data-catalog-total]").scrollIntoViewIfNeeded();
   await quoteRequested;
   await expect(dockside.locator("[data-catalog-total]")).toHaveText("Full price, fees and cancellation terms on the booking page.");
-  await dockside.getByRole("link", { name: "Book these dates for Dockside Dreams" }).click();
+  await dockside.getByRole("link", { name: "Book direct for Dockside Dreams" }).click();
   await expect(page).toHaveTitle("Checkout");
   const checkout = new URL(page.url());
   expect(checkout.searchParams.get("numberOfGuests")).toBe("4");

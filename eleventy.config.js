@@ -242,7 +242,7 @@ module.exports = function(eleventyConfig) {
         fs.copyFileSync(source, target);
       }
     }
-    for (const fragment of ["owner-aliases", "reviews-canonical"]) {
+    for (const fragment of ["owner-aliases", "reviews-canonical", "cms-probes", "retired-guides"]) {
       fs.appendFileSync(
         path.join(root, "_site", "_redirects"),
         "\n" + fs.readFileSync(path.join(root, "scripts", "redirects", fragment), "utf8")
@@ -281,8 +281,16 @@ module.exports = function(eleventyConfig) {
   eleventyConfig.addFilter("propertySchemaAmenities", require("./scripts/regenerate-property-surfaces").renderSchemaAmenityLabels);
   eleventyConfig.addFilter("propertyAmenityItems", require("./scripts/property-amenity-items").propertyAmenityItems);
   eleventyConfig.addFilter("propertyAmenityGroups", require("./scripts/property-amenity-items").propertyAmenityGroups);
-  eleventyConfig.addFilter("highlightRows", require("./scripts/property-amenity-items").highlightRows);
+  eleventyConfig.addFilter("propertyHighlights", require("./scripts/property-amenity-items").propertyHighlights);
   eleventyConfig.addFilter("roomPhotos", require("./scripts/property-amenity-items").roomPhotos);
+  eleventyConfig.addFilter("galleryOrder", (photos, ids) => {
+    if (!ids) return photos;
+    const lead = ids.split(" ").map(id => photos.find(photo => photo.src.endsWith(`/${id}.webp`)));
+    if (lead.includes(undefined) || new Set(lead).size !== lead.length) {
+      throw new Error(`Invalid property gallery selection: ${ids}`);
+    }
+    return [...lead, ...photos.filter(photo => !lead.includes(photo))];
+  });
   eleventyConfig.addFilter("sleepingRooms", require("./scripts/property-amenity-items").sleepingRooms);
   eleventyConfig.addFilter("guestFirstName", require("./scripts/guest-name").guestFirstName);
   eleventyConfig.addFilter("numberWord", require("./scripts/enforcement/home-count-word").numberWord);

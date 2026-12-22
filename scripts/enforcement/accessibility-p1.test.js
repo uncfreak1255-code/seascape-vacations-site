@@ -34,7 +34,7 @@ function countMains(html) {
 }
 
 test("owner hub source keeps one page root and no nested main landmark", () => {
-  assert.match(ownerLanding, /<div class="g-owner" data-owner-page>/);
+  assert.match(ownerLanding, /<div class="g-owner owner-hub" data-owner-page>/);
   assert.doesNotMatch(ownerLanding, /<main\b/i);
   assert.match(ownerLanding, /\n<\/div>\n\n<script>/);
 });
@@ -43,7 +43,7 @@ test("built /property-management/ exposes exactly one main landmark", () => {
   const html = readBuilt("property-management/index.html");
   assert.equal(countMains(html), 1, "owner hub must keep the layout main and no nested main");
   assert.match(html, /<main id="main">/);
-  assert.match(html, /<div class="g-owner" data-owner-page>/);
+  assert.match(html, /<div class="g-owner owner-hub" data-owner-page>/);
 });
 
 test("flagged aria-label hosts use allowed semantics instead of role-less generics", () => {

@@ -91,12 +91,12 @@ matches the window being discussed.
 | `redirect` | Keep redirect ownership explicit. | Do not revive unless the target page family changes and the brief names why. |
 | `consolidate` | Treat as candidate consolidation only. Do not remove or redirect yet. | Redirect, noindex, or merge only after page-level GSC plus SERP evidence proves low distinct value. |
 
-Under `docs/status/next-batch.md` (2026-12-09), existing `/stays/`, `/properties/` and `/property-management/` pages are not held by the 1,000-impression gate; `keep` and `improve` pages may be edited; new pages still wait for `open next batch`.
+Under `docs/status/next-batch.md` (2026-12-09), existing `/stays/`, `/properties/` and `/property-management/` pages are not held by the 1,000-impression gate; `keep` and `improve` pages may be edited; new pages still wait for `open next batch`, except the owner pages approved in `AGENTS.md` -> Business Priorities And Experiments.
 
 ## Next-Batch Gate
 
 Do not open a new batch brief unless `docs/status/next-batch.md` says
-`open next batch`.
+`open next batch`, or the brief is for an owner page approved in `AGENTS.md`.
 
 Exception: a confirmed ranking, CTR, indexation, or conversion regression on a
 tracked winner or money page may open a rescue brief under
