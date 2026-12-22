@@ -1,6 +1,7 @@
 // The Playwright suite runs as two CI jobs so a functional failure and a
-// screenshot difference give different job results. Playwright lists the tests
-// each job's real arguments select, so a filter that drops or repeats one fails.
+// screenshot difference give different job results, and the functional job is
+// split across machines. Playwright lists the tests each machine's real arguments
+// select, so a filter or split that drops or repeats one fails.
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
@@ -12,6 +13,8 @@ const visualDir = path.join(projectRoot, "tests", "visual");
 const workflow = require("js-yaml").load(
   fs.readFileSync(path.join(projectRoot, ".github", "workflows", "playwright-visual.yml"), "utf8")
 );
+// The split job does the work; browser-functional is the required check over it.
+const FUNCTIONAL = "browser-functional-shard";
 const PIXEL_COMPARISON = /\b(?:toHaveScreenshot|toMatchSnapshot)\b/;
 
 function browserStep(jobName) {
@@ -20,10 +23,26 @@ function browserStep(jobName) {
   return steps[0];
 }
 
-function jobArgs(jobName) {
-  const match = browserStep(jobName).run.trim().match(/^node scripts\/enforcement\/run-visual-tests\.js((?: [\w@=-]+)*)$/);
-  assert.ok(match, `${jobName}: only the runner and plain arguments, so nothing can swallow its exit code`);
-  return match[1].trim().split(" ").filter(Boolean);
+// One argument list per machine, filled in the way GitHub expands the matrix.
+function machineArgs(jobName) {
+  const { strategy } = workflow.jobs[jobName];
+  const shards = strategy ? strategy.matrix.shard : [undefined];
+  return shards.map((shard) => {
+    const run = browserStep(jobName).run.trim()
+      .replaceAll("${{ matrix.shard }}", String(shard))
+      .replaceAll("${{ strategy.job-total }}", String(shards.length));
+    const match = run.match(/^node scripts\/enforcement\/run-visual-tests\.js((?: [\w@=/-]+)*)$/);
+    assert.ok(match, `${jobName}: only the runner and plain arguments, so nothing can swallow its exit code`);
+    return match[1].trim().split(" ").filter(Boolean);
+  });
+}
+
+function listJob(jobName) {
+  return machineArgs(jobName).flatMap((args) => {
+    const tests = listTests(args);
+    assert.ok(tests.length > 0, `${jobName} ${args.join(" ")} selects no tests`);
+    return tests;
+  });
 }
 
 function listTests(args) {
@@ -56,18 +75,17 @@ function listTests(args) {
   return found;
 }
 
-test("every Playwright test runs in exactly one of the two jobs", () => {
+test("every Playwright test runs on exactly one machine", () => {
   const keys = (tests) => tests.map(({ key }) => key).sort();
   const all = keys(listTests([]));
-  const functional = keys(listTests(jobArgs("browser-functional")));
-  const screenshots = keys(listTests(jobArgs("visual-regression")));
-  assert.ok(functional.length > 0 && screenshots.length > 0, "neither job may be empty");
+  const functional = keys(listJob(FUNCTIONAL));
+  const screenshots = keys(listJob("visual-regression"));
   assert.equal(new Set(all).size, all.length, "test names are unique, so this comparison can see a drop");
   assert.deepEqual([...functional, ...screenshots].sort(), all);
 });
 
 test("pixel comparisons run only in the screenshot job", () => {
-  const selected = listTests(jobArgs("visual-regression"));
+  const selected = listJob("visual-regression");
   const all = listTests([]);
   // The baseline folder is itself named visual.spec.js, so keep files only.
   const comparing = fs.readdirSync(visualDir, { recursive: true, withFileTypes: true })
@@ -84,8 +102,8 @@ test("pixel comparisons run only in the screenshot job", () => {
 });
 
 test("every pictured route also has its images checked in the functional job", () => {
-  const pictured = listTests(jobArgs("visual-regression")).map(({ key }) => key);
-  const checked = listTests(jobArgs("browser-functional"))
+  const pictured = listJob("visual-regression").map(({ key }) => key);
+  const checked = listJob(FUNCTIONAL)
     .filter(({ file }) => file === "route-photos.spec.js")
     .map(({ key }) => key);
   // The exact titles also stop a functional test from hiding behind the screenshot tag.
@@ -99,9 +117,10 @@ test("every pictured route also has its images checked in the functional job", (
 
 test("both jobs report their own result with read-only access", () => {
   assert.deepEqual(workflow.permissions, { contents: "read" });
-  assert.deepEqual(Object.keys(workflow.jobs), ["browser-functional", "visual-regression"]);
+  assert.deepEqual(Object.keys(workflow.jobs), [FUNCTIONAL, "browser-functional", "visual-regression"]);
   const artifacts = [];
-  for (const [name, job] of Object.entries(workflow.jobs)) {
+  for (const name of [FUNCTIONAL, "visual-regression"]) {
+    const job = workflow.jobs[name];
     for (const key of ["permissions", "continue-on-error", "if", "needs", "env"]) {
       assert.equal(job[key], undefined, `${name} must not set ${key}`);
     }
@@ -109,7 +128,36 @@ test("both jobs report their own result with read-only access", () => {
     assert.equal(step["continue-on-error"], undefined, name);
     // browser-scope.test.js proves what this condition skips.
     assert.equal(step.if, "steps.browser_scope.outputs.run_browser == 'true'", name);
-    artifacts.push(...job.steps.map((entry) => entry.with?.name).filter(Boolean));
+    for (const shard of job.strategy?.matrix.shard ?? [undefined]) {
+      artifacts.push(...job.steps.map((entry) => entry.with?.name).filter(Boolean)
+        .map((artifact) => artifact.replaceAll("${{ matrix.shard }}", String(shard))));
+    }
   }
   assert.equal(new Set(artifacts).size, artifacts.length, "jobs in one run cannot share an artifact name");
+});
+
+test("the functional split is a plain matrix that lets every machine finish", () => {
+  const { strategy } = workflow.jobs[FUNCTIONAL];
+  assert.deepEqual(Object.keys(strategy).sort(), ["fail-fast", "matrix"]);
+  assert.equal(strategy["fail-fast"], false, "one red machine must not hide the others' failures");
+  assert.deepEqual(Object.keys(strategy.matrix), ["shard"], "include or exclude would change the split unseen");
+});
+
+test("the required browser-functional check is green only when every machine passed", () => {
+  const job = workflow.jobs["browser-functional"];
+  assert.deepEqual(Object.keys(job).sort(), ["if", "needs", "runs-on", "steps", "timeout-minutes"]);
+  assert.equal(job.needs, FUNCTIONAL);
+  // Without always() GitHub skips this job after a red machine, and a skipped
+  // required check counts as passing.
+  assert.equal(job.if, "always()");
+  assert.equal(job.steps.length, 1);
+  const [step] = job.steps;
+  assert.deepEqual(Object.keys(step).sort(), ["name", "run"]);
+  const expression = `\${{ needs.${FUNCTIONAL}.result }}`;
+  assert.ok(step.run.includes(expression), "reads the combined result of the split");
+  // The values GitHub gives needs.<job>.result, plus an empty one.
+  for (const result of ["success", "failure", "cancelled", "skipped", ""]) {
+    const { status } = spawnSync("bash", ["-e", "-c", step.run.replaceAll(expression, result)], { encoding: "utf8" });
+    assert.equal(status === 0, result === "success", `${result || "empty"} result exits ${status}`);
+  }
 });
