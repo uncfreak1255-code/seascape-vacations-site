@@ -1,0 +1,98 @@
+[
+  {
+    "home":"dockside-dreams","arrive":"2027-08-07","depart":"2027-08-14","totalPrice":4625.31,
+    "components": [
+      {"type":"accommodation","name":"baseRate","total":3905.47,"isIncludedInTotalPrice":1,"isDeleted":0},
+      {"type":"discount","name":"weeklyDiscount","total":-195.27,"isIncludedInTotalPrice":1,"isDeleted":0},
+      {"type":"fee","name":"cleaningFee","total":383,"isIncludedInTotalPrice":1,"isDeleted":0},
+      {"type":"tax","name":"lodgingTax","total":245.59,"isIncludedInTotalPrice":1,"isDeleted":0},
+      {"type":"tax","name":"salesTax","total":286.52,"isIncludedInTotalPrice":1,"isDeleted":0}
+    ],
+    "checkout": ["$557.92 X 7 nights","$3,905.47","Weekly discount","-$195.27","Cleaning fee","$383.00","Lodging tax","$245.59","Sales tax","$286.52","Total","$4,625.31"]
+  },
+  {
+    "home":"the-oasis","arrive":"2027-08-07","depart":"2027-08-14","totalPrice":4422.2,
+    "components": [
+      {"type":"accommodation","name":"baseRate","total":3698.37,"isIncludedInTotalPrice":1,"isDeleted":0},
+      {"type":"discount","name":"weeklyDiscount","total":-184.92,"isIncludedInTotalPrice":1,"isDeleted":0},
+      {"type":"fee","name":"cleaningFee","total":400,"isIncludedInTotalPrice":1,"isDeleted":0},
+      {"type":"tax","name":"lodgingTax","total":234.81,"isIncludedInTotalPrice":1,"isDeleted":0},
+      {"type":"tax","name":"salesTax","total":273.94,"isIncludedInTotalPrice":1,"isDeleted":0}
+    ],
+    "checkout": ["$528.34 X 7 nights","$3,698.37","Weekly discount","-$184.92","Cleaning fee","$400.00","Lodging tax","$234.81","Sales tax","$273.94","Total","$4,422.20"]
+  },
+  {
+    "home":"sarasota-luxe","arrive":"2027-08-07","depart":"2027-08-14","totalPrice":3934.51,
+    "components": [
+      {"type":"accommodation","name":"baseRate","total":3098.87,"isIncludedInTotalPrice":1,"isDeleted":0},
+      {"type":"fee","name":"cleaningFee","total":383,"isIncludedInTotalPrice":1,"isDeleted":0},
+      {"type":"tax","name":"lodgingTax","total":208.91,"isIncludedInTotalPrice":1,"isDeleted":0},
+      {"type":"tax","name":"salesTax","total":243.73,"isIncludedInTotalPrice":1,"isDeleted":0}
+    ],
+    "checkout": ["$442.70 X 7 nights","$3,098.87","Cleaning fee","$383.00","Lodging tax","$208.91","Sales tax","$243.73","Total","$3,934.51"]
+  },
+  {
+    "home":"river-house","arrive":"2027-08-07","depart":"2027-08-14","totalPrice":2785.22,
+    "components": [
+      {"type":"accommodation","name":"baseRate","total":2173.46,"isIncludedInTotalPrice":1,"isDeleted":0},
+      {"type":"discount","name":"weeklyDiscount","total":-108.67,"isIncludedInTotalPrice":1,"isDeleted":0},
+      {"type":"fee","name":"cleaningFee","total":400,"isIncludedInTotalPrice":1,"isDeleted":0},
+      {"type":"tax","name":"lodgingTax","total":147.89,"isIncludedInTotalPrice":1,"isDeleted":0},
+      {"type":"tax","name":"salesTax","total":172.54,"isIncludedInTotalPrice":1,"isDeleted":0}
+    ],
+    "checkout": ["$310.49 X 7 nights","$2,173.46","Weekly discount","-$108.67","Cleaning fee","$400.00","Lodging tax","$147.89","Sales tax","$172.54","Total","$2,785.22"]
+  },
+  {
+    "home":"bradenton-pool-home","arrive":"2027-08-07","depart":"2027-08-14","totalPrice":2508.98,
+    "components": [
+      {"type":"accommodation","name":"baseRate","total":1959.94,"isIncludedInTotalPrice":1,"isDeleted":0},
+      {"type":"discount","name":"weeklyDiscount","total":-19.6,"isIncludedInTotalPrice":1,"isDeleted":0},
+      {"type":"fee","name":"cleaningFee","total":280,"isIncludedInTotalPrice":1,"isDeleted":0},
+      {"type":"tax","name":"lodgingTax","total":133.22,"isIncludedInTotalPrice":1,"isDeleted":0},
+      {"type":"tax","name":"salesTax","total":155.42,"isIncludedInTotalPrice":1,"isDeleted":0}
+    ],
+    "checkout": ["$279.99 X 7 nights","$1,959.94","Weekly discount","-$19.60","Cleaning fee","$280.00","Lodging tax","$133.22","Sales tax","$155.42","Total","$2,508.98"]
+  },
+  {
+    "home":"blue-house","arrive":"2027-08-07","depart":"2027-08-14","totalPrice":2735.95,
+    "components": [
+      {"type":"accommodation","name":"baseRate","total":2141.2,"isIncludedInTotalPrice":1,"isDeleted":0},
+      {"type":"fee","name":"cleaningFee","total":280,"isIncludedInTotalPrice":1,"isDeleted":0},
+      {"type":"tax","name":"lodgingTax","total":145.27,"isIncludedInTotalPrice":1,"isDeleted":0},
+      {"type":"tax","name":"salesTax","total":169.48,"isIncludedInTotalPrice":1,"isDeleted":0}
+    ],
+    "checkout": ["$305.89 X 7 nights","$2,141.20","Cleaning fee","$280.00","Lodging tax","$145.27","Sales tax","$169.48","Total","$2,735.95"]
+  },
+  {
+    "home":"coastal-stay","arrive":"2027-08-07","depart":"2027-08-14","totalPrice":2848.24,
+    "components": [
+      {"type":"accommodation","name":"baseRate","total":2358.5,"isIncludedInTotalPrice":1,"isDeleted":0},
+      {"type":"discount","name":"weeklyDiscount","total":-117.93,"isIncludedInTotalPrice":1,"isDeleted":0},
+      {"type":"fee","name":"cleaningFee","total":280,"isIncludedInTotalPrice":1,"isDeleted":0},
+      {"type":"tax","name":"lodgingTax","total":151.23,"isIncludedInTotalPrice":1,"isDeleted":0},
+      {"type":"tax","name":"salesTax","total":176.44,"isIncludedInTotalPrice":1,"isDeleted":0}
+    ],
+    "checkout": ["$336.93 X 7 nights","$2,358.50","Weekly discount","-$117.93","Cleaning fee","$280.00","Lodging tax","$151.23","Sales tax","$176.44","Total","$2,848.24"]
+  },
+  {
+    "home":"relaxing-oasis","arrive":"2027-08-07","depart":"2027-08-14","totalPrice":2528.89,
+    "components": [
+      {"type":"accommodation","name":"baseRate","total":1961,"isIncludedInTotalPrice":1,"isDeleted":0},
+      {"type":"discount","name":"weeklyDiscount","total":-98.05,"isIncludedInTotalPrice":1,"isDeleted":0},
+      {"type":"fee","name":"cleaningFee","total":375,"isIncludedInTotalPrice":1,"isDeleted":0},
+      {"type":"tax","name":"lodgingTax","total":134.28,"isIncludedInTotalPrice":1,"isDeleted":0},
+      {"type":"tax","name":"salesTax","total":156.66,"isIncludedInTotalPrice":1,"isDeleted":0}
+    ],
+    "checkout": ["$280.14 X 7 nights","$1,961.00","Weekly discount","-$98.05","Cleaning fee","$375.00","Lodging tax","$134.28","Sales tax","$156.66","Total","$2,528.89"]
+  },
+  {
+    "home":"dockside-dreams","arrive":"2027-05-02","depart":"2027-05-07","totalPrice":3197.95,
+    "components": [
+      {"type":"accommodation","name":"baseRate","total":2447.05,"isIncludedInTotalPrice":1,"isDeleted":0},
+      {"type":"fee","name":"cleaningFee","total":383,"isIncludedInTotalPrice":1,"isDeleted":0},
+      {"type":"tax","name":"lodgingTax","total":169.8,"isIncludedInTotalPrice":1,"isDeleted":0},
+      {"type":"tax","name":"salesTax","total":198.1,"isIncludedInTotalPrice":1,"isDeleted":0}
+    ],
+    "checkout": ["$489.41 X 5 nights","$2,447.05","Cleaning fee","$383.00","Lodging tax","$169.80","Sales tax","$198.10","Total","$3,197.95"]
+  }
+]

@@ -511,14 +511,14 @@
       "heroBookingAction": {
         "eyebrow": "Bradenton \u00b7 large-group stays",
         "heading": "A Bradenton home for all {sleeps:the-oasis}.",
-        "description": "The Oasis has a private pool and two hot tubs. There\u2019s a game room and a putting green for time together.",
+        "description": "Managed by Seascape Vacations, The Oasis sleeps {sleeps:the-oasis} in {br:the-oasis} bedrooms. It has a private pool, a game room, and a putting green. Two hot tubs sit in the backyard.",
         "href": "/properties/the-oasis/?guests={sleeps:the-oasis}#booking",
         "propertySlug": "the-oasis",
         "label": "Check dates for {sleeps:the-oasis} at The Oasis",
-        "note": "Groups of more than 12 pay an extra charge. Enter your dates and full guest count to see the total.",
+        "note": "Groups of more than 12 pay an extra charge. Enter your dates and full guest count to see the full total before you pay.",
         "sharingNote": "Plan to share bedrooms and some beds.",
-        "imageAlt": "The Oasis \u2014 Pool and backyard at dusk",
-        "imageCaption": "The Oasis \u00b7 Bradenton",
+        "imageAlt": "The Oasis pool and backyard at dusk",
+        "imageCaption": "The Oasis \u00b7 Bradenton \u00b7 Managed by Seascape Vacations",
         "imageDetail": "Private pool + two hot tubs",
         "facts": [
           {
@@ -536,7 +536,7 @@
         ]
       },
       "introHeading": "Bringing {sleeps:the-oasis} people? Start with The Oasis.",
-      "intro": "This Seascape Vacations home in Bradenton has a game room, a putting green and space for the group to spend time together. Plan to drive to the Anna Maria Island beaches.",
+      "intro": "Seascape Vacations manages large-group homes in Bradenton. The Oasis sleeps {sleeps:the-oasis} in {br:the-oasis} bedrooms. Dockside Dreams sleeps {sleeps:dockside-dreams} in {br:dockside-dreams} bedrooms with a private pool and dock. Both are a short drive to Anna Maria Island beaches.",
       "sleepingFit": {
         "heading": "Will the sleeping setup work for your group?",
         "groups": [
@@ -562,11 +562,11 @@
         },
         {
           "question": "Which Seascape Vacations home fits a {sleeps:dockside-dreams}-person group versus a {sleeps:the-oasis}-person group?",
-          "answer": "For {sleeps:the-oasis} guests, The Oasis is the clear call - it has the bedrooms, the two-hot-tub setup, and the extra outdoor zones. For {sleeps:dockside-dreams} guests, it comes down to what matters more: if your group wants a dock and the shortest drive to Bradenton Beach, go with Dockside Dreams. If they want the biggest layout and the game room, The Oasis still works at {sleeps:dockside-dreams}."
+          "answer": "For {sleeps:the-oasis} guests, start with The Oasis. It has more bedrooms and extra outdoor space. Two hot tubs sit outside. For {sleeps:dockside-dreams} guests, choose Dockside Dreams if your group wants a dock and the shortest drive to Bradenton Beach. The Oasis still works at {sleeps:dockside-dreams} when the group wants the bigger layout and the game room."
         },
         {
           "question": "Are the homes suitable for family reunions?",
-          "answer": "Both homes are built for groups gathering in one place. The Oasis has the largest common areas - a game room, full outdoor entertaining setup, putting green, and two included hot tubs. Dockside Dreams adds a private dock and arcade. Neither home has an on-site playground, but AMI beaches and Robinson Preserve are close."
+          "answer": "Both homes work for a group gathering in one place. The Oasis has a game room, a putting green, and two hot tubs. Dockside Dreams has a private dock and a game room. Anna Maria Island beaches and Robinson Preserve are a short drive from Bradenton."
         },
         {
           "question": "Is there enough parking for a large group?",
@@ -574,15 +574,15 @@
         },
         {
           "question": "Can we cook for the whole group?",
-          "answer": "Yes. Both kitchens are fully equipped for large-group meals - full-size appliances, enough cookware and dishes for the full guest count, and outdoor grills. The Oasis kitchen is larger with more counter space. Grocery delivery to the door is easy via Instacart from the Bradenton-area stores."
+          "answer": "Yes. Both homes have a kitchen for group meals. The Oasis has an outdoor grill. Dockside Dreams has an outdoor kitchen."
         },
         {
           "question": "What group activities are available near Bradenton?",
-          "answer": "Beach days on AMI, fishing and dolphin charters out of Cortez Village, kayaking at Robinson Preserve, sunset dinners in downtown Sarasota, and tournament-adjacent activities around IMG. The homes themselves - pools, hot tubs, game room, dock - handle most of the downtime."
+          "answer": "Plan beach days on Anna Maria Island, fishing or dolphin trips out of Cortez Village, and kayaking at Robinson Preserve. Downtown Sarasota is a drive south for dinner. The Oasis has a pool, two hot tubs, and a game room. Dockside Dreams has a pool, a hot tub, a game room, and a private dock."
         },
         {
           "question": "How do you handle check-in for large groups?",
-          "answer": "Keypad entry, no key exchange needed. Arrival instructions, door codes, WiFi, and a digital area guide go out before your trip. Local support is available by phone or text throughout your stay - not a call center."
+          "answer": "Keypad entry means no key exchange. Arrival instructions, door codes, WiFi, and a digital area guide go out before your trip. Local support is available by phone or text throughout your stay. This is not a call center."
         }
       ],
       "matchingProperties": [

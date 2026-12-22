@@ -1,8 +1,9 @@
 const { test, expect } = require('@playwright/test');
 
-test('Dockside handoff is ready with a pending quote and stale prices disappear on guest change', async ({ page }) => {
+for (const width of [320, 375]) {
+test(`Dockside handoff stays put at ${width}px and stale prices disappear on guest change`, async ({ page }) => {
   await page.clock.setFixedTime(new Date('2027-01-01T12:00:00Z'));
-  await page.setViewportSize({width:375,height:812});
+  await page.setViewportSize({width,height:812});
   await page.route('**/booking-availability?*', r => r.fulfill({json:{
     ok:true, homes:[{slug:'dockside-dreams',bookable:true}]
   }}));
@@ -19,7 +20,7 @@ test('Dockside handoff is ready with a pending quote and stale prices disappear 
   await page.route('**/dockside-quote?*', async route => {
     if (new URL(route.request().url()).searchParams.get('guests') === '11') {
       await pending;
-      return route.fulfill({json:{total:7393.01}});
+      return route.fulfill({json:{total:7393.01,beforeTax:6542.49}});
     }
     return route.fulfill({status:503,body:'{}'});
   });
@@ -29,18 +30,26 @@ test('Dockside handoff is ready with a pending quote and stale prices disappear 
   const link = page.locator('[data-placement="property_mobile_booking"]');
   const bar = page.locator('.g-mobile-booking');
   await expect(link).toBeVisible();
+  await expect(link).toHaveText('Book direct');
   await expect(link).toHaveAttribute('href', /checkout\/206016.*numberOfGuests=11/);
   const box = await link.boundingBox();
   release();
-  await expect(bar).toContainText('$7,393.01 total');
+  await expect(bar).toContainText('$6,542.49 before taxes');
   expect(await link.boundingBox()).toEqual(box);
+  await page.locator('.g-mobile-dates').click();
+  await expect(page.locator('#g-sheet-trip .g-sheet-sub')).toContainText('Book with Seascape’s local team.');
+  await expect(page.locator('#g-sheet-trip .g-sheet-save')).toHaveText('Book direct');
+  await expect(page.locator('#g-sheet-trip .g-trip-total')).toContainText('7 nights · 11 guests · $7,393.01');
+  await page.locator('#g-sheet-trip .g-sheet-close').click();
   const failed = page.waitForResponse('**/dockside-quote?*');
   await page.locator('form[data-booking-url] .g-guests').selectOption('10',{force:true});
   await failed;
+  await expect(page.locator('#g-sheet-trip .g-trip-total')).toHaveText('');
   expect(await page.evaluate(() => window.quoteStarts)).toEqual(['11', '10']);
-  await expect(bar).not.toContainText('$7,393.01');
+  await expect(bar).not.toContainText('$6,542.49');
   await expect(link).toHaveAttribute('href', /checkout\/206016.*numberOfGuests=10/);
 });
+}
 
 test('The Oasis sends its own listing and full selected party', async ({ page }) => {
   await page.clock.setFixedTime(new Date('2027-01-01T12:00:00Z'));

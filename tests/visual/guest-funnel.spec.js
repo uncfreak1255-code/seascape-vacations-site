@@ -56,6 +56,8 @@ for (const status of ['success','unavailable']) {
 test('a remembered trip reports a restore once in the tab, even on another page', async ({page}) => {
   await page.goto('/properties/' + trip);
   await page.goto('/');
+  expect(await events(page,'guest_trip_restored')).toEqual([]);
+  await page.goto('/reviews/');
   expect(await events(page,'guest_trip_restored')).toEqual([{transport_type:'beacon',has_dates:true,has_guests:true}]);
   await page.goto('/properties/');
   expect(await events(page,'guest_trip_restored')).toEqual([]);
@@ -63,7 +65,7 @@ test('a remembered trip reports a restore once in the tab, even on another page'
 
 test('a failed return event does not interrupt booking or suppress the next restore', async ({page}) => {
   await page.goto('/properties/' + trip);
-  await page.goto('/#offline');
+  await page.goto('/reviews/#offline');
   expect(await page.evaluate(() => !!window.SeascapeConversionTracking)).toBe(true);
   await page.goto('/properties/');
   expect(await events(page, 'guest_trip_restored')).toHaveLength(1);

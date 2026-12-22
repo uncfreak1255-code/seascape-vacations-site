@@ -2,6 +2,7 @@ const { test, expect } = require('@playwright/test');
 const { closeTripSheet, openTripSheet, registerStableNetwork } = require('./test-helpers');
 const {selectScene} = require('./home-scene-helpers');
 const homes = require('../../src/_data/properties-fallback.json');
+const presentation = require('../../src/_data/propertyPresentation');
 const trip = 'arrive=2026-11-07&depart=2026-11-14&guests=8';
 test.skip(({ isMobile }) => isMobile, 'Phones show the homepage as a list of homes with no hero (PR #892); desktop still covers the hero.');
 async function visit(page) {
@@ -29,7 +30,9 @@ test('every manual scene keeps its identity, own photo, facts and trip link', as
     const panel=page.locator('.g-scene:visible');
     await expect(panel).toHaveAttribute('data-scene',home.slug);
     await expect(panel.locator('h2')).toHaveText(cardName);
-    await expect(panel.locator('.g-scene-caption')).toContainText(home.guestFacts.tagline);
+    const tagline = presentation[home.slug].tagline;
+    await expect(panel.locator('.g-scene-caption')).toContainText(tagline);
+    await expect(page.locator(`[data-home-slug="${home.slug}"] > p`)).toContainText(tagline);
     await expect(panel.locator('img')).toHaveJSProperty('complete',true);
     await expect.poll(()=>panel.locator('img').evaluate(n=>n.naturalWidth)).toBeGreaterThan(0);
     const photo=await panel.locator('img').evaluate(n=>({src:new URL(n.currentSrc).pathname,loaded:n.naturalWidth>0}));

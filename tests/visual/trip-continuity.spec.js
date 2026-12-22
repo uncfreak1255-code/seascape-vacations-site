@@ -71,7 +71,7 @@ test('guide to stay to property retains the trip and GA4 outbound lineage agrees
   await expect(page).toHaveURL(/\/properties\/[^/]+\//);
   expectTrip(page.url());
   // The booking links are rewritten when the dates check answers, so read them after it has.
-  await expect(page.locator('form [data-booking-action]')).toHaveText('Book these dates');
+  await expect(page.locator('form [data-booking-action]')).toHaveText('Book direct');
   const checkout = page.locator('a[data-track-event="property_booking_page_click"]:visible').first();
   const href = await checkout.getAttribute('href');
   expectTrip(href, true);
@@ -117,7 +117,7 @@ test('the Bradenton large-group button carries 16 guests and selected dates to T
     await expect(stickyCta).toHaveAttribute('href', /\/checkout\/189511/);
     await stickyCta.click();
   } else {
-    await booking.getByRole('button', { name: 'Book these dates', exact: true }).click();
+    await booking.getByRole('button', { name: 'Book direct', exact: true }).click();
   }
   await expect(page).toHaveURL(/https:\/\/book\.seascape-vacations\.com\/checkout\/189511\?/);
   const checkout = new URL(page.url());
@@ -145,6 +145,9 @@ async function open(page, route) {
 test('a remembered trip follows the guest to pages opened without one', async ({ page }) => {
   await visit(page, '/properties/dockside-dreams/?' + trip);
   await open(page, '/');
+  await expect(page.locator('#home-trip-arrive')).toHaveValue('');
+  await openTripSheet(page);
+  await page.locator('.trip-resume').click();
   expectTrip(page.url());
   await expect(page.locator('#home-trip-arrive')).toHaveValue('2026-12-05');
   await expect(page.locator('#home-trip-depart')).toHaveValue('2026-12-12');
@@ -192,6 +195,8 @@ test('a shared shortlist or a rejected trip link is not given the remembered dat
   await expect(page.locator('#trip-arrive')).toHaveValue('');
   // Neither visit replaced the trip this guest chose earlier.
   await open(page, '/');
+  await openTripSheet(page);
+  await page.locator('.trip-resume').click();
   await expect(page.locator('#home-trip-arrive')).toHaveValue('2026-12-05');
 });
 

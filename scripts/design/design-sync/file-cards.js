@@ -96,6 +96,7 @@ function fileCard(bundleHtml, publishedHeader) {
   return [publishedHeader, ...kept]
     .join("\n")
     .replace(/(?<!\.\.\/)\.\.\/waterline\//g, "../../waterline/")
+    .replace(/(?<!\.\.\/)\.\.\/images\/icons\/clay\//g, "../../images/icons/clay/")
     .split(LIVE_IMAGES)
     .join("../../images/");
 }

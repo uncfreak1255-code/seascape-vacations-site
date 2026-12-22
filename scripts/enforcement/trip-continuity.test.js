@@ -108,7 +108,7 @@ test('a trip in the page address is remembered as dates and guest count only', (
 });
 
 test('a remembered trip is restored to guest pages that arrive without one', () => {
-  for (const pathname of ['/', '/properties/', '/properties/dockside-dreams/', '/guides/bradenton-vs-sarasota/', '/stays/fishing-vacation-rentals-bradenton/', '/about-us/', '/reviews/']) {
+  for (const pathname of ['/properties/', '/properties/dockside-dreams/', '/guides/bradenton-vs-sarasota/', '/stays/fishing-vacation-rentals-bradenton/', '/about-us/', '/reviews/']) {
     const links = [link('/properties/the-oasis/')];
     const page = runtime('?utm_source=newsletter', links, { pathname, storage: memory({ ...remembered, saved: Date.now() }) });
     assert.equal(page.location.pathname, pathname);
@@ -206,7 +206,7 @@ test('past, expired, malformed and unexpected remembered values are not restored
   const guestsOnly = runtime('', [], { pathname: '/properties/', storage: memory({ arrive: '2020-12-05', depart: '2020-12-12', guests: '6', saved: Date.now() }) });
   assert.equal(guestsOnly.location.search, '?guests=6');
   // Only the three trip fields are ever copied out of storage.
-  const extra = runtime('', [], { pathname: '/', storage: memory({ ...remembered, saved: Date.now(), email: 'private@example.com', area: 'sarasota' }) });
+  const extra = runtime('', [], { pathname: '/properties/', storage: memory({ ...remembered, saved: Date.now(), email: 'private@example.com', area: 'sarasota' }) });
   assert.equal(extra.location.search, '?arrive=2099-12-05&depart=2099-12-12&guests=8');
 });
 
@@ -232,4 +232,9 @@ test('pages keep working when browser storage is missing or blocked', () => {
     assert.equal(new URL(links[0].getAttribute()).searchParams.get('arrive'), '2099-12-05');
     assert.equal(runtime('', [], { pathname: '/properties/', storage }).location.search, '');
   }
+});
+
+test('previous dates are optional on a clean homepage visit', () => {
+  const page = runtime('', [], { pathname: '/', storage: memory({ ...remembered, saved: Date.now() }) });
+  assert.equal(page.location.search, '');
 });

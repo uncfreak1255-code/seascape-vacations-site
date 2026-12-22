@@ -39,8 +39,10 @@ test('keyboard card focus stays visible without lifting or enlarging the card', 
     await expect(photoLink).toHaveAttribute('href', /^\/properties\/.+/);
     await expect(explore).toHaveAttribute('href', await photoLink.getAttribute('href'));
     const resting = await card.evaluate(node => getComputedStyle(node).transform);
-    // On phones Chromium also tabs through the scrollable photo strip and Explore link.
-    const controls = isMobile ? [photoLink, card.locator('[data-ts-strip]'), explore] : [photoLink];
+    const controls = [photoLink, card.locator('[data-ts-strip]')];
+    if (isMobile) controls.push(explore);
+    controls.push(card.locator('.home-heart'));
+    if (!isMobile) controls.push(...await card.locator('.photo-step').all());
     for (const control of controls) {
       await page.keyboard.press('Tab');
       await expect(control).toBeFocused();

@@ -40,7 +40,7 @@ test("home-desktop.css keeps the grid visible and never autoplays", () => {
   assert.match(css, /box-shadow:0 1px 2px rgba\(0,0,0,\.06\), 0 6px 20px rgba\(0,0,0,\.10\)/);
   assert.doesNotMatch(js, /setInterval|setTimeout/);
   assert.match(js, /duration:250/);
-  assert.match(deck, /function showingList\(\) \{ return true; \}/);
+  assert.match(deck, /root\.classList\.add\('hd-ready', 'hd-open'\)/);
   assert.match(visualDeck, /keeps the full home grid visible without flip-through controls/);
   assert.doesNotMatch(visualDeck, /See all homes', exact: true \}\)\.click\(/);
   assert.doesNotMatch(transitions, /See all homes/);
@@ -82,7 +82,7 @@ test("homepage polish is a white canvas with gated hover, press, and instant red
   const css = read("src/css/home-desktop.css");
   const arrival = read("src/css/arrival.css");
   const layout = read("src/_includes/layouts/guest.njk");
-  assert.match(css, /clamp\(44px,5vw,72px\)/);
+  assert.match(css, /clamp\(53px,6\.6vw,110px\)/);
   assert.match(css, /@media\(hover:hover\) and \(pointer:fine\)/);
   assert.match(css, /prefers-reduced-motion:reduce/);
   assert.match(css, /scale\(var\(--g-press-scale,\.97\)\)/);
@@ -110,7 +110,7 @@ test("homepage keeps Hostaway trip search, real photos, and owner links without 
   assert.doesNotMatch(source, /\d+\s*%/);
   assert.doesNotMatch(source, /minimum fee|fee range|Patrick/i);
   assert.match(source, /id="home-heading"/);
-  assert.match(source, /Your people\./);
+  assert.match(source, /Your place\.<br><em>Your people\.<\/em>/);
   assert.match(source, /data-ts-filter/);
   assert.match(source, /href="\/guides\/anna-maria-island-area-guide\/"/);
   assert.match(source, /href="\/guides\/bradenton-vs-sarasota\/"/);

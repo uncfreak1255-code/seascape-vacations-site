@@ -57,15 +57,15 @@
     if (url.origin === location.origin && (link.hasAttribute('data-trip-link') || /^\/(properties|guides|stays|reviews|about-us)?(\/|$)/.test(url.pathname))) originalLinks.set(link, rawHref);
   });
   function label(value) { return new Intl.DateTimeFormat('en-US', {month:'short',day:'numeric',year:'numeric',timeZone:'UTC'}).format(new Date(value+'T12:00:00Z')); }
-  function summary() { return (trip.arrive ? label(trip.arrive)+' – '+label(trip.depart) : 'Flexible dates') + (trip.guests ? ' · '+(trip.guests === '17' ? 'more than 16' : trip.guests)+' guests' : ''); }
+  function summary() { return (trip.arrive ? label(trip.arrive)+' – '+label(trip.depart) : 'Flexible dates') + (trip.guests ? ' · '+(trip.guests === '17' ? 'more than 16' : trip.guests)+(trip.guests==='1'?' guest':' guests') : ''); }
   function emit(name, extras) { if (tracking) tracking.trackEvent(name, Object.assign({page_slug:pageRoot ? pageRoot.dataset.propertyPage : 'home',placement:'guest_journey'},extras || {})); }
-  // One state sets the word, destination and event of every booking control.
+  // One state for every booking control.
   var badDates='Choose a departure after arrival, or clear both dates to stay flexible.';
   var bookingForm=document.querySelector('form[data-booking-url]');
   var checkoutLink=document.querySelector('[data-property-checkout]');
   var bookingDefault=bookingForm?bookingForm.querySelector('.g-form-status').textContent:'';
   var bookingState='none',tripNotice='',openHomes='',stayRequest=0,stayResult=null;
-  var datesOpen='These dates are open. You’ll see the full price on the next screen, before you pay.';
+  var datesOpen='These dates are open. Book with Seascape’s local team. Review the full price before you pay.';
   var groupNeeded='These dates are open. Choose your group size to book them.';
   function withStay(base){
     var url=preserveSave50Params(new URL(base));
@@ -84,7 +84,7 @@
   function renderBooking(state,message){
     bookingState=state;
     var open=state==='open',outbound=open||state==='failed',booked=state==='booked';
-    var word=open||state==='needs-guests'?'Book these dates':booked?'See open homes':'Check availability';
+    var word=open||state==='needs-guests'?'Book direct':booked?'See open homes':'Check availability';
     var assist=confirmGroup() && (outbound || state==='none');
     if(assist){word='Confirm group';message=groupMessage;}
     var base=bookingForm.dataset.bookingUrl;
@@ -111,7 +111,7 @@
     ['arrive','depart','guests'].forEach(key=>{delete trip[key];if(next[key])trip[key]=next[key];});
   }
   function saveTripUrl(){
-      var current=new URL(location.href);['arrive','depart','checkin','checkout','guests'].forEach(function(key){current.searchParams.delete(key);});Object.keys(trip).forEach(function(key){current.searchParams.set(key,trip[key]);});history.replaceState(null,'',current.pathname+current.search+current.hash);
+      var current=new URL(location.href);['arrive','depart','checkin','checkout','guests'].forEach(function(key){current.searchParams.delete(key);});Object.keys(trip).forEach(function(key){current.searchParams.set(key,trip[key]);});history.replaceState(history.state,'',current.pathname+current.search+current.hash);
   }
   function showOpen(){renderBooking(trip.guests?'open':'needs-guests',trip.guests?datesOpen:groupNeeded);}
   function syncTrip() {
@@ -252,13 +252,19 @@
       syncTrip();
     });
   });
-  function photoFailed(image){
-    if(image.dataset.photoFailed)return;image.dataset.photoFailed='true';
-    var notice=document.createElement('div');notice.className='g-photo-unavailable';notice.dataset.propertyPhoto=image.dataset.propertyPhoto;notice.dataset.photoFailed='true';notice.setAttribute('role','img');notice.setAttribute('aria-label',image.alt+' unavailable');notice.textContent='Photo unavailable. View this home’s photos on the booking page.';image.replaceWith(notice);
+  var gallery=document.querySelector('.g-photo-dialog');
+  if(gallery){
+    document.querySelectorAll('[data-open-gallery],[data-sleep-gallery]').forEach(function(button){
+      button.hidden=false;
+      button.addEventListener('click',function(){
+        gallery.querySelectorAll('[data-gallery-src]').forEach(function(image){
+          if(!image.src)image.src=image.dataset.gallerySrc;
+        });
+        gallery.showModal();
+      });
+    });
+    gallery.querySelector('[data-close-gallery]').addEventListener('click',function(){gallery.close();});
   }
-  document.querySelectorAll('img[data-property-photo]').forEach(function(image){image.addEventListener('error',function(){photoFailed(image);});if(image.getAttribute('src')&&image.complete&&!image.naturalWidth)photoFailed(image);});
-  var gallery=document.querySelector('.g-photo-dialog'),openGallery=document.querySelector('[data-open-gallery]');
-  if(gallery&&openGallery){openGallery.hidden=false;openGallery.addEventListener('click',function(){gallery.querySelectorAll('[data-gallery-src]').forEach(function(image){if(!image.src)image.src=image.dataset.gallerySrc;});gallery.showModal();});gallery.querySelector('[data-close-gallery]').addEventListener('click',function(){gallery.close();});}
   var sticky=document.querySelector('.g-mobile-booking'),booking=document.getElementById('booking');
   if(sticky&&booking&&'IntersectionObserver' in window){new IntersectionObserver(function(entries){sticky.hidden=entries[0].isIntersecting;},{threshold:.15}).observe(booking);}
   var topic=document.getElementById('question-topic');if(topic)topic.addEventListener('change',updateQuestion);

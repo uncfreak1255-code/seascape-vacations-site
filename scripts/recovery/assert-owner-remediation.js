@@ -20,6 +20,16 @@ function assertOwnerHeroRemediation({ expectContains, expectNotContains, expectM
     /<button class="g-button" type="submit" data-track-event="owner_primary_cta_click" data-page-slug="property-management" data-placement="hero-review-form">Get my review<\/button>/,
     "property management hero field button"
   );
+  expectMatches(
+    "_site/property-management/index.html",
+    /<a\b(?=[^>]*href="#owner-cta")(?=[^>]*data-track-event="owner_primary_cta_click")(?=[^>]*data-placement="review-section")[^>]*>Request a revenue review<\/a>/,
+    "property management mid-page review CTA"
+  );
+  expectMatches(
+    "_site/property-management/index.html",
+    /<a\b(?=[^>]*href="#owner-cta")(?=[^>]*data-track-event="owner_primary_cta_click")(?=[^>]*data-placement="hero")[^>]*>Request a revenue review<\/a>/,
+    "property management hero CTA"
+  );
 }
 
 module.exports = { assertOwnerHeroRemediation };

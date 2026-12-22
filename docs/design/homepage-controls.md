@@ -1,4 +1,6 @@
-# Homepage candidate — November 3, 2026
+# Historical study — Homepage candidate — November 3, 2026
+
+For current layout, type, controls and states, use [v4 components](v4-components.md). The approvals, holds and rollback notes below apply only to this study.
 
 Sawyer selected the local `oasis-clarity/candidate-preview.html?variant=after&concept=controls&capture=1` direction: B simple Previous/Next controls, enlarged supporting/card text, current native trip form, existing Instrument Serif/Poppins fonts, and the Oasis clarity derivative with foreground chair water spots removed. The segmented search trial and thumbnail reel are excluded. Publication is held pending release approval.
 

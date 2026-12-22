@@ -68,7 +68,7 @@ export async function driveBooking(
   try {
     await app.open(path);
     if (recipe.dates) {
-      // The same fields and events the phone's calendar Save uses (property-sheets.js).
+      // The same fields and events the phone's calendar Save uses (property-trip-calendar.js).
       await browser.evaluate(({ arrive, depart }) => {
         const form = document.querySelector("form[data-booking-url]")!;
         const fields = [[".g-arrive", arrive], [".g-depart", depart]].map(([selector, value]) => {

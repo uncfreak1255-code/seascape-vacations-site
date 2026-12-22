@@ -21,6 +21,7 @@ metrics failure doesn't discard captured inquiry.
 | captured | rate denied/unreadable | no send |
 | captured | CAS claim wins | sending; missing legs only |
 | sending | duplicate before 120s | in-flight; no parallel sender |
+| sending | claim write reported an error but the reread shows this call's claimId | claimed; this worker sends |
 | sending | stale, no durable progress | unknown |
 | stale first claim | durable partial progress, missing leg not unclear | one flagged remaining-leg attempt |
 | stale first claim | contact stamp says missing leg unclear | unknown; no replay |

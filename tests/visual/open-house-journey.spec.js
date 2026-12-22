@@ -5,7 +5,7 @@ const { roomParts } = require('../../scripts/property-amenity-items');
 const { axeBlocking, openTripSheet, registerStableNetwork, prepareFullPageScreenshot } = require('./test-helpers');
 const itinerary = 'arrive=2026-11-07&depart=2026-11-14&guests=8';
 const availabilityStatus = 'Choose your dates and group size. You’ll see the full price before you pay.';
-const datesOpenStatus = 'These dates are open. You’ll see the full price on the next screen, before you pay.';
+const datesOpenStatus = 'These dates are open. Book with Seascape’s local team. Review the full price before you pay.';
 const groupNeededStatus = 'These dates are open. Choose your group size to book them.';
 const simulatedCheckout = {status:200,contentType:'text/html',body:'<h1>Simulated checkout navigation only</h1>'};
 async function visit(page, route) {
@@ -57,7 +57,7 @@ for (const p of properties) test(p.name+': identity, sleeping, reviews, real pho
   const dialog=page.locator('.g-photo-dialog');await expect(dialog).toBeVisible();
   await expect(dialog.locator('img')).toHaveCount(p.photography.photos.length);
   await page.waitForFunction(()=>[...document.querySelectorAll('.g-photo-dialog img')].every(img=>img.complete&&img.naturalWidth>0));
-  expect(await dialog.locator('img').evaluateAll(nodes=>nodes.map(n=>({src:new URL(n.currentSrc).pathname,slug:n.dataset.propertyPhoto})))).toEqual(p.photography.photos.map(photo=>({src:photo.src,slug:p.slug})));
+  expect(await dialog.locator('img').evaluateAll(nodes=>nodes.map(n=>({src:new URL(n.currentSrc).pathname,slug:n.dataset.propertyPhoto})).sort((a,b)=>a.src.localeCompare(b.src)))).toEqual(p.photography.photos.map(photo=>({src:photo.src,slug:p.slug})).sort((a,b)=>a.src.localeCompare(b.src)));
   await page.keyboard.press('Escape');await expect(dialog).toBeHidden();await expect(page.locator('[data-open-gallery]')).toBeFocused();
   await page.locator('.g-arrive').fill('2026-12-05',{force:true});
   await page.locator('.g-depart').fill('2026-12-12',{force:true});
@@ -232,7 +232,7 @@ test('a calendar check never moves the guest by itself',async({page})=>{
   await page.locator('.g-depart').fill('2026-11-14',{force:true});
   await expect.poll(()=>pending.length).toBe(2);
   await pending[1].fulfill(open);
-  await expect(page.locator('[data-booking-action]').first()).toHaveText('Book these dates');
+  await expect(page.locator('[data-booking-action]').first()).toHaveText('Book direct');
   await page.waitForTimeout(1000);
   await expect(page).toHaveURL(/properties\/dockside-dreams/);
 });

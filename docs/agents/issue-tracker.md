@@ -14,3 +14,7 @@ when supported; otherwise use a parent task list, `Part of #<parent>` and
 
 Issues and readiness labels describe work; AGENTS.md governs its authority,
 required reviews, publication and production effects.
+
+## Pricing issues
+
+Use `Refs #123` for pricing fixes. Leave the original issue open through production verification. Release Safety checks the PR title, body and commits for closing keywords on quote changes. At merge, recheck edited text, manual closing links and the final squash message. Follow [the live checklist](../process/post-merge-runtime-proof-checklist.md) before closing.

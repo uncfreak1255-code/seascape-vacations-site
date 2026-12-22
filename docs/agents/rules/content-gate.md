@@ -23,6 +23,8 @@ paths:
   - "src/assets/js/property-booklet.js"
   - "src/assets/js/property-reviews.js"
   - "src/assets/js/property-sheets.js"
+  - "src/assets/js/property-trip-calendar.js"
+  - "src/assets/js/property-trip-picker.js"
   - "src/assets/js/property-topbar.js"
   - "src/assets/js/stay-story.js"
   - "src/assets/js/stay-weekly.js"
@@ -35,6 +37,10 @@ paths:
 Read this before changing public copy in `src/`. `AGENTS.md` points here.
 Claude loads it when it reads a file matching `paths:` above, through the
 `.claude/rules/content-gate.md` symlink.
+
+Read `CONTENT.md` first. It sets the voice, page patterns, trust-line rules and
+the pre-publish checklist. `docs/style/` stays the source for banned patterns and
+approved examples. If they disagree, the stricter rule wins.
 
 The named data files and scripts hold or generate reader copy. Use this rule
 for edits elsewhere that change the copy visitors see.
