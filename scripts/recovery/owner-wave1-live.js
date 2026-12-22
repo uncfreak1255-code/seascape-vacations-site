@@ -21,8 +21,8 @@ function requireOwnerWave1Hub(body) {
   const { requireIncludes, requireExcludes } = require("./assert-live-smoke");
   requireIncludes("/property-management/ Sarasota Airbnb link", body, ['href="/property-management/airbnb-management-services-sarasota/"']);
   requireIncludes("/property-management/ Wave 1 owner hub", body, [
-    "Seascape Vacations is run by Sawyer and Patrick, the two local owners.",
-    "Updated December 14, 2026",
+    "The two owners run it themselves",
+    "Sawyer or Patrick reads your request",
     ...["listing", "pricing", "guest-screening", "cleaning-maintenance", "payouts"].map((id) => 'id="' + id + '"'),
     "How do you screen guests?",
     "Guest screening, messaging and the stay itself are handled by a local person, not a call center.",

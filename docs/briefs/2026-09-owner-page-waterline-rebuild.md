@@ -134,6 +134,14 @@ canonical, title and JSON-LD types are unchanged, and no ranking claim is made.
 
 Wave 1 folds six thin owner routes into the existing hub with one-hop 301s. It adds the approved answers to the hub FAQ and keeps the #1242 hub measurement entry and its 2027-01-11 verdict date intact.
 
+## Required Internal Link Map
+
+Owner pages use the separated owner shell after #1295, so /properties/ and /about-us/ are not in the header or footer. Map each changed source to links that page actually carries.
+
+- src/property-management/index.njk: /properties/, /about-us/, /research/owner-fee-revenue-leak-benchmark-2026/, /property-management/vacation-rental-management-fees-florida/, /property-management/switch-vacation-rental-management-company/, /property-management/#pricing
+- src/property-management/property-management.njk: /property-management/, /property-management/vacation-rental-management-fees-florida/, /property-management/#pricing
+- src/property-management/revenue-review-requested.njk: /property-management/, /property-management/vacation-rental-management-fees-florida/, /property-management/switch-vacation-rental-management-company/, /property-management/#pricing
+
 **Vendor names are not owner-facing copy (Sawyer, 2026-09-17).** Owner copy
 describes the capability and never names the software. Sawyer's reason: owners
 have booked calls to extract the toolchain and then self-manage, so naming the
