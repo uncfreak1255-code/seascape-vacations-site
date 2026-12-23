@@ -97,13 +97,11 @@
     else checkoutLink.href=tracked(handoff,checkoutLink);
     document.querySelectorAll('[data-booking-action]').forEach(function(control){
       var link=control.tagName==='A';
-      // The phone booking-first page offers this home's next open dates before the other homes.
-      var here=booked&&control.closest('[data-phone-booking] .g-mobile-booking');
-      control.textContent=here?'Next open dates':word;
+      control.textContent=word;
       // Only one booking event per press.
       if(assist||booked||(outbound&&!link))control.removeAttribute('data-track-event');
       else control.dataset.trackEvent=outbound?'property_booking_page_click':'property_check_availability_click';
-      if(link)control.href=assist?groupHelp:outbound?tracked(handoff,control):booked&&!here?openHomes:'#booking';
+      if(link)control.href=assist?groupHelp:outbound?tracked(handoff,control):booked?openHomes:'#booking';
     });
     bookingForm.querySelector('.g-form-status').textContent=message;
     bookingForm.dataset.availabilityState=state;

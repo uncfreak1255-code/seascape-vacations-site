@@ -202,6 +202,12 @@
     if (label.textContent !== text) label.textContent = text;
   }
   if (label) { new MutationObserver(compact).observe(label, { childList: true, characterData: true, subtree: true }); compact(); }
+  // The phone booking-first page offers this home's next open dates before the other homes.
+  function offerDates() {
+    if (form.dataset.availabilityState !== 'booked' || !cta || !cta.closest('[data-phone-booking]')) return;
+    cta.textContent = 'Next open dates'; cta.href = '#booking';
+  }
+  offerDates();
   // guest.js sets the state last, after the words and links.
-  new MutationObserver(paintTrip).observe(form, { attributes: true, attributeFilter: ['data-availability-state', 'data-notice'] });
+  new MutationObserver(function () { offerDates(); paintTrip(); }).observe(form, { attributes: true, attributeFilter: ['data-availability-state', 'data-notice'] });
 })();

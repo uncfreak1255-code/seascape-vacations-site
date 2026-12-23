@@ -55,6 +55,14 @@
   }
   function label(a, b) { return calendar.shortDay(a) + ' – ' + (a.slice(0, 7) === b.slice(0, 7) ? +b.slice(8) : calendar.shortDay(b)); }
 
+  // The same three taps a guest would make, so the calendar's own rules still decide. Save keeps it.
+  function pick(cal, from, to) {
+    function day(date) { return cal.body.querySelector('[data-date="' + date + '"]'); }
+    if (!day(from) || !day(to)) return;
+    cal.clear.click(); day(from).click(); day(to).click();
+    cal.body.scrollTop = Math.max(0, day(from).closest('.g-cal-month').offsetTop - cal.body.offsetTop - 8);
+  }
+
   var next = null, listed = '', known = null, stays = [];
   function paintStays(view) {
     if (!next) {
@@ -64,7 +72,7 @@
       view.cal.body.before(next);
       next.addEventListener('click', function (e) {
         var b = e.target.closest('button');
-        if (b) calendar.pick(b.dataset.from, b.dataset.to);
+        if (b) pick(view.cal, b.dataset.from, b.dataset.to);
       });
     }
     // Same answer and same saved trip, same list: tapping days never reshuffles it.
@@ -111,5 +119,8 @@
         }).catch(function () {});
     }, 400);
   }
-  calendar.onPaint = function (view) { paintStays(view); paintTotal(view); };
+  sheets.onPaint = function (cal, start, end, nights, today) {
+    var view = { cal: cal, start: start, end: end, nights: nights, today: today };
+    paintStays(view); paintTotal(view);
+  };
 })();
