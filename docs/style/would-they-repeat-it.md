@@ -17,15 +17,15 @@ If you cannot fill in all three, find the missing fact before you write.
 1. **Answer the real question first.** Use their words, in the opening lines. Do not make them read about us to get it.
 2. **Turn the fact into something they recognize.** Keep the number and add what it means for a person. For a 69° Gulf in late February: "The children are already in. The adults are still discussing it."
 3. **Say the catch right there.** "The warmest Gulf comes with the most rain." Naming the bad part is why they believe the good part.
-4. **Help before you sell.** Give them something they can use even if they never book or call. Then offer one next step that follows from it.
+4. **Help before you sell.** Give them something they can use even if they never book or call. Then finish with one next step that follows from it. Name the home or the thing they will get, and call it the same name all the way through. An answer about one home should not end with "help choosing a home".
 
 ## Keep it honest
 
-**Only true things.** Write what anyone would recognize, such as cold water or wet towels. Never invent a visit, a guest, an owner or something that happened. Unknown facts stay out.
+**Only true things.** Write what anyone would recognize, such as cold water or wet towels. Never invent a visit, a guest, an owner or something that happened. Unknown facts stay out. If a detail could cost them money or surprise them, such as whether pool heat is extra, look it up or leave the detail out.
 
 **Keep the lightness small.** One light line in a message or section is plenty, and none is fine. It comes from the fact, never from a joke added on top. Cut it if the answer is weaker with it there. Copy the thinking and never the example lines.
 
-**Owners get the same thinking, calmer.** Name the worry, say what we do about it, and say what we cannot tell them yet. Skip the humor. Make no promise about income, savings or response times. "When the AC quits on a Saturday, your guest calls us. We handle it and tell you what happened."
+**Owners get the same thinking, calmer.** Open in a moment they dread: a call on a Saturday, a statement they cannot follow, a home they have not seen in months. Then say what happens and what they will know afterward. A list of services is not an answer, so turn each service into something the owner sees or finds out. Say what we cannot tell them yet. Skip the humor. Make no promise about income, savings or response times. "When the AC quits during a stay, your guest calls us. We arrange the repair and tell you before you have to ask."
 
 **Stay plain** for prices, fees, rules, cancellation, payments, errors, safety, storms that are happening and anyone's problem. There, the exact answer is the kind thing to write.
 
@@ -43,6 +43,7 @@ If you cannot fill in all three, find the missing fact before you write.
 
 - Which line would they repeat to someone? Point to it. If there is none, go back to their question. Adding adjectives will not fix it.
 - Cover our name. Could another manager send this unchanged? Then it needs a fact only we have.
+- Read only the last line. Would they know what to do next, and is it the step this piece was leading to?
 - Take out the light line. Does it still answer the question?
 
 For how a whole page starts from the same question, see [Idea first](../design/idea-first.md).
@@ -97,6 +98,6 @@ Before:
 
 After:
 
-> When the AC quits on a Saturday, your guest calls us. We handle it and tell you what happened. Each month you get a statement of what the home earned, what was spent and your payout.
+> When the AC quits during a stay, your guest calls us. We arrange the repair and tell you before you have to ask. Each month you get a statement of what the home earned, what was spent and your payout.
 
 What changed: it starts from the worry, says what we do, and promises no figure. There is no joke, because it is their home.
