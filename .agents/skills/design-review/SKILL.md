@@ -16,6 +16,10 @@ using `docs/process/agent-evidence-routing.md`. Confirm route/title, expected
 content, nonblank current rendering, and absence of blocking runtime errors or
 critical asset failures before judging design.
 
+For a new page or redesign, first ask what it does for a worried person and what
+someone remembers afterward. If the only answer is a color or an effect, send it
+back to `docs/design/idea-first.md`. Never recommend interaction for its own sake.
+
 Check Seascape's recurring failures: clipping and broken stacks, cramped heroes
 and wrapped buttons, CTA drift, generic card grids or badge spam, analytical
 owner-proof treatment, and property cards that lose rate/spec/action clarity.
