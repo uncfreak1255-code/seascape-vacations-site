@@ -1,13 +1,21 @@
-/* Phone booking-first listing (propertyPresentation.phoneBookingFirst; The Oasis first, Sawyer 2026-12-23): a taller photo,
-   then the name, dates and guests before any scrolling, with the full total in the bar. Loads after property-sheets.css. */
-.g-heading-rating,.g-photo-story,.g-phone-trip,.g-bar-booked,.g-bar-note,.g-next-stays{display:none}
+/* Phone booking-first listing (all homes, Sawyer 2026-12-23): a taller photo, then the name, dates and guests before any
+   scrolling, with both prices in the bar. Loads after property-sheets.css. */
+.g-price-line{display:block}
+.g-price-line small{font-size:.8em;font-weight:inherit}
+.g-save50-note{margin:12px 0 0;color:var(--g-muted);font:400 14px/1.45 var(--g-sans)}
+@media(min-width:701px){
+/* Two equal price lines; the space is held so the panel does not move when they arrive. */
+.g-booking:has(.g-dates-hit.is-set) h2{min-height:2lh}
+.g-booking:has(.g-dates-hit.is-set) .g-booking-fine{min-height:2lh}
+}
+.g-heading-rating,.g-photo-story,.g-phone-trip,.g-bar-booked,.g-next-stays{display:none}
 @media(max-width:700px){
-/* The photo takes the height the name and both rows leave free, between today's 4:3 and a 5:6 portrait. */
-[data-phone-booking] .g-gallery-photo{aspect-ratio:auto;height:clamp(75vw,calc(100svh - 330px),120vw)}
+/* The photo takes the height the name and both rows leave free, up to a 5:6 portrait. */
+[data-phone-booking] .g-gallery-photo{aspect-ratio:auto;height:clamp(56vw,calc(100svh - 350px),120vw)}
 [data-phone-booking] .g-gallery-photo img{width:100%;height:100%;object-fit:cover}
 [data-phone-booking] .g-gallery-frame::after{content:"";position:absolute;inset:auto 0 0;height:140px;background:linear-gradient(transparent,rgba(0,0,0,.6));pointer-events:none}
 [data-phone-booking] .g-photo-story{display:block;position:absolute;left:16px;right:16px;bottom:36px;z-index:1;color:#ffffff;pointer-events:none}
-.g-photo-story>span{display:flex;align-items:center;min-height:44px;margin-right:160px;font:600 13px/1.3 var(--g-sans)}
+.g-photo-story>span{display:-webkit-box;margin:0 124px 8px 0;overflow:hidden;font:600 13px/1.3 var(--g-sans);-webkit-box-orient:vertical;-webkit-line-clamp:2}
 .g-photo-story>div{display:flex;gap:3px}
 .g-photo-story i{flex:1;height:3px;border-radius:999px;background:rgba(255,255,255,.4)}
 .g-photo-story i.is-on{background:#ffffff}
@@ -19,7 +27,8 @@
 [data-phone-booking] .g-rating-row{display:none}
 [data-phone-booking] .g-heading-rating{display:flex;flex:0 0 auto;flex-direction:column;align-items:flex-end;gap:2px;min-height:44px;color:var(--g-ink);text-decoration:none}
 .g-heading-rating strong{font:600 15px/1.3 var(--g-sans)}
-.g-heading-rating small{color:var(--g-muted);font:400 12px/1.3 var(--g-sans);text-decoration:underline;text-underline-offset:3px}
+.g-heading-rating small{color:var(--g-muted);font:400 12px/1.3 var(--g-sans)}
+a.g-heading-rating small{text-decoration:underline;text-underline-offset:3px}
 [data-phone-booking] .g-property-heading>p{margin:0}
 /* The two rows that decide a stay */
 [data-phone-booking] .g-phone-trip{display:block;border-bottom:1px solid var(--g-line)}
@@ -32,10 +41,13 @@
 .g-trip-line:focus-visible,.g-heading-rating:focus-visible,.g-next-stays button:focus-visible{outline:3px solid #2b7fff;outline-offset:2px}
 .g-trip-elsewhere{display:none}
 [data-phone-booking]:has([data-availability-state="booked"]) .g-trip-elsewhere{display:inline-flex;align-items:center;min-height:44px;font-size:14px}
-/* Bar: the full total first, or that the dates are taken */
-[data-phone-booking] .g-mobile-dates>strong[data-priced]{order:-2;font:600 20px/1.2 var(--g-sans);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+/* Bar: both prices at one size, or that the dates are taken */
+[data-phone-booking] .g-mobile-dates>strong[data-priced]{order:-2;font:600 16px/1.3 var(--g-sans);letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+[data-phone-booking] .g-mobile-dates .g-price-line{color:var(--g-ink);font:inherit}
 [data-phone-booking] .g-mobile-dates:has(>strong[data-priced])>span{font-weight:400}
-[data-phone-booking] strong[data-priced]~.g-bar-note{display:block;color:var(--g-muted);font:400 12px/1.3 var(--g-sans)}
+[data-phone-booking]:has([data-availability-state="pending"],[data-availability-state="open"]) .g-mobile-dates{min-block-size:62px}
+[data-phone-booking] .g-save50-note{margin:0;padding:12px 0;border-top:1px solid var(--g-line);font-size:13px}
+[data-phone-booking] .g-booking .g-save50-note{display:none}
 [data-phone-booking]:has([data-availability-state="booked"]) .g-mobile-dates>strong{display:none}
 [data-phone-booking]:has([data-availability-state="booked"]) .g-bar-booked{display:block;order:-2;font:600 18px/1.2 var(--g-sans);letter-spacing:-.02em}
 [data-phone-booking]:has([data-availability-state="booked"]) .g-mobile-dates>span{color:var(--g-muted);font:400 13px/1.3 var(--g-sans)}
@@ -56,3 +68,11 @@
 }
 /* Without scripts the rows cannot open anything. */
 @media(scripting:none){[data-phone-booking] .g-phone-trip{display:none}}
+/* Narrowest phones: a five-digit price stays on one line. The rows above already show the dates. */
+@media(max-width:359px){
+[data-phone-booking]:has([data-availability-state="pending"],[data-availability-state="open"]) .g-mobile-booking .g-button{min-inline-size:134px;padding-inline:4px;font-size:14px}
+[data-phone-booking]:has([data-availability-state="pending"],[data-availability-state="open"]) .g-mobile-dates{min-block-size:62px}
+[data-phone-booking] .g-mobile-dates>strong[data-priced]{font-size:14px;white-space:nowrap}
+[data-phone-booking] .g-price-line small{font-size:12px}
+[data-phone-booking] .g-mobile-dates:has(>strong[data-priced])>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+}

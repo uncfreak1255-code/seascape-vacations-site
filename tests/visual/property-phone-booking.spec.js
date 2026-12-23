@@ -1,6 +1,8 @@
 const { test, expect } = require('@playwright/test');
 
-// The Oasis phone page puts dates, guests and the full total on the first screen (propertyPresentation.phoneBookingFirst).
+// Every home's phone page puts dates, guests and both prices on the first screen.
+const homes = require('../../src/_data/properties-fallback.json');
+const save50 = require('../../src/_data/save50.json');
 const HOME = '/properties/the-oasis/';
 const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
 const plus = n => new Date(Date.parse(today + 'T12:00:00Z') + n * 864e5).toISOString().slice(0, 10);
@@ -49,16 +51,21 @@ test.describe('phone', () => {
     });
   }
 
-  test('an open stay shows the full total and books the same trip', async ({ page }) => {
+  test('an open stay shows both prices at one size and books the same trip', async ({ page }) => {
     const quotes = await visit(page, trip(50, 53));
-    await expect(bar(page)).toContainText('$991.49');
-    await expect(bar(page)).toContainText('Taxes and fees included');
-    await expect(bar(page)).not.toContainText('before taxes');
+    await expect(bar(page)).toContainText('$877.42 before taxes');
+    await expect(bar(page)).toContainText('$991.49 with taxes');
+    // The total the guest pays is never smaller or lighter than the price before taxes.
+    const looks = await bar(page).locator('.g-price-line').evaluateAll(lines => lines.map(l => { const s = getComputedStyle(l); return [s.fontSize, s.fontWeight, s.color].join(); }));
+    expect(looks).toHaveLength(2);
+    expect(looks[0]).toBe(looks[1]);
+    expect(looks[0]).toContain('16px,600,rgb(27, 27, 27)');
     await expect(page.locator('[data-line-dates-note]')).toHaveText('3 nights · open');
     await expect(action(page)).toHaveText('Book direct');
     await expect(action(page)).toHaveAttribute('href', new RegExp(`checkout/189511.*start=${plus(50)}.*end=${plus(53)}.*numberOfGuests=8`));
     await page.locator('[data-dates-open].g-trip-line').click();
-    await expect(dates(page).locator('.g-sheet-trip')).toContainText('$991.49');
+    await expect(dates(page).locator('.g-sheet-trip')).toContainText('$877.42 before taxes');
+    await expect(dates(page).locator('.g-sheet-trip')).toContainText('$991.49 with taxes');
     await page.waitForTimeout(600);
     expect(quotes).toHaveLength(1);
   });
@@ -66,7 +73,7 @@ test.describe('phone', () => {
   test('a failed price leaves the trip bookable and claims no taxes', async ({ page }) => {
     await visit(page, trip(50, 53), { quote: null });
     await expect(action(page)).toHaveText('Book direct');
-    await expect(bar(page).locator('.g-bar-note')).toBeHidden();
+    await expect(bar(page).locator('.g-price-line')).toHaveCount(0);
   });
 
   test('booked dates say so and lead to this home’s next open stays', async ({ page }) => {
@@ -113,11 +120,25 @@ test.describe('phone', () => {
     await expect(page.locator('[data-line-guests]')).toHaveText('2 guests');
   });
 
-  test('other homes keep their bar, calendar and link to the open homes', async ({ page }) => {
-    await visit(page, trip(10, 14), { home: '/properties/dockside-dreams/' });
-    await expect(action(page)).toHaveText('See open homes');
-    await expect(page.locator('.g-phone-trip,.g-photo-story,.g-bar-booked')).toHaveCount(0);
-  });
+  for (const { slug, listingId, guestFacts, guests } of homes) {
+    test(slug + ' fits the first screen on the smallest phones and links only to reviews it has', async ({ page }) => {
+      for (const [width, height] of [[390, 664], [375, 560], [320, 568]]) {
+        await page.setViewportSize({ width, height });
+        await visit(page, trip(50, 53, Math.min(guests, 4)), { home: '/properties/' + slug + '/', quote: { total: 10813.42, beforeTax: 9569.4 } });
+        await expect(bar(page)).toContainText('$10,813.42 with taxes');
+        const line = await page.locator('[data-line-guests]').boundingBox();
+        expect(line.y + line.height).toBeLessThanOrEqual((await bar(page).boundingBox()).y);
+        expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+        await page.unrouteAll();
+      }
+      const rating = page.locator('.g-heading-rating');
+      if ((guestFacts.reviews || []).length) {
+        await expect(rating).toHaveAttribute('href', '#reviews');
+        await expect(page.locator('#reviews')).toHaveCount(1);
+      } else expect(await rating.evaluateAll(all => all.filter(el => el.hasAttribute('href')).length)).toBe(0);
+      await expect(page.locator('.g-phone-trip .g-save50-note')).toHaveCount(save50.listingIds.includes(String(listingId)) ? 1 : 0);
+    });
+  }
 });
 
 test('desktop shows none of the phone parts', async ({ page }, info) => {

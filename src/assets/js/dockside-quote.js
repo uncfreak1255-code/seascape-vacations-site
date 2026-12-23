@@ -19,6 +19,7 @@
       ? 'Your stay' : initialHeading;
     phone.textContent = rating;
     delete phone.dataset.priced;
+    delete phone.dataset.beforeTax;
     if (hidden === null) phone.removeAttribute('aria-hidden');
     else phone.setAttribute('aria-hidden', hidden);
     note.textContent = fallback;
@@ -63,13 +64,22 @@
         if (active?.controller !== controller || trip !== selection() || form.dataset.availabilityState !== 'open') return;
         const itemized = Number.isFinite(data.beforeTax) && data.beforeTax > 0 && data.beforeTax < data.total;
         const total = usd.format(data.total);
-        const price = itemized ? usd.format(data.beforeTax) + ' before taxes' : total + ' total';
+        // Both prices carry the same size: Airbnb leads with the first, checkout charges the second.
+        const lines = itemized ? [[usd.format(data.beforeTax), 'before taxes'], [total, 'with taxes']] : [[total, 'total']];
+        const paint = where => where.replaceChildren(...lines.map(([amount, words]) => {
+          const line = document.createElement('span'), small = document.createElement('small');
+          line.className = 'g-price-line';
+          small.textContent = words;
+          line.append(amount + ' ', small);
+          return line;
+        }));
         phone.removeAttribute('aria-hidden');
-        phone.textContent = 'showTotal' in phone.dataset ? total : price;
+        paint(phone);
         phone.dataset.priced = data.total;
-        heading.textContent = price;
+        if (itemized) phone.dataset.beforeTax = data.beforeTax;
+        paint(heading);
         note.textContent = itemized
-          ? total + ' with taxes. Cleaning and required fees included. Optional extras cost more.'
+          ? 'Cleaning and required fees included. Optional extras cost more.'
           : 'Includes mandatory fees and taxes. Optional extras cost more. Confirm at checkout.';
         const dates = new URLSearchParams(trip);
         const nights = (Date.parse(dates.get('depart')) - Date.parse(dates.get('arrive'))) / 86400000;

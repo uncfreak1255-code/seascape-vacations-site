@@ -1,9 +1,10 @@
-{# Phone booking-first listing (propertyPresentation.phoneBookingFirst). Hidden from 701px; styles in property-phone-booking.css. #}
-{% if phonePart == "rating" %}{% if airbnbRow and not airbnbRow.isNew %}<a class="g-heading-rating" href="#reviews"><strong><span aria-hidden="true">★</span> {{ airbnbRow.rating }}</strong><small>{{ airbnbRow.reviews }} Airbnb reviews</small></a>{% endif %}
+{# Phone booking-first listing. Hidden from 701px; styles in property-phone-booking.css. #}
+{% if phonePart == "rating" %}{% if airbnbRow and not airbnbRow.isNew %}{% set headingTag = "a" if facts.reviews | length else "div" %}<{{ headingTag }} class="g-heading-rating"{% if facts.reviews | length %} href="#reviews"{% endif %}><strong><span aria-hidden="true">★</span> {{ airbnbRow.rating }}</strong><small>{{ airbnbRow.reviews }} Airbnb reviews</small></{{ headingTag }}>{% endif %}
 {% elif phonePart == "photo" %}<div class="g-photo-story" data-photo-story aria-hidden="true"><span data-photo-caption></span><div>{% for photo in property.photography.photos %}<i></i>{% endfor %}</div></div>
 {% elif phonePart == "trip" %}<div class="g-phone-trip" role="group" aria-label="Your stay">
   <button class="g-trip-line" type="button" data-dates-open aria-haspopup="dialog">{{ uiIconMore('calendar') }}<span><strong data-line-dates>Add your dates</strong><small data-line-dates-note>See which nights are open</small></span>{{ uiIcon('chevron-right') }}</button>
   <button class="g-trip-line" type="button" data-guests-open aria-haspopup="dialog">{{ uiIcon('guests') }}<span><strong data-line-guests>Add guests</strong><small>Up to {{ property.guests }}</small></span>{{ uiIcon('chevron-right') }}</button>
   <a class="g-inline-link g-trip-elsewhere" href="/properties/" data-trip-link>See homes open for these dates</a>
+  {% if property.listingId in save50.listingIds %}<p class="g-save50-note">{{ save50.note }}</p>{% endif %}
 </div>
 {% endif %}

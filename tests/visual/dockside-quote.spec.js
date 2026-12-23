@@ -35,6 +35,7 @@ test(`Dockside handoff stays put at ${width}px and stale prices disappear on gue
   const box = await link.boundingBox();
   release();
   await expect(bar).toContainText('$6,542.49 before taxes');
+  await expect(bar).toContainText('$7,393.01 with taxes');
   expect(await link.boundingBox()).toEqual(box);
   await page.locator('.g-mobile-dates').click();
   await expect(page.locator('#g-sheet-trip .g-sheet-sub')).toContainText('Book with Seascape’s local team.');

@@ -1,4 +1,4 @@
-/* Phone booking-first listing (propertyPresentation.phoneBookingFirst): the photo caption, the date and guest rows, and
+/* Phone booking-first listing: the photo caption, the date and guest rows, and
    next open stays plus the full total inside the shared calendar. guest.js owns the trip and the stay check;
    property-trip-picker.js opens the sheets. */
 (function () {
@@ -89,7 +89,7 @@
   }
 
   // One price request for a finished draft, never one per suggestion: every guest shares the site's quote budget.
-  var usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }), timer, asking = null, prices = {}, barTotal = root.querySelector('[data-show-total]');
+  var usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }), timer, asking = null, prices = {}, barTotal = root.querySelector('.g-mobile-dates strong');
   function paintTotal(view) {
     clearTimeout(timer);
     if (asking) { asking.abort(); asking = null; }
@@ -97,16 +97,17 @@
     if (!phone.matches || !view.nights || !view.start || !view.end || !party || party > limit) return;
     for (var d = view.start; d < view.end; d = addDays(d, 1)) if (!view.nights[d] || !view.nights[d].open) return;
     var trip = new URLSearchParams({ home: form.dataset.propertySlug, arrive: view.start, depart: view.end, guests: party }).toString();
-    function show(total) {
-      var line = view.cal.trip;
-      line.innerHTML = '<strong></strong><span></span>';
-      line.firstChild.textContent = usd.format(total);
-      line.lastChild.textContent = plural(count(view.start, view.end), 'night') + ' · ' + plural(party, 'guest') + ' · taxes and fees included';
+    function show(price) {
+      var line = view.cal.trip, before = price.beforeTax > 0 && price.beforeTax < price.total;
+      line.innerHTML = (before ? '<strong></strong>' : '') + '<strong></strong><span></span>';
+      if (before) line.firstChild.textContent = usd.format(price.beforeTax) + ' before taxes';
+      line.lastChild.previousSibling.textContent = usd.format(price.total) + (before ? ' with taxes' : ' total');
+      line.lastChild.textContent = plural(count(view.start, view.end), 'night') + ' · ' + plural(party, 'guest') + ' · required fees included';
     }
     // The bar may already hold this trip's total.
-    if (barTotal && barTotal.dataset.priced && view.start === arrive.value && view.end === depart.value) prices[trip] = { total: Number(barTotal.dataset.priced), at: Date.now() };
+    if (barTotal && barTotal.dataset.priced && view.start === arrive.value && view.end === depart.value) prices[trip] = { total: Number(barTotal.dataset.priced), beforeTax: Number(barTotal.dataset.beforeTax), at: Date.now() };
     var kept = prices[trip];
-    if (kept && Date.now() - kept.at < 6e4) { show(kept.total); return; }
+    if (kept && Date.now() - kept.at < 6e4) { show(kept); return; }
     timer = setTimeout(function () {
       if (!view.cal.el.open) return;
       var mine = asking = new AbortController();
@@ -114,8 +115,8 @@
         .then(function (r) { return r.ok ? r.json() : null; })
         .then(function (data) {
           if (asking !== mine || !data || !Number.isFinite(data.total) || data.total <= 0) return;
-          prices[trip] = { total: data.total, at: Date.now() };
-          show(data.total);
+          prices[trip] = { total: data.total, beforeTax: data.beforeTax, at: Date.now() };
+          show(prices[trip]);
         }).catch(function () {});
     }, 400);
   }
