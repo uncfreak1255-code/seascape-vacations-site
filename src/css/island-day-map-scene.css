@@ -1,0 +1,21 @@
+/* The drawing in the island day map: sea, sand, boat, dusk and sun (docs/design/island-day-map.md).
+   The one sheet that may use DESIGN.md `system.sky`. Pins, cards, buttons and text stay in
+   island-day-map.css, where the checks refuse these colors. */
+
+.dm-stage { background: #0B4FB3; }
+.dm-deep, .dm-mid, .dm-shallow, .dm-sand { fill: none; stroke-linejoin: round; }
+.dm-deep { stroke: #1268D8; stroke-width: 150; opacity: .45; }
+.dm-mid { stroke: #3F9BF2; stroke-width: 84; opacity: .55; }
+.dm-shallow { stroke: #A9DCFF; stroke-width: 36; opacity: .8; }
+.dm-ground { fill: #F5F5F5; }
+.dm-sand { stroke: #FFF3C4; stroke-width: 15; stroke-linecap: round; }
+.dm-palm { fill: none; stroke: #1B1B1B; stroke-width: 2.4; stroke-linecap: round; }
+.dm-hull { fill: #1B1B1B; }
+.dm-sail { fill: #FFFFFF; }
+.dm-jib { fill: #FFF3C4; }
+.dm-dusk { position: absolute; inset: 0; opacity: 0; background: linear-gradient(90deg, #FF7D45, #C0427A 32%, #3B2A78 62%, transparent); }
+.dm-sun { position: absolute; z-index: 1; left: 0; top: 0; width: 84px; height: 84px; opacity: 0; border-radius: 50%; background: radial-gradient(#FFF3C4 0 22px, #FFF3C452 22.5px 31px, #FFF3C424 31.5px 41px, transparent 42px); }
+
+@media (min-width: 1025px) {
+  .dm-sun { width: 142px; height: 142px; background: radial-gradient(#FFF3C4 0 38px, #FFF3C452 38.5px 52px, #FFF3C424 52.5px 70px, transparent 71px); }
+}

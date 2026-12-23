@@ -127,6 +127,7 @@ selected may carry its recorded motion onto a production page:
 | Disclosure — explored | Studio `Collapsible`: expansion feels connected to its trigger | [Guide look study](experiments/guide-look-study/review.md), views `c` and `d`. Native details/summary for a section's longer reading; essential booking facts stay visible; first used on the beaches guide (#1045). No script. Limits and motion record: [Disclosure](#disclosure). |
 | Photo lightbox — selected | Studio `Lightbox`: continuity from thumbnail to a generous photo view | [Photo lightbox](photo-lightbox.md): "Room by room", selected by Sawyer November 14, 2026 from a Claude Design canvas. Native dialog, Escape, focus return, explicit close and original-image access; no page uses it yet. The homes' pages are on hold and none of the canvas's motion is built: both are recorded there. |
 | Island locator — explored | Herb Lester Associates' printed maps with a numbered key; nps.gov park "Maps" pages: the map comes before the prose and every number means one place | [Guide look study](experiments/guide-look-study/review.md), views `a` and `d`. Opens a guide about places on Anna Maria Island; first used on the beaches guide (#1045). Static markup, no script. Limits and motion record: [Island locator](#island-locator). |
+| Island day map — selected | A park ranger's wall map: point at a place and hear when to go | [Island day map](island-day-map.md), selected by Sawyer December 23, 2026 from a working preview. Opens a guide whose first question is which place, and when. Every word stays in the built page; reduced motion and keyboard use skip the flight. |
 | Fact strip — explored | The mobile Wikipedia article layout: a facts box first, then the sections | [Guide look study](experiments/guide-look-study/review.md), views `c` and `d`. Opens a section with its labelled facts; first used on the beaches guide (#1045). Static markup, no script. Limits: [Fact strip](#fact-strip). |
 | Editorial decision card — existing catalog pattern | Studio `EditorialDecisionCard`: direct answer with source context nearby | Keep the constraints above; it supplements complete comparison facts rather than replacing them. |
 
@@ -136,44 +137,6 @@ The README lists these components and explicitly keeps Studio separate from the
 live site. That observation establishes reference provenance, not functional
 verification of every Studio component. Its `PropertyStorybook` is already a
 concept; do not create another Studio catalog or claim it is shipped on Site.
-
-### Selected page-turn booklet
-
-Sawyer selected the working Dockside booklet on November 17, 2026: “i like
-that can we add that to the design system ... for guides or in general.” This
-selects a reusable pattern, not a sitewide gallery replacement. The earlier
-Studio storybook's short slide is not the selected motion.
-
-Use it for a deliberate visual sequence: property photography, a destination
-photo essay, a local field guide, or an editorial story with meaningful pages.
-Agents may independently propose and adapt it within assigned page work. Say
-why paging helps this reader, preserve the selected physical turn, and show the
-adaptation in context at desktop and phone sizes. Compare a simpler treatment
-when scanning or comparison may work better. Do not default every guide to a
-book: long articles, numerical comparisons and essential booking information
-need directly accessible content outside the moving pages.
-
-**Working reference:** [source and run instructions](experiments/property-photo-study/README.md),
-[rendered proof and motion recording](experiments/property-photo-study/review.md).
-Reuse this implementation before rebuilding it from a donor link. Supply ordered,
-verified image sources, dimensions, accessible captions and a collection label;
-remove Dockside-specific labels when adapting. Guide text and images remain
-sourced, and all content must be present in a static semantic list or contact
-sheet before progressively enhancing a production page.
-
-Preserve a full 180-degree sheet turn hinged at the spine, two printed faces
-on desktop, the underlying destination spread, restrained paper depth and
-moving shade. The turn runs 700ms on `cubic-bezier(.77,0,.175,1)`, a strong
-ease-in-out, for deliberate storytelling;
-this is not a new timing default for buttons or filters. One readable page on
-phones, immediate interruptible navigation, no autoplay, direct keyboard and
-reduced-motion changes, visible progress, 44px controls, and an always-available
-all-content view are part of the pattern. Keep originals/full-size photos
-reachable and never distort or invent property imagery. Test both directions,
-odd final pages, rapid input, resizing and reduced-motion changes mid-turn.
-Real-device touch feel remains an implementation check, not a claim from the
-emulated phone proof. Apply Emil's relevant guidance through the existing Site
-specialist and critic workflow.
 
 ### Island locator
 

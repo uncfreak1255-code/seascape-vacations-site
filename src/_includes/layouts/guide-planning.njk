@@ -6,9 +6,13 @@
 #}
 {% from "partials/guide-conversion-kit.njk" import guideConversionKit %}
 {% from "partials/island-locator.njk" import islandMap -%}
+{% from "partials/island-day-map.njk" import islandDayMap, islandDayMapNotes -%}
 {#- Place look (docs/design/planning-guides.md -> Two guide looks): opt-in per guide through
     `guidePlaceLook: { slug, keyLabel, chooser, chooserHref, chooserLabel }`. A guide without it renders as before. -#}
 {% set placeLook = guidePlaceLook -%}
+{#- Island day map: opt-in per guide through `guideDayMap: <slug in islandDayMaps>`. It opens the page
+    and carries the h1, so the guide's own title becomes the first h2 and the key map is not drawn twice. -#}
+{% set dayMap = islandDayMaps[guideDayMap] if guideDayMap else null -%}
 <!doctype html>
 <html lang="en">
 <head>
@@ -114,9 +118,15 @@
   <link rel="stylesheet" href="/css/disclosure.css">
   <link rel="stylesheet" href="/css/guide-place-look.css">
   {%- endif %}
+  {%- if dayMap %}
+  <link rel="preload" href="/assets/fonts/guest/instrument-serif-core-107d55de3480.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/island-day-map.css">
+  <link rel="stylesheet" href="/css/island-day-map-scene.css">
+  {%- endif %}
 </head>
 <body class="guest-shell planning-guide">
 {% include "partials/guest-header.njk" %}
+{%- if not dayMap %}
   <nav class="breadcrumb" aria-label="Breadcrumb">
     <ol>
       <li><a href="/">Home</a></li>
@@ -126,14 +136,27 @@
       <li aria-current="page">{{ guideBreadcrumbLabel }}</li>
     </ol>
   </nav>
+{%- endif %}
 
   <main>
-    <section class="pg-open">
+    {%- if dayMap %}
+    {{ islandDayMap(dayMap, guideKit.guideSlug) }}
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <ol>
+      <li><a href="/">Home</a></li>
+      <li aria-hidden="true">></li>
+      <li><a href="/guides/">Guides</a></li>
+      <li aria-hidden="true">></li>
+      <li aria-current="page">{{ guideBreadcrumbLabel }}</li>
+    </ol>
+  </nav>
+    {%- endif %}
+    <section class="pg-open{% if dayMap %} dm-after{% endif %}">
       <div class="pg-wrap">
-        <div class="pg-open-grid{% if placeLook %} pg-open-map{% endif %}">
+        <div class="pg-open-grid{% if placeLook and not dayMap %} pg-open-map{% endif %}">
           <div>
             <span class="pg-label">{{ guideLabel }}</span>
-            <h1>{{ guideTitle }}</h1>
+            {% if dayMap %}<h2 class="pg-title">{{ guideTitle }}</h2>{% else %}<h1>{{ guideTitle }}</h1>{% endif %}
             <p class="pg-sub">{{ guideSub }}</p>
           </div>
           <div class="guide-intro">
@@ -141,7 +164,7 @@
             <p>{{ paragraph | safe }}</p>
             {% endfor %}
           </div>
-          {%- if placeLook %}
+          {%- if placeLook and not dayMap %}
           {{ islandMap(islandOutline, guidePlaces[placeLook.slug], placeLook.keyLabel) }}
           {%- endif %}
         </div>
@@ -203,6 +226,9 @@
         </div>
       </div>
     </div>
+    {%- if dayMap %}
+    {{ islandDayMapNotes(dayMap) }}
+    {%- endif %}
   </main>
 
   <div id="sticky-book-bar">

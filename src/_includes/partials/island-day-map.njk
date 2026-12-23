@@ -1,0 +1,73 @@
+{#
+  Island day map: the drawn island that opens a guide, one pin per place, each pin
+  carrying the reason to go. Catalog entry and limits: docs/design/island-day-map.md. Data: src/_data/islandDayMaps.js. Styles: src/css/island-day-map.css, and island-day-map-scene.css for the drawing.
+  Motion: src/assets/js/island-day-map.js.
+
+  Every word is in this markup. Without the script, or if its file fails to load, the pins
+  are links to the cards, which sit in a plain list under the map. `dm-ready` is set in the
+  markup, before the cards are parsed, so the list never shows and then jumps away.
+#}
+{% macro islandDayMap(map, guideSlug) %}
+<section class="dm" data-day-map aria-label="{{ map.label }}">
+  <script>document.currentScript?.parentElement.classList.add("dm-ready")</script>
+  <div class="dm-stage">
+    <div class="dm-dusk" aria-hidden="true"></div>
+    <div class="dm-sun" aria-hidden="true"></div>
+    <div class="dm-lead">
+      <h1>{% for line in map.title %}<span>{{ line }}</span>{% if not loop.last %} {% endif %}{% endfor %}</h1>
+      <p>{{ map.copy }}</p>
+    </div>
+    <div class="dm-field"><div class="dm-land">
+      <svg viewBox="0 0 {{ map.drawing.width }} {{ map.drawing.height }}" aria-hidden="true" focusable="false">
+        <g class="dm-world">
+          <path class="dm-deep" d="{{ map.drawing.shore }}"/><path class="dm-mid" d="{{ map.drawing.shore }}"/><path class="dm-shallow" d="{{ map.drawing.shore }}"/>
+          <path class="dm-ground" d="{{ map.drawing.shore }}"/><path class="dm-sand" d="{{ map.drawing.sand }}"/>
+          {%- for palm in map.drawing.palms %}
+          <g class="dm-palm" transform="translate({{ palm[0] }} {{ palm[1] }}) scale({{ [0.42, 0.49, 0.56][loop.index0 % 3] }})"><path d="M0 0Q3-9 1-18"/><path d="M1-18Q-6-24-12-17M1-18Q-3-28-10-27M1-18Q5-28 12-26M1-18Q9-23 14-15M1-18Q1-10-6-9"/></g>
+          {%- endfor %}
+          <g class="dm-boat" transform="translate(70 640)"><g transform="scale(.62)"><path class="dm-hull" d="M-17 4H17L11 13H-11Z"/><path class="dm-sail" d="M-1 1V-28L-16 1Z"/><path class="dm-jib" d="M3 1V-22L15 1Z"/></g></g>
+        </g>
+      </svg>
+      <nav class="dm-pins" aria-label="Beaches on the map">
+        {%- for stop in map.stops %}
+        <a class="dm-pin" href="#{{ stop.id }}" data-x="{{ stop.x }}" data-y="{{ stop.y }}"{% if stop.sunset %} data-sunset{% endif %} style="--x:{{ (stop.x / map.drawing.width) | round(4) }};--y:{{ (stop.y / map.drawing.height) | round(4) }}{% if stop.above != null %};--above:{{ (stop.above / map.drawing.height) | round(4) }}{% endif %}"><span><b>{{ stop.when }}</b> {{ stop.label }}</span><i aria-hidden="true"></i></a>
+        {%- endfor %}
+      </nav>
+    </div></div>
+    {%- for stop in map.stops %}{% if stop.turn == 1 %}
+    <button class="dm-go dm-start" type="button" data-to="{{ stop.id }}">{{ map.start }}</button>
+    {%- endif %}{% endfor %}
+    <button class="dm-go dm-back" type="button" data-to="" hidden>{{ map.whole }}</button>
+    <p class="dm-credit"><a href="https://www.openstreetmap.org/copyright">Map data © OpenStreetMap contributors</a></p>
+  </div>
+  <div class="dm-cards">
+    {%- for stop in map.stops %}
+    <article class="dm-card" id="{{ stop.id }}">
+      {%- if stop.photo %}
+      <img class="dm-photo" src="{{ stop.photo.src }}" alt="{{ stop.photo.alt }}" width="880" height="587" loading="lazy" decoding="async">
+      {%- endif %}
+      <div class="dm-in">
+        <p class="dm-tag">{{ stop.place }}, {{ stop.when | replace("For", "for") | replace("Before", "before") | replace("After", "after") }}</p>
+        <h2 tabindex="-1">{{ stop.title }}</h2>
+        <p class="dm-for">{{ stop.copy }}</p>
+        <dl>{% for fact in stop.facts %}<div><dt>{{ fact[0] }}</dt><dd>{{ fact[1] | safe }}</dd></div>{% endfor %}</dl>
+        <div class="dm-homes">
+          <h3>{{ map.staysTitle }}</h3>
+          <p>{{ map.staysCopy }}</p>
+          {%- for home in stop.homes %}
+          <a class="dm-home" href="/properties/{{ home.slug }}/" data-track-event="guide_stay_click" data-guide-slug="{{ guideSlug }}" data-placement="day_map" data-track-label="{{ stop.label }}: {{ home.name }}"><img src="/images/homes/{{ home.slug }}/{{ home.photo }}-160.webp" srcset="/images/homes/{{ home.slug }}/{{ home.photo }}-160.webp 160w, /images/homes/{{ home.slug }}/{{ home.photo }}-800.webp 800w" sizes="92px" alt="" width="92" height="70" loading="lazy" decoding="async"><span><b>{{ home.name }}</b><small>{{ home.city }}. {{ home.why }}</small></span></a>
+          {%- endfor %}
+          <a class="dm-all" href="/properties/" data-track-event="guide_stay_click" data-guide-slug="{{ guideSlug }}" data-placement="day_map" data-track-label="{{ stop.label }}: all homes">{{ map.staysAll }}</a>
+        </div>
+      </div>
+      <div class="dm-foot"><button class="dm-go" type="button" data-to="{{ stop.next.id if stop.next else '' }}">{% if stop.next %}Next: {{ stop.next.label }}, {{ stop.next.when }}{% else %}Back to the whole island{% endif %}</button></div>
+    </article>
+    {%- endfor %}
+  </div>
+</section>
+<script src="/assets/js/island-day-map.js" defer onerror="document.querySelector('[data-day-map]').classList.remove('dm-ready')"></script>
+{% endmacro %}
+
+{% macro islandDayMapNotes(map) %}
+<p class="dm-notes">Photos, cropped and resized: {% set comma = joiner("; ") %}{% for stop in map.stops %}{% if stop.photo %}{{ comma() }}{{ stop.photo.credit or stop.label }} by <a href="{{ stop.photo.href }}">{{ stop.photo.by }}</a> (<a href="{{ stop.photo.license.href }}">{{ stop.photo.license.name }}</a>){% endif %}{% endfor %}. Beach services checked {{ map.checked }} {% for source in map.sources %}{{ source.before }}<a href="{{ source.href }}">{{ source.name }}</a>{% endfor %}.</p>
+{% endmacro %}

@@ -14,6 +14,7 @@ const {
   RETIRED_HEX,
   lintSource,
   lintFile,
+  allowlistFor,
   resolveBaseRef,
   checkWorsened,
   paletteUsageFiles,
@@ -281,6 +282,15 @@ test("checkWorsened treats a missing base as worsened and compares hex sets by m
     checkWorsened(violations({ googleFonts: true }), violations({ googleFonts: false }), "googleFonts"),
     true
   );
+});
+
+test("only the drawing sheet may use system.sky, and only those colors", () => {
+  const { allowlist } = run();
+  const inSheet = (rel, css) => lintSource(css, allowlistFor(rel, allowlist), rel).offBrandHex;
+  const scene = "src/css/island-day-map-scene.css";
+  assert.deepEqual(inSheet(scene, ".a { fill: #1268D8; }"), []);
+  assert.deepEqual(inSheet(scene, ".a { fill: #ff00ff; }"), ["#ff00ff"]);
+  assert.deepEqual(inSheet("src/css/island-day-map.css", ".a { fill: #1268D8; }"), ["#1268d8"]);
 });
 
 test("guide corpus has no design-law violations outside the grandfathered baseline", () => {

@@ -10,8 +10,7 @@
  * and machine gates for content, JSON-LD, links, and SEO — but nothing enforces
  * the visual law. A page can ship with off-brand color, Google Fonts loaded
  * in-page, or emoji decoration and pass build + npm test + lint:content. This
- * script closes that gap the same way the other enforcement gates work: a plain
- * node scan that returns a non-zero exit on new violations.
+ * plain node scan returns a non-zero exit on new violations.
  *
  * WHAT IT CHECKS (per source file)
  *   offBrandHex : hex color literals in style="" / <style> / a .css file NOT part
@@ -98,6 +97,7 @@ const v4Palette = createV4Palette({
   read,
 });
 const {
+  allowlistFor,
   sanctionedHexesFromDesignMd,
   paletteHexesFromSource,
   buildPaletteAllowlist,
@@ -176,7 +176,7 @@ function lintSource(source, allowlist, rel) {
 }
 
 function lintFile(rel, allowlist) {
-  return lintSource(read(rel), allowlist, rel);
+  return lintSource(read(rel), allowlistFor(rel, allowlist), rel);
 }
 
 function hasViolation(v, check) {
@@ -269,7 +269,7 @@ function buildBaseReport({ files, report, allowlist }, touched, baseRef) {
       continue;
     }
     const baseSource = readSourceAtRef(mergeBase, rel);
-    baseReport[rel] = baseSource === null ? null : lintSource(baseSource, allowlist, rel);
+    baseReport[rel] = baseSource === null ? null : lintSource(baseSource, allowlistFor(rel, allowlist), rel);
   }
   return baseReport;
 }
@@ -606,6 +606,7 @@ module.exports = {
   sanctionedHexesFromDesignMd,
   RETIRED_HEX,
   lintFile,
+  allowlistFor,
   lintSource,
   listSourceFiles,
   resolveBaseRef,
