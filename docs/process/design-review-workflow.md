@@ -29,10 +29,6 @@ That includes:
 - Emil Kowalski's skills (vendored in `.claude/skills/`, pin and attribution in
   `NOTICE.design-skills`) are the design workflow. `ask-emil` routes between
   them; the main flow is below. `design-review` stays the rendered QA gate.
-- The agent owns the packet before design work starts: repo/source truth,
-  page goal, audience, `DESIGN.md` constraints, existing route/component
-  patterns, proof and copy boundaries, URLs or screenshots, implementation
-  risks, and responsive requirements.
 - Figma, Stitch, and other outside tools are reference surfaces only unless
   Sawyer explicitly approves them as the design source for a specific task.
 - Claude Design is an approved mock surface when, and only when, the mock is
@@ -65,8 +61,8 @@ That includes:
   a source. Sawyer's approval of a Claude Design mock is the implementation
   contract described below; the mock does not skip the variant bar, the floors or
   the Playwright proof.
-- `npm run design:donors -- "<task>"` classifies the guide family (below) and
-  scans local Codex and Claude plugin-cache skill metadata for an outside
+- `npm run design:donors -- "<task>"` suggests a guide family (a prompt, not a
+  template) and scans local Codex and Claude plugin-cache skill metadata for an outside
   capability such as a map or chart. It ranks donors from name and description
   only, prefers `visualize`-style donors for maps, charts, comparisons and
   interactive artifacts, and never installs, copies or promotes one. Invoke a
@@ -81,43 +77,22 @@ That includes:
   accessibility, performance, responsive behavior, or source constraints.
 - If a new pattern, visual direction, or design-system rule is needed, update `DESIGN.md` first.
 
-## Guide Design Families
-
-Guides share Seascape's design language, not one locked template. Pick the
-family before concept work:
-
-| Family | Visitor job | Flexible shape |
-| --- | --- | --- |
-| Comparison guide | Choose between two places | Verdict-led comparison axes, flexible photography, optional map or travel-time artifact |
-| Field journal guide | Understand what a place or season feels like | Observation-led pacing, photography, local callouts |
-| Planning guide | Finish a trip-planning task | Checklist, sequence, itinerary, timeline, or map |
-| Destination overview guide | Orient to an area | Map-led browsing, varied photo rhythm, clear next paths |
-
-Keep typography, palette, spacing, CTA, mobile, proof treatment and the booking
-handoff consistent; let hero, photo placement, section order and the memorable
-moment change with the guide's job.
-
 ## Required Execution Loop
 
 1. Work on a task branch in a worktree, not root `main`.
 2. Read `DESIGN.md` from `origin/main` before touching CSS, layout, templates,
    imagery, or any Seascape-branded surface outside the repo.
-3. Prepare a concise packet: route or page family and business goal, audience
-   and the job the page must do, current source truth and URLs or screenshots,
-   the `DESIGN.md` constraints and patterns to keep, proof and copy
-   boundaries, and responsive, accessibility, performance and implementation
-   risks.
-4. Choose by task, as `docs/agents/rules/design.md` sets out: the reader's job
-   in each section picks the pattern from the catalog in
-   `docs/design/component-patterns.md`, and the packet says why. Name what
-   feels weak today. Exploration is not selection or permission to migrate
-   other pages.
-5. Render the variants with `.claude/skills/prototype/SKILL.md`: two or three
-   genuinely different versions behind its picker, each anchored to a named
-   reference site you inspected, kept outside publishable `src/`. Each must
-   clear the variant bar in `docs/agents/rules/design.md` before Sawyer sees
-   it. Recommend one. Report the skills and references actually read, not
-   just those discovered.
+3. Follow [Idea first](../design/idea-first.md) through step 5, unless the work
+   is on its skip list. Then note the source truth, the `DESIGN.md` limits, proof
+   and copy boundaries, and the responsive, accessibility and performance risks.
+4. Choose by task, as `docs/agents/rules/design.md` sets out: the idea first,
+   then the catalog pattern for each section's job. Exploration is not selection
+   or permission to migrate other pages.
+5. Render the two or three ideas with `.claude/skills/prototype/SKILL.md`, kept
+   outside publishable `src/` and cleared against the bar in
+   `docs/agents/rules/design.md`. Then run the fresh judge (Idea first, step 10)
+   against the current page and bring Sawyer the winner. Report the skills and
+   references actually read, not just those discovered.
 6. Wait for Sawyer's pick when the change alters layout, hierarchy, art
    direction, or component treatment. Do not implement a materially different
    direction after approval.

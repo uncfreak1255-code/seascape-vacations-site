@@ -67,11 +67,13 @@ The pre-Waterline layers that used to live here (v1 `colors_and_type.css`, v2 `d
 
 ## v4 in one screen
 
-**Product promise.** Help a group choose one of the real homes, understand the details that could change its choice, and arrive at Hostaway with dates and guest count intact. Seascape is small and owner-operated. Airbnb is the default reference for components; Seascape keeps its own assets and colors.
+**Idea first.** Before layout or components, decide what the page does for a worried person: `waterline/idea-first.md`. Use it for new pages, redesigns, guides, the owner form, emails and decks. Skip it for booking, calendars, checkout, phone property pages and small fixes. Quiet can win.
+
+**Product promise.** Help a group choose one of the real homes, understand the details that could change its choice, and arrive at Hostaway with dates and guest count intact. Seascape is small and owner-operated. Airbnb is the default for booking and basic controls, not for the idea of a page; Seascape keeps its own assets and colors.
 
 **Color.** White `#FFFFFF` canvas. Light gray `#F5F5F5` panels. Near-black `#1B1B1B` text and primary buttons. Muted `#5F6368` supporting text. Dividers `#E4E4E4`, control borders `#8A9396`. Blue `#1F6AE0` for links; blue `#2B7FFF` for stars, icons and focus, never text. The cream, teal, gold, clay and citron looks are retired.
 
-**Type.** Plus Jakarta Sans 600 for headings, tight tracking, one color, no italics (h1 `clamp(44px,5vw,72px)`, -0.03em, 1.08). Plus Jakarta Sans for body and controls. No uppercase tracked eyebrows on new surfaces. Instrument Serif remains only on the wordmark. Floor F1: nothing below 12px.
+**Type.** Plus Jakarta Sans 600 for headings, tight tracking, one color, no italics (h1 `clamp(44px,5vw,72px)`, -0.03em, 1.08). Plus Jakarta Sans for body and controls. No uppercase tracked eyebrows on new surfaces. Instrument Serif is for the wordmark and at most one short headline per page (Regular, one color, no italics). Floor F1: nothing below 12px.
 
 **Shape and space.** Buttons 4px, controls 8px, cards 12px, features 16px, pills for search and filters. A component's own spec in `waterline/v4-components.md` wins over these. Separate with space or a thin rule before adding a panel or shadow. Controls are at least 44px tall.
 

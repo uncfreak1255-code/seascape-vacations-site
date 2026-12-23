@@ -10,12 +10,16 @@ Approved by Sawyer on 2026-12-19 (spec: issue 1303). The kit has the same look a
 |---|---|---|
 | `tokens.json` | Colors, fonts, type scale, spacing, radius | No. Generated from `DESIGN.md` |
 | `css/document.css` | Screen and print styles for documents (`sb-` classes) | No. Generated |
-| `fonts/` | Plus Jakarta Sans (body) and Instrument Serif (wordmark only), with their SIL OFL licenses | No. Copied from `src/assets/fonts/guest/` by the generator |
+| `fonts/` | Plus Jakarta Sans (body) and Instrument Serif (wordmark and one short headline), with their SIL OFL licenses | No. Copied from `src/assets/fonts/guest/` by the generator |
 | `email/base.html` | Mailchimp email base, all styles inline | Yes |
 | `examples/*.html` | One layout example per document type. Placeholder names and figures | Yes |
 | `CHANGELOG.md` | Every change to this kit | Yes, with every change |
 
 Run `node scripts/design/brand-tokens.js --write` after a `DESIGN.md` color change. `npm run test:unit` fails while `brand/` is out of date.
+
+## Before the look
+
+For an email, deck, letter or report, settle the idea first: [Idea first](../docs/design/idea-first.md).
 
 ## The look in one screen
 
@@ -24,7 +28,7 @@ Run `node scripts/design/brand-tokens.js --write` after a `DESIGN.md` color chan
   - Near-black `ink` for text and the button, `muted` gray for labels, sources and dates, and `rule` for every 1px line.
   - Blue `link` for links. Red `caution` only for a reading that needs attention.
 - **Type.** Plus Jakarta Sans at weights 400, 500 and 600, falling back to Helvetica and Arial.
-  - Titles 600 at 32px (28px on a phone). The lede is 17px and never italic.
+  - Titles 600 at 32px (28px on a phone). One short headline per document may use Instrument Serif Regular instead. The lede is 17px and never italic.
   - Key numbers 600 at 40px with tabular numerals. Body 15px, small 13px, and nothing below 12px.
   - Labels are 12px 500 in sentence case. Uppercase tracked eyebrows are retired.
 - **Wordmark.** "seascape" in Instrument Serif over "VACATIONS" (class `sb-wordmark`), as in the site header. The PNG logos still have the retired cream ground, so use them only as a favicon or avatar.

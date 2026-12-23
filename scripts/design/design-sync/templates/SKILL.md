@@ -10,8 +10,9 @@ Last synced {{SYNC_DATE}} from `seascape-vacations-site` commit `{{COMMIT}}` by 
 
 ## Quick contract (v4)
 
+- **Idea first** for a new page, redesign, guide, owner form, email or deck: follow `waterline/idea-first.md` before choosing layout or components.
 - **Color** white `#FFFFFF` canvas, light gray `#F5F5F5` panels, near-black `#1B1B1B` text and primary buttons, muted `#5F6368`, dividers `#E4E4E4`, control borders `#8A9396`, blue `#1F6AE0` links, blue `#2B7FFF` for stars, icons and focus only.
-- **Type** Plus Jakarta Sans everywhere; headings 600, tight tracking, one color, no italics. Instrument Serif only on the wordmark. Nothing renders below 12px.
+- **Type** Plus Jakarta Sans everywhere; headings 600, tight tracking, one color, no italics. Instrument Serif is for the wordmark and at most one short headline per page (Regular, one color, no italics). Nothing renders below 12px.
 - **Shape** buttons 4px, controls 8px, cards 12px, features 16px, pills for search and filters. Component specs in `waterline/v4-components.md` take precedence.
 - **Buttons** one primary per view: near-black with white text. Min-height 48px, 44px floor on mobile. No shine, gradient or gold.
 - **Guides that help choose what to do** use the guide day look (`waterline/guide-day-look.md`). Its sky colors stay inside that look.

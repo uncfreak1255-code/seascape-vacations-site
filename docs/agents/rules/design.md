@@ -36,6 +36,10 @@ Read this before UI, CSS, template or layout work. `AGENTS.md` points here.
 Claude loads it when it reads a file matching `paths:` above, through the
 `.claude/rules/design.md` symlink.
 
+- Start new pages, redesigns, guides, the owner form, emails and decks with
+  [Idea first](../../design/idea-first.md), before any layout or component
+  choice. Skip it for booking, calendars, checkout, phone property pages and
+  small fixes.
 - For site design work, use the design craft skill your harness has: `emil-design` in Codex, `emil-design-eng` in Claude. If neither is available, name the gap; do not claim it was used.
 - `DESIGN.md` is the visual law: read it before UI work and use only its
   colors, fonts, spacing, radius, shadows, and component styles in production.
@@ -63,30 +67,26 @@ Claude loads it when it reads a file matching `paths:` above, through the
 - An approved mock or direction is the implementation contract: build it
   closely and name any deviation with its source, accessibility, performance,
   or responsive reason.
-- Carve-out (Sawyer, 2026-12-02): for phone property pages and the phone home
-  page, "copy Airbnb" is the spec (`DESIGN.md` -> Phone property pages). Do not
-  ask for variants there; build the closest version and ask only for one phone
-  check. Everywhere else the variants rule below still applies.
-- Sawyer cannot steer design by describing it. For any visible design change,
-  show two or three rendered variants (deploy-preview links or screenshots),
-  each anchored to a named reference site you inspected, and ask
-  only "which one" or "keep X, lose Y".
+- Phone property pages and the phone home page (Sawyer, 2026-12-02): "copy
+  Airbnb" is the spec (`DESIGN.md` -> Phone property pages). Build the closest
+  version and ask only for one phone check.
+- Sawyer cannot steer design by describing it. For any other visible design
+  change, show rendered versions (deploy-preview links or screenshots) beside
+  the current page: the fresh judge's winner first with one sentence on why it
+  won, then the runner-up. Ask only "which one" or "keep X, lose Y".
 - When you open or update a design PR, or ask Sawyer to approve one, bring the
   before and after without being asked: one image per viewport (desktop and
   phone) with the live site beside the PR's deploy preview. Sawyer, 2026-11-08:
   "Need to quit having me go search for design changes bring me before and after".
   Bring a before-and-after recording of you using the page too (Sawyer,
   2026-12-15); `docs/process/before-user-review-checklist.md` section 6 says how.
-- Choose by task. In assigned visual work, name the reader's job in each
-  section you design (compare, narrow a set, read numbers, open detail, follow
-  a photo sequence, act). Pick the pattern in the
-  [component catalog](../../design/component-patterns.md) built for that job
-  and say why it fits; the page's current pattern is one candidate among them.
-  The catalog's statuses govern: a `reference` or `explored` pattern, or a new
-  piece when none fits, enters as a labeled exploration. Render distinct
-  alternatives and recommend one.
-  Read the relevant Emil design, animation and mobile guidance; record what was
-  actually used. A donor scan or installed skill is not evidence of invocation.
+- Choose by task, after the idea. For each section, name the reader's job
+  (compare, narrow a set, read numbers, open detail, follow a photo sequence,
+  act), pick the [component catalog](../../design/component-patterns.md) pattern
+  built for it and say why it fits. The catalog's statuses govern: a
+  `reference` or `explored` pattern, or a new piece when none fits, enters as a
+  labeled exploration. Record the Emil guidance actually used; an installed
+  skill or donor scan is not evidence of invocation.
 - For a new or materially changed guide component (including changes to the fields it displays),
   test difficult content in an isolated preview. Skip this step for routine copy edits.
   For a beach comparison, try the longest place name and a missing optional photo on a narrow phone.
@@ -108,12 +108,12 @@ Claude loads it when it reads a file matching `paths:` above, through the
   read the page's Search Console queries and position through local OpenSEO
   (`docs/process/openseo.md` -> Read-Only Use) and keep a section that answers
   each query it earns clicks for.
-- The bar each variant must clear before Sawyer sees it: a clear idea of what the
-  page is for, before spacing details; no generic card grids, same-weight sections,
-  badge clutter or anything `DESIGN.md` retires; hover, focus, pressed, empty,
-  loading and error states plus the reduced-motion path checked on the rendered
-  page; no new script or heavy asset past `npm run perf:budget`; reader copy that
-  names no software or vendor. A variant shown only as prose is not ready.
+- The bar each version must clear before Sawyer sees it: no generic card grids,
+  same-weight sections, badge clutter or anything `DESIGN.md` retires; hover,
+  focus, pressed, empty, loading and error states plus the reduced-motion path
+  checked on the rendered page; no new script or heavy asset past
+  `npm run perf:budget`; reader copy that names no software or vendor. A version
+  shown only as prose is not ready.
 - Claude: of Emil's sixteen skills only `emil-design-eng` and `mobile-native`
   load on their own. For the other fourteen, open
   `.claude/skills/ask-emil/SKILL.md`, which maps them by task, then read the
