@@ -29,8 +29,8 @@ The sky follows the first question. Sunset is the opening state in the mock.
 
 | Piece | Value |
 | --- | --- |
-| Skies | `sky-day`, `sky-sunset`, `sky-night`, `sky-rain` in `DESIGN.md`, top to bottom |
-| Sun and sea | `sky-sun`; `sky-sea` at 55% behind, `sky-sea-deep` at 75% in front |
+| Skies | `day`, `sunset`, `night`, `rain` under `system.sky` in `DESIGN.md`, top to bottom |
+| Sun and sea | `sun`; `sea` at 55% behind, `sea-deep` at 75% in front |
 | Title | Plus Jakarta Sans 800, `clamp(44px,7vw,100px)`, about 11 characters wide |
 | Intro | 20px, 17px on phones |
 | Question card | White, 24px corners, shadow `0 24px 70px rgba(10,20,60,.22)`, overlaps the sky by 150px |
@@ -42,7 +42,8 @@ The sky follows the first question. Sunset is the opening state in the mock.
 
 The 800 weight, 20px and 24px corners and the card shadow are exceptions for this look only.
 The sky colors belong to the drawn sky only: never on a button, link, card, panel or text, and
-never as a page background elsewhere.
+never as a page background elsewhere. The color checks reject them on purpose; the first page to
+use this look allows them for its sky styles only.
 
 ## Motion
 

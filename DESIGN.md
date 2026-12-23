@@ -29,14 +29,16 @@ system:
     rule: "#E4E4E4"
     soft: "#F5F5F5"
     white: "#FFFFFF"
-    # Drawn sky on the guide day look only; never UI, text or panels.
-    sky-day: "linear-gradient(#1268D8,#3F9BF2 55%,#A9DCFF)"
-    sky-sunset: "linear-gradient(#3B2A78,#C0427A 45%,#FF7D45 75%,#FFC15A)"
-    sky-night: "linear-gradient(#070B24,#17235C 60%,#3A3F8F)"
-    sky-rain: "linear-gradient(#2F4358,#58708A)"
-    sky-sun: "#FFF3C4"
-    sky-sea: "#0B4FB3"
-    sky-sea-deep: "#083A8C"
+  # The drawn sky on the guide day look only, kept out of colors so the checks
+  # still reject these on UI, text and panels. See docs/design/guide-day-look.md.
+  sky:
+    day: "linear-gradient(#1268D8,#3F9BF2 55%,#A9DCFF)"
+    sunset: "linear-gradient(#3B2A78,#C0427A 45%,#FF7D45 75%,#FFC15A)"
+    night: "linear-gradient(#070B24,#17235C 60%,#3A3F8F)"
+    rain: "linear-gradient(#2F4358,#58708A)"
+    sun: "#FFF3C4"
+    sea: "#0B4FB3"
+    sea-deep: "#083A8C"
   legacy:   # pre-v4 colors on unmigrated pages only; not for new work
     citron: "#D6EB85"
     clay: "#A4533E"

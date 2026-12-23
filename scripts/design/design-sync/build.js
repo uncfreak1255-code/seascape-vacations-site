@@ -130,9 +130,6 @@ const arrival = absolutize(extract(home, "g-arrival"));
 const catalogCard = absolutize(extract(catalog, "catalog-card"));
 const booking = absolutize(extract(property, "g-booking"));
 const mobileBooking = absolutize(extract(property, "g-mobile-booking")).replace(/\shidden(?=[\s>])/, "");
-const scenePhotoMatch = home.match(/class="g-scene-photo"[^>]*src="([^"]+)"/);
-if (!scenePhotoMatch) throw new Error("Homepage scene photo not found in built HTML; the header-over-photo card needs it");
-const scenePhoto = absolutize(`src="${scenePhotoMatch[1]}"`).slice(5, -1);
 
 /* ---------------------------------------------------------------- bundle files */
 fs.rmSync(OUT, { recursive: true, force: true });
@@ -155,7 +152,9 @@ for (const [name, css] of Object.entries(sheets)) {
 write("waterline/shell.html", `<!-- Real shared shell as built at ${commit}. -->\n${headerPaper}\n<main id="main"><!-- page --></main>\n${footer}\n`);
 
 /* ---------------------------------------------------------------- cards */
-const GUEST = [baseCss, guestCss, motionCss];
+// The live guest.css is guest.css plus shell-v4.css (eleventy.config.js).
+const GUEST = [baseCss, guestCss, inlined("shell-v4"), motionCss];
+const HOME = [...GUEST, arrivalCss, inlined("trip-sheet"), inlined("home-deck"), inlined("home-desktop").replace(/@font-face\{[^}]*\}/g, "")];
 const swatch = (hex, name, role, dark) =>
   `<div class="ds-sw" style="background:${hex};color:${dark ? "#fff" : C.ink}"><small>${name}</small><div><b>${hex}</b><small>${role}</small></div></div>`;
 
@@ -260,15 +259,12 @@ card({
   file: "nav.html",
   group: "Components",
   name: "Guest header",
-  subtitle: "White state (catalog, property, guides) · over-photo state (homepage)",
-  viewport: [1280, 560],
-  css: [...GUEST, arrivalCss],
+  subtitle: "White, ink text and a pill button on every page",
+  viewport: [1280, 320],
+  css: GUEST,
   bodyClass: "guest-site",
-  body: `<div class="ds-doc" style="padding:24px 0 0"><p class="ds-eyebrow" style="padding:0 36px">Components · Guest header</p><h2 class="ds-title" style="padding:0 36px">One shell on every page</h2><p class="ds-note" style="padding:0 36px">Floor F5: every built page has exactly one <code>.g-header</code> and one <code>.g-footer</code>. 92px tall on wider screens, 76px on mobile. The header CTA jumps to the trip form; the phone number is a real link.</p></div>
-<p class="ds-caption" style="padding:0 36px">White state</p>
-<div class="ds-frame" style="border-left:0;border-right:0">${headerPaper}</div>
-<p class="ds-caption" style="padding:0 36px;margin-top:20px">Homepage state: absolute over the scene photo, white text</p>
-<div class="ds-frame g-homepage" style="height:190px;border-left:0;border-right:0;background:${C.ink} url('${scenePhoto}') center 60%/cover">${headerHome}</div>`,
+  body: `<div class="ds-doc" style="padding:24px 0 0"><p class="ds-eyebrow" style="padding:0 36px">Components · Guest header</p><h2 class="ds-title" style="padding:0 36px">One shell on every page</h2><p class="ds-note" style="padding:0 36px">Floor F5: every built page has exactly one <code>.g-header</code> and one <code>.g-footer</code>. 80px tall on wider screens; the homepage uses the same white header. The header CTA jumps to the trip form; the phone number is a real link.</p></div>
+<div class="ds-frame" style="border-left:0;border-right:0">${headerPaper}</div>`,
 });
 
 card({
@@ -285,10 +281,11 @@ card({
   file: "form-fields.html",
   group: "Components",
   name: "Trip form (dates + guests)",
-  subtitle: "Homepage #home-trip section · underline inputs · native date pickers",
+  subtitle: "Homepage #home-trip section · white pill bar on desktop · native date pickers",
   viewport: [1180, 300],
-  css: [...GUEST, arrivalCss],
-  body: `<div class="g-wrap">${homeTrip}</div>`,
+  css: HOME,
+  bodyClass: "guest-site g-homepage",
+  body: `<div class="g-home" style="padding-top:90px"><div class="g-wrap">${homeTrip}</div></div>`,
 });
 
 card({
@@ -325,10 +322,11 @@ card({
   file: "postcard-collection.html",
   group: "Components",
   name: "Postcard collection",
-  subtitle: `${HomeCount} homes (${homeNames.join(", ")}), shallow fan on desktop, snap list on mobile`,
-  viewport: [1280, 520],
-  css: [...GUEST, arrivalCss, inlined("trip-sheet"), `.g-postcards{animation:none!important}`],
-  body: `<div class="g-wrap" style="padding-top:36px"><section class="g-collection g-section" style="padding:0">${postcards}</section></div>`,
+  subtitle: `${HomeCount} homes (${homeNames.join(", ")}), four-across grid on desktop`,
+  viewport: [1280, 900],
+  css: [...HOME, `.g-postcards{animation:none!important}`],
+  bodyClass: "guest-site g-homepage",
+  body: `<div class="g-home"><div class="g-wrap" style="padding-top:36px"><section class="g-collection g-section" style="padding:0"><div class="hd-deck hd-ready hd-open hd-instant">${postcards}</div></section></div></div>`,
 });
 
 card({
@@ -337,7 +335,7 @@ card({
   name: "Homepage arrival scene",
   subtitle: "Full-bleed real photo · named home · manual scene picker · never auto-rotates",
   viewport: [1280, 900],
-  css: [...GUEST, arrivalCss],
+  css: HOME,
   bodyClass: "guest-site g-homepage",
   body: `${headerHome}${arrival}`,
 });

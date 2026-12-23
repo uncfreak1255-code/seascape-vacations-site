@@ -104,9 +104,14 @@ test('preview cards define --g-sans and ship the Plus Jakarta face', () => {
   for (const name of cards) {
     const html = fs.readFileSync(path.join(previewDir, name), 'utf8');
     assert.match(html, /--g-sans:"Plus Jakarta Sans"/, `${name} must define --g-sans`);
+    assert.match(html, /--g-accent:#1b1b1b/i, `${name} must carry the live palette, or primary buttons render white on white`);
     assert.match(html, /font-family:'Plus Jakarta Sans'/, `${name} must include the Plus Jakarta @font-face`);
     assert.match(html, /pjs-latin-153fc85b7029\.woff2/, `${name} must point at the guest UI woff2`);
   }
+  const synced = (...parts) => fs.readFileSync(path.join(root, out, ...parts), 'utf8');
+  assert.match(synced('waterline', 'fonts.css'), /--g-accent:#1b1b1b/i);
+  assert.match(synced('preview', 'nav.html'), /\.g-homepage \.g-header\{height:80px/, 'header card must inline shell-v4.css');
+  assert.match(synced('waterline', 'tokens.css'), /--wl-sky-sunset:[^;]+; \/\* @kind color/);
   assert.throws(() => {
     assert.match('', /--g-sans:"Plus Jakarta Sans"/, 'empty preview must fail');
   }, /empty preview must fail/);
