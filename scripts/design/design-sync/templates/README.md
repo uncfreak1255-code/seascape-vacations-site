@@ -23,7 +23,7 @@ This project is **generated from the repository**, not authored here. Synced {{S
 | `src/assets/fonts/` (copied to `waterline/fonts/`) | Self-hosted Plus Jakarta Sans and Instrument Serif (SIL OFL); Poppins files remain for guides not yet moved |
 | `docs/design/*.md` linked from `DESIGN.md`, and the docs beside them that those link (copied to `waterline/`) | The rules `DESIGN.md` points to, including `cards-and-phone-surfaces.md` (phones, 700px and narrower) |
 | `docs/process/design-review-workflow.md` | How a design becomes a change on the site |
-| `docs/style/writing-style-guide.md` | Editorial entry point; companion `voice.md`, `banned-patterns.md`, and `approved-examples.md` are copied beside it |
+| `docs/style/writing-style-guide.md` | Editorial entry point; companion `voice.md`, `banned-patterns.md`, `approved-examples.md` and `would-they-repeat-it.md` (how good the writing has to be) are copied beside it |
 
 ## Folder map
 
