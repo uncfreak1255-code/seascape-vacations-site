@@ -33,6 +33,7 @@ const path = require("path");
 const { LIVE } = require("./markup");
 
 const LIVE_IMAGES = `${LIVE}/images/`;
+const LIVE_LOGOS = new RegExp(`${LIVE}/(logo(?:-[a-z]+)*\\.png)`, "g");
 
 // Bundle card file stem -> published component name.
 const CARD_MAP = Object.freeze({
@@ -100,7 +101,9 @@ function fileCard(bundleHtml, publishedHeader) {
     .replace(/(?<!\.\.\/)\.\.\/waterline\//g, "../../waterline/")
     .replace(/(?<!\.\.\/)\.\.\/images\/icons\/clay\//g, "../../images/icons/clay/")
     .split(LIVE_IMAGES)
-    .join("../../images/");
+    .join("../../images/")
+    // The logo files already sit in the artifact's assets/ folder.
+    .replace(LIVE_LOGOS, "../../assets/$1");
 }
 
 // Site-relative paths (images/...) of the photos a filed card shows.

@@ -288,25 +288,7 @@ card({
   body: `<div class="g-home" style="padding-top:90px"><div class="g-wrap">${homeTrip}</div></div>`,
 });
 
-card({
-  file: "booking-panel.html",
-  group: "Components",
-  name: "Property booking panel",
-  subtitle: "Sticky aside on soft surface · same trip form, property-scoped",
-  viewport: [460, 620],
-  css: GUEST,
-  body: `<div style="padding:20px">${booking}</div>`,
-});
-
-card({
-  file: "sticky-cta.html",
-  group: "Components",
-  name: "Mobile sticky booking bar",
-  subtitle: "393px · fixed bottom · must not cover form, nav or content",
-  viewport: [393, 200],
-  css: GUEST,
-  body: `<div style="padding:20px 20px 90px"><p class="g-label">Property page, mobile</p><p class="g-small">The bar appears once the booking panel scrolls out of view. Its button is ink on white.</p></div>${mobileBooking}`,
-});
+require("./property-booking-cards")({ card, GUEST, read, booking, mobileBooking });
 
 card({
   file: "property-card.html",
