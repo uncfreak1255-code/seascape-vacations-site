@@ -15,7 +15,7 @@ approval recorded in the owning repo. No agent issues a refund, even with approv
 - An output that is not a website page (owner statement, email, document, deck): `brand/README.md` (the `seascape-brand` skill)
 - Public copy or SEO copy: `CONTENT.md` first, then select the brief through `docs/briefs/README.md`, then the content gate
 - Behavior diagnosis, a focused fix or tests: `docs/status/current-state.md` -> Code map names each flow's source and existing tests
-- Measured SEO expansion, title or meta rewrites, or prioritizing from analytics: `docs/status/next-batch.md`, the canonical reread handoff surface for measurement truth, `docs/status/current-state.md`, the matching brief and `docs/portfolio/` file, and the `next-batch-gate` skill
+- Measured SEO expansion, title or meta rewrites, or prioritizing from analytics: `docs/status/next-batch.md`, the canonical reread handoff surface for measurement truth, `docs/status/page-ledger.json` for each existing page's settle window and keep-or-revert verdict before editing it, `docs/status/current-state.md`, the matching brief and `docs/portfolio/` file, and the `next-batch-gate` skill
 - Business-priority, experiment or capability-trial advice: `docs/process/learning-contract.md`
 - Browser, DOM, screenshots, Playwright, web search, desktop automation: `docs/process/agent-evidence-routing.md` first
 - Commit, push, PR or merge: review the diff, then `docs/process/git-session-rules.md`, `docs/process/before-merge-checklist.md`, and after merge `docs/process/post-merge-runtime-proof-checklist.md`
@@ -66,9 +66,11 @@ one weekly note of what shipped, what each change did and what was reverted. A m
 sent outside the business (guest/owner sends included), Seascape fee,
 rental-price and legal wording, new pages except the owner pages below,
 spending outside the Cost Boundary, Hostaway, the Google Business Profile,
-early publishes, and the held guides (weather, best time to visit, Anna Maria
-vs Siesta Key, shelling) until their measurement ends. Visual redesigns follow
-`docs/process/design-review-workflow.md`.
+early publishes. The four former held guides (weather, best time to visit,
+Anna Maria vs Siesta Key, shelling) finished measurement on 2026-12-21 with
+`keep-no-lift` in `docs/status/page-ledger.json`; the standing guide title/meta
+freeze still applies unless rank drops more than 2 places. Visual redesigns
+follow `docs/process/design-review-workflow.md`.
 
 New owner pages (Sawyer, 2026-12-11; Hub
 `decisions/2026-12-11-owner-content-pages-and-social-batch-approval.md`):

@@ -54,9 +54,10 @@ execution record below.
   pages; log each change in `docs/status/page-ledger.json` and judge it by
   property-view and booking clicks over 4–6 weeks, not impressions. Guide
   title/meta edits stay frozen unless that guide's ranking drops more than 2
-  places. The four held guides (best time to visit, weather, Anna Maria vs
-  Siesta Key, shelling) stay untouched until their 2026-12-21 verdicts. New
-  pages still need `open next batch` or a founder exception.
+  places. Former held guides (best-time, weather, AMI vs Siesta, shelling)
+  finished 2026-12-21 with `keep-no-lift`; freeze still applies; best-time
+  watch through 2027-01-04. New pages still need `open next batch` or a
+  founder exception.
 
 ## Current State — 2026-11-29
 
@@ -68,18 +69,17 @@ it and the expansion gate continues to hold.
 
 - 90-day focus: guides to bookings on existing pages; no new guest pages while
   the gate holds.
-- Held guides under measurement (all four tracked in
-  `docs/status/page-ledger.json`; do not edit held page copy until measurement
-  ends):
-  - `/guides/best-time-visit-anna-maria-island/` (PR `#985`, shipped 2026-11-17;
-    `keep-no-lift` on 2026-11-29 in `#1110`, final verdict due 2026-12-21)
-  - `/guides/anna-maria-island-weather/` (PR `#998`, shipped 2026-11-19;
-    `keep-no-lift` on 2026-11-29 in `#1110`, final verdict due 2026-12-21)
-  - `/guides/anna-maria-island-vs-siesta-key/` (PR `#984`, shipped 2026-11-19;
-    `keep-no-lift` on 2026-11-29 in `#1110`, final verdict due 2026-12-21)
-  - `/guides/shelling-guide-florida/` (PR `#806`, shipped 2026-10-27;
-    `keep-no-lift` on 2026-11-30. Final GSC recorded 16 clicks after publication
-    versus 18 before. All 13 listed controls changed. The guide stays held.)
+- Former held guides (done 2026-12-21; tracked in `page-ledger.json`; title/meta
+  freeze unless rank drops >2; evidence
+  `docs/status/held-guides-2026-12-21-readback.json`):
+  - `/guides/best-time-visit-anna-maria-island/` (`#985`; final `keep-no-lift`
+    2026-12-21, confounded; watch Dec 19–Jan 1, read Jan 4 — no edit before)
+  - `/guides/anna-maria-island-weather/` (`#998`; final `keep-no-lift`
+    2026-12-21, confounded)
+  - `/guides/anna-maria-island-vs-siesta-key/` (`#984`; final `keep-no-lift`
+    2026-12-21, confounded)
+  - `/guides/shelling-guide-florida/` (`#806`; Nov 30 `keep-no-lift` stands;
+    released from held-guide freeze 2026-12-21)
 - Verified merges since 2026-11-09 (git history):
   - Published to `production` on 2026-11-29 (09:05 UTC daily run, tip
     `1433bc77`): `#1099` (`159ceef1`, existing-page GSC content-gap hygiene),
@@ -149,11 +149,11 @@ expansion gate for opening and shipping an expansion batch. Ranked ideas,
 experiment proposals and evidence-backed existing-page drafts may proceed
 while that gate holds; it does not block the 2026-12-09 page work above.
 
-1. default next action (2026-11-29): focus the 90-day lane on guides-to-bookings
-   conversion on existing non-held pages; no new guest pages while the gate
-   holds. Keep the four held guides (best-time, weather, AMI vs Siesta,
-   shelling) untouched while under measurement in `docs/status/page-ledger.json`.
-   Use `docs/process/ranking-regression-rescue.md` when a fresh rank read
+1. default next action (2026-11-29; held-guide status 2026-12-21): focus the
+   90-day lane on guides-to-bookings on existing pages; no new guest pages
+   while the gate holds. Former held guides finished with `keep-no-lift`;
+   respect the title/meta freeze and best-time's Jan 4 watch. Use
+   `docs/process/ranking-regression-rescue.md` when a fresh rank read
    confirms a winner or money-page regression
 2. rerun the targeted operator read on the five tracked money pages after more recrawl time using the last 7 complete days:
    - `/property-management/vacation-rental-management-fees-florida/`
@@ -198,15 +198,15 @@ explicitly say `open next batch` for expansion; a numeric impression threshold
 alone is insufficient. Keep the current dated read until a verified receipt
 replaces it.
 
-For held-guide measurement and alternate evidence, **seascape-vacations-site**
-owns existing-page fixes on non-held pages and scheduled verdict passes in
-`docs/status/page-ledger.json` (shelling `#806` recorded `keep-no-lift` on
-**2026-11-30**, guide stays held; **2026-12-21** final 28-day verdicts for
-best-time `#985`, weather `#998`, and AMI vs Siesta `#984`), and **seascape-hub** owns real permissioned owner-intake
-signals meeting the existing validation standard. Qualification, test forms,
-outreach and impressions are not owner demand or bookings. New live experiments
-and guest or owner sends require Sawyer’s approval. Ranked proposals and
-evidence-backed existing-page drafts can proceed.
+After the held-guide release, **seascape-vacations-site** owns existing-page
+fixes and verdict passes in `docs/status/page-ledger.json` (shelling `#806`
+`keep-no-lift` **2026-11-30**; `#985`/`#998`/`#984` final `keep-no-lift`
+**2026-12-21**, confounded — `docs/status/held-guides-2026-12-21-readback.json`),
+and **seascape-hub** owns permissioned owner-intake signals meeting the
+validation standard. Qualification, test forms, outreach and impressions are
+not owner demand or bookings. New live experiments and guest or owner sends
+require Sawyer’s approval. Ranked proposals and evidence-backed existing-page
+drafts can proceed.
 
 ## Owner-Direct Intake Escalation
 
