@@ -46,7 +46,8 @@ Claude loads it when it reads a file matching `paths:` above, through the
   while synced by `npm run design:sync`.
 - Any Seascape-branded surface, built in this repo or anywhere else (an
   artifact, a prototype, an email, a deck), takes colors only from
-  `DESIGN.md` `system.colors` on `origin/main`. `system.legacy` holds pre-v4
+  `DESIGN.md` `system.colors` on `origin/main` (`system.sky` is for the drawn sky on the
+  guide day look only). `system.legacy` holds pre-v4
   hexes still on unmigrated pages; never copy them into new work, and never
   pick colors by grepping hexes out of `DESIGN.md`. Run
   `npm run design:check -- <file>` on a new or restyled file before showing it.

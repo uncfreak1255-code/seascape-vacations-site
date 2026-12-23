@@ -2,8 +2,9 @@
 
 /**
  * Self-contained preview/*.html cards for the Design System pane.
- * Guest CSS uses var(--g-sans), so each card head must define the token and
- * ship the Plus Jakarta @font-face (guest-fonts.css is not inlined here).
+ * Guest CSS reads the --g-* palette that guest-fonts.css declares, so each card
+ * head carries that live rule and ships the Plus Jakarta @font-face. Without it
+ * var(--g-accent) is empty and a primary button renders white on white.
  */
 const guestUiFont = require("./fonts-assets");
 
@@ -19,6 +20,7 @@ module.exports = function makePreviewCard({ write, cards, fontFace, chromeCss })
 <style>
 ${fontFace("../waterline/fonts/")}
 ${guestUiFont.faceCss.replace("url('fonts/", "url('../waterline/fonts/")}
+${guestUiFont.paletteCss}
 .guest-site,.guest-shell{--g-sans:"${guestUiFont.family}",system-ui,sans-serif}
 ${css.join("\n")}
 ${chromeCss}

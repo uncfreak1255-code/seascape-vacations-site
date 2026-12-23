@@ -2,18 +2,18 @@
 "use strict";
 
 /*
- * design-sync build — generate the Claude Design bundle for the Waterline system.
+ * design-sync build — generate the Claude Design bundle for the v4 system.
  *
  * WHY THIS EXISTS
  * Claude Design mocks Seascape surfaces from the project "Seascape Vacations Design
- * System". This script regenerates it from repo truth: DESIGN.md's Waterline block, the
+ * System". This script regenerates it from repo truth: DESIGN.md's system block, the
  * live guest CSS, the fonts and the rendered markup of the shell and guest components.
  *
  * WHAT IT PRODUCES (into --out, default .design-sync/out, gitignored)
  *   SKILL.md, README.md            entrypoints Claude Design reads first (templates/)
  *   styles.css                     token entry point -> waterline/tokens.css
  *   waterline/tokens.css           generated from DESIGN.md front matter
- *   waterline/fonts.css + fonts/   self-hosted Poppins + Instrument Serif
+ *   waterline/fonts.css + fonts/   self-hosted Plus Jakarta Sans + Instrument Serif
  *   waterline/*.css                verbatim copies of the live guest stylesheets
  *   waterline/DESIGN.md            verbatim DESIGN.md (visual law)
  *   waterline/*.md                 reference docs (copy-reference-documents.js)
@@ -130,9 +130,6 @@ const arrival = absolutize(extract(home, "g-arrival"));
 const catalogCard = absolutize(extract(catalog, "catalog-card"));
 const booking = absolutize(extract(property, "g-booking"));
 const mobileBooking = absolutize(extract(property, "g-mobile-booking")).replace(/\shidden(?=[\s>])/, "");
-const scenePhotoMatch = home.match(/class="g-scene-photo"[^>]*src="([^"]+)"/);
-if (!scenePhotoMatch) throw new Error("Homepage scene photo not found in built HTML; the header-over-photo card needs it");
-const scenePhoto = absolutize(`src="${scenePhotoMatch[1]}"`).slice(5, -1);
 
 /* ---------------------------------------------------------------- bundle files */
 fs.rmSync(OUT, { recursive: true, force: true });
@@ -143,7 +140,7 @@ write("SKILL.md", stamp(fs.readFileSync(path.join(__dirname, "templates/SKILL.md
 write("README.md", stamp(fs.readFileSync(path.join(__dirname, "templates/README.md"), "utf8")));
 write("styles.css", `/* Design-system token entry point. v4 is the current system (${today}). */\n@import url("waterline/tokens.css");\n`);
 write("waterline/tokens.css", tokensCss);
-write("waterline/fonts.css", `/* Self-hosted faces, same files the site ships. */\n${fontFace("fonts/")}\n${guestUiFont.faceCss}\n`);
+write("waterline/fonts.css", `/* Self-hosted faces, same files the site ships. */\n${fontFace("fonts/")}\n${guestUiFont.faceCss}\n${guestUiFont.paletteCss}\n`);
 for (const [src] of fonts) copy(src, `waterline/fonts/${path.basename(src)}`);
 copy("src/assets/fonts/guest/OFL.txt", "waterline/fonts/OFL-instrument-serif.txt");
 copy(guestUiFont.woff2Src, guestUiFont.woff2Dest);
@@ -155,7 +152,9 @@ for (const [name, css] of Object.entries(sheets)) {
 write("waterline/shell.html", `<!-- Real shared shell as built at ${commit}. -->\n${headerPaper}\n<main id="main"><!-- page --></main>\n${footer}\n`);
 
 /* ---------------------------------------------------------------- cards */
-const GUEST = [baseCss, guestCss, motionCss];
+// The live guest.css is guest.css plus shell-v4.css (eleventy.config.js).
+const GUEST = [baseCss, guestCss, inlined("shell-v4"), motionCss];
+const HOME = [...GUEST, arrivalCss, inlined("trip-sheet"), inlined("home-deck"), inlined("home-desktop").replace(/@font-face\{[^}]*\}/g, "")];
 const swatch = (hex, name, role, dark) =>
   `<div class="ds-sw" style="background:${hex};color:${dark ? "#fff" : C.ink}"><small>${name}</small><div><b>${hex}</b><small>${role}</small></div></div>`;
 
@@ -184,7 +183,7 @@ card({
   file: "colors-retired.html",
   group: "Colors",
   name: "Retired colours (do not use)",
-  subtitle: "Pre-Waterline teal, gold and cream · Playfair",
+  subtitle: "Teal, gold and cream · Playfair",
   viewport: [760, 520],
   css: GUEST,
   title: "The old palette is retired",
@@ -227,7 +226,7 @@ card({
   body: `<div class="ds-line"><div class="ds-spec">.g-label · eyebrow</div><p class="g-label" style="margin:0">Your time on the coast</p></div>
 <div class="ds-line"><div class="ds-spec">body · 15/1.55</div><p style="margin:0;max-width:560px">Seascape is a small, owner-operated collection of homes in Bradenton and Sarasota. Choose the home, understand the details that could change your choice, and arrive at the booking page with dates and guest count intact.</p></div>
 <div class="ds-line"><div class="ds-spec">.g-small · 13/1.55 muted</div><p class="g-small" style="margin:0">Choose your dates and group size. You’ll see the full price before you pay.</p></div>
-<div class="ds-line"><div class="ds-spec">nav link · 14px<br>active = clay + underline</div><nav class="g-nav" style="gap:28px"><a href="#">Our homes</a><a href="#" aria-current="page">Explore the coast</a><a href="#">About Seascape</a></nav></div>
+<div class="ds-line"><div class="ds-spec">nav link · 14px<br>active = ink + underline</div><nav class="g-nav" style="gap:28px"><a href="#">Our homes</a><a href="#" aria-current="page">Explore the coast</a><a href="#">About Seascape</a></nav></div>
 <div class="ds-line"><div class="ds-spec">.g-inline-link · 14/500 underline</div><a class="g-inline-link" href="#">See every home <span aria-hidden="true">&rarr;</span></a></div>
 <div class="ds-line"><div class="ds-spec">form label · 12px .05em</div><div><label style="display:block;font-size:12px;letter-spacing:.05em;margin-bottom:8px">Arrival</label><input type="date" style="height:46px;border:0;border-bottom:1px solid ${C.muted};background:transparent;color:${C.ink};border-radius:0;padding:6px 0;font:inherit"></div></div>`,
 });
@@ -238,18 +237,18 @@ card({
   name: "Buttons",
   subtitle: "Accent primary · 4px live · 48px min",
   viewport: [900, 640],
-  css: [...GUEST, `.ds-dark{background:${C.ink};padding:28px}.ds-dark .g-button{background:${C.accent};color:#fff;border-color:${C.accent}}.ds-dark .g-button:hover{background:${C["accent-hover"]};color:#fff}
+  css: [...GUEST, `.ds-dark{background:${C.ink};padding:28px}.ds-dark .g-button{background:#fff;color:${C.ink};border-color:#fff}
 .ds-teal{background:${C.surface};padding:28px}.ds-teal .g-button{background:${C.paper};color:${C.ink};border:1px solid ${C.ink}}
 .ds-hover{background:${C.muted}!important}.ds-focus{outline:3px solid ${C.accent};outline-offset:4px}`],
   title: "One button, accent fill",
-  note: `Live radius stays 4px this PR. 14px/24px padding, min-height 48px (44px mobile floor). Plus Jakarta Sans 500 14px. Focus is a 3px accent outline offset 4px.`,
-  body: `<p class="ds-caption">Ink with white text on paper, white and photos (10.14:1 on cream). Rest · hover · focus.</p>
+  note: `Radius 4px. 14px/24px padding, min-height 48px (44px mobile floor). Plus Jakarta Sans 500 14px. Focus is a 3px accent outline offset 4px.`,
+  body: `<p class="ds-caption">Ink with white text on white, gray and photos. Rest · hover · focus.</p>
 <div class="ds-row"><a class="g-button btn-brand" href="#">Find my home</a><a class="g-button btn-brand ds-hover" href="#">Find my home</a><a class="g-button btn-brand ds-focus" href="#">Find my home</a><button class="g-button btn-brand" type="submit">Check dates</button></div>
 <div class="ds-rule"></div>
-<p class="ds-caption">Citron with ink text only where ink loses its own surface: homepage header over the scene photo, the two sticky CTA bars, the near-black owner hero.</p>
+<p class="ds-caption">On a near-black bar the button turns white with ink text.</p>
 <div class="ds-dark ds-row"><a class="g-button btn-brand" href="#">Find your home</a><a class="g-button btn-brand" href="#">Check dates</a></div>
 <div class="ds-rule"></div>
-<p class="ds-caption">Paper with ink text and a 1px ink hairline on the legacy teal bands (.hero, .cta-section, .cta-shell). Paper clears every gradient stop at 3.45:1; ink and citron do not.</p>
+<p class="ds-caption">White with ink text and a 1px ink outline, on a gray panel.</p>
 <div class="ds-teal ds-row"><a class="g-button" href="#">Get your free rental estimate</a></div>
 <div class="ds-rule"></div>
 <p class="ds-caption">Secondary intent is a text link, not a second button.</p>
@@ -260,15 +259,12 @@ card({
   file: "nav.html",
   group: "Components",
   name: "Guest header",
-  subtitle: "Paper state (catalog, property, guides) · over-photo state (homepage)",
-  viewport: [1280, 560],
-  css: [...GUEST, arrivalCss],
+  subtitle: "White, ink text and a pill button on every page",
+  viewport: [1280, 320],
+  css: GUEST,
   bodyClass: "guest-site",
-  body: `<div class="ds-doc" style="padding:24px 0 0"><p class="ds-eyebrow" style="padding:0 36px">Components · Guest header</p><h2 class="ds-title" style="padding:0 36px">One shell on every page</h2><p class="ds-note" style="padding:0 36px">Floor F5: every built page has exactly one <code>.g-header</code> and one <code>.g-footer</code>. 92px tall on paper, 76px on mobile. The header CTA jumps to the trip form; the phone number is a real link.</p></div>
-<p class="ds-caption" style="padding:0 36px">Paper state</p>
-<div class="ds-frame" style="border-left:0;border-right:0">${headerPaper}</div>
-<p class="ds-caption" style="padding:0 36px;margin-top:20px">Homepage state: absolute over the scene photo, white text, citron CTA</p>
-<div class="ds-frame g-homepage" style="height:190px;border-left:0;border-right:0;background:${C.ink} url('${scenePhoto}') center 60%/cover">${headerHome}</div>`,
+  body: `<div class="ds-doc" style="padding:24px 0 0"><p class="ds-eyebrow" style="padding:0 36px">Components · Guest header</p><h2 class="ds-title" style="padding:0 36px">One shell on every page</h2><p class="ds-note" style="padding:0 36px">Floor F5: every built page has exactly one <code>.g-header</code> and one <code>.g-footer</code>. 80px tall on wider screens; the homepage uses the same white header. The header CTA jumps to the trip form; the phone number is a real link.</p></div>
+<div class="ds-frame" style="border-left:0;border-right:0">${headerPaper}</div>`,
 });
 
 card({
@@ -285,10 +281,11 @@ card({
   file: "form-fields.html",
   group: "Components",
   name: "Trip form (dates + guests)",
-  subtitle: "Homepage #home-trip section · underline inputs · native date pickers",
+  subtitle: "Homepage #home-trip section · white pill bar on desktop · native date pickers",
   viewport: [1180, 300],
-  css: [...GUEST, arrivalCss],
-  body: `<div class="g-wrap">${homeTrip}</div>`,
+  css: HOME,
+  bodyClass: "guest-site g-homepage",
+  body: `<div class="g-home" style="padding-top:90px"><div class="g-wrap">${homeTrip}</div></div>`,
 });
 
 card({
@@ -308,7 +305,7 @@ card({
   subtitle: "393px · fixed bottom · must not cover form, nav or content",
   viewport: [393, 200],
   css: GUEST,
-  body: `<div style="padding:20px 20px 90px"><p class="g-label">Property page, mobile</p><p class="g-small">The bar appears once the booking panel scrolls out of view. Its button is ink on paper here; it becomes citron only over dark surfaces.</p></div>${mobileBooking}`,
+  body: `<div style="padding:20px 20px 90px"><p class="g-label">Property page, mobile</p><p class="g-small">The bar appears once the booking panel scrolls out of view. Its button is ink on white.</p></div>${mobileBooking}`,
 });
 
 card({
@@ -325,10 +322,11 @@ card({
   file: "postcard-collection.html",
   group: "Components",
   name: "Postcard collection",
-  subtitle: `${HomeCount} homes (${homeNames.join(", ")}), shallow fan on desktop, snap list on mobile`,
-  viewport: [1280, 520],
-  css: [...GUEST, arrivalCss, inlined("trip-sheet"), `.g-postcards{animation:none!important}`],
-  body: `<div class="g-wrap" style="padding-top:36px"><section class="g-collection g-section" style="padding:0">${postcards}</section></div>`,
+  subtitle: `${HomeCount} homes (${homeNames.join(", ")}), four-across grid on desktop`,
+  viewport: [1280, 900],
+  css: [...HOME, `.g-postcards{animation:none!important}`],
+  bodyClass: "guest-site g-homepage",
+  body: `<div class="g-home"><div class="g-wrap" style="padding-top:36px"><section class="g-collection g-section" style="padding:0"><div class="hd-deck hd-ready hd-open hd-instant">${postcards}</div></section></div></div>`,
 });
 
 card({
@@ -337,7 +335,7 @@ card({
   name: "Homepage arrival scene",
   subtitle: "Full-bleed real photo · named home · manual scene picker · never auto-rotates",
   viewport: [1280, 900],
-  css: [...GUEST, arrivalCss],
+  css: HOME,
   bodyClass: "guest-site g-homepage",
   body: `${headerHome}${arrival}`,
 });
@@ -360,7 +358,7 @@ card({
   viewport: [760, 360],
   css: GUEST,
   title: "The wordmark is type, not an image",
-  note: `The shell sets <em>seascape</em> in Instrument Serif 30px with VACATIONS in Poppins 500 12px tracked .14em. The PNG logo is for email, documents and social, never inside the site header.`,
+  note: `The shell sets <em>seascape</em> in Instrument Serif 30px with VACATIONS in Plus Jakarta Sans 500 12px tracked .14em. The PNG logo is for email, documents and social, never inside the site header.`,
   body: `<div class="ds-grid" style="grid-template-columns:1fr 1fr">
 <div class="ds-frame" style="padding:28px;display:flex;flex-direction:column;gap:24px;align-items:flex-start"><a class="g-wordmark" href="#" style="color:${C.ink}">seascape<span>VACATIONS</span></a><img src="${LIVE}/logo-optimized.png" alt="Seascape Vacations logo" style="height:64px;width:auto"></div>
 <div class="ds-frame" style="padding:28px;background:${C.ink};display:flex;flex-direction:column;gap:24px;align-items:flex-start"><a class="g-wordmark" href="#" style="color:#fff">seascape<span>VACATIONS</span></a><img src="${LIVE}/logo-white-optimized.png" alt="Seascape Vacations logo, white" style="height:64px;width:auto"></div>
@@ -371,17 +369,13 @@ card({
   file: "radii.html",
   group: "Spacing",
   name: "Radii and surfaces",
-  subtitle: "4px controls · square photos · 1px rules · quiet solid surfaces",
+  subtitle: "4px buttons · 8px controls · 12px cards · 16px features · pills for search and filters",
   viewport: [760, 300],
   css: GUEST,
-  title: "Almost nothing is rounded",
-  note: `Buttons and inputs take 4px. Photos are real rectangles, never simulated rooms. Cards are separated by 1px rules, not shadows; the postcard stock is the one lifted surface and its shadow is ink at 11%.`,
+  title: "Soft corners, one scale",
+  note: `From the <code>rounded</code> scale in DESIGN.md. Separate with space or a thin rule before adding a panel or shadow.`,
   body: `<div class="ds-row" style="align-items:flex-end">
-<div class="ds-sw" style="border-radius:4px;background:${C.ink};color:#fff;min-height:96px"><small>Control</small><b>4px</b></div>
-<div class="ds-sw" style="border-radius:0;min-height:96px"><small>Photo · card</small><b>0</b></div>
-<div class="ds-sw" style="border-radius:0;background:${C.soft};min-height:96px"><small>Panel (soft)</small><b>0 + rule</b></div>
-<div class="ds-sw" style="border-radius:0;background:#FFFCF4;border:0;box-shadow:0 20px 32px #173d421c;min-height:96px"><small>Postcard</small><b>shadow</b></div>
-<div class="ds-sw" style="border-radius:50%;width:96px;min-height:96px;align-items:center;justify-content:center;border-color:${C.ink}"><b>Seal</b></div>
+${[["Button", "button"], ["Control", "control"], ["Card", "card"], ["Feature", "feature"], ["Search, filter", "pill"]].map(([label, key]) => `<div class="ds-sw" style="border-radius:${wl.rounded[key]};background:${C.surface};min-height:96px"><small>${label}</small><b>${wl.rounded[key]}</b></div>`).join("")}
 </div>`,
 });
 
@@ -469,6 +463,7 @@ card({
 /* ---------------------------------------------------------------- phone + pane manifest */
 require("./phone-card")({ card, GUEST, catalogCss, catalogCardCss, tripSheetCss: inlined("trip-sheet"), headerPaper, catalogCard, homeTrip, arrivalCss });
 require("./pattern-cards")({ card, read, inlined });
+require("./day-look-card")({ card, GUEST, C, wl });
 require("./pane-manifest")({ OUT, tokensCss, cards, today, commit, write });
 
 /* ---------------------------------------------------------------- deletes */

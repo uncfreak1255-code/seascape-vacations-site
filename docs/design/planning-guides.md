@@ -15,6 +15,8 @@ A planning guide finishes one trip-planning task: when to come, how to get there
 
 ## Two guide looks
 
+A third, the [guide day look](guide-day-look.md), is for guides that help a reader choose what to do.
+
 Sawyer chose these on November 22, 2026 from still pictures of the beaches guide ("I like the map", then "Yes to both", agent-issues #90 and #91). On November 23, 2026 he approved building the first one on the beaches guide, to be shown to him before it merges (agent-issues #92). Spec: site issue #1043. Picture: PR #1042. Each guide's conversion is still its own approval. The weather, best time to visit, Anna Maria vs Siesta Key and shelling guides finished measurement on 2026-12-21 with `keep-no-lift`; the standing guide title/meta freeze still applies unless rank drops more than 2 places.
 
 **Place look (map with toggle).** For a guide whose main sections are each one place a reader could find on a map, each opening with labelled fact lines. Today that is the beaches guide only. It uses three catalog pieces, defined once in [the component catalog](component-patterns.md): Island locator, Fact strip and Disclosure. Four written exceptions to the frame above:

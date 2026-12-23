@@ -29,6 +29,16 @@ system:
     rule: "#E4E4E4"
     soft: "#F5F5F5"
     white: "#FFFFFF"
+  # The drawn sky on the guide day look only, kept out of colors so the checks
+  # still reject these on UI, text and panels. See docs/design/guide-day-look.md.
+  sky:
+    day: "linear-gradient(#1268D8,#3F9BF2 55%,#A9DCFF)"
+    sunset: "linear-gradient(#3B2A78,#C0427A 45%,#FF7D45 75%,#FFC15A)"
+    night: "linear-gradient(#070B24,#17235C 60%,#3A3F8F)"
+    rain: "linear-gradient(#2F4358,#58708A)"
+    sun: "#FFF3C4"
+    sea: "#0B4FB3"
+    sea-deep: "#083A8C"
   legacy:   # pre-v4 colors on unmigrated pages only; not for new work
     citron: "#D6EB85"
     clay: "#A4533E"
@@ -165,6 +175,7 @@ When designing or redesigning a guide, inspect both shipped pages at phone width
 
 - For a guide that helps readers **choose by need**, start with the [Anna Maria Island area guide](https://seascape-vacations.com/guides/anna-maria-island-area-guide/) ([source styles](src/css/ami-area-guide.css), #1106). Use its unframed 16px-radius photo hero, 44px phone headline and single 48px ink action using the current Air palette. Let the hero grow around its content on short phones. Sections have 36px vertical padding; white fact cards use a thin gray border, 12px corners and 20px padding. If a sticky action is appropriate, use the white bar and ink button. Apply press feedback to interactive elements and respect reduced motion.
 - For a guide that helps readers **browse named places**, start with the [phone homepage](https://seascape-vacations.com/) (#1107). Adapt its stacked photo cards, bold Plus Jakarta Sans names and muted detail line to the decision at hand, such as parking or picnic shade. Use its horizontal filter chips when filtering helps. Follow the [phone list and chip specs](docs/design/v4-components.md).
+- For a guide that helps readers **choose what to do by the kind of day**, use the [guide day look](docs/design/guide-day-look.md): a drawn sky, two questions and one lead answer. Sawyer selected it on December 23, 2026. No page has shipped it, so its mock is the reference. Its sky colors, heavier title and larger corners stay inside that look.
 
 ## Phone property pages (Sawyer, 2026-12-02)
 For phone property pages and the phone home page, "copy Airbnb" is the spec: his two Airbnb app screen recordings (project Library) and `docs/design/v4-components.md`. Do not ask him to pick among looks for these pages; build the closest-to-Airbnb version and bring one phone check. This is the only carve-out from the two-or-three-variants rule in `docs/agents/rules/design.md`; every other page still shows variants. Phone layouts apply at 700px and below; the current property mosaic and desktop listing styles apply from 701px (`src/css/property-desktop.css`). The 900px `mid` scale is not a booklet breakpoint. Photos stay real, copy and facts follow the content gate, and no platform logos, icons or fonts are copied. Ratings retain explicit Airbnb attribution in the rating/review treatment specified by `docs/design/v4-components.md`; use verified figures only.
@@ -189,7 +200,7 @@ Only an actual photograph of the named property may illustrate its accommodation
 
 If an image cannot load, show a neutral named unavailable state. Never substitute the site OG image, a guide photograph, or another home. Visual proof must fail on a missing expected property image; a fallback is not a passing design baseline.
 
-- **Editorial illustrations:** Clearly illustrated, non-location planning subjects may support guide text, as approved for the family guide on September 9, 2026. Descriptive alt text and an editorial-illustration caption. Retain real photography for property galleries, property/destination heroes, amenities, and named places; illustrations must not imply an actual rental or destination scene.
+- **Editorial illustrations:** Clearly illustrated, non-location planning subjects may support guide text, as approved for the family guide on September 9, 2026. Descriptive alt text and an editorial-illustration caption. Retain real photography for property galleries, property/destination heroes, amenities, and named places; illustrations must not imply an actual rental or destination scene. The drawn sky on the [guide day look](docs/design/guide-day-look.md) may open that guide because it depicts no place.
 
 ## Trust and usability
 - Facts, room layouts and policies come from canonical property data and explicitly reviewed booking-source facts. Unknown is not false or included. Quote and cancellation terms come from the current Hostaway checkout.
@@ -217,7 +228,7 @@ The `space`, `motion`, `shadow` and `breakpoints` keys in the `system:` block ar
 The owner evaluation form is Direction A on v4 tokens (`--g-bg`, `--g-ink`, `--g-line-control`, accent button and focus, site-wide Plus Jakarta Sans).
 
 ## How this direction changes
-This file records current choices, not proof they are good. See [how to revise it and design history](docs/design/direction-changes.md).
+This file records current choices, not proof they are good. See [how to revise it and design history](docs/design/direction-changes.md). A direction change is finished when the Seascape Vacations Design System in Claude has been synced from the merged commit; until then, report it as not synced.
 
 ## Retired on new surfaces
 Every new Seascape-branded surface, in this repo or outside it (artifacts, prototypes, email, decks), takes colors only from `system.colors` as it stands on `origin/main`. `system.legacy` hexes are retired on new surfaces. `npm run design:check -- <file>` flags both legacy hexes and uppercase tracked eyebrows. For a surface that is not a website page (owner statement, email, document, deck), start from the generated kit in [`brand/`](brand/README.md).
