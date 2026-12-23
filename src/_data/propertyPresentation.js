@@ -8,6 +8,7 @@ module.exports = {
   "the-oasis": {
     photos: "01 09 07 20 14",
     preservePhone: true,
+    phoneBookingFirst: true,
     tagline: "Five bedrooms, a private pool and two hot tubs.",
     intro: "Start with the putting green, spend the afternoon in the pool and fire up the grill for dinner."
   },

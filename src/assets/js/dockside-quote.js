@@ -18,6 +18,7 @@
     heading.textContent = form.querySelector('.g-arrive').value && form.querySelector('.g-depart').value
       ? 'Your stay' : initialHeading;
     phone.textContent = rating;
+    delete phone.dataset.priced;
     if (hidden === null) phone.removeAttribute('aria-hidden');
     else phone.setAttribute('aria-hidden', hidden);
     note.textContent = fallback;
@@ -64,7 +65,8 @@
         const total = usd.format(data.total);
         const price = itemized ? usd.format(data.beforeTax) + ' before taxes' : total + ' total';
         phone.removeAttribute('aria-hidden');
-        phone.textContent = price;
+        phone.textContent = 'showTotal' in phone.dataset ? total : price;
+        phone.dataset.priced = data.total;
         heading.textContent = price;
         note.textContent = itemized
           ? total + ' with taxes. Cleaning and required fees included. Optional extras cost more.'

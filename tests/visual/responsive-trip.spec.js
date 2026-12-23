@@ -1,6 +1,7 @@
 const { test, expect } = require('@playwright/test');
 const { registerStableNetwork, openTripSheet } = require('./test-helpers');
 const homes = require('../../src/_data/properties-fallback.json');
+const presentation = require('../../src/_data/propertyPresentation');
 const resize = (page, width) => page.setViewportSize({ width, height: 900 });
 const trip = '?arrive=2027-01-29&depart=2027-02-25&guests=';
 
@@ -22,7 +23,9 @@ for (const {slug, listingId} of homes) {
     for (const width of (isMobile ? [375,701,700,1024,390] : [1440,700,768,430,1280])) {
       await resize(page, width);
       const phone = width <= 700;
-      await expect(page.locator(phone ? '.g-mobile-dates strong' : '#booking h2')).toContainText('$1,300');
+      // The booking-first phone bar leads with the total including taxes.
+      const price = phone && presentation[slug].phoneBookingFirst ? '$1,450' : '$1,300';
+      await expect(page.locator(phone ? '.g-mobile-dates strong' : '#booking h2')).toContainText(price);
       const link = page.locator(phone ? '[data-placement="property_mobile_booking"]' : '[data-property-checkout]');
       await expect(phone ? link : form.locator('button[data-booking-action]')).toBeVisible();
       const href = new URL(await link.getAttribute('href'));

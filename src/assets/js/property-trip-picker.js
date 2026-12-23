@@ -99,7 +99,7 @@
   function next() {
     if (cta.getAttribute('href') !== '#booking') return null;
     if (refusal(['oversized'])) return openGuests;
-    if (!(arrive.value && depart.value) || refusal(['invalid', 'restricted'])) return openDates;
+    if (!(arrive.value && depart.value) || refusal(['invalid', 'restricted', 'booked'])) return openDates;
     return guests.value ? openTrip : openGuests;
   }
 
@@ -176,6 +176,7 @@
   syncHits();
 
   doc.addEventListener('click', function (e) {
+    if (e.target.closest('[data-guests-open]')) { openGuests(); return; }
     var t = e.target.closest('[data-dates-open]');
     if (!t) return;
     // The bar shows the saved trip, so tapping it shows what can be changed.
@@ -185,6 +186,8 @@
     var step = phone.matches && next();
     if (step) { e.preventDefault(); step(); }
   });
+
+  sheets.trip = { dates: dateText, guests: guestText };
 
   // Ask for the open nights on the first touch or scroll, so the calendar is usually ready when it opens.
   if (phone.matches) ['pointerdown', 'scroll'].forEach(function (name) {

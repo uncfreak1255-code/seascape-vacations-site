@@ -227,6 +227,17 @@
     cal.trip.innerHTML = span ? '<strong>' + cal.title.textContent + '</strong><span>' + span + '</span>' : '<span>' + (start ? 'Add a check-out date' : 'Add your dates') + '</span>';
     cal.clear.disabled = !start; cal.save.disabled = start ? !end : !saved;
     tabStop();
+    if (sheets.calendar.onPaint) sheets.calendar.onPaint({ cal: cal, start: start, end: end, nights: avail, today: today });
+  }
+
+  // A suggested stay is a draft like any tap on the days; Save still decides.
+  function pick(from, to) {
+    start = from; end = to; reason = '';
+    paint(); showStart();
+  }
+  function showStart() {
+    var from = start && cal.body.querySelector('[data-date="' + start + '"]');
+    cal.body.scrollTop = phone.matches && from ? Math.max(0, from.closest('.g-cal-month').offsetTop - cal.body.offsetTop - 8) : 0;
   }
 
   function save() {
@@ -244,9 +255,8 @@
     avail = latest;
     paint();
     cal.el.classList.remove('is-waiting');
-    var from = start && cal.body.querySelector('[data-date="' + start + '"]');
     layout();
-    cal.body.scrollTop = phone.matches && from ? Math.max(0, from.closest('.g-cal-month').offsetTop - cal.body.offsetTop - 8) : 0;
+    showStart();
   }
 
   // `why` is the reason the saved stay was refused, if it was. `show` opens the sheet.
@@ -270,5 +280,5 @@
     setTimeout(function () { reveal(turn); }, LONGEST_WAIT);
   }
 
-  sheets.calendar = { open: open, load: load, shortDay: shortDay, dayLabel: dayLabel, thisYear: function () { return today.slice(0, 4); } };
+  sheets.calendar = { open: open, load: load, pick: pick, shortDay: shortDay, dayLabel: dayLabel, thisYear: function () { return today.slice(0, 4); } };
 })();
