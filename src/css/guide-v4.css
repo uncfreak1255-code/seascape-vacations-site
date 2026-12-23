@@ -84,6 +84,57 @@ html body.guide-v4 table th{background:none!important;color:var(--g-muted)!impor
 html body.guide-v4 table td{background:none!important}
 html body.guide-v4 td.winner{font-weight:600;color:var(--g-ink)}
 html body.guide-v4 .updated{font:400 14px/1.4 var(--g-sans);letter-spacing:0;text-transform:none;color:var(--g-muted)}
+/* Article gutters */
+html body.guide-v4 main>.container.section{padding:24px 24px 48px}
+html body.guide-v4 main~.cta-section,html body.guide-v4 main>.cta-section{padding-left:max(24px,calc((100% - 852px)/2));padding-right:max(24px,calc((100% - 852px)/2))}
+html body.guide-v4 .breadcrumb:is(.wrap *,.guide-container *,article *,main>div *,main>.breadcrumb,.container *){padding:0;border:0;margin:0 0 24px}
+html body.guide-v4 :is(p,li) .cta-btn{margin:0}
+/* Photo cards */
+html body.guide-v4 .related-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+html body.guide-v4 .related-grid a{text-decoration:none!important;color:var(--g-ink)}
+html body.guide-v4 .related-grid img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:12px}
+html body.guide-v4 .related-grid :is(.related-card,a:has(>img)){border:0;border-radius:12px;padding:0}
+html body.guide-v4 .related-card-body{padding:12px 0 0}
+html body.guide-v4 .area-intro-img{border-radius:16px;box-shadow:none}
+html body.guide-v4 .area-hero .hero-cta{background:#fff!important;color:var(--g-ink)!important;border-color:#fff}
+html body.guide-v4 .area-note{padding:24px;border:1px solid var(--g-line);border-radius:12px}
+html body.guide-v4 .area-note a{display:inline-flex;align-items:center;min-height:48px;padding:0 24px!important;border-radius:4px!important}
+html body.guide-v4 .faq-container{max-width:852px;margin:0}
+html body.guide-v4 .area-hero~.guide-related-stays{padding:36px 40px;border-radius:0}
+html body.guide-v4 .area-hero~.guide-related-stays .container{max-width:none;margin:0;padding:0}
+html body.guide-v4 .area-hero~p{margin:0 40px 24px;max-width:68ch}
+html body.guide-v4 .area-hero~.cta-section+section:not([class]){padding-top:60px!important}
+html body.guide-v4 section:not([class])>p{margin-bottom:16px}
+/* Leftover tints, side stripes and pills */
+html body.guide-v4 :is(.quick-answer,.quote-card,.guide-quote,.content-intro,.note,.callout-gold,.guide-intro,.tip-box,.scope-card,.note-card,.verdict-card,.faq-preview li,.neighborhood-card,.checklist,.restaurant-pick .tip){background:var(--g-surface);border:0;border-radius:12px;box-shadow:none;color:var(--g-ink)}
+html body.guide-v4 :is(.quick-answer,.quote-card,.guide-quote,.content-intro,.note,.callout-gold,.tip-box){padding:24px;margin:24px 0}
+html body.guide-v4 :is(.quick-answer,.quote-card) strong{font-family:var(--g-sans)}
+html body.guide-v4 :is(.guide-quote p,.tip,caption){font-style:normal}
+html body.guide-v4 thead,html body.guide-v4 thead tr{background:none}
+html body.guide-v4 caption{text-align:left;font:400 13px/1.4 var(--g-sans);color:var(--g-muted);letter-spacing:0;text-transform:none}
+html body.guide-v4 .category-winner{background:none;color:var(--g-muted);padding:0;border-radius:0;font:500 13px/1.4 var(--g-sans);letter-spacing:0;text-transform:none}
+html body.guide-v4 .score-bar{height:8px;border-radius:4px;background:var(--g-line);overflow:visible}
+html body.guide-v4 .score-fill{background:var(--g-ink);border-radius:4px;color:var(--g-ink);position:relative}
+html body.guide-v4 .score-row{padding-right:52px}
+html body.guide-v4 .score-fill>*{position:absolute;left:100%;margin-left:8px}
+/* Short notices */
+html body.guide-v4 main.shell .guide-content>*{margin:0 0 20px}
+html body.guide-v4 main.shell .methodology{padding:20px 24px}
+html body.guide-v4 main.shell h1{margin:0 0 24px}
+html body.guide-v4 .cta-shell .section-intro{text-align:left;margin-left:0}
+html body.guide-v4 main.page>.hero{min-height:0;align-items:start}
+html body.guide-v4 main.page>.hero h1{max-width:none;font-size:clamp(40px,4vw,56px)}
+/* Owner fee guide */
+html body.guide-v4 .page>.section{border:0;border-top:1px solid var(--g-line);border-radius:0;box-shadow:none;padding:48px 0 0;margin-top:48px}
+html body.guide-v4 :is(.scope-pill,.proof-chip){background:none;border:0;padding:0;color:var(--g-muted);font:500 13px/1.4 var(--g-sans);letter-spacing:0;text-transform:none;width:auto}
+html body.guide-v4 :is(.proof-rail,.section-proof-rail){gap:6px 20px}
+html body.guide-v4 .side-panel{background:var(--g-surface);border:0;border-radius:12px}
+html body.guide-v4 .hero-media{border:0;border-radius:16px;background:none}
+html body.guide-v4 .hero-media figcaption{padding:8px 0 0;font-size:12px;color:var(--g-muted)}
+html body.guide-v4 .hero-stack-text :is(strong,span),html body.guide-v4 .hero-stack-value{font-size:13px}
+html body.guide-v4 :is(.comparison-card,.layer-card,.scenario-card){background:var(--g-bg);border:1px solid var(--g-line);border-radius:12px;box-shadow:none}
+html body.guide-v4 .section-caption{font:400 13px/1.55 var(--g-sans);letter-spacing:0;text-transform:none;color:var(--g-muted)}
+html body.guide-v4 .hero-secondary{color:var(--g-ink)!important;border-color:var(--g-ink)}
 @media(max-width:768px){
 html body.guide-v4 :is(.breadcrumb,.breadcrumbs){padding:12px 20px}
 html body.guide-v4 .area-hero{height:auto;min-height:min(52svh,440px);margin:12px 16px 0}
@@ -95,4 +146,9 @@ html body.guide-v4 .area-hero~.section{padding:36px 20px}
 html body.guide-v4 .area-hero~section:not([class]),html body.guide-v4 .area-hero~div:not([class]){padding:0 20px 36px!important}
 html body.guide-v4 :is(.award-banner,.cta-shell){padding:36px 20px}
 html body.guide-v4 .hero:has(~.container,~*>.container){padding:28px 20px 12px}
+html body.guide-v4 main>.container.section{padding:12px 20px 36px}
+html body.guide-v4 .area-hero~.guide-related-stays{padding:36px 20px}
+html body.guide-v4 .area-hero~p{margin:0 20px 20px}
+html body.guide-v4 main.shell{padding:36px 20px}
+html body.guide-v4 .section-head{display:block}
 }
