@@ -15,7 +15,7 @@ If you cannot fill in all three, find the missing fact before you write.
 ## Then do four things
 
 1. **Answer the real question first.** Use their words, in the opening lines. Do not make them read about us to get it.
-2. **Turn the fact into something they recognize.** Keep the number and add what it means for a person. For a 69° Gulf in late February: "The children are already in. The adults are still discussing it."
+2. **Turn the fact into something they recognize.** Keep the number and add what it means for a person. For a Gulf near 66° in February: "The children are already in. The adults are still discussing it."
 3. **Say the catch right there.** "The warmest Gulf comes with the most rain." Naming the bad part is why they believe the good part.
 4. **Help before you sell.** Give them something they can use even if they never book or call. Then finish with one next step that follows from it. Name the home or the thing they will get, and call it the same name all the way through. An answer about one home should not end with "help choosing a home".
 
@@ -46,21 +46,21 @@ If you cannot fill in all three, find the missing fact before you write.
 - Read only the last line. Would they know what to do next, and is it the step this piece was leading to?
 - Take out the light line. Does it still answer the question?
 
-For how a whole page starts from the same question, see [Idea first](../design/idea-first.md).
+For how a whole page starts from the same question, see `docs/design/idea-first.md`.
 
 ## The level
 
-Sawyer named the two sources below as the level he wants (December 2026). They are private to him, so the lines are written out here. The figures are monthly or daily averages.
+Sawyer named the two sources below as the level he wants (December 2026). They are private to him, so the lines are written out here. They show tone, not facts. Take every figure from the repo, such as `src/_data/weatherClimate.json`, and never from these lines.
 
 From "How far in", on when to visit Anna Maria Island:
 
 > The best time to visit Anna Maria Island depends how far in you want to get.
 
-> The warmest Gulf comes with the most rain. The driest months come with the most people.
+> The warmest Gulf comes with the most rain.
 
-> The children are already in. The adults are still discussing it. (Beside the Gulf reading for late February, 69°.)
+> The children are already in. The adults are still discussing it. (Beside a cool winter Gulf.)
 
-From "See your week", on one late-February day that starts near 56° and reaches about 76°:
+From "See your week", on a winter day that starts cool and warms up:
 
 > Sweater at breakfast, T-shirt by lunch.
 
@@ -74,7 +74,7 @@ Before:
 
 After:
 
-> In late February the Gulf is near 69°. That is wading, or a quick dip. Relaxing Oasis has its own pool, and pool heat comes with every stay at no extra charge. Weather still has a say in how warm the water gets.
+> In February the Gulf is near 66°. That is cool for swimming, but fine for wading. Relaxing Oasis has its own pool, and pool heat comes with every stay at no extra charge. Weather still has a say in how warm the water gets.
 
 What changed: it answers "will we be able to swim?", names one home and one fact that home can prove, and says the catch.
 
@@ -86,7 +86,7 @@ Before:
 
 After:
 
-> For most people, May or November is the best time to visit Anna Maria Island. May days reach 88°. In November the Gulf cools to about 71°, and hurricane season runs to the 30th.
+> For most people, May or November is the best time to visit Anna Maria Island. May days reach 88°. In November the Gulf cools to about 72°, and hurricane season runs to the 30th.
 
 What changed: the first sentence can be quoted alone, and the catch comes with its numbers.
 
@@ -98,6 +98,6 @@ Before:
 
 After:
 
-> When the AC quits during a stay, your guest calls us. We arrange the repair and tell you before you have to ask. Each month you get a statement of what the home earned, what was spent and your payout.
+> When the AC quits during a stay, your guest calls us. We arrange the repair and tell you before you have to ask. Each month you get a statement of what your home earned, what was spent and your payout.
 
 What changed: it starts from the worry, says what we do, and promises no figure. There is no joke, because it is their home.
