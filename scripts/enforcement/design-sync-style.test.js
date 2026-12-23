@@ -15,7 +15,7 @@ const result = spawnSync(process.execPath, ['scripts/design/design-sync/build.js
 
 test('standalone design export carries the canonical style dependencies', () => {
   assert.equal(result.status, 0, result.stderr || result.stdout);
-  for (const name of ['writing-style-guide.md', 'voice.md', 'banned-patterns.md', 'approved-examples.md']) {
+  for (const name of ['writing-style-guide.md', 'voice.md', 'banned-patterns.md', 'approved-examples.md', 'would-they-repeat-it.md']) {
     assert.ok(fs.existsSync(path.join(root, out, 'waterline', name)), `Export dependency missing: ${name}`);
     assert.equal(exported(name), source(`docs/style/${name}`));
   }
