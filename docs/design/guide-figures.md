@@ -30,5 +30,4 @@ A figure ships only when all of these hold:
 - Colors only from the `system.colors` tokens in `DESIGN.md`.
 - Readable at 360, 375 and 393px wide with no sideways swipe.
 - A text diff against the page it replaces shows no new fact.
-- Shown to Sawyer as two or three variants before it is built.
 - Held to the design review lane in `docs/process/design-review-workflow.md`.

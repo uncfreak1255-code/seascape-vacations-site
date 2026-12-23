@@ -59,7 +59,7 @@ That includes:
   The project's `colors_and_type.css`, `design-system/`, `ui_kits/`,
   `explorations/` and `live-mockup/` folders are pre-v4 history and never
   a source. Sawyer's approval of a Claude Design mock is the implementation
-  contract described below; the mock does not skip the variant bar, the floors or
+  contract described below; the mock does not skip the design rule's bar, the floors or
   the Playwright proof.
 - `npm run design:donors -- "<task>"` suggests a guide family (a prompt, not a
   template) and scans local Codex and Claude plugin-cache skill metadata for an outside
@@ -82,8 +82,8 @@ That includes:
 1. Work on a task branch in a worktree, not root `main`.
 2. Read `DESIGN.md` from `origin/main` before touching CSS, layout, templates,
    imagery, or any Seascape-branded surface outside the repo.
-3. Follow [Idea first](../design/idea-first.md) through step 5, unless the work
-   is on its skip list. Then note the source truth, the `DESIGN.md` limits, proof
+3. Follow [Idea first](../design/idea-first.md), all ten steps, unless the work
+   is on its skip list. Steps 4 and 5 here are where you build and judge. Then note the source truth, the `DESIGN.md` limits, proof
    and copy boundaries, and the responsive, accessibility and performance risks.
 4. Choose by task, as `docs/agents/rules/design.md` sets out: the idea first,
    then the catalog pattern for each section's job. Exploration is not selection
