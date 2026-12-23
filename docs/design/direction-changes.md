@@ -24,3 +24,7 @@ Note (2026-12-03): the 27-28 November paragraph above is history. `#173D42` is r
 The [manual hero study](homepage-controls.md) and [focused deck](home-focused-deck.md) explored how to feature one home without losing the collection. The desktop grid replaced the focused deck. The phone homepage moved from a token-only pass (#1104) to the stacked photo list (#1146). The desktop hero kept manual arrows and dots (#1158).
 
 The v3 review found oversized headings, competing colors and inconsistent spacing. The v4 migration covered shared tokens, the shell and homepage, then property pages. Owner forms and guides have their own route specifications. On December 3, Plus Jakarta Sans replaced Inter (#1154). The wordmark kept Instrument Serif. The phone listing evolved through #1148, #1152 and #1160, followed by the trip picker in #1269.
+
+### Guide day look (2026-12-23)
+
+Sawyer rejected a plain white restyle of the older guides (#1321) as "very blah and dull and basic feel". From new rendered versions of the Bradenton things-to-do guide he picked "Pick your day", a drawn sky with two questions. He preferred it to a version made with the Impeccable design skill, which was not adopted. The current rule is the [guide day look](guide-day-look.md).

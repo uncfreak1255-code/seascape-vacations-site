@@ -63,6 +63,8 @@ const CARD_MAP = Object.freeze({
   "photo-lightbox": "PhotoLightbox",
   "photo-lightbox-mid": "PhotoLightboxMid",
   "photo-lightbox-phone": "PhotoLightboxPhone",
+  "guide-day-look": "GuideDayLook",
+  "guide-day-look-phone": "GuideDayLookPhone",
 });
 
 // Bundle cards with no published component (the published system keeps them under

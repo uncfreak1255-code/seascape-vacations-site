@@ -67,6 +67,8 @@ function tokensCss(wl, stamp) {
   --wl-radius-button:${wl.rounded.button};
   --wl-control-min:48px; /* buttons; 44px is the mobile floor (F2) */
 ${scaleTokens(wl)}
+  /* The drawn sky on the guide day look only; never UI, text or panels. */
+${Object.entries(C).filter(([k]) => k.startsWith("sky-")).map(([k, v]) => `  --wl-${k}:${v};`).join("\n")}
 }
 ${fontFace("fonts/")}
 ${guestUiFont.faceCss}
