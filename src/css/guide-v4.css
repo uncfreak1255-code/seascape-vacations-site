@@ -135,6 +135,10 @@ html body.guide-v4 .guide-author-card .card-label+p{color:var(--g-ink)!important
 html body.guide-v4 :is(.spot-tag,.activity-tag){padding-left:0;margin-left:0;margin-right:12px}
 html body.guide-v4 .utility-pills a{background:none;border:1px solid var(--g-line);border-radius:8px;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
 html body.guide-v4 article>div[style*="max-width:900px"]{max-width:none!important;padding:0!important}
+html body.guide-v4 .table-scroll{overflow-x:auto;margin:20px 0}
+html body.guide-v4 .table-scroll>table{display:table;margin:0}
+html body.guide-v4 .nf-code{color:var(--g-muted);opacity:1;letter-spacing:0;text-transform:none}
+html body.guide-v4 [role=region][tabindex]:focus-visible{outline:3px solid #2b7fff;outline-offset:2px}
 @media(max-width:768px){
 html body.guide-v4 :is(.breadcrumb,.breadcrumbs){padding:12px 20px}
 html body.guide-v4 .quick-stats{margin:0 20px}
@@ -147,7 +151,10 @@ html body.guide-v4 main.shell{padding:36px 20px}
 html body.guide-v4 .section-head{display:block}
 html body.guide-v4 main~p,html body.guide-v4 .guide-related-stays~p{padding:0 20px}
 html body.guide-v4 >.breadcrumb{padding-left:20px;padding-right:20px}
-html body.guide-v4 table:not(.benchmark-table,.scenario-table){display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
 html body.guide-v4 table:not(.benchmark-table,.scenario-table):has(tr>:nth-child(4)) :is(th,td){min-width:132px;white-space:normal}
 html body.guide-v4 #sticky-book-bar{gap:12px!important;padding:10px 20px!important}
+}
+@media(prefers-reduced-motion:reduce){
+html body.guide-v4 :is(a,button,.btn,.cta-btn,.cta-button,.hero-cta,.button,.related-card img){transition:none!important}
+html body.guide-v4 :is(.btn,.btn-gold,.btn-white,.cta-btn,.cta-button,.hero-cta,.button,.cta>a,.guide-cta>a):is(:hover,:active){transform:none!important}
 }
