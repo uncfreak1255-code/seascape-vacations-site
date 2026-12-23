@@ -64,8 +64,8 @@ The mock is a picture, not code to copy.
   behind the words or move them higher; keep the bright band low, near the sea.
 - **Everything in the page.** Every idea, heading, link and source is in the built HTML and
   readable without JavaScript. The questions only narrow what is already there.
-- **Same words.** Keep the guide's title, headings, answer, facts, sources and links. Prove it
-  with a text comparison, as [planning guides](planning-guides.md) requires.
+- **Same words.** Keep the guide's search title, answer, facts, sources and links, and prove it
+  with a text comparison. [Idea first](idea-first.md), step 8, covers the visible headline.
 - **Controls.** Real buttons with `aria-pressed`, a visible group label, visible focus and
   keyboard use. The result count is announced. A choice with no match says so and offers a reset.
 - **Floors.** F1, F2 and F3 in `DESIGN.md` hold across the whole page.
