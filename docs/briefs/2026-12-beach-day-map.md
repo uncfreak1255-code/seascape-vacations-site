@@ -54,7 +54,6 @@ No new paid lookup. The receipt is the saved one in [the November place-look bri
 ## Sources checked 2026-12-23
 
 - Manatee County (mymanatee.org): lifeguards, restrooms, showers, playground, beach wheelchairs and mats, free parking.
-- Manatee County Route 5 trolley schedule: Bridge Street to Coquina Beach, 4 minutes, free.
 - City of Bradenton Beach (cityofbradentonbeach.com/180/Parking): city lots by Bridge Street close at 9pm.
 - Photos: Wikimedia Commons, CC BY-SA, credited at the foot of the page with links.
 

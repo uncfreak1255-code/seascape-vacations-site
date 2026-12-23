@@ -35,10 +35,10 @@
       </nav>
     </div></div>
     {%- for stop in map.stops %}{% if stop.turn == 1 %}
-    <button class="dm-go dm-start" type="button" data-to="{{ stop.id }}">{{ map.start }}</button>
+    <a class="dm-go dm-start" href="#{{ stop.id }}">{{ map.start }}</a>
     {%- endif %}{% endfor %}
     <button class="dm-go dm-back" type="button" data-to="" hidden>{{ map.whole }}</button>
-    <p class="dm-credit"><a href="https://www.openstreetmap.org/copyright">Map data © OpenStreetMap contributors</a></p>
+    <p class="dm-credit"><a href="https://www.openstreetmap.org/copyright"><span>Map data </span>© OpenStreetMap<span> contributors</span></a></p>
   </div>
   <div class="dm-cards">
     {%- for stop in map.stops %}

@@ -37,3 +37,11 @@ Limits:
 - Without the script, or if its file fails to load, the pins are links to the
   cards, listed under the map. The markup sets `dm-ready` before the cards are
   parsed, so the list never shows and then jumps away. Keep layout shift at 0.
+- Opening a card scrolls the page just enough to show it, and the page can always
+  be scrolled past it. `tests/visual/island-day-map.spec.js` holds this for a
+  short phone, a sideways phone and a small laptop.
+- Until the script arrives a pin still shows its card. On paper every card prints.
+- Beside an open card the map credit sits clear of it, dark on white.
+- The stage grows when a reader enlarges the text, so pins stay apart up to 150%
+  on a phone. At 200% the phone labels still overlap; the cards and the written
+  guide carry the same facts.

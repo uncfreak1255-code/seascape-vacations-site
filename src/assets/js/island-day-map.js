@@ -23,6 +23,7 @@
   let at = -1;
   let frame = 0;
   let opening = 0;
+  let swapped = -Infinity;
   const wide = matchMedia('(min-width: 1025px)');
   const phone = () => !wide.matches;
 
@@ -85,6 +86,14 @@
     frame = requestAnimationFrame(step);
   };
 
+  // On a short screen the map is taller than the view: bring the whole card in, or its top if it cannot fit.
+  const reveal = (card) => {
+    // Measured from layout, since the card is still sliding in.
+    const top = card.offsetParent.getBoundingClientRect().top + card.offsetTop - (wide.matches ? card.offsetHeight / 2 : 0);
+    const by = Math.min(top, Math.max(0, top + card.offsetHeight - innerHeight));
+    if (by) scrollBy({ top: by, behavior: still.matches ? 'instant' : 'smooth' });
+  };
+
   const go = (i, instant) => {
     clearTimeout(opening);
     const was = at;
@@ -97,6 +106,7 @@
       cards[j].classList.remove('dm-open');
     });
     if (i < 0) {
+      swapped = performance.now();
       fly(whole(), instant);
       if (was >= 0) pins[was].focus({ preventScroll: true });
       return;
@@ -106,8 +116,10 @@
     fly(close(i), instant);
     const open = () => {
       cards[i].classList.add('dm-open');
+      swapped = performance.now();
       cards[i].scrollTop = 0;
       cards[i].querySelector('h2').focus({ preventScroll: true });
+      reveal(cards[i]);
     };
     if (instant || still.matches) open();
     else opening = setTimeout(open, was < 0 ? 420 : 620);
@@ -119,11 +131,17 @@
     const control = event.target.closest('.dm-pin, .dm-go');
     if (!control) return;
     event.preventDefault();
+    // Start and a card's button share a spot: a second tap as one replaces the other is not a press.
+    if (event.detail > 0 && control.matches('.dm-start, .dm-foot .dm-go') && performance.now() - swapped < 500) return;
     // detail is 0 for a key press: keyboard users get the card at once, without the flight.
     go(indexOf(control.dataset.to ?? control.hash.slice(1)), event.detail === 0);
   });
-  root.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && at >= 0) go(-1, true);
+  // Clicking a card's text leaves focus on the page, so Escape is heard there too while the map shows.
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || at < 0) return;
+    const focus = document.activeElement;
+    const loose = !focus || focus === document.body;
+    if (root.contains(focus) || (loose && root.getBoundingClientRect().bottom > 0)) go(-1, true);
   });
 
   const settle = () => {
@@ -134,7 +152,14 @@
   new ResizeObserver(settle).observe(stage);
   settle();
   const linked = location.hash ? indexOf(location.hash.slice(1)) : -1;
-  if (linked >= 0) { go(linked, true); root.scrollIntoView(); }
+  root.classList.add('dm-live');
+  if (linked >= 0) {
+    go(linked, true);
+    // The browser makes its own jump to the card once the page has loaded; the map's top wins.
+    const top = () => root.scrollIntoView();
+    top();
+    if (document.readyState !== 'complete') addEventListener('load', () => requestAnimationFrame(top), { once: true });
+  }
 
   // The booking bar sits where the map's own buttons are, so it waits until the map has gone by.
   const bar = document.getElementById('sticky-book-bar');

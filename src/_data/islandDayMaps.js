@@ -95,7 +95,6 @@ const beaches = [
     copy: 'Bridge Street has the food, the shops and the ice cream, a short walk from the water.',
     photo: { src: '/images/guides/beach-map/bridge-street-pier.webp', alt: 'Clock tower on the Bridge Street Pier in Bradenton Beach', credit: 'Bridge Street Pier', by: 'Wolfgang Moroder', href: commons('Florida_pier_Bradenton_Beach.jpg'), license: BY_SA_3 },
     facts: [
-      ['Restrooms', 'Use the ones at Coquina Beach, 4 minutes away on the free trolley'],
       ['Lifeguards', 'At Cortez Beach, just south'],
       ['Parking', 'City lots by Bridge Street. They close at 9pm'],
     ],
@@ -140,7 +139,7 @@ module.exports = {
     checked: 'December 23, 2026',
     sources: [
       { before: 'with ', name: 'Manatee County', href: 'https://www.mymanatee.org' },
-      { before: ', its Route 5 trolley schedule and the ', name: 'City of Bradenton Beach', href: 'https://www.cityofbradentonbeach.com/180/Parking' },
+      { before: ' and the ', name: 'City of Bradenton Beach', href: 'https://www.cityofbradentonbeach.com/180/Parking' },
     ],
     stops: place('anna-maria-island-beaches', beaches),
   },

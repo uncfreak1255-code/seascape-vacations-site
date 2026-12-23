@@ -10,20 +10,21 @@
 .dm [hidden] { display: none; }
 
 /* ---- The sea, the words and the island ---- */
-.dm-stage { position: relative; display: flex; flex-direction: column; overflow: hidden; height: calc(100svh - 90px); min-height: 610px; max-height: 800px; color: #FFFFFF; }
+.dm-stage { position: relative; display: flex; flex-direction: column; overflow: hidden; min-height: clamp(610px, 100svh - 90px, 800px); color: #FFFFFF; }
 .dm-lead { position: relative; z-index: 4; flex: none; padding: 20px 20px 0; transition: opacity 200ms cubic-bezier(.23,1,.32,1), visibility 200ms; }
 .dm .dm-lead h1 { font: 400 clamp(46px,13.4vw,60px)/.96 "Instrument Serif", Georgia, serif; letter-spacing: -.015em; color: #FFFFFF; }
 .dm-lead h1 span { display: block; }
 .dm .dm-lead p { margin-top: 10px; font-size: 16px; line-height: 1.45; color: #FFFFFF; }
 .dm-near .dm-lead { opacity: 0; visibility: hidden; }
 
-/* The island is 560 by 1000 units: --h is its height, and it takes whatever the words leave. */
-.dm-field { flex: 1 1 0; min-height: 0; margin: 26px 0 100px; container-type: size; }
-.dm-land { --h: min(100cqh, (100cqw - 150px) / .52); position: relative; z-index: 1; width: calc(var(--h) * .56); height: var(--h); margin: 0 20px 0 auto; }
+/* The island is 560 by 1000 units: --h is its height, and it takes whatever the words leave.
+   The em sizes make room when a reader enlarges the text. */
+.dm-field { flex: 1 1 0; min-height: 15em; margin: 26px 0 100px; container-type: size; }
+.dm-land { --h: min(100cqh, (100cqw - 9.375em) / .52); position: relative; z-index: 1; width: calc(var(--h) * .56); height: var(--h); margin: 0 20px 0 auto; }
 .dm-land > svg { display: block; width: 100%; height: 100%; overflow: visible; }
 
-/* ---- Pins: a label to the left of the mark; close neighbours keep 50px between them ---- */
-.dm .dm-pin { position: absolute; z-index: 3; left: calc(var(--x) * 100%); top: max(var(--y) * 100%, var(--above, -1) * 100% + 50px); display: flex; align-items: center; gap: 8px; min-height: 48px; margin: -24px 0 0 13px; padding: 0 4px; white-space: nowrap; color: #1B1B1B; text-decoration: none; border-radius: 999px; transform: translate(calc(-100% + var(--dx, 0px)), var(--dy, 0px)); touch-action: manipulation; }
+/* ---- Pins: a label to the left of the mark; close neighbours keep a label's height between them ---- */
+.dm .dm-pin { position: absolute; z-index: 3; left: calc(var(--x) * 100%); top: max(var(--y) * 100%, var(--above, -1) * 100% + 3.125em); display: flex; align-items: center; gap: 8px; min-height: 48px; margin: -24px 0 0 13px; padding: 0 4px; white-space: nowrap; color: #1B1B1B; text-decoration: none; border-radius: 999px; transform: translate(calc(-100% + var(--dx, 0px)), var(--dy, 0px)); touch-action: manipulation; }
 .dm-pin > span { display: block; padding: 4px 10px; border-radius: 12px; background: #FFFFFF; box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 6px 20px rgba(0,0,0,.10); font-size: 13px; font-weight: 500; line-height: 1.2; text-align: right; transition: transform 150ms cubic-bezier(.23,1,.32,1); }
 .dm-pin b { display: block; font-size: 15px; font-weight: 800; letter-spacing: -.01em; }
 .dm-pin i { flex: none; width: 18px; height: 18px; border: 5px solid #1B1B1B; border-radius: 50%; background: #FFFFFF; }
@@ -32,7 +33,7 @@
 .dm-near .dm-pin.dm-here { visibility: visible; top: calc(var(--y) * 100%); }
 
 /* ---- Buttons ---- */
-.dm-go { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; border: 0; border-radius: 999px; background: #1B1B1B; color: #FFFFFF; font: 600 16px/1.2 var(--g-sans); cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; transition: transform 120ms cubic-bezier(.23,1,.32,1), background-color 200ms ease; }
+.dm-go { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; border: 0; border-radius: 999px; background: #1B1B1B; color: #FFFFFF; font: 600 16px/1.2 var(--g-sans); cursor: pointer; touch-action: manipulation; text-decoration: none; user-select: none; -webkit-user-select: none; transition: transform 120ms cubic-bezier(.23,1,.32,1), background-color 200ms ease; }
 .dm-stage > .dm-go { position: absolute; z-index: 4; background: #FFFFFF; color: #1B1B1B; }
 .dm-go:active { transform: scale(.97); }
 .dm-start { left: 20px; right: 20px; bottom: 28px; }
@@ -44,6 +45,15 @@
 
 .dm .dm-credit { position: absolute; z-index: 3; left: 20px; bottom: 0; font-size: 12px; line-height: 1; }
 .dm .dm-credit a { display: inline-block; padding: 8px 0; color: #FFFFFF; }
+/* Beside an open card the credit moves clear of it, on white so the sunset cannot wash it out. */
+.dm-near .dm-credit { left: auto; right: 16px; top: 22px; bottom: auto; }
+body.planning-guide main .dm-near .dm-credit a, body.planning-guide main .dm-near .dm-credit a:hover { padding: 8px 10px; border-radius: 16px; background: #FFFFFF; color: #1B1B1B; }
+.dm-near .dm-credit span { display: none; }
+
+/* The page's own link hover is an old brown; the map keeps its colors. */
+body.planning-guide main .dm .dm-pin:hover, body.planning-guide main .dm .dm-home:hover, body.planning-guide main .dm .dm-start:hover { color: #1B1B1B; }
+body.planning-guide main .dm .dm-all:hover, body.planning-guide main .dm dd a:hover { color: #1F6AE0; }
+body.planning-guide main .dm .dm-credit a:hover { color: #FFFFFF; }
 
 /* ---- Cards: a list without the script, one sheet over the map with it ---- */
 .dm-cards { display: grid; gap: 20px; padding: 24px 20px; }
@@ -69,8 +79,10 @@
 .dm-foot .dm-go { width: 100%; }
 
 .dm-ready .dm-cards { position: absolute; inset: 0; z-index: 5; display: block; padding: 0; overflow: hidden; pointer-events: none; }
-.dm-ready .dm-card { position: absolute; left: 0; right: 0; bottom: 0; display: none; max-width: 640px; max-height: 70%; margin: 0 auto; overflow: auto; overscroll-behavior: contain; border: 0; border-radius: 16px 16px 0 0; box-shadow: 0 10px 40px #00000026; pointer-events: auto; opacity: 0; transform: translateY(40px); transition: opacity 150ms cubic-bezier(.23,1,.32,1), transform 150ms cubic-bezier(.23,1,.32,1), display 150ms allow-discrete; }
+.dm-ready .dm-card { position: absolute; left: 0; right: 0; bottom: 0; display: none; max-width: 640px; max-height: 70%; margin: 0 auto; overflow: auto; scroll-padding: 16px 0 90px; border: 0; border-radius: 16px 16px 0 0; box-shadow: 0 10px 40px #00000026; pointer-events: auto; opacity: 0; transform: translateY(40px); transition: opacity 150ms cubic-bezier(.23,1,.32,1), transform 150ms cubic-bezier(.23,1,.32,1), display 150ms allow-discrete; }
 .dm-ready .dm-card.dm-open { display: block; opacity: 1; transform: none; transition-duration: 250ms; }
+/* Until the script arrives a pin is still a plain link, so its target shows at once. */
+.dm-ready:not(.dm-live) .dm-card:target { display: block; opacity: 1; transform: none; }
 @starting-style {
   .dm-ready .dm-card.dm-open { opacity: 0; transform: translateY(40px); }
 }
@@ -89,13 +101,13 @@ body.planning-guide main .dm-notes a { color: #1F6AE0; }
 }
 
 @media not all and (max-width: 700px) {
-  .dm-stage { height: calc(100svh - 80px); }
+  .dm-stage { min-height: clamp(610px, 100svh - 80px, 800px); }
   .dm:not(.dm-ready) .dm-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
 }
 
 @media (min-width: 1025px) {
   .dm { --gut: max(20px, (100% - 1240px) / 2); }
-  .dm-stage { display: block; min-height: 660px; max-height: 900px; }
+  .dm-stage { display: block; min-height: max(clamp(660px, 100svh - 80px, 900px), 41em); }
   .dm-lead { position: absolute; left: var(--gut); top: clamp(40px,11vh,110px); width: 530px; padding: 0; }
   .dm .dm-lead h1 { font-size: clamp(64px,5.7vw,82px); }
   .dm .dm-lead p { max-width: 36ch; margin-top: 22px; font-size: 19px; line-height: 1.55; }
@@ -105,7 +117,8 @@ body.planning-guide main .dm-notes a { color: #1F6AE0; }
   .dm-pin b { font-size: 16px; }
   .dm-start { left: var(--gut); right: auto; bottom: 44px; }
   .dm-back { left: var(--gut); top: 24px; min-height: 48px; padding: 0 24px; font-size: 16px; }
-  .dm .dm-credit { left: var(--gut); bottom: 8px; }
+  .dm .dm-credit, .dm-near .dm-credit { left: var(--gut); right: auto; top: auto; bottom: 8px; }
+  .dm-near .dm-credit span { display: inline; }
 
   .dm:not(.dm-ready) .dm-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 1280px; margin: 0 auto; }
   .dm .dm-photo { height: 170px; }
@@ -114,7 +127,7 @@ body.planning-guide main .dm-notes a { color: #1F6AE0; }
   .dm .dm-for { margin: 8px 0 16px; }
   .dm-foot { padding: 12px 24px 18px; }
   .dm-ready .dm-card { left: auto; right: var(--gut); top: 50%; bottom: auto; width: 420px; max-height: calc(100% - 32px); border-radius: 16px; transform: translateY(calc(-50% + 24px)); }
-  .dm-ready .dm-card.dm-open { transform: translateY(-50%); }
+  .dm-ready .dm-card.dm-open, .dm-ready:not(.dm-live) .dm-card:target { transform: translateY(-50%); }
   .dm-after h2.pg-title { font-size: 44px; }
   @starting-style {
     .dm-ready .dm-card.dm-open { opacity: 0; transform: translateY(calc(-50% + 24px)); }
@@ -123,4 +136,14 @@ body.planning-guide main .dm-notes a { color: #1F6AE0; }
 
 @media (prefers-reduced-motion: reduce) {
   .dm *, .dm *::before { transition-duration: 0s !important; transition-delay: 0s !important; }
+}
+
+/* On paper: the answer, then every card. */
+@media print {
+  .dm .dm-stage { display: block; height: auto; min-height: 0; background: none; }
+  .dm .dm-lead { position: static; width: auto; opacity: 1; visibility: visible; }
+  .dm .dm-lead h1, .dm .dm-lead p { color: #1B1B1B; }
+  .dm-field, .dm .dm-go, .dm .dm-credit, .dm .dm-foot { display: none; }
+  .dm-ready .dm-cards { position: static; display: grid; overflow: visible; }
+  .dm-ready .dm-card, .dm-ready .dm-card.dm-open { position: static; display: block; width: auto; max-height: none; margin: 0; opacity: 1; transform: none; box-shadow: none; break-inside: avoid; }
 }
