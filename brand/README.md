@@ -19,7 +19,7 @@ Run `node scripts/design/brand-tokens.js --write` after a `DESIGN.md` color chan
 
 ## Before the look
 
-For an email, deck, letter or report, settle the idea first: [Idea first](../docs/design/idea-first.md).
+For an email or deck, settle the idea first: [Idea first](../docs/design/idea-first.md).
 
 ## The look in one screen
 

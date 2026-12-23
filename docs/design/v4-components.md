@@ -64,9 +64,9 @@ Buttons: Use the root primary token as the base. Existing listing actions use 15
 
 Forms: Airbnb host-onboarding pattern (Direction A) with the accent button. State and field rules: `docs/design/scales-states-forms.md`.
 
-Owner pages: Same header, buttons, forms, cards, reviews and sticky bar. Hero = Airbnb-host style split: Plus Jakarta Sans H1 + one line + the form card, photo of a managed home beside it. No near-black slab, no tinted bands.
+Owner pages: Same header, buttons, forms, cards, reviews and sticky bar. The form uses the Airbnb-host card style; [Idea first](idea-first.md) decides the opening and where the form sits. No near-black slab, no tinted bands.
 
-Guide pages: Same shell and components: left-aligned Plus Jakarta Sans title, one real photo (16px radius), 68ch reading column, optional contents rail, listing cards for homes, booking card or sticky bar for CTAs, 1px-line tables. No badges, stats strips, icon-card grids or centered hero overlays.
+Guide pages: Same shell and components. Default parts once the idea is chosen: left-aligned Plus Jakarta Sans title, one real photo (16px radius), 68ch reading column, optional contents rail, listing cards for homes, booking card or sticky bar for CTAs, 1px-line tables. No badges, stats strips, icon-card grids or centered hero overlays.
 
 Divider: 1px line inside a content column (32px above/below); whitespace (96/48px) between page sections.
 

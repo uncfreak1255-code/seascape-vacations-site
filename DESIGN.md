@@ -155,7 +155,7 @@ system:
 
 ## Start with the idea
 
-Before any layout or component choice on a new page, redesign, guide, owner form, email or deck, follow [Idea first](docs/design/idea-first.md): what the page does for a worried person comes first, and the current page can win. Booking, calendars, checkout, phone property pages and small fixes skip it. It does not mean games or big effects.
+Before any layout or component choice on a new page, redesign, guide, owner form, email or deck, follow [Idea first](docs/design/idea-first.md): what the page does for a worried person comes first, and the current page can win. Booking, calendars, checkout, phone property pages, the phone home page and small fixes skip it. It does not mean games or big effects.
 
 ## Design for the decision
 

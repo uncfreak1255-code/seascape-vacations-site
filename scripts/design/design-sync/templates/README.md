@@ -67,7 +67,7 @@ The pre-Waterline layers that used to live here (v1 `colors_and_type.css`, v2 `d
 
 ## v4 in one screen
 
-**Idea first.** Before layout or components, decide what the page does for a worried person: `waterline/idea-first.md`. Use it for new pages, redesigns, guides, the owner form, emails and decks. Skip it for booking, calendars, checkout, phone property pages and small fixes. Quiet can win.
+**Idea first.** Before layout or components, decide what the page does for a worried person: `waterline/idea-first.md`. Use it for new pages, redesigns, guides, the owner form, emails and decks. Skip it for booking, calendars, checkout, phone property pages, the phone home page and small fixes. Quiet can win.
 
 **Product promise.** Help a group choose one of the real homes, understand the details that could change its choice, and arrive at Hostaway with dates and guest count intact. Seascape is small and owner-operated. Airbnb is the default for booking and basic controls, not for the idea of a page; Seascape keeps its own assets and colors.
 

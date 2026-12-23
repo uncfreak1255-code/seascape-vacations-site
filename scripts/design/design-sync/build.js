@@ -206,7 +206,7 @@ card({
   viewport: [900, 760],
   css: [...GUEST, arrivalCss],
   title: "Plus Jakarta Sans semibold, tight tracking, one color, no italics",
-  note: `Weight 600, letter-spacing -0.03em, line-height 1.08, font-style normal. Heading <code>em</code> stays the same color. Large, compact display lines are deliberate; factual text stays readable. Instrument Serif remains only on the wordmark.`,
+  note: `Weight 600, letter-spacing -0.03em, line-height 1.08, font-style normal. Large, compact display lines are deliberate; factual text stays readable. Instrument Serif is for the wordmark and at most one short headline per page.`,
   body: `<div class="ds-line"><div class="ds-spec">h1 · clamp(44,5vw,72)<br>homepage arrival goes to 166px</div><h1 style="margin:0">Make yourself <em>at home.</em></h1></div>
 <div class="ds-line"><div class="ds-spec">h2 · clamp(28,3vw,42)</div><h2 style="margin:0">${HomeCount} real homes. One phone number.</h2></div>
 <div class="ds-line"><div class="ds-spec">h3 · 26px<br>postcard title 30px</div><h3 style="margin:0">Dockside Dreams</h3></div>

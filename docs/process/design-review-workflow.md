@@ -91,7 +91,8 @@ That includes:
 5. Render the two or three ideas with `.claude/skills/prototype/SKILL.md`, kept
    outside publishable `src/` and cleared against the bar in
    `docs/agents/rules/design.md`. Then run the fresh judge (Idea first, step 10)
-   against the current page and bring Sawyer the winner. Report the skills and
+   against the current page and bring Sawyer the winner. Work on the skip list
+   has no ideas or judge: render the one change beside the current page. Report the skills and
    references actually read, not just those discovered.
 6. Wait for Sawyer's pick when the change alters layout, hierarchy, art
    direction, or component treatment. Do not implement a materially different

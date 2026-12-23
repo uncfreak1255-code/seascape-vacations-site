@@ -38,8 +38,8 @@ Claude loads it when it reads a file matching `paths:` above, through the
 
 - Start new pages, redesigns, guides, the owner form, emails and decks with
   [Idea first](../../design/idea-first.md), before any layout or component
-  choice. Skip it for booking, calendars, checkout, phone property pages and
-  small fixes.
+  choice. Skip it for booking, calendars, checkout, phone property pages,
+  the phone home page and small fixes.
 - For site design work, use the design craft skill your harness has: `emil-design` in Codex, `emil-design-eng` in Claude. If neither is available, name the gap; do not claim it was used.
 - `DESIGN.md` is the visual law: read it before UI work and use only its
   colors, fonts, spacing, radius, shadows, and component styles in production.
@@ -70,10 +70,11 @@ Claude loads it when it reads a file matching `paths:` above, through the
 - Phone property pages and the phone home page (Sawyer, 2026-12-02): "copy
   Airbnb" is the spec (`DESIGN.md` -> Phone property pages). Build the closest
   version and ask only for one phone check.
-- Sawyer cannot steer design by describing it. For any other visible design
-  change, show rendered versions (deploy-preview links or screenshots) beside
-  the current page: the fresh judge's winner first with one sentence on why it
-  won, then the runner-up. Ask only "which one" or "keep X, lose Y".
+- Sawyer cannot steer design by describing it. Show any other visible
+  change rendered (deploy-preview link or screenshots) beside the current page:
+  the fresh judge's winner with one sentence on why it won, or, for work Idea
+  first skips, the one change. Ask only "this or the current one" or "keep X,
+  lose Y".
 - When you open or update a design PR, or ask Sawyer to approve one, bring the
   before and after without being asked: one image per viewport (desktop and
   phone) with the live site beside the PR's deploy preview. Sawyer, 2026-11-08:

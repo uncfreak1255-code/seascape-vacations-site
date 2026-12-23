@@ -5,8 +5,8 @@ color or effect. Sawyer may say only "make the owner form better". The agent
 does the thinking and never asks him for design words.
 
 **Use it for** new pages, redesigns, guides, the owner form, emails and decks.
-**Skip it for** booking, calendars, checkout, phone property pages and small
-fixes. Those follow the [v4 components](v4-components.md).
+**Skip it for** booking, calendars, checkout, phone property pages, the phone
+home page and small fixes. Those follow the [v4 components](v4-components.md).
 
 This is not a call for games or big effects. A quiet page or one good sentence
 can win. An effect belongs only when it is the answer.
@@ -32,7 +32,8 @@ can win. An effect belongs only when it is the answer.
 7. **Show before you ask.** The first phone screen gives a true, useful answer
    before any field, button or claim about us.
 8. **Write headlines to the worry, in plain words.** Say what the person is
-   wondering, or answer it. Leave out the topic label and the slogan.
+   wondering, or answer it. Leave out the topic label and the slogan. A guide's visible
+   headline may change; its search title, description and facts stay as they are.
 9. **Let the idea choose the details.** For each part ask, "Is this here because
    of the idea?" Then apply `DESIGN.md`. If a rule stops the idea, name the rule
    and ask; never break it quietly.
