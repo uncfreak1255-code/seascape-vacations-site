@@ -211,4 +211,13 @@ const scene=(()=>{
  };
 })();
 scene.boot();
+
+// The saved-offer bar waits until both tools are off screen, so it never covers their controls.
+const tools=new Set();
+const watch=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?tools.add(e.target):tools.delete(e.target));document.documentElement.classList.toggle("bt-past",!tools.size)});
+document.querySelectorAll(".bt .year,.bt .wk").forEach(e=>watch.observe(e));
+// Print the whole guide, folds included.
+let shut=[];
+addEventListener("beforeprint",()=>{shut=[...document.querySelectorAll(".bt details:not([open])")];shut.forEach(d=>{d.open=true})});
+addEventListener("afterprint",()=>{shut.forEach(d=>{d.open=false});shut=[]});
 })();

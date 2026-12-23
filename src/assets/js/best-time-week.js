@@ -48,7 +48,7 @@ const CB = {
 
 /* ---------- weeks ---------- */
 const now = new Date(), today = utc(now.getFullYear(),now.getMonth(),now.getDate());
-const first = today+((6-new Date(today).getUTCDay()+7)%7)*DAY, N = 52;
+const first = today+((6-new Date(today).getUTCDay()+7)%7)*DAY, N = 53;
 const fmt = t => MON[new Date(t).getUTCMonth()]+' '+new Date(t).getUTCDate();
 const span = t => { const e=t+7*DAY; return fmt(t)+' to '+(new Date(t).getUTCMonth()===new Date(e).getUTCMonth()?new Date(e).getUTCDate():fmt(e)); };
 function make(i){
@@ -120,11 +120,22 @@ const poke=()=>{dirty=true;wake=performance.now();go();};
 /* ---------- controls ---------- */
 const track=$('track'),stage=$('stage'),ms=[...$('day').children],inp=$('week'),hours=$('hours');
 const names=['8 am','10 am','Noon','3 pm',''];
-names.forEach((n,i)=>{const b=document.createElement('button');b.type='button';b.innerHTML='<span>'+n+'</span>';b.onclick=()=>{const run=track.offsetHeight-stage.offsetHeight;scrollTo({top:track.getBoundingClientRect().top+scrollY+run*i/4+(i?1:0),behavior:RM.matches?'auto':'smooth'});};hours.append(b);});
+names.forEach((n,i)=>{const b=document.createElement('button');b.type='button';b.innerHTML='<span>'+n+'</span>';b.onclick=()=>{if(loose){pos=i;show(i);poke();return;}const run=track.offsetHeight-stage.offsetHeight;scrollTo({top:track.getBoundingClientRect().top+scrollY+run*i/4+(i?1:0),behavior:RM.matches?'auto':'smooth'});};hours.append(b);});
+// The day scrolls past a pinned scene only when the words and controls fit the screen together.
+// On a short screen, or with large text, the scene sits in the page and the hours are plain buttons.
+let loose=null;
+const probe=document.createElement('i');probe.style.cssText='position:absolute;visibility:hidden;height:100svh;width:0';stage.append(probe);
+function fit(){
+  const h=probe.offsetHeight||innerHeight,panel=stage.querySelector('.panel').offsetHeight,day=$('day');
+  const tight=h<500||day.offsetTop+day.offsetHeight>h-panel-24;
+  if(tight!==loose){loose=tight;$('week-view').classList.toggle('loose',tight);if(tight){pos=Math.max(0,active);show(pos);}}
+}
+function show(a){if(a!==active){active=a;ms.forEach((m,k)=>m.classList.toggle('on',k===a));[...hours.children].forEach((b,k)=>k===a?b.setAttribute('aria-current','time'):b.removeAttribute('aria-current'));duo();shade();}}
 function onScroll(){
+  if(loose)return;
   const run=track.offsetHeight-stage.offsetHeight,p=clamp((-track.getBoundingClientRect().top)/run,0,1)*4,i=Math.min(3,Math.floor(p));
   const np=i+ss(.18,.82,p-i);if(np!==pos){pos=np;poke();}
-  const a=Math.round(p);if(a!==active){active=a;ms.forEach((m,k)=>m.classList.toggle('on',k===a));[...hours.children].forEach((b,k)=>k===a?b.setAttribute('aria-current','time'):b.removeAttribute('aria-current'));duo();shade();}
+  show(Math.round(p));
 }
 function duo(){ if(keep===null)return;[W[keep],W[cur]].forEach((w,k)=>{const [n,s]=brief(w,active),el=$('duo').children[k];el.innerHTML='<p class="d"></p><p class="n"></p><p class="s"></p>';el.children[0].textContent=w.label;el.children[1].textContent=n;el.children[2].textContent=s;}); }
 // when a long line meets a short screen, a shade keeps the words readable over bright cloud
@@ -143,13 +154,15 @@ function set(i,say){
   duo();shade();poke();
   if(say){clearTimeout(deb);deb=setTimeout(()=>{$('wlive').textContent=w.label+'. '+st[Math.max(0,active)].join(' ');},500);}
 }
+// Back can restore the slider after this script ran
+addEventListener('pageshow',()=>{if(+inp.value!==cur)set(+inp.value);});
 inp.oninput=()=>set(+inp.value);inp.onchange=()=>{$('breaks').selectedIndex=0;};
 $('prev').onclick=()=>set((cur+N-1)%N,1);$('next').onclick=()=>set((cur+1)%N,1);
 // Page Up / Page Down move about a month
 inp.addEventListener('keydown',e=>{const d={PageUp:4,PageDown:-4}[e.key];if(d){e.preventDefault();set(cur+d);}});
 $('cmp').onclick=()=>{const on=keep===null;
   if(on){keep=cur;kv=vals(W[keep]);}else keep=null;
-  stage.classList.toggle('two',on);$('cmp').textContent=on?'One week':'Compare';$('cmp').setAttribute('aria-pressed',on);
+  stage.classList.toggle('two',on);$('cmp').textContent=on?'One week':'Compare';
   $('kept').hidden=!on;if(on)$('kept').style.left=keep/(N-1)*100+'%';
   set(on?(cur+4)%N:cur);$('wlive').textContent=on?'Comparing '+W[keep].label+' with '+W[cur].label+'. Move the slider to change the second week.':'Showing one week.';};
 $('copy').onclick=async()=>{const t=$('msg').textContent;let ok=false;try{await navigator.clipboard.writeText(t);ok=true;}catch(e){const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.append(a);a.select();try{ok=document.execCommand('copy');}catch(e2){}a.remove();$('copy').focus();}
@@ -168,14 +181,15 @@ sel.onchange=()=>{if(sel.value!=='')set(+sel.value,1);sel.selectedIndex=0;};
   const kt=add('i','kept');kt.id='kept';kt.hidden=true;mk.setAttribute('aria-hidden','true');})();
 
 addEventListener('scroll',onScroll,{passive:true});
-new ResizeObserver(()=>{size();onScroll();shade();go();}).observe(scene);
+new ResizeObserver(()=>{fit();size();onScroll();shade();go();}).observe(scene);
 new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis)poke();}).observe(stage);
 document.addEventListener('visibilitychange',poke);RM.addEventListener('change',poke);
-size();set(cur);onScroll();go();if(document.fonts)document.fonts.ready.then(shade);
+set(cur);fit();size();onScroll();go();if(document.fonts)document.fonts.ready.then(()=>{fit();shade();});
 // from an umbrella to a week in that month
 document.querySelectorAll('[data-month]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();
-  const m=C.findIndex(c=>c.month===b.dataset.month);let best=0,gap=99;
-  W.forEach((w,i)=>{const d=new Date(w.t+3*DAY);if(d.getUTCMonth()===m){const g=Math.abs(d.getUTCDate()-15);if(g<gap){gap=g;best=i;}}});
+  const m=C.findIndex(c=>c.month===b.dataset.month);let best=0,gap=99;const mid=m===3?21:15; // April's advice is its quieter second half
+ 
+  W.forEach((w,i)=>{const d=new Date(w.t+3*DAY);if(d.getUTCMonth()===m){const g=Math.abs(d.getUTCDate()-mid);if(g<gap){gap=g;best=i;}}});
   set(best,1);$('week-title').focus({preventScroll:true});
   scrollTo({top:track.getBoundingClientRect().top+scrollY,behavior:RM.matches?'auto':'smooth'});}));
 })();

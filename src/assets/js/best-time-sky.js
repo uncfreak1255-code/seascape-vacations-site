@@ -100,7 +100,7 @@ function initGL(){
 }
 try{initGL();}catch(e){U=null;}
 cv.addEventListener('webglcontextlost',e=>{e.preventDefault();U=null;fallback();redraw();});
-cv.addEventListener('webglcontextrestored',()=>{try{initGL();}catch(e){U=null;}redraw();});
+cv.addEventListener('webglcontextrestored',()=>{try{initGL();}catch(e){U=null;}fallback();redraw();});
 const css=c=>'rgb('+c.map(x=>Math.round(clamp(x,0,1)*255)).join()+')';
 function fallback(){cv.style.display=U?'':'none';}
 function paintGL(x,w,h,L,T){
