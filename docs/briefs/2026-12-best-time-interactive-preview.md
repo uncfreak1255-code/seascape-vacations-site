@@ -60,6 +60,9 @@ No new paid lookup was run. The search evidence is the 2026-11-17 receipt in [th
 - Remove internal wording: done 2026-12-23.
 - Check voice and specificity: done 2026-12-23 against `docs/style/`.
 - Gulf figures: every figure on the page now uses the Port Manatee values in the month table.
+- Independent voice review: `voice-editor` returned eight required wording changes on 2026-12-23; all eight are applied.
+- Nightly lows and rain inches match `src/_data/weatherClimate.json`. Rain days here count a tenth of an inch or more, so they are lower than that file's 0.01 inch counts; the page states the threshold. Both were checked on 2026-12-23 against NOAA NCEI monthly normals 1991-2020, station USW00012871; all twelve months match.
+- The pool-heat sentence is the existing `poolHeat` policy text. Price wording is part of Sawyer's preview approval.
 - Photo credit: the sand behind the umbrellas is cropped and lightened from a CC BY-SA 4.0 photo; the credit is under "Where the numbers come from".
 
 ## Design notes for approval

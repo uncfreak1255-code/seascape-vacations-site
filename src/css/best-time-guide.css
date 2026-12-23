@@ -267,3 +267,4 @@ html:not(.bt-js) .bt .wk{display:none}
 .bt-kit .guide-email-capture-form input{border-color:#8a9396;border-radius:8px}
 @media(min-width:700px){.bt-kit{padding:0 32px}.bt-kit .guide-conversion-shell .guide-conversion-title{font-size:36px}}
 @media(min-width:700px){.bt .season-stay-choice__grid{grid-template-columns:1fr 1fr;gap:48px}}
+html:not(.bt-js) .bt #copy{display:none}

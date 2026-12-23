@@ -37,7 +37,7 @@ const TALK={
  July:["the warmest water, and quiet weekdays","highs near 91°, afternoon storms and busy weekends."],
  August:["an 88° Gulf and only moderate crowds","it is the hottest month, with the most rain, in hurricane season."],
  September:["the quietest beaches of the year, and good value","it has the highest storm risk. Keep your dates flexible."],
- October:["quiet beaches, warm water and good value","it is still peak hurricane risk. Keep your dates flexible."],
+ October:["quiet beaches, warm water and good value","hurricane risk is still at its peak. Keep your dates flexible."],
  November:["dry days near 80°, before the winter rush","the Gulf cools to about 72°, and hurricane season runs to the 30th."],
  December:["mild, dry days near 75°","the Gulf is in the 60s, and peak crowds arrive mid month."]
 };

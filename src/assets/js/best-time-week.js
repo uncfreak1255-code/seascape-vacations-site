@@ -39,12 +39,12 @@ const CW = {peak:['Busy','Peak season. Beach parking fills by mid morning.'],thi
 const CB = {
  peak:['Get to the beach early.','This is peak season, mid December to mid April. Beach parking fills by mid morning.'],
  thin:['The crowd is thinning out.','Peak season ends around the middle of April, so there is a little more room every week.'],
- may:['Room to put the towels down.','Most of the winter visitors have gone and summer break has not started. May is one of the two best balanced months.'],
+ may:['Room to put the towels down.','Most of the winter visitors have gone. May is one of the two best balanced months.'],
  summer:['Go midweek if you can.','Weekends and school breaks fill up. Weekdays are quiet.'],
  aug:['Room to put the towels down.','Crowds are moderate in August, and the mornings are usually sunny.'],
  low:['You may have the sand to yourselves.','September and October are the quietest months, and usually the best value.'],
  nov:['Easy going on the beach.','Quiet to moderate, before the winter rush. November is one of the two best balanced months.'],
- dec:['Quiet, but not for long.','Crowds are moderate until the holidays bring everyone back in mid December.']};
+ dec:['Some room, for now.','Crowds are moderate until the holidays bring everyone back in mid December.']};
 
 /* ---------- weeks ---------- */
 const now = new Date(), today = utc(now.getFullYear(),now.getMonth(),now.getDate());
@@ -77,7 +77,7 @@ function story(w){
   if (w.risk) pm = [w.m===8?'Warm, quiet, and watch the forecast.':'Often fine. Still watch the forecast.','Highs near '+w.hi+'°, with rain on '+w.rainy+'. This is the riskiest stretch of hurricane season, so pick dates you can move.'];
   else if (w.rain>1.7) pm = ['Sunny morning, then thunder.','Highs near '+w.hi+'°. Expect rain on '+w.rainy+', usually an afternoon storm that passes quickly. Hurricane season is on, and peaks in September and October.'];
   else pm = [w.hi>=84?'Hot sun and a dry afternoon.':'Stay on the sand. It is usually dry.','Highs near '+w.hi+'°. Rain turns up on '+w.rainy+' on average.'+(w.storm?' Hurricane season runs through November 30, with the peak behind you.':'')];
-  if (w.m===5&&w.rain<=1.7) pm[1] = 'Highs near '+w.hi+'°. Rain on '+w.rainy+', with afternoon storms building. Hurricane season starts June 1.';
+  if (w.m===5&&w.rain<=1.7) pm[0] = 'Hot sun, with storms building.', pm[1] = 'Highs near '+w.hi+'°. Rain on '+w.rainy+', with afternoon storms building. Hurricane season starts June 1.';
   const eve = [w.s.set<18.2?'Dark early. Sunset is at '+clock(w.s.set,false)+'.':w.s.set>19.9?'Light until late. Sunset is at '+clock(w.s.set,false)+'.':'The sun goes down at '+clock(w.s.set,false)+'.',
    (w.lo<62?'Bring a jacket. Nights drop to about '+w.lo+'°.':w.lo<70?'A light layer is plenty. Nights drop to about '+w.lo+'°.':'No jacket needed. Nights stay near '+w.lo+'°.')+(w.shift?' The clocks change this week, so sunset moves by an hour.':'')];
   return [[wake,'An average day this week starts near '+w.lo+'° and gets to about '+w.hi+'°. The Gulf is near '+w.gulf+'° and '+busy+'.'],CB[w.c],[sw[0],sw[1]],pm,eve];
