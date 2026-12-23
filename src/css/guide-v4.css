@@ -126,6 +126,15 @@ html body.guide-v4 .tip-box strong{color:var(--g-ink)!important}
 html body.guide-v4 .tip-box a{color:inherit!important}
 html body.guide-v4 .card-label{margin:0 0 6px;font-size:13px;color:var(--g-muted)}
 html body.guide-v4 main~p,html body.guide-v4 .guide-related-stays~p{max-width:852px;margin:24px auto!important;padding:0 24px}
+/* Shared left edge for the closing blocks, and room above their buttons */
+html body.guide-v4 main+.cta-section~.guide-related-stays{border-radius:0;margin:0;padding:36px 24px}
+html body.guide-v4 main+.cta-section~.guide-related-stays>*{max-width:852px!important;margin-left:auto;margin-right:auto;padding-left:0;padding-right:0}
+html body.guide-v4 .cta-section>p+:is(a,.cta-btn){margin-top:20px}
+html body.guide-v4 .guide-author-card p{color:var(--g-muted)!important}
+html body.guide-v4 .guide-author-card .card-label+p{color:var(--g-ink)!important}
+html body.guide-v4 :is(.spot-tag,.activity-tag){padding-left:0;margin-left:0;margin-right:12px}
+html body.guide-v4 .utility-pills a{background:none;border:1px solid var(--g-line);border-radius:8px;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+html body.guide-v4 article>div[style*="max-width:900px"]{max-width:none!important;padding:0!important}
 @media(max-width:768px){
 html body.guide-v4 :is(.breadcrumb,.breadcrumbs){padding:12px 20px}
 html body.guide-v4 .quick-stats{margin:0 20px}
