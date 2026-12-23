@@ -125,15 +125,20 @@ test('open dates without a group size ask for the group before the checkout', as
   await expect(page).toHaveURL(/properties\/dockside-dreams/);
 });
 
-test('booked dates send every booking button to the other homes with the trip kept', async ({ page }) => {
+test('booked dates offer the other homes with the trip kept, and the phone bar this home\'s next open dates', async ({ page }, testInfo) => {
   await visit(page, dates + '&guests=6', answer({ bookable: false, reason: 'booked', minimumStay: 2 }));
-  await expect(controls(page)).toHaveText(['See open homes', 'See open homes', 'See open homes']);
+  const bar = page.locator('.g-mobile-booking [data-booking-action]');
+  const others = page.locator('[data-booking-action]:not(.g-mobile-booking *)');
+  await expect(others).toHaveText(['See open homes', 'See open homes']);
+  await expect(bar).toHaveText('Next open dates');
+  await expect(bar).toHaveAttribute('href', '#booking');
   await expect(status(page)).toHaveText('These dates are booked. Choose different dates or compare the other homes.');
   const openHomes = '/properties/?arrive=2026-11-07&depart=2026-11-14&guests=6';
-  expect(await hrefs(anchors(page))).toEqual([openHomes, openHomes]);
+  await expect(page.locator('.g-heading-check')).toHaveAttribute('href', openHomes);
+  await expect(page.locator('.g-trip-elsewhere')).toHaveAttribute('href', openHomes);
   // Leaving for our own catalog is not a booking click and not a new dates check.
   await expect(page.locator('[data-booking-action][data-track-event]')).toHaveCount(0);
-  await page.locator('[data-booking-action]:visible').first().click();
+  await (testInfo.project.name.includes('mobile') ? page.locator('.g-trip-elsewhere') : page.locator('[data-booking-action]:visible').first()).click();
   await page.waitForURL(/\/properties\/\?/);
   const url = new URL(page.url());
   expect(url.pathname + url.search).toBe(openHomes);
