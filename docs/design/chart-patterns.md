@@ -2,7 +2,7 @@
 
 Use this catalog after the four tests in [Guide figures](guide-figures.md) pass.
 Choose the treatment that makes the existing numerical comparison easiest to
-understand. Name that choice in the existing design packet; charts are optional.
+understand. Name that choice when you show the design; charts are optional.
 
 ## Selected reference: Seasonal rhythm (weather option B)
 
@@ -112,8 +112,8 @@ or derive missing parts merely to make the pattern fit.
 ## Agent route
 
 Read the real guide/dataset, apply guide-figures.md, then choose a pattern and
-explain its scale, mobile behavior and booking-path tradeoff in the existing
-design packet. Use the design-specialist/critic lane and rendered alternatives
+explain its scale, mobile behavior and booking-path tradeoff when you
+show the design. Use the design-specialist/critic lane and rendered alternatives
 under [Design review](../process/design-review-workflow.md). Reuse Sawyer's B
 selection for the weather option; do not ask him to choose it again.
 
