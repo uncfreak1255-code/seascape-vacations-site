@@ -23,6 +23,7 @@
                     "name": {{ property.name | json | safe }},
                     "description": {{ property.description | json | safe }},
                     "url": "{{ site.url }}{{ property.pageUrl }}",
+                    "brand": {"@id": "{{ site.url }}/#organization"},
                     "image": [{{ (property.image | imgProxy(1200)) | json | safe }}],
                     "containsPlace": {
                         "@type": "Accommodation",
