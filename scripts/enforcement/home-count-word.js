@@ -15,6 +15,15 @@ const WORDS = [
 ];
 const NUMBER = "(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|\\d+)";
 
+// Token for seoPages proofStats that should render the live catalog length.
+// Eleventy resolves it when loading seoPages so the oversized owner template
+// does not grow. Do not hardcode the digit in those proofStats.
+const CATALOG_HOME_COUNT_TOKEN = "catalogHomeCount";
+
+// Labels that state the size of the whole operating set / portfolio in proof
+// ledgers. Subset facts (hot-tub homes, city splits) stay out of this list.
+const PORTFOLIO_PROOF_STAT_LABEL = /\bactive homes in the operating set\b/i;
+
 // Phrases that state the size of the whole portfolio. Subset counts such as
 // "six homes with a hot tub" or "the five established homes" are facts about
 // specific homes and are not matched.
@@ -59,13 +68,52 @@ function catalogHomeCountHeading(catalog) {
   return `${word[0].toUpperCase()}${word.slice(1)} homes. One local team.`;
 }
 
+function catalogHomeCount(catalog = require("../../src/_data/properties-fallback.json")) {
+  return Array.isArray(catalog) ? catalog.length : 0;
+}
+
+// proofStats may store catalogHomeCount instead of a digit so the rendered
+// ledger tracks the live catalog. Non-token values pass through unchanged.
+function resolveProofStatValue(value, catalog) {
+  if (value !== CATALOG_HOME_COUNT_TOKEN) {
+    return value;
+  }
+  const list = Array.isArray(catalog) ? catalog : require("../../src/_data/properties-fallback.json");
+  if (!Array.isArray(list) || list.length === 0) {
+    throw new Error("catalogHomeCount needs a non-empty properties catalog");
+  }
+  return String(list.length);
+}
+
+// Clone seoPages so requiring the JSON later still sees the source token.
+function resolveSeoPagesProofStats(seoPages, catalog) {
+  const clone = structuredClone(seoPages);
+  for (const pages of Object.values(clone || {})) {
+    if (!Array.isArray(pages)) continue;
+    for (const page of pages) {
+      if (!Array.isArray(page.proofStats)) continue;
+      for (const stat of page.proofStats) {
+        if (stat && typeof stat.value === "string") {
+          stat.value = resolveProofStatValue(stat.value, catalog);
+        }
+      }
+    }
+  }
+  return clone;
+}
+
 module.exports = {
   NUMBER,
   WORDS,
+  CATALOG_HOME_COUNT_TOKEN,
+  PORTFOLIO_PROOF_STAT_LABEL,
   TOTAL_COUNT_PATTERNS,
   numberWord,
   indefiniteArticle,
   homeOperator,
+  catalogHomeCount,
   catalogHomeCountWord,
-  catalogHomeCountHeading
+  catalogHomeCountHeading,
+  resolveProofStatValue,
+  resolveSeoPagesProofStats
 };
