@@ -120,6 +120,23 @@ Only `live-smoke` still runs on the Mac. A self-hosted job that sits in
 not fall back to GitHub-hosted compute. PR checks no longer use the Mac: every
 agent PR carries Sawyer's account, so routing by actor sent them all there.
 
+## Measuring the visual gate (#1332)
+
+Use the first attempt of each completed Playwright Visual Gate PR run. Exclude
+cancellations and runs where browser scope skipped the suite. Include failures.
+Measure from workflow creation to the last job finishing, including queue time
+and uploads. The target is at least 18 of 20 runs strictly below 600 seconds.
+Record the runner layout with each sample. For a slow run, separate the last
+browser job’s start delay, test step, and time spent collecting failure evidence.
+
+Count runs with Playwright-reported flakes even when the check passes. Separate
+reproducible bugs from intended design changes and intermittent failures. Keep
+unexplained differences open. For example, the 16 property differences in
+[run 51484862655](https://github.com/uncfreak1255-code/seascape-vacations-site/actions/runs/51484862655)
+also appeared on unchanged main. Every changed pixel was inside the map area
+updated by #1320. The [scoped refresh](https://github.com/uncfreak1255-code/seascape-vacations-site/actions/runs/51488250186)
+matched those actual images exactly.
+
 ## Refreshing visual baselines and live smoke
 
 - Refresh a committed visual baseline only when the screenshot change is
