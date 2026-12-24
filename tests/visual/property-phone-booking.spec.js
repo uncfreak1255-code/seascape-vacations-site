@@ -134,19 +134,7 @@ test.describe('phone', () => {
 
   for (const { slug, listingId, guestFacts, guests } of homes) {
     test(slug + ' fits the first screen on the smallest phones and links only to reviews it has', async ({ page }) => {
-      for (const home of homes) {
-    test(`calendar price view for ${home.slug}`, async ({ page }) => {
-      await visit(page, trip(50, 53, 4), { home: '/properties/' + home.slug + '/' });
-      await expect(bar(page)).toContainText('$991.49');
-      await page.locator('[data-dates-open].g-trip-line').click();
-      await expect(dates(page).locator('.g-sheet-trip')).toContainText('$877.42 before taxes');
-      await expect.poll(() => page.evaluate(() => window.dataLayer
-        .filter(e => e.event === 'stay_price_view' && e.payload.price_surface === 'calendar')
-        .map(e => e.payload))).toEqual([{ transport_type: 'beacon', page_slug: home.slug, price_surface: 'calendar' }]);
-    });
-  }
-
-  for (const [width, height] of [[390, 664], [375, 560], [320, 568]]) {
+      for (const [width, height] of [[390, 664], [375, 560], [320, 568]]) {
         await page.setViewportSize({ width, height });
         await visit(page, trip(50, 53, Math.min(guests, 4)), { home: '/properties/' + slug + '/', quote: { total: 10813.42, beforeTax: 9569.4 } });
         await expect(bar(page)).toContainText('$10,813.42 Total with taxes');
