@@ -63,7 +63,7 @@ test("reject missing or one-cent-wrong labels, bad checkout sums and changed par
   assert.deepEqual(actual, {before:409320, total:462531});
   const display = {heading:"$4,093.20 before taxes", phone:"4 guests\n$4,093.20 before taxes", note:"$4,625.31 with taxes."};
   comparePrice(actual, display);
-  comparePrice(actual, {heading:"$4,093.20 before taxes\n$4,625.31 with taxes", phone:display.phone, note:"Cleaning and required fees included."});
+  comparePrice(actual, {heading:"$4,093.20 before taxes\n$4,625.31 Total with taxes", phone:display.phone, note:"Cleaning and required fees included."});
   for (const wrong of [{heading:"$4,625.31 total"}, {phone:"$4,093.21 before taxes"}, {note:"$4,625.30 with taxes"}]) {
     assert.throws(() => comparePrice(actual, {...display, ...wrong}), /expected/);
   }

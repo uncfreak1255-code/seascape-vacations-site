@@ -101,7 +101,7 @@
       var line = view.cal.trip, before = price.beforeTax > 0 && price.beforeTax < price.total;
       line.innerHTML = (before ? '<strong></strong>' : '') + '<strong></strong><span></span>';
       if (before) line.firstChild.textContent = usd.format(price.beforeTax) + ' before taxes';
-      line.lastChild.previousSibling.textContent = usd.format(price.total) + (before ? ' with taxes' : ' total');
+      line.lastChild.previousSibling.textContent = usd.format(price.total) + (before ? ' Total with taxes' : ' total');
       line.lastChild.textContent = plural(count(view.start, view.end), 'night') + ' · ' + plural(party, 'guest') + ' · required fees included';
     }
     // The bar may already hold this trip's total.

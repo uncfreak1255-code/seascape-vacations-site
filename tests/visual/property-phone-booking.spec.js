@@ -54,7 +54,7 @@ test.describe('phone', () => {
   test('an open stay shows both prices at one size and books the same trip', async ({ page }) => {
     const quotes = await visit(page, trip(50, 53));
     await expect(bar(page)).toContainText('$877.42 before taxes');
-    await expect(bar(page)).toContainText('$991.49 with taxes');
+    await expect(bar(page)).toContainText('$991.49 Total with taxes');
     // The total the guest pays is never smaller or lighter than the price before taxes.
     const looks = await bar(page).locator('.g-price-line').evaluateAll(lines => lines.map(l => { const s = getComputedStyle(l); return [s.fontSize, s.fontWeight, s.color].join(); }));
     expect(looks).toHaveLength(2);
@@ -65,7 +65,7 @@ test.describe('phone', () => {
     await expect(action(page)).toHaveAttribute('href', new RegExp(`checkout/189511.*start=${plus(50)}.*end=${plus(53)}.*numberOfGuests=8`));
     await page.locator('[data-dates-open].g-trip-line').click();
     await expect(dates(page).locator('.g-sheet-trip')).toContainText('$877.42 before taxes');
-    await expect(dates(page).locator('.g-sheet-trip')).toContainText('$991.49 with taxes');
+    await expect(dates(page).locator('.g-sheet-trip')).toContainText('$991.49 Total with taxes');
     await page.waitForTimeout(600);
     expect(quotes).toHaveLength(1);
   });
@@ -125,7 +125,17 @@ test.describe('phone', () => {
       for (const [width, height] of [[390, 664], [375, 560], [320, 568]]) {
         await page.setViewportSize({ width, height });
         await visit(page, trip(50, 53, Math.min(guests, 4)), { home: '/properties/' + slug + '/', quote: { total: 10813.42, beforeTax: 9569.4 } });
-        await expect(bar(page)).toContainText('$10,813.42 with taxes');
+        await expect(bar(page)).toContainText('$10,813.42 Total with taxes');
+        const price = bar(page).locator('.g-price-line').last();
+        const fits = await price.evaluate(el => {
+          const text = document.createRange();
+          text.selectNodeContents(el);
+          const bounds = text.getBoundingClientRect();
+          const button = el.closest('.g-mobile-booking').querySelector('[data-booking-action]');
+          return bounds.height <= parseFloat(getComputedStyle(el).lineHeight) + 1 &&
+            bounds.left >= 0 && bounds.right <= button.getBoundingClientRect().left;
+        });
+        expect(fits).toBe(true);
         const line = await page.locator('[data-line-guests]').boundingBox();
         expect(line.y + line.height).toBeLessThanOrEqual((await bar(page).boundingBox()).y);
         expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);

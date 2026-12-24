@@ -65,7 +65,7 @@
         const itemized = Number.isFinite(data.beforeTax) && data.beforeTax > 0 && data.beforeTax < data.total;
         const total = usd.format(data.total);
         // Both prices carry the same size: Airbnb leads with the first, checkout charges the second.
-        const lines = itemized ? [[usd.format(data.beforeTax), 'before taxes'], [total, 'with taxes']] : [[total, 'total']];
+        const lines = itemized ? [[usd.format(data.beforeTax), 'before taxes'], [total, 'Total with taxes']] : [[total, 'total']];
         const paint = where => where.replaceChildren(...lines.map(([amount, words]) => {
           const line = document.createElement('span'), small = document.createElement('small');
           line.className = 'g-price-line';

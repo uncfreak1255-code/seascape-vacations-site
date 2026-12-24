@@ -37,7 +37,7 @@ for (const home of homes) {
     await expect(trigger).toBeFocused();
     await expect(link).toHaveAttribute('href',href);
     await expect(page.locator('.g-booking-fine')).toContainText('7 nights · 1 guest · Cleaning and required fees included.');
-    await expect(page.locator('#booking h2')).toContainText('$1,234.56 with taxes');
+    await expect(page.locator('#booking h2')).toContainText('$1,234.56 Total with taxes');
   });
 }
 

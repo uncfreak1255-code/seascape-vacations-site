@@ -70,7 +70,7 @@ a.g-heading-rating small{text-decoration:underline;text-underline-offset:3px}
 @media(scripting:none){[data-phone-booking] .g-phone-trip{display:none}}
 /* Narrowest phones: a five-digit price stays on one line. The rows above already show the dates. */
 @media(max-width:359px){
-[data-phone-booking]:has([data-availability-state="pending"],[data-availability-state="open"]) .g-mobile-booking .g-button{min-inline-size:134px;padding-inline:4px;font-size:14px}
+[data-phone-booking]:has([data-availability-state="pending"],[data-availability-state="open"]) .g-mobile-booking .g-button{min-inline-size:118px;padding-inline:4px;font-size:14px}
 [data-phone-booking]:has([data-availability-state="pending"],[data-availability-state="open"]) .g-mobile-dates{min-block-size:62px}
 [data-phone-booking] .g-mobile-dates>strong[data-priced]{font-size:14px;white-space:nowrap}
 [data-phone-booking] .g-price-line small{font-size:12px}

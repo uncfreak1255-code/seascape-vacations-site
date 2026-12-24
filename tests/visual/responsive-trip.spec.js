@@ -25,7 +25,7 @@ for (const {slug, listingId} of homes) {
       // Both prices show together, at one size, on either side of the boundary.
       const price = page.locator(phone ? '.g-mobile-dates strong' : '#booking h2');
       await expect(price).toContainText('$1,300.00 before taxes');
-      await expect(price).toContainText('$1,450.00 with taxes');
+      await expect(price).toContainText('$1,450.00 Total with taxes');
       const link = page.locator(phone ? '[data-placement="property_mobile_booking"]' : '[data-property-checkout]');
       await expect(phone ? link : form.locator('button[data-booking-action]')).toBeVisible();
       const href = new URL(await link.getAttribute('href'));
