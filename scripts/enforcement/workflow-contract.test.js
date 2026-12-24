@@ -123,7 +123,7 @@ test("visual regression cancels superseded pull request runs", () => {
   assert.match(workflow, /cancel-in-progress:\s*true/);
 });
 
-test("visual gate uses two workers and a 60-minute budget on hosted macOS", () => {
+test("visual gate uses two workers and a 60-minute budget on both hosted platforms", () => {
   const workflow = readWorkflow("playwright-visual.yml");
   assert.equal(workflow.match(/run-visual-tests\.js --workers=2\b/g)?.length, 2, "both jobs");
   assert.equal(workflow.match(/^    timeout-minutes: 60$/gm)?.length, 2, "both jobs");
@@ -214,10 +214,10 @@ function ownerEvent(eventName, overrides = {}) {
   };
 }
 
-test("PR visual and e2e checks always run on hosted macOS, whoever opens the PR", () => {
+test("PR visual functional shards use Linux and screenshot comparisons use macOS", () => {
   for (const [file, runners] of [
     ["playwright-visual.yml", {
-      "browser-functional-shard": "macos-latest",
+      "browser-functional-shard": "ubuntu-latest",
       // Opens no browser: it only reports the split's result.
       "browser-functional": "ubuntu-latest",
       "visual-regression": "macos-latest",
