@@ -20,6 +20,7 @@
     phone.textContent = rating;
     delete phone.dataset.priced;
     delete phone.dataset.beforeTax;
+    delete heading.dataset.stayPriced;
     if (hidden === null) phone.removeAttribute('aria-hidden');
     else phone.setAttribute('aria-hidden', hidden);
     note.textContent = fallback;
@@ -33,6 +34,27 @@
       depart: form.querySelector('.g-depart').value,
       guests: form.querySelector('.g-guests').value
     }).toString();
+  }
+
+  function trackVisiblePrice(node, surface) {
+    if (!active || !node.dataset.stayPriced && !node.dataset.priced) return;
+    const track = window.SeascapeConversionTracking?.trackStayPriceView;
+    if (track) {
+      track(form.dataset.propertySlug, surface, active.trip, node);
+    }
+  }
+  // The quote script is async. Recheck the current rendering after deferred tracking loads.
+  document.addEventListener('DOMContentLoaded', () => {
+    trackVisiblePrice(phone, 'mobile_bar');
+    trackVisiblePrice(heading, 'property');
+  }, { once: true });
+  if (window.IntersectionObserver) {
+    const priceObserver = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      trackVisiblePrice(entry.target, entry.target === phone ? 'mobile_bar' : 'property');
+    }));
+    priceObserver.observe(phone);
+    priceObserver.observe(heading);
   }
 
   // Observe the existing booking state. Never change the CTA or await a quote in the handoff.
@@ -76,6 +98,7 @@
         phone.removeAttribute('aria-hidden');
         paint(phone);
         phone.dataset.priced = data.total;
+        heading.dataset.stayPriced = data.total;
         if (itemized) phone.dataset.beforeTax = data.beforeTax;
         paint(heading);
         note.textContent = itemized
@@ -88,6 +111,8 @@
         note.prepend(summary + ' · ');
         clearTimeout(timer);
         timer = setTimeout(clear, 60000);
+        trackVisiblePrice(phone, 'mobile_bar');
+        trackVisiblePrice(heading, 'property');
         result('success');
       };
       active.show = show;
