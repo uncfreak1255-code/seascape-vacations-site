@@ -107,6 +107,7 @@ apply.
   worktree sits on detached `HEAD`, or cleanup is left for Sawyer. The worker
   owns verification, the keeper branch or PR, and branch and worktree cleanup
   unless a named blocker stops the lane.
+- Before proposing any new Mac job, script, cron, or bot, check the GBrain page `who-owns-what` (source `grok-bots`) and Hub `projects/grok-bot-routines-catalog.md`, and reuse or repair existing coverage first.
 
 ## Testing
 
