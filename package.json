@@ -96,7 +96,7 @@
     }
   },
   "devDependencies": {
-    "@11ty/eleventy": "^3.1.8",
+    "@11ty/eleventy": "^3.2.0",
     "@axe-core/playwright": "^4.14.1",
     "@e2e-dev/web": "0.17.2",
     "@lhci/cli": "^0.16.1",
