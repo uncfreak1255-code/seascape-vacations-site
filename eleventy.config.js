@@ -295,6 +295,10 @@ module.exports = function(eleventyConfig) {
   eleventyConfig.addFilter("guestFirstName", require("./scripts/guest-name").guestFirstName);
   eleventyConfig.addFilter("numberWord", require("./scripts/enforcement/home-count-word").numberWord);
   eleventyConfig.addFilter("homeOperator", require("./scripts/enforcement/home-count-word").homeOperator);
+  eleventyConfig.addFilter(
+    "resolveProofStatValue",
+    require("./scripts/enforcement/home-count-word").resolveProofStatValue
+  );
   eleventyConfig.addFilter("airbnbRating", (listingId) => require("./scripts/enforcement/airbnb-rating").airbnbRatingLabel(listingId));
   // Google's VacationRental rule wants 5+ decimal places, so an area-level point
   // is written as a JSON number literal with five decimals (27.49000).

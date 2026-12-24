@@ -15,6 +15,14 @@ const WORDS = [
 ];
 const NUMBER = "(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|\\d+)";
 
+// Token for seoPages proofStats that should render the live catalog length.
+// Templates resolve it through resolveProofStatValue; do not hardcode the digit.
+const CATALOG_HOME_COUNT_TOKEN = "catalogHomeCount";
+
+// Labels that state the size of the whole operating set / portfolio in proof
+// ledgers. Subset facts (hot-tub homes, city splits) stay out of this list.
+const PORTFOLIO_PROOF_STAT_LABEL = /\bactive homes in the operating set\b/i;
+
 // Phrases that state the size of the whole portfolio. Subset counts such as
 // "six homes with a hot tub" or "the five established homes" are facts about
 // specific homes and are not matched.
@@ -59,13 +67,32 @@ function catalogHomeCountHeading(catalog) {
   return `${word[0].toUpperCase()}${word.slice(1)} homes. One local team.`;
 }
 
+function catalogHomeCount(catalog = require("../../src/_data/properties-fallback.json")) {
+  return Array.isArray(catalog) ? catalog.length : 0;
+}
+
+// Eleventy filter: proofStats may store catalogHomeCount instead of a digit so
+// the rendered ledger tracks properties-fallback.json (and the live properties
+// collection when that is what the page passes in).
+function resolveProofStatValue(value, catalog) {
+  if (value !== CATALOG_HOME_COUNT_TOKEN) {
+    return value;
+  }
+  const list = Array.isArray(catalog) ? catalog : require("../../src/_data/properties-fallback.json");
+  return String(list.length);
+}
+
 module.exports = {
   NUMBER,
   WORDS,
+  CATALOG_HOME_COUNT_TOKEN,
+  PORTFOLIO_PROOF_STAT_LABEL,
   TOTAL_COUNT_PATTERNS,
   numberWord,
   indefiniteArticle,
   homeOperator,
+  catalogHomeCount,
   catalogHomeCountWord,
-  catalogHomeCountHeading
+  catalogHomeCountHeading,
+  resolveProofStatValue
 };
