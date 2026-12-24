@@ -121,6 +121,9 @@ apply.
   unchanged full verification. On a dirty worktree, stage new files first:
   the gate then diffs the working tree from where the branch left
   `origin/main`, and it stops and names any untracked file.
+- `npm run verify:ci` runs the same PR gates CI runs: `verify:release`,
+  `test:visual -- --workers=2`, `test:e2e`, `perf:budget`, and `perf:ratchet`.
+  Screenshot comparison stays authoritative on hosted macOS.
 - Before closeout on a booking, guide-handoff, email-capture or owner-inquiry
   change, load the `verify-seascape-site` skill.
 

@@ -179,25 +179,27 @@ async function main() {
       baseUrl = started.url;
     }
 
-    const desktopCaptures = await captureViewportBundle({
-      outDir,
-      baseUrl,
-      routes,
-      projectName: "desktop-chromium",
-      contextOptions: {
-        viewport: { width: 1440, height: 900 },
-      },
-    });
-
-    const mobileCaptures = await captureViewportBundle({
-      outDir,
-      baseUrl,
-      routes,
-      projectName: "mobile-chromium",
-      contextOptions: {
-        ...devices["Pixel 5"],
-      },
-    });
+    // Desktop and mobile write separate folders, so both viewports can run together.
+    const [desktopCaptures, mobileCaptures] = await Promise.all([
+      captureViewportBundle({
+        outDir,
+        baseUrl,
+        routes,
+        projectName: "desktop-chromium",
+        contextOptions: {
+          viewport: { width: 1440, height: 900 },
+        },
+      }),
+      captureViewportBundle({
+        outDir,
+        baseUrl,
+        routes,
+        projectName: "mobile-chromium",
+        contextOptions: {
+          ...devices["Pixel 5"],
+        },
+      }),
+    ]);
 
     const receipt = {
       receipt_type: "visual_proof_bundle",

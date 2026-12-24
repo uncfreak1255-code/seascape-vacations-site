@@ -39,6 +39,7 @@
     "verify:jsonld": "node scripts/enforcement/validate-jsonld.js",
     "verify:skills-divergence": "node scripts/enforcement/skills-divergence.js",
     "verify:release": "node scripts/enforcement/verify-release.js",
+    "verify:ci": "node scripts/enforcement/verify-ci.js",
     "verify:ami-vs-siesta-readback": "node scripts/enforcement/assert-ami-vs-siesta-readback-gate.js",
     "dataforseo:mcp:check": "./scripts/mcp/dataforseo-mcp.sh --check",
     "seo:import-findings": "node scripts/seo/import-dataforseo-findings.js",

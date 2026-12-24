@@ -34,6 +34,7 @@ const LOCKED_NPM_SCRIPTS = [
   "verify:jsonld",
   "verify:skills-divergence",
   "verify:release",
+  "verify:ci",
   "verify:ami-vs-siesta-readback"
 ];
 const LOCKED_SCRIPT_FILES = [

@@ -137,6 +137,8 @@ test("CI speed lane keeps the gates on hosted runners without an npm cache", () 
   for (const workflow of [visual, performance]) {
     assert.doesNotMatch(workflow, /cache:\s*"npm"/);
   }
+  assert.match(visual, /filter:\s*blob:none/);
+  assert.match(visual, /prefetch-page-history\.sh/);
   assert.match(visual, /run:\s*npx --no-install playwright install chromium/);
   assert.match(visual, /run:\s*node scripts\/enforcement\/run-visual-tests\.js/);
   assert.match(visual, /- run: node scripts\/enforcement\/capture-visual-proof\.js\n\s+if: failure\(\)/);
