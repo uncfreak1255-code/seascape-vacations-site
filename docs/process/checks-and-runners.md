@@ -63,9 +63,13 @@ axe accessibility checks.
 
 Dependency-manifest and release-workflow changes also install locked Chromium and run the complete existing accessibility spec inside `release-safety`. A failed browser result fails that required job; optional or cancelled visual results do not substitute for it. The dependency comparison fails when its Git range cannot be read.
 
-The visual workflow's three functional shards use two workers and a 60-minute budget on hosted Ubuntu, with Chromium system dependencies installed by Playwright. Screenshot comparisons use two workers on hosted macOS so their rendering environment stays aligned with the committed baselines.
+Each browser job uses two workers and a 60-minute budget. Functional shards 1 and 2
+use hosted Ubuntu with Chromium system dependencies. Shard 3 stays on macOS
+because the mobile price and guide checks failed on Linux in run 51484862655.
+The split test flags changes that move these checks off that shard.
+Screenshot comparisons stay on macOS with the same baselines.
 The functional suite took 12-16 minutes per PR in one job, so since 2026-12-22 it
-runs as three shards (#1318). To change the count, edit only the `shard` list in
+runs as three shards (#1318). Check mobile test placement when changing the `shard` list in
 `playwright-visual.yml`; Playwright splits the tests by it.
 One worker timed out at 30 minutes on 2026-12-02 (834 tests). A four-run, counterbalanced local trial on 2026-11-03
 reduced median full-suite time from 934.9s to 470.4s (49.7%) with identical
@@ -103,7 +107,7 @@ before that check can report.
 | --- | --- | --- | --- | --- |
 | `release-safety.yml` | `release-safety`, then `build` | every PR to `main` and every push to `main` | `ubuntu-latest` | yes, both |
 | `performance-budget.yml` | `performance-budget` | every PR to `main` (no paths filter, so it always reports), daily 09:17 UTC, manual | `ubuntu-latest` | yes; docs/test-only PRs report without running Lighthouse |
-| `playwright-visual.yml` (Playwright Visual Gate) | `browser-functional-shard` (three) and `visual-regression`, in parallel, then `browser-functional` | every PR to `main` (no paths filter, so both always report) | `ubuntu-latest` for `browser-functional-shard`, `macos-latest` for `visual-regression`, and `ubuntu-latest` for `browser-functional` | `browser-functional` yes, the shards only through it, `visual-regression` no; docs/unit-test-only PRs report without running the suite |
+| `playwright-visual.yml` (Playwright Visual Gate) | `browser-functional-shard` (three) and `visual-regression`, in parallel, then `browser-functional` | every PR to `main` (no paths filter, so both always report) | Ubuntu for shards 1 and 2 and the aggregate, macOS for shard 3 and screenshots | `browser-functional` yes, the shards only through it, `visual-regression` no; docs/unit-test-only PRs report without running the suite |
 | `e2e-flows.yml` (E2E Guest Flows) | `e2e-flows` | every PR to `main` (no paths filter, so it always reports) | `macos-latest` for every PR | yes; docs/unit-test-only PRs report without running the suite |
 | `preview-surface.yml` | `preview-surface` | every PR to `main` | `ubuntu-latest` | no, by design |
 | `sawyer-hold.yml` | `sawyer-hold` | every PR event, label added or removed included; runs the base copy (`pull_request_target`) | `ubuntu-latest` | not yet; fails while a hold label such as `needs-sawyer` or `do-not-merge` is on. Joins the `main` ruleset after its first green runs (Sawyer approved, 2026-12-11) |

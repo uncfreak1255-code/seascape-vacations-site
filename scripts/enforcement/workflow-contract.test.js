@@ -214,10 +214,10 @@ function ownerEvent(eventName, overrides = {}) {
   };
 }
 
-test("PR visual functional shards use Linux and screenshot comparisons use macOS", () => {
+test("PR browser jobs keep mobile layout checks and screenshots on macOS", () => {
   for (const [file, runners] of [
     ["playwright-visual.yml", {
-      "browser-functional-shard": "ubuntu-latest",
+      "browser-functional-shard": "${{ matrix.shard == 3 && 'macos-latest' || 'ubuntu-latest' }}",
       // Opens no browser: it only reports the split's result.
       "browser-functional": "ubuntu-latest",
       "visual-regression": "macos-latest",
