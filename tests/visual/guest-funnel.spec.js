@@ -36,7 +36,7 @@ test('a search with no available homes reports the outcome without trip details'
 });
 
 for (const status of ['success','unavailable']) {
-  test('the catalog and property each report one ' + status + ' quote without prices or dates', async ({page}) => {
+  test('the catalog and property each report one ' + status + ' quote without prices or dates', async ({page}, testInfo) => {
     await page.route('**/booking-availability?*', route => route.fulfill({json:{
       ok:true, homes:homes.map(({slug}) => ({slug, bookable:slug==='river-house'}))
     }}));
@@ -49,6 +49,14 @@ for (const status of ['success','unavailable']) {
       await expect.poll(() => events(page, surface+'_quote_result'), {timeout:2500}).toEqual([
         {transport_type:'beacon', page_slug:'river-house', quote_status:status}
       ]);
+      if (status==='success') {
+        if (surface==='property' && !testInfo.project.name.includes('mobile')) await page.locator('#booking').scrollIntoViewIfNeeded();
+        await expect.poll(() => events(page, 'stay_price_view'), {timeout:2500}).toEqual([
+          {transport_type:'beacon', page_slug:'river-house', price_surface:surface==='catalog'?'catalog':testInfo.project.name.includes('mobile')?'mobile_bar':'property'}
+        ]);
+      } else {
+        expect(await events(page, 'stay_price_view')).toEqual([]);
+      }
     }
   });
 }

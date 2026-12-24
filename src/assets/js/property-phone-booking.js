@@ -93,6 +93,7 @@
   function paintTotal(view) {
     clearTimeout(timer);
     if (asking) { asking.abort(); asking = null; }
+    delete view.cal.trip.dataset.stayPriced;
     var party = Number(guests.value), limit = Number(form.dataset.confirmAbove || form.dataset.maxGuests);
     if (!phone.matches || !view.nights || !view.start || !view.end || !party || party > limit) return;
     for (var d = view.start; d < view.end; d = addDays(d, 1)) if (!view.nights[d] || !view.nights[d].open) return;
@@ -103,6 +104,8 @@
       if (before) line.firstChild.textContent = usd.format(price.beforeTax) + ' before taxes';
       line.lastChild.previousSibling.textContent = usd.format(price.total) + (before ? ' Total with taxes' : ' total');
       line.lastChild.textContent = plural(count(view.start, view.end), 'night') + ' · ' + plural(party, 'guest') + ' · required fees included';
+      line.dataset.stayPriced = String(price.total);
+      window.SeascapeConversionTracking?.trackStayPriceView?.(form.dataset.propertySlug, 'calendar', trip, line);
     }
     // The bar may already hold this trip's total.
     if (barTotal && barTotal.dataset.priced && view.start === arrive.value && view.end === depart.value) prices[trip] = { total: Number(barTotal.dataset.priced), beforeTax: Number(barTotal.dataset.beforeTax), at: Date.now() };

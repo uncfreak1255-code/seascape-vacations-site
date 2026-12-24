@@ -59,6 +59,7 @@
   <main id="main">{{ content | safe }}</main>
   {% include "partials/guest-footer.njk" %}
   {% include "partials/analytics-ga4.njk" %}
+  {% if propertySlug or page.url == "/properties/" %}<script defer src="/assets/js/stay-price-visibility.js"></script>{% endif %}
   {% if guestHome %}<script defer src="/assets/js/guest-signup.js"></script>{% endif %}
   <script defer src="/assets/js/photo-fallback.js"></script>
   {# The catalog owns its itinerary, booking links and comparison. #}
