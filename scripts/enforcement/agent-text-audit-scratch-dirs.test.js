@@ -22,7 +22,8 @@ function tempDir() {
 
 function git(cwd, args) {
   const env = { ...process.env, GIT_AUTHOR_NAME: "t", GIT_AUTHOR_EMAIL: "t@example.invalid", GIT_COMMITTER_NAME: "t", GIT_COMMITTER_EMAIL: "t@example.invalid" };
-  const result = spawnSync("git", args, { cwd, env, encoding: "utf8" });
+  // Fixture commits must not inherit host commit signing (ssh-keygen/GPG).
+  const result = spawnSync("git", ["-c", "commit.gpgsign=false", ...args], { cwd, env, encoding: "utf8" });
   assert.equal(result.status, 0, result.stderr);
 }
 
