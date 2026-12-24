@@ -6,7 +6,7 @@ const assert = require("node:assert/strict");
 const { execSync } = require("node:child_process");
 const { runBuildForLint } = require("./build-for-lint");
 const { withWorktreeLock } = require("./worktree-lock");
-const { extractAuthorizedSourceSectionText } = require("./search-brief-gate");
+const { getCurrentRoute, selectBriefForContentFile } = require("./content-brief-selection");
 const {
   parseMissingBriefFields,
   parseRequiredLinksFromBrief,
@@ -382,42 +382,6 @@ function missingOfferClaimViolation(relativePath, briefContent) {
     return `${relativePath}: "offer claim:" must point at seascape-hub/context/owner-offer.md, found "${claim}"`;
   }
   return null;
-}
-
-function briefMentionsContentFile(briefContent, relativePath, source) {
-  const authorizedSourceText = extractAuthorizedSourceSectionText(briefContent);
-  if (authorizedSourceText.includes(relativePath)) {
-    return true;
-  }
-
-  const route = getCurrentRoute(relativePath, source);
-  if (route === "/") {
-    return false;
-  }
-
-  return Boolean(route && authorizedSourceText.includes(route));
-}
-
-function selectBriefForContentFile(briefs, relativePath, source) {
-  if (briefs.length === 1) {
-    return briefs[0];
-  }
-
-  return briefs.find((brief) => briefMentionsContentFile(brief.content, relativePath, source)) || null;
-}
-
-function getCurrentRoute(relativePath, source) {
-  const permalinkMatch = source.match(/^permalink:\s*["']([^"']+)["']/m);
-  if (permalinkMatch) {
-    return permalinkMatch[1];
-  }
-
-  const withoutSrc = relativePath.replace(/^src/, "").replace(/\.(?:njk|html)$/i, "");
-  if (withoutSrc.endsWith("/index")) {
-    return `${withoutSrc.slice(0, -"/index".length)}/`;
-  }
-
-  return `${withoutSrc}/`;
 }
 
 function normalizeChangedFileOutputs(outputs) {
@@ -1154,6 +1118,8 @@ test("brief selection ignores incidental route links outside source-file section
     "<p>Example guide.</p>"
   ].join("\n");
 
+  assert.equal(selectBriefForContentFile([unrelatedBrief], "src/guides/example.html", source), null);
+  assert.equal(selectBriefForContentFile([guideBrief], "src/guides/example.html", source), guideBrief);
   assert.equal(
     selectBriefForContentFile([unrelatedBrief, guideBrief], "src/guides/example.html", source),
     guideBrief
@@ -1374,7 +1340,7 @@ async function runChangedPublicContentGate() {
     const brief = selectBriefForContentFile(briefs, relativePath, source);
     assert.ok(
       brief,
-      `${relativePath}: changed reader copy must be named by one changed active brief when multiple briefs are present`
+      `${relativePath}: changed reader copy must be named in the source files of a changed active brief`
     );
 
     const offerClaimViolation = missingOfferClaimViolation(relativePath, brief.content);

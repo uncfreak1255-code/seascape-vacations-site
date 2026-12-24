@@ -132,6 +132,14 @@ canonical, title and JSON-LD types are unchanged, and no ranking claim is made.
 - CTA target: #owner-cta
 - anti-claims: no income guarantee, no numeric home count, no vendor names, no ID-verification claim, no 24/7 promise and no fee wording changes.
 
+- source files changed in this batch for owner copy:
+  - `src/property-management/index.njk`
+  - `src/property-management/property-management.njk`
+  - `src/property-management/revenue-review-requested.njk`
+  - `src/research/owner-fee-revenue-leak-benchmark-2026.njk`
+  - `src/guides/florida-gulf-coast-vacation-rental-market-report-2026.html`
+  - `src/guides/index.njk` (Owner Insights section)
+
 Wave 1 folds six thin owner routes into the existing hub with one-hop 301s. It adds the approved answers to the hub FAQ and keeps the #1242 hub measurement entry and its 2027-01-11 verdict date intact.
 
 ## Required Internal Link Map
