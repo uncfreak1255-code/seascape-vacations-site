@@ -89,6 +89,7 @@ apply.
 - Root `main` is sync-only. Non-trivial work happens on `codex/<task>` in
   `.worktrees/<task>`; a Claude session pinned to `.claude/worktrees/<name>`
   already satisfies this.
+- If the `pr-file-overlap` check warns that another open PR changes the same files, read that warning and coordinate before continuing.
 - Amenity and capacity claims trace to `src/_data/properties.js` (and
   `properties-fallback.json`). Owner-proof claims trace to
   `src/_data/ownerProofAssets.json`. No invented equipment, waterfront spread,

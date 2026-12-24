@@ -1,0 +1,37 @@
+name: PR File Overlap
+
+# Warning-only. This job must never fail, block, or gate a merge.
+# It reads open PR metadata through the API and does not need npm install.
+# pull_request is used so the introducing PR can run the check; same-repo
+# agent PRs can update a sticky comment with the built-in GITHUB_TOKEN.
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review, converted_to_draft, closed]
+    branches: [main]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: pr-file-overlap
+  cancel-in-progress: false
+
+jobs:
+  pr-file-overlap:
+    name: pr-file-overlap
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    continue-on-error: true
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Warn when another open PR changes the same files
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: node scripts/enforcement/pr-file-overlap.js
