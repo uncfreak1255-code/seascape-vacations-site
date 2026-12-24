@@ -8,7 +8,7 @@
 - audience pattern: an owner weighing a manager switch reads the proof ledger before the transition steps
 - proof source: `src/_data/properties-fallback.json` lists eight published managed homes (Dockside Dreams, The Oasis, Sarasota Luxe, River House, Bradenton Pool Home, Pickleball Pool Home Retreat / Blue House, The Coastal, Relaxing Oasis). Villa Tessa was agreed 2026-12-17 but is not in the live catalog or Hostaway operating set yet, so the active count stays 8. CONTENT.md catalog-count rule.
 - offer claim: `seascape-hub/context/owner-offer.md` section 6: a small local team that gives the home direct attention, with local operating standards visible during a switch.
-- required internal links: /property-management/, /properties/
+- required internal links: /property-management/, /property-management/vacation-rental-management-fees-florida/
 - CTA target: unchanged owner evaluation form on the switch page
 - anti-claims: no portfolio size other than the catalog length; no naming competitors; no Seascape home on Anna Maria Island; no fixed direct-booking savings percent; no fee percentages or dollar amounts; do not edit settle-gated `src/property-management/index.njk`
 - hypothesis: none; this is an accuracy repair, not a ranking experiment
