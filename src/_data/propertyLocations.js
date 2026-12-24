@@ -29,8 +29,8 @@ module.exports = {
     // seoPages.json label+value for Dockside Dreams.
     driveTime: "Bradenton Beach is 2.9 miles away — about 10 minutes via the Palma Sola Causeway",
     zoom: 13,
-    // Land center east of Palma Sola Bay / south of the old bay-centered point.
-    center: { lat: 27.4640, lng: -82.6520 }
+    // Center on the residential streets west of the wetland north of Cortez Road.
+    center: { lat: 27.4661, lng: -82.6617 }
   },
   "the-oasis": {
     place: "Bradenton, Florida",
