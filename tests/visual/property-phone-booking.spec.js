@@ -38,6 +38,7 @@ test.describe('phone', () => {
 
   for (const home of homes) {
     test(`calendar price view for ${home.slug}`, async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: 'no-preference' });
       await visit(page, trip(50, 53, 4), { home: '/properties/' + home.slug + '/' });
       await expect(bar(page)).toContainText('$991.49');
       await page.locator('[data-dates-open].g-trip-line').click();

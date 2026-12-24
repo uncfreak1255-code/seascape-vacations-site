@@ -78,3 +78,27 @@ test('a failed return event does not interrupt booking or suppress the next rest
   await page.goto('/properties/');
   expect(await events(page, 'guest_trip_restored')).toHaveLength(1);
 });
+
+test('a quoted card waits until the comparison dialog no longer covers it', async ({page}) => {
+  let release;
+  const ready = new Promise(resolve => { release = resolve; });
+  await page.route('**/booking-availability?*', route => route.fulfill({json:{
+    ok:true, homes:homes.map(({slug}) => ({slug, bookable:slug==='river-house'}))
+  }}));
+  await page.route('**/api/dockside-quote?*', async route => {
+    await ready;
+    await route.fulfill({json:{total:1500}});
+  });
+  await page.goto('/properties/' + trip);
+  const price = page.locator('#catalog-grid [data-catalog-total="river-house"]');
+  await price.scrollIntoViewIfNeeded();
+  await expect(price).toContainText('Checking price');
+  await page.locator('#catalog-comparison').evaluate(dialog => dialog.showModal());
+  release();
+  await expect(price).toContainText('$1,500');
+  expect(await events(page, 'stay_price_view')).toEqual([]);
+  await page.locator('#catalog-comparison').evaluate(dialog => dialog.close());
+  await expect.poll(() => events(page, 'stay_price_view')).toEqual([
+    {transport_type:'beacon',page_slug:'river-house',price_surface:'catalog'}
+  ]);
+});

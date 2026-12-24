@@ -24,12 +24,16 @@
 
   function flushPending() {
     if (document.visibilityState !== 'visible') return;
+    if (!pending.size) return;
+    var modal = document.querySelector('dialog[open]');
     pending.forEach(function (view, key) {
       var node = view.node;
       if (!node.isConnected || !(node.hasAttribute('data-priced') || node.hasAttribute('data-stay-priced'))) {
         pending.delete(key);
         return;
       }
+      // Geometry alone still includes cards behind a comparison and closing sheets.
+      if ((modal && !modal.contains(node)) || node.closest('dialog:not([open])')) return;
       if (!node.getClientRects().length) return;
       var style = window.getComputedStyle(node);
       var rect = node.getBoundingClientRect();
@@ -59,6 +63,12 @@
     });
   }
 
+  // A cached price can paint before the sheet slides into view. Recheck its
+  // current marker after the transition or when a covering dialog closes.
+  document.addEventListener('transitionend', function (event) {
+    if (event.target.matches('dialog[open]') && event.propertyName === 'transform') flushPending();
+  });
+  document.addEventListener('close', flushPending, true);
   document.addEventListener('visibilitychange', flushPending);
   if (typeof window.addEventListener === 'function') window.addEventListener('focus', flushPending);
   tracking.trackStayPriceView = trackStayPriceView;
