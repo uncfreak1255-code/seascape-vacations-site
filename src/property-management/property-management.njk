@@ -1,6 +1,6 @@
 ---
 pagination:
-  data: seoPages.owner
+  data: ownerPages
   size: 1
   alias: seoPage
 permalink: "/property-management/{{ seoPage.slug }}/"
@@ -217,7 +217,7 @@ eleventyComputed:
                     {% for stat in pageProofStats %}
                     <div>
                         <dt>{{ stat.label }}</dt>
-                        <dd class="g-lander-ledger-value">{{ stat.value | resolveProofStatValue(properties) }}</dd>
+                        <dd class="g-lander-ledger-value">{{ stat.value }}</dd>
                         {% if stat.detail %}
                         <dd class="g-lander-ledger-detail">{{ stat.detail }}</dd>
                         {% endif %}

@@ -16,7 +16,8 @@ const WORDS = [
 const NUMBER = "(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|\\d+)";
 
 // Token for seoPages proofStats that should render the live catalog length.
-// Templates resolve it through resolveProofStatValue; do not hardcode the digit.
+// Eleventy resolves it when loading seoPages so the oversized owner template
+// does not grow. Do not hardcode the digit in those proofStats.
 const CATALOG_HOME_COUNT_TOKEN = "catalogHomeCount";
 
 // Labels that state the size of the whole operating set / portfolio in proof
@@ -71,15 +72,34 @@ function catalogHomeCount(catalog = require("../../src/_data/properties-fallback
   return Array.isArray(catalog) ? catalog.length : 0;
 }
 
-// Eleventy filter: proofStats may store catalogHomeCount instead of a digit so
-// the rendered ledger tracks properties-fallback.json (and the live properties
-// collection when that is what the page passes in).
+// proofStats may store catalogHomeCount instead of a digit so the rendered
+// ledger tracks the live catalog. Non-token values pass through unchanged.
 function resolveProofStatValue(value, catalog) {
   if (value !== CATALOG_HOME_COUNT_TOKEN) {
     return value;
   }
   const list = Array.isArray(catalog) ? catalog : require("../../src/_data/properties-fallback.json");
+  if (!Array.isArray(list) || list.length === 0) {
+    throw new Error("catalogHomeCount needs a non-empty properties catalog");
+  }
   return String(list.length);
+}
+
+// Clone seoPages so requiring the JSON later still sees the source token.
+function resolveSeoPagesProofStats(seoPages, catalog) {
+  const clone = structuredClone(seoPages);
+  for (const pages of Object.values(clone || {})) {
+    if (!Array.isArray(pages)) continue;
+    for (const page of pages) {
+      if (!Array.isArray(page.proofStats)) continue;
+      for (const stat of page.proofStats) {
+        if (stat && typeof stat.value === "string") {
+          stat.value = resolveProofStatValue(stat.value, catalog);
+        }
+      }
+    }
+  }
+  return clone;
 }
 
 module.exports = {
@@ -94,5 +114,6 @@ module.exports = {
   catalogHomeCount,
   catalogHomeCountWord,
   catalogHomeCountHeading,
-  resolveProofStatValue
+  resolveProofStatValue,
+  resolveSeoPagesProofStats
 };
