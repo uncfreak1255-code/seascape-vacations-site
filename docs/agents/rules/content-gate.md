@@ -24,6 +24,7 @@ paths:
   - "src/assets/js/property-reviews.js"
   - "src/assets/js/property-sheets.js"
   - "src/assets/js/property-trip-calendar.js"
+  - "src/assets/js/property-phone-booking.js"
   - "src/assets/js/property-trip-picker.js"
   - "src/assets/js/property-topbar.js"
   - "src/assets/js/stay-story.js"

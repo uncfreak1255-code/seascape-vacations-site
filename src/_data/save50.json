@@ -1,0 +1,13 @@
+{
+  "_comment": "Homes the SAVE50 coupon is applied to in Hostaway. Read from the coupon on verifiedAt; checkout rejects the code everywhere else. Recheck Hostaway before changing.",
+  "verifiedAt": "2026-12-23",
+  "listingIds": [
+    "135880",
+    "135881",
+    "189511",
+    "206016",
+    "487798",
+    "589288"
+  ],
+  "note": "First direct stay, 3+ nights: $50 off with code SAVE50"
+}

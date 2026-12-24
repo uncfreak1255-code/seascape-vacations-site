@@ -186,6 +186,8 @@ These supply parts once the guide's idea is chosen; none of them is the idea. Ke
 ## Phone property pages (Sawyer, 2026-12-02)
 For phone property pages and the phone home page, "copy Airbnb" is the spec: his two Airbnb app screen recordings (project Library) and `docs/design/v4-components.md`. Do not ask him to pick among looks for these pages; build the closest-to-Airbnb version and bring one phone check. Phone layouts apply at 700px and below; the current property mosaic and desktop listing styles apply from 701px (`src/css/property-desktop.css`). The 900px `mid` scale is not a booklet breakpoint. Photos stay real, copy and facts follow the content gate, and no platform logos, icons or fonts are copied. Ratings retain explicit Airbnb attribution in the rating/review treatment specified by `docs/design/v4-components.md`; use verified figures only.
 
+Exception (Sawyer, 2026-12-23): all eight homes use the booking-first phone screen in `docs/design/v4-components.md`, in the current ink palette.
+
 ## Desktop home and property pages
 
 Keep the homepage grid visible while guests change the hero manually. Property pages use the five-photo mosaic and sticky booking card from 701px.
