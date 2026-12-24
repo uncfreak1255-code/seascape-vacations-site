@@ -3,12 +3,17 @@ const path = require("path");
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const {
+  CATALOG_HOME_COUNT_TOKEN,
+  PORTFOLIO_PROOF_STAT_LABEL,
   TOTAL_COUNT_PATTERNS,
+  catalogHomeCount,
   catalogHomeCountHeading,
   catalogHomeCountWord,
   homeOperator,
   indefiniteArticle,
-  numberWord
+  numberWord,
+  resolveProofStatValue,
+  resolveSeoPagesProofStats
 } = require("./home-count-word");
 
 const projectRoot = path.resolve(__dirname, "..", "..");
@@ -49,6 +54,55 @@ test("portfolio-size patterns catch leftover total-count shapes and spare subset
   assert.equal(joined("Hot tub heat is included at the five established homes"), false);
   assert.equal(joined("Your comparison has three homes"), false);
   assert.equal(joined(""), false);
+});
+
+test("resolveProofStatValue turns the catalog token into the live catalog length", () => {
+  assert.equal(resolveProofStatValue(CATALOG_HOME_COUNT_TOKEN, [{}, {}, {}]), "3");
+  assert.equal(resolveProofStatValue(CATALOG_HOME_COUNT_TOKEN), String(catalogHomeCount()));
+  assert.equal(resolveProofStatValue("30 / 60 / 90", [{}, {}]), "30 / 60 / 90");
+  assert.equal(resolveProofStatValue("5", [{}, {}, {}, {}, {}, {}, {}, {}]), "5");
+  assert.throws(() => resolveProofStatValue(CATALOG_HOME_COUNT_TOKEN, []), /non-empty properties catalog/);
+});
+
+test("resolveSeoPagesProofStats clones seoPages and fills catalog tokens", () => {
+  const source = {
+    owner: [
+      {
+        slug: "switch-vacation-rental-management-company",
+        proofStats: [
+          { value: CATALOG_HOME_COUNT_TOKEN, label: "Active homes in the operating set" },
+          { value: "30 / 60 / 90", label: "Transition checkpoints" }
+        ]
+      }
+    ]
+  };
+  const resolved = resolveSeoPagesProofStats(source, [{}, {}, {}]);
+  assert.equal(source.owner[0].proofStats[0].value, CATALOG_HOME_COUNT_TOKEN);
+  assert.equal(resolved.owner[0].proofStats[0].value, "3");
+  assert.equal(resolved.owner[0].proofStats[1].value, "30 / 60 / 90");
+});
+
+test("seoPages portfolio proofStats use the catalog token, not a hardcoded digit", () => {
+  const seoPages = require("../../src/_data/seoPages.json");
+  const offenders = [];
+  for (const [lane, pages] of Object.entries(seoPages)) {
+    if (!Array.isArray(pages)) continue;
+    for (const page of pages) {
+      for (const stat of page.proofStats || []) {
+        if (!PORTFOLIO_PROOF_STAT_LABEL.test(stat.label || "")) continue;
+        if (stat.value !== CATALOG_HOME_COUNT_TOKEN) {
+          offenders.push(
+            `${lane}/${page.slug}: proofStat "${stat.label}" has value "${stat.value}"; use ${CATALOG_HOME_COUNT_TOKEN}`
+          );
+        }
+      }
+    }
+  }
+  assert.deepEqual(
+    offenders,
+    [],
+    "Owner proof ledgers that state the operating-set size must derive it from the catalog"
+  );
 });
 
 test("no template or guide hardcodes the portfolio size", () => {
@@ -94,3 +148,41 @@ test("the property-management page states the catalog size it is built from", ()
   assert.match(html, new RegExp(`Why ${homeOperator(word)}`));
   assert.doesNotMatch(html, /Why a eight-home operator/);
 });
+
+test("owner landers paginate the resolved ownerPages collection", () => {
+  const template = fs.readFileSync(
+    path.join(projectRoot, "src", "property-management", "property-management.njk"),
+    "utf8"
+  );
+  assert.match(template, /data:\s*ownerPages/);
+  assert.doesNotMatch(template, /data:\s*seoPages\.owner/);
+});
+
+test("the switch-management proof ledger shows the catalog home count", () => {
+  const built = path.join(
+    projectRoot,
+    "_site",
+    "property-management",
+    "switch-vacation-rental-management-company",
+    "index.html"
+  );
+  assert.ok(
+    fs.existsSync(built),
+    "run npm run build first; _site/property-management/switch-vacation-rental-management-company/index.html is missing"
+  );
+  const html = fs.readFileSync(built, "utf8");
+  const count = String(catalogHomeCount());
+  assert.match(
+    html,
+    new RegExp(
+      `Active homes in the operating set[\\s\\S]{0,120}?g-lander-ledger-value[^>]*>\\s*${count}\\s*<`,
+      "i"
+    )
+  );
+  assert.doesNotMatch(html, /catalogHomeCount/);
+  assert.doesNotMatch(
+    html,
+    /Active homes in the operating set[\s\S]{0,120}?g-lander-ledger-value[^>]*>\s*5\s*</i
+  );
+});
+
