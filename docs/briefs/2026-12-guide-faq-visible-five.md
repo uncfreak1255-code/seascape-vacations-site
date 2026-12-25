@@ -48,7 +48,7 @@
 
 ## Per-page choice
 
-- Weather: show the four questions. The facts are already on the page, and a short FAQ is easier to scan than dropping useful markup.
+- Weather: show the four questions. The month and water answers use plain words (Sawyer, December 25, 2026): no "proxy", station number or "NOAA normals". The table and its source note keep the exact figures. The facts are already on the page, and a short FAQ is easier to scan than dropping useful markup.
 - AMI vs Siesta: keep FAQPage, which the winner-guide schema expects, and show answers taken from the current comparison.
 - Pet-friendly: keep the visible dog-friendly H2, and show the other four questions with answers already supported by the page.
 - Sarasota: drop the hidden tourism FAQPage. The live page is a downtown stay page; adding those 11 old questions would make it worse.
