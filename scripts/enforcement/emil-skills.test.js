@@ -89,6 +89,7 @@ test("the required craft skill keeps the description and review format this repo
   const { frontmatter, body } = split("emil-design-eng");
   assert.match(frontmatter, /^description: Use when designing, implementing or reviewing UI animation, easing, gesture or component-feel details\. .*repo DESIGN\.md motion limits take precedence\.$/m);
   assert.ok(body.includes("report findings as one markdown table with Before / After / Why columns, one row per issue:"), "review format is the table");
+  assert.match(body, /^\| Before \| After \| Why \|$/m, "the table keeps its columns");
   assert.doesNotMatch(body, /Wrong format \(never do this\)|you MUST use a markdown table/, "the shouted rule and the wrong-format sample stay out");
 });
 

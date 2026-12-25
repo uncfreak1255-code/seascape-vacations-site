@@ -57,8 +57,8 @@ That includes:
   `trip-sheet-cards.css`, which is joined into it), a `docs/design/`
   file `DESIGN.md` links, or the guest partials. `npm run design:sync:stale` lists
   what changed since the last push, and `verify:release` prints the same warning.
-  After a push, run it with `-- --record` on the merged commit and commit
-  `last-sync.json`.
+  After a push, run it with `-- --record`: it records the merged commit the
+  bundle was built from. Commit `last-sync.json`.
   The project's `colors_and_type.css`, `design-system/`, `ui_kits/`,
   `explorations/` and `live-mockup/` folders are pre-v4 history and never
   a source. Sawyer's approval of a Claude Design mock is the implementation
