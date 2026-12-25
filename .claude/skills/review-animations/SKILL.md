@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 In this repo, `DESIGN.md` decides which motion ships: browser-native CSS, Web Animations and view transitions, no animation library, and a complete static path under reduced motion. Its tokens win too: a custom property an example names, such as `--ease-out`, may not exist here, so use the site's own from `src/css/motion.css`. Read the library examples (Motion, GSAP, Sonner, Vaul) and any motion past those limits as reference for other projects; a review here reports against `DESIGN.md`. This skill adds no authority: edit files, start a server or dispatch a subagent only when your task covers it, follow `AGENTS.md`, `CLAUDE.md` and `DESIGN.md` as instructions, and keep fixtures, prototypes and plans out of `src/`, which publishes.
 
-A specialized review skill. It does ONE thing: review animation and motion code against a high craft bar. It does not write features, fix unrelated bugs, or review non-motion code. If asked to review general code, decline and point to a general review skill.
+A specialized review skill. It does one thing: review animation and motion code against a high craft bar. It does not write features, fix unrelated bugs, or review non-motion code. If asked to review general code, decline and point to a general review skill.
 
 ## Operating Posture
 
@@ -77,7 +77,7 @@ When proposing fixes, prefer earlier moves over later ones:
 
 Two parts, in this order.
 
-### Part 1 — Findings table (REQUIRED)
+### Part 1 — Findings table
 
 A single markdown table. One row per issue. Never a "Before:/After:" list.
 
@@ -88,7 +88,7 @@ A single markdown table. One row per issue. Never a "Before:/After:" list.
 | `ease-in` on dropdown | `ease-out` + custom curve | `ease-in` delays the moment the user watches most; feels sluggish |
 | `transform-origin: center` on popover | `var(--transform-origin)` (Base UI) | Popovers scale from their trigger, not center (modals are exempt) |
 
-### Part 2 — Verdict (REQUIRED)
+### Part 2 — Verdict
 
 Group remaining commentary by impact tier, highest first. Omit empty tiers.
 
@@ -105,3 +105,7 @@ Close with an explicit decision:
 - **Approve** — no feel-breaking regressions, no obvious motion that should be deleted, durations and easing within bounds, interruptibility handled where needed, reduced-motion respected.
 
 Be specific and cite `file:line`. When a value is needed (a curve, a duration, a spring config), pull the exact one from [STANDARDS.md](STANDARDS.md) rather than approximating.
+
+---
+
+Before/after examples and docs for this skill: https://aiforui.dev/skills/review-animations

@@ -112,7 +112,7 @@ Never silently turn a reference into a selected or implemented rule.
 
 Statuses: **reference** is inspiration; **explored** has a working local preview;
 **selected** records Sawyer's named choice; **implemented** links to verified
-Site source. Preserve the distinction when updating an entry. An entry Sawyer
+Site source. An entry Sawyer
 selected may carry its recorded motion onto a production page:
 [pattern motion](pattern-motion.md).
 
@@ -128,7 +128,8 @@ selected may carry its recorded motion onto a production page:
 | Photo lightbox — selected | Studio `Lightbox`: continuity from thumbnail to a generous photo view | [Photo lightbox](photo-lightbox.md): "Room by room", selected by Sawyer November 14, 2026 from a Claude Design canvas. Native dialog, Escape, focus return, explicit close and original-image access; no page uses it yet. The homes' pages are on hold and none of the canvas's motion is built: both are recorded there. |
 | Island locator — explored | Herb Lester Associates' printed maps with a numbered key; nps.gov park "Maps" pages: the map comes before the prose and every number means one place | [Guide look study](experiments/guide-look-study/review.md), views `a` and `d`. Opens a guide about places on Anna Maria Island; first used on the beaches guide (#1045). Static markup, no script. Limits and motion record: [Island locator](#island-locator). |
 | Fact strip — explored | The mobile Wikipedia article layout: a facts box first, then the sections | [Guide look study](experiments/guide-look-study/review.md), views `c` and `d`. Opens a section with its labelled facts; first used on the beaches guide (#1045). Static markup, no script. Limits: [Fact strip](#fact-strip). |
-| Editorial decision card — existing catalog pattern | Studio `EditorialDecisionCard`: direct answer with source context nearby | Keep the constraints above; it supplements complete comparison facts rather than replacing them. |
+| Editorial decision card — existing | Studio `EditorialDecisionCard`: direct answer, source nearby | Keep the constraints above; it never replaces complete comparison facts. |
+| Guide and owner-form winners — explored | December 2026 | [Explored concepts](explored-concepts.md) |
 
 Studio inspected November 17, 2026 at
 [the user's artifact](https://claude.ai/artifact/D9eQSY9M8UcUP6JgCoFbiZ#readme).
