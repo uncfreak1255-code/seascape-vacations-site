@@ -185,6 +185,38 @@ test("an empty or merged page-ledger split fails closed", () => {
   );
 });
 
+function assertVerdictRows(doc) {
+  if (!doc || !Array.isArray(doc.pages) || doc.pages.length === 0) {
+    throw new Error("page-ledger-verdicts.json pages array is required");
+  }
+  for (const row of doc.pages) {
+    if (!row.verdict || !/^\d{4}-\d{2}-\d{2}$/.test(row.verdictDate || "")) {
+      throw new Error(`${row.route} has no written verdict; keep it in page-ledger.json`);
+    }
+    if (row.finalVerdictDue && row.verdictDate < row.finalVerdictDue) {
+      throw new Error(`${row.route} still owes its final verdict; keep it in page-ledger.json`);
+    }
+  }
+}
+
+function readAllLedgerRows() {
+  const ledger = JSON.parse(read("docs/status/page-ledger.json"));
+  const closed = JSON.parse(read(ledger.verdictsFile));
+  return { ...ledger, pages: [...ledger.pages, ...closed.pages] };
+}
+
+test("the verdicts file holds only rows whose final verdict is written", () => {
+  const ledger = JSON.parse(read("docs/status/page-ledger.json"));
+  assert.equal(ledger.verdictsFile, "docs/status/page-ledger-verdicts.json");
+  assertVerdictRows(JSON.parse(read(ledger.verdictsFile)));
+
+  const row = { route: "/a/", verdict: "keep", verdictDate: "2026-12-21", finalVerdictDue: "2026-12-21" };
+  assert.doesNotThrow(() => assertVerdictRows({ pages: [row] }));
+  assert.throws(() => assertVerdictRows({ pages: [] }), /pages array is required/);
+  assert.throws(() => assertVerdictRows({ pages: [{ ...row, verdict: null }] }), /no written verdict/);
+  assert.throws(() => assertVerdictRows({ pages: [{ ...row, verdictDate: "2026-11-29" }] }), /still owes its final verdict/);
+});
+
 const HELD_GUIDES = [
   {
     route: "/guides/best-time-visit-anna-maria-island/",
@@ -234,7 +266,7 @@ function assertHeldGuidesTrackedInLedger(ledger, requiredGuides) {
 }
 
 test("page-ledger tracks all four former held guides including shelling after 2026-12-21 release", () => {
-  const ledger = JSON.parse(read("docs/status/page-ledger.json"));
+  const ledger = readAllLedgerRows();
   assertHeldGuidesTrackedInLedger(ledger, HELD_GUIDES);
   const bestTime = ledger.pages.find((page) => page.route === "/guides/best-time-visit-anna-maria-island/");
   const weather = ledger.pages.find((page) => page.route === "/guides/anna-maria-island-weather/");
@@ -279,7 +311,7 @@ test("held-guide ledger guard fails closed on empty input or missing shelling ro
     () => assertHeldGuidesTrackedInLedger({ pages: [{ route: "/guides/a/" }] }, []),
     /required held guides list is required/
   );
-  const ledger = JSON.parse(read("docs/status/page-ledger.json"));
+  const ledger = readAllLedgerRows();
   const withoutShelling = {
     ...ledger,
     pages: ledger.pages.filter((page) => page.route !== "/guides/shelling-guide-florida/")

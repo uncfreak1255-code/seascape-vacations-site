@@ -68,9 +68,9 @@ rental-price and legal wording, new pages except the owner pages below,
 spending outside the Cost Boundary, Hostaway, the Google Business Profile,
 early publishes. The four former held guides (weather, best time to visit,
 Anna Maria vs Siesta Key, shelling) finished measurement on 2026-12-21 with
-`keep-no-lift` in `docs/status/page-ledger.json`; the standing guide title/meta
-freeze still applies unless rank drops more than 2 places. Visual redesigns
-follow `docs/process/design-review-workflow.md`.
+`keep-no-lift` in the page ledger (`docs/status/page-ledger.md`); the standing
+guide title/meta freeze still applies unless rank drops more than 2 places.
+Visual redesigns follow `docs/process/design-review-workflow.md`.
 
 New owner pages (Sawyer, 2026-12-11; Hub
 `decisions/2026-12-11-owner-content-pages-and-social-batch-approval.md`):

@@ -69,7 +69,7 @@ it and the expansion gate continues to hold.
 
 - 90-day focus: guides to bookings on existing pages; no new guest pages while
   the gate holds.
-- Former held guides (done 2026-12-21; tracked in `page-ledger.json`; title/meta
+- Former held guides (done 2026-12-21; rows per `page-ledger.md`; title/meta
   freeze unless rank drops >2; evidence
   `docs/status/held-guides-2026-12-21-readback.json`):
   - `/guides/best-time-visit-anna-maria-island/` (`#985`; final `keep-no-lift`
