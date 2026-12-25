@@ -18,7 +18,8 @@
   var story = root.querySelector('[data-photo-story]'), strip = root.querySelector('.g-gallery'), counter = root.querySelector('[data-gallery-count]');
   function caption() {
     var i = Math.max(0, (parseInt(counter.textContent, 10) || 1) - 1), slide = strip.children[i];
-    story.querySelector('[data-photo-caption]').textContent = slide ? slide.querySelector('img').alt.replace(/^.*? — /, '') : '';
+    var image = slide && slide.querySelector('img');
+    story.querySelector('[data-photo-caption]').textContent = image ? image.alt.replace(/^.*? — /, '') : '';
     story.querySelectorAll('i').forEach(function (bar, n) { bar.classList.toggle('is-on', n === i); });
   }
   if (story && strip && counter) {
