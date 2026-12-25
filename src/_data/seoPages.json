@@ -433,7 +433,6 @@
         "bradenton-vacation-rentals",
         "canal-homes-with-boat-dock",
         "fishing-vacation-rentals-bradenton",
-        "golf-vacation-rentals-bradenton",
         "gulf-coast-vacation-homes-with-dock",
         "kayaking-vacation-rentals-bradenton"
       ]
@@ -499,7 +498,6 @@
         "bradenton-waterfront-vacation-rentals",
         "canal-homes-with-boat-dock",
         "fishing-vacation-rentals-bradenton",
-        "golf-vacation-rentals-bradenton",
         "gulf-coast-vacation-homes-with-dock",
         "heated-pool-vacation-rentals-bradenton"
       ]
@@ -609,7 +607,6 @@
       "relatedStaySlugs": [
         "bradenton-vacation-rentals",
         "vacation-rentals-near-anna-maria-island",
-        "vacation-rentals-with-outdoor-grill",
         "vacation-rentals-with-game-room",
         "downtown-sarasota-vacation-rentals",
         "vacation-rentals-near-img-academy"
@@ -945,7 +942,6 @@
       "geoIntro": "<p>Bradenton sits near productive Gulf Coast fishing water, and Dockside Dreams gives Seascape guests the cleanest private-dock fit in the current listing set. Use the home for boat days or nearby charters from Cortez Village, Holmes Beach, and the Manatee River area. The dock is for boat access, not fishing.</p><p>This page is scoped to Dockside Dreams because it is the Seascape property with private dock access.</p><p>Plan your bait, tackle and charter costs alongside the home\u2019s complete checkout total.</p>",
       "relatedStaySlugs": [
         "bradenton-vacation-rentals",
-        "golf-vacation-rentals-bradenton",
         "gulf-coast-vacation-homes-with-dock",
         "kayaking-vacation-rentals-bradenton",
         "large-group-vacation-rentals-bradenton"
@@ -1078,7 +1074,6 @@
         "downtown-sarasota-vacation-rentals",
         "luxury-vacation-rentals-sarasota",
         "sarasota-arts-culture-vacation-rentals",
-        "vacation-rentals-near-restaurants-florida",
         "heated-pool-vacation-rentals-bradenton"
       ],
       "geoIntro": "<p><a href=\"/properties/sarasota-luxe/#booking\" data-track-event=\"stay_view_property_click\" data-page-slug=\"sarasota-luxe\" data-placement=\"stay_intro\"><strong>Check dates at Sarasota Luxe</strong></a> \u2014 {sleeps-phrase:sarasota-luxe}, downtown with a private pool.</p><p>Downtown restaurants, shops, galleries, beach visits, and St. Armands Circle require a drive. Confirm current travel times and property details before booking.</p><p>For Bradenton homes with the same heat rules, see <a href=\"/stays/heated-pool-vacation-rentals-bradenton/\">heated-pool vacation rentals in Bradenton</a>.</p>"
@@ -1142,7 +1137,6 @@
         "luxury-vacation-rentals-sarasota",
         "sarasota-arts-culture-vacation-rentals",
         "sarasota-vacation-rentals-with-pool",
-        "vacation-rentals-near-restaurants-florida",
         "siesta-key-area-vacation-rentals",
         "4-bedroom-vacation-rentals-florida"
       ]
@@ -1262,7 +1256,6 @@
       "geoIntro": "<p>Sarasota runs on a scale that's easy to underestimate. The Ringling Museum is a 66-acre estate with a serious art collection, a Venetian Gothic mansion, and a circus museum on the same grounds. Marie Selby Botanical Gardens sits on a bay waterfront with one of the better orchid collections in the country. The Van Wezel, Asolo Rep, and Florida Studio Theatre all run professional seasons. First Friday gallery walks draw actual galleries. This is a real arts city that also has beaches - not a beach town with a museum.</p><p><strong>Sarasota Luxe</strong> is the Seascape home that fits a Sarasota cultural trip. It's a 4-bedroom home sleeping {sleeps:sarasota-luxe} near downtown Sarasota; dinner and galleries require a car. Lido Beach is 3 miles away (about 10 minutes). Siesta Key is 6 miles south, roughly 15-20 minutes depending on traffic. The home has a private pool, included hot tub, screened lanai, and a 2-car garage. Pets are not permitted; service animals are welcome without a pet fee.</p><p>Anna Maria Island is 30-40 minutes north - far enough that it doesn't make sense as a daily side trip from a Sarasota base. If the AMI beaches are the priority, one of the Bradenton homes is a better starting point. If Sarasota's arts corridor and Siesta Key beach are the priority, <strong>Sarasota Luxe</strong> is the right call.</p>",
       "relatedStaySlugs": [
         "sarasota-vacation-rentals-with-pool",
-        "vacation-rentals-near-restaurants-florida",
         "siesta-key-area-vacation-rentals",
         "4-bedroom-vacation-rentals-florida",
         "accessible-vacation-rentals-florida"
@@ -1324,9 +1317,7 @@
       "geoIntro": "<p>The stretch from Anna Maria Island south through Bradenton to Sarasota is compact and varied. AMI's seven miles of Gulf beach, Sarasota's downtown arts corridor, and the region's museums and restaurants create different trip options. Review current travel times for your dates rather than relying on a generic map estimate.</p><p><strong>Seascape Vacations</strong> lists private-pool homes in Bradenton and downtown Sarasota. Check capacity and amenities on each property page. {pool-heat:summary}</p><p>Compare the same home and dates across the direct site and marketplaces, including taxes, fees, and booking terms. If you're deciding between AMI proximity and Sarasota proximity, contact us with the activities that matter most.</p>",
       "relatedStaySlugs": [
         "last-minute-vacation-rentals-florida",
-        "long-weekend-getaway-florida",
         "multigenerational-vacation-rentals-florida",
-        "quiet-relaxing-vacation-rentals-florida",
         "snowbird-rentals-florida-gulf-coast",
         "vacation-rentals-sleeps-12-florida"
       ]
@@ -1374,7 +1365,6 @@
       "geoIntro": "<p>No Seascape home permits ordinary pets. Service animals are welcome without a pet fee; other assistance-animal questions follow applicable law and booking-platform policies.</p>",
       "relatedStaySlugs": [
         "vacation-rentals-near-anna-maria-island",
-        "vacation-rentals-with-outdoor-grill",
         "vacation-rentals-with-game-room",
         "downtown-sarasota-vacation-rentals",
         "luxury-vacation-rentals-sarasota"
@@ -1492,7 +1482,6 @@
       "relatedStaySlugs": [
         "vacation-rentals-sleeps-12-florida",
         "accessible-vacation-rentals-florida",
-        "vacation-rentals-with-outdoor-grill",
         "vacation-rentals-with-pool-and-hot-tub",
         "heated-pool-vacation-rentals-bradenton"
       ]
@@ -1661,7 +1650,6 @@
       "collectionCtaLabel": "Compare Direct Dates Near AMI",
       "geoIntro": "<p>Compare the same dates and complete checkout total across channels. You give up a walk-out island address, but you keep more house, easier parking, and a private pool.</p>",
       "relatedStaySlugs": [
-        "vacation-rentals-with-outdoor-grill",
         "vacation-rentals-with-game-room",
         "downtown-sarasota-vacation-rentals",
         "luxury-vacation-rentals-sarasota",
@@ -1722,7 +1710,6 @@
       "relatedStaySlugs": [
         "sarasota-arts-culture-vacation-rentals",
         "sarasota-vacation-rentals-with-pool",
-        "vacation-rentals-near-restaurants-florida",
         "siesta-key-area-vacation-rentals",
         "4-bedroom-vacation-rentals-florida"
       ]
@@ -1782,7 +1769,6 @@
       "geoIntro": "<p>{tub-homes} Seascape homes have both a private pool and a hot tub or spa. Pickleball Pool Home Retreat has a private pool, but no verified hot tub or spa. Hot tub or spa heat is included at the five established homes that have one. {pool-heat:summary} Water temperature depends on the weather. Confirm the hot-tub terms for the newest Bradenton home when booking.</p><p>The setups aren't identical. <strong>The Oasis</strong> (5BR, {sleeps-phrase:the-oasis}, Bradenton) has the largest outdoor footprint - pool, two hot tubs, putting green, and a turf yard - built for big groups. <strong>Dockside Dreams</strong> (4BR, {sleeps-phrase:dockside-dreams}, Bradenton) adds a private dock and canal access to the pool and hot tub, making it the call for boaters. <strong>River House</strong> (4BR, {sleeps-phrase:river-house}, Bradenton) is a minute from a public boat ramp and has a pool and hot tub with a game room inside. <strong>Bradenton Pool Home</strong> (3BR, {sleeps-phrase:bradenton-pool-home}) is the smallest footprint and closest to IMG Academy. <strong>Sarasota Luxe</strong> (4BR, {sleeps-phrase:sarasota-luxe}, downtown Sarasota) has a screened lanai with pool and hot tub, near downtown dining, which requires driving. <strong>Pickleball Pool Home Retreat</strong> (4BR, {sleeps-phrase:blue-house}, Bradenton) pairs its private pool with a recreational pickleball court and fenced turf yard instead of a hot tub. <strong>The Coastal</strong> (3BR, {sleeps-phrase:coastal-stay}, Bradenton) adds a hot tub, pickleball court, basketball hoop, putting green and an air-conditioned game room to its private pool.</p><p>If your group's main decision is pool-and-hot-tub and you haven't narrowed beyond that, the next cut is location: Bradenton puts you 10-15 minutes from Anna Maria Island beaches; Sarasota puts you 10-15 minutes from Lido Beach and near downtown, which requires driving.</p><p>If the search is a heated pool in Bradenton, not the pool-and-hot-tub combo, use <a href=\"/stays/heated-pool-vacation-rentals-bradenton/\">heated-pool vacation rentals in Bradenton</a>.</p>",
       "relatedStaySlugs": [
         "week-long-vacation-rentals-florida",
-        "work-from-home-vacation-rentals-florida",
         "anna-maria-island-beachfront-rentals",
         "anna-maria-island-homes-with-pool",
         "anna-maria-island-vacation-rentals",
@@ -1835,7 +1821,6 @@
         "extended-stay-vacation-rentals-florida",
         "florida-gulf-coast-vacation-rentals",
         "last-minute-vacation-rentals-florida",
-        "long-weekend-getaway-florida",
         "multigenerational-vacation-rentals-florida"
       ]
     },
@@ -1958,8 +1943,7 @@
       "relatedStaySlugs": [
         "kayaking-vacation-rentals-bradenton",
         "large-group-vacation-rentals-bradenton",
-        "vacation-rentals-near-anna-maria-island",
-        "vacation-rentals-with-outdoor-grill"
+        "vacation-rentals-near-anna-maria-island"
       ]
     },
     {
@@ -2017,7 +2001,6 @@
       "geoIntro": "<p>Sleeping {sleeps:dockside-dreams} in a single home narrows the options fast. Hotels scatter a group across rooms on different floors; most vacation condos cap at 6-8. The {matching} Seascape homes that hold {sleeps-matching} each have 4 bedrooms and 3+ bathrooms, and they cover two markets: Bradenton (near Anna Maria Island) and downtown Sarasota.</p><p><strong>Dockside Dreams</strong> (Bradenton) is the waterfront option - private dock, pool, hot tub, and arcade. Bradenton Beach is 2.9 miles away. <strong>River House</strong> (Bradenton) is a minute from a public boat ramp on the Manatee River, with a pool, hot tub, and game room; AMI beaches are about 15 minutes away. <strong>Sarasota Luxe</strong> (downtown Sarasota) trades beach proximity for proximity to Sarasota restaurants, galleries, and the Bayfront, all reached by car - with a pool, hot tub, and screened lanai. Lido Beach is about 3 miles, 10 minutes.</p><p>The choice between Bradenton and Sarasota is mostly about how you'll spend your time. Beach-heavy trip: the Bradenton homes are the base. Mix of beach days and city dinners: Sarasota Luxe fits better. Divide the complete checkout total by your guest count and number of nights to compare the per-person cost with other lodging options.</p>",
       "relatedStaySlugs": [
         "accessible-vacation-rentals-florida",
-        "vacation-rentals-with-outdoor-grill",
         "vacation-rentals-with-pool-and-hot-tub",
         "week-long-vacation-rentals-florida"
       ]
@@ -2065,10 +2048,8 @@
       "geoIntro": "<p>When your group reaches {sleeps:the-oasis} people, accommodation options shrink fast \u2014 except in vacation rentals. Our flagship property, <strong>The Oasis</strong>, sleeps up to {sleeps:the-oasis} guests across 5 bedrooms and 3 bathrooms, with a resort-style pool, hot tub, game room, and massive outdoor living area designed for big groups.</p><p>Compare the complete checkout total for your group and dates.</p>",
       "relatedStaySlugs": [
         "accessible-vacation-rentals-florida",
-        "vacation-rentals-with-outdoor-grill",
         "vacation-rentals-with-pool-and-hot-tub",
-        "week-long-vacation-rentals-florida",
-        "work-from-home-vacation-rentals-florida"
+        "week-long-vacation-rentals-florida"
       ]
     },
     {
@@ -2686,7 +2667,6 @@
       "relatedStaySlugs": [
         "large-group-vacation-rentals-bradenton",
         "vacation-rentals-near-anna-maria-island",
-        "vacation-rentals-with-outdoor-grill",
         "vacation-rentals-with-game-room"
       ]
     },
@@ -2731,9 +2711,7 @@
         "extended-stay-vacation-rentals-florida",
         "florida-gulf-coast-vacation-rentals",
         "last-minute-vacation-rentals-florida",
-        "long-weekend-getaway-florida",
-        "multigenerational-vacation-rentals-florida",
-        "quiet-relaxing-vacation-rentals-florida"
+        "multigenerational-vacation-rentals-florida"
       ]
     },
     {
@@ -2955,7 +2933,6 @@
       ],
       "geoIntro": "<p>A multigenerational vacation \u2014 grandparents, parents, and grandchildren all under one roof \u2014 is one of the most meaningful trips a family can take. But finding a rental that works for everyone is the challenge: grandparents need ground-floor bedrooms and comfortable spaces, parents need room for kids' gear and activities, teenagers need WiFi and entertainment, and young children need pool safety and play areas.</p><p><strong>Seascape Vacations</strong> homes are designed for exactly this kind of family gathering. Our 4\u20135 bedroom properties offer multiple living areas so different generations can have their own space, while large open kitchens and dining rooms bring everyone together for meals. Private heated pools provide activity for kids and relaxation for grandparents, and our locations in Bradenton and Sarasota put the whole family within easy reach of attractions that appeal to every age group.</p><p>The Gulf Coast is an ideal multigenerational destination: beaches calm enough for toddlers and interesting enough for teenagers, museums and gardens that grandparents love, fishing and water sports for the adventurous, and restaurants that welcome high chairs and fine wine equally. Compare the same dates and complete checkout total across channels.</p>",
       "relatedStaySlugs": [
-        "quiet-relaxing-vacation-rentals-florida",
         "snowbird-rentals-florida-gulf-coast",
         "vacation-rentals-sleeps-12-florida",
         "accessible-vacation-rentals-florida"
@@ -3006,8 +2983,7 @@
         "dolphin-watching-vacation-rentals-florida",
         "extended-stay-vacation-rentals-florida",
         "florida-gulf-coast-vacation-rentals",
-        "last-minute-vacation-rentals-florida",
-        "long-weekend-getaway-florida"
+        "last-minute-vacation-rentals-florida"
       ]
     },
     {
@@ -3052,7 +3028,6 @@
       "geoIntro": "<p>Sometimes you only need three or four days to reset completely \u2014 and Florida's Gulf Coast packs maximum relaxation into a long weekend. Fly into Sarasota-Bradenton International Airport, be at your private pool in 30 minutes, and spend the next few days alternating between beach, pool, and some of the best restaurants on the Gulf Coast. No long drives, no complicated logistics, just instant vacation mode.</p><p><strong>Seascape Vacations</strong> offers long weekend stays at our luxury properties. Compare the same dates and complete checkout total across channels.</p>",
       "relatedStaySlugs": [
         "multigenerational-vacation-rentals-florida",
-        "quiet-relaxing-vacation-rentals-florida",
         "snowbird-rentals-florida-gulf-coast",
         "vacation-rentals-sleeps-12-florida"
       ]
@@ -3098,7 +3073,6 @@
       ],
       "geoIntro": "<p>A full week on Florida's Gulf Coast is the sweet spot \u2014 long enough to slow down, explore the area, and build in real pool time, but short enough that it fits most vacation schedules and budgets. A week-long stay gives you time to compare AMI, Bradenton, Sarasota, and Siesta Key without rushing every day.</p><p>Check each <strong>Seascape Vacations</strong> listing\u2019s minimum stay, availability and booking terms. Compare the same dates and complete checkout total across channels.</p>",
       "relatedStaySlugs": [
-        "work-from-home-vacation-rentals-florida",
         "anna-maria-island-beachfront-rentals",
         "anna-maria-island-homes-with-pool",
         "anna-maria-island-vacation-rentals",
@@ -3149,9 +3123,7 @@
       "relatedStaySlugs": [
         "florida-gulf-coast-vacation-rentals",
         "last-minute-vacation-rentals-florida",
-        "long-weekend-getaway-florida",
         "multigenerational-vacation-rentals-florida",
-        "quiet-relaxing-vacation-rentals-florida",
         "snowbird-rentals-florida-gulf-coast"
       ]
     },
@@ -3250,8 +3222,7 @@
       "relatedStaySlugs": [
         "snowbird-rentals-florida-gulf-coast",
         "vacation-rentals-sleeps-12-florida",
-        "accessible-vacation-rentals-florida",
-        "vacation-rentals-with-outdoor-grill"
+        "accessible-vacation-rentals-florida"
       ]
     },
     {
@@ -3366,8 +3337,7 @@
         "bradenton-vacation-rentals-with-hot-tub",
         "bradenton-waterfront-vacation-rentals",
         "canal-homes-with-boat-dock",
-        "fishing-vacation-rentals-bradenton",
-        "golf-vacation-rentals-bradenton"
+        "fishing-vacation-rentals-bradenton"
       ]
     },
     {
@@ -3412,13 +3382,12 @@
         "luxury-vacation-rentals-sarasota",
         "sarasota-arts-culture-vacation-rentals",
         "sarasota-vacation-rentals-with-pool",
-        "vacation-rentals-near-restaurants-florida",
         "siesta-key-area-vacation-rentals"
       ]
     },
     {
       "slug": "vacation-rentals-with-fire-pit",
-      "rehomeTo": "/stays/vacation-rentals-with-outdoor-grill/",
+      "rehomeTo": "/properties/",
       "destination": "bradenton",
       "title": "Florida Vacation Rentals with Fire Pit",
       "h1": "Vacation Homes with Outdoor Fire Pits",
@@ -3503,7 +3472,6 @@
       "relatedStaySlugs": [
         "vacation-rentals-with-pool-and-hot-tub",
         "week-long-vacation-rentals-florida",
-        "work-from-home-vacation-rentals-florida",
         "anna-maria-island-beachfront-rentals",
         "anna-maria-island-homes-with-pool",
         "bean-point-luxury-rentals"
@@ -3642,10 +3610,8 @@
       ],
       "geoIntro": "<p>For guests with mobility considerations or those who simply prefer easy access between floors, vacation rentals with elevators provide convenience and comfort that makes the entire stay more enjoyable. Multi-story Gulf Coast homes with elevator access ensure every guest can reach every level without difficulty.</p><p><strong>Seascape Vacations</strong> can help match you with properties that suit your accessibility needs. Contact us to discuss specific requirements. Compare the same dates and complete checkout total across channels.</p>",
       "relatedStaySlugs": [
-        "vacation-rentals-with-outdoor-grill",
         "vacation-rentals-with-pool-and-hot-tub",
         "week-long-vacation-rentals-florida",
-        "work-from-home-vacation-rentals-florida",
         "anna-maria-island-beachfront-rentals"
       ]
     },
@@ -3688,7 +3654,6 @@
       "geoIntro": "<p>Dockside Dreams is Seascape Vacations' canal-front private-dock home in Bradenton. The canal connects toward the Manatee River, Tampa Bay, and the Gulf of Mexico, giving guests a water-access base for kayaking, paddleboarding, and boat days.</p><p>With the dock in the backyard, guests can launch a paddleboard when conditions allow, and use the home as a private-pool base near Anna Maria Island beaches. Compare the same dates and complete checkout total across channels.</p>",
       "relatedStaySlugs": [
         "fishing-vacation-rentals-bradenton",
-        "golf-vacation-rentals-bradenton",
         "gulf-coast-vacation-homes-with-dock",
         "kayaking-vacation-rentals-bradenton",
         "large-group-vacation-rentals-bradenton"
@@ -4465,143 +4430,6 @@
       ]
     },
     {
-      "slug": "maximize-vacation-rental-income-florida",
-      "destination": null,
-      "title": "Maximize Florida Vacation Rental Income: Protect Owner Payout",
-      "h1": "Maximize Florida Vacation Rental Income by Protecting What You Keep",
-      "description": "If your calendar looks busy but your payout feels thin, check pricing, booking costs, direct bookings, and operating misses before you blame one management fee.",
-      "intro": "If your calendar looks healthy but your payout still feels thin, start with what you keep after pricing decisions, booking costs, and day-to-day execution. That is usually where owner income disappears.",
-      "proofTitle": "What your payout says before you switch anything",
-      "proofSubtitle": "A busy calendar does not tell you what you keep. Start with pricing, booking costs, and the fee gap between direct payment and marketplace bookings.",
-      "benefits": [
-        "Fee and channel audit tied to what the owner actually keeps instead of vanity revenue",
-        "Pricing review that separates true demand from discount-driven occupancy",
-        "Direct-booking savings analysis versus marketplace dependence",
-        "Turnover and maintenance review that protects premium pricing",
-        "Property-specific fee structure instead of one flat management promise",
-        "Clear 30/60/90-day priorities if real upside exists"
-      ],
-      "proofStats": [
-        {
-          "value": "Property-specific",
-          "label": "Management quote",
-          "detail": "Pricing follows the services and fee basis in the signed agreement."
-        },
-        {
-          "value": "In writing",
-          "label": "Fee basis",
-          "detail": "The agreement should name the revenue base, included services, and separate charges."
-        },
-        {
-          "value": "15.5%",
-          "label": "Published Airbnb host fee",
-          "detail": "Airbnb says most listings on its single-fee structure pay 15.5%; check its pricing page for current terms."
-        },
-        {
-          "value": "2.9% + 30\u00a2",
-          "label": "Published Stripe card price",
-          "detail": "Stripe's standard domestic online-card price covers payment processing only."
-        }
-      ],
-      "switchReasons": [
-        {
-          "title": "Fee-only comparisons hide worse pricing mistakes",
-          "body": "A manager charging fewer points can still cost more if they underprice the home, miss demand spikes, or let stay quality erode."
-        },
-        {
-          "title": "Every marketplace-heavy booking carries commission cost",
-          "body": "If your mix never improves beyond Airbnb and Vrbo, commissions keep taxing the property even when demand is strong."
-        },
-        {
-          "title": "Weak operations quietly soften your nightly rates",
-          "body": "Bad turnovers, maintenance lag, and guest frustration do not just create headaches. They lower what the market will keep paying for the home."
-        }
-      ],
-      "marketReality": {
-        "tag": "Revenue Reality",
-        "title": "Gross revenue is not the same thing as owner income",
-        "body": "<p>Owners often fixate on gross booking revenue because it is the easiest number to look at. It is also the easiest number to misread. A property can look busy while still losing margin through marketplace dependence, soft pricing, and weak operating discipline.</p><p>The better question is what happens after fees, booking costs, concessions, and service failures start eating into the gross number. That is why Seascape starts with the review instead of a canned promise about how much more revenue any manager can create.</p>"
-      },
-      "revenueLevers": [
-        {
-          "title": "Protect rate before chasing occupancy",
-          "body": "Filling the calendar with the wrong pricing strategy can make an owner feel busy while quietly training the market to pay less for the same home."
-        },
-        {
-          "title": "Shift profitable stays into lower-cost channels",
-          "body": "Marketplace exposure matters, but owner economics improve when direct bookings take pressure off platform fees and merchant-of-record costs."
-        },
-        {
-          "title": "Fix the operational misses that soften your nightly rates",
-          "body": "Turnover quality, maintenance speed, and guest communication all shape what the market will tolerate on price. Weak operations become hidden pricing problems."
-        }
-      ],
-      "processSteps": [
-        {
-          "title": "Fee and channel audit",
-          "body": "We break down management fee, marketplace commissions, direct-booking share, and what each part of the setup is costing you."
-        },
-        {
-          "title": "Rate and occupancy review",
-          "body": "We look at whether pricing is protecting premium demand or just masking weak positioning."
-        },
-        {
-          "title": "Net-income action plan",
-          "body": "If there is real upside, we outline where it comes from before talking about a management switch."
-        }
-      ],
-      "objections": [
-        {
-          "question": "Is a lower management fee enough to make one manager better?",
-          "answer": "No. Fee matters, but only alongside gross revenue, booking channels, and operational quality. Lower fee on a weaker operation can still leave the owner behind."
-        },
-        {
-          "question": "Can direct bookings really matter at my scale?",
-          "answer": "Direct booking can matter for the guest relationship and repeat business, but a card-processing rate is not an all-in direct-booking cost and does not by itself prove a higher owner payout."
-        },
-        {
-          "question": "Should I be optimizing for occupancy or nightly rate?",
-          "answer": "Neither in isolation. The useful target is what the owner actually keeps. Some homes need stronger rate protection. Others need better occupancy because the positioning is wrong. Treating occupancy as the goal by itself usually leads to unnecessary discounting."
-        }
-      ],
-      "cta": "Request Your Revenue Review",
-      "primaryCta": "Request Your Revenue Review",
-      "ctaSubcopy": "Send the listing or address and Seascape will show whether pricing, booking costs, or execution is doing the real damage.",
-      "ctaNote": "Useful if you want fee math, booking-cost math, and a clearer read on what is trimming your payout.",
-      "proofAssetKey": "gulf-coast-owner-benchmark-2026",
-      "relatedOwnerResources": [
-        "vacation-rental-management-fees-florida",
-        "vacation-rental-licensing-florida",
-        "vrbo-management-services-florida"
-      ],
-      "processTag": "Review Path",
-      "processTitle": "What the review checks first",
-      "processSubtitle": "The point is to find the biggest payout problem before anyone talks about changing managers.",
-      "geoIntro": "<p>Maximizing Florida vacation rental income has less to do with chasing one giant percentage increase and more to do with finding the exact places owner income is being reduced. The usual suspects are predictable: underpricing, marketplace commissions, too few direct bookings, and operational misses that soften reviews and force more discounting later.</p><p>The real owner decision is whether the statement and agreement explain each charge, the services behind it, and what reaches the owner after property-specific costs.</p><p>That is why this page treats revenue as an operating problem, not a motivational one. If the home is losing income, the review should show whether the problem lives in pricing, booking costs, or execution before anyone talks about changing managers.</p>",
-      "faqs": [
-        {
-          "q": "What usually hurts owner income more: management fees or channel fees?",
-          "a": "Usually both matter, but booking-channel costs get ignored more often. A manager can look reasonably priced on paper while marketplace dependence quietly strips margin out of every booking. That is why the review separates management fee, marketplace fees, and what the owner actually keeps instead of pretending they are the same thing."
-        },
-        {
-          "q": "Is a lower management fee enough to improve owner returns?",
-          "a": "No. A cheaper manager can still leave the owner behind if pricing stays soft, marketplace dependence remains high, and local execution keeps creating service failures. Lower fee only matters when the rest of the operating system also improves."
-        },
-        {
-          "q": "How much do direct bookings really matter?",
-          "a": "Direct bookings can matter for the guest relationship and repeat business, but a card-processing rate is not an all-in direct-booking cost and does not by itself prove higher owner income."
-        },
-        {
-          "q": "Should I focus on occupancy or nightly rate first?",
-          "a": "Focus on what the owner actually keeps first. Some homes need stronger rate protection. Others need better occupancy because the positioning is wrong. Treating occupancy as the goal by itself usually leads to unnecessary discounting."
-        },
-        {
-          "q": "What does Seascape look at first in a revenue review?",
-          "a": "Management fee, marketplace commissions, direct-booking share, pricing behavior, and the operational misses that could be weakening reviews, nightly rates, or repeat demand. The point is to find the real problem before prescribing a fix."
-        }
-      ]
-    },
-    {
       "slug": "vacation-rental-management-fees-florida",
       "destination": null,
       "title": "Florida Vacation Rental Management Fees: What Owners Keep",
@@ -4782,10 +4610,7 @@
         "switch-from-airbnb-self-manage",
         "self-manage-vs-property-management-florida",
         "vrbo-management-services-florida",
-        "new-vacation-rental-owner-guide-florida",
-        "maximize-vacation-rental-income-florida",
-        "increase-vacation-rental-bookings",
-        "vacation-rental-marketing-florida"
+        "new-vacation-rental-owner-guide-florida"
       ]
     },
     {
@@ -4900,9 +4725,6 @@
         "self-manage-vs-property-management-florida",
         "vrbo-management-services-florida",
         "new-vacation-rental-owner-guide-florida",
-        "maximize-vacation-rental-income-florida",
-        "increase-vacation-rental-bookings",
-        "vacation-rental-marketing-florida",
         "vacation-rental-pricing-strategy"
       ]
     },
@@ -5109,12 +4931,8 @@
       "relatedOwnerResources": [
         "vrbo-management-services-florida",
         "new-vacation-rental-owner-guide-florida",
-        "maximize-vacation-rental-income-florida",
-        "increase-vacation-rental-bookings",
-        "vacation-rental-marketing-florida",
         "vacation-rental-pricing-strategy",
-        "vacation-rental-photography-florida",
-        "vacation-rental-cleaning-services-florida"
+        "vacation-rental-photography-florida"
       ]
     },
     {
@@ -5588,60 +5406,8 @@
         "self-manage-vs-property-management-florida",
         "vrbo-management-services-florida",
         "new-vacation-rental-owner-guide-florida",
-        "maximize-vacation-rental-income-florida",
-        "increase-vacation-rental-bookings",
-        "vacation-rental-marketing-florida",
         "vacation-rental-pricing-strategy",
         "vacation-rental-photography-florida"
-      ]
-    },
-    {
-      "slug": "increase-vacation-rental-bookings",
-      "destination": null,
-      "title": "How to Increase Vacation Rental Bookings",
-      "h1": "Get More Bookings for Your Vacation Rental",
-      "description": "Struggling with bookings? Learn professional strategies to fill your calendar.",
-      "intro": "Empty nights mean lost income. Professional management fills your calendar.",
-      "benefits": [
-        "Multi-channel distribution",
-        "Professional photography",
-        "Optimized listings",
-        "Dynamic pricing",
-        "Direct booking website",
-        "SEO marketing"
-      ],
-      "cta": "Free Revenue Analysis",
-      "relatedOwnerResources": [
-        "vacation-rental-management-fees-florida",
-        "vacation-rental-licensing-florida",
-        "vrbo-management-services-florida"
-      ],
-      "geoIntro": "<p>Empty weeks usually come from one of four places: photos and a description that undersell your property, slow or unclear answers to guest questions, reviews that mention the same problem twice, or rates that do not move with the season. Fixing the right one matters more than adding more listings.</p><p>Seascape is a small local team managing vacation homes in Bradenton and Sarasota. We list your property on Airbnb, Vrbo, and our own direct-booking site with one connected calendar, set nightly rates property by property, answer guest questions, and follow up on what reviews say. We do not promise a booking increase or an occupancy target; we show you what we would change and why.</p><p>Send us your listing or a recent statement, and we will send back a one-page review, usually within 48 hours: what looks right, what deserves a second look, and what we would check next.</p>",
-      "faqs": [
-        {
-          "q": "What's the relationship between property presentation and booking rates?",
-          "a": "Photos are the first thing a guest judges, and the description decides whether they believe them. Clear photos of every bedroom, the pool, and the outdoor space, with a description that states the real walk or drive to the beach, turn browsers into bookings more reliably than a discount. Reviews then confirm or undercut what the photos promised."
-        },
-        {
-          "q": "How important is response time to booking inquiries?",
-          "a": "Guests comparing several properties often book the first one that answers their question clearly. On homes we manage, guest messages come to our team, with automated confirmations and a person following up, so a guest's question does not wait until you are off work."
-        },
-        {
-          "q": "What role do reviews and ratings play in booking frequency?",
-          "a": "Reviews shape both search placement on the booking platforms and whether a guest trusts your photos. A run of recent reviews that mention cleanliness and easy check-in does more than an old high average. We read every review for repeated complaints and fix the cause, not just the reply."
-        },
-        {
-          "q": "How does multi-platform distribution increase bookings?",
-          "a": "Different guests prefer different booking platforms (Airbnb, VRBO, Booking.com). Distributing across multiple platforms captures demand from all sources and prevents being dependent on a single platform. We synchronize calendars and pricing across platforms, so the same dates can be offered everywhere at once without double-booking risk."
-        },
-        {
-          "q": "What pricing strategy maximizes both bookings and income?",
-          "a": "Strategic pricing balances nightly rates with occupancy. Underpricing fills the calendar but leaves income on the table; overpricing reduces bookings and creates vacancies. Our dynamic pricing adjusts rates based on demand, seasonality, and competitive positioning to optimize total revenue. This balance is more sophisticated than simple discounting\u2014it's about maximizing the revenue per available night while maintaining strong occupancy."
-        },
-        {
-          "q": "How do you generate consistent bookings during slower seasons?",
-          "a": "Off-season bookings come from pricing and rules set for the season: shorter minimum stays, weekly and monthly rates, flexible arrival days, and offers aimed at longer winter stays. A single discount left on all year gives away money in the busy months."
-        }
       ]
     },
     {
@@ -5689,208 +5455,7 @@
       ],
       "relatedOwnerResources": [
         "vacation-rental-photography-florida",
-        "vacation-rental-cleaning-services-florida",
-        "vacation-rental-maintenance-florida",
-        "vacation-rental-interior-design-florida",
-        "vacation-rental-guest-screening"
-      ]
-    },
-    {
-      "slug": "vacation-rental-marketing-florida",
-      "destination": null,
-      "title": "Vacation Rental Marketing Florida",
-      "h1": "Marketing Your Vacation Rental",
-      "description": "Get your vacation rental in front of more guests with professional marketing.",
-      "intro": "A listing wins on photos, honest details, and rates that match the calendar. Seascape handles that for Bradenton and Sarasota homes it manages.",
-      "benefits": [
-        "Honest listing photos",
-        "Complete amenity and house-rule details",
-        "Airbnb, VRBO, and direct calendar sync",
-        "Direct-book page on this site",
-        "Property-specific rate review",
-        "Written marketing next steps"
-      ],
-      "cta": "Free Marketing Consultation",
-      "geoIntro": "<p>Marketing a Bradenton or Sarasota vacation rental is listing quality, photos, accurate rates, and the channels that actually produce the stay. Seascape handles that work for the homes it manages in this corridor. We do not manage properties on Anna Maria Island or Siesta Key, and we do not advertise homes we do not manage.</p><p>Peak weeks are competitive because many homes chase the same beach-and-pool search. The work that moves a listing is honest photos, complete amenity details, clear house rules, and a calendar that matches the price you are willing to take. A social campaign does not fix a weak listing.</p><p>If you want a property-specific marketing review, start with the current listing, photos, and recent bookings. Request that review on the <a href=\"/property-management/\">owner page</a>. The <a href=\"/guides/\">guides</a> cover the guest-side trip questions your listing still has to answer honestly.</p>",
-      "faqs": [
-        {
-          "q": "What's the most effective marketing strategy for vacation rentals in Florida?",
-          "a": "Photos, complete listing details, rates that match the calendar, and the channels you actually use. Seascape does that work for Bradenton and Sarasota homes it manages. We do not manage properties on Anna Maria Island or Siesta Key."
-        },
-        {
-          "q": "How important is professional photography for vacation rental bookings?",
-          "a": "Photos are usually the first filter. Show the actual rooms, light, and outdoor space a guest will get. Seascape coordinates photography for the Bradenton and Sarasota homes it manages; we do not claim a fixed inquiry multiplier."
-        },
-        {
-          "q": "Should I list my Florida vacation rental on Airbnb, VRBO, or both?",
-          "a": "List where your guests already search, then keep one calendar. Airbnb, VRBO, and a direct page can all work if dates and rates match. Seascape syncs those channels for the Bradenton and Sarasota homes it manages."
-        },
-        {
-          "q": "How do you determine competitive nightly rates for my property?",
-          "a": "Start with comparable homes in the same town, the same season, and the same guest size. Then check your own booking history. Seascape reviews rates for Bradenton and Sarasota homes it manages. We do not publish a market-wide rate formula."
-        },
-        {
-          "q": "What role does guest reviews play in vacation rental marketing?",
-          "a": "Reviews affect whether a guest trusts the listing. Ask for a review after a stay that actually went well, and fix the problems that would produce a bad one. Seascape does not claim a platform ranking lift or a 4.8-star occupancy premium."
-        },
-        {
-          "q": "How can I leverage social media to market my vacation rental?",
-          "a": "Social posts only help if the listing already tells the truth. For a Bradenton or Sarasota home, show the actual pool, rooms, and drive to the beach. Do not advertise island-front access Seascape does not manage."
-        }
-      ],
-      "relatedOwnerResources": [
-        "vacation-rental-pricing-strategy",
-        "vacation-rental-photography-florida",
-        "vacation-rental-cleaning-services-florida",
-        "vacation-rental-maintenance-florida",
         "vacation-rental-interior-design-florida"
-      ]
-    },
-    {
-      "slug": "vacation-rental-cleaning-services-florida",
-      "destination": null,
-      "title": "Vacation Rental Cleaning Services Florida",
-      "h1": "Professional Cleaning for Your Rental",
-      "description": "Vacation rental cleaning in Florida, with local coordination for turnovers, property checks and deep cleaning.",
-      "intro": "Your next guest needs a clean, ready home. We coordinate professional cleaning and property checks between stays.",
-      "benefits": [
-        "Professional cleaning",
-        "Turnover coordination",
-        "Property checks",
-        "Deep-clean coordination",
-        "Owner updates",
-        "Local team"
-      ],
-      "cta": "Learn About Our Cleaning",
-      "geoIntro": "<p>Your vacation rental's cleaning plan needs to cover the rooms guests use, the time between stays and work that needs more than a routine turnover. Our local team coordinates professional cleaning, property checks and deep cleaning, keeping you informed when additional attention is needed. Seascape Vacations manages homes in Bradenton and Sarasota, with cleaning coordination as part of the property's day-to-day care.</p><p>Sand, salt residue and humidity are recurring concerns for Florida Gulf Coast rentals. Kitchens, bathrooms, bedding and outdoor areas need attention alongside laundry and supplies for the next stay. The cleaning scope should reflect your home's size, amenities and condition, with enough time planned between departures and arrivals.</p><p>A turnover clean and a deeper clean serve different needs. We tell you when your home needs additional attention and coordinate the next steps, including cleaning or repairs beyond the routine visit. You can discuss the scope and cost for your property before deciding on additional work.</p>",
-      "faqs": [
-        {
-          "q": "How quickly can vacation rental cleaning be completed between guests?",
-          "a": "Timing depends on the size and condition of your home, laundry needs and the work included in the visit. We coordinate the cleaning plan around departures and arrivals and discuss additional work when needed. A fixed completion time would not fit every property or stay."
-        },
-        {
-          "q": "What special cleaning considerations apply to beach properties in Florida?",
-          "a": "Beach and near-beach properties need attention to sand, salt residue and moisture, alongside the usual kitchen, bathroom and linen cleaning. Outdoor areas and furnishings can need separate care. The scope should reflect your property and any issues identified during cleaning or guest stays."
-        },
-        {
-          "q": "Should I hire professional cleaners or manage cleaning myself?",
-          "a": "Consider whether you can reliably handle cleaning, laundry, supplies and property checks between bookings, including when you are away. Professional cleaning coordination takes that scheduling work off your plate. Our local team coordinates the work and keeps you informed when your home needs more attention."
-        },
-        {
-          "q": "What is included in your standard cleaning turnover service?",
-          "a": "The scope is agreed for your property. Review which rooms and surfaces are covered, how linens and laundry are handled, which supplies need restocking and whether outdoor areas need attention. We coordinate cleaning and property checks and flag work that needs a separate deep clean or repair."
-        },
-        {
-          "q": "How do you handle stains, damage, and deep cleaning needs?",
-          "a": "We keep you informed when stains, damage or deeper cleaning need attention, and coordinate the next steps. The work may call for an additional cleaning visit or a specialist repair. The scope, cost and any required approval are handled for your property."
-        },
-        {
-          "q": "What's the cost of professional vacation rental cleaning in Florida?",
-          "a": "The cost depends on your property's size, condition, laundry requirements and the work included. Compare quotes against the same cleaning scope, and ask which items need a separate visit or charge. We discuss the cleaning needs for your home as part of reviewing its management; there is no single cleaning price for every property."
-        }
-      ],
-      "relatedOwnerResources": [
-        "vacation-rental-maintenance-florida",
-        "vacation-rental-interior-design-florida",
-        "vacation-rental-guest-screening"
-      ]
-    },
-    {
-      "slug": "vacation-rental-maintenance-florida",
-      "destination": null,
-      "title": "Vacation Rental Maintenance Services Florida",
-      "h1": "Property Maintenance for Vacation Rentals",
-      "description": "Keep your vacation rental in top shape. Professional maintenance and emergency response.",
-      "intro": "Keep track of what needs fixing without coordinating every repair yourself. Our local team handles maintenance coordination and keeps you informed.",
-      "benefits": [
-        "Preventive maintenance",
-        "Pool and spa service",
-        "HVAC servicing",
-        "Emergency response",
-        "Vendor coordination",
-        "Regular inspections"
-      ],
-      "cta": "Learn About Maintenance",
-      "geoIntro": "<p>You need to know what needs attention at your vacation rental, who is handling it and what it will cost. Seascape Vacations coordinates preventive maintenance and repairs, communicates with guests when issues arise, and keeps you informed about your property's needs. Our local team manages homes in Bradenton and Sarasota, so you have people nearby to coordinate the work.</p><p>Florida Gulf Coast properties need attention to air conditioning, pools, appliances and the effects of salt air and humidity. The right service plan depends on the age and condition of your equipment, how your home is used and the work already completed. We coordinate maintenance for your property and tell you when a repair needs attention.</p><p>When a guest reports a problem, our team handles the conversation and coordinates next steps with the appropriate service provider. You receive updates about the issue and the work needed, with costs and approvals handled under your management agreement. Planned servicing and repair coordination give you a clearer picture of what your home needs throughout the year.</p>",
-      "faqs": [
-        {
-          "q": "What maintenance issues are most common for Florida vacation rentals?",
-          "a": "Air conditioning, plumbing, pool equipment, appliances and outdoor fixtures all need attention in a Florida vacation rental. Salt air and moisture can add wear to exposed equipment. A property-specific service plan and reports from guests and cleaners help identify work that needs attention."
-        },
-        {
-          "q": "How often should vacation rental properties have professional maintenance inspections?",
-          "a": "The schedule should reflect your equipment, its condition, manufacturer service requirements and how heavily your property is used. Review those needs when setting up the maintenance plan. Reports from guests and cleaners can also identify problems between scheduled visits."
-        },
-        {
-          "q": "Who is responsible for maintenance—the property owner or management company?",
-          "a": "Seascape coordinates maintenance and repairs and keeps you informed about work your home needs. Your management agreement sets out responsibilities, costs and approval requirements. We review the proposed work with you under those terms."
-        },
-        {
-          "q": "What should I budget for annual vacation rental maintenance?",
-          "a": "Build the budget around your actual property: equipment age, recent repair invoices, regular servicing and any larger replacements you expect. HVAC, pool equipment and appliances can have different service needs. A review of the home and current quotes is more useful than a single percentage applied to every property."
-        },
-        {
-          "q": "How do you handle emergency maintenance issues during guest stays?",
-          "a": "Our team communicates with guests, coordinates the next repair steps and keeps you informed. What happens next depends on the problem, access to the property and service-provider availability. Costs and approvals follow your management agreement."
-        },
-        {
-          "q": "What's the difference between maintenance and repairs in property management?",
-          "a": "Maintenance is planned work such as HVAC servicing, pool care and inspections. Repairs address a specific problem, such as a broken appliance or a failed system. Seascape coordinates both and keeps you informed about the work your property needs."
-        }
-      ],
-      "relatedOwnerResources": [
-        "vacation-rental-interior-design-florida",
-        "vacation-rental-guest-screening",
-        "vacation-rental-licensing-florida"
-      ]
-    },
-    {
-      "slug": "vacation-rental-guest-screening",
-      "destination": null,
-      "title": "Vacation Rental Guest Screening Florida",
-      "h1": "Protect Your Property with Guest Screening",
-      "description": "Who's staying in your home? Professional guest verification and screening.",
-      "intro": "A bad booking costs more than an empty night. Review occupancy, house rules, and the verification the channel already provides before you confirm.",
-      "benefits": [
-        "ID verification",
-        "Booking review",
-        "Rules communication",
-        "Security deposits",
-        "House rules enforcement",
-        "Documented issue follow-up"
-      ],
-      "cta": "Learn About Guest Screening",
-      "geoIntro": "<p>Guest screening is how you reduce party-house risk, occupancy overages, and damage on a short-term rental. On Seascape-managed Bradenton and Sarasota homes, we review bookings against your listing rules, stated occupancy, and the verification the booking channel already provides. We do not manage homes on Anna Maria Island or Siesta Key, and we do not sell a proprietary screening product.</p><p>The useful checks are practical: does the guest history and communication match your home, is the group size honest, and are the house rules clear before check-in. Platform ID verification, prior reviews, and a direct conversation on thin profiles catch more problems than a generic stamp. If a booking does not fit your property, declining it is cheaper than repairing it.</p><p>After a booking is accepted, occupancy, quiet hours, and house rules still have to be confirmed in writing. For a property-specific review of how your home is currently screened, start on the <a href=\"/property-management/\">owner page</a>. The <a href=\"/guides/\">guides</a> explain the Bradenton and Sarasota guest picture your rules have to cover.</p>",
-      "faqs": [
-        {
-          "q": "What screening criteria should vacation rental owners use to evaluate guests?",
-          "a": "Ask whether ID is verified, whether prior reviews exist, whether the stated occupancy matches the house, and whether the guest is willing to accept your rules. Vague trip plans and requests to waive quiet hours are worth a closer look. Seascape uses those same practical checks on Bradenton and Sarasota homes it manages; we do not sell a separate screening product."
-        },
-        {
-          "q": "Should I decline booking requests from guests with no prior reviews?",
-          "a": "Not automatically, but a thin profile needs a closer look. Check communication, stated occupancy, and ID verification before you confirm. On Seascape-managed Bradenton and Sarasota homes, a short call is often enough to see whether the trip fits your house rules."
-        },
-        {
-          "q": "How do you prevent party houses and unauthorized occupancy?",
-          "a": "Confirm the guest count before check-in, put gathering and occupancy limits in the house rules, and say parties are not allowed. Document the rules in the listing and the check-in message. If noise or extra guests show up anyway, contact the guest immediately and keep a written record."
-        },
-        {
-          "q": "What information can I legally request from vacation rental guests?",
-          "a": "You can confirm names, occupancy, and house rules. You cannot screen on protected characteristics. Ask a qualified advisor for the legal line; Seascape does not give legal advice."
-        },
-        {
-          "q": "How should I handle a guest who violates house rules during their stay?",
-          "a": "Document violations with photos, timestamps, and guest communication records. Address violations in real-time through direct contact\u2014noise complaints, unauthorized guests, or damage require immediate communication. For serious violations, coordinate with Seascape Vacations for platform reporting and potential guest removal. Prevention through clear expectations beats reactive damage management."
-        },
-        {
-          "q": "What recourse do I have if a guest damages my property?",
-          "a": "Platform damage protection varies, but Airbnb and VRBO both offer host protection programs. Document all damage with photos and evidence, submit claims promptly, and maintain detailed check-in/check-out photos. Seascape Vacations coordinates damage documentation and claims management. Strong guest screening and clear house rules prevent most damage incidents before they occur."
-        }
-      ],
-      "relatedOwnerResources": [
-        "vacation-rental-licensing-florida",
-        "condo-rental-management-florida",
-        "sell-vacation-rental-property-florida"
       ]
     },
     {
@@ -6272,13 +5837,8 @@
       ],
       "relatedOwnerResources": [
         "new-vacation-rental-owner-guide-florida",
-        "maximize-vacation-rental-income-florida",
-        "increase-vacation-rental-bookings",
-        "vacation-rental-marketing-florida",
         "vacation-rental-pricing-strategy",
-        "vacation-rental-photography-florida",
-        "vacation-rental-cleaning-services-florida",
-        "vacation-rental-maintenance-florida"
+        "vacation-rental-photography-florida"
       ]
     },
     {
@@ -6325,10 +5885,7 @@
         }
       ],
       "relatedOwnerResources": [
-        "vacation-rental-cleaning-services-florida",
-        "vacation-rental-maintenance-florida",
-        "vacation-rental-interior-design-florida",
-        "vacation-rental-guest-screening"
+        "vacation-rental-interior-design-florida"
       ]
     },
     {
@@ -6375,7 +5932,6 @@
         }
       ],
       "relatedOwnerResources": [
-        "vacation-rental-guest-screening",
         "vacation-rental-licensing-florida",
         "condo-rental-management-florida"
       ]

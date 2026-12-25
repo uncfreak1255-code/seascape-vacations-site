@@ -33,5 +33,6 @@
     {"route":"/guides/how-to-get-to-anna-maria-island/","sources":["src/guides/how-to-get-to-anna-maria-island.html"],"change":"Intro and Plan Your Stay links","shipped":null,"kind":"content","baseline":"0 guide clicks in 28d. GSC m-e643f5bb188836b7","verdictDue":"2027-01-18","verdict":null},
     {"route":"/guides/flights-to-anna-maria-island/","sources":["src/guides/flights-to-anna-maria-island/index.html"],"change":"Intro links","shipped":null,"kind":"content","baseline":"0 guide clicks in 28d. GSC m-da1ff48740e8814b","verdictDue":"2027-01-18","verdict":null}
   ],
-  "liveChecksFile": "docs/status/page-ledger-live-checks.json"
+  "liveChecksFile": "docs/status/page-ledger-live-checks.json",
+  "consolidations": "page-ledger-consolidations.json"
 }

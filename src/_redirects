@@ -26,8 +26,8 @@
 /stays/book-direct-vs-airbnb-vrbo/   /guides/booking-direct-vacation-rentals/   301
 /stays/cortez-village-vacation-rentals   /stays/bradenton-vacation-rentals-near-beaches/   301
 /stays/cortez-village-vacation-rentals/   /stays/bradenton-vacation-rentals-near-beaches/   301
-/stays/memorial-day-weekend-rentals-florida   /stays/long-weekend-getaway-florida/   301
-/stays/memorial-day-weekend-rentals-florida/   /stays/long-weekend-getaway-florida/   301
+/stays/memorial-day-weekend-rentals-florida   /properties/   301
+/stays/memorial-day-weekend-rentals-florida/   /properties/   301
 /stays/palmetto-vacation-rentals-florida   /guides/bradenton-area-guide/   301
 /stays/palmetto-vacation-rentals-florida/   /guides/bradenton-area-guide/   301
 # 2026-07-24: repointed from noindexed stay pages (equity was being dropped) to indexable equivalents
@@ -173,8 +173,8 @@
 /travel-spot-guide/cortez-village/   /stays/bradenton-vacation-rentals-near-beaches/   301
 
 # Golf
-/travel-spot-guide/golf   /stays/golf-vacation-rentals-bradenton/   301
-/travel-spot-guide/golf/   /stays/golf-vacation-rentals-bradenton/   301
+/travel-spot-guide/golf   /stays/bradenton-vacation-rentals/   301
+/travel-spot-guide/golf/   /stays/bradenton-vacation-rentals/   301
 
 # Sunset Cruises
 /travel-spot-guide/sunset-cruise   /guides/things-to-do-bradenton-fl/   301
@@ -340,62 +340,23 @@
 /stays/beachfront-vacation-homes-sarasota-county  /stays/beach-house-rentals-florida-gulf-coast/  301
 /stays/luxury-vacation-rentals-bradenton  /stays/bradenton-waterfront-vacation-rentals/  301
 /property-management/ami-real-estate-investment-guide/  /property-management/buy-vacation-rental-property-florida/  301
-/property-management/rental-performance-comparison/  /property-management/maximize-vacation-rental-income-florida/  301
+/property-management/rental-performance-comparison/  /property-management/  301
 /property-management/img-academy-vacation-rental-management/  /property-management/vacation-rental-management-bradenton/  301
 /property-management/design-renovations-vacation-rental/  /property-management/vacation-rental-interior-design-florida/  301
-/property-management/vacation-rental-revenue-management  /property-management/maximize-vacation-rental-income-florida/  301
-/property-management/vacation-rental-marketing  /property-management/vacation-rental-marketing-florida/  301
+/property-management/vacation-rental-revenue-management  /property-management/  301
+/property-management/vacation-rental-marketing  /property-management/  301
+/property-management/vacation-rental-cleaning-services-florida/  /property-management/  301
+/property-management/vacation-rental-maintenance-florida/  /property-management/  301
+/property-management/vacation-rental-marketing-florida/  /property-management/  301
+/property-management/vacation-rental-guest-screening/  /property-management/  301
+/property-management/maximize-vacation-rental-income-florida/  /property-management/  301
+/property-management/increase-vacation-rental-bookings/  /property-management/  301
 # Research benchmark alias (non-legacy naming)
 /research/owner-fee-revenue-gap-benchmark-2026/  /research/owner-fee-revenue-leak-benchmark-2026/  301
-
-# --- GSC 404 fixes (added 2026-03-04) ---
-
-# Admin/internal pages (old platform routes, not public)
-/reset-password   /  301
-/reset-password/  /  301
-/membership-webhook   /  301
-/membership-webhook/  /  301
-/messages   /  301
-/messages/  /  301
-/instant-booking   /  301
-/instant-booking/  /  301
-/add-listing   /  301
-/add-listing/  /  301
-/dashboard   /  301
-/dashboard/  /  301
-
-# WordPress legacy paths
-/wp-content/*   /  301
-/wp-admin   /  301
-/wp-login.php   /  301
-/woocommerce   /  301
-/woocommerce/  /  301
-
-# Old /pages/ prefix routes
-/pages/blog   /guides/  301
-/pages/about-us   /about-us/  301
 
 # High-impression 404 — weather page exists at /guides/ path
 /anna-maria-island-weather.html   /guides/anna-maria-island-weather/  301
 /guides/anna-maria-island-weather.html  /guides/anna-maria-island-weather/  301
-
-# --- Nested guide URL 404s (GSC cleanup, 2026-03-09) ---
-# Old platform generated cross-linked guide subpages that don't exist
-/guides/bradenton-beach-area-guide/area-guide-sarasota.html   /guides/sarasota-area-guide/   301
-/guides/bradenton-beach-area-guide/area-guide-holmes-beach.html   /guides/holmes-beach-area-guide/   301
-/guides/bradenton-beach-area-guide/area-guide-ami.html   /guides/anna-maria-island-area-guide/   301
-/guides/longboat-key-area-guide/area-guide-sarasota.html   /guides/sarasota-area-guide/   301
-/guides/longboat-key-area-guide/area-guide-siesta-key.html   /guides/siesta-key-area-guide/   301
-/guides/longboat-key-area-guide/area-guide-ami.html   /guides/anna-maria-island-area-guide/   301
-/guides/longboat-key-area-guide/properties/index.html   /properties/   301
-/guides/holmes-beach-area-guide/area-guide-bradenton-beach.html   /guides/bradenton-beach-area-guide/   301
-/guides/holmes-beach-area-guide/area-guide-ami.html   /guides/anna-maria-island-area-guide/   301
-/guides/siesta-key-area-guide/area-guide-sarasota.html   /guides/sarasota-area-guide/   301
-/guides/anna-maria-island-area-guide/area-guide-holmes-beach.html   /guides/holmes-beach-area-guide/   301
-/guides/sarasota-area-guide/area-guide-siesta-key.html   /guides/siesta-key-area-guide/   301
-# Catch-all for any nested guide subpages we missed
-/guides/*/area-guide-*.html   /guides/   301
-/guides/*/properties/index.html   /properties/   301
 
 # Duplicate guide consolidation — retired duplicate guide directories → canonical paths
 /guides/best-time-visit-anna-maria-island  /guides/best-time-visit-anna-maria-island/  301
@@ -514,8 +475,8 @@
 # Old WordPress remnants (author, state, comments feed, guidebook) live in scripts/redirects/cms-probes.
 /stays/vacation-rentals-with-elevator  /stays/accessible-vacation-rentals-florida/  301
 /stays/vacation-rentals-with-elevator/  /stays/accessible-vacation-rentals-florida/  301
-/stays/vacation-rentals-with-fire-pit  /stays/vacation-rentals-with-outdoor-grill/  301
-/stays/vacation-rentals-with-fire-pit/  /stays/vacation-rentals-with-outdoor-grill/  301
+/stays/vacation-rentals-with-fire-pit  /properties/  301
+/stays/vacation-rentals-with-fire-pit/  /properties/  301
 
 # --- August 2026 monthly audit dead-slug cleanup (2026-08-10) ---
 # Ten /stays/ URLs from the deleted "DEPLOY THIS FOLDER TO NETLIFY" tree still
@@ -538,7 +499,7 @@
 /stays/birdwatching-vacation-rentals-florida/  /stays/dolphin-watching-vacation-rentals-florida/  301
 /stays/de-soto-national-memorial-vacation-rentals  /stays/bradenton-vacation-rentals-near-beaches/  301
 /stays/de-soto-national-memorial-vacation-rentals/  /stays/bradenton-vacation-rentals-near-beaches/  301
-/stays/fourth-of-july-vacation-rentals-florida  /stays/long-weekend-getaway-florida/  301
-/stays/fourth-of-july-vacation-rentals-florida/  /stays/long-weekend-getaway-florida/  301
+/stays/fourth-of-july-vacation-rentals-florida  /properties/  301
+/stays/fourth-of-july-vacation-rentals-florida/  /properties/  301
 /stays/vacation-rentals-with-screened-lanai-florida  /properties/  301
 /stays/vacation-rentals-with-screened-lanai-florida/  /properties/  301

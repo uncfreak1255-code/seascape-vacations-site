@@ -1,0 +1,19 @@
+{
+  "consolidations": [
+    {
+      "date": "2026-12-14",
+      "wave": "Owner Wave 1",
+      "approval": "Sawyer yes, build it",
+      "destination": "/property-management/",
+      "routes": [
+        "/property-management/vacation-rental-cleaning-services-florida/",
+        "/property-management/vacation-rental-maintenance-florida/",
+        "/property-management/vacation-rental-marketing-florida/",
+        "/property-management/vacation-rental-guest-screening/",
+        "/property-management/maximize-vacation-rental-income-florida/",
+        "/property-management/increase-vacation-rental-bookings/"
+      ],
+      "note": "The hub carries the retired routes' intent. Keep #1242 and its 2027-01-11 verdict date intact, and treat this consolidation as a concurrent change."
+    }
+  ]
+}

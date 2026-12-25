@@ -566,23 +566,21 @@ test("owner hub restores the fee page and keeps pricing framed as tailored", () 
   );
 });
 
-test("market-report and operator-education pages route owners into the Phase 2 money pages", () => {
+test("market-report and retained operator pages route owners into the Phase 2 money pages", () => {
   const marketReport = fs.readFileSync(
     path.join(projectRoot, "src", "guides", "florida-gulf-coast-vacation-rental-market-report-2026.html"),
     "utf8"
   );
-  const maximizeRevenuePage = ownerData.find((entry) => entry.slug === "maximize-vacation-rental-income-florida");
   const newOwnerGuidePage = ownerData.find((entry) => entry.slug === "new-vacation-rental-owner-guide-florida");
-  const bookingsPage = ownerData.find((entry) => entry.slug === "increase-vacation-rental-bookings");
 
   assert.equal(marketReport.includes("/property-management/vacation-rental-management-fees-florida/"), true);
   assert.equal(marketReport.includes("/property-management/vacation-rental-licensing-florida/"), true);
   assert.equal(marketReport.includes("/property-management/vrbo-management-services-florida/"), true);
+  assert.equal(marketReport.includes("/property-management/#pricing"), true);
+  assert.equal(marketReport.includes("/property-management/#cleaning-maintenance"), true);
 
   for (const [slug, page] of Object.entries({
-    "maximize-vacation-rental-income-florida": maximizeRevenuePage,
-    "new-vacation-rental-owner-guide-florida": newOwnerGuidePage,
-    "increase-vacation-rental-bookings": bookingsPage
+    "new-vacation-rental-owner-guide-florida": newOwnerGuidePage
   })) {
     assert.ok(page, `${slug} should exist`);
     assert.deepEqual(
@@ -595,6 +593,7 @@ test("market-report and operator-education pages route owners into the Phase 2 m
       `${slug} should route owners into the fee, licensing, and VRBO money pages`
     );
   }
+
 });
 
 test("owner fee cluster pages stay in review mode instead of reverting to brochure copy", () => {
