@@ -14,6 +14,26 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  scope:
+    name: Determine playwright-visual scope
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      run_browser: ${{ steps.browser_scope.outputs.run_browser }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # Synthetic merge and both parents. No historical site assets needed.
+          fetch-depth: 2
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/enforcement/browser-scope.js
+            /scripts/perf/performance-scope.js
+
+      - name: Determine browser scope
+        id: browser_scope
+        run: node scripts/enforcement/browser-scope.js
+
   # Clicks, links, overflow, state and accessibility. Screenshot comparisons run
   # in visual-regression, so a red result here is never a pixel difference.
   # Split across machines to cut the wait; browser-functional below is the
@@ -23,31 +43,34 @@ jobs:
       fail-fast: false
       matrix:
         shard: [1, 2, 3]
-    runs-on: macos-latest
+    needs: scope
+    if: "!cancelled()"
+    runs-on: ${{ needs.scope.outputs.run_browser == 'true' && 'macos-latest' || 'ubuntu-latest' }}
     timeout-minutes: 60
 
     steps:
+      - name: Require a valid scope decision
+        if: needs.scope.result != 'success' || (needs.scope.outputs.run_browser != 'true' && needs.scope.outputs.run_browser != 'false')
+        run: exit 1
+
       - uses: actions/checkout@v7
+        if: needs.scope.outputs.run_browser == 'true'
         with:
           fetch-depth: 0
 
-      - name: Determine browser scope
-        id: browser_scope
-        run: node scripts/enforcement/browser-scope.js
-
       - uses: actions/setup-node@v7
-        if: steps.browser_scope.outputs.run_browser == 'true'
+        if: needs.scope.outputs.run_browser == 'true'
         with:
           node-version-file: ".nvmrc"
 
       - run: npm ci
-        if: steps.browser_scope.outputs.run_browser == 'true'
+        if: needs.scope.outputs.run_browser == 'true'
       - run: npx --no-install playwright install chromium
-        if: steps.browser_scope.outputs.run_browser == 'true'
+        if: needs.scope.outputs.run_browser == 'true'
       - run: node scripts/enforcement/run-visual-tests.js --workers=2 --grep-invert @screenshot --shard=${{ matrix.shard }}/${{ strategy.job-total }}
-        if: steps.browser_scope.outputs.run_browser == 'true'
+        if: needs.scope.outputs.run_browser == 'true'
       - name: Upload functional results
-        if: ${{ !cancelled() && steps.browser_scope.outputs.run_browser == 'true' }}
+        if: ${{ !cancelled() && needs.scope.outputs.run_browser == 'true' }}
         uses: actions/upload-artifact@v7
         with:
           name: functional-results-${{ matrix.shard }}
@@ -56,7 +79,7 @@ jobs:
           retention-days: 7
 
       - name: Upload functional Playwright report
-        if: failure() && steps.browser_scope.outputs.run_browser == 'true'
+        if: failure() && needs.scope.outputs.run_browser == 'true'
         uses: actions/upload-artifact@v7
         with:
           name: functional-playwright-report-${{ matrix.shard }}
@@ -83,33 +106,34 @@ jobs:
 
   # Screenshot comparisons only.
   visual-regression:
-    # Always hosted macOS (free: public repo). Agent PRs carry Sawyer's account, so
-    # routing by actor sent them all to his Mac, where they queued when it was off.
-    runs-on: macos-latest
+    needs: scope
+    if: "!cancelled()"
+    runs-on: ${{ needs.scope.outputs.run_browser == 'true' && 'macos-latest' || 'ubuntu-latest' }}
     timeout-minutes: 60
 
     steps:
+      - name: Require a valid scope decision
+        if: needs.scope.result != 'success' || (needs.scope.outputs.run_browser != 'true' && needs.scope.outputs.run_browser != 'false')
+        run: exit 1
+
       - uses: actions/checkout@v7
+        if: needs.scope.outputs.run_browser == 'true'
         with:
           fetch-depth: 0
 
-      - name: Determine browser scope
-        id: browser_scope
-        run: node scripts/enforcement/browser-scope.js
-
       - uses: actions/setup-node@v7
-        if: steps.browser_scope.outputs.run_browser == 'true'
+        if: needs.scope.outputs.run_browser == 'true'
         with:
           node-version-file: ".nvmrc"
 
       - run: npm ci
-        if: steps.browser_scope.outputs.run_browser == 'true'
+        if: needs.scope.outputs.run_browser == 'true'
       - run: npx --no-install playwright install chromium
-        if: steps.browser_scope.outputs.run_browser == 'true'
+        if: needs.scope.outputs.run_browser == 'true'
       - run: node scripts/enforcement/run-visual-tests.js --workers=2 --grep @screenshot
-        if: steps.browser_scope.outputs.run_browser == 'true'
+        if: needs.scope.outputs.run_browser == 'true'
       - name: Upload visual results
-        if: ${{ !cancelled() && steps.browser_scope.outputs.run_browser == 'true' }}
+        if: ${{ !cancelled() && needs.scope.outputs.run_browser == 'true' }}
         uses: actions/upload-artifact@v7
         with:
           name: visual-results
@@ -117,10 +141,10 @@ jobs:
           if-no-files-found: error
           retention-days: 7
       - run: node scripts/enforcement/capture-visual-proof.js
-        if: failure() && steps.browser_scope.outputs.run_browser == 'true'
+        if: failure() && needs.scope.outputs.run_browser == 'true'
 
       - name: Upload visual proof bundle
-        if: failure() && steps.browser_scope.outputs.run_browser == 'true'
+        if: failure() && needs.scope.outputs.run_browser == 'true'
         uses: actions/upload-artifact@v7
         with:
           name: visual-proof-bundle
@@ -128,7 +152,7 @@ jobs:
           retention-days: 7
 
       - name: Upload Playwright report
-        if: failure() && steps.browser_scope.outputs.run_browser == 'true'
+        if: failure() && needs.scope.outputs.run_browser == 'true'
         uses: actions/upload-artifact@v7
         with:
           name: playwright-report

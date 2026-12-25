@@ -14,35 +14,60 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  e2e-flows:
-    # Always hosted macOS (free: public repo). Agent PRs carry Sawyer's account, so
-    # routing by actor sent them all to his Mac, where they queued when it was off.
-    runs-on: macos-latest
-    timeout-minutes: 20
-
+  scope:
+    name: Determine e2e-flows scope
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      run_browser: ${{ steps.browser_scope.outputs.run_browser }}
     steps:
       - uses: actions/checkout@v7
         with:
-          fetch-depth: 0
+          # Synthetic merge and both parents. No historical site assets needed.
+          fetch-depth: 2
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/enforcement/browser-scope.js
+            /scripts/perf/performance-scope.js
 
       - name: Determine browser scope
         id: browser_scope
         run: node scripts/enforcement/browser-scope.js
 
+  e2e-flows:
+    needs: scope
+    if: "!cancelled()"
+    runs-on: ${{ needs.scope.outputs.run_browser == 'true' && 'macos-latest' || 'ubuntu-latest' }}
+    timeout-minutes: 20
+
+    steps:
+      - name: Require a valid scope decision
+        if: needs.scope.result != 'success' || (needs.scope.outputs.run_browser != 'true' && needs.scope.outputs.run_browser != 'false')
+        run: exit 1
+
+      - uses: actions/checkout@v7
+        if: needs.scope.outputs.run_browser == 'true'
+        with:
+          fetch-depth: 0
+          filter: blob:none
+
+      - run: bash scripts/enforcement/prefetch-page-history.sh
+        if: needs.scope.outputs.run_browser == 'true'
+
       - uses: actions/setup-node@v7
-        if: steps.browser_scope.outputs.run_browser == 'true'
+        if: needs.scope.outputs.run_browser == 'true'
         with:
           node-version-file: ".nvmrc"
 
       - run: npm ci
-        if: steps.browser_scope.outputs.run_browser == 'true'
+        if: needs.scope.outputs.run_browser == 'true'
       - run: npx --no-install e2e-web install chromium
-        if: steps.browser_scope.outputs.run_browser == 'true'
+        if: needs.scope.outputs.run_browser == 'true'
       - run: npm run test:e2e
-        if: steps.browser_scope.outputs.run_browser == 'true'
+        if: needs.scope.outputs.run_browser == 'true'
 
       - name: Upload e2e logs
-        if: failure() && steps.browser_scope.outputs.run_browser == 'true'
+        if: failure() && needs.scope.outputs.run_browser == 'true'
         uses: actions/upload-artifact@v7
         with:
           name: e2e-logs

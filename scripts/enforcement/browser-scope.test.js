@@ -74,29 +74,46 @@ test("the browser suites report on every PR and skip only what the scope says", 
     );
     assert.deepEqual(workflow.on, { pull_request: { branches: ["main"] } }, `${file}: no paths filter`);
     // visual-job-split.test.js covers browser-functional, which only reports the split.
-    const suites = Object.entries(workflow.jobs).filter(([name]) => name !== "browser-functional");
+    const suites = Object.entries(workflow.jobs).filter(([name]) => name !== "browser-functional" && name !== "scope");
     assert.deepEqual(suites.map(([name]) => name), jobs);
+    const scope = workflow.jobs.scope;
+    assert.equal(scope.outputs.run_browser, "${{ steps.browser_scope.outputs.run_browser }}");
+    const [scan, classify] = scope.steps;
+    assert.match(scan.uses, /^actions\/checkout@/);
+    assert.equal(scan.with["fetch-depth"], 2);
+    assert.equal(classify.id, "browser_scope");
+    assert.equal(classify.run, "node scripts/enforcement/browser-scope.js");
     for (const [name, job] of suites) {
-      assert.equal(job.if, undefined, `${name} always reports`);
-      assert.equal(job.name, undefined, `${name} is the check name`);
-      const [checkout, scope, ...rest] = job.steps;
-      assert.match(checkout.uses, /^actions\/checkout@/);
-      assert.equal(checkout.with["fetch-depth"], 0, "the scope needs the base commit");
-      assert.deepEqual(scope, {
-        name: "Determine browser scope", id: "browser_scope", run: "node scripts/enforcement/browser-scope.js",
-      });
-      // What GitHub runs after the scope step: a plain condition also needs success().
+      assert.equal(job.needs, "scope");
+      assert.equal(job.if, "!cancelled()", name);
+      assert.equal(job.name, undefined, name);
+      const [guard, ...rest] = job.steps;
+      assert.equal(guard.run, "exit 1");
+      for (const [result, value, reject] of [
+        ["success", "true", false], ["success", "false", false], ["success", "", true],
+        ["failure", "false", true], ["skipped", "", true], ["cancelled", "true", true],
+      ]) {
+        assert.equal(vm.runInNewContext(guard.if, {
+          needs: { scope: { result, outputs: { run_browser: value } } },
+        }), reject, name);
+      }
+      assert.match(rest[0].uses, /^actions\/checkout@/);
+      assert.equal(rest[0].with["fetch-depth"], 0, "site builds need history");
       const ran = (outputs, failed) => rest.filter((step) => {
         assert.ok(step.if, `${name}: ${step.run || step.uses} must follow the scope`);
         const expression = step.if.replace(/^\$\{\{\s*|\s*\}\}$/g, "");
         const wanted = vm.runInNewContext(expression, {
-          steps: { browser_scope: { outputs } }, failure: () => failed, cancelled: () => false,
+          needs: { scope: { outputs } }, failure: () => failed, cancelled: () => false,
         });
         return wanted && (!failed || /failure\(\)|cancelled\(\)/.test(expression));
       });
       assert.deepEqual(ran({ run_browser: "false" }, false), [], `${name}: nothing runs for docs`);
       assert.deepEqual(ran({}, true), [], `${name}: nothing runs after a failed scope`);
       const suite = ran({ run_browser: "true" }, false).map((step) => step.run).filter(Boolean);
+      if (name === "e2e-flows") {
+        assert.equal(rest[0].with.filter, "blob:none");
+        assert.equal(suite.shift(), "bash scripts/enforcement/prefetch-page-history.sh");
+      }
       assert.equal(suite.length, 3, `${name}: install, browser, suite`);
       assert.match(suite[2], /run-visual-tests\.js|npm run test:e2e/);
       const uploads = rest.filter((step) => /upload-artifact/.test(step.uses || ""));

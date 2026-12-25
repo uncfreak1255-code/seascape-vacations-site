@@ -76,7 +76,7 @@ to reproduce the measured concurrency. CI uploads the native JSON results as
 alongside each job's failure reports. The visual workflow retains its existing checkout because its
 blobless trial did not establish a repeatable benefit.
 
-The hosted release and performance jobs keep full commit history for range
+The hosted release, E2E and performance jobs keep full commit history for range
 checks and page dates. They defer historical file contents during checkout and
 fetch the versions Eleventy needs for per-page dates in one batch before a
 build. A PR confined to Markdown documentation or test entry points skips the
@@ -85,12 +85,12 @@ performance build and Lighthouse. The exact file patterns are in
 workflow configuration, and unknown paths still trigger the full audit.
 Scheduled and manual runs always audit all configured routes.
 
-The three browser jobs decide the same way through
+Each browser workflow checks the merge and both parents on Ubuntu before reserving Macs. Both use
 `scripts/enforcement/browser-scope.js`, except that any change under `tests/`
 runs them. Green with the suite steps skipped means the PR changed only
 documentation or the unit tests listed in `performance-scope.js`; other paths,
 `scripts/live/` tests included, run the suite. When the script cannot read the changed files, the
-job fails at "Determine browser scope".
+scope step fails and the reporting jobs reject a failed or missing decision.
 
 The `main-protection` ruleset on `main` requires exactly five status checks:
 `build`, `release-safety`, `performance-budget`, `browser-functional` and
@@ -103,8 +103,8 @@ before that check can report.
 | --- | --- | --- | --- | --- |
 | `release-safety.yml` | `release-safety`, then `build` | every PR to `main` and every push to `main` | `ubuntu-latest` | yes, both |
 | `performance-budget.yml` | `performance-budget` | every PR to `main` (no paths filter, so it always reports), daily 09:17 UTC, manual | `ubuntu-latest` | yes; docs/test-only PRs report without running Lighthouse |
-| `playwright-visual.yml` (Playwright Visual Gate) | `browser-functional-shard` (three) and `visual-regression`, in parallel, then `browser-functional` | every PR to `main` (no paths filter, so both always report) | `macos-latest` for every PR; `browser-functional` itself on `ubuntu-latest` | `browser-functional` yes, the shards only through it, `visual-regression` no; docs/unit-test-only PRs report without running the suite |
-| `e2e-flows.yml` (E2E Guest Flows) | `e2e-flows` | every PR to `main` (no paths filter, so it always reports) | `macos-latest` for every PR | yes; docs/unit-test-only PRs report without running the suite |
+| `playwright-visual.yml` (Playwright Visual Gate) | `browser-functional-shard` (three) and `visual-regression`, in parallel, then `browser-functional` | every PR to `main` (no paths filter, so both always report) | `ubuntu-latest` for scope and docs/unit-only reports, `macos-latest` for browser runs; `browser-functional` itself on `ubuntu-latest` | `browser-functional` yes, the shards only through it, `visual-regression` no; docs/unit-test-only PRs report without running the suite |
+| `e2e-flows.yml` (E2E Guest Flows) | `e2e-flows` | every PR to `main` (no paths filter, so it always reports) | `ubuntu-latest` for scope and docs/unit-only reports, `macos-latest` for browser runs | yes; docs/unit-test-only PRs report without running the suite |
 | `preview-surface.yml` | `preview-surface` | every PR to `main` | `ubuntu-latest` | no, by design |
 | `pr-file-overlap.yml` | `pr-file-overlap` | every PR event to `main`, including close; warning only | `ubuntu-latest` | no; names other open PRs that change the same files and never blocks merge. Drafts, Dependabot PRs and lockfile-only overlap are ignored |
 | `sawyer-hold.yml` | `sawyer-hold` | every PR event, label added or removed included; runs the base copy (`pull_request_target`) | `ubuntu-latest` | not yet; fails while a hold label such as `needs-sawyer` or `do-not-merge` is on. Joins the `main` ruleset after its first green runs (Sawyer approved, 2026-12-11) |
