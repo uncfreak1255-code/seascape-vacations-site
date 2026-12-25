@@ -8,8 +8,7 @@ window, `scripts/enforcement/page-settle-gate.js` fails a release range that
 edits its sources unless a commit carries a `Settle-Override: <reason>` trailer.
 Add an entry in the PR that ships a title, meta, heading or body change meant to
 move rankings or that improves a `/stays/`, `/properties/` or `/property-management/` page; the gate reads the JSON at the range base, so the shipping PR is
-not blocked by its own entry. Remove an entry once its window has passed and the
-readback is recorded.
+not blocked by its own entry.
 
 Verdict tracking (Sawyer, 2026-11-20, agent-issues #80): each entry also carries
 `kind`, `baseline`, `verdictDue` (rounded up to a Monday; the Monday verdict task
@@ -49,6 +48,17 @@ same window as a `baseline` row. Query-level figures are outside the log.
 publish that contains the change; `shipped` is the settle-gate switch; leave it
 null for shared source files and put the live date in `live`. Fact fixes are in
 `liveChecks`, which the gate does not read.
+
+## Closed rows
+
+`docs/status/page-ledger-verdicts.json`, which `verdictsFile` names, holds
+finished rows so the ledger keeps room for open ones. In the PR that writes a
+row's last verdict, move the whole row there unchanged. A row stays in the
+ledger while `finalVerdictDue` or a dated watch in its note is still ahead. The
+gate reads both files, so a moved row holds its page until its window ends.
+Before moving a row that has a prediction, confirm `scripts/seo_desk.py` on
+seascape-analytics `main` reads `verdictsFile`; until it does, the move makes
+the Desk hold every candidate for an unmatched prediction.
 
 ## Predictions
 

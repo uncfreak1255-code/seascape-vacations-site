@@ -6,7 +6,8 @@ const fs = require("node:fs");
 const path = require("node:path");
 const fallback = require("../../src/_data/properties-fallback.json");
 const pages = require("../../src/_data/seoPages.json");
-const ledger = require("../../docs/status/page-ledger.json");
+const { readPageLedger } = require("./page-ledger");
+const ledger = readPageLedger();
 const { applyStayFacts } = require("../../src/_data/stayFacts");
 
 const SLUG = "bradenton-vacation-rentals";
