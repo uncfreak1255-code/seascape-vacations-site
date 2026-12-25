@@ -29,7 +29,7 @@ Every decision below exists because the aggregate of invisible correctness creat
 
 People select tools based on the overall experience, not just functionality. Good defaults and good animations are real differentiators. Beauty is underutilized in software. Use it as leverage to stand out.
 
-## Review Format (Required)
+## Review Format
 
 When reviewing UI code, report findings as one markdown table with Before / After / Why columns, one row per issue:
 
@@ -89,7 +89,7 @@ Is the element entering or exiting?
       Yes → linear
     Default → ease-out
 
-**Critical: use custom easing curves.** The built-in CSS easings are too weak. They lack the punch that makes animations feel intentional.
+**Use custom easing curves.** The built-in CSS easings are too weak. They lack the punch that makes animations feel intentional.
 
 ```css
 /* Strong ease-out for UI interactions */

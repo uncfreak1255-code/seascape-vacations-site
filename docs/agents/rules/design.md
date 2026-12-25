@@ -116,8 +116,8 @@ Claude loads it when it reads a file matching `paths:` above, through the
   checked on the rendered page; no new script or heavy asset past
   `npm run perf:budget`; reader copy that names no software or vendor. A version
   shown only as prose is not ready.
-- Claude: of Emil's sixteen skills only `emil-design-eng` and `mobile-native`
-  load on their own. For the other fourteen, open
+- Claude: of Emil's nineteen skills only `ask-emil`, `emil-design-eng`,
+  `mobile-native` and `prototype` load on their own. For the other fifteen, open
   `.claude/skills/ask-emil/SKILL.md`, which maps them by task, then read the
   `SKILL.md` in the folder it names. Codex reads the same files directly.
 - Claude: when you delegate UI or visual work, run that subagent with

@@ -294,3 +294,12 @@ symlinks, outside this repo; do not add a second repo-local skill pack.
 context/report tools join the existing reads; paid lookups, publication,
 deletes and new checks stay excluded. This changes tool availability, not
 Seascape strategy, measurement ownership or website publication authority.
+
+### 2026-12-25 — Emil refresh and listing
+
+**KEEP** the set, moved to the pin in `NOTICE.design-skills`, plus `ui-research`,
+`fix-layout-shift` and `interrupt-ui`. `ask-emil` and `prototype` are now listed:
+hidden, nothing led an agent to them unless a person typed the name. The other
+fifteen stay hidden, because the listing budget is shared with this repo's own
+skills. A desktop-app worktree reads skills from the main checkout, so a skill
+change loads only after it merges and that checkout is pulled.

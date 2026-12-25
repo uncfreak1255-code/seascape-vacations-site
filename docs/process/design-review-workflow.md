@@ -55,7 +55,10 @@ That includes:
   a stylesheet listed in `scripts/design/design-sync/stylesheets.js`
   (including `trip-sheet.css`, which holds the phone rules, and
   `trip-sheet-cards.css`, which is joined into it), a `docs/design/`
-  file `DESIGN.md` links, or the guest partials.
+  file `DESIGN.md` links, or the guest partials. `npm run design:sync:stale` lists
+  what changed since the last push, and `verify:release` prints the same warning.
+  After a push, run it with `-- --record` on the merged commit and commit
+  `last-sync.json`.
   The project's `colors_and_type.css`, `design-system/`, `ui_kits/`,
   `explorations/` and `live-mockup/` folders are pre-v4 history and never
   a source. Sawyer's approval of a Claude Design mock is the implementation
