@@ -199,7 +199,7 @@ alone is insufficient. Keep the current dated read until a verified receipt
 replaces it.
 
 After the held-guide release, **seascape-vacations-site** owns existing-page
-fixes and verdict passes in `docs/status/page-ledger.json` (shelling `#806`
+fixes and verdict passes per `docs/status/page-ledger.md` (shelling `#806`
 `keep-no-lift` **2026-11-30**; `#985`/`#998`/`#984` final `keep-no-lift`
 **2026-12-21**, confounded — `docs/status/held-guides-2026-12-21-readback.json`),
 and **seascape-hub** owns permissioned owner-intake signals meeting the

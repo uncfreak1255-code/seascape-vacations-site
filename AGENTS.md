@@ -15,7 +15,7 @@ approval recorded in the owning repo. No agent issues a refund, even with approv
 - An output that is not a website page (owner statement, email, document, deck): `brand/README.md` (the `seascape-brand` skill)
 - Public copy or SEO copy: `CONTENT.md` first, then select the brief through `docs/briefs/README.md`, then the content gate
 - Behavior diagnosis, a focused fix or tests: `docs/status/current-state.md` -> Code map names each flow's source and existing tests
-- Measured SEO expansion, title or meta rewrites, or prioritizing from analytics: `docs/status/next-batch.md`, the canonical reread handoff surface for measurement truth, `docs/status/page-ledger.json` for each existing page's settle window and keep-or-revert verdict before editing it, `docs/status/current-state.md`, the matching brief and `docs/portfolio/` file, and the `next-batch-gate` skill
+- Measured SEO expansion, title or meta rewrites, or prioritizing from analytics: `docs/status/next-batch.md`, the canonical reread handoff surface for measurement truth, `docs/status/page-ledger.json` (finished rows: `page-ledger-verdicts.json`) for each existing page's settle window and keep-or-revert verdict before editing it, `docs/status/current-state.md`, the matching brief and `docs/portfolio/` file, and the `next-batch-gate` skill
 - Business-priority, experiment or capability-trial advice: `docs/process/learning-contract.md`
 - Browser, DOM, screenshots, Playwright, web search, desktop automation: `docs/process/agent-evidence-routing.md` first
 - Commit, push, PR or merge: review the diff, then `docs/process/git-session-rules.md`, `docs/process/before-merge-checklist.md`, and after merge `docs/process/post-merge-runtime-proof-checklist.md`

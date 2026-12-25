@@ -2,6 +2,7 @@ const fs = require("fs");
 const path = require("path");
 const test = require("node:test");
 const assert = require("node:assert/strict");
+const { readPageLedger } = require("./page-ledger");
 
 const projectRoot = path.resolve(__dirname, "..", "..");
 const read = (rel) => JSON.parse(fs.readFileSync(path.join(projectRoot, rel), "utf8"));
@@ -37,7 +38,7 @@ function assertPredictions(ledger, doc) {
 }
 
 test("page-ledger names its predictions file and every prediction is well formed", () => {
-  const ledger = read("docs/status/page-ledger.json");
+  const ledger = readPageLedger();
   assert.equal(ledger.predictionsFile, "docs/status/page-ledger-predictions.json");
   assertPredictions(ledger, read(ledger.predictionsFile));
 });

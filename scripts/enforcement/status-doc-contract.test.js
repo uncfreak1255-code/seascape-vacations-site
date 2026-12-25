@@ -2,6 +2,7 @@ const fs = require("fs");
 const path = require("path");
 const test = require("node:test");
 const assert = require("node:assert/strict");
+const { readPageLedger } = require("./page-ledger");
 const { createHash } = require("node:crypto");
 const { MAX_BYTES } = require("./check-staged-file-size");
 const { uncitedAnalyticsLines } = require("./sync-next-batch-from-analytics-receipt");
@@ -199,12 +200,6 @@ function assertVerdictRows(doc) {
   }
 }
 
-function readAllLedgerRows() {
-  const ledger = JSON.parse(read("docs/status/page-ledger.json"));
-  const closed = JSON.parse(read(ledger.verdictsFile));
-  return { ...ledger, pages: [...ledger.pages, ...closed.pages] };
-}
-
 test("the verdicts file holds only rows whose final verdict is written", () => {
   const ledger = JSON.parse(read("docs/status/page-ledger.json"));
   assert.equal(ledger.verdictsFile, "docs/status/page-ledger-verdicts.json");
@@ -266,7 +261,7 @@ function assertHeldGuidesTrackedInLedger(ledger, requiredGuides) {
 }
 
 test("page-ledger tracks all four former held guides including shelling after 2026-12-21 release", () => {
-  const ledger = readAllLedgerRows();
+  const ledger = readPageLedger();
   assertHeldGuidesTrackedInLedger(ledger, HELD_GUIDES);
   const bestTime = ledger.pages.find((page) => page.route === "/guides/best-time-visit-anna-maria-island/");
   const weather = ledger.pages.find((page) => page.route === "/guides/anna-maria-island-weather/");
@@ -311,7 +306,7 @@ test("held-guide ledger guard fails closed on empty input or missing shelling ro
     () => assertHeldGuidesTrackedInLedger({ pages: [{ route: "/guides/a/" }] }, []),
     /required held guides list is required/
   );
-  const ledger = readAllLedgerRows();
+  const ledger = readPageLedger();
   const withoutShelling = {
     ...ledger,
     pages: ledger.pages.filter((page) => page.route !== "/guides/shelling-guide-florida/")

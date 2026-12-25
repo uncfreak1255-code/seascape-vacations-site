@@ -53,7 +53,7 @@ test("Rainy Day Where to stay box pairs The Coastal and Sarasota Luxe on a white
 });
 
 test("Rainy Day page-ledger entry records frozen 2026-11-30 baseline and 4w/12w re-checks", () => {
-  const ledger = JSON.parse(read("docs/status/page-ledger.json"));
+  const ledger = require("./page-ledger").readPageLedger();
   const entry = ledger.pages.find((page) => page.route === "/guides/rainy-day-activities-bradenton-sarasota/");
   assert.ok(entry, "page-ledger.json must track /guides/rainy-day-activities-bradenton-sarasota/");
   assert.equal(entry.verdictDue, "2026-12-28");
