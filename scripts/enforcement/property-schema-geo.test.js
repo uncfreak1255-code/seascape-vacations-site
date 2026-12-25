@@ -5,6 +5,7 @@ const assert = require("node:assert/strict");
 const fallbackProperties = require("../../src/_data/properties-fallback.json");
 const { normalizeProperties } = require("../../src/_data/properties");
 const staysPages = require("../../src/_data/staysPages");
+const { requireBuiltFile } = require("./fail-closed");
 
 const siteRoot = path.join(__dirname, "../../_site");
 
@@ -52,8 +53,10 @@ test("every home listed in a built stays ItemList carries coordinates and a post
   assert.ok(pages.length, "expected stays pages with listed homes");
   let checked = 0;
   for (const page of pages) {
-    const builtPath = path.join(siteRoot, "stays", page.slug, "index.html");
-    if (!fs.existsSync(builtPath)) continue;
+    const builtPath = requireBuiltFile(
+      path.join(siteRoot, "stays", page.slug, "index.html"),
+      "property-schema-geo.test.js"
+    );
     const html = fs.readFileSync(builtPath, "utf8");
     // Google requires 5+ decimal places; check the raw literal because JSON.parse drops trailing zeros.
     assert.doesNotMatch(html, /"(latitude|longitude)":\s*-?\d+(\.\d{0,4})?[,\s}]/, `/stays/${page.slug}/ has a coordinate under 5 decimals`);

@@ -18,6 +18,17 @@ function refuseSkip(owner, detail) {
   throw new Error(skipMessage(owner, detail));
 }
 
+function requireBuiltFile(absolutePath, owner) {
+  const target = String(absolutePath || "").trim();
+  if (!target) {
+    refuseSkip(owner, "built file path is empty; run npm run build");
+  }
+  if (!fs.existsSync(target)) {
+    refuseSkip(owner, `built file missing at ${target}; run npm run build`);
+  }
+  return target;
+}
+
 function sourceHasRunnableTest(source, title) {
   const escaped = String(title).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   const declaration = new RegExp(`^\\s*test\\(\\s*(["'\`])${escaped}\\1`);
@@ -90,5 +101,6 @@ module.exports = {
   findProveRedTest,
   listProveRedTestFiles,
   refuseSkip,
+  requireBuiltFile,
   skipMessage
 };
