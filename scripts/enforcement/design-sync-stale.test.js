@@ -23,6 +23,7 @@ test('every repo file the build opens is watched', () => {
   const out = '.design-sync/stale-inputs-test';
   const log = path.join(root, out, '..', 'stale-inputs-test.log');
   const hook = path.join(root, 'scripts/enforcement/fixtures/record-file-reads.js');
+  fs.mkdirSync(path.dirname(log), { recursive: true });
   fs.rmSync(log, { force: true });
   const built = spawnSync(process.execPath, ['--require', hook, 'scripts/design/design-sync/build.js', '--out', out], {
     cwd: root, encoding: 'utf8', env: { ...process.env, READS_LOG: log }
