@@ -7,6 +7,8 @@ const { spawnSync } = require('node:child_process');
 const { bundleSources, checkSync, mergedCommit, message } = require('../design/design-sync/stale-check');
 
 const root = path.resolve(__dirname, '../..');
+// A git hook sets GIT_DIR and friends, which would point the temp repo below at this one.
+for (const name of Object.keys(process.env)) if (name.startsWith('GIT_')) delete process.env[name];
 
 test('every watched source exists and covers the rules, sheets, linked docs and partials', () => {
   const sources = bundleSources();
