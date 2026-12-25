@@ -8,6 +8,7 @@ const site = require("../../src/_data/site.json");
 const fallbackProperties = require("../../src/_data/properties-fallback.json");
 const staysPages = require("../../src/_data/staysPages");
 const { extractJsonLdObjects } = require("./rendered-route-contract");
+const { requireBuiltFile } = require("./fail-closed");
 
 const ORG_ID = `${site.url}/#organization`;
 const siteRoot = path.join(projectRoot, "_site");
@@ -72,8 +73,10 @@ test("every built stays ItemList VacationRental brand points at Organization and
 
   let checked = 0;
   for (const page of pages) {
-    const builtPath = path.join(siteRoot, "stays", page.slug, "index.html");
-    if (!fs.existsSync(builtPath)) continue;
+    const builtPath = requireBuiltFile(
+      path.join(siteRoot, "stays", page.slug, "index.html"),
+      "vacationrental-brand-link.test.js"
+    );
 
     const html = fs.readFileSync(builtPath, "utf8");
     const relativePath = `stays/${page.slug}/index.html`;
