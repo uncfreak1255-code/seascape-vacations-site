@@ -1,13 +1,13 @@
 # Brief: put omitted public pages on the content-lint path list
 
 - lifecycle: active — accuracy and voice repair under Sawyer's November 18 standing SEO rule (#1008). Set to completed with the merged PR number when it lands. Source completion is not proof that it is live.
-- task scope: add About, guest support, concierge and 404 to the content-lint public path list, and replace About's banned "cleaner handoffs" wording with "local handoffs". Title, meta, H1, routes, schema, booking and pricing stay put.
+- task scope: add About, guest support, concierge and 404 to the content-lint public path list, and replace About's "cleaner handoffs" sentence with plain wording. On Sawyer's yes (December 25, 2026), also ban "handoff" and "proxy" on every public page, and reword the places that used them: About, the weather guide body and the stay and owner entries in `src/_data/seoPages.json`. Page-level search descriptions stay as they are. Title, meta, H1, routes, schema, booking and pricing stay put.
 - persona: a guest reading About to see how the local team handles a stay
 - primary keyword: seascape vacations about
 - secondary keywords: seascape vacations bradenton, local vacation rental manager
 - audience pattern: a reader opens About to confirm the operator is local
 - proof source: `scripts/enforcement/content-voice-paths.js` omitted these pages. About kept `\bcleaner\b` from 97c1b6a3 through later About edits in #1200, #1156, #1134 and #1066. #1034 already added `/reviews/` after the same path hole.
-- offer claim: not owner-lane
+- offer claim: `seascape-hub/context/owner-offer.md`; wording only, no owner claim added or changed
 - required internal links: /properties/, /reviews/
 - CTA target: unchanged About page links to properties and reviews
 - anti-claims: no new portfolio, rating, fee or savings claim; keep the Miramar Beach resort distinction
@@ -16,7 +16,7 @@
 - guardrail event: none
 - entry criteria: About copy used the banned word "cleaner" while About was outside `PUBLIC_CONTENT_PATTERNS`
 - readback window: after the first regular production publish containing this change
-- decision rule: keep when About stays on the lint path list and the live sentence no longer uses "cleaner"; a problem leads to a forward correction
+- decision rule: keep when About stays on the lint path list and no public page uses "cleaner", "handoff" or "proxy" in reader copy; a problem leads to a forward correction
 
 ## Gate 0 Search And Attack Receipt
 
@@ -49,5 +49,10 @@
 ## Source Files Changed In This Batch
 
 - `src/about-us/index.njk`
+- `src/guides/anna-maria-island-weather.html`
+- `src/_data/seoPages.json`
+- `scripts/enforcement/content-voice-reader-phrases.js`
+- `scripts/enforcement/content-voice-reader-phrases.test.js`
+- `scripts/enforcement/content-voice-sitewide-words.test.js`
 - `scripts/enforcement/content-voice-paths.js`
 - `scripts/enforcement/content-lint-public-paths.test.js`

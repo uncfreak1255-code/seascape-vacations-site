@@ -94,9 +94,9 @@ permalink: "/guides/anna-maria-island-weather/"
     <section class="hero">
       <span class="hero-badge">{{ uiLabel('weather', 'Weather Guide') }}</span>
       <h1>Anna Maria Island Weather by Month</h1>
-      <p><strong>Reviewed August 19, 2026.</strong> Monthly climate normals, a nearby Gulf water proxy, and practical storm safety.</p>
+      <p><strong>Reviewed August 19, 2026.</strong> Monthly climate normals, nearby water temperatures, and practical storm safety.</p>
       <section class="answer" aria-label="Quick answer">
-        <strong>Quick answer:</strong> Late fall through spring has milder air and lower monthly rainfall in the nearby NOAA normals. Summer has the warmest Gulf water proxy and the most rain days. Choose the month that fits your heat, water, rain, and storm-season tolerance.
+        <strong>Quick answer:</strong> Late fall through spring has milder air and lower monthly rainfall in the nearby NOAA normals. Summer has the warmest water and the most rain days. Choose the month that fits your heat, water, rain, and storm-season tolerance.
       </section>
     </section>
     <article class="container article-text">
@@ -119,14 +119,14 @@ permalink: "/guides/anna-maria-island-weather/"
       </figure>
 
       <section class="source-note" aria-label="Data sources">
-        <strong>How to read the table:</strong> Air temperature and rainfall use NOAA 1991–2020 normals for Sarasota-Bradenton Airport, station <strong>USW00012871</strong>. Water temperature uses NOAA station <strong>8726384 at Port Manatee</strong> as a nearby Gulf proxy. Port Manatee is not an Anna Maria Island beach or surf reading, and daily conditions can differ from monthly means.
+        <strong>How to read the table:</strong> Air temperature and rainfall use NOAA 1991–2020 normals for Sarasota-Bradenton Airport, station <strong>USW00012871</strong>. Water temperature is measured at NOAA station <strong>8726384 at Port Manatee</strong>. That is nearby, but it is not an Anna Maria Island beach or surf reading, and daily conditions can differ from monthly means.
       </section>
 
       <h2>Month-by-month weather</h2>
       <p class="table-hint">Swipe the table to compare rainfall and water columns.</p>
       <div class="table-wrap" role="region" aria-label="Scrollable monthly weather table" tabindex="0">
         <table class="weather-table">
-          <thead><tr><th>Month</th><th>Normal high °F</th><th>Normal low °F</th><th>Rain in</th><th>Rain days ≥0.01 in</th><th>Water proxy °F</th></tr></thead>
+          <thead><tr><th>Month</th><th>Normal high °F</th><th>Normal low °F</th><th>Rain in</th><th>Rain days ≥0.01 in</th><th>Water °F</th></tr></thead>
           <tbody>
             {% for month in weatherClimate %}
             <tr><td>{{ month.month }}</td><td>{{ month.high }}</td><td>{{ month.low }}</td><td>{{ month.rain }}</td><td>{{ month.rainDays }}</td><td>{{ month.water }}</td></tr>
@@ -139,8 +139,8 @@ permalink: "/guides/anna-maria-island-weather/"
 {% set stayHereGuide = "anna-maria-island-weather" %}{% include "partials/guide-stay-here.njk" %}
       <h2>What changes through the year</h2>
       <div class="season-grid">
-        <section class="season-card"><h3>December through February</h3><p>Normal highs range from 72.5°F to 75.2°F. Pack a light layer for mornings and evenings. The Port Manatee water proxy averages 62.7°F to 67.2°F.</p></section>
-        <section class="season-card"><h3>March through May</h3><p>Normal highs rise from 78.2°F in March to 87.5°F in May. Monthly rainfall remains below 3 inches in these station normals, while the water proxy rises from 70.9°F to 82.3°F.</p></section>
+        <section class="season-card"><h3>December through February</h3><p>Normal highs range from 72.5°F to 75.2°F. Pack a light layer for mornings and evenings. Water at Port Manatee averages 62.7°F to 67.2°F.</p></section>
+        <section class="season-card"><h3>March through May</h3><p>Normal highs rise from 78.2°F in March to 87.5°F in May. Monthly rainfall remains below 3 inches in these station normals, while the water at Port Manatee warms from 70.9°F to 82.3°F.</p></section>
         <section class="season-card"><h3>June through September</h3><p>Normal highs stay near 90°F or above. Rainfall and rain-day counts are highest in this period. Pack light clothing, sun protection, and a plan to leave the beach when thunder develops.</p></section>
         <section class="season-card"><h3>October and November</h3><p>Normal highs fall from 86.3°F to 80.0°F, and monthly rainfall drops below 3 inches in the station normals. Both months remain within Atlantic hurricane season until November 30.</p></section>
       </div>

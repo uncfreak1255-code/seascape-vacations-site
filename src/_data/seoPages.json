@@ -3058,7 +3058,7 @@
         },
         {
           "question": "What's the check-in/check-out process?",
-          "answer": "Contactless keypad entry \u2014 no waiting for key handoffs. Check-in time is typically 4 PM, check-out at 10 AM. Exact times and entry codes are sent before your arrival."
+          "answer": "You let yourself in with a keypad code, so there is no waiting for keys. Check-in time is typically 4 PM, check-out at 10 AM. Exact times and entry codes are sent before your arrival."
         },
         {
           "question": "Can I extend my week-long stay?",
@@ -3247,7 +3247,7 @@
         },
         {
           "question": "How do I check-in for a last-minute stay?",
-          "answer": "We use contactless keypad entry, so there's no need to coordinate key handoffs. Once booked, you receive your entry code, WiFi password, and arrival instructions via email. Our local team ensures the property is guest-ready, so even last-minute arrivals walk into a spotless, fully prepared home."
+          "answer": "We use contactless keypad entry, so there are no keys to pick up. Once booked, you receive your entry code, WiFi password, and arrival instructions via email. Our local team ensures the property is guest-ready, so even last-minute arrivals walk into a spotless, fully prepared home."
         },
         {
           "question": "Is the Gulf Coast good for spontaneous trips?",
@@ -4183,7 +4183,7 @@
       ],
       "objectionsTag": "Owner Objections",
       "objectionsTitle": "The AMI objections that actually matter",
-      "objectionsSubtitle": "Good island owners worry about handoff risk, rate integrity, and whether lower fees just mean thinner service.",
+      "objectionsSubtitle": "Good island owners worry about what happens to their bookings during a switch, who sets the rates, and whether lower fees just mean thinner service.",
       "objections": [
         {
           "question": "A lower management fee sounds nice. Does service drop with it?",
@@ -4191,7 +4191,7 @@
         },
         {
           "question": "What if I already have peak-season bookings on the calendar?",
-          "answer": "That is normal. The handoff plan should preserve confirmed reservations, transfer operating context, and improve the setup around those stays rather than forcing a needless reset."
+          "answer": "That is normal. A good plan keeps your confirmed reservations, passes along what a new manager needs to know about your home, and improves the setup around those stays without starting over."
         },
         {
           "question": "How do I know you will not just underprice the home to look busy?",
@@ -4222,7 +4222,7 @@
         },
         {
           "q": "What happens if I already have high-season bookings on the calendar?",
-          "a": "That is normal. A proper handoff protects live reservations, preserves guest communication context, and upgrades the operation around those stays instead of blowing up the calendar just to change managers."
+          "a": "That is normal. A good switch protects the reservations you already have, keeps the history of guest messages, and improves how the home is run around those stays. Changing managers should not blow up the calendar."
         },
         {
           "q": "Does direct booking really matter for an island home?",
@@ -4619,10 +4619,10 @@
       "title": "Switch Vacation Rental Management Company",
       "h1": "How To Switch Vacation Rental Management Companies Without Losing Booking Momentum",
       "description": "Planning to replace your vacation rental manager? See the warning signs, handoff risks, and the owner-income problems Seascape audits before any transition.",
-      "intro": "Most owners wait too long to switch because they assume the handoff will wreck the calendar. The bigger risk is usually staying with an operator that keeps wearing down rate, reviews, and owner trust.",
+      "intro": "Most owners wait too long to switch because they assume changing managers will wreck the calendar. The bigger risk is usually staying with an operator that keeps wearing down rate, reviews, and owner trust.",
       "benefits": [
         "Transition map built around confirmed reservations and guest continuity",
-        "Audit of pricing, booking channels, statements, and vendor handoffs before day one",
+        "Audit of pricing, booking channels, statements, and vendor arrangements before day one",
         "Property-specific fee structure instead of one-size-fits-all pricing",
         "Owner reporting that shows what changed in the first 30, 60, and 90 days",
         "Local operating team rather than remote escalation loops and vague ticketing",
@@ -4647,7 +4647,7 @@
         {
           "value": "30 / 60 / 90",
           "label": "Transition checkpoints",
-          "detail": "The handoff plan should show what changes first and how the owner will see progress."
+          "detail": "The plan should show what changes first and how you will see progress."
         }
       ],
       "marketReality": {
@@ -4676,7 +4676,7 @@
         },
         {
           "title": "Transition map",
-          "body": "We set the handoff around active reservations, guest communication, and the operational risks tied to the property."
+          "body": "We plan the switch around active reservations, guest messages, and the day-to-day risks at your property."
         },
         {
           "title": "First-90-day cleanup",
@@ -4686,7 +4686,7 @@
       "objections": [
         {
           "question": "Will I lose current bookings if I switch managers?",
-          "answer": "Not if the transition is handled correctly. The handoff should be built around confirmed reservations, guest communication continuity, and careful access transfer rather than a reset for the sake of a reset."
+          "answer": "Not if the switch is handled correctly. It should be planned around your confirmed reservations, with steady guest communication and a careful transfer of access."
         },
         {
           "question": "Do I have to relist everything from scratch?",
@@ -4700,7 +4700,7 @@
       "cta": "Request Your Revenue Review",
       "primaryCta": "Request Your Revenue Review",
       "ctaSubcopy": "We will tell you whether the current manager is losing enough value to justify a switch before you create more churn.",
-      "ctaNote": "Useful if you are stuck between staying with an underperforming operator and risking a messy handoff.",
+      "ctaNote": "Useful if you are stuck between staying with an underperforming operator and risking a messy switch.",
       "geoIntro": "<p>Owners usually do not look for a new manager because of one isolated mistake. They start looking because the misses stack up: pricing feels reactive, owner reporting stays vague, vendors seem unmanaged, and the property works harder than the income suggests it should.</p><p>The takeover question is simpler when the fee basis, included services, and recurring operating problems are all visible: is the current operator earning the price, or is switching friction hiding an avoidable problem?</p><p>We do not quote one flat fee for every property. Pricing depends on the home's revenue potential, fit, and operating demands, which is exactly why the first step is a review instead of a generic pitch.</p>",
       "faqs": [
         {
@@ -4713,7 +4713,7 @@
         },
         {
           "q": "How do I compare switching risk against staying put?",
-          "a": "Compare the friction of a controlled handoff against the cost of another season of underpricing, heavy booking-site dependence, weak reporting, or poor operational follow-through. Staying put is not the risk-free option."
+          "a": "Compare the friction of a planned switch against the cost of another season of underpricing, heavy booking-site dependence, weak reporting, or poor operational follow-through. Staying put is not the risk-free option."
         },
         {
           "q": "What does Seascape focus on first after a switch?",
@@ -4826,7 +4826,7 @@
         "Comparison between marketplace-heavy self-manage and stronger direct bookings",
         "A clearer view of which homes still fit self-management and which do not",
         "Property-specific pricing if a takeover actually makes financial sense",
-        "A handoff path that does not pretend every owner should switch today"
+        "A way to switch, without pretending every owner should do it today"
       ],
       "proofStats": [
         {
@@ -4894,7 +4894,7 @@
         },
         {
           "title": "Takeover plan",
-          "body": "If the right answer is professional management, we map the handoff around live reservations, vendor continuity, and the fastest revenue fixes first."
+          "body": "If the right answer is professional management, we plan the switch around live reservations and the vendors you already use, and start with the fastest revenue fixes."
         }
       ],
       "cta": "Request Your Revenue Review",
@@ -5147,7 +5147,7 @@
           "body": "We look at the operating misses that matter most in a beach-luxury market: arrival quality, communication speed, cleaning control, and issue response."
         },
         {
-          "title": "Controlled handoff plan",
+          "title": "Switch plan",
           "body": "If the fit is right, we map the change around active reservations so you do not wreck calendar momentum to fix an underperforming setup."
         }
       ],
@@ -5158,7 +5158,7 @@
         },
         {
           "question": "Can a beach-luxury property justify switching managers midstream?",
-          "answer": "Yes, if the manager is not protecting the guest experience or the economics. The handoff should be controlled around existing reservations, not delayed forever because the calendar is merely active."
+          "answer": "Yes, if the manager is not protecting the guest experience or the economics. The switch should be planned around existing reservations, not delayed forever because the calendar is merely active."
         },
         {
           "question": "How do I know the current setup is truly premium instead of just expensive?",
@@ -5541,7 +5541,7 @@
         "Clear read on zoning, tax, and registration gaps before you advertise the home",
         "Compliance setup that protects insurance, platform standing, and owner reporting",
         "Renewal and documentation discipline instead of last-minute scramble",
-        "A licensing handoff tied to operating reality, not generic legal filler"
+        "A licensing plan that fits how the home actually runs, not generic legal filler"
       ],
       "switchReasons": [
         {
@@ -5586,7 +5586,7 @@
           "body": "We map the state registration, county requirements, tax setup, and business-license pieces so the owner sees the real stack instead of a vague compliance checklist."
         },
         {
-          "title": "Launch-safe operating handoff",
+          "title": "House rules and listing details",
           "body": "Once the filing path is clear, we align house rules, listing details, and operating expectations so bookings do not outrun the compliance setup."
         }
       ],
@@ -5604,7 +5604,7 @@
             "body": "We call out missing filings, address mismatches, and readiness gaps most likely to delay first bookings."
           },
           {
-            "title": "Owner handoff map",
+            "title": "Who does what before launch",
             "body": "We show what your manager should own, what still needs your signature, and what local follow-through must happen before go-live."
           }
         ]
@@ -5968,7 +5968,7 @@
         },
         {
           "q": "Should I continue hosting guests while my property is for sale?",
-          "a": "Yes, continuing operations demonstrates ongoing business viability to investors and generates income during the sales process. However, coordinate showing schedules with guest check-ins and departures. Document operations throughout the sales period; continued strong bookings enhance buyer confidence. For properties managed through Seascape Vacations, we coordinate reservations and operational handoffs during a sale to reduce disruption."
+          "a": "Yes, continuing operations demonstrates ongoing business viability to investors and generates income during the sales process. However, coordinate showing schedules with guest check-ins and departures. Document operations throughout the sales period; continued strong bookings enhance buyer confidence. For properties managed through Seascape Vacations, we coordinate reservations and any changes in who handles what during a sale to reduce disruption."
         },
         {
           "q": "What's the best time to sell a vacation rental property?",
