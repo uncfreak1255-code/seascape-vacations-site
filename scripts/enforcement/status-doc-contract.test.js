@@ -224,15 +224,28 @@ function assertHeldGuidesTrackedInLedger(ledger, requiredGuides) {
         throw new Error(`held guide ${guide.route} is missing required field ${field}`);
       }
     }
-    if (typeof entry.note !== "string" || !/Held guide \(AGENTS\.md\)/i.test(entry.note)) {
-      throw new Error(`held guide ${guide.route} must note its AGENTS.md hold status`);
+    if (typeof entry.note !== "string" || !/released from held-guide freeze/i.test(entry.note)) {
+      throw new Error(`held guide ${guide.route} must note its 2026-12-21 release from the held-guide freeze`);
+    }
+    if (entry.verdict !== "keep-no-lift") {
+      throw new Error(`held guide ${guide.route} must record keep-no-lift`);
     }
   }
 }
 
-test("page-ledger tracks all four held guides from AGENTS.md including shelling", () => {
+test("page-ledger tracks all four former held guides including shelling after 2026-12-21 release", () => {
   const ledger = JSON.parse(read("docs/status/page-ledger.json"));
   assertHeldGuidesTrackedInLedger(ledger, HELD_GUIDES);
+  const bestTime = ledger.pages.find((page) => page.route === "/guides/best-time-visit-anna-maria-island/");
+  const weather = ledger.pages.find((page) => page.route === "/guides/anna-maria-island-weather/");
+  const vsSiesta = ledger.pages.find((page) => page.route === "/guides/anna-maria-island-vs-siesta-key/");
+  assert.equal(bestTime.verdictDate, "2026-12-21");
+  assert.equal(weather.verdictDate, "2026-12-21");
+  assert.equal(vsSiesta.verdictDate, "2026-12-21");
+  assert.match(bestTime.verdictNote, /Watch Dec 19-Jan 1; read Jan 4/i);
+  assert.match(bestTime.verdictNote, /m-4921b96981d43a5d->m-47f68ea35cc9695c/);
+  assert.match(weather.verdictNote, /m-861c4c8b37475799->m-48aa5be583fce5a4/);
+  assert.match(vsSiesta.verdictNote, /m-113bead234fbbf72->m-d28a840783df9793/);
   const shelling = ledger.pages.find((page) => page.route === "/guides/shelling-guide-florida/");
   assert.equal(shelling.pr, 806);
   assert.equal(shelling.shipped, "2026-10-27");
@@ -246,8 +259,11 @@ test("page-ledger tracks all four held guides from AGENTS.md including shelling"
     before: { start: "2026-09-30", end: "2026-10-27", clicks: 18, impressions: 1855, position: 7.7 },
     after: { start: "2026-10-28", end: "2026-11-24", clicks: 16, impressions: 2012, position: 7.3 }
   });
-  assert.match(shelling.note, /Held guide \(AGENTS\.md\)/i);
-  assert.match(shelling.note, /remains held/i);
+  assert.match(shelling.note, /released from held-guide freeze/i);
+  assert.match(shelling.verdictNote, /Live Dec 21/i);
+  const sharedReadback = JSON.parse(read("docs/status/held-guides-2026-12-21-readback.json"));
+  assert.equal(sharedReadback.written, "2026-12-21");
+  assert.equal(sharedReadback.pages.length, 4);
 });
 
 test("held-guide ledger guard fails closed on empty input or missing shelling row", () => {
@@ -274,16 +290,21 @@ test("held-guide ledger guard fails closed on empty input or missing shelling ro
   );
 });
 
-test("next-batch current-state refresh tracks all four held guides and guides-to-bookings focus", () => {
+test("next-batch current-state refresh tracks all four former held guides and guides-to-bookings focus", () => {
   const nextBatch = read("docs/status/next-batch.md");
   assert.match(nextBatch, /^## Current State — 2026-11-29$/m);
   assert.match(nextBatch, /guides to bookings/i);
   assert.match(nextBatch, /no new guest pages while\s+the gate holds/i);
+  assert.match(nextBatch, /done 2026-12-21|finished 2026-12-21|Measurement complete 2026-12-21/i);
+  assert.doesNotMatch(nextBatch, /stay untouched until their 2026-12-21 verdicts/i);
+  assert.match(nextBatch, /^## Latest Execution Read$/m);
+  assert.match(nextBatch, /^Run date: 2026-11-09\.$/m);
+  assert.match(nextBatch, /Reread status: `fresh but below threshold`\./);
   for (const guide of HELD_GUIDES) {
     assert.equal(
       nextBatch.includes(guide.route),
       true,
-      `next-batch.md should name held guide ${guide.route}`
+      `next-batch.md should name former held guide ${guide.route}`
     );
   }
 });

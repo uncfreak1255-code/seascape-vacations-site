@@ -4,6 +4,7 @@
 // One-shot generator for static neighborhood maps (OpenStreetMap tiles).
 // Commit the WebP outputs under images/maps/; pages never fetch tiles at runtime.
 // Centers come from src/_data/propertyLocations.js and stay offset from house coords.
+// Circles are outline-only (no fill) so street detail stays readable.
 
 const fs = require("fs");
 const path = require("path");
@@ -12,12 +13,24 @@ const locations = require("../../src/_data/propertyLocations");
 
 const UA = "SeascapeVacationsSite/1.0 (static area maps; contact info@seascape-vacations.com)";
 const OUT = path.join(__dirname, "..", "..", "images", "maps");
+const DEFAULT_ZOOM = 13;
+const DEFAULT_RADIUS_M = 1609;
+const CIRCLE_STROKE = "rgba(31,106,224,1)";
+const CIRCLE_STROKE_WIDTH = 3;
 
 function px(lat, lon, z) {
   const n = 256 * 2 ** z;
   const x = ((lon + 180) / 360) * n;
   const y = ((1 - Math.asinh(Math.tan((lat * Math.PI) / 180)) / Math.PI) / 2) * n;
   return { x, y };
+}
+
+function neighborhoodCircleSvg({ w, h, radiusPx, stroke = CIRCLE_STROKE, strokeWidth = CIRCLE_STROKE_WIDTH }) {
+  return (
+    `<svg width="${w}" height="${h}" xmlns="http://www.w3.org/2000/svg">` +
+    `<circle cx="${w / 2}" cy="${h / 2}" r="${radiusPx}" fill="none" stroke="${stroke}" stroke-width="${strokeWidth}"/>` +
+    `</svg>`
+  );
 }
 
 async function fetchTile(z, tx, ty) {
@@ -28,7 +41,7 @@ async function fetchTile(z, tx, ty) {
   return sharp(Buffer.from(await res.arrayBuffer())).removeAlpha().png().toBuffer();
 }
 
-async function render(slug, { lat, lng }, radiusM = 1609, z = 15, w = 700, h = 520) {
+async function render(slug, { lat, lng }, { radiusM = DEFAULT_RADIUS_M, z = DEFAULT_ZOOM, w = 700, h = 520 } = {}) {
   const { x: cx, y: cy } = px(lat, lng, z);
   const x0 = cx - w / 2;
   const y0 = cy - h / 2;
@@ -64,9 +77,7 @@ async function render(slug, { lat, lng }, radiusM = 1609, z = 15, w = 700, h = 5
   im = await sharp(im).composite([{ input: wash, blend: "over" }]).png().toBuffer();
   const mpp = (156543.03392 * Math.cos((lat * Math.PI) / 180)) / 2 ** z;
   const rp = radiusM / mpp;
-  const circle = Buffer.from(
-    `<svg width="${w}" height="${h}" xmlns="http://www.w3.org/2000/svg"><circle cx="${w / 2}" cy="${h / 2}" r="${rp}" fill="rgba(31,106,224,0.20)" stroke="rgba(31,106,224,0.92)" stroke-width="4"/></svg>`
-  );
+  const circle = Buffer.from(neighborhoodCircleSvg({ w, h, radiusPx: rp }));
   const composed = await sharp(im).composite([{ input: circle, blend: "over" }]).png().toBuffer();
   let quality = 78;
   let webp;
@@ -78,17 +89,37 @@ async function render(slug, { lat, lng }, radiusM = 1609, z = 15, w = 700, h = 5
   fs.mkdirSync(OUT, { recursive: true });
   const out = path.join(OUT, `${slug}.webp`);
   fs.writeFileSync(out, webp);
-  console.log(slug, webp.length, `q${quality}`);
+  console.log(slug, webp.length, `q${quality}`, `z${z}`);
 }
 
-(async () => {
+async function main(argv = process.argv.slice(2)) {
   // Optional slugs (node scripts/maps/build-area-maps.js relaxing-oasis) redraw only those maps.
-  const only = process.argv.slice(2);
+  const only = argv;
   for (const [slug, row] of Object.entries(locations)) {
     if (only.length && !only.includes(slug)) continue;
-    await render(slug, row.center);
+    await render(slug, row.center, {
+      radiusM: row.radiusM || DEFAULT_RADIUS_M,
+      z: row.zoom || DEFAULT_ZOOM,
+      w: row.mapWidth || 700,
+      h: row.mapHeight || 520
+    });
   }
-})().catch((error) => {
-  console.error(error);
-  process.exit(1);
-});
+}
+
+module.exports = {
+  CIRCLE_STROKE,
+  CIRCLE_STROKE_WIDTH,
+  DEFAULT_RADIUS_M,
+  DEFAULT_ZOOM,
+  neighborhoodCircleSvg,
+  px,
+  render,
+  main
+};
+
+if (require.main === module) {
+  main().catch((error) => {
+    console.error(error);
+    process.exit(1);
+  });
+}

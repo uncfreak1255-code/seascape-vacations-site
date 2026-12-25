@@ -13,7 +13,7 @@ module.exports = function paneManifest({ OUT, tokensCss, cards, today, commit, w
   const tokenKind = (name, value) => {
     if (/radius/.test(name)) return "radius";
     if (/shadow/.test(name) || /shadow/.test(value)) return "shadow";
-    if (/^#|^rgba?\(/.test(value)) return "color";
+    if (/^#|^rgba?\(|gradient\(/.test(value)) return "color";
     if (/font|-h1$|-size$|-lh$|-ls$|weight/.test(name) || /'/.test(value)) return "font";
     if (/px|em|%/.test(value)) return "spacing";
     return "other";

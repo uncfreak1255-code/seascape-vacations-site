@@ -4640,7 +4640,7 @@
           "detail": "The agreement should name the revenue base, included services, and separate charges."
         },
         {
-          "value": "5",
+          "value": "catalogHomeCount",
           "label": "Active homes in the operating set",
           "detail": "A deliberately small operating footprint so transitions and standards stay local and visible."
         },

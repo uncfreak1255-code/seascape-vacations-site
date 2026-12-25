@@ -74,8 +74,9 @@ function comparePrice({before, total}, {heading, phone, note}) {
     const displayed = text.replace(/\s+/g, " ").match(/\$[\d,.]+ before taxes/)?.[0];
     check(displayed === expected, where + " expected " + expected + ", observed " + (displayed || "no subtotal"));
   }
-  const shown = note.match(/\$[\d,.]+ with taxes/)?.[0];
-  check(shown === money(total) + " with taxes", "expected " + money(total) + " with taxes, observed " + (shown || "no total"));
+  // The total moved from the note into the heading, at the size of the first price.
+  const shown = (heading + " " + note).replace(/\s+/g, " ").match(/(\$[\d,.]+) (?:Total )?with taxes/)?.[1];
+  check(shown === money(total), "expected " + money(total) + " with taxes, observed " + (shown || "no total"));
 }
 
 module.exports = { selectStay, checkoutPrice, comparePrice, money, check, PricingError };

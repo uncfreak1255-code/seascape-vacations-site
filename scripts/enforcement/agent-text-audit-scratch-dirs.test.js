@@ -21,19 +21,9 @@ function tempDir() {
 }
 
 function git(cwd, args) {
-  // Fixture commits must not inherit a host commit.gpgsign / ssh signing
-  // program: signed commits fail on machines whose signer binary is broken.
-  const env = {
-    ...process.env,
-    GIT_AUTHOR_NAME: "t",
-    GIT_AUTHOR_EMAIL: "t@example.invalid",
-    GIT_COMMITTER_NAME: "t",
-    GIT_COMMITTER_EMAIL: "t@example.invalid",
-    GIT_CONFIG_COUNT: "1",
-    GIT_CONFIG_KEY_0: "commit.gpgsign",
-    GIT_CONFIG_VALUE_0: "false"
-  };
-  const result = spawnSync("git", args, { cwd, env, encoding: "utf8" });
+  const env = { ...process.env, GIT_AUTHOR_NAME: "t", GIT_AUTHOR_EMAIL: "t@example.invalid", GIT_COMMITTER_NAME: "t", GIT_COMMITTER_EMAIL: "t@example.invalid" };
+  // Fixture commits must not inherit host commit signing (ssh-keygen/GPG).
+  const result = spawnSync("git", ["-c", "commit.gpgsign=false", ...args], { cwd, env, encoding: "utf8" });
   assert.equal(result.status, 0, result.stderr);
 }
 

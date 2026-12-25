@@ -18,7 +18,7 @@ module.exports = function patternCards({ card, read, inlined }) {
   const guide = [inlined("planning-guide"), inlined("guest")];
   const shared = { group: "Components", bodyClass: "guest-shell planning-guide" };
 
-  const islCss = [...guide, inlined("island-locator"), ".ds-isl{padding:24px 20px;max-width:544px}.ds-isl h2{margin:32px 0 8px;font:500 12px/1.4 Poppins,sans-serif;letter-spacing:.13em;text-transform:uppercase;color:#52676A}.ds-isl p{margin:0 0 16px;font-size:14px;line-height:1.5;color:#52676A}.ds-isl-row{display:flex;gap:24px}"];
+  const islCss = [...guide, inlined("island-locator"), ".ds-isl{padding:24px 20px;max-width:544px}.ds-isl h2{margin:32px 0 8px;font:500 12px/1.4 var(--g-sans);letter-spacing:.13em;text-transform:uppercase;color:#5F6368}.ds-isl p{margin:0 0 16px;font-size:14px;line-height:1.5;color:#5F6368}.ds-isl-row{display:flex;gap:24px}"];
   const islBody = `<main><div class="ds-isl">
 <h2>Key map</h2><p>Opens a guide about places. Each name links to its section.</p>
 ${render("{{ isl.islandMap(island, places) }}")}
@@ -31,7 +31,7 @@ ${render("{{ isl.islandMap(island, places) }}")}
   // Fact strip and disclosure: each sample sits in a guide section, under its numeral and heading,
   // in the guide's own column, so the guide's rules and the piece's meet as they would on a page.
   // The card chrome owns .ds-note and loads after a card's own css, so the sample label has its own class.
-  const sampleNote = ".ds-sample-note{margin:0;padding:32px 0 12px;font:500 12px/1.4 Poppins,sans-serif;letter-spacing:.13em;text-transform:uppercase;color:#52676A}";
+  const sampleNote = ".ds-sample-note{margin:0;padding:32px 0 12px;font:500 12px/1.4 var(--g-sans);letter-spacing:.13em;text-transform:uppercase;color:#5F6368}";
   const stripCss = [...guide, inlined("fact-strip"), sampleNote];
   const panelCss = [...guide, inlined("island-locator"), inlined("fact-strip"), sampleNote];
   const step = (n, title, note, inner) => `${note ? `<p class="ds-sample-note">${note}</p>` : ""}<section class="pg-step" id="pg-${n}"><p class="pg-num">0${n}</p><h2>${title}</h2>${inner}</section>`;

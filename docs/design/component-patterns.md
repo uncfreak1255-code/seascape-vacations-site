@@ -1,8 +1,7 @@
 # Reusable Seascape component patterns
 
-Sawyer requested this catalog on October 27, 2026. DESIGN.md remains the
-visual law. The patterns below help guests compare and choose; they do not
-authorize migrating another guide or changing a held page.
+DESIGN.md remains the visual law. These patterns help guests compare and
+choose; they do not authorize migrating a guide or changing a held page.
 
 ## Shared treatment
 
@@ -94,7 +93,7 @@ can map to v4; its [charts](https://ui.shadcn.com/docs/components/chart)
 use Recharts. This Eleventy site should reuse its templates, native HTML,
 CSS and existing scripts for equivalent behavior. Actual third-party code
 reuse must retain the upstream license and be evaluated in its own scope.
-This catalog installs no React, Tailwind, Radix, Recharts or other dependency.
+This catalog installs no dependency.
 
 [Mono Charts](https://amicro.dev/mono-charts) is likewise a visual donor rather
 than a runtime dependency. Guide Instrument borrows rounded mark geometry while
@@ -106,12 +105,10 @@ chat-style FAQs, loops and its alternate palette are not part of this catalog.
 
 ## Exploration shelf: Studio and Amicro
 
-These references broaden assigned design work, not the live site's palette or
-framework. Use the existing specialist → critic → rendered-review workflow.
-Propose at least two materially different treatments, recommend one by guest
-usefulness and visual quality, and let Sawyer choose from working previews.
-Current component geometry is a default; isolated previews may challenge it.
-Do not silently turn a promising reference into a selected or implemented rule.
+These references broaden design work, not the live palette or framework.
+Propose at least two different treatments, recommend one and let Sawyer choose
+from working previews. A preview may challenge geometry.
+Never silently turn a reference into a selected or implemented rule.
 
 Statuses: **reference** is inspiration; **explored** has a working local preview;
 **selected** records Sawyer's named choice; **implemented** links to verified
@@ -122,6 +119,8 @@ selected may carry its recorded motion onto a production page:
 | Pattern / status | Reference and quality to borrow | Seascape application and constraints |
 | --- | --- | --- |
 | Page-turn booklet — selected | [Amicro Dither Book](https://amicro.dev/3d), Studio `PropertyStorybook`: a deliberate photographic sequence, paper depth and user-directed page turns | [Dockside study](experiments/property-photo-study/README.md). Selected by Sawyer November 17, 2026; reusable for photo stories and visual guides. Two-page desktop, single-photo phone. Full-size and all-photo access stay available. No dither, fake property details or autoplay. Reduced motion swaps directly. |
+| Pick your day — selected | Seascape mock: a drawn sky that follows the reader's choice | [Guide day look](guide-day-look.md) holds scope, values and motion. Selected December 23, 2026; no page uses it. |
+| Swap test — reference | [Construct Design](https://x.com/tobiadonadon_/status/2124269680122638822), sent by Sawyer: one signature interaction per page | Now step 5 of [Idea first](idea-first.md). Paid library not installed. |
 | Photographic folio — explored | Amicro CoverFlow: a dominant image with restrained neighboring depth | Same Dockside study; show the whole active photo and thumbnail access. Phone layout preserves photo size. No pointer tilt or parallax; reduced motion swaps directly. |
 | Responsive CTA — reference | Studio `Cta`: clear action hierarchy and an arrow that responds to intent | Explore gallery and editorial actions with v4 colors, visible focus and stable labels. Press/hover cannot delay activation. No hold-to-book, decorative trails or hover-only meaning. |
 | Filter / selection pill — reference | Studio `Pagination`, Amicro pill controls: unmistakable active state and continuous selection feedback | Real filters or gallery choices. Preserve result counts and keyboard behavior; narrow screens wrap or offer reachable controls. Reduced motion changes selection immediately. Existing radius is not an experiment's limit. |

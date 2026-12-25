@@ -90,7 +90,7 @@ function buildBrandTokens(designSource) {
       family: "Instrument Serif",
       stack: '"Instrument Serif", Georgia, serif',
       file: WORDMARK_FONT_OUT,
-      note: "The type wordmark from the site header. Instrument Serif is used for the wordmark only. The PNG logos keep the retired cream ground; use them only as a favicon or avatar.",
+      note: "The type wordmark from the site header. Instrument Serif is for the wordmark and at most one short headline per page. The PNG logos keep the retired cream ground; use them only as a favicon or avatar.",
     },
     type: TYPE,
     space: SPACE,

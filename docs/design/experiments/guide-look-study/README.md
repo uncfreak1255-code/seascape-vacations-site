@@ -139,5 +139,7 @@ drawn as a page, for him to look at before the spec is written (#1040).
 
 Nothing here is a production rule. The recipe, the written exception to the
 type-only opening and any `src/` change wait for the Stage 2 spec and his
-approval of it. The four held guides (weather, best time to visit, Anna Maria vs
-Siesta Key, shelling) are not touched until their measurement ends.
+approval of it. The four former held guides (weather, best time to visit, Anna
+Maria vs Siesta Key, shelling) finished measurement on 2026-12-21 with
+`keep-no-lift`; the standing guide title/meta freeze still applies unless rank
+drops more than 2 places.

@@ -72,11 +72,12 @@ gh api --paginate 'repos/uncfreak1255-code/seascape-vacations-site/pulls/NUMBER/
   coverage, not clear. Continue independent local work and report the missing
   evidence; do not mint credentials or treat a green scheduled job as coverage.
 
-This is an agent procedure using existing reads, not a required status check,
-merge lock, new job or permission change. The Hub checker remains a periodic
-backstop; its file/key rows are candidates for inspection, not merge conflicts
-or automatic close instructions. Simultaneous agents can still race; changed
-agent behavior and saved CI require subsequent live-task evidence.
+This is an agent procedure using existing reads. The informational
+`pr-file-overlap` check warns on a PR when another open PR changes the same
+files; it is not a required status check or merge lock. The Hub checker remains
+a periodic backstop; its file/key rows are candidates for inspection, not merge
+conflicts or automatic close instructions. Simultaneous agents can still race;
+changed agent behavior and saved CI require subsequent live-task evidence.
 
 ## First decision: sync or work
 

@@ -18,6 +18,9 @@
     heading.textContent = form.querySelector('.g-arrive').value && form.querySelector('.g-depart').value
       ? 'Your stay' : initialHeading;
     phone.textContent = rating;
+    delete phone.dataset.priced;
+    delete phone.dataset.beforeTax;
+    delete heading.dataset.stayPriced;
     if (hidden === null) phone.removeAttribute('aria-hidden');
     else phone.setAttribute('aria-hidden', hidden);
     note.textContent = fallback;
@@ -31,6 +34,27 @@
       depart: form.querySelector('.g-depart').value,
       guests: form.querySelector('.g-guests').value
     }).toString();
+  }
+
+  function trackVisiblePrice(node, surface) {
+    if (!active || !node.dataset.stayPriced && !node.dataset.priced) return;
+    const track = window.SeascapeConversionTracking?.trackStayPriceView;
+    if (track) {
+      track(form.dataset.propertySlug, surface, active.trip, node);
+    }
+  }
+  // The quote script is async. Recheck the current rendering after deferred tracking loads.
+  document.addEventListener('DOMContentLoaded', () => {
+    trackVisiblePrice(phone, 'mobile_bar');
+    trackVisiblePrice(heading, 'property');
+  }, { once: true });
+  if (window.IntersectionObserver) {
+    const priceObserver = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      trackVisiblePrice(entry.target, entry.target === phone ? 'mobile_bar' : 'property');
+    }));
+    priceObserver.observe(phone);
+    priceObserver.observe(heading);
   }
 
   // Observe the existing booking state. Never change the CTA or await a quote in the handoff.
@@ -62,12 +86,23 @@
         if (active?.controller !== controller || trip !== selection() || form.dataset.availabilityState !== 'open') return;
         const itemized = Number.isFinite(data.beforeTax) && data.beforeTax > 0 && data.beforeTax < data.total;
         const total = usd.format(data.total);
-        const price = itemized ? usd.format(data.beforeTax) + ' before taxes' : total + ' total';
+        // Both prices carry the same size: Airbnb leads with the first, checkout charges the second.
+        const lines = itemized ? [[usd.format(data.beforeTax), 'before taxes'], [total, 'Total with taxes']] : [[total, 'total']];
+        const paint = where => where.replaceChildren(...lines.map(([amount, words]) => {
+          const line = document.createElement('span'), small = document.createElement('small');
+          line.className = 'g-price-line';
+          small.textContent = words;
+          line.append(amount + ' ', small);
+          return line;
+        }));
         phone.removeAttribute('aria-hidden');
-        phone.textContent = price;
-        heading.textContent = price;
+        paint(phone);
+        phone.dataset.priced = data.total;
+        heading.dataset.stayPriced = data.total;
+        if (itemized) phone.dataset.beforeTax = data.beforeTax;
+        paint(heading);
         note.textContent = itemized
-          ? total + ' with taxes. Cleaning and required fees included. Optional extras cost more.'
+          ? 'Cleaning and required fees included. Optional extras cost more.'
           : 'Includes mandatory fees and taxes. Optional extras cost more. Confirm at checkout.';
         const dates = new URLSearchParams(trip);
         const nights = (Date.parse(dates.get('depart')) - Date.parse(dates.get('arrive'))) / 86400000;
@@ -76,6 +111,8 @@
         note.prepend(summary + ' · ');
         clearTimeout(timer);
         timer = setTimeout(clear, 60000);
+        trackVisiblePrice(phone, 'mobile_bar');
+        trackVisiblePrice(heading, 'property');
         result('success');
       };
       active.show = show;

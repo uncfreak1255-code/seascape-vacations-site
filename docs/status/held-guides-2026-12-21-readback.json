@@ -1,0 +1,101 @@
+{
+  "about": "Final 28-day held-guide verdict evidence for 2026-12-21. Ledger rows stay under the size gate; this file holds the Desk numbers and confound notes.",
+  "written": "2026-12-21",
+  "author": "SEO & AEO Desk",
+  "dataState": "final",
+  "analyticsLog": "seascape-analytics docs/status/measurements.jsonl",
+  "confounds": [
+    "November 2026 core update WLxcJyC6jMWMfryxsKMc: released 2026-11-10, completed 2026-11-24",
+    "December 2026 core update AXrqxXXdtSjj3672ux7X: preannounced 2026-11-24, released 2026-12-02, completed 2026-12-18",
+    "December 2026 spam update heo3hA3QQ3rnMjqxFW5z: released 2026-12-08, completed 2026-12-09"
+  ],
+  "predictionScore": "N/A (none of the four routes had an open prediction in page-ledger-predictions.json)",
+  "standingFreeze": "Guide title/meta freeze still applies unless rank drops more than 2 places (next-batch.md, 2026-12-09).",
+  "pages": [
+    {
+      "route": "/guides/best-time-visit-anna-maria-island/",
+      "pr": 985,
+      "verdict": "keep-no-lift",
+      "verdictDate": "2026-12-21",
+      "earlyVerdict": { "date": "2026-11-29", "verdict": "keep-no-lift", "pr": 1110 },
+      "baselineId": "m-4921b96981d43a5d",
+      "finalReadId": "m-47f68ea35cc9695c",
+      "windows": { "baseline": "2026-10-20..2026-11-16", "final": "2026-11-18..2026-12-15" },
+      "gscPage": { "clicks": "80->41 (-48.8%)", "impressions": "5096->4936", "ctr": "1.57%->0.83%", "position": "5.01->4.53" },
+      "gscBestTimeFamily": { "clicks": "12->2", "impressions": "406->313", "position": "2.60->1.83" },
+      "gscExactHead": { "query": "best time to visit anna maria island", "clicks": "8->0", "impressions": "132->118", "position": "2.86->1.73" },
+      "ga4": {
+        "organicGuideBookDirectClick": "4->4",
+        "organicHandoffs": "4->4",
+        "organicSessions": "112->60"
+      },
+      "controlsWindow1": {
+        "dolphins-manatees-bradenton": "15->34 clicks",
+        "is-anna-maria-island-worth-visiting": "9->13",
+        "srq-airport-to-anna-maria-island": "22->20"
+      },
+      "genAiInfoOnly": "gsc-gen-ai-after-window-2026-12-20.json@7906cad vs 3f8f0c5: AI clicks 21->27, AI impr 2346->3126",
+      "watch": { "window": "2026-12-19..2027-01-01", "readOn": "2027-01-04", "noEditBefore": "2027-01-04" },
+      "why": "Organic booking handoffs flat; brief revert trigger (family pos >4) not tripped; window confounded. CTR drop warrants post-core watch, not auto-revert."
+    },
+    {
+      "route": "/guides/anna-maria-island-weather/",
+      "pr": 998,
+      "verdict": "keep-no-lift",
+      "verdictDate": "2026-12-21",
+      "earlyVerdict": { "date": "2026-11-29", "verdict": "keep-no-lift", "pr": 1110 },
+      "baselineId": "m-861c4c8b37475799",
+      "finalReadId": "m-48aa5be583fce5a4",
+      "windows": { "baseline": "2026-10-22..2026-11-18", "final": "2026-11-20..2026-12-17" },
+      "gscPage": { "clicks": "23->17 (-26.1%)", "impressions": "9149->5626 (-38.5%)", "ctr": "0.25%->0.30%", "position": "8.41->8.22" },
+      "gscWeatherByMonthFamily": { "clicks": "0->0", "impressions": "180->85", "position": "10.52->11.16" },
+      "ga4": { "organicHandoffs": "2->1", "organicSessions": "41->26" },
+      "controlsWindow2": {
+        "dolphins-manatees-bradenton": "19->27 clicks",
+        "is-anna-maria-island-worth-visiting": "10->14",
+        "srq-airport-to-anna-maria-island": "21->20"
+      },
+      "genAiInfoOnly": "7906cad vs 3f8f0c5: AI clicks 6->12, AI impr 866->1183",
+      "why": "CTR edged up and position held; no harm and no lift in a confounded window."
+    },
+    {
+      "route": "/guides/anna-maria-island-vs-siesta-key/",
+      "pr": 984,
+      "verdict": "keep-no-lift",
+      "verdictDate": "2026-12-21",
+      "earlyVerdict": { "date": "2026-11-29", "verdict": "keep-no-lift", "pr": 1110 },
+      "baselineId": "m-113bead234fbbf72",
+      "finalReadId": "m-d28a840783df9793",
+      "windows": { "baseline": "2026-10-22..2026-11-18", "final": "2026-11-20..2026-12-17" },
+      "gscPage": { "clicks": "15->16 (+6.7%)", "impressions": "10287->2158 (-79.0%; broad siesta key moved off URL)", "ctr": "0.15%->0.74%", "position": "8.01->7.48" },
+      "gscComparisonFamily": { "clicks": "2->3", "impressions": "337->369", "ctr": "0.59%->0.81%", "position": "9.32->7.99" },
+      "gscExactHead": { "query": "anna maria island vs siesta key", "clicks": "0->1", "impressions": "81->104", "position": "9.40->7.76" },
+      "ga4": { "organicHandoffs": "9->7", "organicSessions": "22->23" },
+      "controlsWindow2": {
+        "dolphins-manatees-bradenton": "19->27 clicks",
+        "is-anna-maria-island-worth-visiting": "10->14",
+        "srq-airport-to-anna-maria-island": "21->20"
+      },
+      "genAiInfoOnly": "7906cad vs 3f8f0c5: AI clicks 8->7, AI impr 1155->670",
+      "why": "Directionally positive but +1 click is too small to call lift; keep-no-lift per 2026-11-20 rule."
+    },
+    {
+      "route": "/guides/shelling-guide-florida/",
+      "pr": 806,
+      "verdict": "keep-no-lift",
+      "verdictDate": "2026-11-30",
+      "priorReadback": "docs/status/shelling-2026-11-30-readback.json",
+      "releasedFromHold": "2026-12-21",
+      "liveHealthCheck": {
+        "windows": { "baseline": "2026-10-22..2026-11-18", "compare": "2026-11-20..2026-12-17" },
+        "gsc": { "clicks": "12->27 (+125%)", "impressions": "1879->2272", "ctr": "0.64%->1.19%", "position": "7.36->8.91" },
+        "ga4": { "organicSessions": "25->46", "organicHandoffs": "0->2" }
+      },
+      "why": "Nov 30 keep-no-lift stands; Dec 21 release from held-guide freeze only. Rank drop under the >2 freeze threshold."
+    }
+  ],
+  "unverified": [
+    "Attributed direct-booking reservations/revenue by landing page (analytics quality block on direct_booking_attributed_reservations)",
+    "Live SERP/AI Overview layout for best-time head query post-Dec 18 core update"
+  ]
+}

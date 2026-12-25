@@ -12,8 +12,7 @@ const propertyPages = [
   "sarasota-luxe",
   "river-house",
   "bradenton-pool-home",
-  "blue-house",
-  "coastal-stay"
+  "blue-house"
 ];
 const allowedSave50IncludePaths = new Set([
   path.join("src", "properties", "index.njk"),
@@ -194,7 +193,7 @@ test("promo fallback still records the canonical SAVE50 campaign", () => {
   );
 });
 
-test("SAVE50 reminder is only mounted on the properties catalog and seven email-linked homes", () => {
+test("SAVE50 reminder is only mounted on the properties catalog and the homes whose checkout accepts the code", () => {
   const include = Buffer.from("partials/save50-offer.njk");
   const filesWithInclude = walkFiles(path.join(projectRoot, "src"))
     .filter((filePath) => fs.readFileSync(filePath).includes(include))

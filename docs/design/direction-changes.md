@@ -2,7 +2,7 @@
 
 `DESIGN.md` records deliberate current choices; it is not proof that a choice is good. Authorized product/design work may revise it after examining a rendered alternative, the guest task, truth, accessibility and performance. A specific model, external design app, color, font, button shape, or template is not an approval authority.
 
-Follow the Emil workflow in `docs/process/design-review-workflow.md` and use the browser and Playwright for proof. Do not add a new review layer. For material changes capture the actual desktop/mobile route, important interactive states, and real photos. Label mocked availability or pricing. Inspect images and page identity before updating any baseline.
+Follow the Emil workflow in `docs/process/design-review-workflow.md` and use the browser and Playwright for proof. The fresh judge in [Idea first](idea-first.md) is the only added review; do not add another. For material changes capture the actual desktop/mobile route, important interactive states, and real photos. Label mocked availability or pricing. Inspect images and page identity before updating any baseline.
 
 ## Design history only
 
@@ -24,3 +24,11 @@ Note (2026-12-03): the 27-28 November paragraph above is history. `#173D42` is r
 The [manual hero study](homepage-controls.md) and [focused deck](home-focused-deck.md) explored how to feature one home without losing the collection. The desktop grid replaced the focused deck. The phone homepage moved from a token-only pass (#1104) to the stacked photo list (#1146). The desktop hero kept manual arrows and dots (#1158).
 
 The v3 review found oversized headings, competing colors and inconsistent spacing. The v4 migration covered shared tokens, the shell and homepage, then property pages. Owner forms and guides have their own route specifications. On December 3, Plus Jakarta Sans replaced Inter (#1154). The wordmark kept Instrument Serif. The phone listing evolved through #1148, #1152 and #1160, followed by the trip picker in #1269.
+
+### Guide day look (2026-12-23)
+
+Sawyer rejected a plain white restyle of the older guides (#1321) as "very blah and dull and basic feel". From new rendered versions of the Bradenton things-to-do guide he picked "Pick your day", a drawn sky with two questions. He preferred it to a version made with the Impeccable design skill, which was not adopted. The current rule is the [guide day look](guide-day-look.md).
+
+### Idea first (2026-12-23)
+
+Three idea-led versions of the best-time-to-visit guide, headlines included, landed with Sawyer where restyles had not. He made [Idea first](idea-first.md) the step before layout or component choice. Airbnb went from the default for every component to the default for booking and basic controls. The logo font, limited to the wordmark since November 28, may now also set one short headline per page.

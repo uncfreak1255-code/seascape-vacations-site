@@ -61,7 +61,7 @@ const DESIGN_FAMILIES = {
 // interface skill is listed in KNOWN_DONORS: each is ranked from its name and
 // description like any other skill. The rule itself lives in design.md.
 const CHOOSE_BY_TASK =
-  "Choose by task, as docs/agents/rules/design.md sets out: for each section, name the reader's job, pick the pattern in docs/design/component-patterns.md built for it and say why.";
+  "Settle the idea first (docs/design/idea-first.md). Choose by task, as docs/agents/rules/design.md sets out: for each section, name the reader's job, pick the pattern in docs/design/component-patterns.md built for it and say why.";
 
 const KNOWN_DONORS = {
   "better-layout": {
