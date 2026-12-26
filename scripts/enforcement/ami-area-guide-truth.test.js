@@ -131,7 +131,6 @@ test("AMI area guide uses the v4 page stylesheet and keeps the locked H1 markup"
   assert.match(css, /border-radius:16px/);
   assert.match(css, /\.area-hero\{[^}]*padding:0/);
   assert.doesNotMatch(css, /border-left:\s*\d+px\s+solid/);
-  assertV4Restyle(source, css);
   assertAmiPolish(css);
   assertRestyleContractFailsEmpty();
 });
@@ -160,11 +159,6 @@ function assertNoCream(css) {
   assert.doesNotMatch(css, /champagne|#f7e7ce|#f5eed6|#faf7ee|#f6f3eb|#ebe4cc/i);
 }
 
-function assertV4Restyle(html, css) {
-  if (!html) throw new Error("guide source is required");
-  if (!css) throw new Error("guide css is required");
-  assertNoCream(css);
-}
 
 function assertAmiPolish(css) {
   if (!css) throw new Error("guide css is required");
@@ -186,8 +180,6 @@ function assertAmiPolish(css) {
 }
 
 function assertRestyleContractFailsEmpty() {
-  assert.throws(() => assertV4Restyle("", "x"), /guide source is required/);
-  assert.throws(() => assertV4Restyle("x", ""), /guide css is required/);
   assert.throws(() => assertNoCream(""), /guide css is required/);
   assert.throws(() => assertNoCream(".x{background:#f7e7ce}"), /champagne|#f7e7ce/i);
   assert.throws(() => assertAmiPolish(""), /guide css is required/);

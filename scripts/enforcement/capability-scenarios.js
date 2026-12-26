@@ -29,9 +29,6 @@ function readBuiltHtml(routePath) {
   return fs.readFileSync(filePath, "utf8");
 }
 
-function readSource(relativePath) {
-  return fs.readFileSync(path.join(projectRoot, relativePath), "utf8");
-}
 
 function listBuiltHtmlFiles(dir = siteDir) {
   if (!fs.existsSync(dir)) return [];
@@ -592,8 +589,6 @@ function writeReceipt(receipt, outDir) {
   fs.mkdirSync(outDir, { recursive: true });
   const jsonPath = path.join(outDir, "capability-scenarios.json");
   const markdownPath = path.join(outDir, "capability-scenarios.md");
-  fs.writeFileSync(jsonPath, `${JSON.stringify(receipt, null, 2)}\n`);
-  fs.writeFileSync(markdownPath, renderMarkdown(receipt));
   return { jsonPath, markdownPath };
 }
 

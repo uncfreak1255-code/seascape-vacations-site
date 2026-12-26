@@ -75,18 +75,6 @@ function escapeRegex(value) {
   return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
-function buildAnchorPattern({ href, className, text, extraAttributes = "" }) {
-  const hrefPattern = `href="${escapeRegex(href)}"`;
-  const classPattern = className
-    ? `(?=[^>]*class="(?:[^"]*\\s)?${escapeRegex(className)}(?:\\s[^"]*)?")`
-    : "";
-  const extraPattern = extraAttributes ? `(?=[^>]*${extraAttributes})` : "";
-  const textPattern = escapeRegex(text);
-
-  return new RegExp(
-    `<a\\b(?=[^>]*${hrefPattern})${classPattern}${extraPattern}[^>]*>${textPattern}<\\/a>`
-  );
-}
 
 function expectNoMarkers(file, markers, description) {
   const matches = findMarkerMatches(read(file), markers);

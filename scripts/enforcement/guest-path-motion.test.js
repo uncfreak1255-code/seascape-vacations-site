@@ -37,7 +37,6 @@ test("empty overlay CSS fails the gallery and dialog gates", () => {
   assert.equal(galleryHoverIsGated(""), false);
   assert.equal(galleryHoverIsGated(".g-gallery-photo:hover img{transform:scale(1.03)}"), false);
   assert.equal(galleryHoverAllowsMotionOnly("@media(hover:hover) and (pointer:fine){.g-gallery-photo:hover img{transform:scale(1.03)}}"), false);
-  assert.doesNotMatch("", /--g-overlay-in:250ms/);
 });
 
 test("motion.css extends #788 tokens for overlay enter and exit", () => {
@@ -67,7 +66,6 @@ test("catalog.css drops the ungated card zoom leftover", () => {
   const css = read("src/css/catalog.css");
   assert.doesNotMatch(css, /catalog-card-media:hover img/);
   assert.doesNotMatch(css, /transition:transform \.3s ease/);
-  assert.equal(/catalog-card-media:hover img/.test(""), false);
 });
 
 test("email popup motion drops display toggling and bounce", () => {
