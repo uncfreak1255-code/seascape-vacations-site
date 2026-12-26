@@ -2,7 +2,7 @@
 
 Moved from `DESIGN.md` on 2026-10-25 so that file stays under the staged-file size gate; `DESIGN.md` points here and this rule carries the same authority.
 
-A table and a clear answer at the top carry a guide in search and in AI answers. A figure helps the human reader only. Add one figure to a guide only when all four are true:
+A table and a clear answer at the top carry a guide in search and in AI answers. A figure helps the human reader only. This gate is for charts and diagrams of published data. An instrument that answers the reader's question (choose, cross off, drag, slide) is not a chart; its rules are in [Guides](guides.md). Add one figure to a guide only when all four are true:
 
 1. **Real comparison.** The guide compares at least 6 data points, or 3 items across 2 or more measures (for example 12 months of heat and rain).
 2. **Data already published, with a source.** The figure draws only from numbers the guide already shows. It adds no new number and no new claim.
