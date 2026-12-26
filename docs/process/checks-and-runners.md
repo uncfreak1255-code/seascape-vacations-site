@@ -92,9 +92,10 @@ documentation or the unit tests listed in `performance-scope.js`; other paths,
 `scripts/live/` tests included, run the suite. When the script cannot read the changed files, the
 job fails at "Determine browser scope".
 
-The `main-protection` ruleset on `main` requires exactly five status checks:
-`build`, `release-safety`, `performance-budget`, `browser-functional` and
-`e2e-flows` (the last two since 2026-12-15, Sawyer approved). Every other job
+The `main-protection` ruleset on `main` requires exactly six status checks:
+`build`, `release-safety`, `performance-budget`, `browser-functional`,
+`e2e-flows` (the last two since 2026-12-15, Sawyer approved) and
+`sawyer-hold` (since 2026-12-25, at Sawyer's request). Every other job
 is informational and a red one does not block a merge by itself; read it
 anyway. A PR whose branch predates `browser-functional` needs `main` merged in
 before that check can report.
@@ -107,7 +108,7 @@ before that check can report.
 | `e2e-flows.yml` (E2E Guest Flows) | `e2e-flows` | every PR to `main` (no paths filter, so it always reports) | `macos-latest` for every PR | yes; docs/unit-test-only PRs report without running the suite |
 | `preview-surface.yml` | `preview-surface` | every PR to `main` | `ubuntu-latest` | no, by design |
 | `pr-file-overlap.yml` | `pr-file-overlap` | every PR event to `main`, including close; warning only | `ubuntu-latest` | no; names other open PRs that change the same files and never blocks merge. Drafts, Dependabot PRs and lockfile-only overlap are ignored |
-| `sawyer-hold.yml` | `sawyer-hold` | every PR event, label added or removed included; runs the base copy (`pull_request_target`) | `ubuntu-latest` | not yet; fails while a hold label such as `needs-sawyer` or `do-not-merge` is on. Joins the `main` ruleset after its first green runs (Sawyer approved, 2026-12-11) |
+| `sawyer-hold.yml` | `sawyer-hold` | every PR event, label added or removed included; runs the base copy (`pull_request_target`) | `ubuntu-latest` | yes; fails while a hold label such as `needs-sawyer` or `do-not-merge` is on. A PR with no result yet is blocked until a push or any label change starts the check |
 | `live-smoke.yml` | `live-smoke` (`report-failure` on `ubuntu-latest`) | daily 10:17 UTC; manual dispatch by Sawyer's account only | self-hosted `[self-hosted, macOS, arm64]` | not a PR check |
 | `publish-production.yml` | `publish` | daily 09:05 UTC; manual dispatch by Sawyer's account only | `ubuntu-latest` | not a PR check |
 | `update-visual-baselines.yml` | `generate-baselines`, `review-baselines`, then `commit-baselines` | manual dispatch by any agent with write access; commits without a manual approval, only from the workflow on `main` | `macos-latest`, then `ubuntu-latest` | not a check; see Refreshing visual baselines below |
