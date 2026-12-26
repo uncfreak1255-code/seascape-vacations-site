@@ -9,9 +9,11 @@ const {
   catalogHomeCount,
   catalogHomeCountHeading,
   catalogHomeCountWord,
+  findHardcodedPortfolioCounts,
   homeOperator,
   indefiniteArticle,
   numberWord,
+  readerVisibleCountText,
   resolveProofStatValue,
   resolveSeoPagesProofStats
 } = require("./home-count-word");
@@ -54,6 +56,28 @@ test("portfolio-size patterns catch leftover total-count shapes and spare subset
   assert.equal(joined("Hot tub heat is included at the five established homes"), false);
   assert.equal(joined("Your comparison has three homes"), false);
   assert.equal(joined(""), false);
+});
+
+test("portfolio-size scan reads through links that wrap the count", () => {
+  const wrapped = 'We manage <a href="/properties/">eight vacation homes</a> in Bradenton and Sarasota.';
+  assert.equal(
+    TOTAL_COUNT_PATTERNS.some((pattern) => pattern.test(wrapped)),
+    false,
+    "raw markup used to hide the About-page count from the gate"
+  );
+  assert.match(readerVisibleCountText(wrapped), /We manage eight vacation homes/);
+  assert.deepEqual(findHardcodedPortfolioCounts(wrapped), ["manage eight vacation homes"]);
+  assert.deepEqual(
+    findHardcodedPortfolioCounts('We manage <a href="/properties/">{{ homeCountWord }} vacation homes</a>'),
+    []
+  );
+  assert.deepEqual(
+    findHardcodedPortfolioCounts(
+      "<h2>Family-Friendly Homes We Actually Manage</h2><p>Two of our Bradenton properties are built for families.</p>"
+    ),
+    [],
+    "a heading that ends in Manage must not glue to the next sentence"
+  );
 });
 
 test("resolveProofStatValue turns the catalog token into the live catalog length", () => {
@@ -111,9 +135,8 @@ test("no template or guide hardcodes the portfolio size", () => {
     const text = fs.readFileSync(file, "utf8");
     // permalink: false pages are never rendered, so their copy is not reader-visible.
     if (/^---\r?\n(?:(?!---)[\s\S])*?^permalink:\s*false\s*$/m.test(text)) continue;
-    for (const pattern of TOTAL_COUNT_PATTERNS) {
-      const match = text.match(pattern);
-      if (match) offenders.push(`${path.relative(projectRoot, file)}: "${match[0]}"`);
+    for (const hit of findHardcodedPortfolioCounts(text)) {
+      offenders.push(`${path.relative(projectRoot, file)}: "${hit}"`);
     }
   }
   assert.deepEqual(offenders, [], "Use the numberWord filter on the properties list, or drop the number");
@@ -156,6 +179,19 @@ test("owner landers paginate the resolved ownerPages collection", () => {
   );
   assert.match(template, /data:\s*ownerPages/);
   assert.doesNotMatch(template, /data:\s*seoPages\.owner/);
+});
+
+test("the About page states the catalog home count", () => {
+  const source = fs.readFileSync(path.join(projectRoot, "src", "about-us", "index.njk"), "utf8");
+  assert.match(source, /properties \| length \| numberWord/);
+  assert.doesNotMatch(source, /\beight vacation homes\b/);
+
+  const built = path.join(projectRoot, "_site", "about-us", "index.html");
+  assert.ok(fs.existsSync(built), "run npm run build first; _site/about-us/index.html is missing");
+  const html = fs.readFileSync(built, "utf8");
+  const word = catalogHomeCountWord();
+  assert.match(html, new RegExp(`We manage <a href="/properties/">${word} vacation homes</a>`));
+  assert.doesNotMatch(html, /\{\{\s*homeCountWord\s*\}\}/);
 });
 
 test("the switch-management proof ledger shows the catalog home count", () => {

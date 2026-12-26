@@ -12,6 +12,7 @@ const path = require("node:path");
 const root = path.resolve(__dirname, "../..");
 const seoPages = JSON.parse(fs.readFileSync(path.join(root, "src/_data/seoPages.json"), "utf8"));
 const about = fs.readFileSync(path.join(root, "src/about-us/index.njk"), "utf8");
+const { catalogHomeCountWord } = require("./home-count-word");
 
 const EXPANSION_PAGES = {
   "vacation-rental-management-anna-maria-island": "Anna Maria Island",
@@ -98,9 +99,13 @@ test("about page names only Bradenton and Sarasota as where Seascape manages hom
   assert.doesNotMatch(description, /rentals in [^.,"]*(?:Anna Maria|Siesta|Longboat)/i, "description lists an island as a rental area");
   assert.doesNotMatch(about, /across Anna Maria Island, Bradenton, Sarasota, and Siesta Key/, "who-we-are sentence lists four rental areas");
   assert.match(about, /manages vacation homes in Bradenton and Sarasota/);
+  assert.match(about, /properties \| length \| numberWord/);
+  assert.doesNotMatch(about, /\beight vacation homes\b/);
+  const builtAbout = path.join(root, "_site", "about-us", "index.html");
+  assert.equal(fs.existsSync(builtAbout), true, "run npm run build first; _site/about-us/index.html is missing");
   assert.match(
-    about,
-    /We manage <a href="\/properties\/">eight vacation homes<\/a> in Bradenton and Sarasota/
+    fs.readFileSync(builtAbout, "utf8"),
+    new RegExp(`We manage <a href="/properties/">${catalogHomeCountWord()} vacation homes</a> in Bradenton and Sarasota`)
   );
   assert.doesNotMatch(about, /Guests rate us|\b\d+ Google reviews\b/, "about page omits numeric Google ratings");
   assert.match(
