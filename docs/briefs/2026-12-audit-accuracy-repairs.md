@@ -57,4 +57,6 @@
 - [Florida FWC visitor license rules](https://myfwc.com/license/recreational/visitors/)
 - `src/_data/properties-fallback.json` and `src/_data/poolHeatPolicy.json`
 
-Verify the built summer, pool, group and guide routes, the guest-facing links, and the compiled redirect order. Run `npm run verify:release`.
+The December 26 review also found that `/stays/beach-wedding-vacation-rentals-florida/` advertised an after-party at the rental despite its existing no-parties FAQ. Describe the homes as overnight lodging and direct guests to a separate event venue. The house rules and guest limits stay in effect.
+
+Verify the built summer, pool, group, wedding and guide routes, the guest-facing links, and the compiled redirect order. Run `npm run verify:release`.

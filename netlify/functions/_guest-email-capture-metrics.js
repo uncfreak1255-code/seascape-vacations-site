@@ -300,7 +300,7 @@ function emptyMetrics() {
   };
 }
 
-function mergeGuestEmailCaptureMetrics(existingMetrics, receipt) {
+function mergeGuestEmailCaptureMetrics(existingMetrics, receipt, { replay = false } = {}) {
   const base = {
     ...emptyMetrics(),
     ...(existingMetrics || {}),
@@ -316,11 +316,15 @@ function mergeGuestEmailCaptureMetrics(existingMetrics, receipt) {
     return base;
   }
 
-  base.receipts.push(receipt);
-  base.receipts.sort((left, right) => left.createdAt.localeCompare(right.createdAt));
-  if (base.receipts.length > MAX_RECEIPTS) {
-    base.receipts = base.receipts.slice(-MAX_RECEIPTS);
-  }
+  const receipts = [...base.receipts, receipt];
+  // Keep the cutoff stable when a replay shares a timestamp with a retained receipt.
+  receipts.sort((left, right) =>
+    left.createdAt.localeCompare(right.createdAt) ||
+    String(left.submissionId ?? "").localeCompare(String(right.submissionId ?? ""))
+  );
+  const retainedReceipts = receipts.slice(-MAX_RECEIPTS);
+  if (replay && !retainedReceipts.includes(receipt)) return base;
+  base.receipts = retainedReceipts;
 
   base.totalCaptures = base.receipts.length;
   base.byPagePath[receipt.pagePath] = (base.byPagePath[receipt.pagePath] || 0) + 1;
