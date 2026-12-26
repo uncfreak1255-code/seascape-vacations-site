@@ -339,7 +339,7 @@ eleventyComputed:
                             {{ uiIcon("star") }}{{ uiIcon("star") }}{{ uiIcon("star") }}{{ uiIcon("star") }}{{ uiIcon("star") }}
                         </div>
                         <p class="review-copy">&ldquo;{{ review.text or review.quote }}&rdquo;</p>
-                        <p class="review-source">{{ review.name or review.author }}</p>
+                        <p class="review-source">{{ (review.name or review.author) | guestFirstName }}</p>
                     </article>
                     {% endfor %}
                 </div>
