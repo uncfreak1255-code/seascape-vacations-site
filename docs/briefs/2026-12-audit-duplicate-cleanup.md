@@ -31,7 +31,7 @@
 | Attack status | none found after named checks |
 | Query variants inspected | Bradenton Sarasota Tampa Florida vacation rentals and regional tourism comparisons. |
 | SERP source | December 25 public web search. |
-| Competitor URLs inspected | [Delta Vacations competitor page](https://www.delta.com/us/en/delta-vacations/vacation-inspiration/florida-vacations/sarasota-vacation-packages). |
+| Competitor URLs inspected | Current Site source, December 25 public SERP, and the [Delta Vacations competitor page](https://www.delta.com/us/en/delta-vacations/vacation-inspiration/florida-vacations/sarasota-vacation-packages). |
 | Content gap and Seascape answer | Keep the existing styled guidance and the accurate destination anchor once. |
 | Design/format strategy | Preserve the guide layout and the styled note below each affected table. |
 | Seascape proof available | Source audit and local rendered output. |
