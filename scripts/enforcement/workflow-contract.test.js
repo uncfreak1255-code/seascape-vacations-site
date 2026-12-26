@@ -231,6 +231,26 @@ test("PR visual and e2e checks always run on hosted macOS, whoever opens the PR"
   }
 });
 
+test("GitHub can read every workflow file", () => {
+  // #1365 shipped a sawyer-hold.yml that was not valid YAML. The required check
+  // never reported, so no PR opened after it could merge.
+  const dir = path.join(projectRoot, ".github", "workflows");
+  const files = fs.readdirSync(dir).filter(name => /\.ya?ml$/.test(name));
+  assert.ok(files.length);
+  for (const name of files) {
+    let workflow;
+    assert.doesNotThrow(() => { workflow = require("js-yaml").load(fs.readFileSync(path.join(dir, name), "utf8")); }, name);
+    assert.ok(workflow.on && Object.keys(workflow.jobs ?? {}).length, `${name}: needs on and jobs`);
+  }
+});
+
+test("every agent's task branches can refresh baselines, and nothing else can", () => {
+  // cursor/* was missing, so Cursor PRs could not update their own pictures.
+  const patterns = [...readWorkflow("update-visual-baselines.yml").matchAll(/^ +(\S+)\) ;;$/gm)].map(([, list]) => list);
+  assert.equal(patterns.length, 3, "each job validates the branch itself");
+  for (const list of patterns) assert.deepEqual(list.split("|"), ["codex/*", "claude/*", "cursor/*"]);
+});
+
 test("baseline commit checkout cannot stall until the job timeout", () => {
   // Run 45537773536 attempt 1: a full-history fetch stalled for the whole
   // 10-minute job and the bot commit never landed.
