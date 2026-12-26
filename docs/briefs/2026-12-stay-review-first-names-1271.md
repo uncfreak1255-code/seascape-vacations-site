@@ -15,6 +15,7 @@
 
 - Store first names only in `reviewProof`.
 - Print each name through `guestFirstName`, so a future full name cannot show.
+- Move the reviews block out of `stays.njk` into its own partial, because that file is over the size limit and may not grow. The rendered pages do not change.
 - Lower `SEO_PAGE_FULL_NAME_CEILING` to 0.
 
 ## Readback
@@ -53,5 +54,6 @@ After the first regular publish that contains this change, fetch the live page a
 
 - `src/_data/seoPages.json`
 - `src/stays/stays.njk`
+- `src/_includes/partials/stay-reviews-section.njk`
 - `scripts/enforcement/guest-name.test.js`
 - `docs/status/page-ledger-live-checks.json`
