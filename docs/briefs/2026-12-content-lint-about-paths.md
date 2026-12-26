@@ -1,7 +1,7 @@
 # Brief: put omitted public pages on the content-lint path list
 
 - lifecycle: active — accuracy and voice repair under Sawyer's November 18 standing SEO rule (#1008). Set to completed with the merged PR number when it lands. Source completion is not proof that it is live.
-- task scope: add About, guest support, concierge and 404 to the content-lint public path list, and replace About's "cleaner handoffs" sentence with plain wording. On Sawyer's yes (December 25, 2026), also ban "handoff" and "proxy" on every public page, and reword the places that used them: About, the weather guide body and the stay and owner entries in `src/_data/seoPages.json`. Page-level search descriptions stay as they are. Title, meta, H1, routes, schema, booking and pricing stay put.
+- task scope: add About, guest support, concierge and 404 to the content-lint public path list, and replace About's "cleaner handoffs" sentence with plain wording. On Sawyer's yes (December 25, 2026), also ban "handoff" and "proxy" on every public page, and reword the places that used them: About, the weather guide body and the stay and owner entries in `src/_data/seoPages.json`. On Sawyer's yes (December 26, 2026), also replace leftover "handoff" and "proxy" in page-level search descriptions and JSON-LD: the switch-manager description, and the weather guide meta, Open Graph, Twitter and JSON-LD. Titles, H1, routes, booking and pricing stay put.
 - persona: a guest reading About to see how the local team handles a stay
 - primary keyword: seascape vacations about
 - secondary keywords: seascape vacations bradenton, local vacation rental manager
@@ -27,7 +27,7 @@
 | Current Seascape URL | `/about-us/` |
 | SERP observed date | 2026-12-24 |
 | SERP stale after | 2026-12-31 |
-| Current proof | Source `src/about-us/index.njk` on 2026-12-24 still said "cleaner handoffs"; About was absent from `PUBLIC_CONTENT_PATTERNS`. No paid SERP lookup. |
+| Current proof | Source `src/about-us/index.njk` on 2026-12-24 still said "cleaner handoffs"; About was absent from `PUBLIC_CONTENT_PATTERNS`. On 2026-12-26, `src/_data/seoPages.json` still used "handoff risks" in the switch-manager description, and `src/guides/anna-maria-island-weather.html` still used "proxy" in meta and JSON-LD. No paid SERP lookup. |
 | Top visible competitors | No competitor read for this voice repair |
 | Competitor angle | Not assessed; voice and gate only |
 | Visual/format gap | None; the existing About section stays |
@@ -56,3 +56,4 @@
 - `scripts/enforcement/content-voice-sitewide-words.test.js`
 - `scripts/enforcement/content-voice-paths.js`
 - `scripts/enforcement/content-lint-public-paths.test.js`
+- `scripts/enforcement/ami-weather-ctr.test.js`
