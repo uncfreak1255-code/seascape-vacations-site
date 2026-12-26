@@ -1,0 +1,29 @@
+/* Email dialog and booking block. Load after guide-v4.css. */
+/* Booking and email block */
+html body.guide-v4 .guide-conversion-shell{--kit-paper:#fff;--kit-ink:#1B1B1B;--kit-muted:#5F6368;--kit-clay:#2B7FFF;--kit-rule:#E4E4E4;border-top:1px solid var(--g-line);background:var(--g-bg);font-family:var(--g-sans)}
+html body.guide-v4 .guide-conversion-shell :is(p,span,strong,a,button,input,h2,h3){font-family:var(--g-sans)}
+html body.guide-v4 .guide-conversion-shell .guide-conversion-label{letter-spacing:0;text-transform:none;font-size:13px}
+html body.guide-v4 .guide-conversion-shell .guide-conversion-title{font-size:clamp(28px,3vw,42px);font-weight:600;letter-spacing:-.03em}
+html body.guide-v4 .guide-conversion-shell h3.guide-conversion-title{font-size:26px}
+html body.guide-v4 .guide-conversion-shell input{border-color:var(--g-control-line,#8A9396)}
+html body.guide-v4 .guide-email-capture{background:var(--g-surface);border:0;border-radius:12px;padding:32px;align-self:start;margin-top:40px}
+/* Email dialog */
+html body.guide-v4 .email-popup{background:var(--g-bg);border-radius:16px;padding:40px 32px 32px;box-shadow:0 20px 60px rgba(0,0,0,.2)}
+html body.guide-v4 .email-popup-overlay{backdrop-filter:none}
+html body.guide-v4 .email-popup-badge{background:none;color:var(--g-muted);padding:0;letter-spacing:0;text-transform:none;font:500 13px/1.4 var(--g-sans);margin-bottom:8px}
+html body.guide-v4 .email-popup-title{font:600 28px/1.08 var(--g-sans);letter-spacing:-.03em;color:var(--g-ink)}
+html body.guide-v4 :is(.email-popup-subtitle,.email-popup-privacy){color:var(--g-muted);font-family:var(--g-sans)}
+html body.guide-v4 .email-popup-subtitle{font-size:15px;margin-bottom:24px}
+html body.guide-v4 .email-popup-input{border:1px solid #8A9396;border-radius:4px;font-family:var(--g-sans);min-height:48px;padding:12px 14px}
+html body.guide-v4 .email-popup-input:focus{border-color:var(--g-ink);box-shadow:0 0 0 2px #2B7FFF}
+html body.guide-v4 :is(.email-popup-btn,.email-popup-success-icon){background:var(--g-ink)}
+html body.guide-v4 .email-popup-btn{border-radius:4px;font:500 14px/1.35 var(--g-sans);min-height:48px}
+html body.guide-v4 .email-popup-btn:hover{background:#000;transform:none;box-shadow:none}
+html body.guide-v4 .email-popup-close{width:44px;height:44px;top:8px;right:8px;background:none;color:var(--g-ink);font-family:var(--g-sans)}
+html body.guide-v4 .email-popup-close:hover{background:var(--g-surface);color:var(--g-ink)}
+html body.guide-v4 .guide-savings-bullets li{margin:0}
+@media(max-width:768px){
+html body.guide-v4 .guide-conversion-main{padding:32px 0 0}
+html body.guide-v4 .guide-email-capture{padding:24px 20px;margin-top:24px}
+html body.guide-v4 .guide-stay-card::after{top:14px}
+}

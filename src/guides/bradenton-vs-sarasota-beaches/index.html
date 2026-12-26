@@ -44,9 +44,9 @@
         {"@type": "Question", "name": "What is the least crowded beach near Bradenton and Sarasota?", "acceptedAnswer": {"@type": "Answer", "text": "Bean Point at the northern tip of Anna Maria Island is consistently the least crowded beach in the area — you have to walk about 10 minutes from the nearest parking on North Shore Drive, which filters out casual visitors. On the Sarasota side, the north end of Longboat Key (Beer Can Island) stays relatively quiet on weekdays."}}
     ]
 }</script>
-<style>.mobile-cta-bar{display:none}@media(max-width:768px){.mobile-cta-bar{display:flex;position:fixed;bottom:0;left:0;right:0;background:white;padding:12px 16px;box-shadow:0 -4px 20px rgba(0,0,0,0.1);z-index:100;align-items:center;justify-content:space-between;gap:12px}.mobile-cta-bar .cta-info{flex:1}.mobile-cta-bar .cta-title{font-size:14px;font-weight:600;color:#3A3A3A}.mobile-cta-bar .cta-subtitle{font-size:12px;color:#6A6A6A}.mobile-cta-bar .btn{white-space:nowrap}body{padding-bottom:70px}}</style><link rel="stylesheet" href="/css/guest.css?v=waterline-v3">
+<style>.mobile-cta-bar{display:none}@media(max-width:768px){.mobile-cta-bar{display:flex;position:fixed;bottom:0;left:0;right:0;background:white;padding:12px 16px;box-shadow:0 -4px 20px rgba(0,0,0,0.1);z-index:100;align-items:center;justify-content:space-between;gap:12px}.mobile-cta-bar .cta-info{flex:1}.mobile-cta-bar .cta-title{font-size:14px;font-weight:600;color:#3A3A3A}.mobile-cta-bar .cta-subtitle{font-size:12px;color:#6A6A6A}.mobile-cta-bar .btn{white-space:nowrap}body{padding-bottom:70px}}</style><link rel="stylesheet" href="/css/guest.css?v=waterline-v3"><link rel="stylesheet" href="/css/guide-v4.css"><link rel="stylesheet" href="/css/guide-v4-capture.css">
 {% include "partials/organization-schema.njk" %}
-</head><body class="guest-shell">
+</head><body class="guest-shell guide-v4">
 {% include "partials/guest-header.njk" %}
 <main>
 <div class="guide-container">
@@ -60,7 +60,7 @@
 <h2>Every Beach at a Glance</h2>
 <p>Before we get into the details, here's the cheat sheet. Print this out or screenshot it for your trip.</p>
 
-<div style="overflow-x:auto"><table class="compare-table">
+<div class="table-scroll" role="region" aria-label="Every Beach at a Glance table" tabindex="0"><table class="compare-table">
 <thead><tr><th>Beach</th><th>Side</th><th>Sand</th><th>Crowds</th><th>Parking</th><th>Water</th><th>Best For</th></tr></thead>
 <tbody>
 <tr><td><strong>Bean Point</strong></td><td>Bradenton</td><td>White, some shells</td><td>Low</td><td>Street only</td><td>Calm, clear</td><td>Solitude, sunsets</td></tr>
@@ -146,23 +146,23 @@
 
 <section id="faq" style="margin-top:50px">
 <h2>Beach Questions We Get Every Week</h2>
-<div style="background:var(--cream-light);padding:24px;border-radius:12px;margin-bottom:16px">
+<div class="tip-box">
 <h3 style="margin-top:0;color:var(--brand-dark)">Which has better sand — Bradenton or Sarasota beaches?</h3>
 <p>Siesta Key (Sarasota side) has the finest sand — 99% quartz crystal that stays cool underfoot even in summer. Anna Maria Island beaches have soft white sand but with more shell fragments, which is actually a plus if you're into shelling. Both are beautiful, but Siesta Key's sand texture is genuinely unique.</p>
 </div>
-<div style="background:var(--cream-light);padding:24px;border-radius:12px;margin-bottom:16px">
+<div class="tip-box">
 <h3 style="margin-top:0;color:var(--brand-dark)">Where is the easiest beach parking near Bradenton?</h3>
 <p>Coquina Beach at the south end of Anna Maria Island has a large free parking lot that rarely fills completely, even in peak season. Manatee Public Beach also has a sizable free lot. The free AMI trolley lets you park once and beach-hop all day without moving your car.</p>
 </div>
-<div style="background:var(--cream-light);padding:24px;border-radius:12px;margin-bottom:16px">
+<div class="tip-box">
 <h3 style="margin-top:0;color:var(--brand-dark)">Is Anna Maria Island or Siesta Key better for families?</h3>
 <p>Anna Maria Island is better for families with young kids. Coquina Beach and Manatee Public Beach have calm, shallow water, lifeguards on duty, picnic shelters, playgrounds, and restrooms. The free trolley keeps kids entertained between beach stops. Siesta Key is beautiful but more crowded, with stronger currents on some stretches. We break this down further in our <a href="/guides/bradenton-vs-sarasota-for-families/">Bradenton vs Sarasota for families</a> guide.</p>
 </div>
-<div style="background:var(--cream-light);padding:24px;border-radius:12px;margin-bottom:16px">
+<div class="tip-box">
 <h3 style="margin-top:0;color:var(--brand-dark)">Can I find shark teeth at Venice Beach from Bradenton?</h3>
 <p>Yes — Venice Beach is about 45 minutes south of Bradenton and roughly 30 minutes south of Sarasota. It's the shark tooth capital of the world. Bring a sand flea rake or a Florida snow shovel (sold at shops on Venice Avenue for about $15) and sift through the shell line at low tide.</p>
 </div>
-<div style="background:var(--cream-light);padding:24px;border-radius:12px;margin-bottom:16px">
+<div class="tip-box">
 <h3 style="margin-top:0;color:var(--brand-dark)">What is the least crowded beach near Bradenton and Sarasota?</h3>
 <p>Bean Point at the northern tip of Anna Maria Island is consistently the least crowded beach in the area — you have to walk about 10 minutes from the nearest parking on North Shore Drive, which filters out casual visitors. On the Sarasota side, the north end of Longboat Key (Beer Can Island) stays relatively quiet on weekdays.</p>
 </div>
@@ -204,9 +204,9 @@
 </div>
 </div>
 
-<div class="guide-cta" style="background:var(--brand);color:var(--white);padding:40px;border-radius:16px;text-align:center;margin:40px 0">
+<div class="guide-cta">
 <h2 style="color:var(--white);margin-top:0">Beach Access from Every Property</h2>
-<p style="color:rgba(255,255,255,.9);max-width:500px;margin:0 auto 20px">Our Bradenton homes put you 10-15 minutes from Anna Maria Island and 35 minutes from Siesta Key — close enough to hit both in one trip.</p>
+<p>Our Bradenton homes put you 10-15 minutes from Anna Maria Island and 35 minutes from Siesta Key — close enough to hit both in one trip.</p>
 <a href="/properties/" style="background:var(--gold);color:var(--white);padding:14px 32px;border-radius:8px;text-decoration:none;font-weight:600;display:inline-block">Browse Our Properties</a>
 </div>
 

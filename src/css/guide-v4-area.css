@@ -1,0 +1,33 @@
+/* Area guide pages. Load after guide-v4.css. */
+/* Area guides */
+html body.guide-v4 .area-hero{height:min(68svh,640px);min-height:0;margin:16px 40px 0;border-radius:16px;overflow:hidden;align-items:flex-end;justify-content:flex-start;text-align:left}
+html body.guide-v4 .area-hero-overlay{background:linear-gradient(90deg,#1b1b1bc7 0%,#1b1b1b66 38%,transparent 68%),linear-gradient(0deg,#1b1b1be0 0%,#1b1b1b73 36%,transparent 62%)}
+html body.guide-v4 .area-hero-content{max-width:min(720px,78%);padding:0 0 48px 40px;margin:0}
+html body.guide-v4 .area-hero :is(h1,p,.area-badge){color:#fff!important;text-shadow:none}
+html body.guide-v4 .area-hero-title{font-size:clamp(44px,5vw,72px);margin:0 0 12px}
+html body.guide-v4 .area-hero-subtitle{font-size:17px;line-height:1.55;max-width:42ch;margin:0 0 24px;opacity:1}
+/* Area guides use the wide grid */
+html body.guide-v4 .area-hero~.section{padding:60px 40px;background:var(--g-bg)!important}
+html body.guide-v4 .area-hero~.section>.container{max-width:1360px}
+html body.guide-v4 .area-hero~.cta-section>:is(h2,p){margin-left:0;margin-right:0}
+html body.guide-v4 .area-hero~section:not([class]),html body.guide-v4 .area-hero~div:not([class]){max-width:none!important;margin:0!important;padding:0 40px 60px!important}
+html body.guide-v4 .area-hero~section:not([class])>*{max-width:852px}
+html body.guide-v4 .area-intro-img{border-radius:16px;box-shadow:none}
+html body.guide-v4 .area-hero .hero-cta{background:#fff!important;color:var(--g-ink)!important;border-color:#fff}
+html body.guide-v4 .area-note{padding:24px;border:1px solid var(--g-line);border-radius:12px}
+html body.guide-v4 .area-note a{display:inline-flex;align-items:center;min-height:48px;padding:0 24px!important;border-radius:4px!important}
+html body.guide-v4 .area-hero~.guide-related-stays{padding:36px 40px;border-radius:0}
+html body.guide-v4 .area-hero~.guide-related-stays .container{max-width:none;margin:0;padding:0}
+html body.guide-v4 .area-hero~p{margin:0 40px 24px;max-width:68ch}
+html body.guide-v4 .area-hero~.cta-section+section:not([class]){padding-top:60px!important}
+html body.guide-v4 .area-hero~.section .area-note p{margin-bottom:20px}
+html body.guide-v4 .area-hero~p{max-width:68ch;margin:0 40px 24px!important;padding:0}
+@media(max-width:768px){
+html body.guide-v4 .area-hero{height:auto;min-height:min(52svh,440px);margin:12px 16px 0}
+html body.guide-v4 .area-hero-content{max-width:none;padding:24px 16px 28px}
+html body.guide-v4 .area-hero~.section{padding:36px 20px}
+html body.guide-v4 .area-hero~section:not([class]),html body.guide-v4 .area-hero~div:not([class]){padding:0 20px 36px!important}
+html body.guide-v4 .area-hero~.guide-related-stays{padding:36px 20px}
+html body.guide-v4 .area-hero~p{margin:0 20px 20px}
+html body.guide-v4 .area-hero~p{margin:0 20px 20px!important;padding:0}
+}
