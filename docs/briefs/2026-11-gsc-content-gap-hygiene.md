@@ -76,7 +76,7 @@
 
 ## Page Builder Tasks
 
-- source files likely to change: `src/guides/things-to-do-bradenton-fl.html`, `src/guides/bradenton-vs-sarasota.html`, `src/guides/pet-friendly-anna-maria-island.html`, `src/guides/booking-direct-vacation-rentals.html`, `src/guides/anna-maria-island-area-guide/index.html`, `src/guides/anna-maria-island-vs-siesta-key.html`, `src/guides/siesta-key-area-guide/index.html`, `src/_data/seoPages.json`, `src/_redirects`, `docs/briefs/2026-11-gsc-content-gap-hygiene.md`, `docs/status/page-ledger.json`, `docs/portfolio/winner-guides.md`, `docs/portfolio/owner-acquisition.md`, `scripts/enforcement/gsc-content-gap-hygiene.test.js`, `scripts/enforcement/winner-guide-consolidation.test.js`, `scripts/enforcement/page-family-inventory.test.js`
+- source files likely to change: `src/guides/things-to-do-bradenton-fl.html`, `src/guides/bradenton-vs-sarasota.html`, `src/guides/pet-friendly-anna-maria-island.html`, `src/guides/booking-direct-vacation-rentals.html`, `src/guides/anna-maria-island-area-guide/index.html`, `src/guides/anna-maria-island-vs-siesta-key.html`, `src/guides/siesta-key-area-guide/index.html`, `src/_data/seoPages.json`, `src/_redirects`, `scripts/redirects/legacy-platform-aliases` (existing redirect rules moved out of the main file, including legacy Siesta Key guide URLs), `docs/briefs/2026-11-gsc-content-gap-hygiene.md`, `docs/status/page-ledger.json`, `docs/portfolio/winner-guides.md`, `docs/portfolio/owner-acquisition.md`, `scripts/enforcement/gsc-content-gap-hygiene.test.js`, `scripts/enforcement/winner-guide-consolidation.test.js`, `scripts/enforcement/page-family-inventory.test.js`
 - redirect or schema work: 301 the Bradenton Beach owner 404 to the AMI owner page; 301 Bradenton vs Sarasota `index.html` to the trailing-slash canonical; FAQPage entries only for new visible questions
 - internal-link or CTA work: comparison → things-to-do guide; AMI area guide → near-island collection; comparison → Siesta Key area guide
 - money CTA and downstream tracking event to verify: existing `guide_book_direct_click` on the new near-island block
@@ -89,7 +89,7 @@
 - src/guides/things-to-do-bradenton-fl.html: /guides/anna-maria-island-beaches/, /guides/anna-maria-island-vs-siesta-key/
 - src/guides/pet-friendly-anna-maria-island.html: /guides/anna-maria-island-beaches/, /guides/anna-maria-island-vs-longboat-key/
 - src/guides/booking-direct-vacation-rentals.html: /guides/anna-maria-island-vacation-cost/, /guides/hurricane-preparedness-florida-vacation/
-- src/guides/siesta-key-area-guide/index.html: /guides/anna-maria-island-vs-siesta-key/, /guides/bradenton-area-guide/
+- src/guides/siesta-key-area-guide/index.html: /guides/anna-maria-island-vs-siesta-key/, /guides/bradenton-area-guide/, /stays/downtown-sarasota-vacation-rentals/
 
 ## Voice Editor Checklist
 

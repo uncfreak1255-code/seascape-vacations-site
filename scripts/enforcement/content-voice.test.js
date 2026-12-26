@@ -6,7 +6,7 @@ const assert = require("node:assert/strict");
 const { execSync } = require("node:child_process");
 const { runBuildForLint } = require("./build-for-lint");
 const { withWorktreeLock } = require("./worktree-lock");
-const { extractAuthorizedSourceSectionText } = require("./search-brief-gate");
+const { getCurrentRoute, selectBriefForContentFile } = require("./content-brief-selection");
 const {
   parseMissingBriefFields,
   parseRequiredLinksFromBrief,
@@ -384,42 +384,6 @@ function missingOfferClaimViolation(relativePath, briefContent) {
   return null;
 }
 
-function briefMentionsContentFile(briefContent, relativePath, source) {
-  const authorizedSourceText = extractAuthorizedSourceSectionText(briefContent);
-  if (authorizedSourceText.includes(relativePath)) {
-    return true;
-  }
-
-  const route = getCurrentRoute(relativePath, source);
-  if (route === "/") {
-    return false;
-  }
-
-  return Boolean(route && authorizedSourceText.includes(route));
-}
-
-function selectBriefForContentFile(briefs, relativePath, source) {
-  if (briefs.length === 1) {
-    return briefs[0];
-  }
-
-  return briefs.find((brief) => briefMentionsContentFile(brief.content, relativePath, source)) || null;
-}
-
-function getCurrentRoute(relativePath, source) {
-  const permalinkMatch = source.match(/^permalink:\s*["']([^"']+)["']/m);
-  if (permalinkMatch) {
-    return permalinkMatch[1];
-  }
-
-  const withoutSrc = relativePath.replace(/^src/, "").replace(/\.(?:njk|html)$/i, "");
-  if (withoutSrc.endsWith("/index")) {
-    return `${withoutSrc.slice(0, -"/index".length)}/`;
-  }
-
-  return `${withoutSrc}/`;
-}
-
 function normalizeChangedFileOutputs(outputs) {
   return [
     ...new Set(
@@ -795,7 +759,7 @@ test("approved owner research sample passes the new public-copy guardrails", () 
         <h1>What do vacation rental fees actually cost?</h1>
         <p>Airbnb's published host fee, Stripe's card price, and a property manager's fee cover different services.</p>
         <p><a href="/property-management/vacation-rental-management-fees-florida/">Compare management fees</a> by checking the fee basis, included work, and separate charges.</p>
-        <p><a href="/property-management/maximize-vacation-rental-income-florida/">Review owner income</a> with the property's real agreement and statement.</p>
+        <p><a href="/property-management/#pricing">Review owner pricing</a> with the property's real agreement and statement.</p>
         <p><a href="/property-management/">Seascape property management</a> provides a property-specific quote in writing.</p>
       </section>
     </main>
@@ -804,7 +768,7 @@ test("approved owner research sample passes the new public-copy guardrails", () 
   const violations = lintPublicContent("src/research/owner-fee-revenue-leak-benchmark-2026.njk", approvedSample, [
     "/property-management/",
     "/property-management/vacation-rental-management-fees-florida/",
-    "/property-management/maximize-vacation-rental-income-florida/"
+    "/property-management/#pricing"
   ]);
 
   assert.deepEqual(violations, []);
@@ -1057,7 +1021,7 @@ test("content lint does not require a page to link to itself", () => {
       <section>
         <p>You are comparing management fees and booking channels.</p>
         <p><a href="/property-management/vacation-rental-management-fees-florida/">Fee guide</a></p>
-        <p><a href="/property-management/maximize-vacation-rental-income-florida/">Income guide</a></p>
+        <p><a href="/property-management/#pricing">Pricing overview</a></p>
       </section>
     </main>
   `;
@@ -1065,7 +1029,7 @@ test("content lint does not require a page to link to itself", () => {
   const violations = lintPublicContent("src/property-management/index.njk", sample, [
     "/property-management/",
     "/property-management/vacation-rental-management-fees-florida/",
-    "/property-management/maximize-vacation-rental-income-florida/"
+    "/property-management/#pricing"
   ]);
 
   assert.deepEqual(violations, []);
@@ -1154,6 +1118,8 @@ test("brief selection ignores incidental route links outside source-file section
     "<p>Example guide.</p>"
   ].join("\n");
 
+  assert.equal(selectBriefForContentFile([unrelatedBrief], "src/guides/example.html", source), null);
+  assert.equal(selectBriefForContentFile([guideBrief], "src/guides/example.html", source), guideBrief);
   assert.equal(
     selectBriefForContentFile([unrelatedBrief, guideBrief], "src/guides/example.html", source),
     guideBrief
@@ -1374,7 +1340,7 @@ async function runChangedPublicContentGate() {
     const brief = selectBriefForContentFile(briefs, relativePath, source);
     assert.ok(
       brief,
-      `${relativePath}: changed reader copy must be named by one changed active brief when multiple briefs are present`
+      `${relativePath}: changed reader copy must be named in the source files of a changed active brief`
     );
 
     const offerClaimViolation = missingOfferClaimViolation(relativePath, brief.content);

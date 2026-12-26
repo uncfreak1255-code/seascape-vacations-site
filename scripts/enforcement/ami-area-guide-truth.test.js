@@ -12,7 +12,8 @@ const source = fs.readFileSync(
 );
 const llms = fs.readFileSync(path.join(root, "src", "llms.txt"), "utf8");
 const fallback = require("../../src/_data/properties-fallback.json");
-const ledger = require("../../docs/status/page-ledger.json");
+const { readPageLedger } = require("./page-ledger");
+const ledger = readPageLedger();
 
 const TITLE = "Anna Maria Island Vacation Rentals | Nearby Pool Homes";
 

@@ -29,6 +29,7 @@ function pushRecipe(push, payloadPath) {
     `     that list_files shows; pass [] when none remain.`,
     `  3. write_files(projectId, planId, files) with writeFiles.files (${push.writeFiles.files.length} files).`,
     `     If any deletes remained, delete_files(projectId, planId, paths) with them.`,
+    "  4. npm run design:sync:stale -- --record, then commit last-sync.json.",
   ].join("\n");
 }
 

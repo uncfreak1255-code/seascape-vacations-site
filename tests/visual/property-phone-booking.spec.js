@@ -49,6 +49,68 @@ test.describe('phone', () => {
     });
   }
 
+  for (const home of homes) {
+    test(`nested calendar prices for ${home.slug}`, async ({ page }) => {
+      await checkNestedPrices(page, home, false, 'no-preference');
+    });
+  }
+
+  test('a missing gallery photo does not disable nested calendar prices', async ({ page }) => {
+    await page.route('**/*', route => route.request().resourceType() === 'image' ? route.abort() : route.fallback());
+    await page.route('**/property-phone-booking.js', async route => {
+      await page.locator('.g-gallery .g-photo-unavailable').first().waitFor({ state: 'attached' });
+      await route.continue();
+    });
+    await checkNestedPrices(page, homes[0], false, 'reduce');
+  });
+
+  for (const motion of ['reduce', 'no-preference']) {
+    for (const calendarFirst of [false, true]) {
+      test(`stacked dates, calendar first ${calendarFirst}, motion ${motion}`, async ({ page }) => {
+        await checkNestedPrices(page, homes[0], calendarFirst, motion);
+      });
+    }
+  }
+
+  async function checkNestedPrices(page, home, calendarFirst, motion) {
+    await page.emulateMedia({ reducedMotion: motion });
+    const quotes = await visit(page, trip(50, 53, 4), { home: '/properties/' + home.slug + '/' });
+    await expect(bar(page)).toContainText('$991.49');
+    const calendar = dates(page);
+    const plan = page.locator('#g-sheet-trip');
+    const openDates = async () => {
+      await plan.locator('[data-trip-change="dates"]').click();
+      await expect(page.locator('dialog[open]')).toHaveCount(2);
+    };
+    const views = () => page.evaluate(() => window.dataLayer
+      .filter(e => e.event === 'stay_price_view' && e.payload.price_surface === 'calendar')
+      .map(e => e.payload.page_slug));
+    if (calendarFirst) {
+      await page.locator('[data-dates-open].g-trip-line').click();
+      await expect.poll(views).toEqual([home.slug]);
+      await calendar.locator('.g-sheet-close').click();
+      await expect(calendar).toBeHidden();
+    }
+    await bar(page).locator('.g-mobile-dates').click();
+    await openDates();
+    await expect(calendar.locator('.g-sheet-trip')).toContainText('$877.42 before taxes');
+    await expect.poll(views, { timeout: 3000 }).toEqual([home.slug]);
+    for (const n of [55, 58]) await calendar.locator(`.g-cal-day[data-date="${plus(n)}"]`).click();
+    await expect(calendar.locator('.g-sheet-trip')).toContainText('$877.42 before taxes');
+    expect(quotes.some(q => q.get('arrive') === plus(55) && q.get('depart') === plus(58))).toBe(true);
+    await expect.poll(views, { timeout: 3000 }).toEqual([home.slug, home.slug]);
+    await calendar.locator('.g-sheet-save').click();
+    await expect(calendar).toBeHidden();
+    await openDates();
+    await expect(calendar.locator('.g-sheet-trip')).toContainText('$877.42 before taxes');
+    await calendar.locator('.g-sheet-close').click();
+    await expect(calendar).toBeHidden();
+    await plan.locator('.g-sheet-close').click();
+    await expect(plan).toBeHidden();
+    await expect(action(page)).toHaveAttribute('href', new RegExp(`checkout/${home.listingId}.*start=${plus(55)}.*end=${plus(58)}.*numberOfGuests=4`));
+    expect(await views()).toEqual([home.slug, home.slug]);
+  }
+
   for (const [width, height] of [[390, 844], [390, 664], [375, 560]]) {
     test(`name, dates and guests clear the bar at ${width}x${height}`, async ({ page }) => {
       await page.setViewportSize({ width, height });
