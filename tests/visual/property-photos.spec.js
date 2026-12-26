@@ -58,6 +58,23 @@ test('desktop keeps clay tiles and puts room photos in the gallery', async ({ pa
   await expect(page.locator('.g-highlights li .ui-icon:visible')).toHaveCount(0);
 });
 
+test('desktop photo gallery dialog is centered in the viewport', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name.includes('mobile'), 'desktop only');
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/properties/dockside-dreams/?visual-test=1');
+  const openGallery = page.locator('[data-open-gallery]');
+  await expect(openGallery).toBeVisible();
+  await openGallery.click();
+  const dialog = page.locator('.g-photo-dialog[open]');
+  await expect(dialog).toBeVisible();
+  const box = await dialog.boundingBox();
+  expect(box).toBeTruthy();
+  const viewport = page.viewportSize();
+  const centerDelta = Math.abs((box.x + box.width / 2) - viewport.width / 2);
+  expect(centerDelta, `dialog center drifted ${centerDelta}px`).toBeLessThan(8);
+  expect(box.x).toBeGreaterThan(24);
+});
+
 test('the phone page starts with the photo; its menu keeps the phone number and the owners link', async ({ page }, testInfo) => {
   phoneOnly(testInfo);
   await page.goto('/properties/dockside-dreams/?visual-test=1');
