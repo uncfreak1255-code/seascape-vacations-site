@@ -1,6 +1,7 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { handleGuestEmailCapture, CAPTURE_STATES } = require("../../netlify/functions/guest-email-capture");
+const { handleGuestEmailCapture, CAPTURE_STATES, buildGuestCaptureQueueId } = require("../../netlify/functions/guest-email-capture");
+const { GUEST_EMAIL_CAPTURE_METRICS_KEY } = require("../../netlify/functions/_guest-email-capture-metrics");
 const { configureTestMailchimp } = require("./fixtures/guest-capture-env");
 const { createMemoryStore } = require("./fixtures/guest-capture-store");
 
@@ -82,4 +83,46 @@ test("a failed outcome write preserves the claim and prevents a second provider 
   assert.equal((await submit()).statusCode, 200);
   assert.equal((await submit()).statusCode, 503);
   assert.deepEqual(calls, ["PUT", "POST", "POST"]);
+});
+
+test("an orphaned claim becomes durable manual attention without replaying delivery", async t => {
+  t.after(configureTestMailchimp());
+  const log = t.mock.method(console, "error", () => {});
+  const store = createMemoryStore();
+  const queueId = buildGuestCaptureQueueId("guest@example.com", "synthetic-same-signup");
+  const key = `guest_capture_state_v1/tagged/${queueId}.json`;
+  await store.set(key, JSON.stringify({
+    state: "initial_delivery_running",
+    updatedAt: new Date(Date.now() - 180_000).toISOString()
+  }));
+  const transport = t.mock.fn(async () => ({ ok: true, status: 204 }));
+  for (let replay = 0; replay < 2; replay += 1) {
+    const response = await handleGuestEmailCapture(guestSubmission(), undefined, store, transport);
+    assert.equal(response.statusCode, 503);
+    const outcome = JSON.parse(response.body);
+    assert.equal(outcome.captureState, CAPTURE_STATES.MANUAL_ATTENTION);
+    assert.equal(outcome.reason, "initial_delivery_unknown");
+    assert.equal(outcome.stored, true);
+  }
+  assert.equal(transport.mock.callCount(), 0);
+  assert.equal(log.mock.callCount(), 1);
+  assert.equal(JSON.parse(store.values.get(key)).state, CAPTURE_STATES.MANUAL_ATTENTION);
+  const metrics = JSON.parse(store.values.get(GUEST_EMAIL_CAPTURE_METRICS_KEY));
+  assert.deepEqual(metrics.receipts[0].mailchimp.warnings, ["initial-delivery-unknown"]);
+});
+
+test("an unreadable legacy retry record blocks a new provider attempt", async t => {
+  t.after(configureTestMailchimp());
+  t.mock.method(console, "error", () => {});
+  const store = createMemoryStore();
+  const get = store.get.bind(store);
+  store.get = async (key) => {
+    if (key.includes("/retry/")) throw new Error("retry record unavailable");
+    return get(key);
+  };
+  const transport = t.mock.fn(async () => ({ ok: true, status: 204 }));
+  const response = await handleGuestEmailCapture(guestSubmission(), undefined, store, transport);
+  assert.equal(response.statusCode, 503);
+  assert.equal(JSON.parse(response.body).reason, "delivery_state_unavailable");
+  assert.equal(transport.mock.callCount(), 0);
 });
