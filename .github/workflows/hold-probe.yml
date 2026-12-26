@@ -1,0 +1,25 @@
+name: Hold probe
+
+# Required check name stays `hold-probe` so the main-protection ruleset keeps
+# reporting. Holds now use GitHub drafts, which GitHub itself will not merge.
+# This job always passes quickly and does not read labels.
+
+on:
+  push:
+    branches: [claude/hold-probe]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hold-probe-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  hold-probe:
+    name: hold-probe
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Holds now use drafts
+        run: 'echo "hold-probe - holds now use drafts."'

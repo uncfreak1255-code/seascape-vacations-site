@@ -5,6 +5,8 @@ name: Sawyer hold
 # This job always passes quickly and does not read labels.
 
 on:
+  push:
+    branches: [claude/hold-probe]
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
     branches: [main]
