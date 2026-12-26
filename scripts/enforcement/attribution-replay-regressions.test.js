@@ -46,9 +46,9 @@ test("guest replay repairs metrics without reposting the Mailchimp event", async
   } });
   t.mock.method(console, "error", () => {});
   const store = memoryStore();
-  const originalGet = store.get.bind(store);
+  const originalGet = store.getWithMetadata.bind(store);
   let failMetrics = true;
-  store.get = async (key, options) => {
+  store.getWithMetadata = async (key, options) => {
     if (key === GUEST_EMAIL_CAPTURE_METRICS_KEY && failMetrics) throw new Error("metrics unavailable");
     return originalGet(key, options);
   };

@@ -1,3 +1,4 @@
+const { withTestMetricsCas } = require("./fixtures/metrics-cas-store");
 const test = require("node:test");
 const assert = require("node:assert/strict");
 
@@ -154,7 +155,7 @@ test("owner lead contacts dedupe by submission id", () => {
 
 test("submission-created writes full contact to the contact store and keeps PII out of the metrics store", async () => {
   let metricsBlob = null;
-  const metricsStore = { async get() { return metricsBlob; }, async set(_k, v) { metricsBlob = v; } };
+  const metricsStore = withTestMetricsCas({ async get() { return metricsBlob; }, async set(_k, v) { metricsBlob = v; } });
   const contactStore = createContactStore();
   const notifications = [];
   const notify = async (message) => { notifications.push(message); };
@@ -188,7 +189,7 @@ test("submission-created writes full contact to the contact store and keeps PII 
 });
 
 test("submission-created notifies with the raw lead when the contact store write fails", async () => {
-  const metricsStore = { async get() { return null; }, async set() {} };
+  const metricsStore = withTestMetricsCas({ async get() { return null; }, async set() {} });
   const failingContactStore = {
     async get() { return null; },
     async set() { throw new Error("contact blob write failed"); }
@@ -280,7 +281,7 @@ test("submission-created captures the lead and notifies even when the metrics st
 
 test("submission-created logs when notify throws after a lead is captured", async () => {
   let metricsBlob = null;
-  const metricsStore = { async get() { return metricsBlob; }, async set(_k, v) { metricsBlob = v; } };
+  const metricsStore = withTestMetricsCas({ async get() { return metricsBlob; }, async set(_k, v) { metricsBlob = v; } });
   const contactStore = createContactStore();
   const errorLogs = patchConsoleMethod("error");
 
@@ -313,7 +314,7 @@ test("submission-created logs when notify throws after a lead is captured", asyn
 test("submission-created does not re-notify when an already-captured submission is re-delivered", async () => {
   let metricsBlob = null;
   const contactStore = createContactStore();
-  const metricsStore = { async get() { return metricsBlob; }, async set(_k, v) { metricsBlob = v; } };
+  const metricsStore = withTestMetricsCas({ async get() { return metricsBlob; }, async set(_k, v) { metricsBlob = v; } });
   const notifications = [];
   const notify = async (message) => { notifications.push(message); };
 

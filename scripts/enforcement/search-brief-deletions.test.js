@@ -46,4 +46,3 @@ test("changed-file discovery includes deletions", () => {
     fs.rmSync(rootDir, { recursive: true, force: true });
   }
 });
-

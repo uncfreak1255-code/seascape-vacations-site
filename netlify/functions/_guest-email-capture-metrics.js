@@ -1,4 +1,5 @@
 const crypto = require("crypto");
+const { updateAttributionMetrics } = require("./_attribution-metrics-update");
 
 const GUEST_EMAIL_CAPTURE_FORM_NAME = "email_capture";
 const GUEST_EMAIL_CAPTURE_STORE_NAME = "seascape-guest-email-captures";
@@ -522,12 +523,8 @@ async function readGuestEmailCaptureMetrics(store) {
   throw jsonError;
 }
 
-async function writeGuestEmailCaptureMetrics(store, metrics) {
-  await store.set(
-    GUEST_EMAIL_CAPTURE_METRICS_KEY,
-    JSON.stringify(metrics),
-    { contentType: "application/json; charset=utf-8" }
-  );
+async function updateGuestEmailCaptureMetrics(store, mutate) {
+  return updateAttributionMetrics(store, GUEST_EMAIL_CAPTURE_METRICS_KEY, mutate);
 }
 
 module.exports = {
@@ -553,5 +550,5 @@ module.exports = {
   getGuestEmailCaptureBlobsConfig,
   parseStoredMetrics,
   readGuestEmailCaptureMetrics,
-  writeGuestEmailCaptureMetrics
+  updateGuestEmailCaptureMetrics
 };

@@ -1,3 +1,4 @@
+const { updateAttributionMetrics } = require("./_attribution-metrics-update");
 const OWNER_LEAD_FORM_NAME = "owner-revenue-teardown";
 const OWNER_LEAD_STORE_NAME = "seascape-owner-leads";
 const OWNER_LEAD_METRICS_KEY = "owner_lead_metrics_v1.json";
@@ -286,12 +287,8 @@ async function readOwnerLeadMetrics(store) {
   throw jsonError;
 }
 
-async function writeOwnerLeadMetrics(store, metrics) {
-  await store.set(
-    OWNER_LEAD_METRICS_KEY,
-    JSON.stringify(metrics),
-    { contentType: "application/json; charset=utf-8" }
-  );
+async function updateOwnerLeadMetrics(store, mutate) {
+  return updateAttributionMetrics(store, OWNER_LEAD_METRICS_KEY, mutate);
 }
 
 module.exports = {
@@ -306,5 +303,5 @@ module.exports = {
   getOwnerLeadBlobsConfig,
   parseStoredMetrics,
   readOwnerLeadMetrics,
-  writeOwnerLeadMetrics
+  updateOwnerLeadMetrics
 };
