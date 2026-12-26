@@ -6,7 +6,7 @@ const { HEADERS, planImport } = require('../owner-intelligence/mapping');
 const { COMMERCIAL_HEADERS, trackerHeaders } = require('../owner-intelligence/schema');
 const { readSource, batchForPlan, applyPlan } = require('../owner-intelligence/sync');
 const { now, contact, reviews, policy, fakeProvider } = require('./owner-intelligence-test-provider');
-const fields = { referrer: '', utm_source: '', utm_medium: '', utm_campaign: '', ref: '' };
+const fields = { referrer: '', utm_source: '', utm_medium: '', utm_campaign: '', ref: '', landing_path: '' };
 const capture = data => buildOwnerLeadContact({ form_name: OWNER_LEAD_FORM_NAME, id: 'synthetic-1',
   created_at: contact().createdAt, data: {name:'Synthetic Owner',email:'owner@example.invalid',property_address:'Synthetic Property A',...data} });
 const sourceFor = async (f, touch, blobTouch) => {
