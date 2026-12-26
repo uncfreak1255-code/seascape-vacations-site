@@ -2,24 +2,17 @@
 
 # Admin/internal pages from the old platform
 /reset-password   /  301
-/reset-password/  /  301
 /membership-webhook   /  301
-/membership-webhook/  /  301
 /messages   /  301
-/messages/  /  301
 /instant-booking   /  301
-/instant-booking/  /  301
 /add-listing   /  301
-/add-listing/  /  301
 /dashboard   /  301
-/dashboard/  /  301
 
 # WordPress legacy paths
 /wp-content/*   /  301
 /wp-admin   /  301
 /wp-login.php   /  301
 /woocommerce   /  301
-/woocommerce/  /  301
 
 # Old platform generated cross-linked guide subpages
 /guides/bradenton-beach-area-guide/area-guide-sarasota.html   /guides/sarasota-area-guide/   301

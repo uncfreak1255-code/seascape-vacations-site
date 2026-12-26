@@ -51,11 +51,6 @@ function getLockEnvVar(name) {
     .replace(/[^A-Z0-9]+/g, "_")}`;
 }
 
-function getGitDir() {
-  return execFileSync("git", ["rev-parse", "--git-dir"], {
-    encoding: "utf8"
-  }).trim();
-}
 
 function getRepoRootDir() {
   try {
@@ -392,7 +387,6 @@ function withWorktreeLock(options, fn) {
 
 module.exports = {
   getDefaultLockRootDir,
-  getGitDir,
   getRepoRootDir,
   getLockEnvVar,
   getLockPath,

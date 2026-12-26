@@ -10,7 +10,6 @@
 {%- set photo = home.photography.photos[0] if home.photography and home.photography.photos and home.photography.photos.length else none -%}
 {%- set bookingHref = home.guestFacts.sourceUrl or home.bookingUrl -%}
 {%- set thumbSrc = photo.src | replace(".webp", "-800.webp") if photo else home.image -%}
-{%- set thumbAlt = photo.alt if photo else home.name -%}
 <article class="g-reviews-card{% if featured %} g-reviews-card--featured{% endif %}">
   {% if featured and photo %}
   <div class="g-reviews-card-photo">

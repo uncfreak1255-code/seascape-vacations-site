@@ -816,22 +816,6 @@ test("receipt reuse validation mirrors evaluator identity and command checks", (
   );
 });
 
-test("prefers .keel/verify over testCommand when the repo declares one", () => {
-  // The repo has already declared its proof command. .guardrails.json's
-  // testCommand (`npm test`) is a strict subset of it, so running the narrower
-  // command would record a receipt that proves less than the repo asks for.
-  const ran = [];
-  const result = evaluateStop(fixture({
-    keelVerify: "npm run lint:content && npm test && npm run verify:links",
-    runner: (command) => { ran.push(command); return { status: 0, output: "ok" }; },
-  }));
-
-  assert.deepEqual(ran, [
-    "npm run lint:content && npm test && npm run verify:links",
-    "npm test",
-  ]);
-  assert.equal(result.receipt.status, "pass");
-});
 
 test("runs the declared proof and required test under one rendered-proof lock", () => {
   const events = [];
@@ -890,6 +874,7 @@ test("keel receipt still satisfies landing-evaluator's required testCommand", ()
     "npm run lint:content && npm test && npm run verify:links",
     "npm test",
   ]);
+  assert.equal(result.receipt.status, "pass");
   const hasTestCommand = result.receipt.steps.some(
     (step) => step.command === "npm test" && step.status === "pass",
   );

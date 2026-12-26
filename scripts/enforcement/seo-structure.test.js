@@ -5,10 +5,6 @@ const assert = require("node:assert/strict");
 
 const projectRoot = path.resolve(__dirname, "..", "..");
 
-function getFirstMatch(source, regex) {
-  const match = source.match(regex);
-  return match ? match[1] : "";
-}
 
 function listMarkupFiles(dir) {
   if (!fs.existsSync(dir)) return [];

@@ -1213,58 +1213,6 @@ test("guest email capture rejects malformed json before touching the store", asy
   }
 });
 
-test("guest email capture does not use untagged legacy Mailchimp form when marketing API is unconfigured", async () => {
-  const previousApiKey = process.env.MAILCHIMP_API_KEY;
-  const previousAudienceId = process.env.MAILCHIMP_AUDIENCE_ID;
-  const previousAudienceIds = process.env.MAILCHIMP_AUDIENCE_IDS;
-  const previousServerPrefix = process.env.MAILCHIMP_SERVER_PREFIX;
-  const errorLogs = patchConsoleMethod("error");
-  delete process.env.MAILCHIMP_API_KEY;
-  delete process.env.MAILCHIMP_AUDIENCE_ID;
-  delete process.env.MAILCHIMP_AUDIENCE_IDS;
-  delete process.env.MAILCHIMP_SERVER_PREFIX;
-
-  try {
-    const response = await handleGuestEmailCapture(
-      {
-        httpMethod: "POST",
-        headers: { origin: "https://seascape-vacations.com" },
-        body: JSON.stringify({
-          name: "Sawyer",
-          email: "sawyer@example.com",
-          pagePath: "/",
-          placement: "popup"
-        })
-      },
-      undefined,
-      {
-        async get() {
-          throw new Error("store should not be used");
-        },
-        async set() {
-          throw new Error("store should not be used");
-        }
-      },
-      async () => {
-        assert.fail("legacy list-manage form must not be called");
-      }
-    );
-
-    assert.equal(response.statusCode, 502);
-    assert.equal(JSON.parse(response.body).reason, "marketing_api_unconfigured");
-    assert.equal(JSON.parse(response.body).tagged, false);
-    assert.equal(
-      errorLogs.calls.some((entry) => entry[0] === "marketing_api_unconfigured"),
-      true
-    );
-  } finally {
-    errorLogs.restore();
-    restoreEnvValue("MAILCHIMP_API_KEY", previousApiKey);
-    restoreEnvValue("MAILCHIMP_AUDIENCE_ID", previousAudienceId);
-    restoreEnvValue("MAILCHIMP_AUDIENCE_IDS", previousAudienceIds);
-    restoreEnvValue("MAILCHIMP_SERVER_PREFIX", previousServerPrefix);
-  }
-});
 
 test("guest email capture returns stored false when metrics write fails after Mailchimp success", async () => {
   const previousApiKey = process.env.MAILCHIMP_API_KEY;

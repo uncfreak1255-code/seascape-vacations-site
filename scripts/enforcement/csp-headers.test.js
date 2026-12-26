@@ -136,12 +136,8 @@ test("CSP guard requires recaptcha, Hostaway, GTM origins and forbids https: wil
 });
 
 test("CSP parser reads the sitewide netlify.toml header block", () => {
-  const headers = parseNetlifyHeaderValues(tomlWithPolicy(), SITEWIDE_ROUTE_PLACEHOLDER());
+  const headers = parseNetlifyHeaderValues(tomlWithPolicy(), "/*");
   assert.equal(headers["Content-Security-Policy"], VALID_POLICY);
   const directives = parseCspDirectives(VALID_POLICY);
   assert.deepEqual(directives.get("frame-ancestors"), ["'none'"]);
 });
-
-function SITEWIDE_ROUTE_PLACEHOLDER() {
-  return "/*";
-}

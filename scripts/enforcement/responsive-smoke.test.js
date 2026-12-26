@@ -44,7 +44,6 @@ const PAGE_TYPES = [
     minFooter: 1,
     minCTA: 3,
     minInternalLinks: 1,
-    minStyleBlocks: 0,   // will be 0 after CSS extraction — that's OK
     minH2: 5,
     requireSchema: true,
   },
@@ -55,7 +54,6 @@ const PAGE_TYPES = [
     minFooter: 1,
     minCTA: 1,
     minInternalLinks: 3,
-    minStyleBlocks: 0,
     minH2: 2,
     requireSchema: true,
   },
@@ -66,7 +64,6 @@ const PAGE_TYPES = [
     minFooter: 1,
     minCTA: 3,
     minInternalLinks: 5,
-    minStyleBlocks: 0,
     minH2: 1,
     requireSchema: false,
   },
@@ -77,7 +74,6 @@ const PAGE_TYPES = [
     minFooter: 1,
     minCTA: 1,
     minInternalLinks: 5,
-    minStyleBlocks: 0,
     minH2: 3,
     requireSchema: true,
   },
@@ -99,7 +95,6 @@ for (const candidate of guideCandidates) {
       minFooter: 0,   // some guides have 0 footer tags (baseline 2026-03-30)
       minCTA: 1,
       minInternalLinks: 3,
-      minStyleBlocks: 0,
       minH2: 1,
       requireSchema: false,
     });
