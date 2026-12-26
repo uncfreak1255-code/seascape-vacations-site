@@ -74,9 +74,9 @@ Claude loads it when it reads a file matching `paths:` above, through the
 - Phone property pages and the phone home page (Sawyer, 2026-12-02): "copy
   Airbnb" is the spec (`DESIGN.md` -> Phone property pages). Build the closest
   version and ask only for one phone check.
-- Guides and owner acquisition pages ship the fresh judge's winner under the
-  standing design authority in `AGENTS.md`, with a page-ledger row and the
-  before-and-after in the weekly note; owner pages first.
+- Guides and owner acquisition pages take the fresh judge's winner straight to
+  a ready PR under the standing design authority in `AGENTS.md`, with the
+  before-and-after and a page-ledger row; Sawyer merges; owner pages first.
 - Sawyer cannot steer design by describing it. Show any other visible
   change rendered (deploy-preview link or screenshots) beside the current page:
   the fresh judge's winner with one sentence on why it won, or, for work Idea

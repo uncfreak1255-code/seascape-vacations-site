@@ -46,11 +46,11 @@ can win. An effect belongs only when it is the answer.
     says why. The current page can win. If what it remembers is a color or an
     effect, go back to step 4.
 
-On a guide or an owner acquisition page, the winner ships under the standing
-design authority in `AGENTS.md`: a tracked change with a page-ledger row and a
-keep-or-revert date, and Sawyer sees it in the weekly note. Elsewhere, bring
-Sawyer the winner beside the current page, on phone and desktop, with one
-sentence on why it won. If the current page won, say so and change nothing.
+On a guide or an owner acquisition page, the winner goes up as a ready PR under
+the standing design authority in `AGENTS.md`: before-and-after on phone and
+desktop, the recording, one sentence on why it won, a page-ledger row and a
+keep-or-revert date; Sawyer merges. Elsewhere, bring Sawyer the winner beside
+the current page, on phone and desktop, with one sentence on why it won. If the current page won, say so and change nothing.
 
 ## Examples of the thinking
 

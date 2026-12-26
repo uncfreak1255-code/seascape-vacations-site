@@ -99,8 +99,9 @@ That includes:
    references actually read, not just those discovered.
 6. Wait for Sawyer's pick when the change alters layout, hierarchy, art
    direction, or component treatment, except on guides and owner acquisition
-   pages: there the fresh judge's winner ships under the standing design
-   authority in `AGENTS.md`, as a tracked change with a page-ledger row. Do not
+   pages: there the fresh judge's winner goes straight to a ready PR under the
+   standing design authority in `AGENTS.md`, with its page-ledger row, and
+   Sawyer merges. Do not
    implement a materially different direction after the pick.
 7. If the approved direction changes the visual law, update `DESIGN.md` first,
    then re-run `npm run design:sync` and push so Claude Design follows the law.

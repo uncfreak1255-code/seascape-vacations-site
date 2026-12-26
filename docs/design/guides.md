@@ -77,9 +77,10 @@ so the next guide needs no exception.
 
 1. [Idea first](idea-first.md), steps 1 to 9. Three real people, eight ideas, keep two or three.
 2. The fresh judge (step 10) ranks the versions beside the current page. The current page can win.
-3. The winner ships under the standing design authority in `AGENTS.md`: no preview or merge
-   approval from Sawyer. Freeze the baseline, add the page-ledger row with its keep-or-revert
-   date, and put the before-and-after pictures and recording in the weekly note.
+3. The winner goes up as a ready PR under the standing design authority in `AGENTS.md`: no
+   preview approval, Sawyer merges. The PR carries the before-and-after pictures, the recording,
+   one sentence on why it won, the frozen baseline and the page-ledger row with its
+   keep-or-revert date.
 4. The judge's pick is the implementation contract. It also selects every catalog piece the
    picture shows for that guide, so no separate "selected" status is needed before build.
    Record each new piece in [component patterns](component-patterns.md) as `implemented`
