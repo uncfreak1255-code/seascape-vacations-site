@@ -29,8 +29,8 @@ system:
     rule: "#E4E4E4"
     soft: "#F5F5F5"
     white: "#FFFFFF"
-  # The drawn sky on the guide day look only, kept out of colors so the checks
-  # still reject these on UI, text and panels. See docs/design/guide-day-look.md.
+  # Drawn backdrops on guides only (docs/design/guides.md), kept out of colors so
+  # the checks still reject these on UI, text and panels.
   sky:
     day: "linear-gradient(#1268D8,#3F9BF2 55%,#A9DCFF)"
     sunset: "linear-gradient(#3B2A78,#C0427A 45%,#FF7D45 75%,#FFC15A)"
@@ -175,13 +175,13 @@ Once the idea is settled:
 2. Compare the rendered reference with the template, active styles and interaction states. Check the initialized view and its fallback separately. If they disagree with the spec, check the approved change and its tests before copying the difference. Flag unresolved drift.
 3. For an uncovered interaction, use Airbnb as a reference within these constraints. Follow [design review](docs/process/design-review-workflow.md) for changes to the approved pattern.
 
-### Parts for guides
+### Guides
 
-These supply parts once the guide's idea is chosen; none of them is the idea. Keep the guide's approved content.
+A guide built or redesigned through Idea first works inside [Guides](docs/design/guides.md): a drawn backdrop from `system.sky`, a serif headline or answer, one instrument, corners to 24px and motion that answers a choice, with the floors and the same-words rule unchanged. The parts below supply pieces once the idea is chosen; none of them is the idea.
 
 - **Choosing by need:** the [Anna Maria Island area guide](https://seascape-vacations.com/guides/anna-maria-island-area-guide/) ([styles](src/css/ami-area-guide.css), #1106): unframed 16px-radius photo hero, 44px phone headline, one 48px ink action, 36px section padding, and white fact cards with a thin gray border, 12px corners and 20px padding. Let the hero grow on short phones.
 - **Browsing named places:** the [phone homepage](https://seascape-vacations.com/) (#1107): stacked photo cards, bold names, a muted detail line and [filter chips](docs/design/v4-components.md) when filtering helps.
-- **Choosing by the kind of day:** the [guide day look](docs/design/guide-day-look.md), selected December 23, 2026: a drawn sky, two questions and one lead answer. No page has shipped it, so its mock is the reference. Its sky colors, heavier title and larger corners stay inside that look.
+- **Choosing by the kind of day:** the [guide day look](docs/design/guide-day-look.md), selected December 23, 2026: a drawn sky, two questions and one lead answer. No page has shipped it, so its mock is the reference.
 
 ## Phone property pages (Sawyer, 2026-12-02)
 For phone property pages and the phone home page, "copy Airbnb" is the spec: his two Airbnb app screen recordings (project Library) and `docs/design/v4-components.md`. Do not ask him to pick among looks for these pages; build the closest-to-Airbnb version and bring one phone check. Phone layouts apply at 700px and below; the current property mosaic and desktop listing styles apply from 701px (`src/css/property-desktop.css`). The 900px `mid` scale is not a booklet breakpoint. Photos stay real, copy and facts follow the content gate, and no platform logos, icons or fonts are copied. Ratings retain explicit Airbnb attribution in the rating/review treatment specified by `docs/design/v4-components.md`; use verified figures only.
@@ -195,7 +195,7 @@ Keep the homepage grid visible while guests change the hero manually. Property p
 ## Current source routes
 Header, footer and the desktop homepage consume v4 in `src/css/shell-v4.css` and `src/css/home-desktop.css`; the phone list combines `home-deck.css`, `trip-sheet.css` and `trip-sheet-cards.css` in that directory. Property pages use `src/css/property-phone.css` and `src/css/property-desktop.css`, with the component catalog covering reviews, sheets, maps and the current reading order. Stay collections and guides retain their own approved content/layout contracts until a separate authorized migration:
 
-[cards](docs/design/cards-and-phone-surfaces.md) · [stay collections](docs/design/stay-collections.md) · [planning guides](docs/design/planning-guides.md) · [activity guides](docs/design/activity-guides.md) · [component patterns](docs/design/component-patterns.md) · [iconography](docs/design/iconography.md) · [guide figures](docs/design/guide-figures.md) · [chart patterns](docs/design/chart-patterns.md)
+[guides](docs/design/guides.md) · [cards](docs/design/cards-and-phone-surfaces.md) · [stay collections](docs/design/stay-collections.md) · [planning guides](docs/design/planning-guides.md) · [activity guides](docs/design/activity-guides.md) · [component patterns](docs/design/component-patterns.md) · [iconography](docs/design/iconography.md) · [guide figures](docs/design/guide-figures.md) · [chart patterns](docs/design/chart-patterns.md)
 
 Display type is Plus Jakarta Sans 600, tight tracking, one color, no italics (self-hosted variable woff2, weights 400–800, `font-display: swap`). Instrument Serif (SIL OFL) is for the wordmark and at most one short headline per page: Regular, one color, no italics, never on booking or phone property pages. Body italics are for real emphasis in copy only. Never auto-rotate homepage scenes. Controls stay at least 44px tall. No animation may delay booking or be required to reveal essential information.
 
@@ -239,7 +239,7 @@ The owner evaluation form is Direction A on v4 tokens (`--g-bg`, `--g-ink`, `--g
 This file records current choices, not proof they are good. See [how to revise it and design history](docs/design/direction-changes.md). A direction change is finished when the Seascape Vacations Design System in Claude has been synced from the merged commit; until then, report it as not synced.
 
 ## Retired on new surfaces
-Every new Seascape-branded surface, in this repo or outside it (artifacts, prototypes, email, decks), takes colors only from `system.colors` as it stands on `origin/main`. `system.legacy` hexes are retired on new surfaces. `npm run design:check -- <file>` flags both legacy hexes and uppercase tracked eyebrows. For a surface that is not a website page (owner statement, email, document, deck), start from the generated kit in [`brand/`](brand/README.md).
+Every new Seascape-branded surface, in this repo or outside it (artifacts, prototypes, email, decks), takes colors only from `system.colors` as it stands on `origin/main`; a guide's drawn backdrop may add `system.sky` ([Guides](docs/design/guides.md)). `system.legacy` hexes are retired on new surfaces. `npm run design:check -- <file>` flags both legacy hexes and uppercase tracked eyebrows. For a surface that is not a website page (owner statement, email, document, deck), start from the generated kit in [`brand/`](brand/README.md).
 
 Each property opens its overview with one [four-item highlight grid](docs/design/v4-components.md). Use the home's verified features in the same order at every size. Show two columns on phones and beside a narrow booking sidebar, then four across from 1050px. Keep the eight outline amenities and searchable list separate. Keep soft-clay icons in the four property highlights and the approved desktop-only home and catalog filters and card captions. Preserve the phone filter and card treatment. They do not add a color token, authorize clay surfaces elsewhere, or replace real accommodation photography.
 
