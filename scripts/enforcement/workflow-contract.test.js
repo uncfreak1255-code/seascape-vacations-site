@@ -231,6 +231,13 @@ test("PR visual and e2e checks always run on hosted macOS, whoever opens the PR"
   }
 });
 
+test("every agent's task branches can refresh baselines, and nothing else can", () => {
+  // cursor/* was missing, so Cursor PRs could not update their own pictures.
+  const patterns = [...readWorkflow("update-visual-baselines.yml").matchAll(/^ +(\S+)\) ;;$/gm)].map(([, list]) => list);
+  assert.equal(patterns.length, 3, "each job validates the branch itself");
+  for (const list of patterns) assert.deepEqual(list.split("|"), ["codex/*", "claude/*", "cursor/*"]);
+});
+
 test("baseline commit checkout cannot stall until the job timeout", () => {
   // Run 45537773536 attempt 1: a full-history fetch stalled for the whole
   // 10-minute job and the bot commit never landed.

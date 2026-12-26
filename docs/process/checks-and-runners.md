@@ -136,12 +136,15 @@ agent PR carries Sawyer's account, so routing by actor sent them all there.
   2026-12-03; he checks design changes on his phone before merge). Dispatch it
   from `main`; on any other ref the commit job skips. It accepts only `.png` files under
   `tests/visual/__screenshots__/`. The bot commit does not start the PR checks
-  again; push one real commit to
+  again; push one real commit, or close and reopen the PR, to
   run them. Use only your own PR branch and report the run ID and the pushed
   commit. Never use it to clear a diff you did not intend; that is a
   regression to fix.
-- `visual-regression` is not a required check, so content PRs can merge with
-  stale baselines. On 2026-11-23 it failed on every PR for that reason (42
+- A PR that changes how a pictured page looks refreshes that page's pictures in
+  the same PR, before merge. Skipping it turns every later PR red: #1320 did,
+  and its 16 stale pictures were in 19 of 26 red `visual-regression` runs sampled
+  2026-12-24 to 2026-12-26.
+- When `main` itself has stale pictures: on 2026-11-23 it failed on every PR for that reason (42
   routes, reproduced locally on the runner Mac). Before refreshing, run
   `npm run test:visual` on `main`; if the failing routes match merged intended
   changes, refresh them in one PR. For an interaction or accessibility failure,
