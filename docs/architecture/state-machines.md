@@ -200,11 +200,15 @@ already have accepted.
 
 ## 7. Owner wizard/first touch — explicit/implicit
 
-Source: src/property-management/index.njk inline wizard, owner-first-touch.js,
-conversion-tracking.js. States: steps 0–3 × submitting; concerns/authority;
-first-touch absent/stored/storage-unavailable. Invariants: final submission
-requires all required fields plus listing/address OR concern; navigation alone
-isn't inquiry creation; source fields are sanitized, no raw referrer URL.
+Source: src/property-management/index.njk inline wizard, sitewide
+owner-first-touch.js (loaded from analytics-ga4.njk), conversion-tracking.js,
+_owner-first-touch.js, _owner-lead-metrics.js. States: steps 0–3 × submitting;
+concerns/authority; first-touch absent/stored/storage-unavailable. Invariants:
+final submission requires all required fields plus listing/address OR concern;
+navigation alone isn't inquiry creation; source fields are sanitized, no raw
+referrer URL; first landing path is query-stripped and allowlisted; metrics
+receipts never carry names, emails, phones, addresses, GA4 client ids, or
+heardAboutPrompt.
 
 | From | Event/guard | To/action |
 | --- | --- | --- |
@@ -215,12 +219,20 @@ isn't inquiry creation; source fields are sanitized, no raw referrer URL.
 | any | valid submit | submitting; delayed native POST |
 | submitting | repeat submit | prevent |
 | away | browser returns/reloads | restored/reinitialized form; E2E tests recovery |
-| no first-touch | first page | store sanitized touch, even empty |
-| stored touch | later page | reuse |
+| no first-touch | first page (any public page) | store sanitized touch + landing path, even empty |
+| stored touch | later page (including owner form) | reuse; never overwrite a blank direct touch with later UTMs |
 | blocked storage | page load | use current page touch |
+| submit with first-touch fields | metrics write | receipt gets referrer, utmSource, utmMedium, utmCampaign, ref, landingPath, sourceCategory, aiReferrer, optional heardAbout |
+| submit without first-touch fields | metrics write | legacy receipt: no source keys (distinct from blank direct_unknown) |
+| server sanitize | AI host/source/medium | aiReferrer true; sourceCategory ai_assistant (never trust a client AI flag) |
 
-Proof: owner-first-touch/intake, owner-form-steps, TesterArmy owner recovery.
-Empty first-touch is preserved.
+Receipt `sourceCategory` values: `organic_search`, `ai_assistant`, `social`,
+`referral`, `paid`, `direct_unknown`. Explicit campaign media (`cpc`, `ppc`,
+`paidsearch`, `email`, …) win over a Google referrer. Sheet "Came from" stays
+on the separate `sourceCategory()` Google / AI answer mapping and is unchanged.
+
+Proof: owner-first-touch/intake, owner-lead-receipts, owner-form-steps,
+TesterArmy owner recovery. Empty first-touch is preserved.
 
 ## 8. Owner intake/delivery/rate reservation — explicit
 
