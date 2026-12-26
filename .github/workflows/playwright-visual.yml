@@ -23,7 +23,9 @@ jobs:
       fail-fast: false
       matrix:
         shard: [1, 2, 3]
-    runs-on: macos-latest
+    # Shard 3 includes mobile price geometry and guide clicks. Keep their
+    # rendering environment stable. visual-job-split.test.js checks placement.
+    runs-on: ${{ matrix.shard == 3 && 'macos-latest' || 'ubuntu-latest' }}
     timeout-minutes: 60
 
     steps:
@@ -42,7 +44,7 @@ jobs:
 
       - run: npm ci
         if: steps.browser_scope.outputs.run_browser == 'true'
-      - run: npx --no-install playwright install chromium
+      - run: npx --no-install playwright install ${{ runner.os == 'Linux' && '--with-deps' || '' }} chromium
         if: steps.browser_scope.outputs.run_browser == 'true'
       - run: node scripts/enforcement/run-visual-tests.js --workers=2 --grep-invert @screenshot --shard=${{ matrix.shard }}/${{ strategy.job-total }}
         if: steps.browser_scope.outputs.run_browser == 'true'
