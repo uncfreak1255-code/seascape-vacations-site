@@ -23,4 +23,4 @@ jobs:
     timeout-minutes: 2
     steps:
       - name: Holds now use drafts
-        run: echo "sawyer-hold: holds now use drafts."
+        run: 'echo "sawyer-hold - holds now use drafts."'
