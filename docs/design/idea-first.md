@@ -35,7 +35,8 @@ can win. An effect belongs only when it is the answer.
    wondering, or answer it. Leave out the topic label and the slogan. A guide's visible
    headline may change; its search title, description and facts stay as they are.
 9. **Let the idea choose the details.** For each part ask, "Is this here because
-   of the idea?" Then apply `DESIGN.md`. If a rule stops the idea, name the rule
+   of the idea?" Then apply `DESIGN.md`; on a guide, [Guides](guides.md) says what
+   needs no exception. If a rule stops the idea, name the rule
    and ask; never break it quietly.
 10. **Get a fresh judge.** Give an agent that has not seen the work the current
     page and each new version, unlabeled and in mixed order, on phone and
