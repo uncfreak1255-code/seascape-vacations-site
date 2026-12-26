@@ -22,6 +22,8 @@
 
 After the first regular publish that contains this change, fetch the four live guides and confirm the removed lines are gone and the CTAs still link where they did. The keep-or-revert entry is in `docs/status/page-ledger-live-checks.json`. A traffic drop leads to rewording, never to restoring the claim.
 
+Approved pictures refreshed on 2026-12-26 for only the edited pages: guide-ami-vs-siesta-key,guide-shelling-florida,guide-weather (phone and desktop).
+
 ## Gate 0 Search And Attack Receipt
 
 | Field | Evidence |
