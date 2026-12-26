@@ -90,6 +90,9 @@ apply.
   `.worktrees/<task>`; a Claude session pinned to `.claude/worktrees/<name>`
   already satisfies this.
 - If the `pr-file-overlap` check warns that another open PR changes the same files, read that warning and coordinate before continuing.
+- Holds are drafts. Never use labels as holds. A PR that is ready and green is mergeable. GitHub will not merge a draft.
+- Every PR body starts with a For Sawyer block: What, Risk, and You. Changes Sawyer must read first are pool heaters, pool-heat billing, charges or refunds, guest messages, Hostaway writes, owner money, or anything guests see on the website.
+- Keep CI within the required-check budget in Testing. Do not add a check that slows PRs past that budget without saying why in the For Sawyer block.
 - Amenity and capacity claims trace to `src/_data/properties.js` (and
   `properties-fallback.json`). Owner-proof claims trace to
   `src/_data/ownerProofAssets.json`. No invented equipment, waterfront spread,
@@ -125,6 +128,10 @@ apply.
 - `npm run verify:ci` runs the same PR gates CI runs: `verify:release`,
   `test:visual -- --workers=2`, `test:e2e`, `perf:budget`, and `perf:ratchet`.
   Screenshot comparison stays authoritative on hosted macOS.
+- Required-check budget, typical full-suite PR (29 recent PRs): `release-safety`
+  about 1 minute, `build` a few seconds, `browser-functional` about 8 minutes of
+  shard work, `e2e-flows` about 3 minutes, `performance-budget` about 5 minutes,
+  `sawyer-hold` a few seconds. Do not add a slow or AI-powered check.
 - Before closeout on a booking, guide-handoff, email-capture or owner-inquiry
   change, load the `verify-seascape-site` skill.
 

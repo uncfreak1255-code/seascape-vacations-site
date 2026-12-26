@@ -1,0 +1,31 @@
+name: For Sawyer
+
+# Warning-only. This job must never fail, block, or gate a merge.
+# It reads the PR body from the event and does not need npm install.
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened, ready_for_review]
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-for-sawyer-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  pr-for-sawyer:
+    name: pr-for-sawyer
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    continue-on-error: true
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Warn when the PR body is missing the For Sawyer block
+        run: node scripts/enforcement/pr-for-sawyer.js
