@@ -282,6 +282,21 @@
     "direction": "flat",
     "band": "none"
    }
+  },
+  {
+   "route": "/stays/bradenton-vacation-rentals-near-beaches/",
+   "metric": "property-view-and-booking-clicks",
+   "direction": "up",
+   "band": "small",
+   "control": "/stays/anna-maria-island-vacation-rentals/",
+   "baselineRef": "Desk GSC pull 2026-12-14 (window 2026-11-15 to 2026-12-12) for impressions. GA4 home and date-check clicks for this page and the control: not yet read, Analytics records the results-log baseline rows before ship.",
+   "earlyReadSeen": false,
+   "why": "Four of the seven private-pool Bradenton homes were missing from this page, which holds the Bradenton head-term impressions (246 in 28 days, position 27.5, 0 clicks). Expect at least 2 home or date-check clicks from this page in 28 days against about 0 now. Fewer than 10 real sessions in the 28 days means insufficient evidence, not a hit or a miss. Confounds: the Dec 8 to 9 spam update sits inside the baseline window and the December core update is still open, so ranking moves are blurred. Title, meta and H1 are unchanged, so no ranking claim. AI-answer figures are information only.",
+   "secondary": {
+    "metric": "gsc-impressions",
+    "direction": "flat",
+    "band": "none"
+   }
   }
  ]
 }
