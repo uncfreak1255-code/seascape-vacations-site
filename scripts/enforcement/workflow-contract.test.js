@@ -214,15 +214,16 @@ function ownerEvent(eventName, overrides = {}) {
   };
 }
 
-test("PR visual and e2e checks always run on hosted macOS, whoever opens the PR", () => {
+test("PR browser suites use hosted macOS and report neutral changes on Ubuntu, whoever opens the PR", () => {
   for (const [file, runners] of [
     ["playwright-visual.yml", {
-      "browser-functional-shard": "macos-latest",
+      scope: "ubuntu-latest",
+      "browser-functional-shard": "${{ needs.scope.outputs.run_browser == 'true' && 'macos-latest' || 'ubuntu-latest' }}",
       // Opens no browser: it only reports the split's result.
       "browser-functional": "ubuntu-latest",
-      "visual-regression": "macos-latest",
+      "visual-regression": "${{ needs.scope.outputs.run_browser == 'true' && 'macos-latest' || 'ubuntu-latest' }}",
     }],
-    ["e2e-flows.yml", { "e2e-flows": "macos-latest" }],
+    ["e2e-flows.yml", { scope: "ubuntu-latest", "e2e-flows": "${{ needs.scope.outputs.run_browser == 'true' && 'macos-latest' || 'ubuntu-latest' }}" }],
   ]) {
     const { jobs } = require("js-yaml").load(readWorkflow(file));
     assert.deepEqual(Object.fromEntries(Object.entries(jobs).map(([name, job]) => [name, job["runs-on"]])), runners, file);

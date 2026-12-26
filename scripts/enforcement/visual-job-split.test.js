@@ -117,17 +117,19 @@ test("every pictured route also has its images checked in the functional job", (
 
 test("both jobs report their own result with read-only access", () => {
   assert.deepEqual(workflow.permissions, { contents: "read" });
-  assert.deepEqual(Object.keys(workflow.jobs), [FUNCTIONAL, "browser-functional", "visual-regression"]);
+  assert.deepEqual(Object.keys(workflow.jobs), ["scope", FUNCTIONAL, "browser-functional", "visual-regression"]);
   const artifacts = [];
   for (const name of [FUNCTIONAL, "visual-regression"]) {
     const job = workflow.jobs[name];
-    for (const key of ["permissions", "continue-on-error", "if", "needs", "env"]) {
+    assert.equal(job.needs, "scope");
+    assert.equal(job.if, "!cancelled()");
+    for (const key of ["permissions", "continue-on-error", "env"]) {
       assert.equal(job[key], undefined, `${name} must not set ${key}`);
     }
     const step = browserStep(name);
     assert.equal(step["continue-on-error"], undefined, name);
     // browser-scope.test.js proves what this condition skips.
-    assert.equal(step.if, "steps.browser_scope.outputs.run_browser == 'true'", name);
+    assert.equal(step.if, "needs.scope.outputs.run_browser == 'true'", name);
     for (const shard of job.strategy?.matrix.shard ?? [undefined]) {
       artifacts.push(...job.steps.map((entry) => entry.with?.name).filter(Boolean)
         .map((artifact) => artifact.replaceAll("${{ matrix.shard }}", String(shard))));
