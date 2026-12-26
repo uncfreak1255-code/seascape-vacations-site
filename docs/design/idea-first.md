@@ -41,11 +41,15 @@ can win. An effect belongs only when it is the answer.
 10. **Get a fresh judge.** Give an agent that has not seen the work the current
     page and each new version, unlabeled and in mixed order, on phone and
     desktop. For each it answers: What is this? What would you do next? What do
-    you remember? Then it picks the one that helps the three people most and
+    you remember? Set beside two live pages, does it read as the same site?
+    Then it picks the one that helps the three people most and
     says why. The current page can win. If what it remembers is a color or an
     effect, go back to step 4.
 
-Bring Sawyer the winner beside the current page, on phone and desktop, with one
+On a guide or an owner acquisition page, the winner ships under the standing
+design authority in `AGENTS.md`: a tracked change with a page-ledger row and a
+keep-or-revert date, and Sawyer sees it in the weekly note. Elsewhere, bring
+Sawyer the winner beside the current page, on phone and desktop, with one
 sentence on why it won. If the current page won, say so and change nothing.
 
 ## Examples of the thinking

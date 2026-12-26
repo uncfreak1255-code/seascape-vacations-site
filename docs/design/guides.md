@@ -70,17 +70,19 @@ so the next guide needs no exception.
 - **Weight.** No new framework or paid tool. `npm run perf:budget` passes.
 - **Photography is evidence.** `DESIGN.md` rules apply unchanged.
 - **Measurement.** The page ledger freezes and the guide title/meta freeze in
-  `docs/status/next-batch.md` still decide when a guide may change.
+  `docs/status/next-batch.md` still decide when a guide may change. Owner acquisition pages
+  come before guides in the queue.
 
 ## How a guide ships
 
 1. [Idea first](idea-first.md), steps 1 to 9. Three real people, eight ideas, keep two or three.
 2. The fresh judge (step 10) ranks the versions beside the current page. The current page can win.
-3. Bring Sawyer the winner beside the current page, phone and desktop, with the before-and-after
-   recording, and one sentence on why it won. Ask only "this or the current one".
-4. His approval of the picture is the implementation contract. It also selects every catalog
-   piece the picture shows for that guide, so no separate "selected" status is needed before
-   build. Record each new piece in [component patterns](component-patterns.md) as `implemented`
+3. The winner ships under the standing design authority in `AGENTS.md`: no preview or merge
+   approval from Sawyer. Freeze the baseline, add the page-ledger row with its keep-or-revert
+   date, and put the before-and-after pictures and recording in the weekly note.
+4. The judge's pick is the implementation contract. It also selects every catalog piece the
+   picture shows for that guide, so no separate "selected" status is needed before build.
+   Record each new piece in [component patterns](component-patterns.md) as `implemented`
    when the guide merges.
 5. Build it closely. Name any deviation with its reason: truth, accessibility, performance,
    responsive behavior or a rule in this file.
@@ -89,7 +91,7 @@ so the next guide needs no exception.
 
 ## The bar
 
-Before Sawyer sees a version, it clears all of these:
+Before a version ships, it clears all of these:
 
 - The first phone screen gives a true, useful answer before any field, button or claim about us.
 - A stranger, shown the first screen for five seconds, can say what the page is for and what

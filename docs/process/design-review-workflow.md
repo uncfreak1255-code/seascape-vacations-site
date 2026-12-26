@@ -98,8 +98,10 @@ That includes:
    has no ideas or judge: render the one change beside the current page. Report the skills and
    references actually read, not just those discovered.
 6. Wait for Sawyer's pick when the change alters layout, hierarchy, art
-   direction, or component treatment. Do not implement a materially different
-   direction after approval.
+   direction, or component treatment, except on guides and owner acquisition
+   pages: there the fresh judge's winner ships under the standing design
+   authority in `AGENTS.md`, as a tracked change with a page-ledger row. Do not
+   implement a materially different direction after the pick.
 7. If the approved direction changes the visual law, update `DESIGN.md` first,
    then re-run `npm run design:sync` and push so Claude Design follows the law.
 8. Implement the pick closely in source, preferring existing components.

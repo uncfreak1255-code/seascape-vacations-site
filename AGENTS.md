@@ -84,6 +84,23 @@ fees or minimums. This is a founder exception to the new-page gate for those
 types only; the brief, content gate, page ledger and keep-or-revert date still
 apply.
 
+Standing design authority (Sawyer, 2026-12-26): on guides and the owner
+acquisition pages (the owner inquiry page, the property management hub and the
+three owner page types above), agents own the design end to end, with no
+preview or merge approval from Sawyer. The route is `docs/design/idea-first.md`
+(three real people, eight ideas, two or three built) and the fresh judge, which
+ranks the versions against the current page and asks whether each still reads
+as the same site beside two live pages; the current page can win. The judge's
+winner ships as a tracked change: frozen baseline, page-ledger row, keep-or-revert
+date. The measure is owner inquiries that arrive (owner pages) and readers who
+go on to open a home (guides). Owner pages come before guides. Sawyer gets one
+weekly note with before-and-after pictures and the recording. Sawyer still
+decides: fee amounts, legal wording, anything an owner signs, the homepage,
+property pages and shared shell, and any new script or asset past
+`npm run perf:budget`. Work justified as "for AI referrals" starts only after
+an AI-visibility baseline exists in OpenSEO (`docs/process/openseo.md`).
+The box for guides is `docs/design/guides.md`.
+
 ## Non-Negotiable Rules
 
 - Root `main` is sync-only. Non-trivial work happens on `codex/<task>` in
