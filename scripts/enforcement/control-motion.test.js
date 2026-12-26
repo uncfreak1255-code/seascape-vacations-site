@@ -68,7 +68,6 @@ test("press tracking covers catalog pills so a finger can cancel", () => {
   assert.match(js, /catalog-filter/);
   assert.match(js, /catalog-compare-toggle/);
   assert.match(js, /data-pressed/);
-  assert.doesNotMatch("", /catalog-filter/);
 });
 
 test("built guest.css appends motion.css without a second request", () => {

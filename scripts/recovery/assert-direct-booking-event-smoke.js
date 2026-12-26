@@ -194,8 +194,12 @@ function buildTrackedPopupForm() {
 
 function withTrackingRuntime(callback) {
   const trackingScriptPath = path.resolve(__dirname, "..", "..", "src", "assets", "js", "conversion-tracking.js");
-  delete require.cache[require.resolve(trackingScriptPath)];
+  const moduleId = require.resolve(trackingScriptPath);
+  const previousModule = require.cache[moduleId];
+  const previousGlobals = ["window", "document", "localStorage", "fetch", "FormData"]
+    .map((key) => [key, Object.getOwnPropertyDescriptor(global, key)]);
   const listeners = {};
+  delete require.cache[moduleId];
 
   global.window = {
     dataLayer: [],
@@ -244,16 +248,16 @@ function withTrackingRuntime(callback) {
     }
   };
 
-  require(trackingScriptPath);
-
   try {
+    require(trackingScriptPath);
     return callback({ listeners, window: global.window });
   } finally {
-    delete global.window;
-    delete global.document;
-    delete global.localStorage;
-    delete global.fetch;
-    delete global.FormData;
+    if (previousModule) require.cache[moduleId] = previousModule;
+    else delete require.cache[moduleId];
+    for (const [key, descriptor] of previousGlobals) {
+      if (descriptor) Object.defineProperty(global, key, descriptor);
+      else delete global[key];
+    }
   }
 }
 

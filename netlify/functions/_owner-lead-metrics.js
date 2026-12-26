@@ -1,3 +1,4 @@
+const { updateAttributionMetrics } = require("./_attribution-metrics-update");
 const OWNER_LEAD_FORM_NAME = "owner-revenue-teardown";
 const OWNER_LEAD_STORE_NAME = "seascape-owner-leads";
 const OWNER_LEAD_METRICS_KEY = "owner_lead_metrics_v1.json";
@@ -266,25 +267,28 @@ function parseStoredMetrics(value) {
 }
 
 async function readOwnerLeadMetrics(store) {
+  let jsonError;
   try {
-    return parseStoredMetrics(await store.get(OWNER_LEAD_METRICS_KEY, { type: "json" }));
-  } catch (_error) {
-    if (!store || typeof store.get !== "function") return null;
+    const value = await store.get(OWNER_LEAD_METRICS_KEY, { type: "json", consistency: "strong" });
+    if (value === null || value === undefined) return null;
+    const metrics = parseStoredMetrics(value);
+    if (!metrics || Array.isArray(metrics) || !Array.isArray(metrics.receipts)) throw new Error("invalid_owner_lead_metrics");
+    return metrics;
+  } catch (error) {
+    jsonError = error;
   }
 
   try {
-    return parseStoredMetrics(await store.get(OWNER_LEAD_METRICS_KEY, { type: "text" }));
+    const metrics = parseStoredMetrics(await store.get(OWNER_LEAD_METRICS_KEY, { type: "text", consistency: "strong" }));
+    if (metrics && !Array.isArray(metrics) && Array.isArray(metrics.receipts)) return metrics;
   } catch (_error) {
-    return null;
+    // A failed fallback cannot establish that the blob is absent.
   }
+  throw jsonError;
 }
 
-async function writeOwnerLeadMetrics(store, metrics) {
-  await store.set(
-    OWNER_LEAD_METRICS_KEY,
-    JSON.stringify(metrics),
-    { contentType: "application/json; charset=utf-8" }
-  );
+async function updateOwnerLeadMetrics(store, mutate) {
+  return updateAttributionMetrics(store, OWNER_LEAD_METRICS_KEY, mutate);
 }
 
 module.exports = {
@@ -299,5 +303,5 @@ module.exports = {
   getOwnerLeadBlobsConfig,
   parseStoredMetrics,
   readOwnerLeadMetrics,
-  writeOwnerLeadMetrics
+  updateOwnerLeadMetrics
 };

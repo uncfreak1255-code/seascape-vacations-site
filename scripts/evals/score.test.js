@@ -106,14 +106,14 @@ test("computeOverall: no autoFailPatterns means empty autoFails", () => {
 });
 
 test("computeOverall: overall is rounded integer", () => {
-  // 3/5 = 0.6, weight 1.0 -> 60
+  // 2/3 of 100 rounds to 67.
   const rubric = {
     passFloor: 50,
-    dimensions: [{ id: "a", weight: 1.0, max: 5 }],
+    dimensions: [{ id: "a", weight: 1.0, max: 3 }],
     autoFailPatterns: [],
   };
-  const result = computeOverall({ a: 3 }, rubric, "Copy.");
-  assert.equal(result.overall, 60);
+  const result = computeOverall({ a: 2 }, rubric, "Copy.");
+  assert.equal(result.overall, 67);
   assert.equal(typeof result.overall, "number");
   assert.equal(Math.round(result.overall), result.overall);
 });

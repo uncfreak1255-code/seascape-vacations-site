@@ -6,7 +6,6 @@
 /tag/*   /guides/   301
 /tags/*   /guides/   301
 /search   /   301
-/search/   /   301
 /search/*   /   301
 
 # /wp-content/* is handled in src/_redirects
@@ -14,9 +13,7 @@
 /wp-json/*   /   301
 /xmlrpc.php   /   301
 /feed   /   301
-/feed/   /   301
 /rss   /   301
-/rss/   /   301
 
 # Legacy author pages (WordPress)
 /author/*   /about-us/   301
@@ -24,6 +21,4 @@
 # Old WordPress/WooCommerce platform remnants
 /state/*   /   301
 /comments/feed/   /   301
-/comments/feed   /   301
 /guidebook/   /guides/   301
-/guidebook   /guides/   301

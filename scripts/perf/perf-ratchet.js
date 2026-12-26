@@ -198,9 +198,10 @@ function update(measured, baselineFile, allowRaise) {
     );
   }
   const date = new Date().toISOString().slice(0, 10);
+  const routes = { ...existing.routes, ...measured };
   const next = {
     routes: Object.fromEntries(
-      Object.keys(measured).sort().map((route) => [route, measured[route]])
+      Object.keys(routes).sort().map((route) => [route, routes[route]])
     ),
     raises: [
       ...(existing.raises || []),

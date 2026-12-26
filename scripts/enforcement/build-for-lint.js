@@ -1,5 +1,6 @@
 const path = require("path");
 const { spawn: spawnChild } = require("node:child_process");
+const { worktreeLockEnv } = require("./worktree-lock");
 
 const BUILD_SCRIPT = "scripts/enforcement/build-site.js";
 const EVIDENCE_HEAD_LINES = 80;
@@ -117,6 +118,7 @@ function runBuildForLint(options = {}) {
     try {
       child = spawn(process.execPath, [BUILD_SCRIPT], {
         cwd,
+        env: worktreeLockEnv(),
         stdio: ["ignore", "pipe", "pipe"]
       });
     } catch (error) {

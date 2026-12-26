@@ -7,7 +7,9 @@ test("expired build snapshots stay hidden without replacing a guest's dates", as
   await page.goto("/properties/?visual-test=1&arrive=2027-11-07&depart=2027-11-14&guests=8", {waitUntil:"networkidle"});
   await expect(page.locator(".catalog-card")).toHaveCount(8);
   await expect(page.locator(".catalog-opening:visible")).toHaveCount(0);
-  for (const href of await page.locator(".catalog-check-dates").evaluateAll(nodes=>nodes.map(node=>node.href))) {
+  const dateLinks = page.locator(".catalog-check-dates");
+  await expect(dateLinks).toHaveCount(8);
+  for (const href of await dateLinks.evaluateAll(nodes=>nodes.map(node=>node.href))) {
     const params = new URL(href).searchParams;
     expect(params.get("start")).toBe("2027-11-07");
     expect(params.get("end")).toBe("2027-11-14");

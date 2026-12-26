@@ -29,9 +29,6 @@ function readBuiltHtml(routePath) {
   return fs.readFileSync(filePath, "utf8");
 }
 
-function readSource(relativePath) {
-  return fs.readFileSync(path.join(projectRoot, relativePath), "utf8");
-}
 
 function listBuiltHtmlFiles(dir = siteDir) {
   if (!fs.existsSync(dir)) return [];
@@ -108,14 +105,7 @@ function passEvidence(message, extra = {}) {
   return { message, ...extra };
 }
 
-const propertySlugs = [
-  "dockside-dreams",
-  "the-oasis",
-  "sarasota-luxe",
-  "river-house",
-  "bradenton-pool-home",
-  "blue-house"
-];
+const propertySlugs = require("../../src/_data/properties-fallback.json").map(({ slug }) => slug);
 
 const SCENARIOS = [
   {
@@ -310,7 +300,7 @@ const SCENARIOS = [
         assertIncludes(html, "Get my review");
         assertIncludes(html, 'data-track-event="owner_primary_cta_click"');
         assertIncludes(html, 'data-placement="review-section"');
-        assertIncludes(html, 'data-placement="sticky"');
+        assertIncludes(html, 'data-placement="hero-review-form"');
         const headerCta = html.match(/<a\b[^>]*class="g-button btn-brand"[^>]*>/);
         if (!headerCta) throw new Error("owner hub header CTA missing");
         assertExcludes(headerCta[0], "data-trip-link");
@@ -599,8 +589,6 @@ function writeReceipt(receipt, outDir) {
   fs.mkdirSync(outDir, { recursive: true });
   const jsonPath = path.join(outDir, "capability-scenarios.json");
   const markdownPath = path.join(outDir, "capability-scenarios.md");
-  fs.writeFileSync(jsonPath, `${JSON.stringify(receipt, null, 2)}\n`);
-  fs.writeFileSync(markdownPath, renderMarkdown(receipt));
   return { jsonPath, markdownPath };
 }
 

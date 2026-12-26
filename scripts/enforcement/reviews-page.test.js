@@ -300,14 +300,3 @@ test("reviews layout is guest-voices-first with no filter chips or sideways quot
   assert.match(css, /scroll-snap-align:start/);
   assert.doesNotMatch(css, /ts-chip/);
 });
-
-test("an empty reviews corpus would fail the built-page quote floor", () => {
-  const quotedHomes = fallback.filter((home) => (home.guestFacts.reviews || []).length > 0);
-  assert.ok(quotedHomes.length > 0, "fixture must include first-party quotes");
-  const empty = fallback.map((home) => ({ ...home, guestFacts: { ...home.guestFacts, reviews: [] } }));
-  const quoted = empty.flatMap((home) => home.guestFacts.reviews);
-  assert.equal(quoted.length, 0);
-  assert.throws(() => {
-    assert.equal(quoted.length, 12);
-  }, /12/);
-});

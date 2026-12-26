@@ -4,9 +4,8 @@ const {
   formatGuestEmailCaptureSummary,
   getGuestEmailCaptureBlobsConfig,
   readAuthToken,
-  readGuestEmailCaptureMetrics,
   relabelGuestEmailCaptureReceipts,
-  writeGuestEmailCaptureMetrics
+  updateGuestEmailCaptureMetrics
 } = require("./_guest-email-capture-metrics");
 
 function resolveWritableStore(event, candidateStore) {
@@ -77,14 +76,11 @@ async function handleGuestEmailCaptureProofLabelRequest(event, _context, injecte
   }
 
   try {
-    const existingMetrics = await readGuestEmailCaptureMetrics(store);
-    const { metrics, updatedCount, updatedSubmissionIds } = relabelGuestEmailCaptureReceipts(
+    const { metrics, updatedCount, updatedSubmissionIds } = await updateGuestEmailCaptureMetrics(store, existingMetrics => relabelGuestEmailCaptureReceipts(
       existingMetrics,
       body.submissionIds,
       body.proofLabel
-    );
-
-    await writeGuestEmailCaptureMetrics(store, metrics);
+    ));
     console.log("guest_capture_proof_label_updated", {
       requestedSubmissionIdsCount: countRequestedSubmissionIds(body),
       updatedCount

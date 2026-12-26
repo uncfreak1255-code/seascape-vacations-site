@@ -40,6 +40,7 @@ function bundleSources() {
     "src/assets/js/photo-lightbox.js",
     "src/assets/fonts",
     "src/css/guest-fonts.css",
+    "scripts/enforcement/generated-output-path.js",
     "scripts/enforcement/home-count-word.js",
     "scripts/fonts/manifest.json",
     "scripts/property-amenity-items.js",

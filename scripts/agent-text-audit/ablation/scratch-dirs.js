@@ -3,15 +3,6 @@
 const fs = require("fs");
 const path = require("path");
 
-const RUN_ID = /^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$/;
-
-function assertSafeRunId(runId) {
-  if (typeof runId !== "string" || !RUN_ID.test(runId)) {
-    throw new Error(`unsafe run id ${JSON.stringify(runId)}: use 1-64 letters, digits, "_" or "-", starting with a letter or digit`);
-  }
-  return runId;
-}
-
 // Creates one new leaf directory. Throws if it, or anything at that path, already exists.
 function createExclusiveDir(dir) {
   const resolved = path.resolve(dir);
@@ -33,4 +24,4 @@ function assertAbsent(target) {
   }
 }
 
-module.exports = { assertAbsent, assertSafeRunId, createExclusiveDir };
+module.exports = { assertAbsent, createExclusiveDir };

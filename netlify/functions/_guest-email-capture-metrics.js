@@ -1,4 +1,5 @@
 const crypto = require("crypto");
+const { updateAttributionMetrics } = require("./_attribution-metrics-update");
 
 const GUEST_EMAIL_CAPTURE_FORM_NAME = "email_capture";
 const GUEST_EMAIL_CAPTURE_STORE_NAME = "seascape-guest-email-captures";
@@ -299,7 +300,7 @@ function emptyMetrics() {
   };
 }
 
-function mergeGuestEmailCaptureMetrics(existingMetrics, receipt) {
+function mergeGuestEmailCaptureMetrics(existingMetrics, receipt, { replay = false } = {}) {
   const base = {
     ...emptyMetrics(),
     ...(existingMetrics || {}),
@@ -315,11 +316,15 @@ function mergeGuestEmailCaptureMetrics(existingMetrics, receipt) {
     return base;
   }
 
-  base.receipts.push(receipt);
-  base.receipts.sort((left, right) => left.createdAt.localeCompare(right.createdAt));
-  if (base.receipts.length > MAX_RECEIPTS) {
-    base.receipts = base.receipts.slice(-MAX_RECEIPTS);
+  const receipts = [...base.receipts, receipt];
+  receipts.sort((left, right) => left.createdAt.localeCompare(right.createdAt));
+  const retentionStart = Math.max(0, receipts.length - MAX_RECEIPTS);
+  // An equal-time replay at the cutoff could rotate counted receipts back in.
+  if (replay && retentionStart > 0 &&
+      receipt.createdAt.localeCompare(receipts[retentionStart - 1].createdAt) <= 0) {
+    return base;
   }
+  base.receipts = receipts.slice(retentionStart);
 
   base.totalCaptures = base.receipts.length;
   base.byPagePath[receipt.pagePath] = (base.byPagePath[receipt.pagePath] || 0) + 1;
@@ -502,29 +507,28 @@ function parseStoredMetrics(value) {
 }
 
 async function readGuestEmailCaptureMetrics(store) {
+  let jsonError;
   try {
-    return parseStoredMetrics(
-      await store.get(GUEST_EMAIL_CAPTURE_METRICS_KEY, { type: "json" })
-    );
-  } catch (_error) {
-    if (!store || typeof store.get !== "function") return null;
+    const value = await store.get(GUEST_EMAIL_CAPTURE_METRICS_KEY, { type: "json", consistency: "strong" });
+    if (value === null || value === undefined) return null;
+    const metrics = parseStoredMetrics(value);
+    if (!metrics || Array.isArray(metrics) || !Array.isArray(metrics.receipts)) throw new Error("invalid_guest_capture_metrics");
+    return metrics;
+  } catch (error) {
+    jsonError = error;
   }
 
   try {
-    return parseStoredMetrics(
-      await store.get(GUEST_EMAIL_CAPTURE_METRICS_KEY, { type: "text" })
-    );
+    const metrics = parseStoredMetrics(await store.get(GUEST_EMAIL_CAPTURE_METRICS_KEY, { type: "text", consistency: "strong" }));
+    if (metrics && !Array.isArray(metrics) && Array.isArray(metrics.receipts)) return metrics;
   } catch (_error) {
-    return null;
+    // A failed fallback cannot establish that the blob is absent.
   }
+  throw jsonError;
 }
 
-async function writeGuestEmailCaptureMetrics(store, metrics) {
-  await store.set(
-    GUEST_EMAIL_CAPTURE_METRICS_KEY,
-    JSON.stringify(metrics),
-    { contentType: "application/json; charset=utf-8" }
-  );
+async function updateGuestEmailCaptureMetrics(store, mutate) {
+  return updateAttributionMetrics(store, GUEST_EMAIL_CAPTURE_METRICS_KEY, mutate);
 }
 
 module.exports = {
@@ -550,5 +554,5 @@ module.exports = {
   getGuestEmailCaptureBlobsConfig,
   parseStoredMetrics,
   readGuestEmailCaptureMetrics,
-  writeGuestEmailCaptureMetrics
+  updateGuestEmailCaptureMetrics
 };

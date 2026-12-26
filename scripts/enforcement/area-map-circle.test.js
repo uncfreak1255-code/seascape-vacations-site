@@ -9,12 +9,6 @@ const {
   neighborhoodCircleSvg
 } = require("../maps/build-area-maps");
 
-test("an empty circle radius fails the outline contract", () => {
-  assert.throws(() => {
-    const radiusPx = 0;
-    assert.ok(radiusPx > 0, "circle radius required");
-  }, /circle radius required/);
-});
 
 test("neighborhood circle SVG is outline-only with the Seascape blue stroke", () => {
   const svg = neighborhoodCircleSvg({ w: 700, h: 520, radiusPx: 96 });

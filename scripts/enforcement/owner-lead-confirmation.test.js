@@ -15,7 +15,7 @@ const {
   buildInternalOwnerLeadNotifyEmail,
   sendOwnerLeadConfirmationEmails
 } = require("../../netlify/functions/_owner-lead-confirmation");
-const { OWNER_LEAD_FORM_NAME } = require("../../netlify/functions/_owner-lead-metrics");
+const { OWNER_LEAD_FORM_NAME, OWNER_LEAD_METRICS_KEY } = require("../../netlify/functions/_owner-lead-metrics");
 const {
   handleSubmissionCreated,
   handler,
@@ -102,43 +102,7 @@ function patchConsoleMethod(methodName) {
   };
 }
 
-function createMemoryStore(initial = {}) {
-  const values = new Map(Object.entries(initial));
-  const etags = new Map();
-  let etagCounter = 1;
-
-  return {
-    async get(key, options = {}) {
-      if (!values.has(key)) return null;
-      const value = values.get(key);
-      if (options.type === "json") {
-        return typeof value === "string" ? JSON.parse(value) : value;
-      }
-      return typeof value === "string" ? value : JSON.stringify(value);
-    },
-    async getWithMetadata(key, options = {}) {
-      if (!values.has(key)) return null;
-      const data = await this.get(key, options);
-      return { data, etag: etags.get(key) };
-    },
-    async set(key, value, options = {}) {
-      const exists = values.has(key);
-      if (options.onlyIfNew && exists) {
-        return { modified: false };
-      }
-      if (options.onlyIfMatch) {
-        if (!exists || etags.get(key) !== options.onlyIfMatch) {
-          return { modified: false };
-        }
-      }
-      values.set(key, value);
-      const etag = `etag-${etagCounter++}`;
-      etags.set(key, etag);
-      return { modified: true, etag };
-    },
-    _values: values
-  };
-}
+const { createMemoryStore } = require("./fixtures/owner-confirmation-store");
 
 function ownerContact(overrides = {}) {
   return {
@@ -553,10 +517,13 @@ test("submission-created sends confirmation on valid owner submit with email", a
   assert.equal(confirmations.length, 1);
   assert.equal(confirmations[0].email, "pat@example.com");
   assert.equal(notifications.length, 1);
-  const metricsBlob = await metricsStore.get(Object.keys(Object.fromEntries(metricsStore._values))[0]);
-  assert.equal(JSON.stringify(metricsStore._values).includes("pat@example.com"), false);
+  const metricsBlob = await metricsStore.get(OWNER_LEAD_METRICS_KEY, { type: "json" });
+  assert.equal(metricsBlob.receipts.length, 1);
+  assert.equal(metricsBlob.receipts[0].submissionId, "submission-1");
+  for (const value of ["Pat Owner", "pat@example.com", "941-555-0100", "12 Sarasota Key"]) {
+    assert.ok(!JSON.stringify(metricsBlob).includes(value), "attribution must not include contact details");
+  }
   assert.ok(contactStore._values.has(buildOwnerLeadDeliveryKey("submission-1")));
-  void metricsBlob;
 });
 
 test("submission-created does not send confirmation for guest email_capture forms", async () => {

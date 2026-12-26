@@ -91,6 +91,7 @@ test('guide to stay to property retains the trip and GA4 outbound lineage agrees
 test('catalog direct links retain requested dates and capacity filtering', async ({ page }) => {
   await visit(page, '/properties/?' + trip);
   const links = page.locator('.catalog-card:visible a[data-track-event="catalog_book_direct_click"]:visible');
+  await expect(links.first()).toBeVisible();
   for (const href of await links.evaluateAll(nodes => nodes.map(n => n.href))) expectTrip(href, true);
   await page.goto('/properties/?' + trip.replace('guests=8', 'guests=17') + '&visual-test=1');
   await expect(page.locator('.catalog-card:visible')).toHaveCount(0);
@@ -128,7 +129,9 @@ test('the Bradenton large-group button carries 16 guests and selected dates to T
 
 test('invalid date and guest queries do not reach the booking page', async ({ page }) => {
   await visit(page, '/properties/?arrive=2026-12-12&depart=2026-12-05&guests=8oops');
-  const urls = await page.locator('a[data-track-event="catalog_book_direct_click"]').evaluateAll(nodes => nodes.map(n => n.href));
+  const dateLinks = page.locator('.catalog-card .catalog-check-dates[data-track-event="catalog_book_direct_click"]');
+  await expect(dateLinks).toHaveCount(8);
+  const urls = await dateLinks.evaluateAll(nodes => nodes.map(n => n.href));
   for (const href of urls) {
     const url = new URL(href);
     expect(url.searchParams.has('numberOfGuests')).toBe(false);

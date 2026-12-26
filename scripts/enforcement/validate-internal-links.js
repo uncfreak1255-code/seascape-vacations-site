@@ -84,13 +84,6 @@ function resolvePathInSite(urlPath) {
   const noSlash = clean.endsWith("/") ? clean.slice(0, -1) : clean;
   const noSlashFile = path.join(SITE_DIR, noSlash);
   if (fs.existsSync(noSlashFile) && fs.statSync(noSlashFile).isFile()) return clean;
-  const noSlashDir = path.join(SITE_DIR, noSlash, "index.html");
-  if (fs.existsSync(noSlashDir)) return clean;
-
-  // Try with trailing slash
-  const withSlash = clean.endsWith("/") ? clean : clean + "/";
-  const withSlashDir = path.join(SITE_DIR, withSlash, "index.html");
-  if (fs.existsSync(withSlashDir)) return clean;
 
   // Try appending .html
   const withHtml = path.join(SITE_DIR, clean + ".html");
