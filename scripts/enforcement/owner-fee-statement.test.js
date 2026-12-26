@@ -9,6 +9,7 @@ const read = (name) => fs.readFileSync(path.join(partials, name), "utf8");
 const statement = read("owner-fee-statement.njk");
 const faq = read("owner-management-faq.njk");
 const feeSection = read("owner-fee-section.njk");
+const serviceRows = read("owner-hub-service-rows.njk");
 const hub = fs.readFileSync(path.join(root, "src", "property-management", "index.njk"), "utf8");
 const guide = require(path.join(root, "src", "_data", "ownerFeeGuide.json"));
 
@@ -32,9 +33,9 @@ test("owner fee statement is the approved two-sentence answer", () => {
 
 test("owner hub fee section states the approved terms directly under the heading", () => {
   assert.equal(hub.includes('{% include "partials/owner-fee-section.njk" %}'), true);
-  assert.match(hub, /pageUpdated: "2026-12-11"/);
-  assert.match(hub, /"dateModified": "2026-12-11"/);
-  assert.match(hub, /Sawyer and Patrick set the pricing and walk you through the reasoning whenever you want it/);
+  assert.match(hub, /pageUpdated: "2026-12-14"/);
+  assert.match(hub, /"dateModified": "2026-12-14"/);
+  assert.match(serviceRows, /Sawyer and Patrick set the pricing and walk you through the reasoning whenever you want it/);
   assert.equal(hub.includes("Patrick sets the pricing"), false);
   assert.match(
     feeSection,

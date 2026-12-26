@@ -16,6 +16,13 @@ const staysNoindexSlugs = [
   "retirement-celebration-rentals-florida",
   "beach-wedding-vacation-rentals-florida",
   "babymoon-vacation-rentals-florida",
+  // Wave 1 (2026-12-14, Sawyer yes): thin template pages, no distinct demand
+  "golf-vacation-rentals-bradenton",
+  "long-weekend-getaway-florida",
+  "quiet-relaxing-vacation-rentals-florida",
+  "vacation-rentals-near-restaurants-florida",
+  "vacation-rentals-with-outdoor-grill",
+  "work-from-home-vacation-rentals-florida",
 ];
 
 module.exports = {

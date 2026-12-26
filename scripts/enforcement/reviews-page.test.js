@@ -8,7 +8,8 @@ const test = require("node:test");
 const projectRoot = path.resolve(__dirname, "..", "..");
 const fallback = require("../../src/_data/properties-fallback.json");
 const site = require("../../src/_data/site.json");
-const ledger = require("../../docs/status/page-ledger.json");
+const { readPageLedger } = require("./page-ledger");
+const ledger = readPageLedger();
 
 function read(...segments) {
   return fs.readFileSync(path.join(projectRoot, ...segments), "utf8");

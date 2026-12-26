@@ -73,7 +73,7 @@ test("receipt preserves its noindex route, qualified follow-up and property-auth
   assert.match(text, /We confirm property ownership or authorized management before sharing property-specific details\./);
   assert.match(text, /An owner statement is optional/);
   assert.match(text, /one-page revenue review/);
-  for (const href of ["/property-management/", "/property-management/vacation-rental-management-fees-florida/", "/property-management/maximize-vacation-rental-income-florida/", "/research/owner-fee-revenue-leak-benchmark-2026/"]) {
+  for (const href of ["/property-management/", "/property-management/vacation-rental-management-fees-florida/", "/property-management/switch-vacation-rental-management-company/", "/property-management/#pricing", "/research/owner-fee-revenue-leak-benchmark-2026/"]) {
     assert.ok(receiptHtml.includes(`href="${href}"`), `${href} must stay available`);
   }
 });

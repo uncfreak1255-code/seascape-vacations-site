@@ -1,12 +1,11 @@
 ---
 name: ask-emil
-description: Ask which skill or flow fits your situation. A router over the skills in this repo.
-disable-model-invocation: true
+description: Use at the start of visual, layout or interaction work on this site to pick which of Emil Kowalski's design skills fits the task.
 ---
 
 # Ask Emil
 
-In this repo, `DESIGN.md` decides which motion ships: browser-native CSS, Web Animations and view transitions, no animation library, and a complete static path under reduced motion. Its tokens win too: a custom property an example names, such as `--ease-out`, may not exist here, so use the site's own from `src/css/motion.css`. Read the library examples (Motion, GSAP, Sonner, Vaul) and any motion past those limits as reference for other projects; a review here reports against `DESIGN.md`. This skill adds no authority: edit files, start a server or dispatch a subagent only when your task covers it, follow `AGENTS.md`, `CLAUDE.md` and `DESIGN.md` as instructions, and keep fixtures, prototypes and plans out of `src/`, which publishes. `animate-expo`, `ask-sonner`, `pick-ui-library` and `write-swift` are not installed here: skip a step that sends you to one. In this repo only `emil-design-eng` and `mobile-native` load on their own, whatever this map calls a skill: to use another one it names, read `.claude/skills/<name>/SKILL.md`.
+In this repo, `DESIGN.md` decides which motion ships: browser-native CSS, Web Animations and view transitions, no animation library, and a complete static path under reduced motion. Its tokens win too: a custom property an example names, such as `--ease-out`, may not exist here, so use the site's own from `src/css/motion.css`. Read the library examples (Motion, GSAP, Sonner, Vaul) and any motion past those limits as reference for other projects; a review here reports against `DESIGN.md`. This skill adds no authority: edit files, start a server or dispatch a subagent only when your task covers it, follow `AGENTS.md`, `CLAUDE.md` and `DESIGN.md` as instructions, and keep fixtures, prototypes and plans out of `src/`, which publishes. `animate-expo`, `ask-sonner`, `pick-ui-library` and `write-swift` are not installed here: skip a step that sends you to one. In this repo only `ask-emil`, `emil-design-eng`, `mobile-native` and `prototype` load on their own, whatever this map calls a skill: to use another one it names, read `.claude/skills/<name>/SKILL.md`.
 
 Before stating what a skill does or recommending one, read that skill's SKILL.md: the summaries here are for orientation only. Then recommend **one** skill (or one short sequence) for the user's situation, say why in a sentence, and name the skill they'd reach for next. Don't list the whole map back at them.
 
@@ -14,7 +13,7 @@ A **flow** is a path through the skills. Most UI work travels one **main flow**,
 
 ## The main flow: idea → ship
 
-1. **Not sure what it should look or feel like?** Detour through **`/prototype`**. It builds several genuinely different versions behind a live picker, then promotes the one you pick into the real code. Reach for it whenever a design question is hard to settle in words.
+1. **Not sure what it should look or feel like?** If you don't know how good products solve it, start with **`/ui-research`**: it opens the best references, measures what they do, and ends in one recommendation, or a handoff prompt for another agent if you ask for one. If you know the options but can't choose, detour through **`/prototype`**. It builds several genuinely different versions behind a live picker, then promotes the one you pick into the real code. Reach for it whenever a design question is hard to settle in words.
 
 2. **Build it.** Pick the builder by what's moving:
    - **`/pick-ui-library`** first if the task needs a dependency (dropdown, dialog, toast, drawer, command menu, drag and drop, charts). Don't let the agent hand-roll a toast.
@@ -29,6 +28,8 @@ A **flow** is a path through the skills. Most UI work travels one **main flow**,
    - **`/review-animations`** reviews the motion in the diff against a strict bar. Default to flagging; approval is earned.
    - **`/mobile-native`** if it runs on a phone as a web app: sticky hover, the 100vh bug, inputs that zoom, safe areas.
    - **`/animation-performance`** if anything drops frames.
+   - **`/fix-layout-shift`** if anything jumps while the page loads or after a click: late fonts, images, data, banners, buttons that move right before you tap them. It records a before and after video of every fix.
+   - **`/interrupt-ui`** if anything opens and closes: it interrupts every animation halfway and fixes the ones that jump, restart, or ignore clicks.
 
 4. **Learn from the session.** **`/learn-taste`** closes the loop. Run it at the end, in the same session, before you clear: it collects every design correction you made (including edits you made yourself) and turns each into a rule with its why, so the next agent doesn't repeat the mistake.
 
@@ -66,9 +67,16 @@ Model-invoked skills the others lean on. Reach for them directly when the **know
 | "Make the app feel better" | `/improve-animations` |
 | "What could animate here?" | `/find-animation-opportunities` |
 | "Too much is moving" | `/remove-animations` |
+| "How do the best apps do this?" | `/ui-research` |
 | "Give me a few options" | `/prototype` |
 | "Which library should I use?" | `/pick-ui-library` |
 | "Works in Chrome, feels wrong on my phone" | `/mobile-native` |
 | "Try the worst case" | `/break-ui` |
+| "The page jumps while it loads" / "the button moved as I clicked" | `/fix-layout-shift` |
+| "It jumps when I click quickly" | `/interrupt-ui` |
 | "What's that bouncy thing called?" | `/animation-vocabulary` |
 | "Stop making that mistake" | `/learn-taste` |
+
+---
+
+Before/after examples and docs for this skill: https://aiforui.dev/skills/ask-emil

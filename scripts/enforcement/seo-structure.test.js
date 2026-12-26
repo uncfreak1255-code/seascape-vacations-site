@@ -92,7 +92,7 @@ test("june 12 404 alert routes redirect to current live destinations", () => {
     "/book-direct/   /guides/booking-direct-vacation-rentals/   301",
     "/stays/book-direct-vs-airbnb-vrbo/   /guides/booking-direct-vacation-rentals/   301",
     "/stays/cortez-village-vacation-rentals/   /stays/bradenton-vacation-rentals-near-beaches/   301",
-    "/stays/memorial-day-weekend-rentals-florida/   /stays/long-weekend-getaway-florida/   301",
+    "/stays/memorial-day-weekend-rentals-florida/   /properties/   301",
     "/stays/palmetto-vacation-rentals-florida/   /guides/bradenton-area-guide/   301",
     // 2026-07-24: repointed to indexable destinations — the previous targets are
     // in staysNoindexSlugs, so the 301s were dropping legacy equity entirely.
@@ -126,8 +126,8 @@ test("august 2026 dead stays slugs redirect to current live destinations", () =>
     "/stays/birdwatching-vacation-rentals-florida/  /stays/dolphin-watching-vacation-rentals-florida/  301",
     "/stays/de-soto-national-memorial-vacation-rentals  /stays/bradenton-vacation-rentals-near-beaches/  301",
     "/stays/de-soto-national-memorial-vacation-rentals/  /stays/bradenton-vacation-rentals-near-beaches/  301",
-    "/stays/fourth-of-july-vacation-rentals-florida  /stays/long-weekend-getaway-florida/  301",
-    "/stays/fourth-of-july-vacation-rentals-florida/  /stays/long-weekend-getaway-florida/  301",
+    "/stays/fourth-of-july-vacation-rentals-florida  /properties/  301",
+    "/stays/fourth-of-july-vacation-rentals-florida/  /properties/  301",
     "/stays/vacation-rentals-with-screened-lanai-florida  /properties/  301",
     "/stays/vacation-rentals-with-screened-lanai-florida/  /properties/  301"
   ]) {

@@ -10,6 +10,12 @@ export function showTotals(root, trip, homes, dialog) {
   const pending = new Set();
   const timers = [];
   const defaults = new Map(spans.map(span => [span, span.textContent]));
+  function trackVisiblePrice(span) {
+    if (!span.hasAttribute('data-priced')) return;
+    const slug = span.dataset.catalogTotal;
+    const surface = span.closest('[data-compare-column]') ? 'comparison' : 'catalog';
+    window.SeascapeConversionTracking?.trackStayPriceView?.(slug, surface, JSON.stringify(trip), span);
+  }
   function trackResult(slug, status) {
     try {
       window.SeascapeConversionTracking?.trackEvent("catalog_quote_result", {
@@ -31,6 +37,7 @@ export function showTotals(root, trip, homes, dialog) {
   }
   function display(slug, result) {
     show(slug, result.text);
+    spans.forEach(span => { if (span.dataset.catalogTotal === slug && visible.has(span)) trackVisiblePrice(span); });
     timers.push(setTimeout(() => show(slug), result.expires - Date.now()));
   }
   async function load(slug) {
@@ -81,7 +88,7 @@ export function showTotals(root, trip, homes, dialog) {
   }
   const observer = new IntersectionObserver(entries => {
     for (const entry of entries) {
-      if (entry.isIntersecting) visible.add(entry.target);
+      if (entry.isIntersecting) { visible.add(entry.target); trackVisiblePrice(entry.target); }
       else visible.delete(entry.target);
     }
     pump();

@@ -17,7 +17,6 @@ const EXCLUDED = {
   'anna-maria-island-weather': 'held guide (AGENTS.md)',
   'best-time-visit-anna-maria-island': 'held guide (AGENTS.md)',
   'anna-maria-island-vs-siesta-key': 'held guide (AGENTS.md)',
-  'shelling-guide-florida': 'held guide (AGENTS.md)',
   'pet-friendly-anna-maria-island': 'tied up in #1024, #1025 and PR #1065',
   'sarasota-area-guide': 'settle window to 2026-12-17 (page ledger)',
   'anna-maria-island-beaches': 'settle window to 2026-12-22 (page ledger)',
@@ -101,6 +100,18 @@ const routes = fs.existsSync(guidesDir)
 
 test('built guides exist (run npm run build first)', () => {
   assert.ok(routes.length > 20, `expected built guides under ${guidesDir}`);
+});
+
+test('shelling guide FAQ markup is no longer excluded after the 2026-12-21 hold ended', () => {
+  assert.equal(
+    Object.prototype.hasOwnProperty.call(EXCLUDED, 'shelling-guide-florida'),
+    false,
+    'shelling-guide-florida finished measurement on 2026-12-21; keep its FAQPage questions visible and checked'
+  );
+  assert.ok(
+    routes.includes('shelling-guide-florida'),
+    'built shelling guide is missing; run npm run build'
+  );
 });
 
 for (const route of routes) {

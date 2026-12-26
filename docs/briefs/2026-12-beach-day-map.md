@@ -51,6 +51,13 @@ No new paid lookup. The receipt is the saved one in [the November place-look bri
 - Title, description, canonical, og/twitter and JSON-LD do not change.
 - The static key map is replaced. The chooser table, five beach sections, insets, FAQ, kit and related links stay.
 
+## Source Files Changed
+
+- src/guides/anna-maria-island-beaches.html
+- src/_data/islandDayMaps.js
+- src/_includes/layouts/guide-planning.njk
+- src/_includes/partials/island-day-map.njk
+
 ## Sources checked 2026-12-23
 
 - Manatee County (mymanatee.org): lifeguards, restrooms, showers, playground, beach wheelchairs and mats, free parking.

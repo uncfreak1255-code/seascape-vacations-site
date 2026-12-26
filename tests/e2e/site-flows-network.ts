@@ -86,6 +86,11 @@ export async function installLocalOnlyRoutes(browser: Browser, state: NetworkSta
     }
 
     if (isLocal && url.pathname === "/.netlify/functions/booking-availability") {
+      // The month calendar preloads on the first scroll. It is not a stay check, so it must not use up a stay reply.
+      if (url.searchParams.has("home")) {
+        await route.fulfill({ json: { ok: true, days: [] } });
+        return;
+      }
       state.availabilityCalls.push(url.href);
       const reply = state.availabilityReplies.shift() ?? { bookable: true, reason: null, minimumStay: 2 };
       await reply.hold;

@@ -227,6 +227,7 @@
     cal.trip.innerHTML = span ? '<strong>' + cal.title.textContent + '</strong><span>' + span + '</span>' : '<span>' + (start ? 'Add a check-out date' : 'Add your dates') + '</span>';
     cal.clear.disabled = !start; cal.save.disabled = start ? !end : !saved;
     tabStop();
+    if (sheets.onPaint) sheets.onPaint(cal, start, end, avail, today);
   }
 
   function save() {

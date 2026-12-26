@@ -31,7 +31,7 @@ If two rules disagree, the stricter one wins. This file adds no second banned-wo
 | Verified facts only | Amenities, beds, capacity: `src/_data/properties.js` and `src/_data/properties-fallback.json`. Pool heat: `src/_data/poolHeatPolicy.json`. Owner proof: `src/_data/ownerProofAssets.json`. Business facts: the Hub. Unknown is not "no". Write "isn't listed" or ask, never guess. |
 | No fixed saving | Never promise that booking direct is cheaper by an amount or a %. Tell guests to compare the complete total. Never invent a fixed percentage discount, a best-rate guarantee, or a free-pool-heat promise. Pool heat follows `src/_data/poolHeatPolicy.json`: paid on the listed homes, no charge at The Coastal, included at Relaxing Oasis. |
 | No new guest pages | The 90-day focus is guides to bookings. Improve existing pages. Do not create a page for each search variation. New pages still need `open next batch` or a founder exception. The three owner page types in `AGENTS.md` are that exception. |
-| Held pages untouched | Best time to visit, weather, Anna Maria Island vs Siesta Key, shelling. No copy changes until their measurement ends. See `AGENTS.md` and `docs/status/page-ledger.json`. |
+| Guide titles stay put | Change a guide's title or meta only if its rank drops more than 2 places. Check its settle window in `docs/status/page-ledger.json` before any edit. |
 | Sawyer decides some words | Fee wording, rental-price wording (including pool heat prices), legal and cancellation wording, and any new page except the owner types named in `AGENTS.md`. Draft it, then ask. |
 
 ---
@@ -54,6 +54,10 @@ Tone moves with the moment. Warmer in welcomes, reviews and confirmations. Flat 
 Site copy is "we" (Seascape Vacations). Guest messages are Sawyer in first person. Do not carry the message style (many exclamation marks, "so grateful") onto the site.
 
 The pool-heat line in the table is the paid-home rate from `src/_data/poolHeatPolicy.json`. The Coastal and Relaxing Oasis use their own approved sentences.
+
+### Would they repeat it?
+
+Before drafting a page, email, ad, post or letter, read [Would they repeat it?](docs/style/would-they-repeat-it.md). Answer the reader's real question, make a true fact recognizable, say the catch and help before you sell. Prices, rules and problems stay plain.
 
 ---
 
@@ -207,6 +211,7 @@ These examples teach the voice. They are not a live-page rewrite. Check the curr
 Run it on every copy change, then run `npm run lint:content` and the Voice Editor as the content gate says.
 
 - [ ] Headline says what the guest (or owner) gets. It fails the competitor paste test.
+- [ ] You can point to the line a reader would repeat (`docs/style/would-they-repeat-it.md`).
 - [ ] Main answer in the first 40 words. Required answer blocks and tables are intact.
 - [ ] No disclaimer, method note, count or check date above the fold. Source line is short, dated by month, and below the proof.
 - [ ] Every fact traces to `properties.js`, `properties-fallback.json`, `poolHeatPolicy.json`, `ownerProofAssets.json`, the Hub or a linked source. Unknowns say "isn't listed" or "ask us".
@@ -222,4 +227,4 @@ Run it on every copy change, then run `npm run lint:content` and the Voice Edito
 - [ ] No banned pattern from `docs/style/banned-patterns.md` or the lint lists named at the top of this file.
 - [ ] Anti-slop pass done (no hype words, no "please note").
 - [ ] Any test that pins the old sentence is updated in the same PR to check the fact.
-- [ ] Not a held page. Not a new guest page. Fee, price, legal or cancellation wording has Sawyer's yes, except the owner-page types `AGENTS.md` already allows.
+- [ ] Guide title and meta freeze and settle window respected. Not a new guest page. Fee, price, legal or cancellation wording has Sawyer's yes, except the owner-page types `AGENTS.md` already allows.

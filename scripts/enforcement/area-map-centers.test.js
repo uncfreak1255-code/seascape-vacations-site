@@ -39,6 +39,10 @@ test("each mapped home sits inside its one-mile general-area circle", () => {
   for (const [slug, house] of Object.entries(HOUSE)) {
     const row = locations[slug];
     assert.ok(row && row.center, `${slug}: missing map center`);
+    assert.ok(
+      Number.isInteger(row.zoom) && row.zoom >= 12 && row.zoom <= 13,
+      `${slug}: zoom must be 12 or 13 for island/beach context (got ${row.zoom})`
+    );
     const distance = miles(house, row.center);
     assert.ok(
       distance > 0.05,

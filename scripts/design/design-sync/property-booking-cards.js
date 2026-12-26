@@ -81,3 +81,5 @@ module.exports = function propertyBookingCards({ card, GUEST, read, booking, mob
 };
 module.exports.atWidth = atWidth;
 module.exports.asLoaded = asLoaded;
+
+module.exports.PROPERTY_SHEETS = PROPERTY_SHEETS;

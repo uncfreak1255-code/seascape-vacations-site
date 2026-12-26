@@ -4,6 +4,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const test = require("node:test");
+const { requireBuiltFile } = require("./fail-closed");
 
 const root = path.resolve(__dirname, "..", "..");
 const read = (rel) => fs.readFileSync(path.join(root, rel), "utf8");
@@ -120,8 +121,10 @@ test("homepage keeps Hostaway trip search, real photos, and owner links without 
 test("built guest.css ships shell-v4 after motion.css", () => {
   const src = read("src/css/shell-v4.css");
   assert.match(src, /\.g-footer\{background:var\(--g-bg\)/);
-  const built = path.join(root, "_site", "css", "guest.css");
-  if (!fs.existsSync(built)) return;
+  const built = requireBuiltFile(
+    path.join(root, "_site", "css", "guest.css"),
+    "home-desktop-shell.test.js"
+  );
   const css = fs.readFileSync(built, "utf8");
   const shell = css.indexOf(".g-footer{background:var(--g-bg)");
   const motion = css.indexOf("--g-overlay-in:250ms");

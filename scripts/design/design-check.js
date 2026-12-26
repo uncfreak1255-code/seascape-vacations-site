@@ -7,6 +7,7 @@
 // <style> blocks alike) and it checks only the files you name.
 //
 //   npm run design:check -- path/to/file.html [more files]
+//   npm run design:check -- --guide path/to/guide.html   (also allows system.sky, docs/design/guides.md)
 //
 // Flags:
 //   color     a hex outside DESIGN.md system.colors (legacy hexes are named as such)
@@ -32,14 +33,20 @@ function normalizeHex(hex) {
   return lower;
 }
 
-function loadDesign(designSource) {
+function loadDesign(designSource, { guide = false } = {}) {
   const read = (rel) => (rel === "DESIGN.md" && designSource !== undefined
     ? designSource
     : fs.readFileSync(path.join(root, rel), "utf8"));
   const palette = createV4Palette({ HEX_RE, ALWAYS_ALLOWED_HEX, normalizeHex, read });
   const allowed = palette.buildPaletteAllowlist();
   const fm = (read("DESIGN.md").match(/^---\n([\s\S]*?)\n---/) || [])[1] || "";
-  const legacy = ((yaml.load(fm) || {}).system || {}).legacy || {};
+  const system = (yaml.load(fm) || {}).system || {};
+  const legacy = system.legacy || {};
+  if (guide) {
+    for (const value of Object.values(system.sky || {})) {
+      for (const hex of String(value).match(HEX_RE) || []) allowed.add(normalizeHex(hex));
+    }
+  }
   const legacyHex = new Set(RETIRED_HEX);
   for (const value of Object.values(legacy)) {
     for (const hex of String(value).match(HEX_RE) || []) legacyHex.add(normalizeHex(hex));
@@ -83,12 +90,14 @@ function checkSource(text, design) {
   return findings;
 }
 
-function run(files, { designSource, log = console.log } = {}) {
+function run(args, { designSource, log = console.log } = {}) {
+  const guide = args.includes("--guide");
+  const files = args.filter((a) => a !== "--guide");
   if (!files.length) {
-    log("Usage: npm run design:check -- <file> [more files]");
+    log("Usage: npm run design:check -- [--guide] <file> [more files]");
     return 2;
   }
-  const design = loadDesign(designSource);
+  const design = loadDesign(designSource, { guide });
   let total = 0;
   for (const file of files) {
     const findings = checkSource(fs.readFileSync(file, "utf8"), design);

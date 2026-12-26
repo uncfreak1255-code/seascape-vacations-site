@@ -40,7 +40,7 @@ The sky follows the first question. Sunset is the opening state in the mock.
 | Other cards | `surface`, 20px corners, three across; one across at 700px and below |
 | Homes | Three across; a sideways row at 82% width on phones |
 
-The 800 weight, 20px and 24px corners and the card shadow are exceptions for this look only.
+The 800 weight, 20px and 24px corners and the card shadow are inside the box every idea-led guide may use ([Guides](guides.md)).
 The sky colors belong to the drawn sky only: never on a button, link, card, panel or text, and
 never as a page background elsewhere. The color checks reject them on purpose; the first page to
 use this look allows them for its sky styles only.

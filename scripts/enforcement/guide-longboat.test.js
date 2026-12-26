@@ -46,7 +46,7 @@ test('Longboat comparison adds the two-home stay handoff after the stay verdict'
   assert.match(stay.homes[1].fit, /downtown Sarasota/);
   assert.match(stay.homes[1].fit, /Confirm groups over 8/);
 
-  const ledger = JSON.parse(fs.readFileSync(path.join(root, 'docs/status/page-ledger.json'), 'utf8'));
+  const ledger = require('./page-ledger').readPageLedger();
   const entry = ledger.pages.find((page) => page.route === '/guides/anna-maria-island-vs-longboat-key/');
   assert.equal(entry.kind, 'content');
   assert.equal(entry.verdict, null);

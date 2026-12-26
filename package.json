@@ -17,6 +17,7 @@
     "design:donors": "node scripts/design/design-donor-router.js",
     "design:sync": "node scripts/design/design-sync/build.js",
     "design:sync:check": "node scripts/design/design-sync/render-check.js",
+    "design:sync:stale": "node scripts/design/design-sync/stale-check.js",
     "design:sync:file": "node scripts/design/design-sync/file-cards.js",
     "start": "node scripts/enforcement/build-site.js --serve",
     "build": "node scripts/enforcement/build-site.js",
@@ -39,6 +40,7 @@
     "verify:jsonld": "node scripts/enforcement/validate-jsonld.js",
     "verify:skills-divergence": "node scripts/enforcement/skills-divergence.js",
     "verify:release": "node scripts/enforcement/verify-release.js",
+    "verify:ci": "node scripts/enforcement/verify-ci.js",
     "verify:ami-vs-siesta-readback": "node scripts/enforcement/assert-ami-vs-siesta-readback-gate.js",
     "dataforseo:mcp:check": "./scripts/mcp/dataforseo-mcp.sh --check",
     "seo:import-findings": "node scripts/seo/import-dataforseo-findings.js",
@@ -96,7 +98,7 @@
     }
   },
   "devDependencies": {
-    "@11ty/eleventy": "^3.1.8",
+    "@11ty/eleventy": "^3.2.0",
     "@axe-core/playwright": "^4.14.1",
     "@e2e-dev/web": "0.17.2",
     "@lhci/cli": "^0.16.1",
