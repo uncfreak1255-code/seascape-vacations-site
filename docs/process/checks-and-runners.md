@@ -14,6 +14,7 @@ column before pushing; read the CI column when a PR check is red.
 | `node --test scripts/enforcement/<name>.test.js` | one gate from the `docs/status/current-state.md` -> Code map table, without rebuilding | same |
 | `npm run lint:content` | `content-voice.test.js` and sourced-claim enforcement against the fresh build | inside `release-safety` via `verify:release` |
 | `npm run verify:release` | build, full suite and release checks under one lock | `release-safety` |
+| `npm run verify:ci` | the same PR gates CI runs, in one local command | `release-safety`, `browser-functional`, `visual-regression`, `e2e-flows`, `performance-budget` |
 | `npm run audit:deps` | `npm audit` at moderate on production dependencies | `release-safety` |
 | `node scripts/enforcement/run-visual-tests.js tests/visual/accessibility.spec.js` | existing desktop/mobile accessibility assertions with the installed lockfile | inside required `release-safety` when dependency manifests or that workflow change |
 | `npm run test:e2e` | 19 guest-flow journeys (desktop and mobile Chromium) against a fresh build | `e2e-flows` |
@@ -73,8 +74,11 @@ reduced median full-suite time from 934.9s to 470.4s (49.7%) with identical
 tolerances stayed fixed. Local defaults remain one worker; use `--workers=2`
 to reproduce the measured concurrency. CI uploads the native JSON results as
 `functional-results-<shard>` and `visual-results` for seven days on success or failure,
-alongside each job's failure reports. The visual workflow retains its existing checkout because its
-blobless trial did not establish a repeatable benefit.
+alongside each job's failure reports. Visual jobs keep full commit history for
+page dates, defer historical file contents with `filter: blob:none`, and fetch
+the versions Eleventy needs in one batch through `prefetch-page-history.sh`.
+The earlier blobless trial skipped that prefetch, so on-demand date reads ate
+the checkout savings.
 
 The hosted release and performance jobs keep full commit history for range
 checks and page dates. They defer historical file contents during checkout and
