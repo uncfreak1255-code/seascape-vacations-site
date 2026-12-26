@@ -34,7 +34,7 @@ const SOCIAL_HOSTS = [
   "reddit.com"
 ];
 const SOCIAL_SOURCES = ["facebook", "instagram", "twitter", "x", "linkedin", "tiktok", "pinterest", "reddit", "social"];
-const PAID_MEDIA = ["cpc", "ppc", "paid", "paid_social", "paid-social", "display", "cpm", "cpl", "cpa"];
+const PAID_MEDIA = ["cpc", "ppc", "paid", "paidsearch", "paid_social", "paid-social", "display", "cpm", "cpl", "cpa"];
 const LANDING_PATH_PREFIXES = [
   "/about-us/",
   "/cookies/",
@@ -163,11 +163,12 @@ function receiptSourceCategory(touch) {
 
   if (PAID_MEDIA.includes(medium)) return "paid";
   if (aiReferrer(touch)) return "ai_assistant";
-  if (
+  // Explicit non-organic media win over a search referrer, matching conversion-tracking.js.
+  if ((!medium || medium === "organic") && (
     matchesHost(referrer, ORGANIC_HOSTS) ||
     source === "google" ||
     medium === "organic"
-  ) return "organic_search";
+  )) return "organic_search";
   if (matchesHost(referrer, SOCIAL_HOSTS) || SOCIAL_SOURCES.includes(source)) return "social";
   if (referrer || source || medium || token(touch.utm_campaign) || refCode(touch.ref)) return "referral";
   return "direct_unknown";

@@ -227,8 +227,9 @@ heardAboutPrompt.
 | server sanitize | AI host/source/medium | aiReferrer true; sourceCategory ai_assistant (never trust a client AI flag) |
 
 Receipt `sourceCategory` values: `organic_search`, `ai_assistant`, `social`,
-`referral`, `paid`, `direct_unknown`. Sheet "Came from" stays on the separate
-`sourceCategory()` Google / AI answer mapping and is unchanged.
+`referral`, `paid`, `direct_unknown`. Explicit campaign media (`cpc`, `ppc`,
+`paidsearch`, `email`, …) win over a Google referrer. Sheet "Came from" stays
+on the separate `sourceCategory()` Google / AI answer mapping and is unchanged.
 
 Proof: owner-first-touch/intake, owner-lead-receipts, owner-form-steps,
 TesterArmy owner recovery. Empty first-touch is preserved.

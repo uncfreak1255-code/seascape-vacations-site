@@ -305,6 +305,29 @@ test("blocked storage reads and writes still fill sanitized current-page attribu
   assert.equal(writes, 1);
 });
 
+test("explicit campaign media do not become organic from a Google source or referrer", () => {
+  for (const medium of ["cpc", "ppc", "paidsearch", "email"]) {
+    const touch = serverFirstTouch({
+      referrer: "www.google.com",
+      utm_source: "google",
+      utm_medium: medium,
+      utm_campaign: "summer",
+      ref: "",
+      landing_path: "/guides/bradenton-vs-sarasota/"
+    });
+    assert.equal(receiptSourceCategory(touch), medium === "email" ? "referral" : "paid", medium);
+    assert.equal(aiReferrer(touch), false, medium);
+  }
+  assert.equal(receiptSourceCategory(serverFirstTouch({
+    referrer: "www.google.com",
+    utm_source: "google",
+    utm_medium: "organic",
+    utm_campaign: "",
+    ref: "",
+    landing_path: "/guides/bradenton-vs-sarasota/"
+  })), "organic_search");
+});
+
 test("server drops unsafe landing paths and never trusts a client AI flag", () => {
   assert.equal(serverLandingPath("/guides/bradenton-vs-sarasota/"), "/guides/bradenton-vs-sarasota/");
   assert.equal(serverLandingPath("/property-management/?email=owner@example.com"), "");
