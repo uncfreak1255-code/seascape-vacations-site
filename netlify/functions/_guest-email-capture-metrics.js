@@ -317,14 +317,14 @@ function mergeGuestEmailCaptureMetrics(existingMetrics, receipt, { replay = fals
   }
 
   const receipts = [...base.receipts, receipt];
-  // Keep the cutoff stable when a replay shares a timestamp with a retained receipt.
-  receipts.sort((left, right) =>
-    left.createdAt.localeCompare(right.createdAt) ||
-    String(left.submissionId ?? "").localeCompare(String(right.submissionId ?? ""))
-  );
-  const retainedReceipts = receipts.slice(-MAX_RECEIPTS);
-  if (replay && !retainedReceipts.includes(receipt)) return base;
-  base.receipts = retainedReceipts;
+  receipts.sort((left, right) => left.createdAt.localeCompare(right.createdAt));
+  const retentionStart = Math.max(0, receipts.length - MAX_RECEIPTS);
+  // An equal-time replay at the cutoff could rotate counted receipts back in.
+  if (replay && retentionStart > 0 &&
+      receipt.createdAt.localeCompare(receipts[retentionStart - 1].createdAt) <= 0) {
+    return base;
+  }
+  base.receipts = receipts.slice(retentionStart);
 
   base.totalCaptures = base.receipts.length;
   base.byPagePath[receipt.pagePath] = (base.byPagePath[receipt.pagePath] || 0) + 1;

@@ -98,7 +98,8 @@ test("expired tagged guest replays do not increment attribution counts", async t
   };
   const expiredReceipts = [
     { submissionId: "synthetic-older", createdAt: "2026-05-12T12:00:00.000Z" },
-    { submissionId: "synthetic-cutoff", createdAt: metrics.receipts[0].createdAt }
+    { submissionId: "synthetic-cutoff", createdAt: metrics.receipts[0].createdAt },
+    { submissionId: "synthetic-z-cutoff", createdAt: metrics.receipts[0].createdAt }
   ];
   for (const { submissionId, createdAt } of expiredReceipts) {
     const stateKey = `${GUEST_CAPTURE_STATE_KEY_PREFIX}/tagged/${buildGuestCaptureQueueId(email, submissionId)}.json`;
