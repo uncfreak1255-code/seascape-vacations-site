@@ -160,8 +160,8 @@ recovery. No pending polling; tabs/forms are independent, not global deduplicati
 ## 6. Guest capture server/retry — explicit
 
 Source: netlify/functions/guest-email-capture.js and guest-email-capture-retry.js.
-States: absent/rejected/visible_failure/guest_capture_tag_applied/retry_queued/
-retry_running (internal)/manual_attention_required. Identity: hash(subscriber hash
+States: absent/rejected/visible_failure/initial_delivery_running/initial_delivery_retryable/
+guest_capture_tag_applied/retry_queued/retry_running/manual_attention_required. Identity: hash(subscriber hash
 + submission ID). Records contain hashes/tags, no raw names/email. Invariants:
 strong-read ETag claim precedes POST; subsequent writes match claim ETag;
 storage failure never turns success/ambiguity into queued. Terminal queue state
@@ -170,7 +170,11 @@ is authoritative until archive/delete completes.
 | From | Event/guard | To/action |
 | --- | --- | --- |
 | incoming | method/malformed/bot or undeliverable-domain rejection |405/400/422; no marketing call |
-| absent | member upsert fails | visible_failure502 |
+| absent/retryable | durable initial claim wins | initial_delivery_running; contact provider |
+| absent/retryable | storage unavailable or claim loses | visible_failure503; no provider call |
+| initial_delivery_running | member upsert fails before tags or event | initial_delivery_retryable; visible_failure502 |
+| initial_delivery_running | duplicate before two minutes | visible_failure503; no provider replay |
+| initial_delivery_running | duplicate after claim expires | CAS manual_attention_required; record initial_delivery_unknown for operator review |
 | accepted member | tags succeed | tagged200; metrics best effort |
 | accepted member | tags fail, queue persists | queued202, attempts 1 |
 | accepted member | queue write fails/conflicts | failure503; no overwrite |
@@ -188,10 +192,11 @@ is authoritative until archive/delete completes.
 | active | outcome write fails | worker fails; persisted claim blocks replay |
 | queued | invalid config/exhausted attempts | manual; no call |
 
-Proof: guest-retry-state.test.js covers overlap, cleanup, lease, missing CAS,
-duplicates and lost response; receipt suite covers cap/recovery. Legacy records need no migration. HTTP errors retain existing retry policy. Initial successful capture doesn't create a retry archive:
-global initial-request/event deduplication is not established. Initial capture
-read errors remain a separate risk, not proven repaired.
+Proof: guest-initial-delivery.test.js covers overlapping captures, interrupted delivery,
+and failures before and after provider calls. guest-retry-state.test.js covers the
+scheduled tag retry. Legacy records need no migration. A replay records a stale
+initial claim for operator review. It never restarts an outcome the provider may
+already have accepted.
 
 ## 7. Owner wizard/first touch — explicit/implicit
 

@@ -12,12 +12,12 @@ const {
 } = require("./_guest-email-capture-metrics");
 const { screenGuestCapture } = require("./_guest-capture-screen");
 const { buildMailchimpConfig, requestMailchimpJson, submitToMailchimp } = require("./_guest-capture-mailchimp");
-const { claimInitialGuestDelivery, finishInitialGuestDelivery } = require("./_guest-initial-delivery");
+const { MANUAL_ATTENTION, claimInitialGuestDelivery, finishInitialGuestDelivery } = require("./_guest-initial-delivery");
 
 const CAPTURE_STATES = Object.freeze({
   TAGGED: "guest_capture_tag_applied",
   RETRY_QUEUED: "retry_queued",
-  MANUAL_ATTENTION: "manual_attention_required",
+  MANUAL_ATTENTION,
   VISIBLE_FAILURE: "visible_failure",
   REJECTED: "rejected"
 });
@@ -82,31 +82,21 @@ function buildGuestCaptureManualStateKey(email, submissionId) {
   return `${GUEST_CAPTURE_STATE_KEY_PREFIX}/manual/${buildGuestCaptureQueueId(email, submissionId)}.json`;
 }
 
-function parseGuestCaptureState(value) {
-  if (!value) return null;
-  if (typeof value === "object") return value;
-  if (typeof value !== "string") return null;
-
-  try {
-    return JSON.parse(value);
-  } catch (_error) {
-    return null;
-  }
-}
-
 async function readGuestCaptureState(store, key) {
   if (!store) return null;
 
   try {
-    return parseGuestCaptureState(
-      await store.get(key, { type: "json", consistency: "strong" })
-    );
+    const value = await store.get(key, { type: "json", consistency: "strong" });
+    if (value == null) return null;
+    const state = typeof value === "string" ? JSON.parse(value) : value;
+    if (typeof state?.state !== "string") throw new Error("invalid_guest_capture_state");
+    return state;
   } catch (error) {
     console.error("guest_capture_state_read_failed", {
       key,
       message: error && error.message ? error.message : String(error)
     });
-    return null;
+    throw error;
   }
 }
 
@@ -184,6 +174,43 @@ async function persistGuestCaptureMetrics(store, receipt) {
   }
 }
 
+async function reportManualAttention(store, receipt, manualState) {
+  const manualReceipt = withMailchimpDelivery(receipt, {
+    mode: "marketing_api",
+    warnings: [manualState.reason || "mailchimp_tags_sync_failed"],
+    tags: [],
+    eventName: null
+  });
+  const metrics = await persistGuestCaptureMetrics(store, manualReceipt);
+  return {
+    statusCode: 503,
+    headers: { "content-type": "application/json; charset=utf-8" },
+    body: JSON.stringify(
+      buildCaptureResponseBody({
+        stored: metrics.stored,
+        tagged: false,
+        captureState: CAPTURE_STATES.MANUAL_ATTENTION,
+        retryAttempts: Number(manualState.attempts) || MAX_TAG_RETRY_ATTEMPTS,
+        receipt,
+        deliveryMode: "marketing_api",
+        reason: manualState.reason || "mailchimp_tags_sync_failed",
+        totalCaptures: metrics.totalCaptures
+      })
+    )
+  };
+}
+
+function unavailableDeliveryResponse(receipt) {
+  return {
+    statusCode: 503,
+    headers: { "content-type": "application/json; charset=utf-8" },
+    body: JSON.stringify(buildCaptureResponseBody({
+      stored: false, tagged: false, captureState: CAPTURE_STATES.VISIBLE_FAILURE,
+      receipt, reason: "delivery_state_unavailable"
+    }))
+  };
+}
+
 async function handleGuestEmailCapture(event, _context, injectedStore, injectedFetch) {
   if (event.httpMethod !== "POST") {
     console.warn("guest_capture_method_not_allowed", {
@@ -231,12 +258,16 @@ async function handleGuestEmailCapture(event, _context, injectedStore, injectedF
 
   const manualStateKey = buildGuestCaptureManualStateKey(payload.email, receipt.submissionId);
   const stateKey = buildGuestCaptureStateKey(payload.email, receipt.submissionId);
-  const priorState = await readGuestCaptureState(store, stateKey);
-  const manualState = priorState?.state === CAPTURE_STATES.MANUAL_ATTENTION
-    ? priorState : await readGuestCaptureState(store, manualStateKey);
   const taggedKey = `${GUEST_CAPTURE_STATE_KEY_PREFIX}/tagged/${buildGuestCaptureQueueId(payload.email, receipt.submissionId)}.json`;
-  const taggedState = priorState?.state === CAPTURE_STATES.TAGGED
-    ? priorState : await readGuestCaptureState(store, taggedKey);
+  const config = buildMailchimpConfig();
+  let priorState, manualState, taggedState;
+  try {
+    priorState = await readGuestCaptureState(store, stateKey);
+    manualState = priorState?.state === MANUAL_ATTENTION ? priorState : await readGuestCaptureState(store, manualStateKey);
+    taggedState = priorState?.state === CAPTURE_STATES.TAGGED ? priorState : await readGuestCaptureState(store, taggedKey);
+  } catch {
+    if (config) return unavailableDeliveryResponse(receipt);
+  }
   if (taggedState?.state === CAPTURE_STATES.TAGGED) {
     const deliveredReceipt = withMailchimpDelivery(receipt, taggedState.delivery || {
       mode: "marketing_api", tags: taggedState.tags || []
@@ -248,30 +279,9 @@ async function handleGuestEmailCapture(event, _context, injectedStore, injectedF
         captureState: CAPTURE_STATES.TAGGED, receipt, deliveryMode: "marketing_api", totalCaptures: metrics.totalCaptures }))
     };
   }
-  if (manualState && manualState.state === CAPTURE_STATES.MANUAL_ATTENTION) {
-    const manualReceipt = withMailchimpDelivery(receipt, {
-      mode: "marketing_api",
-      warnings: [manualState.reason || "mailchimp_tags_sync_failed"],
-      tags: [],
-      eventName: null
-    });
-    const metrics = await persistGuestCaptureMetrics(store, manualReceipt);
-    return {
-      statusCode: 503,
-      headers: { "content-type": "application/json; charset=utf-8" },
-      body: JSON.stringify(
-        buildCaptureResponseBody({
-          stored: metrics.stored,
-          tagged: false,
-          captureState: CAPTURE_STATES.MANUAL_ATTENTION,
-          retryAttempts: Number(manualState.attempts) || MAX_TAG_RETRY_ATTEMPTS,
-          receipt,
-          deliveryMode: "marketing_api",
-          reason: manualState.reason || "mailchimp_tags_sync_failed",
-          totalCaptures: metrics.totalCaptures
-        })
-      )
-    };
+  const attention = [manualState, taggedState].find((state) => state?.state === MANUAL_ATTENTION);
+  if (attention) {
+    return reportManualAttention(store, receipt, attention);
   }
 
   if (priorState && [CAPTURE_STATES.RETRY_QUEUED, "retry_running"].includes(priorState.state)) {
@@ -304,7 +314,6 @@ async function handleGuestEmailCapture(event, _context, injectedStore, injectedF
   let captureState = CAPTURE_STATES.TAGGED;
   let retryAttempts;
   let incompleteReason = null;
-  const config = buildMailchimpConfig();
   let claim;
   if (config) {
     try {
@@ -312,16 +321,11 @@ async function handleGuestEmailCapture(event, _context, injectedStore, injectedF
     } catch (error) {
       console.error("guest_capture_delivery_claim_failed", { submissionId: receipt.submissionId, message: error.message });
     }
-    if (!claim) {
-      return {
-        statusCode: 503,
-        headers: { "content-type": "application/json; charset=utf-8" },
-        body: JSON.stringify(buildCaptureResponseBody({
-          stored: false, tagged: false, captureState: CAPTURE_STATES.VISIBLE_FAILURE,
-          receipt, reason: "delivery_state_unavailable"
-        }))
-      };
+    if (claim?.state === MANUAL_ATTENTION) {
+      console.error("guest_capture_initial_manual_attention", { submissionId: receipt.submissionId, reason: claim.reason });
+      return reportManualAttention(store, receipt, claim);
     }
+    if (!claim) return unavailableDeliveryResponse(receipt);
   }
 
   try {
@@ -330,7 +334,7 @@ async function handleGuestEmailCapture(event, _context, injectedStore, injectedF
     if (claim) {
       // The submit helper only throws before it attempts the tags or event.
       try {
-        await finishInitialGuestDelivery(store, taggedKey, claim);
+        await finishInitialGuestDelivery(store, taggedKey, claim.etag);
       } catch (stateError) {
         console.error("guest_capture_delivery_retry_state_failed", {
           submissionId: receipt.submissionId, message: stateError.message
@@ -408,7 +412,7 @@ async function handleGuestEmailCapture(event, _context, injectedStore, injectedF
 
   if (tagged) {
     try {
-      await finishInitialGuestDelivery(store, taggedKey, claim, {
+      await finishInitialGuestDelivery(store, taggedKey, claim.etag, {
         ...buildGuestCaptureState({ state: CAPTURE_STATES.TAGGED, payload, receipt, attempts: 1, reason: "tag_applied" }),
         delivery: storedReceipt.mailchimp
       });
