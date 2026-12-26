@@ -2,8 +2,11 @@ const fs = require("fs");
 const path = require("path");
 const { randomUUID } = require("node:crypto");
 const { execFileSync } = require("node:child_process");
+const { AsyncLocalStorage } = require("node:async_hooks");
 
 const LOCK_ENV_PREFIX = "SEASCAPE_WORKTREE_LOCK_";
+const lockContext = new AsyncLocalStorage();
+const activeLocks = new Map();
 const OWNER_FILE_PATTERN = /^owner(?:-[A-Za-z0-9-]+)?\.json$/;
 const RECLAIMABLE_RENAME_ERRORS = new Set(["EEXIST", "ENOTEMPTY", "EISDIR"]);
 
@@ -314,62 +317,77 @@ function ensureLockAvailable(lockPath, options = {}) {
   );
 }
 
+// Only explicitly launched descendants receive the owning lock capability.
+function worktreeLockEnv(env = process.env) {
+  const next = Object.fromEntries(Object.entries(env).filter(([key]) => !key.startsWith(LOCK_ENV_PREFIX)));
+  for (const [, owner] of lockContext.getStore() || []) {
+    if (activeLocks.get(owner.path) === owner.token) {
+      const { envVar, path, pid, token } = owner;
+      next[envVar] = JSON.stringify({ path, pid, token });
+    }
+  }
+  return next;
+}
+
+function inheritedOwner(envVar, lockPath) {
+  try {
+    const inherited = JSON.parse(process.env[envVar] || "null");
+    const record = readLockOwner(lockPath);
+    return inherited && inherited.path === lockPath && record &&
+      inherited.token === record.token && inherited.pid === record.pid && isProcessAlive(record.pid)
+      ? inherited : null;
+  } catch {
+    return null;
+  }
+}
+
 function withWorktreeLock(options, fn) {
   const normalized = normalizeOptions(options);
   const lockPath = getLockPath(normalized);
   const lockEnvVar = getLockEnvVar(normalized.name);
-  const previousLockValue = process.env[lockEnvVar];
+  const context = lockContext.getStore();
 
-  if (previousLockValue === lockPath) {
-    return fn();
+  const current = context?.get(lockPath);
+  if (current?.path === lockPath && activeLocks.get(lockPath) === current.token) return fn();
+
+  // Blocking here would prevent the current async holder from completing.
+  if (activeLocks.has(lockPath)) {
+    throw new Error(`Another repo-wide build or release check is already running in this worktree (holding ${lockPath}).`);
   }
+
+  const runInContext = (owner, release) => {
+    const next = new Map(context || []);
+    next.set(lockPath, { envVar: lockEnvVar, path: lockPath, pid: owner.pid, token: owner.token });
+    activeLocks.set(lockPath, owner.token);
+    const finish = () => {
+      activeLocks.delete(lockPath);
+      release();
+    };
+    let result;
+    try {
+      result = lockContext.run(next, fn);
+    } catch (error) {
+      finish();
+      throw error;
+    }
+    if (result && typeof result.then === "function") {
+      return Promise.resolve(result).finally(finish);
+    }
+    finish();
+    return result;
+  };
+
+  const inherited = inheritedOwner(lockEnvVar, lockPath);
+  if (inherited) return runInContext(inherited, () => {});
 
   const owner = ensureLockAvailable(lockPath, {
     pollIntervalMs: normalized.pollIntervalMs,
     waitTimeoutMs: normalized.waitTimeoutMs,
     owner: createLockOwner()
   });
-
-  process.env[lockEnvVar] = lockPath;
-
-  const release = () => {
-    if (previousLockValue === undefined) {
-      delete process.env[lockEnvVar];
-    } else {
-      process.env[lockEnvVar] = previousLockValue;
-    }
-
+  return runInContext(owner, () => {
     removeOwnerMarker(lockPath, getOwnerMetadataPath(lockPath, owner.token));
-  };
-
-  let result;
-
-  try {
-    result = fn();
-  } catch (error) {
-    release();
-    throw error;
-  }
-
-  // The build is streamed now, so callbacks can be async. A plain finally would
-  // release the lock the moment the promise was created and let the next build
-  // delete _site while this one is still reading it - the exact interleaving
-  // this lock exists to prevent. Hold the lock until the work settles.
-  if (result && typeof result.then === "function") {
-    return result.then(
-      (value) => {
-        release();
-        return value;
-      },
-      (error) => {
-        release();
-        throw error;
-      }
-    );
-  }
-
-  release();
-  return result;
+  });
 }
 
 module.exports = {
@@ -378,5 +396,6 @@ module.exports = {
   getRepoRootDir,
   getLockEnvVar,
   getLockPath,
+  worktreeLockEnv,
   withWorktreeLock
 };

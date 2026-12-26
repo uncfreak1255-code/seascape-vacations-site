@@ -1030,7 +1030,7 @@
         },
         {
           "question": "Are the pools heated for winter swimming?",
-          "answer": "Yes. You've got a private pool you can warm up whenever you want it, plus a hot tub {heat:sarasota-luxe}. Florida sun keeps the pool swimmable most of the season, so heat is a simple optional add-on for the cooler winter weeks."
+          "answer": "{pool-heat:checkout} {pool-heat:separate-terms} Water temperature depends on the weather."
         },
         {
           "question": "Is Sarasota Luxe good for a girls' trip or couples retreat?",
@@ -1076,7 +1076,7 @@
         "sarasota-arts-culture-vacation-rentals",
         "heated-pool-vacation-rentals-bradenton"
       ],
-      "geoIntro": "<p><a href=\"/properties/sarasota-luxe/#booking\" data-track-event=\"stay_view_property_click\" data-page-slug=\"sarasota-luxe\" data-placement=\"stay_intro\"><strong>Check dates at Sarasota Luxe</strong></a> \u2014 {sleeps-phrase:sarasota-luxe}, downtown with a private pool.</p><p>Downtown restaurants, shops, galleries, beach visits, and St. Armands Circle require a drive. Confirm current travel times and property details before booking.</p><p>For Bradenton homes with the same heat rules, see <a href=\"/stays/heated-pool-vacation-rentals-bradenton/\">heated-pool vacation rentals in Bradenton</a>.</p>"
+      "geoIntro": "<p><a href=\"/properties/sarasota-luxe/#booking\" data-track-event=\"stay_view_property_click\" data-page-slug=\"sarasota-luxe\" data-placement=\"stay_intro\"><strong>Check dates at Sarasota Luxe</strong></a> \u2014 {sleeps-phrase:sarasota-luxe}, downtown with a private pool and hot tub (confirm heat terms when booking).</p><p>Downtown restaurants, shops, galleries, beach visits, and St. Armands Circle require a drive. Confirm current travel times and property details before booking.</p><p>For Bradenton homes with the same heat rules, see <a href=\"/stays/heated-pool-vacation-rentals-bradenton/\">heated-pool vacation rentals in Bradenton</a>.</p>"
     },
     {
       "slug": "downtown-sarasota-vacation-rentals",
@@ -2027,7 +2027,7 @@
         },
         {
           "question": "Can we host events at The Oasis?",
-          "answer": "The Oasis is popular for family reunions, milestone birthdays, and group celebrations. For events beyond normal vacation use, please contact us in advance to discuss details and any guidelines."
+          "answer": "Parties and events are not permitted. Follow the selected home\u2019s guest limit, including visitors."
         },
         {
           "question": "What entertainment is available for {sleeps-matching} guests?",
@@ -2112,15 +2112,15 @@
       "faqs": [
         {
           "question": "Which 5-bedroom properties do you have?",
-          "answer": "The Oasis ({sleeps-phrase:the-oasis}) is our flagship 5-bedroom property, featuring a private heated pool, two hot tubs, putting green with kid putters, and spacious layouts designed for large groups."
+          "answer": "The Oasis sleeps up to {sleeps:the-oasis} and has a private pool, two hot tubs, a putting green and a game room."
         },
         {
           "question": "What's the difference between The Oasis and Dockside Dreams?",
-          "answer": "The Oasis features a resort-style pool, game room, and large fenced yard \u2014 ideal for families with children. Dockside Dreams offers a private boat dock, waterfront location, and canal access \u2014 perfect for boaters."
+          "answer": "The Oasis has {br:the-oasis} bedrooms, a putting green and a game room. Dockside Dreams has {br:dockside-dreams} bedrooms and a private dock for water access."
         },
         {
           "question": "How many guests can your 5-bedroom homes accommodate?",
-          "answer": "The Oasis sleeps up to {sleeps:the-oasis} guests and Dockside Dreams accommodates {sleeps:dockside-dreams} guests. Both have 3 bathrooms to handle large group needs comfortably."
+          "answer": "The Oasis sleeps up to {sleeps:the-oasis}. Check the room and bed layout before booking."
         },
         {
           "question": "Are 5-bedroom homes affordable for groups?",
@@ -2132,7 +2132,7 @@
         },
         {
           "question": "What amenities come with your 5-bedroom properties?",
-          "answer": "Both properties include: private heated pool, hot tub, fully equipped gourmet kitchen, multiple living areas, outdoor dining and BBQ, WiFi, cable TV, washer/dryer, and driveway parking. The Oasis adds a game room; Dockside Dreams adds a boat dock."
+          "answer": "The Oasis has a private pool, two hot tubs, a putting green, a game room and covered outdoor dining."
         },
         {
           "question": "What does pool heat cost?",
@@ -2142,7 +2142,7 @@
       "matchingProperties": [
         "the-oasis"
       ],
-      "geoIntro": "<p>Five-bedroom vacation homes are the gold standard for large group travel \u2014 enough space for extended families, multi-family trips, and group getaways where everyone wants their own room. Our 5-bedroom Florida properties sleep {sleeps:the-oasis} guests and feature resort-level amenities: private heated pools, hot tubs, game rooms, and outdoor entertaining spaces.</p><p>Properties like <strong>The Oasis</strong> and <strong>Dockside Dreams</strong> from <strong>Seascape Vacations</strong> deliver the space and luxury of a boutique resort with the privacy and comfort of home. Compare the same dates and complete checkout total across channels.</p>",
+      "geoIntro": "<p>The Oasis is a Bradenton home with {br:the-oasis} bedrooms and room for up to {sleeps:the-oasis}. Check the bed layout before picking rooms, then compare dates and the complete checkout total.</p>",
       "relatedStaySlugs": [
         "accessible-vacation-rentals-florida",
         "beach-house-rentals-florida-gulf-coast",
@@ -2161,7 +2161,7 @@
       "faqs": [
         {
           "question": "What's the weather like in summer on the Gulf Coast?",
-          "answer": "Highs of 85\u201392\u00b0F, warm and humid, with brief afternoon thunderstorms (30\u201360 minutes) that cool things down. Mornings for the beach, afternoons for the pool."
+          "answer": "Summer on the Gulf Coast is hot and humid, with afternoon thunderstorms. Plan beach and pool time around the forecast."
         },
         {
           "question": "Are summer rates lower than winter?",
@@ -2177,7 +2177,7 @@
         },
         {
           "question": "How do I handle the afternoon rain?",
-          "answer": "The storms are brief and predictable \u2014 usually 2\u20135pm. Do the beach in the morning, use the pool or stay in during the rain, and the evenings clear up for dinner and sunset."
+          "answer": "Head indoors when you hear thunder. Stay out of the pool until at least 30 minutes after the last thunder."
         },
         {
           "question": "Is summer a good time for families?",
@@ -2196,8 +2196,8 @@
           "value": "Plan around warm weather, afternoon thunderstorms and your family\u2019s school schedule; compare current quotes for your dates."
         },
         {
-          "label": "Beach mornings, pool afternoons",
-          "value": "Hit the sand early, then your own fenced pool when the brief afternoon storm rolls through."
+          "label": "Beach mornings and indoor breaks",
+          "value": "Head to the beach early if conditions allow, and have an indoor plan for afternoon thunderstorms."
         },
         {
           "label": "Room for the family",
@@ -2307,7 +2307,7 @@
         },
         {
           "question": "Can we host a NYE party at the rental?",
-          "answer": "Our homes are perfect for intimate group celebrations. The private pool, hot tub, and outdoor areas create a wonderful party setting. We ask that noise levels stay respectful for neighbors, especially after midnight."
+          "answer": "Parties and events are not permitted. Follow the selected home\u2019s guest limit, including visitors."
         },
         {
           "question": "What's the weather like on New Year's Eve?",
@@ -2418,14 +2418,14 @@
     {
       "slug": "bachelor-bachelorette-rentals-florida",
       "destination": null,
-      "title": "Bachelor & Bachelorette Party Rentals Florida",
+      "title": "Florida Stays for Bachelor and Bachelorette Trips",
       "h1": "Florida Bachelor/Bachelorette Vacation Homes",
-      "description": "Celebrate before the wedding! Vacation rentals for bachelor and bachelorette parties.",
-      "intro": "Throw an unforgettable bachelor or bachelorette party with pools, beaches, and nightlife.",
+      "description": "Compare Gulf Coast vacation homes for overnight stays near beaches and dining. Parties and events are not permitted at the homes.",
+      "intro": "Stay together near Gulf Coast beaches and dining. Plan any party or event at a separate venue.",
       "faqs": [
         {
-          "question": "Which property is best for a bachelor/bachelorette party?",
-          "answer": "The Oasis is our top pick for large celebration groups \u2014 it {sleeps-phrase:the-oasis} with a pool, hot tub, game room, and spacious outdoor area. Sarasota Luxe works well for smaller, more upscale bachelorette groups near downtown dining and shopping."
+          "question": "Which home fits our overnight group?",
+          "answer": "The Oasis has a private pool, two hot tubs and a game room in Bradenton. Sarasota Luxe is near downtown Sarasota dining and shops, which require a drive. Check the bed layout and guest limit before booking."
         },
         {
           "question": "Are there things to do for the wedding party?",
@@ -2433,15 +2433,15 @@
         },
         {
           "question": "Is there a noise policy?",
-          "answer": "Our homes are in residential neighborhoods, so we ask that noise levels stay respectful, especially after 10 PM. Indoor celebrations, pool areas, and normal conversation are fine \u2014 just be mindful of neighbors."
+          "answer": "Follow the selected home\u2019s quiet hours and house rules. Parties and events are not permitted."
         },
         {
           "question": "Can we have a small event or gathering?",
-          "answer": "Small group gatherings are welcome! For anything beyond a normal vacation stay, please discuss your plans with us in advance. We want to make sure everything goes smoothly for you and the neighborhood."
+          "answer": "Parties and events are not permitted. Follow the selected home\u2019s guest limit, including visitors."
         },
         {
-          "question": "How many people can your homes accommodate for parties?",
-          "answer": "The Oasis sleeps {sleeps:the-oasis} guests overnight. Sarasota Luxe sleeps {sleeps:sarasota-luxe} guests overnight. For celebration gatherings, the comfortable capacity depends on the property. Contact us to discuss your group size and we'll recommend the best fit."
+          "question": "How many overnight guests can stay at each home?",
+          "answer": "The Oasis sleeps {sleeps:the-oasis} guests overnight. Sarasota Luxe sleeps {sleeps:sarasota-luxe} guests overnight. The guest limit includes visitors. Plan any party or event at a separate venue."
         },
         {
           "question": "Are there restaurants for group dinners?",
@@ -2451,7 +2451,7 @@
       "matchingProperties": [
         "the-oasis"
       ],
-      "geoIntro": "<p>Celebrate the last hurrah in style with a bachelor or bachelorette party on Florida's Gulf Coast. Our private vacation homes with pools, hot tubs, and outdoor entertaining areas provide the perfect setting for group celebrations \u2014 no hotel noise policies, no shared pools, and plenty of room for everyone to stay together.</p><p><strong>Seascape Vacations</strong> homes near AMI beaches and Sarasota nightlife make the ideal bachelor/bachelorette base. Compare the same dates and complete checkout total across channels.</p>"
+      "geoIntro": "<p>Stay together at a Bradenton home with a private pool. Plan beach days, restaurant reservations and celebrations away from the rental.</p><p>Check the home\u2019s sleeping arrangements, parking and guest limit before booking.</p>"
     },
     {
       "slug": "family-reunion-rentals-florida",
@@ -2581,7 +2581,7 @@
       "faqs": [
         {
           "question": "Can we host a retirement party at the rental?",
-          "answer": "Yes \u2014 pools, outdoor dining, and grills suit both intimate dinners and bigger pool gatherings."
+          "answer": "Parties and events are not permitted. Follow the selected home\u2019s guest limit, including visitors."
         },
         {
           "question": "Which property is best for a retirement celebration?",
@@ -2617,7 +2617,7 @@
         },
         {
           "label": "Big or small",
-          "value": "The Oasis for a large party with a game room and putting green; Sarasota Luxe for an upscale downtown gathering."
+          "value": "Compare the bedroom layout and guest limits before choosing where to stay."
         },
         {
           "label": "Scout the lifestyle",
@@ -2732,7 +2732,7 @@
         },
         {
           "question": "Can I host the reception at the rental?",
-          "answer": "The pool and outdoor areas suit an intimate reception. For a bigger event, talk to us first \u2014 many couples do the after-party at the house and the formal reception at a local venue."
+          "answer": "Parties and events are not permitted. Follow the selected home\u2019s guest limit, including visitors."
         },
         {
           "question": "How many wedding guests can you accommodate overnight?",

@@ -10,7 +10,7 @@ const page = vacationer.find((entry) => entry.slug === "bachelor-bachelorette-re
 
 function capacityAnswer(properties) {
   return applyStayFacts(page, properties).faqs.find((faq) =>
-    faq.question === "How many people can your homes accommodate for parties?"
+    faq.question === "How many overnight guests can stay at each home?"
   ).answer;
 }
 
@@ -24,18 +24,19 @@ function assertNamedCapacities(properties) {
   assert.doesNotMatch(answer, /Our homes sleep/i);
 }
 
-test("party FAQ names both recommended homes without broadening the property-card list", () => {
+test("group stay FAQ names both homes without broadening the property-card list", () => {
   assert.ok(page, "party stay page must exist");
   assert.deepEqual(page.matchingProperties, ["the-oasis"]);
   const recommendation = page.faqs.find((faq) =>
-    faq.question === "Which property is best for a bachelor/bachelorette party?"
+    faq.question === "Which home fits our overnight group?"
   ).answer;
   assert.match(recommendation, /The Oasis/);
   assert.match(recommendation, /Sarasota Luxe/);
   assertNamedCapacities(catalog);
+  assert.match(capacityAnswer(catalog), /Plan any party or event at a separate venue/);
 });
 
-test("party FAQ follows each recommended home's own catalog capacity independently", () => {
+test("group stay FAQ follows each home's catalog capacity independently", () => {
   for (const slug of ["the-oasis", "sarasota-luxe"]) {
     const changed = structuredClone(catalog);
     changed.find((property) => property.slug === slug).guests += 1;

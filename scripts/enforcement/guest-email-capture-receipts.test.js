@@ -62,14 +62,7 @@ const {
 
 const projectRoot = path.resolve(__dirname, "..", "..");
 
-function restoreEnvValue(name, value) {
-  if (value === undefined) {
-    delete process.env[name];
-    return;
-  }
-
-  process.env[name] = value;
-}
+const { restoreEnvValue, configureTestMailchimp } = require("./fixtures/guest-capture-env");
 
 function patchConsoleMethod(methodName) {
   const original = console[methodName];
@@ -83,26 +76,6 @@ function patchConsoleMethod(methodName) {
     restore() {
       console[methodName] = original;
     }
-  };
-}
-
-function configureTestMailchimp() {
-  const previous = {
-    apiKey: process.env.MAILCHIMP_API_KEY,
-    audienceId: process.env.MAILCHIMP_AUDIENCE_ID,
-    audienceIds: process.env.MAILCHIMP_AUDIENCE_IDS,
-    serverPrefix: process.env.MAILCHIMP_SERVER_PREFIX
-  };
-  process.env.MAILCHIMP_API_KEY = "test-key-us6";
-  process.env.MAILCHIMP_AUDIENCE_ID = "95e5a594d1";
-  delete process.env.MAILCHIMP_AUDIENCE_IDS;
-  delete process.env.MAILCHIMP_SERVER_PREFIX;
-
-  return function restore() {
-    restoreEnvValue("MAILCHIMP_API_KEY", previous.apiKey);
-    restoreEnvValue("MAILCHIMP_AUDIENCE_ID", previous.audienceId);
-    restoreEnvValue("MAILCHIMP_AUDIENCE_IDS", previous.audienceIds);
-    restoreEnvValue("MAILCHIMP_SERVER_PREFIX", previous.serverPrefix);
   };
 }
 
@@ -435,15 +408,16 @@ test("guest capture blobs config helper reads explicit server-side fallback cred
 });
 
 test("guest email capture stores sanitized metrics after a successful Mailchimp marketing API sync", async () => {
-  let storedMetrics = null;
+  let storedMetrics = null, taggedState = null;
   const fetchCalls = [];
   const mockStore = {
     async get(key) {
-      if (key.startsWith("guest_capture_state_v1/")) return null;
+      if (key.startsWith("guest_capture_state_v1/")) return taggedState;
       assert.equal(key, GUEST_EMAIL_CAPTURE_METRICS_KEY);
       return storedMetrics;
     },
     async set(key, value) {
+      if (key.startsWith("guest_capture_state_v1/")) { taggedState = value; return; }
       assert.equal(key, GUEST_EMAIL_CAPTURE_METRICS_KEY);
       storedMetrics = value;
     }

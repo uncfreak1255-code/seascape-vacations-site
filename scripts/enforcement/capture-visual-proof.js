@@ -5,6 +5,7 @@ const path = require("node:path");
 const { spawn } = require("node:child_process");
 const { chromium, devices } = require("@playwright/test");
 const { closeServer, startStaticServer } = require("./serve-static");
+const { validateGeneratedOutputPath } = require("./generated-output-path");
 const { moneyRoutes } = require("../../tests/visual/routes");
 const { prepareFullPageScreenshot } = require("../../tests/visual/test-helpers");
 
@@ -160,7 +161,7 @@ async function main() {
     if (!known) throw new Error(`Unknown proof route: ${path}`);
     return known;
   }) : moneyRoutes;
-  const outDir = path.resolve(projectRoot, args.outDir);
+  const outDir = validateGeneratedOutputPath(projectRoot, "artifacts/visual-proof", args.outDir, { allowBoundary: true });
   ensureCleanDirectory(outDir);
 
   const usingExternalBaseUrl = Boolean(args.baseUrl);

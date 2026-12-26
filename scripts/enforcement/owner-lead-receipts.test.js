@@ -603,7 +603,7 @@ test("stored owner lead metrics parse only valid JSON payloads", () => {
   assert.equal(parseStoredMetrics("[object Object]"), null);
 });
 
-test("owner lead metrics reader falls back safely when stored blob is malformed", async () => {
+test("owner metrics reader rejects corrupt blobs", async () => {
   const mockStore = {
     async get(_key, options) {
       if (options.type === "json") {
@@ -614,7 +614,7 @@ test("owner lead metrics reader falls back safely when stored blob is malformed"
     }
   };
 
-  assert.equal(await readOwnerLeadMetrics(mockStore), null);
+  await assert.rejects(readOwnerLeadMetrics(mockStore), SyntaxError);
 });
 
 test("owner lead metrics handler requires auth token and returns sanitized summary", async () => {

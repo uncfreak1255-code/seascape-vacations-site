@@ -1,0 +1,60 @@
+# December Site audit accuracy repairs
+
+- lifecycle: active
+- persona: A Gulf Coast guest choosing a home and planning outings.
+- primary keyword: Florida Gulf Coast vacation rentals
+- secondary keywords: Sarasota vacation rentals with pools, Bradenton Beach area guide, Anna Maria Island for families
+- audience pattern: Guests comparing exact home features, local transport and weather before selecting dates.
+- required internal links: /guides/anna-maria-island-area-guide/, /properties/
+- proof source: The December 25 audit of Site main at `88d22349`, rendered locally with property fixtures. Guest rules and home facts come from the current property catalog and house rules.
+- CTA target: Existing property details, date checks and guide links.
+- anti-claims: No guaranteed availability, pricing, rating, travel time, or outcome.
+
+## Gate 0 search block
+
+| Field | Value |
+| --- | --- |
+| Target query family | Gulf Coast summer stays, Bradenton and Sarasota homes, and Anna Maria Island family activities. |
+| Searcher intent | Choose a home and confirm what works for the group, where to go, and how to get there. |
+| Current Seascape URL | Existing routes documented below. |
+| SERP observed date | 2026-12-25 |
+| SERP stale after | 2027-01-08 |
+| Current proof | December 25 local build of main at `88d22349` reproduced the unsafe storm copy, static availability and stay highlights. Analytics were outside this accuracy repair. |
+| Top visible competitors | Island Real Estate and FloridaRentals.com appeared in the December 25 destination and rental search. |
+| Competitor angle | Island Real Estate explains how to choose a home. FloridaRentals.com includes neighborhood details and the fare-free trolley. |
+| Visual/format gap | None evaluated for this repair. Keep the existing layouts. |
+| Seascape gap | Incorrect weather advice, policy and property claims, and contradictory structured data. |
+| Search fit | Keep existing URLs and let guests compare property facts and dates on the current booking path. |
+| Local/GBP proof | Not applicable to this repair because it changes no business listings or map-pack configuration. |
+| AEO/readback note | Reread rendered FAQs, guide schema and the redirect file. No citation or search-performance claim. |
+| Recommendation | Correct the verified defects and preserve site and booking intent. |
+| Attack status | none found after named checks |
+| Query variants inspected | Gulf Coast summer storms and pool safety, family activities on Anna Maria Island, and Gulf Coast five-bedroom rentals. |
+| SERP source | December 25 public web results for local planning and comparison sources. |
+| Competitor URLs inspected | Current Site source, public SERP, and the competitor page [Island Real Estate's home selection guide](https://www.amisland.com/ten-tips-on-how-to-choose-your-vacation-rental/). |
+| Content gap and Seascape answer | Replace wrong defaults and dated assertions with catalog-backed facts or clear source links. |
+| Design/format strategy | Existing site shell, cards, headings and navigation. |
+| Seascape proof available | Pinned render, property catalog, pool heat policy, and local release checks. |
+| Tools/plugins used | Public web search, Git source, local Eleventy build and release verification. |
+| Decision and reason | Address guest safety and accuracy first. Ranking changes and growth experiments are outside the task. |
+
+## Source files changed in this batch
+
+- `src/_data/seoPages.json`
+- `src/_redirects`
+- `scripts/redirects/legacy-platform-aliases`
+- `src/_includes/partials/stay-itemlist-jsonld.njk`
+- `src/_includes/partials/stay-supporting-actions.njk`
+- `src/guides/bradenton-beach-area-guide/index.html`
+- `src/guides/bradenton-insider-guide.html`
+- `src/guides/is-anna-maria-island-worth-visiting.html`
+- `src/guides/siesta-key-vs-anna-maria-island-families.html`
+
+## Fact sources
+
+- [National Weather Service lightning guidance](https://www.weather.gov/safety/lightning-tips)
+- [Manatee County Route 5](https://www.mymanatee.org/services-and-amenities/service-listing/service-details/ride-route-5-anna-maria-island-trolley)
+- [Florida FWC visitor license rules](https://myfwc.com/license/recreational/visitors/)
+- `src/_data/properties-fallback.json` and `src/_data/poolHeatPolicy.json`
+
+Verify the built summer, pool, group and guide routes, the guest-facing links, and the compiled redirect order. Run `npm run verify:release`.

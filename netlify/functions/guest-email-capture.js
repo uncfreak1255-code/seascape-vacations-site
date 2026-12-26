@@ -409,10 +409,14 @@ async function handleGuestEmailCapture(event, _context, injectedStore, injectedF
   const taggedState = priorState?.state === CAPTURE_STATES.TAGGED
     ? priorState : await readGuestCaptureState(store, taggedKey);
   if (taggedState?.state === CAPTURE_STATES.TAGGED) {
+    const deliveredReceipt = withMailchimpDelivery(receipt, taggedState.delivery || {
+      mode: "marketing_api", tags: taggedState.tags || []
+    });
+    const metrics = await persistGuestCaptureMetrics(store, deliveredReceipt);
     return {
       statusCode: 200, headers: { "content-type": "application/json; charset=utf-8" },
-      body: JSON.stringify(buildCaptureResponseBody({ stored: false, tagged: true,
-        captureState: CAPTURE_STATES.TAGGED, receipt, deliveryMode: "marketing_api" }))
+      body: JSON.stringify(buildCaptureResponseBody({ stored: metrics.stored, tagged: true,
+        captureState: CAPTURE_STATES.TAGGED, receipt, deliveryMode: "marketing_api", totalCaptures: metrics.totalCaptures }))
     };
   }
   if (manualState && manualState.state === CAPTURE_STATES.MANUAL_ATTENTION) {
@@ -543,6 +547,21 @@ async function handleGuestEmailCapture(event, _context, injectedStore, injectedF
 
   const tagged = deliveryHasGuestCaptureTag(delivery);
   const storedReceipt = withMailchimpDelivery(receipt, delivery);
+
+  if (tagged) {
+    try {
+      await writeGuestCaptureState(store, taggedKey, {
+        ...buildGuestCaptureState({ state: CAPTURE_STATES.TAGGED, payload, receipt, attempts: 1, reason: "tag_applied" }),
+        delivery: storedReceipt.mailchimp
+      });
+    } catch (error) {
+      // The provider already accepted the request. Preserve the successful response.
+      console.error("guest_capture_tagged_state_write_failed", {
+        submissionId: receipt.submissionId,
+        message: error && error.message ? error.message : String(error)
+      });
+    }
+  }
 
   const metrics = await persistGuestCaptureMetrics(store, storedReceipt);
   const metricsStored = metrics.stored;

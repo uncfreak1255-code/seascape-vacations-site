@@ -271,3 +271,19 @@ test("--update seeds a missing baseline file from the reports", () => {
   assert.equal(r.status, 0, r.output);
   assert.deepEqual(readJson(baselineFile).routes, { "/": { script: 100, stylesheet: 200 } });
 });
+
+test("--update preserves routes missing from a partial report", () => {
+  const baseline = { routes: {
+    "/a/": { script: 100, stylesheet: 200 },
+    "/b/": { script: 300, stylesheet: 400 }
+  }, raises: [] };
+  const { reportsDir, baselineFile } = fixture({
+    reports: [lhr("/a/", { script: 90, stylesheet: 180 })], baseline
+  });
+  const result = run(["--reports", reportsDir, "--baseline", baselineFile, "--update"]);
+  assert.equal(result.status, 0, result.output);
+  assert.deepEqual(readJson(baselineFile).routes, {
+    "/a/": { script: 90, stylesheet: 180 },
+    "/b/": { script: 300, stylesheet: 400 }
+  });
+});

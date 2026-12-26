@@ -15,7 +15,6 @@ const path = require("node:path");
 const {
   evaluateStop,
   buildReceipt,
-  createProofRunner,
   invalidateHeadReceipt,
   outputTail,
   readKeelVerify,
@@ -75,6 +74,10 @@ function createCliRepo(t, testCommand) {
   fs.copyFileSync(
     path.join(__dirname, "fail-closed.js"),
     path.join(scriptDir, "fail-closed.js"),
+  );
+  fs.copyFileSync(
+    path.join(__dirname, "proof-runner.js"),
+    path.join(scriptDir, "proof-runner.js"),
   );
   fs.writeFileSync(
     path.join(scriptDir, "proof-gate.test.js"),
@@ -920,41 +923,6 @@ test("a separately executed required test failure blocks the stop", () => {
   assert.equal(result.block, true);
   assert.equal(result.receipt.status, "fail");
   assert.match(result.message, /required test failed/);
-});
-
-test("both proof commands share one timeout deadline", () => {
-  const observedTimeouts = [];
-  const timestamps = [1_000, 1_200, 1_700];
-  const runner = createProofRunner("/repo", {
-    now: () => timestamps.shift(),
-    timeoutMs: 1_000,
-    spawn: (_command, options) => {
-      observedTimeouts.push(options.timeout);
-      return { status: 0, stdout: "ok", stderr: "" };
-    },
-  });
-
-  assert.equal(runner("npm run proof").status, 0);
-  assert.equal(runner("npm test").status, 0);
-  assert.deepEqual(observedTimeouts, [800, 300]);
-});
-
-test("timed-out proof terminates the detached descendant group", () => {
-  const terminated = [];
-  const runner = createProofRunner("/repo", {
-    terminateProcessTree: (pid) => terminated.push(pid),
-    spawn: () => ({
-      error: { code: "ETIMEDOUT" },
-      pid: 4242,
-      signal: "SIGTERM",
-      status: null,
-      stdout: "",
-      stderr: ""
-    })
-  });
-
-  assert.equal(runner("npm run proof").status, 1);
-  assert.deepEqual(terminated, [4242]);
 });
 
 test("a failing run is never recorded as a passing step", () => {

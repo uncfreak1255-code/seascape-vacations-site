@@ -266,17 +266,24 @@ function parseStoredMetrics(value) {
 }
 
 async function readOwnerLeadMetrics(store) {
+  let jsonError;
   try {
-    return parseStoredMetrics(await store.get(OWNER_LEAD_METRICS_KEY, { type: "json" }));
-  } catch (_error) {
-    if (!store || typeof store.get !== "function") return null;
+    const value = await store.get(OWNER_LEAD_METRICS_KEY, { type: "json", consistency: "strong" });
+    if (value === null || value === undefined) return null;
+    const metrics = parseStoredMetrics(value);
+    if (!metrics || Array.isArray(metrics) || !Array.isArray(metrics.receipts)) throw new Error("invalid_owner_lead_metrics");
+    return metrics;
+  } catch (error) {
+    jsonError = error;
   }
 
   try {
-    return parseStoredMetrics(await store.get(OWNER_LEAD_METRICS_KEY, { type: "text" }));
+    const metrics = parseStoredMetrics(await store.get(OWNER_LEAD_METRICS_KEY, { type: "text", consistency: "strong" }));
+    if (metrics && !Array.isArray(metrics) && Array.isArray(metrics.receipts)) return metrics;
   } catch (_error) {
-    return null;
+    // A failed fallback cannot establish that the blob is absent.
   }
+  throw jsonError;
 }
 
 async function writeOwnerLeadMetrics(store, metrics) {

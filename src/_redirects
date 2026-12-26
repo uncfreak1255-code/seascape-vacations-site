@@ -30,9 +30,9 @@
 /stays/memorial-day-weekend-rentals-florida/   /properties/   301
 /stays/palmetto-vacation-rentals-florida   /guides/bradenton-area-guide/   301
 /stays/palmetto-vacation-rentals-florida/   /guides/bradenton-area-guide/   301
-# 2026-07-24: repointed from noindexed stay pages (equity was being dropped) to indexable equivalents
-/stays/pet-friendly-vacation-rentals-anna-maria-island   /properties/?area=pet-friendly   301
-/stays/pet-friendly-vacation-rentals-anna-maria-island/   /properties/?area=pet-friendly   301
+# Keep legacy aliases on the nearest current routes.
+/stays/pet-friendly-vacation-rentals-anna-maria-island   /guides/pet-friendly-anna-maria-island/   301
+/stays/pet-friendly-vacation-rentals-anna-maria-island/   /guides/pet-friendly-anna-maria-island/   301
 /stays/spring-break-vacation-rentals-florida-gulf-coast   /stays/family-vacation-rentals-anna-maria-island/   301
 /stays/spring-break-vacation-rentals-florida-gulf-coast/   /stays/family-vacation-rentals-anna-maria-island/   301
 /stays/sunset-cruise-vacation-rentals-bradenton   /guides/things-to-do-bradenton-fl/   301
@@ -147,10 +147,9 @@
 /travel-spot-guide/tide-tables/   /guides/anna-maria-island-weather/   301
 
 # Pet-Friendly
-# 2026-07-24: repointed from the noindexed pet stay page (equity was being dropped) —
-# stay intent goes to /properties/, dog-beach informational intent to the pet guide
-/travel-spot-guide/pet-friendly   /properties/?area=pet-friendly   301
-/travel-spot-guide/pet-friendly/   /properties/?area=pet-friendly   301
+# The pet guide explains current pet and assistance-animal rules.
+/travel-spot-guide/pet-friendly   /guides/pet-friendly-anna-maria-island/   301
+/travel-spot-guide/pet-friendly/   /guides/pet-friendly-anna-maria-island/   301
 /travel-spot-guide/dog-beach   /guides/pet-friendly-anna-maria-island/   301
 /travel-spot-guide/dog-beach/   /guides/pet-friendly-anna-maria-island/   301
 
@@ -260,6 +259,8 @@
 /reservations/*   /   301
 
 # Old platform content routes
+/pages/blog   /guides/   301
+/pages/about-us   /about-us/   301
 /pages/*   /   301
 /page/*   /   301
 # Taxonomy, search and CMS-probe routes live in scripts/redirects/cms-probes.

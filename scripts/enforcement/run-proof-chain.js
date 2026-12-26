@@ -1,7 +1,7 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const { spawnSync } = require("node:child_process");
-const { withWorktreeLock } = require("./worktree-lock");
+const { withWorktreeLock, worktreeLockEnv } = require("./worktree-lock");
 const { assertNodeRuntime } = require("./node-runtime-preflight");
 
 const PROJECT_ROOT = path.resolve(__dirname, "..", "..");
@@ -63,7 +63,7 @@ function childEnv(env = process.env, { cwd = PROJECT_ROOT, defaultIndex } = {}) 
 function runCommand(command, args, { cwd = PROJECT_ROOT } = {}) {
   const result = spawnSync(command, args, {
     cwd,
-    env: childEnv(process.env, { cwd }),
+    env: worktreeLockEnv(childEnv(process.env, { cwd })),
     stdio: "inherit"
   });
 
