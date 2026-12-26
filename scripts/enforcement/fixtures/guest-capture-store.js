@@ -9,13 +9,15 @@ function createMemoryStore(options = {}) {
     async get(key) {
       return values.get(key) || null;
     },
-    async getWithMetadata(key) {
+    async getWithMetadata(key, { type = "json" } = {}) {
+      if (options.failMetricsReads && key === GUEST_EMAIL_CAPTURE_METRICS_KEY) throw new Error("metrics read failed");
+      if (type === "text" && values.has(key)) return { data: values.get(key), etag: String(versions.get(key)) };
       return values.has(key) ? { data: JSON.parse(values.get(key)), etag: String(versions.get(key)) } : null;
     },
     async set(key, value, conditions = {}) {
       if (conditions.onlyIfNew && values.has(key)) return { modified: false };
       if (conditions.onlyIfMatch && conditions.onlyIfMatch !== String(versions.get(key))) return { modified: false };
-      if (options.failStateWrites && key.startsWith("guest_capture_state_v1/")) {
+      if (options.failRetryWrites && key.startsWith("guest_capture_state_v1/retry/")) {
         throw new Error("state write failed");
       }
       if (key === GUEST_EMAIL_CAPTURE_METRICS_KEY && metricsFailuresRemaining > 0) {
