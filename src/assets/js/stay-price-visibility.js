@@ -25,7 +25,7 @@
   function flushPending() {
     if (document.visibilityState !== 'visible') return;
     if (!pending.size) return;
-    var modal = document.querySelector('dialog[open]');
+    var dialogs = document.querySelectorAll('dialog[open]');
     pending.forEach(function (view, key) {
       var node = view.node;
       if (!node.isConnected || !(node.hasAttribute('data-priced') || node.hasAttribute('data-stay-priced'))) {
@@ -33,7 +33,7 @@
         return;
       }
       // Geometry alone still includes cards behind a comparison and closing sheets.
-      if ((modal && !modal.contains(node)) || node.closest('dialog:not([open])')) return;
+      if (node.closest('dialog:not([open])') || (dialogs.length === 1 && !dialogs[0].contains(node))) return;
       if (!node.getClientRects().length) return;
       var style = window.getComputedStyle(node);
       var rect = node.getBoundingClientRect();
@@ -54,6 +54,14 @@
           if (clipsY) { top = Math.max(top, parentRect.top); bottom = Math.min(bottom, parentRect.bottom); }
           if (right <= left || bottom <= top) return;
         }
+      }
+
+      // Reused sheets can open in either order. Hit-test the clipped price
+      // inside the browser's top layer, where underlying dialogs are inert.
+      if (dialogs.length > 1) {
+        var sheet = node.closest('dialog[open]');
+        var hit = document.elementFromPoint((left + right) / 2, (top + bottom) / 2);
+        if (!sheet || !hit || hit.closest('dialog[open]') !== sheet) return;
       }
 
       // The stay fingerprint is local to this tab and never enters the event payload.

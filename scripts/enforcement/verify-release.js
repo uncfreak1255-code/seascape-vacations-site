@@ -419,6 +419,8 @@ function main() {
 
   writeReceipt(args.receiptPath, buildReceipt({ args, pathAssertions, checks }));
   console.log("verify-release: all checks passed");
+  // A warning only: the re-sync runs from the merged commit, so a branch cannot clear it.
+  run("node", ["scripts/design/design-sync/stale-check.js"]);
 }
 
 if (require.main === module) {

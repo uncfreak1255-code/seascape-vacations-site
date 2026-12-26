@@ -127,7 +127,7 @@ test("guide cards expose full-card taps without breaking inline links", () => {
   assert.match(annaMariaGuide, /<a class="property-card" href="\/properties\/river-house\/#check-availability" data-track-event="guide_property_check_dates_click"/);
   assert.match(
     annaMariaGuide,
-    /<p class="neighborhood-desc">The historic north end\. <a href="\/stays\/quiet-relaxing-vacation-rentals-florida\/">/
+    /<p class="neighborhood-desc">The historic north end\. <a href="\/stays\/vacation-rentals-near-anna-maria-island\/">/
   );
 
   assert.match(bradentonGuide, /class="property-card" data-card-link="\/properties\/dockside-dreams\/"/);

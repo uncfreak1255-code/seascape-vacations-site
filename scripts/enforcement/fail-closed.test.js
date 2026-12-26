@@ -11,6 +11,7 @@ const {
   allowEmptyState,
   findProveRedTest,
   refuseSkip,
+  requireBuiltFile,
   skipMessage
 } = require("./fail-closed");
 const { runGitKitFallback } = require("./git-kit-fallback");
@@ -167,7 +168,7 @@ test("enforcement skip paths cannot fail-open without the helper", () => {
         `${file.name} still uses assert.ok(true) as a skip-as-pass`
       );
     }
-    if (/\b(?:refuseSkip|allowEmptyState)\s*\(/.test(file.source)) {
+    if (/\b(?:refuseSkip|allowEmptyState|requireBuiltFile)\s*\(/.test(file.source)) {
       assert.match(
         file.source,
         /require\(["']\.\/fail-closed(?:\.js)?["']\)/,
@@ -203,6 +204,35 @@ test("lint:evals with no key fails", () => {
   const result = runLintEvals();
   assert.notEqual(result.status, 0, result.stderr || result.stdout);
   assert.match(result.stderr, /scripts\/evals\/lint-evals\.js: ANTHROPIC_API_KEY is missing; cannot skip-as-pass/);
+});
+
+test("missing or empty built-file path fails instead of skipping", () => {
+  assert.throws(
+    () => requireBuiltFile("", "fail-closed.test.js"),
+    /built file path is empty; run npm run build; cannot skip-as-pass/
+  );
+  const missing = path.join(os.tmpdir(), "fail-closed-missing-built-file.html");
+  assert.equal(fs.existsSync(missing), false);
+  assert.throws(
+    () => requireBuiltFile(missing, "fail-closed.test.js"),
+    /built file missing at .*fail-closed-missing-built-file\.html; run npm run build; cannot skip-as-pass/
+  );
+});
+
+test("built guest.css and stays pages cannot skip when the build output is missing", () => {
+  for (const name of [
+    "home-desktop-shell.test.js",
+    "vacationrental-brand-link.test.js",
+    "property-schema-geo.test.js"
+  ]) {
+    const source = fs.readFileSync(path.join(AREA_DIR, name), "utf8");
+    assert.match(source, /requireBuiltFile\(/, `${name} must fail when a built file is missing`);
+    assert.doesNotMatch(
+      source,
+      /if\s*\(\s*!fs\.existsSync\([^)]+\)\s*\)\s*(?:return|continue)/,
+      `${name} still skips a missing built file`
+    );
+  }
 });
 
 test("missing availability HTML fails", () => {
