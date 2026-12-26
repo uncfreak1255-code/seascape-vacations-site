@@ -21,7 +21,7 @@ timing; this file keeps no second copy. A new or changed motion goes back
 through a labeled exploration and a new selection.
 
 The page-turn booklet is the worked case: selected November 17, 2026, with its
-turn recorded under "Selected page-turn booklet" in the catalog.
+turn recorded in [Selected page-turn booklet](page-turn-booklet.md).
 
 ## What stays as it was
 

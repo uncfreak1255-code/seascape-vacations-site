@@ -28,4 +28,6 @@ Sawyer chose these on November 22, 2026 from still pictures of the beaches guide
 
 The map, insets and folded text are in the built HTML, and no script moves content. No pattern motion ships beyond the press and hover feedback each piece already has: the markers' explored entrance and the row's explored opening stay unbuilt until Sawyer selects them from a working preview ([pattern motion](pattern-motion.md)).
 
+**Day map opening.** Sawyer chose the [Island day map](island-day-map.md) on December 23, 2026 to open the beaches guide in place of the static key map in exception 1. It is the one place-look piece a script moves, and only when the reader picks a beach; exceptions 2 to 4 and the rest of the page are unchanged.
+
 **Fact-strip look.** For a guide not about places: each section opens with its labelled facts as a `factStrip`, and the rest of the section sits behind the same Disclosure row. No map. No guide qualifies without a copy change today, so the first one comes back as a picture and a brief (site issue #1047).

@@ -18,17 +18,28 @@ const RETIRED_HEX = new Set(
   ].map((hex) => hex.toLowerCase())
 );
 
+// Stylesheets that hold only a selected drawing, never text, buttons or panels.
+const DRAWING_SHEETS = new Set(["src/css/island-day-map-scene.css"]);
+
 function createV4Palette({ HEX_RE, ALWAYS_ALLOWED_HEX, normalizeHex, read }) {
-  function sanctionedHexesFromDesignMd(content) {
+  function systemHexes(content, group) {
     const fm = (String(content || "").match(/^---\n([\s\S]*?)\n---/) || [])[1];
     if (!fm) return [];
     const doc = yaml.load(fm) || {};
-    const colors = (doc.system && doc.system.colors) || {};
+    const colors = (doc.system && doc.system[group]) || {};
     const hexes = [];
     for (const value of Object.values(colors)) {
       for (const match of String(value).match(HEX_RE) || []) hexes.push(match);
     }
     return hexes;
+  }
+
+  const sanctionedHexesFromDesignMd = (content) => systemHexes(content, "colors");
+
+  // A drawing sheet may also use system.sky; every other file is held to system.colors.
+  function allowlistFor(rel, allowlist) {
+    if (!DRAWING_SHEETS.has(rel)) return allowlist;
+    return new Set([...allowlist, ...systemHexes(read("DESIGN.md"), "sky").map(normalizeHex)]);
   }
 
   function paletteHexesFromSource(rel, source) {
@@ -54,6 +65,7 @@ function createV4Palette({ HEX_RE, ALWAYS_ALLOWED_HEX, normalizeHex, read }) {
 
   return {
     RETIRED_HEX,
+    allowlistFor,
     sanctionedHexesFromDesignMd,
     paletteHexesFromSource,
     buildPaletteAllowlist,

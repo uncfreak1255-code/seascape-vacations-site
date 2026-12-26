@@ -29,8 +29,9 @@ system:
     rule: "#E4E4E4"
     soft: "#F5F5F5"
     white: "#FFFFFF"
-  # The drawn sky on the guide day look only, kept out of colors so the checks
-  # still reject these on UI, text and panels. See docs/design/guide-day-look.md.
+  # The drawn sky on the guide day look and the drawn sea, sand and dusk on the
+  # island day map only, kept out of colors so the checks still reject these on UI,
+  # text and panels. See docs/design/guide-day-look.md and island-day-map.md.
   sky:
     day: "linear-gradient(#1268D8,#3F9BF2 55%,#A9DCFF)"
     sunset: "linear-gradient(#3B2A78,#C0427A 45%,#FF7D45 75%,#FFC15A)"
