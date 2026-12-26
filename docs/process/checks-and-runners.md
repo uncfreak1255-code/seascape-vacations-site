@@ -114,7 +114,7 @@ settings.
 | `preview-surface.yml` | `preview-surface` | every PR to `main` | `ubuntu-latest` | no, by design |
 | `pr-file-overlap.yml` | `pr-file-overlap` | every PR event to `main`, including close; warning only | `ubuntu-latest` | no; names other open PRs that change the same files and never blocks merge. Drafts, Dependabot PRs and lockfile-only overlap are ignored |
 | `pr-for-sawyer.yml` | `pr-for-sawyer` | every PR open, edit, or ready event to `main`; warning only | `ubuntu-latest` | no; warns when the body does not start with What / Risk / You and never blocks merge |
-| `sawyer-hold.yml` | `sawyer-hold` | every PR open, push, or ready event to `main` | `ubuntu-latest` | yes; always passes. Holds now use drafts |
+| `hold-check.yml` | `sawyer-hold` | every PR open, push, or ready event to `main` | `ubuntu-latest` | yes; always passes. Holds now use drafts |
 | `live-smoke.yml` | `live-smoke` (`report-failure` on `ubuntu-latest`) | daily 10:17 UTC; manual dispatch by Sawyer's account only | self-hosted `[self-hosted, macOS, arm64]` | not a PR check |
 | `publish-production.yml` | `publish` | daily 09:05 UTC; manual dispatch by Sawyer's account only | `ubuntu-latest` | not a PR check |
 | `update-visual-baselines.yml` | `generate-baselines`, `review-baselines`, then `commit-baselines` | manual dispatch by any agent with write access; commits without a manual approval, only from the workflow on `main` | `macos-latest`, then `ubuntu-latest` | not a check; see Refreshing visual baselines below |
