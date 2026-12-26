@@ -114,7 +114,7 @@ settings.
 | `preview-surface.yml` | `preview-surface` | every PR to `main` | `ubuntu-latest` | no, by design |
 | `pr-file-overlap.yml` | `pr-file-overlap` | every PR event to `main`, including close; warning only | `ubuntu-latest` | no; names other open PRs that change the same files and never blocks merge. Drafts, Dependabot PRs and lockfile-only overlap are ignored |
 | `pr-for-sawyer.yml` | `pr-for-sawyer` | every PR open, edit, or ready event to `main`; warning only | `ubuntu-latest` | no; warns when the body does not start with What / Risk / You and never blocks merge |
-| `sawyer-hold.yml` | `sawyer-hold` | every PR open, push, or ready event to `main` | `ubuntu-latest` | yes; always passes. Holds now use drafts |
+| `hold-check.yml` | `sawyer-hold` | every PR open, push, or ready event to `main` | `ubuntu-latest` | yes; always passes. Holds now use drafts |
 | `live-smoke.yml` | `live-smoke` (`report-failure` on `ubuntu-latest`) | daily 10:17 UTC; manual dispatch by Sawyer's account only | self-hosted `[self-hosted, macOS, arm64]` | not a PR check |
 | `publish-production.yml` | `publish` | daily 09:05 UTC; manual dispatch by Sawyer's account only | `ubuntu-latest` | not a PR check |
 | `update-visual-baselines.yml` | `generate-baselines`, `review-baselines`, then `commit-baselines` | manual dispatch by any agent with write access; commits without a manual approval, only from the workflow on `main` | `macos-latest`, then `ubuntu-latest` | not a check; see Refreshing visual baselines below |
@@ -136,12 +136,15 @@ agent PR carries Sawyer's account, so routing by actor sent them all there.
   2026-12-03; he checks design changes on his phone before merge). Dispatch it
   from `main`; on any other ref the commit job skips. It accepts only `.png` files under
   `tests/visual/__screenshots__/`. The bot commit does not start the PR checks
-  again; push one real commit to
+  again; push one real commit, or close and reopen the PR, to
   run them. Use only your own PR branch and report the run ID and the pushed
   commit. Never use it to clear a diff you did not intend; that is a
   regression to fix.
-- `visual-regression` is not a required check, so content PRs can merge with
-  stale baselines. On 2026-11-23 it failed on every PR for that reason (42
+- A PR that changes how a pictured page looks refreshes that page's pictures in
+  the same PR, before merge. Skipping it turns every later PR red: #1320 did,
+  and its 16 stale pictures were in 19 of 26 red `visual-regression` runs sampled
+  2026-12-24 to 2026-12-26.
+- When `main` itself has stale pictures: on 2026-11-23 it failed on every PR for that reason (42
   routes, reproduced locally on the runner Mac). Before refreshing, run
   `npm run test:visual` on `main`; if the failing routes match merged intended
   changes, refresh them in one PR. For an interaction or accessibility failure,

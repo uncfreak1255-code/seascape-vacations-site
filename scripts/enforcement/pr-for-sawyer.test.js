@@ -79,7 +79,7 @@ test("the For Sawyer workflow is informational, hosted, and never a required-sty
 
 test("sawyer-hold always passes quickly and no longer reads hold labels", () => {
   const workflow = fs.readFileSync(
-    path.join(projectRoot, ".github", "workflows", "sawyer-hold.yml"),
+    path.join(projectRoot, ".github", "workflows", "hold-check.yml"),
     "utf8"
   );
   assert.match(workflow, /name:\s*sawyer-hold/);
