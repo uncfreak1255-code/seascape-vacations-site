@@ -13,18 +13,27 @@
  .owner-copy .owner-actions .g-button{margin-top:18px}
 }
 .owner-copy h1:focus{outline:0}
-/* The example review reads as one sheet of paper: the only bordered object on the page. */
-.owner-sample{border:1px solid var(--g-line-control);border-radius:6px;padding:28px 32px}
-.guest-site .owner-sample-tag{font:400 13px/1.45 var(--g-sans);color:var(--g-muted);margin:20px 0 0}
-.guest-site .owner-sample h3{font:600 clamp(22px,2.2vw,28px)/1.2 var(--g-sans);letter-spacing:-.03em;margin:0;max-width:none;text-wrap:balance}
-.owner-sample dl{margin:0}
-.owner-sample dt{font:600 15px/1.4 var(--g-sans);margin-top:17px}
-.owner-sample dd{font:400 15px/1.52 var(--g-sans);color:var(--g-muted);margin:3px 0 0}
+.guest-site .owner-sample h3{font:600 clamp(22px,2.2vw,28px)/1.2 var(--g-sans);letter-spacing:-.03em;margin:0 0 16px;max-width:none;text-wrap:balance}
+.guest-site .owner-sample p{font:400 15px/1.5 var(--g-sans);margin:14px 0 0}
+.guest-site .owner-sample .owner-sample-tag{font-size:13px;color:var(--g-muted);margin-top:4px}
+.owner-swap{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.owner-swap figure{margin:0}
+.owner-swap img,.owner-homes img{display:block;width:100%;height:auto;object-fit:cover;border-radius:12px}
+.owner-swap img{aspect-ratio:1}
+.owner-swap figcaption{font:600 15px/1.4 var(--g-sans);margin-top:8px}
+.owner-jobs,.owner-homes{list-style:none;margin:0;padding:0}
+.owner-jobs li{padding-bottom:18px;scroll-margin-top:96px}
+.guest-site .owner-jobs h3{font:600 17px/1.35 var(--g-sans);letter-spacing:-.015em;margin:0}
+.guest-site .owner-jobs p{font:400 15px/1.5 var(--g-sans);color:var(--g-muted);margin:3px 0 0;text-wrap:pretty}
+.owner-homes{display:grid;grid-template-columns:repeat(4,1fr);gap:20px 12px}
+.owner-homes a{display:block;color:inherit;font:600 14px/1.4 var(--g-sans);text-decoration:none}
+.owner-homes img{aspect-ratio:1.4;margin-bottom:8px}
+.owner-homes span{display:block;font-weight:400;color:var(--g-muted)}
 .owner-cost-link{display:inline-flex;min-height:44px;align-items:center;color:inherit;font:600 14px/1.4 var(--g-sans);text-decoration:underline;text-underline-offset:4px}
 @media(min-width:1050px){.owner-copy .owner-actions .g-button{margin:0}}
 .guest-site .owner-copy h1{font:600 clamp(36px,4vw,56px)/1.08 var(--g-sans);letter-spacing:-.04em;text-wrap:balance;margin:0}
 .guest-site .owner-copy p,.owner-content>section>p,.owner-content #why-seascape p,.owner-content details p{font:400 16px/1.52 var(--g-sans);color:var(--g-muted);margin:12px 0 0}
-.owner-copy .g-button,.owner-content>.g-button,.owner-content #review .g-button{display:flex;width:fit-content;min-height:50px;margin:19px 0 0;border-radius:var(--g-button-radius,6px);justify-content:center}
+.owner-copy .g-button,.owner-content #review .g-button{display:flex;width:fit-content;min-height:50px;margin:19px 0 0;border-radius:var(--g-button-radius,6px);justify-content:center}
 .guest-site .owner-copy .owner-timing{font-size:13px;margin-top:9px}
 .owner-content{width:min(760px,100% - 40px);margin:auto}
 .owner-content>section{margin:0;padding:28px 0 16px;border-top:1px solid var(--g-line);scroll-margin-top:84px}
@@ -42,6 +51,7 @@
 .owner-content .g-owner-faq details{border-top:0}
 .owner-content summary:after,.owner-content .owner-link:after,.owner-content .g-owner-faq details summary:after{content:"";width:9px;height:9px;flex:none;border-right:1.6px solid;border-bottom:1.6px solid;color:var(--g-ink);transform:rotate(45deg);margin:0 5px 4px}
 .owner-content details[open]>summary:after,.owner-content .g-owner-faq details[open]>summary:after{content:"";transform:rotate(225deg);margin-bottom:-4px}
+.owner-content .g-owner-faq .owner-more details:not([open])>summary:after{content:""}
 .owner-content .owner-link:after{transform:rotate(-45deg);margin-bottom:0}
 .owner-content details>p,.owner-content .g-owner-faq details p{margin:0;padding:0 0 18px;font-size:15px}
 .owner-content .g-owner-index{margin:12px 0 0;gap:24px}
@@ -50,9 +60,9 @@
 html:has(.owner-sheet[open]){overflow:hidden}
 .owner-sheet>button{position:absolute;top:8px;right:8px;border:0;background:var(--g-bg);height:44px;width:44px;border-radius:50%;font:400 28px/1 var(--g-sans);cursor:pointer;color:inherit}
 .owner-sheet .g-owner-review{padding:26px 22px max(22px,env(safe-area-inset-bottom))}
-.owner-sheet .g-label{margin:0 42px 18px 0}
 .owner-hub :focus-visible{outline:3px solid var(--g-focus,var(--g-link));outline-offset:3px}
-@media(hover:hover){.owner-content summary:hover,.owner-content .owner-link:hover{text-decoration:underline;text-underline-offset:4px}.owner-sheet>button:hover{background:var(--g-surface)}}
+@media(hover:hover){.owner-homes a:hover{text-decoration:underline;text-underline-offset:4px}.owner-content summary:hover,.owner-content .owner-link:hover{text-decoration:underline;text-underline-offset:4px}.owner-sheet>button:hover{background:var(--g-surface)}}
+@media(min-width:701px){.owner-swap img{aspect-ratio:1.35}}
 @media(min-width:1050px){
  .owner-content{width:min(1080px,100% - 96px)}
  .owner-content>section:is(#example-review,#why-seascape,#what-we-do,#homes,#guides,#review,#faq),.owner-content .g-owner-fee{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.65fr);column-gap:64px;align-items:start}
@@ -67,9 +77,11 @@ html:has(.owner-sheet[open]){overflow:hidden}
  .owner-intro .g-owner-editorial-proof img{aspect-ratio:1.8}
  .owner-cost-link{align-self:center}
  .guest-site .owner-copy h1{font-size:clamp(32px,9vw,40px)}
- .owner-copy .g-button,.owner-content>.g-button,.owner-content #review .g-button{width:100%}
+ .owner-copy .g-button,.owner-content #review .g-button{width:100%}
  .guest-site .owner-copy .owner-timing{text-align:center}
- .owner-sample{padding:18px}
+ .owner-homes{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(66%,250px);overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;margin-right:-20px;padding:4px 20px 4px 4px;margin-left:-4px;scroll-padding-left:4px}
+ .owner-homes li{scroll-snap-align:start}
+ .owner-homes a{font-size:15px}
  .owner-hub .owner-sheet{margin:auto auto 0;border-radius:22px 22px 0 0}
  .owner-content .g-owner-index{grid-template-columns:1fr}
  .owner-content summary,.owner-content .owner-link{font-size:15px}

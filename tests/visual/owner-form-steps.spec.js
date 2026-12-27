@@ -35,7 +35,6 @@ test("owner hero card uses 1-step Direction A surface with >=44px controls and n
 
   await expect(card.locator("#owner-review-title")).toBeVisible();
   await expect(card.locator(".g-owner-review-intro")).toBeVisible();
-  await expect(card.locator(".g-owner-review-foot")).toBeVisible();
 
   const submitBox = await card.locator('button[type="submit"]').boundingBox();
   const phoneBox = await card.locator('a[data-placement="hero-call-text"]').boundingBox();

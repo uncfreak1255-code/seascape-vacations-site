@@ -2,7 +2,7 @@
 
 Owners should find the local offer, an example review, the team, the work, managed homes, costs and the review request in that order. The phone header offers an owner menu and the guest path stays available through Book a stay. Keep guest trip controls on guest routes.
 
-Use one Dockside Dreams photograph, beside the headline. List the homes and owner guides as text links. Keep the existing fee terms after the homes, outside the hero. Retain direct section links and the visible FAQ with matching schema.
+Use one Dockside Dreams photograph beside the headline and two in the example review. Show every home as a photo with its name and city: a swipe row on phones, four across on wider screens. List owner guides as text links. Keep the fee statement after the homes, outside the hero, with every other term inside one disclosure. Retain direct section links. Show four FAQ questions and fold the rest under "More questions", all on the page so the schema matches.
 
 The review actions and incoming #owner-cta links open the same form. Keep entered values across dismissal and resize. Use the phone slide and desktop fade and scale from the property sheets, skip motion when requested and restore focus on close. Leave the form available inline without JavaScript.
 
@@ -10,12 +10,14 @@ The review actions and incoming #owner-cta links open the same form. Keep entere
 
 Lead with the photograph, the headline and the review button (Sawyer,
 2026-12-26). Put the example review in its own section directly below, labeled
-as an example of a made-up home. It shows what to leave alone, what to fix
-first and whether we would take the home, one short line each. Put no fee
+as a made-up example. Two photos carry it: photo 1 now and photo 1 after. Put no fee
 figure in either place; link to the fee section instead.
 
 Do not explain what the page already shows. No instructions, captions or
 walkthroughs that repeat a picture, a heading or a button (Sawyer, 2026-12-26).
+
+Each service gets a heading and one short sentence. Ask for the review in the
+hero and once after the fees, not at the end of every section.
 
 The "Why" section opens with what happens when something breaks. Each step must
 match a service row, the FAQ or the fee terms.

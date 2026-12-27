@@ -79,9 +79,8 @@ headExtra: |
     {% include "partials/owner-sample-review.njk" %}
     <div data-review-panel>
       <aside class="g-owner-review" id="owner-cta" aria-labelledby="owner-review-title">
-        <p class="g-label">48-hour revenue review</p>
-        <h2 id="owner-review-title">Send us your listing. We send back a one-page review.</h2>
-        <p class="g-owner-review-intro">Three quick details. Sawyer or Patrick reads your request and sends back a one-page review.</p>
+        <h2 id="owner-review-title">Send us your listing</h2>
+        <p class="g-owner-review-intro">Sawyer or Patrick reads your request. You get a one-page review, usually within 48 hours.</p>
         <form class="g-owner-form" name="owner-revenue-teardown" method="POST" action="/property-management/revenue-review-requested/" enctype="multipart/form-data" data-netlify="true" data-netlify-recaptcha="true" netlify-honeypot="bot-field" data-track-form="owner" data-form-start-event="owner_form_start" data-form-submit-event="owner_form_submit" data-skip-global-submit-track="true" data-page-slug="property-management" data-source-page-slug="property-management" data-market="florida-gulf-coast" data-form-placement="hero-review-panel">
           <input type="hidden" name="form-name" value="owner-revenue-teardown">
           <input type="hidden" name="page_slug" value="property-management">
@@ -102,7 +101,6 @@ headExtra: |
             <a class="g-owner-hero-phone" href="tel:+19417048545" data-track-event="owner_phone_click" data-page-slug="property-management" data-placement="hero-call-text">Prefer to call or text? (941) 704-8545</a>
           </div>
         </form>
-        <p class="g-owner-review-foot">If something is missing we will ask for it rather than fill in the blanks.</p>
       </aside>
     </div>
     {% include "partials/owner-hub-why.njk" %}
@@ -112,25 +110,21 @@ headExtra: |
     </section>
     <section id="homes" aria-labelledby="homes-title">
       <h2 id="homes-title">The homes we manage</h2>
-      <details>
-        <summary>See all {{ homeCountWord }} homes</summary>
-        {% for property in properties %}
-          <a class="owner-link" href="{{ property.pageUrl }}">{{ property.name }} · {{ property.city }}</a>
+      <ul class="owner-homes" tabindex="0" aria-label="Homes we manage">
+        {% for property in properties | reverse %}
+          <li><a href="{{ property.pageUrl }}"><img src="{{ property.photography.photos[0].src | replace('.webp', '-480.webp') }}" width="480" height="320" alt="" loading="lazy" decoding="async">{{ property.name }}<span>{{ property.city }}</span></a></li>
         {% endfor %}
-        <a class="owner-link" href="/properties/">Compare homes</a>
-      </details>
+      </ul>
     </section>
     {% include "partials/owner-fee-section.njk" %}
     <section id="review" aria-labelledby="review-title">
       <h2 id="review-title">Have us read your listing</h2>
-      <p>One page back, usually within 48 hours.</p>
       <a class="g-button" href="#owner-cta" data-track-event="owner_primary_cta_click" data-page-slug="property-management" data-placement="review-section">Request a revenue review</a>
       <a class="owner-link" href="tel:+19417048545" data-track-event="owner_phone_click" data-page-slug="property-management" data-placement="review-section">Prefer to talk first? (941) 704-8545</a>
     </section>
     <section id="faq" aria-labelledby="faq-title">
       <h2 id="faq-title">What Gulf Coast owners usually ask first</h2>
       {% include "partials/owner-management-faq.njk" %}
-      {% include "partials/owner-hub-wave1-faq.njk" %}
     </section>
     <section id="guides" aria-labelledby="guides-title">
       <h2 id="guides-title">Owner guides</h2>
@@ -159,7 +153,6 @@ headExtra: |
       </div>
       </details>
     </section>
-    <a class="g-button" href="#owner-cta" data-track-event="owner_primary_cta_click" data-page-slug="property-management" data-placement="guides">Request a revenue review</a>
   </div>
 </div>
 

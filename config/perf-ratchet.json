@@ -10,7 +10,7 @@
     },
     "/property-management/": {
       "script": 95591,
-      "stylesheet": 67785
+      "stylesheet": 68529
     },
     "/property-management/vacation-rental-licensing-florida/": {
       "script": 65434,
@@ -2166,8 +2166,8 @@
       "route": "/property-management/",
       "metric": "stylesheet",
       "from": 67202,
-      "to": 67785,
-      "reason": "owner hub redesign: example review and repair panel styles, form focus fix (Sawyer's 2026-12-26 redesign request)",
+      "to": 68529,
+      "reason": "owner hub redesign: photo example review, homes photo row, one-line services, repair panel styles, form focus fix (Sawyer's 2026-12-26 redesign request)",
       "date": "2026-12-27"
     }
   ]

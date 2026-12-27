@@ -1,7 +1,7 @@
 # Brief: the owner page shows an example review
 
 - lifecycle: completed — source change landed in #1375, requested by Sawyer on December 26 under the standing design authority. Not yet proof of deployment or lift.
-- task scope: add an example review to `/property-management/`, directly below the unchanged photo, headline and button. A repair example opens the "Why" section, and the review section is reworded to match. The form, its fields, tracking, fee wording, title, meta description and schema facts stay as they are. Three working prototypes were built through `docs/design/idea-first.md` and ranked against the current page by a judge who did not know which was which. The judge's first choice opened with the example. Sawyer saw it and chose on December 26 to keep the photo, headline and button on top with the example right below. No Figma file was used.
+- task scope: add an example review to `/property-management/`, directly below the unchanged photo, headline and button. A repair example opens the "Why" section. In a second round the same day, Sawyer asked for the page to save space the way professional sites do, so each service is one sentence, the fee terms sit in one disclosure, four questions show with the rest folded, the homes are photos and two repeated review buttons are gone. The form fields, fee amounts and terms, title, meta description and FAQ schema stay as they are. Three working prototypes were built through `docs/design/idea-first.md` and ranked against the current page by a judge who did not know which was which. The judge's first choice opened with the example. Sawyer saw it and chose on December 26 to keep the photo, headline and button on top with the example right below. In the second round three tighter versions and the live page went to a new judge, unlabeled. It ranked the version with the photo example and visible homes first at 62 percent confidence over the next one, and the live page last at about 95 percent. Its hero address box was removed on the judge's advice, and the final page with the plain button was not judged again. No Figma file was used.
 - completion or successor: #1375; the page-ledger verdict is due 2027-02-08
 
 ## Content Gate Inputs
@@ -54,10 +54,10 @@
 | SERP source | Firecrawl search, observed 2026-12-26 |
 | Competitor URLs inspected | https://skyrun.com/bradenton/management and the edgepmgt.com guide to Bradenton vacation rental management companies |
 | Content gap and Seascape answer | Owners cannot see what a free review contains; the page now shows one |
-| Design/format strategy | One bordered sheet is the first section after the unchanged hero; the repair example follows in two sentences |
+| Design/format strategy | Two photos, photo 1 now and photo 1 after, are the first section after the unchanged hero; the repair example follows in two sentences |
 | Seascape proof available | Eight managed homes, two named owners, published fee terms and the approved 48-hour review |
-| Tools/plugins used | Search Console and GA4 through local OpenSEO, Firecrawl, Playwright captures, one independent judge |
-| Decision and reason | Keep the current hero and add the example review below it, as Sawyer chose. The judge had ranked an example-first page first at about 55 percent confidence, with the repair version close behind, so its repair example was added. The combined page was not judged again. |
+| Tools/plugins used | Search Console and GA4 through local OpenSEO, Firecrawl, Playwright captures, two independent judges. For saving space, phone pages of Evolve, onefinestay, Opendoor and Pacaso were measured: they are longer than ours but say less at a time (Evolve's median paragraph is 10 words, ours was 25) |
+| Decision and reason | Keep the current hero and add the example review below it, as Sawyer chose. The judge had ranked an example-first page first at about 55 percent confidence, with the repair version close behind, so its repair example was added. The tighter page then won the second round described in the task scope. |
 
 ## Cluster In Scope
 
@@ -70,15 +70,15 @@
 ## Source And Proof Constraints
 
 - property truth needed: home count and city names from the catalog
-- owner proof asset needed: none; the example is invented and labeled
+- owner proof asset needed: none; the example is labeled, with photos from Dockside Dreams
 - claims that are off-limits: see anti-claims
 - Seascape-specific proof or local experience this page can add beyond generic competitor coverage: what the review says, who does which job, and what happens when something breaks
 
 ## Page Builder Tasks
 
-- source files likely to change: `src/property-management/index.njk`, `src/_includes/partials/owner-sample-review.njk`, `src/_includes/partials/owner-hub-why.njk`, `src/_includes/partials/owner-editorial-proof.njk`, `src/css/owner-hub.css`
+- source files likely to change: `src/property-management/index.njk`, `src/_includes/partials/owner-sample-review.njk`, `src/_includes/partials/owner-hub-why.njk`, `src/_includes/partials/owner-editorial-proof.njk`, `src/_includes/partials/owner-hub-service-rows.njk`, `src/_includes/partials/owner-fee-section.njk`, `src/_includes/partials/owner-management-faq.njk`, `src/css/owner-hub.css`
 - redirect or schema work: `dateModified` only
-- internal-link or CTA work: existing placements kept
+- internal-link or CTA work: the `fee-section` and `guides` button placements are removed; the rest are kept
 - money CTA and downstream tracking event to verify: `owner_primary_cta_click` with placement `hero`, then `owner_form_start`
 
 ## Voice Editor Checklist

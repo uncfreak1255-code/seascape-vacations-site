@@ -116,19 +116,19 @@ test('amenity results use property facts even when taglines omit the feature', a
   }
 });
 
-test('the owner page leads with one photo, then a labeled example review, and discloses fees after homes', async ({ page }) => {
+test('the owner page leads with one photo, then a labeled example, and discloses fees after homes', async ({ page }) => {
   await page.goto('/property-management/');
-  await expect(page.locator('main img')).toHaveCount(1);
+  await expect(page.locator('.owner-intro img')).toHaveCount(1);
+  await expect(page.locator('#example-review img')).toHaveCount(2);
   await expect(page.locator('.owner-intro img')).toBeVisible();
   await expect(page.locator('.owner-intro')).not.toContainText(/\$|\d+%/);
   await expect(page.locator('.owner-intro .g-button')).toBeInViewport();
-  await expect(page.locator('#example-review .owner-sample-tag')).toHaveText('A made-up home.');
+  await expect(page.locator('#example-review .owner-sample-tag')).toHaveText('Made-up example. Photos from Dockside Dreams.');
   await expect(page.locator('#example-review')).not.toContainText(/\$|\d+%/);
   const sections = page.locator('#example-review, #why-seascape, #what-we-do, #homes, #how-our-management-fee-works, #review');
   expect(await sections.evaluateAll(nodes => nodes.map(node => node.id))).toEqual([
     'example-review', 'why-seascape', 'what-we-do', 'homes', 'how-our-management-fee-works', 'review'
   ]);
-  await page.locator('#homes summary').click();
   await expect(page.locator('#homes a[href^="/properties/"]').first()).toBeVisible();
   await page.locator('#how-our-management-fee-works summary').click();
   await expect(page.locator('.g-owner-fee-table')).toBeVisible();
@@ -162,7 +162,7 @@ test('owner evidence stays with the home and the fee link reaches the existing t
   const home = homes.find(h => h.slug === 'dockside-dreams');
   const rating = airbnbRatingLabel(home.listingId);
   await page.goto('/property-management/');
-  await expect(page.locator('main img')).toHaveCount(1);
+  await expect(page.locator('.owner-intro img')).toHaveCount(1);
   const caption = page.locator('.owner-intro figcaption');
   await expect(caption).toContainText(home.name);
   await expect(caption).toContainText(rating && !rating.isNew ? rating.text : 'Managed by Seascape');
