@@ -9,7 +9,7 @@ cards from `npm run design:sync`. Tests: `scripts/enforcement/photo-lightbox.tes
 (markup and stylesheet), `photo-lightbox-script.test.js` beside it (the script)
 and, in a real browser, `tests/visual/photo-lightbox.spec.js`.
 
-## Status: selected, on no page
+## Status: selected; one owner page, no home page
 
 Sawyer picked this direction, "Room by room", on November 14, 2026 from three
 mocks on the Claude Design canvas
@@ -17,6 +17,9 @@ mocks on the Claude Design canvas
 "I like b for desktop", then "B is fine" for the phone. The record of that
 choice names the two layouts and no motion. On November 22 he approved building
 it as a catalog piece (site issue #1041, item 3).
+
+Since December 26, 2026 the Sarasota owner page opens its photo strip in it: one
+room, so no switcher, with each small photo a link that carries `data-plb-start`.
 
 Hold: the homes' pages keep the gallery they have. Before the lightbox goes on
 a home page, `DESIGN.md` changes first and property truth gains a room for
