@@ -1,6 +1,7 @@
 # AMI vs Longboat Key: factual repair and selected Decision ledger A
 
-- lifecycle: active
+- lifecycle: completed
+- completion or successor: Source merged in #829.
 - task scope: Sawyer approved the October28 Decision ledger A preview, then requested fact-checking the older claims and normal review/publication. No emoji; preserve SEO identity and all original booking destinations/tracking; held guides stay untouched.
 - mutation owner and sole merger: Codex chat01a17ebb-5b0b-73b2-8874-810ec98c2bac.
 - persona: a visitor deciding between AMI and Longboat Key and comparing accommodation.

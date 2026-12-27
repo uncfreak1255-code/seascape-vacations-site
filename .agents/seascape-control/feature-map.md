@@ -12,7 +12,7 @@ Reference map of site features and how to prove each. The skill that once ran it
 
 ## Hostaway
 
-Do **not** walk Book CTA → Hostaway when proving a feature. Use `mobile-booking-handoff-proof` (observer, stop before submit).
+Stop at the Book button. Do not follow it to Hostaway. Use `npm run drive -- --list` to choose a local booking state, then follow `npm run drive -- --help` to capture a screenshot and receipt.
 
 ## hub
 

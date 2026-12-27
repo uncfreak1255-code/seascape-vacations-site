@@ -193,24 +193,20 @@ duplicates and lost response; receipt suite covers cap/recovery. Legacy records 
 global initial-request/event deduplication is not established. Initial capture
 read errors remain a separate risk, not proven repaired.
 
-## 7. Owner wizard/first touch — explicit/implicit
+## 7. Owner hub form and first touch
 
-Source: src/property-management/index.njk inline wizard, owner-first-touch.js,
-conversion-tracking.js. States: steps 0–3 × submitting; concerns/authority;
-first-touch absent/stored/storage-unavailable. Invariants: final submission
-requires all required fields plus listing/address OR concern; navigation alone
-isn't inquiry creation; source fields are sanitized, no raw referrer URL.
+`src/property-management/index.njk` validates the hub form. `owner-review.js`
+opens it in a dialog and leaves it inline without JavaScript. The separate
+`owner-evaluation-form.njk` on landers requires an authority checkbox.
+`owner-first-touch.js` keeps the referring host and cleaned campaign fields.
 
-| From | Event/guard | To/action |
+| From | Event or guard | Result |
 | --- | --- | --- |
-| step i | Next/forward dot, current fields valid | selected step; rebuild confirmation at 3 |
-| step i | Back/earlier dot | prior step |
-| any | concern/note edit | sync hidden/confirmation; clear alternative-context error |
-| any | invalid submit | reveal invalid panel; report validity |
-| any | valid submit | submitting; delayed native POST |
-| submitting | repeat submit | prevent |
-| away | browser returns/reloads | restored/reinitialized form; E2E tests recovery |
-| no first-touch | first page | store sanitized touch, even empty |
+| Editing | Missing listing link or address, blank name or invalid phone or email | Show the field error and stay on the form |
+| Editing | Valid submit | Set the submitting flag, track `owner_form_submit` and schedule a native POST after 120 ms |
+| Submitting | Repeat submit | Prevent a second POST |
+| Returning | `pageshow` | Clear the submitting flag so the owner can retry |
+| no first-touch | first page loading the form source fields | store sanitized touch, even empty |
 | stored touch | later page | reuse |
 | blocked storage | page load | use current page touch |
 

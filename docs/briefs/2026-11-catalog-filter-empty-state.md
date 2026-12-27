@@ -1,6 +1,7 @@
 # Brief: Catalog filter empty state
 
-- lifecycle: active
+- lifecycle: completed
+- completion or successor: Source merged in #903.
 - task scope: repair the dated availability message and reset action on `/properties/`
 - persona: guest who has entered dates and a group size and narrowed the catalog
 - primary keyword: none. This is a booking-flow repair.

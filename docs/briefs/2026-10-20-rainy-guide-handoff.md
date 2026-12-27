@@ -1,6 +1,7 @@
 # Rainy-day guide legacy-handoff measurement repair
 
-- lifecycle: active
+- lifecycle: completed
+- completion or successor: Source merged in #759.
 - authority: Sawyer requested a saved-local-OpenSEO-only improvement loop on October 20, 2026, carrying the highest-impact supported improvement through the owning repo workflow.
 - mutation owner and sole merger: Codex session 01a15a96-b2d5-7110-af54-18c4f9b7b22b.
 - source paths: `src/guides/rainy-day-activities-bradenton-sarasota.html`, `tests/e2e/guide-handoff.e2e.ts`.

@@ -1,6 +1,7 @@
 # Brief: Family guide unsourced-claim removal
 
-- lifecycle: active
+- lifecycle: completed
+- completion or successor: Source merged in #835.
 - persona: Parent planning an Anna Maria Island family beach trip.
 - primary keyword: Anna Maria Island family vacation
 - secondary keywords: Anna Maria Island with kids

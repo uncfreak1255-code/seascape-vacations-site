@@ -1,8 +1,8 @@
 # Brief: Selected weather B publication
 
-- lifecycle: active
+- lifecycle: completed
 - task scope: implement the exact selected November3 B paired seasonal plots and Waterline frame on /guides/anna-maria-island-weather/; PR, normal publication and actual live verification.
-- completion or successor: source and live phases remain separate; originating issue865.
+- completion or successor: Source merged in #866. Issue #865 tracks the original request. Verify publication separately.
 
 ## Content Gate Inputs
 
