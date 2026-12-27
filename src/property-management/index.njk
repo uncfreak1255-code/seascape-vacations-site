@@ -66,12 +66,11 @@ headExtra: |
       {% include "partials/owner-editorial-proof.njk" %}
       <div class="owner-copy">
         <h1 id="owner-title">Local vacation rental management</h1>
-        <p>{{ homeCountWord | capitalize }} homes. One local team. The two owners run it themselves, with no account manager in between.</p>
+        <p>{{ homeCountWord | capitalize }} homes. One local team. The two owners run it themselves.</p>
         <div class="owner-actions">
           <a class="g-button" href="#owner-cta" data-track-event="owner_primary_cta_click" data-page-slug="property-management" data-placement="hero">Request a revenue review</a>
           <a class="owner-cost-link" href="#how-our-management-fee-works">See management fees</a>
         </div>
-        <p class="owner-timing">A one-page review, usually within 48 hours.</p>
       </div>
     </div>
   </section>
@@ -104,10 +103,6 @@ headExtra: |
       </aside>
     </div>
     {% include "partials/owner-hub-why.njk" %}
-    <section id="what-we-do" aria-labelledby="what-we-do-title">
-      <h2 id="what-we-do-title">What we do for your home</h2>
-      {% include "partials/owner-hub-service-rows.njk" %}
-    </section>
     <section id="homes" aria-labelledby="homes-title">
       <h2 id="homes-title">The homes we manage</h2>
       <ul class="owner-homes" tabindex="0" aria-label="Homes we manage">
@@ -116,12 +111,11 @@ headExtra: |
         {% endfor %}
       </ul>
     </section>
-    {% include "partials/owner-fee-section.njk" %}
-    <section id="review" aria-labelledby="review-title">
-      <h2 id="review-title">Have us read your listing</h2>
-      <a class="g-button" href="#owner-cta" data-track-event="owner_primary_cta_click" data-page-slug="property-management" data-placement="review-section">Request a revenue review</a>
-      <a class="owner-link" href="tel:+19417048545" data-track-event="owner_phone_click" data-page-slug="property-management" data-placement="review-section">Prefer to talk first? (941) 704-8545</a>
+    <section id="what-we-do" aria-labelledby="what-we-do-title">
+      <h2 id="what-we-do-title">What we do for your home</h2>
+      {% include "partials/owner-hub-service-rows.njk" %}
     </section>
+    {% include "partials/owner-fee-section.njk" %}
     <section id="faq" aria-labelledby="faq-title">
       <h2 id="faq-title">What Gulf Coast owners usually ask first</h2>
       {% include "partials/owner-management-faq.njk" %}
@@ -152,6 +146,14 @@ headExtra: |
         </div>
       </div>
       </details>
+    </section>
+    <section id="review" aria-labelledby="review-title">
+      <img src="/images/homes/the-oasis/01-800.webp" srcset="/images/homes/the-oasis/01-800.webp 800w, /images/homes/the-oasis/01.webp 1400w" sizes="(max-width: 700px) 660px, 100vw" width="1400" height="933" alt="" loading="lazy" decoding="async">
+      <h2 id="review-title">Have us read your listing</h2>
+      <div class="owner-actions">
+        <a class="g-button" href="#owner-cta" data-track-event="owner_primary_cta_click" data-page-slug="property-management" data-placement="review-section">Request a revenue review</a>
+        <a class="owner-call-link" href="tel:+19417048545" data-track-event="owner_phone_click" data-page-slug="property-management" data-placement="review-section">Prefer to talk first? (941) 704-8545</a>
+      </div>
     </section>
   </div>
 </div>

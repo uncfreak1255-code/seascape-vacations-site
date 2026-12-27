@@ -1,36 +1,36 @@
 {
   "routes": {
     "/": {
-      "script": 94499,
-      "stylesheet": 105767
+      "script": 94427,
+      "stylesheet": 105392
     },
     "/properties/": {
-      "script": 108334,
-      "stylesheet": 88615
+      "script": 102400,
+      "stylesheet": 88468
     },
     "/property-management/": {
-      "script": 95591,
-      "stylesheet": 68529
+      "script": 92123,
+      "stylesheet": 69170
     },
     "/property-management/vacation-rental-licensing-florida/": {
-      "script": 65434,
-      "stylesheet": 79141
+      "script": 65124,
+      "stylesheet": 69109
     },
     "/property-management/vacation-rental-management-fees-florida/": {
-      "script": 65434,
-      "stylesheet": 79141
+      "script": 65124,
+      "stylesheet": 69109
     },
     "/property-management/vrbo-management-services-florida/": {
-      "script": 65434,
-      "stylesheet": 79141
+      "script": 65124,
+      "stylesheet": 69109
     },
     "/stays/anna-maria-island-beachfront-rentals/": {
-      "script": 58648,
-      "stylesheet": 56844
+      "script": 58338,
+      "stylesheet": 53739
     },
     "/stays/anna-maria-island-vacation-rentals/": {
-      "script": 58648,
-      "stylesheet": 56844
+      "script": 58338,
+      "stylesheet": 53739
     }
   },
   "raises": [
@@ -2168,6 +2168,14 @@
       "from": 67202,
       "to": 68529,
       "reason": "owner hub redesign: photo example review, homes photo row, one-line services, repair panel styles, form focus fix (Sawyer's 2026-12-26 redesign request)",
+      "date": "2026-12-27"
+    },
+    {
+      "route": "/property-management/",
+      "metric": "stylesheet",
+      "from": 68529,
+      "to": 69170,
+      "reason": "Owner page full-photo hero and closing photo (#1375), after removing 1.6 KB of unused owner styles",
       "date": "2026-12-27"
     }
   ]

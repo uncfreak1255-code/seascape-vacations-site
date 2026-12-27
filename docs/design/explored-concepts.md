@@ -23,5 +23,5 @@ or facts are approved. The preview links are private to Sawyer.
 - **Keep:** any sample is clearly labeled as a sample. Owner proof comes only from
   `src/_data/ownerProofAssets.json`.
 - **Preview:** [owner form concept](https://claude.ai/artifact/W4gFYRXvzP8XRbsfyyCr1K), 84 out of 100.
-- **Built:** December 2026 on `/property-management/`, as two photos (photo 1 now, photo 1 after) directly below the photo, headline and button, and the form unchanged. Sawyer chose that order over opening with the example. See `docs/briefs/2026-12-owner-page-example-review.md`.
+- **Built:** December 2026 on `/property-management/`, as two photos (photo 1 now, photo 1 after) directly below the photo, headline and button, and the form unchanged. A third round the same day filled the first screen with the home photo and closed on another; a hero address box had already been rejected. Sawyer chose that order over opening with the example. See `docs/briefs/2026-12-owner-page-example-review.md`.
 - **Tried and dropped:** an address box in place of the hero button. The judge who ranked that page first still said to take it out, because asking for an address first is what a wary owner fears.

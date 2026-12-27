@@ -116,18 +116,18 @@ test('amenity results use property facts even when taglines omit the feature', a
   }
 });
 
-test('the owner page leads with one photo, then a labeled example, and discloses fees after homes', async ({ page }) => {
+test('the owner page leads with one photo, then a labeled example, and discloses fees after the homes and work', async ({ page }) => {
   await page.goto('/property-management/');
   await expect(page.locator('.owner-intro img')).toHaveCount(1);
   await expect(page.locator('#example-review img')).toHaveCount(2);
   await expect(page.locator('.owner-intro img')).toBeVisible();
   await expect(page.locator('.owner-intro')).not.toContainText(/\$|\d+%/);
   await expect(page.locator('.owner-intro .g-button')).toBeInViewport();
-  await expect(page.locator('#example-review .owner-sample-tag')).toHaveText('Made-up example. Photos from Dockside Dreams.');
+  await expect(page.locator('#example-review .owner-sample-tag')).toHaveText('Made-up example review. Photos from Sarasota Luxe.');
   await expect(page.locator('#example-review')).not.toContainText(/\$|\d+%/);
-  const sections = page.locator('#example-review, #why-seascape, #what-we-do, #homes, #how-our-management-fee-works, #review');
+  const sections = page.locator('#example-review, #why-seascape, #homes, #what-we-do, #how-our-management-fee-works, #review');
   expect(await sections.evaluateAll(nodes => nodes.map(node => node.id))).toEqual([
-    'example-review', 'why-seascape', 'what-we-do', 'homes', 'how-our-management-fee-works', 'review'
+    'example-review', 'why-seascape', 'homes', 'what-we-do', 'how-our-management-fee-works', 'review'
   ]);
   await expect(page.locator('#homes a[href^="/properties/"]').first()).toBeVisible();
   await page.locator('#how-our-management-fee-works summary').click();
