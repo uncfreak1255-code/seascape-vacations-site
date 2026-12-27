@@ -1,8 +1,8 @@
 # Brief: Best-time guide temperature reconcile
 
-- lifecycle: active
+- lifecycle: completed
 - task scope: reconcile every temperature figure on `/guides/best-time-visit-anna-maria-island/` with the NOAA normals already published on `/guides/anna-maria-island-weather/`, complete the monthly table to 12 months with a source note, and align the water FAQ answer (visible text and FAQPage JSON-LD). No new page, no layout change, no date change.
-- completion or successor: not complete; record the merged PR here when it lands.
+- completion or successor: Source merged in #710.
 
 ## Content Gate Inputs
 

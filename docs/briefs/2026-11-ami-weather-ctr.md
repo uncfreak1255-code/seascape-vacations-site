@@ -1,8 +1,8 @@
 # Brief: AMI weather guide snippet CTR repair
 
-- lifecycle: active
+- lifecycle: completed
 - task scope: rewrite title and meta description on `/guides/anna-maria-island-weather/` to improve CTR for month-by-month weather, water temps, and milder months. OG/Twitter mirrors only besides title/meta. No homepage, H1, body, table, plots, FAQ, or dateModified change. Do not steal the #985 May-or-November best-time snippet.
-- completion or successor: not complete until this title/meta repair merges.
+- completion or successor: Source merged in #998.
 
 ## Content Gate Inputs
 

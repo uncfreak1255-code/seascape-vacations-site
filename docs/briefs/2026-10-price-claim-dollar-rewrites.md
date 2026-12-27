@@ -1,8 +1,8 @@
 # Brief: drop unsourced dollar figures from the how-to-get guide
 
-- lifecycle: active
+- lifecycle: completed
 - task scope: replace three unsourced third-party dollar ranges (rideshare fares, airfare flash-sale drops, SRQ-versus-TPA family savings) on `/guides/how-to-get-to-anna-maria-island/` with compare-current-fare wording; no other guide changes
-- completion or successor: record the merged PR here when it lands
+- completion or successor: Source merged in #736.
 
 ## Content Gate Inputs
 

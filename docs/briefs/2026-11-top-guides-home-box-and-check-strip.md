@@ -1,6 +1,6 @@
 # Brief: Home Box And Check Strip On Two Top Guides
 
-- lifecycle: active
+- lifecycle: completed
 - task scope: add the shared "stay here" home box
   (`src/_includes/partials/guide-stay-here.njk`, data in
   `src/_data/guideStayHere.json`) to `src/guides/srq-airport-to-anna-maria-island.html`
@@ -9,7 +9,7 @@
   to the airport guide. Sawyer saw a rendered before and after of both parts on
   the airport guide on 2026-11-14 and approved the build for the top guides on
   2026-11-15.
-- completion or successor: set to completed with the merged PR. Deployment and
+- completion or successor: Source merged in #961. Deployment and
   click lift are separate claims.
 
 ## Content Gate Inputs

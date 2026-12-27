@@ -1,8 +1,8 @@
 # Brief: Ask owners how they heard about Seascape, and which AI prompt
 
-- lifecycle: active
+- lifecycle: completed
 - task scope: Sawyer Beckett approved this intake field in chat on 2026-11-26 at 10:12 PM ET, copying Tally's playbook (ask every lead how they found you; if AI, ask for the prompt). Optional "How did you hear about us?" on every owner-revenue-teardown form, plus a conditional optional "What did you ask it?" when the source is an AI tool. No fee, range, minimum, or partner name. Do not change the stacked phone homepage.
-- completion or successor: none yet; cite the merged PR when this ships
+- completion or successor: Source merged in #1097.
 
 ## Content Gate Inputs
 

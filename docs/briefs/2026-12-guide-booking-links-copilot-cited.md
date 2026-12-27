@@ -1,8 +1,8 @@
 # Guide booking links on the two most Copilot-cited arrival guides
 
-- lifecycle: active. Link-only change on two existing guides under Sawyer's November 18 standing SEO rule (#1008) and his December 13 "do your recommendation". Set to completed with the merged PR number when it lands. Source completion is not proof that it is live.
+- lifecycle: completed. Link-only change on two existing guides under Sawyer's November 18 standing SEO rule (#1008) and his December 13 "do your recommendation". Set to completed with the merged PR number when it lands. Source completion is not proof that it is live.
 - task scope: one maintenance pass on two existing pages, no new URL, layout or schema change, title and meta untouched. Add one intro line to `src/guides/how-to-get-to-anna-maria-island.html` and one more line to its Plan Your Stay section, and one intro line to `src/guides/flights-to-anna-maria-island/index.html`. Each line links to the matching near-island stay page and to /properties/.
-- completion or successor: none yet
+- completion or successor: Source merged in #1244.
 - persona: a traveler planning how to reach Anna Maria Island who has not yet picked where to stay
 - primary keyword: unchanged (how to get to Anna Maria Island, flights to Anna Maria Island)
 - secondary keywords: none added
