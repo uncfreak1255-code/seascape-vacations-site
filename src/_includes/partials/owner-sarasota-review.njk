@@ -2,6 +2,7 @@
     (docs/briefs/2026-12-sarasota-owner-review-page.md). The page shows a one-page
     review of a home Seascape manages before it asks for the owner's listing.
     Fee amounts stay on the owner hub (#1217): this page explains the basis and links. -#}
+{% from "partials/photo-lightbox.njk" import photoLightbox %}
 {% macro ownPhoto(id, alt, sizes, eager=false) -%}
 <img src="/images/homes/sarasota-luxe/{{ id }}-800.webp" srcset="/images/homes/sarasota-luxe/{{ id }}-800.webp 800w, /images/homes/sarasota-luxe/{{ id }}.webp 1400w" sizes="{{ sizes }}" alt="{{ alt }}" {% if eager %}fetchpriority="high"{% else %}loading="lazy"{% endif %} decoding="async">
 {%- endmacro %}
@@ -50,10 +51,10 @@
                     <header><h3>Sarasota Luxe</h3><p>Example review, using a home we already manage</p></header>
                     <ol class="sr-strip">
                         {% for photo in strip %}
-                        <li{% if photo[0] == "03" %} class="is-found"{% endif %}><img src="/images/homes/sarasota-luxe/{{ photo[0] }}-160.webp" width="160" height="160" alt="{{ photo[1] }}" loading="lazy" decoding="async"><span aria-hidden="true">{{ loop.index }}</span></li>
+                        <li{% if photo[0] == "03" %} class="is-found"{% endif %}><a href="/images/homes/sarasota-luxe/{{ photo[0] }}.webp" data-plb-open="review-photos" data-plb-start="{{ loop.index0 }}"><img src="/images/homes/sarasota-luxe/{{ photo[0] }}-160.webp" width="160" height="160" alt="Photo {{ loop.index }}: {{ photo[1] }}" loading="lazy" decoding="async"><span aria-hidden="true">{{ loop.index }}</span></a></li>
                         {% endfor %}
                     </ol>
-                    <p class="sr-fine">The 12 photos, in the order our own website showed them on December 26, 2026.</p>
+                    <p class="sr-fine">Tap a photo to see it larger. These are the 12 photos, in the order our own website showed them on December 26, 2026.</p>
                     <div class="sr-three">
                         <div><h4>What looks right</h4><p>Every bedroom is pictured: three kings and a bunk room. A group can see who sleeps where.</p></div>
                         <div><h4>What deserves a second look</h4><p>The front of the house came first. The pool at dusk was photo 10. We’d test the pool as the cover.</p></div>
@@ -88,7 +89,7 @@
         </section>
 
         <section class="sr-team">
-            {{ ownPhoto("22", "The living room at Sarasota Luxe, open to the kitchen", "100vw") }}
+            {{ ownPhoto("02", "The dining table and kitchen at Sarasota Luxe", "100vw") }}
             <div class="g-wrap sr-section">
                 <h2>Two owners. No account manager in between.</h2>
                 <div class="sr-two">
@@ -144,3 +145,8 @@
                 </ul>
             </div>
         </section>
+
+        {% set large = [] %}
+        {% for photo in strip %}{% set file = "/images/homes/sarasota-luxe/" ~ photo[0] %}{% set _ = large.push({ src: file ~ ".webp", srcset: file ~ "-800.webp 800w, " ~ file ~ ".webp 1400w", alt: photo[1] ~ " at Sarasota Luxe", label: photo[1], width: 1400, height: 1400 if photo[0] in ["01", "16", "03", "05", "26"] else 933 }) %}{% endfor %}
+        {{ photoLightbox("review-photos", "Sarasota Luxe", [{ name: "website order", photos: large }]) }}
+        <script defer src="/assets/js/photo-lightbox.js"></script>

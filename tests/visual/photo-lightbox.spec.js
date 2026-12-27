@@ -1,4 +1,4 @@
-// The photo lightbox in a real browser (docs/design/photo-lightbox.md). No page uses the piece yet,
+// The photo lightbox in a real browser (docs/design/photo-lightbox.md). No home page uses the piece yet,
 // so the test serves one: the real partial, rendered with the sample rooms, under a home page's
 // body class, with the built site's own stylesheets, script and photos.
 const fs = require('node:fs');

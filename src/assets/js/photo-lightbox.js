@@ -138,9 +138,12 @@
     }
 
     return {
-      open: function () {
+      // `photo` is where to start, counted across every room; left out, the last state stands.
+      open: function (photo) {
+        var given = photo >= 0 && photo < photos.length;
         if (!dialog.open) dialog.showModal();
-        render(state);
+        render(given ? pickPhoto(counts, photo) : state);
+        if (given && feed && !wide) feed.scrollTop += photos[photo].getBoundingClientRect().top - feed.getBoundingClientRect().top - 16;
       }
     };
   }
@@ -158,7 +161,13 @@
         bound.push(bind(dialog));
       }
       if (!bound[at]) return;
-      opener.addEventListener("click", bound[at].open);
+      // A link opener keeps its href for a modified click, and for a page without this script.
+      opener.addEventListener("click", function (event) {
+        var start = opener.getAttribute("data-plb-start");
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        bound[at].open(start === null || start === undefined ? -1 : Number(start));
+      });
       opener.hidden = false;
     });
   }

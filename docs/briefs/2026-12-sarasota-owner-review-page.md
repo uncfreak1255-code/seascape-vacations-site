@@ -56,7 +56,7 @@ the page wrong.
 | Competitor angle | Lists rank companies by revenue, rating and fee. SkyRun leads with an earnings estimate form and promises more earnings and bookings, and states no fee |
 | Content gap and Seascape answer | SkyRun offers a free analysis and shows no sample of it. Seascape answer: show the one-page review itself, on a home we manage, before asking for the owner's listing |
 | Visual/format gap | The page read is a claim list with a form. Ours is two real photos to choose between and a marked-up photo strip |
-| Design/format strategy | One interaction (pick a cover photo), one exhibit (the review), then fees, team, FAQ and form. No script added |
+| Design/format strategy | One interaction (pick a cover photo), one exhibit (the review), then fees, team, FAQ and form. The photo strip opens the existing photo viewer |
 | Seascape proof available | Sarasota Luxe photographs, photo order and bedrooms from canonical property data; no performance figure |
 | Local/GBP proof | No Google Business Profile change |
 | AEO/readback note | FAQ text and FAQ markup are unchanged; no AI-citation claim is made |
@@ -69,6 +69,7 @@ the page wrong.
 - `src/_includes/partials/owner-sarasota-review.njk`, `src/css/owner-sarasota-review.css`
 - `src/property-management/property-management.njk` (one branch on `landerPartial`), `src/_includes/partials/owner-default-steps.njk` (moved, unchanged)
 - `src/_includes/partials/owner-evaluation-form.njk` (optional `collapseOptional`; fields unchanged)
+- `src/assets/js/photo-lightbox.js` (an opener may be a link and may name the photo to start on), used by the photo strip after Sawyer asked "am i supposed to be able to click through these photos ?"
 - `src/_data/seoPages.json` (`landerPartial` on this entry), `DESIGN.md` (two sky tints)
 
 ## Required Internal Link Map
