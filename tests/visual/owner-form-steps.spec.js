@@ -1,7 +1,7 @@
 const assert = require("node:assert/strict");
 const { expect, test } = require("@playwright/test");
 const { moneyRoutes } = require("./routes");
-const { gotoMarketingRoute } = require("./test-helpers");
+const { gotoMarketingRoute, registerStableNetwork } = require("./test-helpers");
 
 const ownerHub = moneyRoutes.find((route) => route.slug === "property-management");
 const FORM_ACCENT = "rgb(27, 27, 27)";
@@ -41,6 +41,21 @@ test("owner hero card uses 1-step Direction A surface with >=44px controls and n
   const phoneBox = await card.locator('a[data-placement="hero-call-text"]').boundingBox();
   expect(submitBox.height).toBeGreaterThanOrEqual(48);
   expect(phoneBox.height).toBeGreaterThanOrEqual(44);
+});
+
+test("closing a form opened by an incoming link leaves focus on screen", async ({ page }) => {
+  await registerStableNetwork(page);
+  for (const close of ["Escape", "button"]) {
+    await page.goto(`${ownerHub.path}#owner-cta`);
+    const sheet = page.locator(".owner-sheet");
+    await expect(sheet).toBeVisible();
+    if (close === "Escape") await page.keyboard.press("Escape");
+    else await page.getByRole("button", { name: "Close review" }).click();
+    await expect(sheet).toBeHidden();
+    await expect(page.locator("#owner-title")).toBeFocused();
+    await expect(page.locator("#owner-title")).toBeInViewport();
+    await page.goto("about:blank");
+  }
 });
 
 test("header Revenue Review stays a same-page hash after guest.js runs", async ({ page }) => {

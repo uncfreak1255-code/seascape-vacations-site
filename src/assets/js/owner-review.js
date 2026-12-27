@@ -39,7 +39,9 @@
   });
   sheet.addEventListener('close', () => {
     if (sheet.open) return;
-    const target = opener || document.querySelector('.owner-intro .g-button');
+    // Opened by an incoming link: the heading is on screen, the button may not be.
+    const target = opener || document.querySelector('.owner-intro h1');
+    if (!opener) target.tabIndex = -1;
     const y = returnY;
     const restore = () => {
       if (sheet.open) return;

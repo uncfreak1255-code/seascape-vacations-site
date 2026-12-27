@@ -45,7 +45,7 @@
 | Competitor angle | Edge publishes a comparison of six managers with fees and contracts. SkyRun offers a rental analysis form with income claims and badges. |
 | Visual/format gap | Neither inspected competitor shows an owner what the review they offer looks like |
 | Seascape gap | The page asked for an address before showing what comes back |
-| Search fit | Title, meta description and the fee heading keep the search wording; the first paragraph names vacation rentals, Bradenton and Sarasota |
+| Search fit | Title, meta description and the fee heading keep the search wording; the first paragraph names vacation rentals, Bradenton and Sarasota. The H1 changed from "Local vacation rental management" to "Read a review before you ask for one", so it no longer carries the search wording; watch position at the verdict |
 | Local/GBP proof | The Google profile links here and brought 15 of the 15 clicks in the window; the profile is not edited |
 | AEO/readback note | The fee section and the visible FAQ with its matching schema are unchanged |
 | Recommendation | Show a labeled example review first, then ask |
