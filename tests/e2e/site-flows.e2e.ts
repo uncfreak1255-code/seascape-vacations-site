@@ -209,7 +209,7 @@ test("shared owner evaluation form captures letter ref and utm fields in the sub
   await form.getByLabel("Email").fill("owner@example.test");
   await browser.locator('#owner-cta form[name="owner-revenue-teardown"] [name="property_address"]').fill("4250 Palm Ave, Sarasota");
   await browser.locator('#owner-cta form[name="owner-revenue-teardown"] [name="submitter_authority"]').check();
-  await form.getByRole("button", "Send My Review Request").tap();
+  await form.getByRole("button", "Get my one-page review").tap();
 
   await expect(screen.getByRole("heading", "Mock owner request received")).toBeVisible();
   expect(network.ownerPosts).toHaveLength(1);

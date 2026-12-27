@@ -164,6 +164,7 @@ test('generated owner pages require the same submitter authority before the revi
 
   await form.locator('[name="name"]').fill('Test Owner');
   await form.locator('[name="email"]').fill('test-owner@example.com');
+  await form.getByText('Add more, if you like').click();
   await form.locator('[name="what_feels_off"]').fill('I want to understand my current payout.');
   expect(await form.evaluate((el) => el.checkValidity())).toBe(false);
   expect(await authority.evaluate((el) => el.validity.valueMissing)).toBe(true);

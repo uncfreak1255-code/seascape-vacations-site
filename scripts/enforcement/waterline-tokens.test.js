@@ -78,6 +78,7 @@ const CEILINGS = {
   'src/css/property-gallery.css': { breakpoint: 1 },
   'src/css/owner.css': { color: 2, shadow: 1 },
   'src/css/owner-lander.css': {},
+  'src/css/owner-sarasota-review.css': {},
   'src/css/about.css': {},
   'src/css/planning-guide.css': { color: 4, shadow: 1, breakpoint: 1 },
   'src/css/comparison-guide.css': {},

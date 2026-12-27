@@ -34,9 +34,9 @@
    "direction": "flat",
    "band": "none",
    "control": "/property-management/vacation-rental-management-fees-florida/",
-   "baselineRef": "brief: 0 clicks / 107 impr",
-   "earlyReadSeen": true,
-   "why": "Position about 20 after the rewrite; owner pages draw 0 to 2 organic sessions a week, so expect 0 to 1 form starts.",
+   "baselineRef": "GSC 2026-09-26 to 2026-12-25: 5 clicks / 1,535 impr",
+   "earlyReadSeen": false,
+   "why": "Review-first body redesign on a page averaging position 16.4 with about 2 Google clicks a month; expect 0 to 1 form starts in 42 days.",
    "secondary": {
     "metric": "gsc-clicks",
     "direction": "flat",

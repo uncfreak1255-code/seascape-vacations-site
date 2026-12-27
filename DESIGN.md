@@ -29,6 +29,8 @@ system:
     rule: "#E4E4E4"
     soft: "#F5F5F5"
     white: "#FFFFFF"
+    sky-tint: "#E8F3FA"   # owner page bands (Sawyer, 2026-12-26)
+    sky-mid: "#CFE5F3"
   # Drawn backdrops on guides only (docs/design/guides.md), kept out of colors so
   # the checks still reject these on UI, text and panels.
   sky:
