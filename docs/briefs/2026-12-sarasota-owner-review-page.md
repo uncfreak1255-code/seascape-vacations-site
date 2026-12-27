@@ -75,3 +75,7 @@ the page wrong.
 ## Required Internal Link Map
 
 - src/property-management/property-management.njk: /property-management/vacation-rental-management-fees-florida/, /property-management/switch-vacation-rental-management-company/, /property-management/vacation-rental-licensing-florida/
+
+## No personal names (December 26, 2026)
+
+Sawyer reviewed the preview and said he does not like using his and Patrick's names. The page says "we", "one of us" or "the two owners" in the hero, the team section and the FAQ, visible and in schema. Other pages keep their wording until he decides on them.
