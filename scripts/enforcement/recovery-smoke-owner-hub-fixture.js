@@ -24,8 +24,8 @@ function ownerHubBody({
       <h2>Is Seascape a local alternative to Vacasa or Evolve?</h2>
       <p>Seascape Vacations is an owner-operated vacation rental manager</p>
       <a href="#owner-cta" data-placement="local-alternative">Request your 48-hour revenue review</a>
-      <h1>Local vacation rental management</h1>
-      <p>Eight homes. One local team. The two owners run it themselves, with no account manager in between.</p>
+      <h1>Read a review before you ask for one</h1>
+      <p>Eight homes. One local team. The two owners run it themselves.</p>
       <p>Three quick details. Sawyer or Patrick reads your request and sends back a one-page review.</p>
       <ol class="g-owner-rows">
         <li id="listing">01</li><li id="pricing">02</li><li id="guest-screening">03</li><li id="cleaning-maintenance">04</li><li id="payouts">05</li>

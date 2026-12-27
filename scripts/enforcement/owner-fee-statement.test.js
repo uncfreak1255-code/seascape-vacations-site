@@ -33,8 +33,8 @@ test("owner fee statement is the approved two-sentence answer", () => {
 
 test("owner hub fee section states the approved terms directly under the heading", () => {
   assert.equal(hub.includes('{% include "partials/owner-fee-section.njk" %}'), true);
-  assert.match(hub, /pageUpdated: "2026-12-14"/);
-  assert.match(hub, /"dateModified": "2026-12-14"/);
+  assert.match(hub, /pageUpdated: "2026-12-26"/);
+  assert.match(hub, /"dateModified": "2026-12-26"/);
   assert.match(serviceRows, /Sawyer and Patrick set the pricing and walk you through the reasoning whenever you want it/);
   assert.equal(hub.includes("Patrick sets the pricing"), false);
   assert.match(

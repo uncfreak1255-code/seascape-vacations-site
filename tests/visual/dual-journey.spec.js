@@ -116,10 +116,12 @@ test('amenity results use property facts even when taglines omit the feature', a
   }
 });
 
-test('the owner page leads with one photo and discloses fees after homes', async ({ page }) => {
+test('the owner page leads with a labeled example review and discloses fees after homes', async ({ page }) => {
   await page.goto('/property-management/');
   await expect(page.locator('main img')).toHaveCount(1);
-  await expect(page.locator('.owner-intro img')).toBeVisible();
+  await expect(page.locator('#homes img')).toHaveCount(1);
+  await expect(page.locator('.owner-intro .owner-sample-tag')).toHaveText('Example review. This home is made up.');
+  await expect(page.locator('.owner-intro .owner-sample-tag')).toBeInViewport();
   await expect(page.locator('.owner-intro')).not.toContainText(/\$|\d+%/);
   const sections = page.locator('#why-seascape, #what-we-do, #homes, #how-our-management-fee-works, #review');
   expect(await sections.evaluateAll(nodes => nodes.map(node => node.id))).toEqual([
@@ -160,7 +162,7 @@ test('owner evidence stays with the home and the fee link reaches the existing t
   const rating = airbnbRatingLabel(home.listingId);
   await page.goto('/property-management/');
   await expect(page.locator('main img')).toHaveCount(1);
-  const caption = page.locator('.owner-intro figcaption');
+  const caption = page.locator('#homes figcaption');
   await expect(caption).toContainText(home.name);
   await expect(caption).toContainText(rating && !rating.isNew ? rating.text : 'Managed by Seascape');
   if (rating && !rating.isNew) {
@@ -168,8 +170,8 @@ test('owner evidence stays with the home and the fee link reaches the existing t
     const month = new Date(readAt).toLocaleDateString('en-US', {month:'long',year:'numeric',timeZone:'UTC'});
     await expect(caption).toContainText(month);
   }
-  const gap = await page.locator('.owner-copy').evaluate(hero =>
-    hero.querySelector('.g-button').getBoundingClientRect().top - hero.querySelector('p').getBoundingClientRect().bottom);
+  const gap = await page.locator('.owner-intro').evaluate(hero =>
+    hero.querySelector('.g-button').getBoundingClientRect().top - hero.querySelector('.owner-copy p').getBoundingClientRect().bottom);
   expect(gap).toBeGreaterThanOrEqual(16);
   await page.locator('.owner-cost-link').click();
   await expect(page.locator('#fee-title')).toBeInViewport();

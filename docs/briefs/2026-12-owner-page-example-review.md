@@ -1,0 +1,117 @@
+# Brief: the owner page opens with an example review
+
+- lifecycle: active — approved redesign under Sawyer's December 26 standing design authority and direct request. Set to completed with the merged PR number when it lands.
+- task scope: rebuild the first screen and the proof order of `/property-management/`. An example review leads, a repair example opens the "Why" section, the photograph moves to the homes section, and the review section is reworded to match. The form, its fields, tracking, fee wording, title, meta description and schema facts stay as they are.
+- completion or successor: record the merged PR and its page-ledger verdict
+
+## Figma Handoff
+
+- Figma capture: not used
+- Figma frames: not used
+- Figma proof: three working prototypes were rendered in HTML through `docs/design/idea-first.md` and ranked against the current page by a judge who did not know which was which
+
+## Content Gate Inputs
+
+- persona: an owner of a Bradenton or Sarasota vacation rental deciding whether to hand over an address
+- primary keyword: vacation rental management bradenton sarasota
+- secondary keywords: vacation rental property management, airbnb management sarasota
+- audience pattern: the owner has read several managers who say the same things, and wants to see the work before giving contact details
+- proof source: `seascape-hub/context/owner-offer.md` for the review and fee terms; the owner FAQ already on the page for who does what; `src/_data/properties.js` for homes and the count
+- offer claim: `seascape-hub/context/owner-offer.md` section 7: the 48-hour revenue review, a one-page review of the listing or statement
+- required internal links: /property-management/vacation-rental-management-fees-florida/, /property-management/switch-vacation-rental-management-company/, /about-us/, /reviews/
+- CTA target: `#owner-cta`, the unchanged `owner-revenue-teardown` form
+- anti-claims: no income, occupancy or savings figure; no forecast; no guarantee; the example is always labeled as made up; no fee figure in the first screen; no promise that an owner approves a repair cost first
+
+## Why This Batch
+
+- what changed in the data: Search Console, 2026-09-24 to 2026-12-24, shows the clean URL at 0 clicks, 622 impressions and position 10.0. The Google profile link shows 15 clicks, 399 impressions and position 5.4, almost all on brand searches. GA4, 2026-11-14 to 2026-12-25, shows 43 users, 66 views and 0 key events.
+- why this cluster wins now: owner pages come first under the standing design authority, and this page holds the inquiry form
+- what should explicitly wait: guides, the fee guide, the form fields and any new owner page
+
+## Experiment And Readback Contract
+
+- hypothesis: an owner who can read what the review looks like is more willing to ask for one
+- primary event: owner_form_submit
+- guardrail event: owner_form_start
+- entry criteria: the change is live on production
+- readback window: 42 days from the first production publish, compared with the 42 days to 2026-12-25
+- decision rule: keep unless owner_form_start or owner_form_submit falls to zero after recording at least 3 in the baseline window, or the form breaks. Traffic is about 43 users in six weeks, so no result here can prove a lift. Record the counts and call it unproven. This release ends the December 20 test on this page early.
+
+## Gate 0 Search And Attack Receipt
+
+| Field | Required answer |
+| --- | --- |
+| Target query family | vacation rental property management Bradenton and Sarasota, for owners |
+| Searcher intent | compare managers and decide who to contact |
+| Current Seascape URL | `/property-management/` |
+| SERP observed date | 2026-12-26 |
+| SERP stale after | 2027-01-25 |
+| Current proof | Search Console 2026-09-24 to 2026-12-24: 0 clicks, 622 impressions, position 10.0 on the clean URL |
+| Top visible competitors | luxuryhomeescapes.com, edgepmgt.com, sb.itrip.co, gcvacationrentals.com, skyrun.com |
+| Competitor angle | Edge publishes a comparison of six managers with fees and contracts. SkyRun offers a rental analysis form with income claims and badges. |
+| Visual/format gap | Neither inspected competitor shows an owner what the review they offer looks like |
+| Seascape gap | The page asked for an address before showing what comes back |
+| Search fit | Title, meta description and the fee heading keep the search wording; the first paragraph names vacation rentals, Bradenton and Sarasota |
+| Local/GBP proof | The Google profile links here and brought 15 of the 15 clicks in the window; the profile is not edited |
+| AEO/readback note | The fee section and the visible FAQ with its matching schema are unchanged |
+| Recommendation | Show a labeled example review first, then ask |
+| Attack status | completed |
+| Query variants inspected | vacation rental property management Bradenton Sarasota Florida owners |
+| SERP source | Firecrawl search, observed 2026-12-26 |
+| Competitor URLs inspected | https://skyrun.com/bradenton/management and the edgepmgt.com guide to Bradenton vacation rental management companies |
+| Content gap and Seascape answer | Owners cannot see what a free review contains; the page now shows one |
+| Design/format strategy | One bordered sheet is the first object after the introduction; the repair example follows as four short steps |
+| Seascape proof available | Eight managed homes, two named owners, published fee terms and the approved 48-hour review |
+| Tools/plugins used | Search Console and GA4 through local OpenSEO, Firecrawl, Playwright captures, one independent judge |
+| Decision and reason | Ship the example review. The judge ranked it first at about 55 percent confidence, with the repair version close behind, so its repair example was added. |
+
+## Cluster In Scope
+
+- canonical winner URL(s): /property-management/
+- feeder pages: unchanged
+- aliases or retired URLs: none
+- money destination: `/property-management/#owner-cta`
+- active lane: owner acquisition
+
+## Source And Proof Constraints
+
+- property truth needed: home count and city names from the catalog
+- owner proof asset needed: none; the example is invented and labeled
+- claims that are off-limits: see anti-claims
+- Seascape-specific proof or local experience this page can add beyond generic competitor coverage: what the review says, who does which job, and what happens when something breaks
+
+## Page Builder Tasks
+
+- source files likely to change: `src/property-management/index.njk`, `src/_includes/partials/owner-sample-review.njk`, `src/_includes/partials/owner-hub-why.njk`, `src/_includes/partials/owner-editorial-proof.njk`, `src/css/owner-hub.css`
+- redirect or schema work: `dateModified` only
+- internal-link or CTA work: existing placements kept
+- money CTA and downstream tracking event to verify: `owner_primary_cta_click` with placement `hero`, then `owner_form_start`
+
+## Voice Editor Checklist
+
+- tone risks: the example must not read as a real customer
+- generic or mechanical patterns to kill: claims about being local without a fact behind them
+- proof or specificity checks: each repair step matches a service row, the FAQ or the fee terms
+- customer wording kept where it sounds natural; SEO-tool phrasing removed where it sounds manufactured
+
+## Release Gate Checklist
+
+- routes to smoke test: /property-management/
+- commands to run: `npm run verify:release`, `npm run test:visual`, `npm run test:e2e`, `npm run perf:budget`
+- regression risks to watch: form open and close, focus return, no-JavaScript form, incoming `#owner-cta` links
+
+## Done When
+
+- the page is live, the form opens from every action and the ledger row carries its verdict date
+
+## Post-Reread Outcome
+
+- reread window used: pending
+- crawl freshness result: pending
+- actual impressions, CTR, position, and downstream event counts: pending
+- decision taken: pending
+- next branch slug or explicit wait state: wait for the verdict on 2027-02-08
+
+## Not In Scope
+
+- form fields, fee amounts, legal wording, the shared header and footer

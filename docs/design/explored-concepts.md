@@ -23,3 +23,4 @@ or facts are approved. The preview links are private to Sawyer.
 - **Keep:** any sample is clearly labeled as a sample. Owner proof comes only from
   `src/_data/ownerProofAssets.json`.
 - **Preview:** [owner form concept](https://claude.ai/artifact/W4gFYRXvzP8XRbsfyyCr1K), 84 out of 100.
+- **Built:** December 2026 on `/property-management/`, with the example first and the form unchanged. See `docs/briefs/2026-12-owner-page-example-review.md`.

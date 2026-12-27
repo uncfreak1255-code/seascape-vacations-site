@@ -221,7 +221,7 @@ test('the phone booking bar reserves its largest action while HTML arrives', asy
   sameBox(before, await rect(bar));
 });
 
-test('owner editorial photo keeps the hero and review action steady while loading', async ({ page }) => {
+test('owner home photo keeps its section and the review action steady while loading', async ({ page }) => {
   await registerStableNetwork(page);
   let release;
   const ready = new Promise(resolve => { release = resolve; });
@@ -239,7 +239,9 @@ test('owner editorial photo keeps the hero and review action steady while loadin
     const beforePhoto = await rect(photo);
     const beforeForm = await rect(form);
     release();
+    await photo.scrollIntoViewIfNeeded();
     await expect.poll(() => photo.evaluate(image => image.naturalWidth)).toBeGreaterThan(0);
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
     sameBox(beforeWrap, await rect(wrap));
     sameBox(beforePhoto, await rect(photo));
     sameBox(beforeForm, await rect(form));
