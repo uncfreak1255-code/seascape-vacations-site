@@ -3,6 +3,7 @@
 const fs = require("node:fs");
 const path = require("node:path");
 
+const { withWorktreeLock } = require("../enforcement/worktree-lock");
 const { startStaticServer, closeServer } = require("../enforcement/serve-static");
 
 const LIMIT_MS = 1000;
@@ -127,7 +128,7 @@ async function main(args) {
   if (failed) process.exitCode = 1;
 }
 
-if (require.main === module) main(process.argv.slice(2)).catch((error) => {
+if (require.main === module) withWorktreeLock({ name: "repo-build" }, () => main(process.argv.slice(2))).catch((error) => {
   console.error(error.message);
   process.exitCode = 1;
 });
