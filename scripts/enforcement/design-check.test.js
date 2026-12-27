@@ -49,3 +49,12 @@ test("run exits 1 on a finding, 0 on a clean file and 2 with no files", (t) => {
   assert.equal(run([dirty], { log }), 1);
   assert.equal(run([], { log }), 2);
 });
+
+test("system.sky hexes are flagged by default and allowed with --guide (docs/design/guides.md)", () => {
+  const sky = Object.values(system.sky || {}).join(" ").match(/#[0-9a-fA-F]{6}/g) || [];
+  assert.ok(sky.length > 0, "DESIGN.md must list system.sky hexes for this test to mean anything");
+  const sample = `.sky{background:${sky[0]}}`;
+  assert.equal(checkSource(sample, design).filter((f) => f.check === "color").length, 1);
+  assert.deepEqual(checkSource(sample, loadDesign(undefined, { guide: true })), []);
+  assert.deepEqual(checkSource(`a{color:${sky[0]}}`.replace(sky[0], "#123456"), loadDesign(undefined, { guide: true })).map((f) => f.check), ["color"]);
+});

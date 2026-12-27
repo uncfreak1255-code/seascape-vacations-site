@@ -35,17 +35,22 @@ can win. An effect belongs only when it is the answer.
    wondering, or answer it. Leave out the topic label and the slogan. A guide's visible
    headline may change; its search title, description and facts stay as they are.
 9. **Let the idea choose the details.** For each part ask, "Is this here because
-   of the idea?" Then apply `DESIGN.md`. If a rule stops the idea, name the rule
+   of the idea?" Then apply `DESIGN.md`; on a guide, [Guides](guides.md) says what
+   needs no exception. If a rule stops the idea, name the rule
    and ask; never break it quietly.
 10. **Get a fresh judge.** Give an agent that has not seen the work the current
     page and each new version, unlabeled and in mixed order, on phone and
     desktop. For each it answers: What is this? What would you do next? What do
-    you remember? Then it picks the one that helps the three people most and
+    you remember? Set beside two live pages, does it read as the same site?
+    Then it picks the one that helps the three people most and
     says why. The current page can win. If what it remembers is a color or an
     effect, go back to step 4.
 
-Bring Sawyer the winner beside the current page, on phone and desktop, with one
-sentence on why it won. If the current page won, say so and change nothing.
+On a guide or an owner acquisition page, the winner goes up as a ready PR under
+the standing design authority in `AGENTS.md`: before-and-after on phone and
+desktop, the recording, one sentence on why it won, a page-ledger row and a
+keep-or-revert date; Sawyer merges. Elsewhere, bring Sawyer the winner beside
+the current page, on phone and desktop, with one sentence on why it won. If the current page won, say so and change nothing.
 
 ## Examples of the thinking
 
