@@ -1,6 +1,7 @@
 # Selected homepage clarity and controls
 
-- lifecycle: active
+- lifecycle: completed
+- completion or successor: Source merged in #868, #1158 and #1295.
 - persona: The person arranging a shared Gulf Coast stay.
 - primary keyword: Bradenton and Sarasota vacation rentals (existing homepage intent; no search expansion).
 - secondary keywords: vacation homes with private pools (existing intent).

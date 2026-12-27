@@ -1,6 +1,7 @@
 # Family collection: verified homes and property-specific amenities
 
-- lifecycle: active
+- lifecycle: completed
+- completion or successor: Source merged in #841.
 - approved scope: bounded factual and named-home correction on an existing collection for the October31 growth review package; Sawyer approved normal publication on October31,2026
 - persona: family choosing a private-pool rental near Anna Maria Island
 - primary keyword: family vacation rentals near Anna Maria Island

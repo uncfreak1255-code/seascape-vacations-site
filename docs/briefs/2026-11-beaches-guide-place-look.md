@@ -1,6 +1,7 @@
 # Brief: Beaches Guide Place Look
 
-- lifecycle: active
+- lifecycle: completed
+- completion or successor: Source merged in #1056 and #1061.
 - current scope: source-backed copy accuracy repair for site #1057; preserve the approved map, table, five sections, disclosure and booking flow. Sawyer requested implementation in the follow-up to the exact-copy review on 2026-11-23. No merge or publication in this task.
 - original scope (completed by PR #1056; retained as layout history): build the place look (`docs/design/planning-guides.md` -> Two guide
   looks; spec site#1043, build ticket site#1045) on

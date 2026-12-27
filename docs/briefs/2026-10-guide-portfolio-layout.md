@@ -1,9 +1,9 @@
 # Guide portfolio layout: Rainy Day B
 
-- lifecycle: active
+- lifecycle: completed
 - task scope: Sawyer selected Rainy Day B on October 27, 2026 and authorized normal review/publication. Move this one existing activity guide into its approved Waterline layout and refine the existing table's typography, spacing and mobile presentation. Preserve every article word, SEO field and booking/link contract. No other guide conversion is authorized here.
 - mutation owner and sole merger: Codex chat 01a17ebb-5b0b-73b2-8874-810ec98c2bac.
-- completion or successor: source implementation/review/merge and normal production publication are separate results; record the actual merged and live revisions in PR closeout.
+- completion or successor: Source merged in #823. See the PR for separate publication evidence.
 
 ## Content Gate Inputs
 

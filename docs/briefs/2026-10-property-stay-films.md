@@ -1,6 +1,7 @@
 # Approved property stay films and reviews
 
-- lifecycle: active
+- lifecycle: completed
+- completion or successor: Source merged in #822 and #912.
 - persona: guests comparing individual homes before booking
 - primary keyword: existing property names; no keyword targeting changes
 - secondary keywords: existing Bradenton and Sarasota property terms; no metadata changes

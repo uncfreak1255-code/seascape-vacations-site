@@ -1,6 +1,7 @@
 # Bradenton guide sticky-button measurement repair
 
-- lifecycle: active
+- lifecycle: completed
+- completion or successor: Source merged in #757.
 - task scope: record the existing sticky catalog CTA through the existing guide funnel, with its existing navigation, copy and layout.
 - authority: Sawyer requested the first saved-data-only SEO improvement loop on October 20, 2026. This session owns the isolated Site repair and source closeout.
 - source files changed in this batch: `src/guides/things-to-do-bradenton-fl.html`, `tests/e2e/guide-handoff.e2e.ts`.
