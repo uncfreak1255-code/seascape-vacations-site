@@ -69,3 +69,7 @@ the page wrong.
 - `src/property-management/property-management.njk` (one branch on `landerPartial`), `src/_includes/partials/owner-default-steps.njk` (moved, unchanged)
 - `src/_includes/partials/owner-evaluation-form.njk` (optional `collapseOptional`; fields unchanged)
 - `src/_data/seoPages.json` (`landerPartial` on this entry), `DESIGN.md` (two sky tints)
+
+## Required Internal Link Map
+
+- src/property-management/property-management.njk: /property-management/vacation-rental-management-fees-florida/, /property-management/switch-vacation-rental-management-company/, /property-management/vacation-rental-licensing-florida/
