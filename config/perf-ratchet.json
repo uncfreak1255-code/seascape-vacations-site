@@ -1,36 +1,36 @@
 {
   "routes": {
     "/": {
-      "script": 94427,
-      "stylesheet": 105392
+      "script": 94499,
+      "stylesheet": 105767
     },
     "/properties/": {
-      "script": 102400,
-      "stylesheet": 88468
+      "script": 108334,
+      "stylesheet": 88615
     },
     "/property-management/": {
-      "script": 92123,
+      "script": 95591,
       "stylesheet": 69170
     },
     "/property-management/vacation-rental-licensing-florida/": {
-      "script": 65124,
-      "stylesheet": 69109
+      "script": 65434,
+      "stylesheet": 79141
     },
     "/property-management/vacation-rental-management-fees-florida/": {
-      "script": 65124,
-      "stylesheet": 69109
+      "script": 65434,
+      "stylesheet": 79141
     },
     "/property-management/vrbo-management-services-florida/": {
-      "script": 65124,
-      "stylesheet": 69109
+      "script": 65434,
+      "stylesheet": 79141
     },
     "/stays/anna-maria-island-beachfront-rentals/": {
-      "script": 58338,
-      "stylesheet": 53739
+      "script": 58648,
+      "stylesheet": 56844
     },
     "/stays/anna-maria-island-vacation-rentals/": {
-      "script": 58338,
-      "stylesheet": 53739
+      "script": 58648,
+      "stylesheet": 56844
     }
   },
   "raises": [
