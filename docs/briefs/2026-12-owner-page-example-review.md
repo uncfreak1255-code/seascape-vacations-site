@@ -1,14 +1,8 @@
 # Brief: the owner page opens with an example review
 
 - lifecycle: active — approved redesign under Sawyer's December 26 standing design authority and direct request. Set to completed with the merged PR number when it lands.
-- task scope: rebuild the first screen and the proof order of `/property-management/`. An example review leads, a repair example opens the "Why" section, the photograph moves to the homes section, and the review section is reworded to match. The form, its fields, tracking, fee wording, title, meta description and schema facts stay as they are.
+- task scope: rebuild the first screen and the proof order of `/property-management/`. An example review leads, a repair example opens the "Why" section, the photograph moves to the homes section, and the review section is reworded to match. The form, its fields, tracking, fee wording, title, meta description and schema facts stay as they are. Three working prototypes were built through `docs/design/idea-first.md` and ranked against the current page by a judge who did not know which was which. No Figma file was used.
 - completion or successor: record the merged PR and its page-ledger verdict
-
-## Figma Handoff
-
-- Figma capture: not used
-- Figma frames: not used
-- Figma proof: three working prototypes were rendered in HTML through `docs/design/idea-first.md` and ranked against the current page by a judge who did not know which was which
 
 ## Content Gate Inputs
 
@@ -20,7 +14,7 @@
 - offer claim: `seascape-hub/context/owner-offer.md` section 7: the 48-hour revenue review, a one-page review of the listing or statement
 - required internal links: /property-management/vacation-rental-management-fees-florida/, /property-management/switch-vacation-rental-management-company/, /about-us/, /reviews/
 - CTA target: `#owner-cta`, the unchanged `owner-revenue-teardown` form
-- anti-claims: no income, occupancy or savings figure; no forecast; no guarantee; the example is always labeled as made up; no fee figure in the first screen; no promise that an owner approves a repair cost first
+- anti-claims: no income, occupancy or savings figure; no forecast; no guarantee; the example is always labeled as made up; no fee figure in the first screen; no promise that an owner approves a repair cost first; the money part is offered only for a home we could take, with full bookings and payouts (`seascape-hub/decisions/2026-12-26-listing-only-owner-review.md`)
 
 ## Why This Batch
 

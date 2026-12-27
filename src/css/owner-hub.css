@@ -3,6 +3,7 @@
 .owner-intro>.g-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-template-rows:auto 1fr;gap:24px clamp(40px,6vw,88px);width:min(1080px,100% - 96px);max-width:none;margin:auto;padding:52px 0}
 .owner-actions{display:flex;align-items:center;align-content:start;flex-wrap:wrap;gap:4px 22px}
 .owner-actions p{flex-basis:100%}
+.guest-site .owner-actions p+p{margin-top:0}
 /* The example review reads as one sheet of paper: the only bordered object on the page. */
 .owner-sample{grid-column:2;grid-row:1 / span 2;border:1px solid var(--g-line-control);border-radius:6px;padding:28px 32px}
 .guest-site .owner-sample .owner-sample-tag{font:600 15px/1.4 var(--g-sans);color:var(--g-ink);margin:0 0 18px;padding-bottom:16px;border-bottom:1px solid var(--g-ink)}
