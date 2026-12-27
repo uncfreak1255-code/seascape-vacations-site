@@ -10,8 +10,7 @@ Rules for the generated owner pages under `/property-management/<slug>/`.
   v4 tokens: `var(--g-bg)` card, `var(--g-ink)` text, `var(--g-accent)` button
   and focus, `var(--g-line-control)` 12px fields, site-wide Inter. The authority
   checkbox is the native control.
-- The landers have their own photo hero (`.g-owner-hero` in `owner.css`; the
-  owner hub no longer uses a photo hero): a
+- The hero is the owner hub's photo hero (`.g-owner-hero` in `owner.css`): a
   real managed home under the ink scrim, paper type, a citron CTA. Sawyer chose
   this over the review-sheet and ink-band heroes on 2026-11-11.
 - The hero caption names the pictured home and its city. It never states how

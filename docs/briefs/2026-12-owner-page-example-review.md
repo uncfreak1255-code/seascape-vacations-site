@@ -1,7 +1,7 @@
-# Brief: the owner page opens with an example review
+# Brief: the owner page shows an example review
 
 - lifecycle: completed — source change landed in #1375, requested by Sawyer on December 26 under the standing design authority. Not yet proof of deployment or lift.
-- task scope: rebuild the first screen and the proof order of `/property-management/`. An example review leads, a repair example opens the "Why" section, the photograph moves to the homes section, and the review section is reworded to match. The form, its fields, tracking, fee wording, title, meta description and schema facts stay as they are. Three working prototypes were built through `docs/design/idea-first.md` and ranked against the current page by a judge who did not know which was which. No Figma file was used.
+- task scope: add an example review to `/property-management/`, directly below the unchanged photo, headline and button. A repair example opens the "Why" section, and the review section is reworded to match. The form, its fields, tracking, fee wording, title, meta description and schema facts stay as they are. Three working prototypes were built through `docs/design/idea-first.md` and ranked against the current page by a judge who did not know which was which. The judge's first choice opened with the example. Sawyer saw it and chose on December 26 to keep the photo, headline and button on top with the example right below. No Figma file was used.
 - completion or successor: #1375; the page-ledger verdict is due 2027-02-08
 
 ## Content Gate Inputs
@@ -45,7 +45,7 @@
 | Competitor angle | Edge publishes a comparison of six managers with fees and contracts. SkyRun offers a rental analysis form with income claims and badges. |
 | Visual/format gap | Neither inspected competitor shows an owner what the review they offer looks like |
 | Seascape gap | The page asked for an address before showing what comes back |
-| Search fit | Title, meta description and the fee heading keep the search wording; the first paragraph names vacation rentals, Bradenton and Sarasota. The H1 changed from "Local vacation rental management" to "Read a review before you ask for one", so it no longer carries the search wording; watch position at the verdict |
+| Search fit | Title, meta description, H1 and the fee heading keep the search wording |
 | Local/GBP proof | The Google profile links here and brought 15 of the 15 clicks in the window; the profile is not edited |
 | AEO/readback note | The fee section and the visible FAQ with its matching schema are unchanged |
 | Recommendation | Show a labeled example review first, then ask |
@@ -54,10 +54,10 @@
 | SERP source | Firecrawl search, observed 2026-12-26 |
 | Competitor URLs inspected | https://skyrun.com/bradenton/management and the edgepmgt.com guide to Bradenton vacation rental management companies |
 | Content gap and Seascape answer | Owners cannot see what a free review contains; the page now shows one |
-| Design/format strategy | One bordered sheet is the first object after the introduction; the repair example follows as four short steps |
+| Design/format strategy | One bordered sheet is the first section after the unchanged hero; the repair example follows in two sentences |
 | Seascape proof available | Eight managed homes, two named owners, published fee terms and the approved 48-hour review |
 | Tools/plugins used | Search Console and GA4 through local OpenSEO, Firecrawl, Playwright captures, one independent judge |
-| Decision and reason | Ship the example review. The judge ranked it first at about 55 percent confidence, with the repair version close behind, so its repair example was added. |
+| Decision and reason | Keep the current hero and add the example review below it, as Sawyer chose. The judge had ranked an example-first page first at about 55 percent confidence, with the repair version close behind, so its repair example was added. The combined page was not judged again. |
 
 ## Cluster In Scope
 
