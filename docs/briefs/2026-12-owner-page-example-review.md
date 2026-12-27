@@ -1,8 +1,8 @@
 # Brief: the owner page opens with an example review
 
-- lifecycle: active — approved redesign under Sawyer's December 26 standing design authority and direct request. Set to completed with the merged PR number when it lands.
+- lifecycle: completed — source change landed in #1375, requested by Sawyer on December 26 under the standing design authority. Not yet proof of deployment or lift.
 - task scope: rebuild the first screen and the proof order of `/property-management/`. An example review leads, a repair example opens the "Why" section, the photograph moves to the homes section, and the review section is reworded to match. The form, its fields, tracking, fee wording, title, meta description and schema facts stay as they are. Three working prototypes were built through `docs/design/idea-first.md` and ranked against the current page by a judge who did not know which was which. No Figma file was used.
-- completion or successor: record the merged PR and its page-ledger verdict
+- completion or successor: #1375; the page-ledger verdict is due 2027-02-08
 
 ## Content Gate Inputs
 
