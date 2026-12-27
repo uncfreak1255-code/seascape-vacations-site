@@ -78,6 +78,7 @@
 
 - source files likely to change: `src/property-management/index.njk`, `src/_includes/partials/owner-sample-review.njk`, `src/_includes/partials/owner-hub-why.njk`, `src/_includes/partials/owner-editorial-proof.njk`, `src/_includes/partials/owner-hub-service-rows.njk`, `src/_includes/partials/owner-fee-section.njk`, `src/_includes/partials/owner-management-faq.njk`, `src/css/owner-hub.css`
 - redirect or schema work: `dateModified` only
+- photo weight: the example and homes row use 480-pixel copies from `node scripts/prepare-property-photos.js --owner-page`; the 800-pixel copies broke the page weight limit
 - internal-link or CTA work: the `fee-section` and `guides` button placements are removed; the rest are kept
 - money CTA and downstream tracking event to verify: `owner_primary_cta_click` with placement `hero`, then `owner_form_start`
 
