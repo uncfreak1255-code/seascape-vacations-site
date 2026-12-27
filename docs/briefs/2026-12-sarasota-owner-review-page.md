@@ -1,6 +1,7 @@
 # Brief: Sarasota owner page shows a review before asking for one (2026-12-26)
 
 - lifecycle: active
+- pull request: #1376
 - task scope: redesign the body of the existing owner page `/property-management/airbnb-management-services-sarasota/`. Same URL, title, meta description, structured data, FAQ answers, form name, form fields and tracking events. Every other owner lander keeps the shared template.
 - approval: Sawyer, 2026-12-26, in a Claude session. He liked the owner review sent to Kris, asked for owner pages designed that well, saw a rendered preview, rejected a blue and yellow version ("i dont like the blue and yellow tbh"), and picked the pale-sky version ("soft sky is fine."). He merges. The approved preview stood in for the idea-first judge step, which was not run.
 
