@@ -53,6 +53,21 @@ server's response to a byte-range request for that MP4. The public host
 returns `206 Partial Content` with `video/mp4` and a `Content-Range`.
 Chromium's seekable range should span the film when it ends.
 
+The local `npm run perf:budget` also runs `npm run perf:pages` after Lighthouse.
+For the page check alone, build first and install Chromium with `npm run test:visual:install`.
+Run `node scripts/perf/page-load.js > /tmp/pages.json` to save the results.
+It serves the build on loopback and checks every HTML file in fresh phone and desktop
+Chromium contexts. Both loadEventEnd and the largest contentful paint observed by
+1.1 seconds (or load, if later) must be positive and below 1,000 ms. Missing timings,
+unexpected routes and HTTP failures fail the command. Inspect the JSON rows for details.
+
+For a live comparison, use `node scripts/perf/page-load.js --origin https://seascape-vacations.com`
+with a build matching production. It visits one page at a time with the developer
+marker. Both modes block analytics and Airbnb requests. These are single lab
+samples on the runner’s connection. They cannot establish a visitor percentile
+or predict later paints. Check the slow routes again against the same build
+and connection when investigating variation.
+
 Before publishing browser JavaScript or CSS changes, run `npm run perf:budget`
 and then `npm run perf:ratchet` against the fresh reports from that same source.
 `verify:release` does not include these performance checks. Inspect byte growth;

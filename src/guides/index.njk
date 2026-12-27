@@ -146,6 +146,7 @@ eleventyComputed:
     "url": "{{ site.url }}/guides/"
   }
   </script>
+  <link rel="preload" as="image" href="{{ featuredStory.image }}" fetchpriority="high">
   {% include "partials/local-font-head.njk" %}
 <link rel="stylesheet" href="/css/guest.css?v=waterline-v3">
 <link rel="stylesheet" href="/css/guides-index.css">
