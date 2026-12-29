@@ -154,3 +154,37 @@ test("closing a review after visiting fees restores the opener and reading posit
   await expect(trigger).toBeFocused();
   await expect.poll(() => page.evaluate(() => scrollY)).toBe(start);
 });
+
+test("owner address expands into the existing review and keeps corrections", async ({ page }) => {
+  await gotoMarketingRoute(page, ownerHub);
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  const box = page.locator("#owner-address");
+  const button = page.locator("[data-owner-address] button");
+  const sheet = page.getByRole("dialog");
+  const field = sheet.locator('[name="property_address"]');
+  await box.fill("example.com/palm");
+  await expect(button.getByText("Continue")).toBeVisible();
+  await box.evaluate(input => {
+    input.form.addEventListener("submit", () => {
+      const flight = document.querySelector(".owner-flight");
+      input.dataset.motion = String(flight?.getAnimations()[0]?.effect.getTiming().duration);
+    }, { once: true });
+  });
+  await box.press("Enter");
+  await expect(sheet).toBeVisible();
+  await expect(box).toHaveAttribute("data-motion", "400");
+  await expect(field).toHaveValue("example.com/palm");
+  await expect(page.locator(".owner-flight")).toHaveCount(0);
+  await field.fill("456 Palm Ave");
+  await page.keyboard.press("Escape");
+  await expect(button).toBeFocused();
+  await expect(box).toHaveValue("456 Palm Ave");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await button.click();
+  await expect(field).toHaveValue("456 Palm Ave");
+  await expect(page.locator(".owner-flight")).toHaveCount(0);
+  await page.goBack();
+  await expect(sheet).toBeHidden();
+  await expect(button).toBeFocused();
+  expect(page.url()).not.toContain("Palm");
+});

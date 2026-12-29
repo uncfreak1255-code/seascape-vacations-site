@@ -40,3 +40,8 @@ owner income or satisfaction.
 
 Keep a single inquiry form. Preserve the team and FAQ review in #1291 and
 the separate consolidation hold in #1245.
+
+The hero arrow expands to Continue when filled. The box opens into the existing
+review dialog over 400ms and returns in 160ms. Keep motion instant for reduced
+motion. Keep corrections on dismissal and return focus to the opener. Only the
+real review form submits. The animation never fetches a listing or signals success.

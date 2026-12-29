@@ -9,8 +9,8 @@
       "stylesheet": 88294
     },
     "/property-management/": {
-      "script": 93639,
-      "stylesheet": 66759
+      "script": 95069,
+      "stylesheet": 67724
     },
     "/property-management/vacation-rental-licensing-florida/": {
       "script": 66168,
@@ -2224,6 +2224,22 @@
       "from": 66393,
       "to": 66759,
       "reason": "Owner page redesign (#1375): full-photo hero with address box, homes row, form focus fix (Sawyer's 2026-12-26 redesign request), after removing 1.6 KB of unused owner styles",
+      "date": "2026-12-29"
+    },
+    {
+      "route": "/property-management/",
+      "metric": "script",
+      "from": 93639,
+      "to": 95069,
+      "reason": "Owner review #1375: animate the existing address box into the review dialog, retain corrected addresses and support reduced motion. No dependencies.",
+      "date": "2026-12-29"
+    },
+    {
+      "route": "/property-management/",
+      "metric": "stylesheet",
+      "from": 66759,
+      "to": 67724,
+      "reason": "Owner review #1375: animate the existing address box into the review dialog, retain corrected addresses and support reduced motion. No dependencies.",
       "date": "2026-12-29"
     }
   ]

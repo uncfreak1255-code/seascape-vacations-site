@@ -30,28 +30,105 @@
     open(link.closest('#guest-menu') ? document.querySelector('.g-menu-button') : link);
   });
   function open(from) {
+    if (box?.value.trim()) {
+      address.value = box.value.trim();
+      address.setCustomValidity('');
+      address.setAttribute('aria-invalid', 'false');
+    }
     opener = from;
     // Keep attribution parameters and the underlying scroll position.
     returnY = window.scrollY;
     history.pushState(history.state, '', '#owner-cta');
     sync();
   }
-  // The first-screen box carries the address into the one real form.
-  document.querySelector('[data-owner-address]')?.addEventListener('submit', event => {
+  const box = document.getElementById('owner-address');
+  const address = panel.querySelector('[name="property_address"]');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let finishMotion, closing;
+  function bounds(node, text) {
+    const r = node.getBoundingClientRect();
+    const style = getComputedStyle(node);
+    const inset = text ? parseFloat(style.paddingLeft) + node.clientLeft : 0;
+    return {
+      left: r.left + inset + 'px', width: Math.max(0, r.width - inset * 2) + 'px',
+      top: (text ? r.top + (r.height - 24) / 2 : r.top) + 'px',
+      height: (text ? 24 : r.height) + 'px', borderRadius: text ? '0px' : style.borderRadius
+    };
+  }
+  // Keep the actual fields, CAPTCHA and form in place. Only the temporary
+  // background and plain text travel between the measured rectangles.
+  function morph(reverse) {
+    finishMotion?.();
+    const origin = box.parentElement;
+    const rect = origin.getBoundingClientRect();
+    if (reduced.matches || !sheet.animate || rect.bottom <= 0 || rect.top >= innerHeight) {
+      if (reverse) sheet.close();
+      return;
+    }
+    const start = bounds(origin), end = bounds(sheet);
+    const from = bounds(box, true), to = bounds(address, true);
+    const surface = document.createElement('div');
+    const label = document.createElement('span');
+    surface.className = 'owner-flight';
+    label.className = 'owner-flight-text';
+    label.setAttribute('aria-hidden', 'true');
+    label.textContent = address.value;
+    sheet.append(surface, label);
+    sheet.classList.add('morphing');
+    origin.style.opacity = '0';
+    const timing = {
+      duration: reverse ? 160 : 400, direction: reverse ? 'reverse' : 'normal',
+      easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'both'
+    };
+    const reveal = [{opacity:0}, {opacity:0,offset:.78}, {opacity:1}];
+    const effects = [
+      surface.animate([start, end], timing),
+      label.animate([{...from, opacity:1}, {...to, opacity:1, offset:.88}, {...to, opacity:0}], timing),
+      panel.animate(reveal, timing), dismiss.animate(reveal, timing)
+    ];
+    function finish() {
+      if (finishMotion !== finish) return;
+      finishMotion = null;
+      effects.forEach(effect => effect.cancel());
+      surface.remove();
+      label.remove();
+      origin.style.opacity = '';
+      sheet.classList.remove('morphing');
+      if (reverse && sheet.open) sheet.close();
+    }
+    finishMotion = finish;
+    effects[0].onfinish = finish;
+  }
+  window.addEventListener('resize', () => finishMotion?.());
+  reduced.addEventListener?.('change', () => finishMotion?.());
+  box?.form.addEventListener('submit', event => {
     event.preventDefault();
-    const [box, button] = event.target;
-    const typed = box.value.trim();
-    open(button);
-    if (!typed) return;
-    panel.querySelector('[name="property_address"]').value = typed;
-    panel.querySelector('[name="name"]').focus();
+    sheet.classList.add('from-address');
+    open(box.form.querySelector('button'));
+    const fields = [address, panel.querySelector('[name="name"]'), panel.querySelector('[name="phone_or_email"]')];
+    (fields.find(field => !field.value.trim()) || address).focus({preventScroll:true});
+    morph(false);
   });
-  dismiss.addEventListener('click', () => sheet.close());
+  function closeReview() {
+    if (closing) return;
+    closing = true;
+    if (sheet.classList.contains('from-address')) morph(true);
+    else sheet.close();
+  }
+  dismiss.addEventListener('click', closeReview);
+  sheet.addEventListener('cancel', event => {
+    event.preventDefault();
+    closeReview();
+  });
   sheet.addEventListener('click', event => {
-    if (event.target === sheet) sheet.close();
+    if (event.target === sheet) closeReview();
   });
   sheet.addEventListener('close', () => {
     if (sheet.open) return;
+    finishMotion?.();
+    closing = false;
+    sheet.classList.remove('from-address');
+    if (box) box.value = address.value;
     // Opened by an incoming link: the heading is on screen, the button may not be.
     const target = opener || document.querySelector('.owner-intro h1');
     if (!opener) target.tabIndex = -1;
