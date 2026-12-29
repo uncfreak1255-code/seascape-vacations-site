@@ -4,8 +4,8 @@ const ownerLanding = require("node:fs").readFileSync(
   require("node:path").join(__dirname, "../../src/property-management/index.njk"), "utf8"
 );
 
-test("owner hub introduces the team and homes, then the work, fees and review", () => {
-  const sections = ['owner-hub-why.njk', 'id="homes"', 'id="what-we-do"', 'owner-fee-section.njk', 'id="review"'];
+test("owner hub shows the example and homes, then the work, fees, questions and review", () => {
+  const sections = ['owner-sample-review.njk', 'id="homes"', 'id="what-we-do"', 'owner-fee-section.njk', 'owner-hub-why.njk', 'id="review"'];
   let previous = -1;
   for (const section of sections) {
     const index = ownerLanding.indexOf(section);

@@ -41,7 +41,7 @@ test("owner hub fee section states the approved terms directly under the heading
   assert.equal(hub.includes("Patrick sets the pricing"), false);
   assert.match(
     feeSection,
-    /<h2 id="fee-title">Vacation rental management fees in Bradenton and Sarasota<\/h2>\s*<p>\{% include "partials\/owner-fee-statement\.njk" %\}<\/p>/
+    /<h2 id="fee-title">Management fees<\/h2>\s*<p>\{% include "partials\/owner-fee-statement\.njk" %\}<\/p>/
   );
   assert.match(feeSection, /Fee details as of December 11, 2026/);
   assert.match(feeSection, /Sawyer and Patrick, \(941\) 704-8545/);

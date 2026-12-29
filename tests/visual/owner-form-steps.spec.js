@@ -101,6 +101,26 @@ test("review returns to the same place and keeps an unfinished inquiry", async (
   await expect(trigger).toBeFocused();
 });
 
+test("the first-screen address carries into the form and never into the web address", async ({ page }) => {
+  await gotoMarketingRoute(page, ownerHub);
+  const box = page.locator("#owner-address");
+  const sheet = page.getByRole("dialog");
+  const field = sheet.locator('[name="property_address"]');
+  await expect(box).not.toHaveAttribute("name", /.*/);
+  await box.fill("  123 Palm Ave  ");
+  await box.press("Enter");
+  await expect(sheet).toBeVisible();
+  await expect(field).toHaveValue("123 Palm Ave");
+  await expect(sheet.locator('[name="name"]')).toBeFocused();
+  expect(page.url()).not.toContain("Palm");
+  await page.keyboard.press("Escape");
+  await expect(page.locator(".owner-intro .g-button")).toBeFocused();
+  await box.fill("");
+  await page.locator(".owner-intro .g-button").click();
+  await expect(sheet).toBeVisible();
+  await expect(field).toHaveValue("123 Palm Ave");
+});
+
 test("menu dismisses outside, on Escape and at the desktop breakpoint", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await gotoMarketingRoute(page, ownerHub);

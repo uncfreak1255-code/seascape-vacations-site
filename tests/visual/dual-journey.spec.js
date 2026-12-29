@@ -123,16 +123,19 @@ test('the owner page leads with one photo, then a labeled example, and discloses
   await expect(page.locator('.owner-intro img')).toBeVisible();
   await expect(page.locator('.owner-intro')).not.toContainText(/\$|\d+%/);
   await expect(page.locator('.owner-intro .g-button')).toBeInViewport();
-  await expect(page.locator('#example-review .owner-sample-tag')).toHaveText('Made-up example review. Photos from Sarasota Luxe.');
+  await expect(page.locator('#example-review .owner-sample-tag')).toHaveText('Made-up example. Photos from Sarasota Luxe.');
   await expect(page.locator('#example-review')).not.toContainText(/\$|\d+%/);
-  const sections = page.locator('#example-review, #why-seascape, #homes, #what-we-do, #how-our-management-fee-works, #review');
+  const sections = page.locator('#example-review, #homes, #what-we-do, #how-our-management-fee-works, #review');
   expect(await sections.evaluateAll(nodes => nodes.map(node => node.id))).toEqual([
-    'example-review', 'why-seascape', 'homes', 'what-we-do', 'how-our-management-fee-works', 'review'
+    'example-review', 'homes', 'what-we-do', 'how-our-management-fee-works', 'review'
   ]);
   await expect(page.locator('#homes a[href^="/properties/"]').first()).toBeVisible();
-  await expect(page.locator('.owner-intro a')).toHaveCount(1);
+  await expect(page.locator('.owner-intro a')).toHaveCount(0);
+  await expect(page.locator('.owner-intro').getByRole('textbox', { name: 'Request a revenue review' })).toBeVisible();
   await page.locator('#how-our-management-fee-works summary').click();
   await expect(page.locator('.g-owner-fee-table')).toBeVisible();
+  await page.evaluate(() => { location.hash = 'why-seascape'; });
+  await expect(page.locator('#why-seascape')).toBeVisible();
   await page.evaluate(() => { location.hash = 'guides'; });
   await expect(page.locator('#guides .owner-link').first()).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize().width);
@@ -174,8 +177,12 @@ test('owner evidence stays with the home and the fees section opens to the exist
     const month = new Date(readAt).toLocaleDateString('en-US', {month:'long',year:'numeric',timeZone:'UTC'});
     await expect(caption).toContainText(month);
   }
-  const gap = await page.locator('.owner-copy').evaluate(hero =>
-    hero.querySelector('.g-button').getBoundingClientRect().top - hero.querySelector('p').getBoundingClientRect().bottom);
+  // The address box sits beside the copy on wide screens and below it on phones.
+  const gap = await page.locator('.owner-intro').evaluate(hero => {
+    const copy = hero.querySelector('.owner-copy').getBoundingClientRect();
+    const box = hero.querySelector('.owner-address').getBoundingClientRect();
+    return Math.max(box.left - copy.right, box.top - copy.bottom);
+  });
   expect(gap).toBeGreaterThanOrEqual(16);
   await page.goto('/property-management/#how-our-management-fee-works');
   await expect(page.locator('#fee-title')).toBeInViewport();

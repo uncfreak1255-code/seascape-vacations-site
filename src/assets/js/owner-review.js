@@ -27,11 +27,24 @@
         event.shiftKey || event.altKey || link.origin !== location.origin ||
         link.pathname !== location.pathname || link.hash !== '#owner-cta') return;
     event.preventDefault();
-    opener = link.closest('#guest-menu') ? document.querySelector('.g-menu-button') : link;
+    open(link.closest('#guest-menu') ? document.querySelector('.g-menu-button') : link);
+  });
+  function open(from) {
+    opener = from;
     // Keep attribution parameters and the underlying scroll position.
     returnY = window.scrollY;
     history.pushState(history.state, '', '#owner-cta');
     sync();
+  }
+  // The first-screen box carries the address into the one real form.
+  document.querySelector('[data-owner-address]')?.addEventListener('submit', event => {
+    event.preventDefault();
+    const [box, button] = event.target;
+    const typed = box.value.trim();
+    open(button);
+    if (!typed) return;
+    panel.querySelector('[name="property_address"]').value = typed;
+    panel.querySelector('[name="name"]').focus();
   });
   dismiss.addEventListener('click', () => sheet.close());
   sheet.addEventListener('click', event => {

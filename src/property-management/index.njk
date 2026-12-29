@@ -58,6 +58,7 @@ headExtra: |
   }
   </script>
 ---
+{% from "partials/ui-icon.njk" import uiIcon %}
 {% set homeCountWord = properties | length | numberWord %}
 {% set proofHome = properties | propertyBySlug("dockside-dreams") %}
 <div class="g-owner owner-hub" data-owner-page>
@@ -67,10 +68,14 @@ headExtra: |
       <div class="owner-copy">
         <h1 id="owner-title">Local vacation rental management</h1>
         <p>{{ homeCountWord | capitalize }} homes. One local team. The two owners run it themselves.</p>
-        <div class="owner-actions">
-          <a class="g-button" href="#owner-cta" data-track-event="owner_primary_cta_click" data-page-slug="property-management" data-placement="hero">Request a revenue review</a>
-        </div>
       </div>
+      <form class="owner-address" action="#owner-cta" data-owner-address>
+        <label for="owner-address">Request a revenue review</label>
+        <div>
+          <input id="owner-address" type="text" autocomplete="street-address" placeholder="Address or listing link">
+          <button class="g-button" type="submit" aria-label="Request a revenue review" data-track-event="owner_primary_cta_click" data-page-slug="property-management" data-placement="hero">{{ uiIcon("chevron-right") }}</button>
+        </div>
+      </form>
     </div>
   </section>
   <div class="owner-content">
@@ -101,7 +106,6 @@ headExtra: |
         </form>
       </aside>
     </div>
-    {% include "partials/owner-hub-why.njk" %}
     <section id="homes" aria-labelledby="homes-title">
       <h2 id="homes-title">The homes we manage</h2>
       <ul class="owner-homes" tabindex="0" aria-label="Homes we manage">
@@ -116,8 +120,9 @@ headExtra: |
     </section>
     {% include "partials/owner-fee-section.njk" %}
     <section id="faq" aria-labelledby="faq-title">
-      <h2 id="faq-title">What Gulf Coast owners usually ask first</h2>
+      <h2 id="faq-title">Questions</h2>
       <div>
+      {% include "partials/owner-hub-why.njk" %}
       {% include "partials/owner-management-faq.njk" %}
       <details>
         <summary>Owner guides</summary>
