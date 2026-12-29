@@ -91,6 +91,14 @@ async function processGuestCaptureRetryRecord(store, entry, injectedFetch) {
   const config = buildMailchimpConfig();
   const attempts = Math.max(0, Number(state.attempts) || 0) + 1;
   const base = { ...state, attempts, maxAttempts: MAX_TAG_RETRY_ATTEMPTS, updatedAt: new Date().toISOString() };
+  // Older queue rows did not distinguish a rejected request from a lost reply.
+  if (state.tagRejectionStatus !== 429) {
+    const manual = { ...state, state: CAPTURE_STATES.MANUAL_ATTENTION, reason: "retry_delivery_unknown", updatedAt: base.updatedAt };
+    await persistRetryState(store, revision, manual);
+    await archiveTerminalState(store, entry.key, manual);
+    console.error("guest_capture_retry_manual_attention", { key: entry.key, reason: manual.reason });
+    return { state: manual.state, key: entry.key };
+  }
   if (!config || !state.queueId || !state.audienceId || state.audienceId !== config.audienceId ||
       !state.subscriberHash || !Array.isArray(state.tags) || !state.tags.length || attempts > MAX_TAG_RETRY_ATTEMPTS) {
     const next = { ...base, state: CAPTURE_STATES.MANUAL_ATTENTION, reason: "retry_config_invalid" };
@@ -111,7 +119,7 @@ async function processGuestCaptureRetryRecord(store, entry, injectedFetch) {
       "POST", { tags: state.tags.map(name => ({ name, status: "active" })) }, injectedFetch);
     next = { ...base, state: CAPTURE_STATES.TAGGED, reason: "tag_retry_succeeded" };
   } catch (error) {
-    const ambiguous = !Number.isInteger(error.status);
+    const ambiguous = error?.status !== 429;
     next = { ...base, state: ambiguous || attempts >= MAX_TAG_RETRY_ATTEMPTS ? CAPTURE_STATES.MANUAL_ATTENTION : CAPTURE_STATES.RETRY_QUEUED,
       reason: ambiguous ? "retry_delivery_unknown" : "mailchimp_tags_sync_failed" };
   }
@@ -128,9 +136,13 @@ async function processGuestCaptureRetryRecord(store, entry, injectedFetch) {
 async function handleGuestCaptureRetries(event, _context, injectedStore, injectedFetch) {
   const store = resolveRetryStore(event, injectedStore);
   const listing = await store.list({ prefix: `${GUEST_CAPTURE_STATE_KEY_PREFIX}/retry/` });
-  const entries = Array.isArray(listing && listing.blobs)
-    ? listing.blobs.slice(0, MAX_RETRY_BATCH_SIZE)
-    : [];
+  // Rotate bounded batches each scheduled quarter hour so a blocked first
+  // batch cannot indefinitely hide later records in a stable listing.
+  const blobs = Array.isArray(listing && listing.blobs) ? [...listing.blobs] : [];
+  blobs.sort((a, b) => a.key < b.key ? -1 : a.key > b.key ? 1 : 0);
+  const batches = Math.max(1, Math.ceil(blobs.length / MAX_RETRY_BATCH_SIZE));
+  const start = (Math.floor(Date.now() / (15 * 60 * 1000)) % batches) * MAX_RETRY_BATCH_SIZE;
+  const entries = blobs.slice(start, start + MAX_RETRY_BATCH_SIZE);
   const settled = await Promise.allSettled(
     entries.map((entry) => processGuestCaptureRetryRecord(store, entry, injectedFetch))
   );
