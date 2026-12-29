@@ -18,7 +18,7 @@ test("docs-only performance runs keep the required job but execute no Lighthouse
       always: () => true
     });
   }
-  const expensive = job.steps.filter((step) => step.run && /npm ci|build-site\.js|lhci autorun|perf-ratchet\.js/.test(step.run));
+  const expensive = job.steps.filter((step) => step.run && /npm ci|build-site\.js|lhci autorun|budget-with-page-timing\.sh|perf-ratchet\.js/.test(step.run));
   assert.equal(expensive.length, 4);
   assert.equal(expensive.filter((step) => runs(step, false)).length, 0);
   assert.equal(expensive.filter((step) => runs(step, true)).length, 4);
@@ -107,7 +107,11 @@ test("performance budget keeps PR proof and full scheduled proof bounded", () =>
   assert.match(workflow, /cancel-in-progress:\s*true/);
   assert.match(workflow, /timeout-minutes:\s*\d+/);
   assert.match(workflow, /run:\s*node scripts\/enforcement\/build-site\.js/);
-  assert.match(workflow, /run:\s*npx --no-install lhci autorun --config=\.\/lighthouserc\.js/);
+  assert.match(workflow, /run:\s*bash scripts\/perf\/budget-with-page-timing\.sh/);
+  assert.match(
+    fs.readFileSync(path.join(projectRoot, "scripts/perf/budget-with-page-timing.sh"), "utf8"),
+    /npx --no-install lhci autorun --config=\.\/lighthouserc\.js/
+  );
   assert.match(workflow, /run:\s*node scripts\/perf\/perf-ratchet\.js/);
   // performance-budget is a required status check on main (decision
   // 2026-09-24). A required check that only runs when a paths filter matches
@@ -144,7 +148,7 @@ test("CI speed lane keeps the gates on hosted runners without an npm cache", () 
   assert.match(visual, /- run: node scripts\/enforcement\/capture-visual-proof\.js\n\s+if: failure\(\)/);
   assert.match(visual, /name: Upload visual proof bundle\n\s+if: failure\(\)/);
   assert.match(performance, /run:\s*node scripts\/enforcement\/build-site\.js/);
-  assert.match(performance, /run:\s*npx --no-install lhci autorun --config=\.\/lighthouserc\.js/);
+  assert.match(performance, /run:\s*bash scripts\/perf\/budget-with-page-timing\.sh/);
   // Lighthouse and the release checks need no Mac pixels, so neither may
   // queue on the single Mac runner behind the visual gate.
   for (const workflow of [release, performance]) {
@@ -352,24 +356,34 @@ test("page timing blocks build regressions and checks production only on the dai
   const workflow = require("js-yaml").load(readWorkflow("performance-budget.yml"));
   const job = workflow.jobs["performance-budget"];
   const browser = job.steps.find((step) => step.id === "page_browser");
-  const checks = job.steps.filter((step) => step.run?.includes("scripts/perf/page-load.js"));
-  assert.equal(checks.length, 2);
+  const budget = job.steps.find((step) => step.run === "bash scripts/perf/budget-with-page-timing.sh");
+  const live = job.steps.filter((step) => step.run?.includes("scripts/perf/page-load.js"));
+  const script = fs.readFileSync(path.join(projectRoot, "scripts/perf/budget-with-page-timing.sh"), "utf8");
+  assert.ok(browser && budget, "the budget step and the Chromium install must both exist");
+  // The built-page check runs inside the budget step, beside Lighthouse.
+  assert.match(script, /node scripts\/perf\/page-load\.js > page-loads\.json/);
+  assert.match(script, /GITHUB_EVENT_NAME:-}" != "schedule"/);
+  assert.match(script, /PAGE_BROWSER_OUTCOME:-}" = "success"/);
+  assert.equal(budget.env?.PAGE_BROWSER_OUTCOME, "$" + "{{ steps.page_browser.outcome }}");
+  assert.equal(live.length, 1, "only the daily live check calls page-load.js directly");
+  assert.match(live[0].run, /^node scripts\/perf\/page-load\.js --origin https:\/\/seascape-vacations\.com > page-loads\.json$/);
   assert.match(browser.run, /playwright install .*chromium/);
   assert.notEqual(job["continue-on-error"], true);
-  for (const step of checks) {
+  for (const step of [budget, ...live]) {
     assert.equal(step["continue-on-error"], undefined);
-    assert.ok(job.steps.indexOf(step) > job.steps.indexOf(browser));
-    assert.match(step.run, /^node scripts\/perf\/page-load.js( --origin https:\/\/seascape-vacations\.com)? > page-loads.json$/);
   }
+  assert.ok(job.steps.indexOf(budget) > job.steps.indexOf(browser));
+  assert.ok(job.steps.indexOf(live[0]) > job.steps.indexOf(browser));
   for (const [event, full, expected] of [
-    ["pull_request", false, []], ["pull_request", true, ["build"]],
-    ["workflow_dispatch", true, ["build"]], ["schedule", true, ["live"]],
+    ["pull_request", false, []], ["pull_request", true, []],
+    ["workflow_dispatch", true, []], ["schedule", true, ["live"]],
   ]) {
     const ctx = { github: { event_name: event }, cancelled: () => false,
       steps: { performance_scope: { outputs: { run_lighthouse: String(full) } } } };
     const runs = (step) => require("node:vm").runInNewContext(step.if, ctx);
     assert.equal(runs(browser), full);
     ctx.steps.page_browser = { outcome: full ? "success" : "skipped" };
-    assert.deepEqual(checks.filter(runs).map((step) => step.run.includes("--origin") ? "live" : "build"), expected);
+    assert.deepEqual(live.filter(runs).map(() => "live"), expected);
+    assert.equal(runs(budget), full);
   }
 });
