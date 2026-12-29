@@ -72,6 +72,7 @@ Before recommending site work, capture this block:
 | Search fit | Why this URL should own the query, what conversion it should drive, or why the idea should be killed/deferred. |
 | Local/GBP proof | GBP/category/NAP/map-pack note for local or owner-management intent; otherwise explain why it is `N/A`. |
 | AEO/readback note | AEO score, AI-answer readback, or why it is `N/A` for this route. |
+| OpenSEO evidence | Guides only: report id or tool read, `YYYY-MM-DD`, then the decision it informed; or `skipped:` and why a small fix needed none. |
 | Recommendation | `keep`, `improve`, `noindex`, `redirect`, or `consolidate`, plus the exact source edit only if the gate allows work. |
 
 If the competitor read cannot name the keyword, live winners, and Seascape gap,

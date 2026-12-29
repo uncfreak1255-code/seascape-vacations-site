@@ -49,7 +49,7 @@ test("a guide brief must name dated OpenSEO evidence or a reasoned skip", () => 
     "skipped: corrects one closing time only",
   ]) assert.equal(findOpenSeoEvidenceProblem(gate0With(good)), "", good);
 
-  for (const bad of ["", "TBD", "OpenSEO was used", `Report ${REPORT}`, "skipped:", "skipped: not needed", "good keywords, 2026-12-29"]) {
+  for (const bad of ["", "TBD", "OpenSEO was used", `Report ${REPORT}`, "skipped:", "skipped: not needed", "good keywords, 2026-12-29", "get_report, 2026-12-29", "get_report, 2026-12-29: keep"]) {
     assert.match(findOpenSeoEvidenceProblem(gate0With(bad)), /OpenSEO evidence/, bad);
   }
 });
@@ -74,6 +74,7 @@ test("the release gate blocks a guide change without OpenSEO evidence and leaves
 
   assert.throws(() => run("", "src/guides/example.html"), /OpenSEO evidence/);
   assert.equal(run(`Report ${REPORT}, 2026-12-29: lead with the pick`, "src/guides/example.html").status, "passed");
+  assert.throws(() => run("get_report, 2026-01-02: lead with the pick", "src/guides/example.html"), /older than 90 days/);
   assert.equal(run("", "src/stays/example.njk").status, "passed");
 });
 

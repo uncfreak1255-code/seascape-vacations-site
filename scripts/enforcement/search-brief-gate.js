@@ -63,6 +63,7 @@ const REQUIRED_NAMED_CHECKS = [
 ];
 const GUIDE_PATH_PATTERN = /^src\/guides\/.+\.(html|njk)$/i;
 const OPENSEO_FIELD = "OpenSEO evidence";
+const OPENSEO_MAX_AGE_DAYS = 90;
 const REPORT_ID_PATTERN = /\b[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}\b/i;
 const OPENSEO_READ_PATTERN = /\b(?:get|research|inspect|list|find|run)_[a-z_]+\b/i;
 const OPENSEO_SKIP_PATTERN = /^skipped:\s*(.*)$/i;
@@ -433,7 +434,20 @@ function findOpenSeoEvidenceProblem(briefContent) {
   if (!REPORT_ID_PATTERN.test(value) && !OPENSEO_READ_PATTERN.test(value)) {
     return `${OPENSEO_FIELD} (name the report id or the tool read)`;
   }
-  return DATE_TOKEN_PATTERN.test(value) ? "" : `${OPENSEO_FIELD} (add the YYYY-MM-DD date)`;
+  const date = value.match(DATE_TOKEN_PATTERN);
+  if (!date) {
+    return `${OPENSEO_FIELD} (add the YYYY-MM-DD date)`;
+  }
+  const decision = value.slice(date.index + date[0].length).split(/[^\w'-]+/).filter(Boolean);
+  if (decision.length < 3) {
+    return `${OPENSEO_FIELD} (after the date, say what it decided)`;
+  }
+  // Compared with the brief's own SERP date, not today, so a finished PR never expires.
+  const observed = rows.find(({ field }) => field.toLowerCase() === "serp observed date");
+  const ageDays = observed ? (Date.parse(observed.value) - Date.parse(date[0])) / 86400000 : 0;
+  return ageDays > OPENSEO_MAX_AGE_DAYS
+    ? `${OPENSEO_FIELD} (older than ${OPENSEO_MAX_AGE_DAYS} days at the SERP observed date)`
+    : "";
 }
 
 function assertGuideOpenSeoEvidence(rootDir, searchDecisionFiles, changedBriefFiles) {

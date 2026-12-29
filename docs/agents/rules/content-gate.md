@@ -57,11 +57,13 @@ included, and never ask him which keywords to use:
    and saved OpenSEO reports. These are free.
 2. If they do not show what people search, what they ask and who ranks now, run
    a lookup within the cost boundary in `docs/process/openseo.md` and save it as
-   a report.
+   a report. Where that boundary says ask first, ask Sawyer to approve the cost
+   and say what the free evidence cannot answer.
 3. Decide which searches the guide should win, which questions it must answer
    and which sections must stay, before choosing copy or layout.
 4. Record it in the brief's Gate 0 `OpenSEO evidence` row. A small factual,
-   safety or typo fix writes `skipped:` and the reason instead.
+   safety or typo fix writes `skipped:` and the reason instead. A rewrite or
+   redesign never skips, and a reviewer treats a skip on one as a blocker.
 
 The release check fails a guide change whose text changed and whose brief lacks
 that row. It cannot see a layout-only change, so follow the steps there too.
