@@ -1,7 +1,8 @@
-# Brief: the owner page shows an example review
+# Brief: the simpler owner page
 
 - lifecycle: completed — source change landed in #1375, requested by Sawyer on December 26 under the standing design authority. Not yet proof of deployment or lift.
 - task scope: add an example review to `/property-management/`, directly below the unchanged photo, headline and button. A repair example opens the "Why" section. In a second round the same day, Sawyer asked for the page to save space the way professional sites do, so each service is one sentence, the fee terms sit in one disclosure, four questions show with the rest folded, the homes are photos and two repeated review buttons are gone. The form fields, fee amounts and terms, title, meta description and FAQ schema stay as they are. Three working prototypes were built through `docs/design/idea-first.md` and ranked against the current page by a judge who did not know which was which. The judge's first choice opened with the example. Sawyer saw it and chose on December 26 to keep the photo, headline and button on top with the example right below. In the second round three tighter versions and the live page went to a new judge, unlabeled. It ranked the version with the photo example and visible homes first at 62 percent confidence over the next one, and the live page last at about 95 percent. Its hero address box was removed on the judge's advice, and the final page with the plain button was not judged again. In a third round Sawyer asked for a bolder page and told the agent to decide from what leading managers do. Six owner pages were photographed on phone and desktop (Evolve, AvantStay, Casago, Fairly, Portoro, Vacasa): all six name the service plainly in the headline, five open on a photograph, four of them of homes, and all six have one main action. No public evidence shows which layout converts better. Three bolder versions were built; a fresh judge, unlabeled, put the full-photo version first and the live page last. That version was built here with the plain headline and button and no address box. The built page was not judged again. No Figma file was used. On December 29 Sawyer asked for the clean, simple feel of the leading managers: each service is now one line, the large fee figures, blue band and closing photo are gone, the guides fold into the questions, and the hero has one button. Later that day he said the page still had too much explaining and asked whether it was for search. Search Console, 2026-09-26 to 2026-12-26, read through local OpenSEO on December 29: the clean URL had 0 clicks and 627 impressions at position 9.9, and nearly every listed query was a search for the Seascape name. No body section earns a click, so section headings became a few words, services became labels, and the "Why" answer moved into the questions. The search phrases stay in the title, meta description, H1 and fee table. The same day he pointed at a leading manager's first screen, a photo with a short headline and one address box, so the hero button became an address box that opens the same form with the address filled in. It replaces the judge's earlier advice against asking for an address first. Four of our own photos were tried behind it and Dockside Dreams at dusk stayed.
+- example review removed: later on December 29 Sawyer said he did not understand the before and after or its made-up label. The section was cut and the homes moved up. Mentions of the example above record the earlier plan, not the page.
 - completion or successor: #1375; the page-ledger verdict is due 2027-02-08
 
 ## Content Gate Inputs
@@ -14,7 +15,7 @@
 - offer claim: `seascape-hub/context/owner-offer.md` section 7: the 48-hour revenue review, a one-page review of the listing or statement
 - required internal links: /property-management/vacation-rental-management-fees-florida/, /property-management/switch-vacation-rental-management-company/, /about-us/, /reviews/
 - CTA target: `#owner-cta`, the unchanged `owner-revenue-teardown` form
-- anti-claims: no income, occupancy or savings figure; no forecast; no guarantee; the example is always labeled as made up; no fee figure in the first screen; no promise that an owner approves a repair cost first; the money part is offered only for a home we could take, with full bookings and payouts (`seascape-hub/decisions/2026-12-26-listing-only-owner-review.md`)
+- anti-claims: no income, occupancy or savings figure; no forecast; no guarantee; no made-up example; no fee figure in the first screen; no promise that an owner approves a repair cost first; the money part is offered only for a home we could take, with full bookings and payouts (`seascape-hub/decisions/2026-12-26-listing-only-owner-review.md`)
 
 ## Why This Batch
 
@@ -24,7 +25,7 @@
 
 ## Experiment And Readback Contract
 
-- hypothesis: an owner who can read what the review looks like is more willing to ask for one
+- hypothesis: an owner who sees real homes and one simple box is more willing to ask for a review
 - primary event: owner_form_submit
 - guardrail event: owner_form_start
 - entry criteria: the change is live on production
@@ -48,13 +49,13 @@
 | Search fit | Title, meta description, H1 and the fee table caption keep the search wording |
 | Local/GBP proof | The Google profile links here and brought 15 of the 15 clicks in the window; the profile is not edited |
 | AEO/readback note | The fee section and the visible FAQ with its matching schema are unchanged |
-| Recommendation | Show a labeled example review first, then ask |
+| Recommendation | Lead with a real home and one address box, then the homes we manage |
 | Attack status | completed |
 | Query variants inspected | vacation rental property management Bradenton Sarasota Florida owners |
 | SERP source | Firecrawl search, observed 2026-12-26 |
 | Competitor URLs inspected | https://skyrun.com/bradenton/management and the edgepmgt.com guide to Bradenton vacation rental management companies |
-| Content gap and Seascape answer | Owners cannot see what a free review contains; the page now shows one |
-| Design/format strategy | Two photos, before and after, are the first section after the unchanged hero; the repair example is the first question |
+| Content gap and Seascape answer | Managers explain a lot before asking; this page shows real homes and one box |
+| Design/format strategy | The managed homes are the first section after the hero; the repair example is the first question |
 | Seascape proof available | Eight managed homes, two named owners, published fee terms and the approved 48-hour review |
 | Tools/plugins used | Search Console and GA4 through local OpenSEO, Firecrawl, Playwright captures, two independent judges. For saving space, phone pages of Evolve, onefinestay, Opendoor and Pacaso were measured: they are longer than ours but say less at a time (Evolve's median paragraph is 10 words, ours was 25) |
 | Decision and reason | Keep the current hero and add the example review below it, as Sawyer chose. The judge had ranked an example-first page first at about 55 percent confidence, with the repair version close behind, so its repair example was added. The tighter page then won the second round described in the task scope. |
@@ -70,21 +71,21 @@
 ## Source And Proof Constraints
 
 - property truth needed: home count and city names from the catalog
-- owner proof asset needed: none; the example is labeled, with photos from Sarasota Luxe
+- owner proof asset needed: none
 - claims that are off-limits: see anti-claims
 - Seascape-specific proof or local experience this page can add beyond generic competitor coverage: what the review says, who does which job, and what happens when something breaks
 
 ## Page Builder Tasks
 
-- source files likely to change: `src/property-management/index.njk`, `src/_includes/partials/owner-sample-review.njk`, `src/_includes/partials/owner-hub-why.njk`, `src/_includes/partials/owner-editorial-proof.njk`, `src/_includes/partials/owner-hub-service-rows.njk`, `src/_includes/partials/owner-fee-section.njk`, `src/_includes/partials/owner-management-faq.njk`, `src/css/owner-hub.css`
+- source files likely to change: `src/property-management/index.njk`, `src/_includes/partials/owner-hub-why.njk`, `src/_includes/partials/owner-editorial-proof.njk`, `src/_includes/partials/owner-hub-service-rows.njk`, `src/_includes/partials/owner-fee-section.njk`, `src/_includes/partials/owner-management-faq.njk`, `src/css/owner-hub.css`
 - redirect or schema work: `dateModified` only
-- photo weight: the example and homes row use 480-pixel copies from `node scripts/prepare-property-photos.js --owner-page`; the example's second photo uses the 800-pixel copy
+- photo weight: the homes row uses 480-pixel copies from `node scripts/prepare-property-photos.js --owner-page`
 - internal-link or CTA work: the `fee-section` and `guides` button placements are removed; the rest are kept
 - money CTA and downstream tracking event to verify: `owner_primary_cta_click` with placement `hero`, then `owner_form_start`
 
 ## Voice Editor Checklist
 
-- tone risks: the example must not read as a real customer
+- tone risks: short labels must still say something
 - generic or mechanical patterns to kill: claims about being local without a fact behind them
 - proof or specificity checks: each repair step matches a service row, the FAQ or the fee terms
 - customer wording kept where it sounds natural; SEO-tool phrasing removed where it sounds manufactured
