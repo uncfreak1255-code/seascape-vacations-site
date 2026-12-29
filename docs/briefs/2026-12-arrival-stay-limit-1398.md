@@ -1,13 +1,14 @@
 # How long can I stay if I arrive that day?
 
-- lifecycle: active
+- lifecycle: completed
+- source: [dd33e34a](https://github.com/uncfreak1255-code/seascape-vacations-site/commit/dd33e34a7b91f2b6255a150c70e665b6390fec19). [Site #1398](https://github.com/uncfreak1255-code/seascape-vacations-site/issues/1398) records the release and live checks.
 - task scope: Site #1398. Correct the answer on all eight home pages and in availability search. Keep the existing booking controls and the read-only contract in #1204.
 - persona: a guest with a long trip in mind who can move the departure date
 - primary keyword: none. This is a booking accuracy fix.
 - secondary keywords: none
 - audience pattern: a guest chooses an arrival or opens a saved trip, then needs to know which departure dates can work
 - proof source: the public booking engine calendar for the arrival date. On December 29, 2026 the booking page kept March 22 through April 15 at Sarasota Luxe and cleared April 16. See #1398 for two more pairs.
-- required internal links: keep the existing home and search links
+- required internal links: /properties/, /properties/sarasota-luxe/, /properties/relaxing-oasis/, /properties/bradenton-pool-home/
 - CTA target: edit the departure in the existing calendar. Keep the group size and check the new dates before checkout.
 - anti-claims: a stay above the limit is not proof of a reservation by another guest. A shorter stay still has to pass every other calendar rule. Do not promise a price or an open home.
 
