@@ -347,3 +347,29 @@ test("pricing proof runs on Live Smoke and pricing changes retain the issue", ()
   }
   checkIssue(["README.md"], "Fixes #1");
 });
+
+test("page timing blocks build regressions and checks production only on the daily schedule", () => {
+  const workflow = require("js-yaml").load(readWorkflow("performance-budget.yml"));
+  const job = workflow.jobs["performance-budget"];
+  const browser = job.steps.find((step) => step.id === "page_browser");
+  const checks = job.steps.filter((step) => step.run?.includes("scripts/perf/page-load.js"));
+  assert.equal(checks.length, 2);
+  assert.match(browser.run, /playwright install .*chromium/);
+  assert.notEqual(job["continue-on-error"], true);
+  for (const step of checks) {
+    assert.equal(step["continue-on-error"], undefined);
+    assert.ok(job.steps.indexOf(step) > job.steps.indexOf(browser));
+    assert.match(step.run, /^node scripts\/perf\/page-load.js( --origin https:\/\/seascape-vacations\.com)? > page-loads.json$/);
+  }
+  for (const [event, full, expected] of [
+    ["pull_request", false, []], ["pull_request", true, ["build"]],
+    ["workflow_dispatch", true, ["build"]], ["schedule", true, ["live"]],
+  ]) {
+    const ctx = { github: { event_name: event }, cancelled: () => false,
+      steps: { performance_scope: { outputs: { run_lighthouse: String(full) } } } };
+    const runs = (step) => require("node:vm").runInNewContext(step.if, ctx);
+    assert.equal(runs(browser), full);
+    ctx.steps.page_browser = { outcome: full ? "success" : "skipped" };
+    assert.deepEqual(checks.filter(runs).map((step) => step.run.includes("--origin") ? "live" : "build"), expected);
+  }
+});
