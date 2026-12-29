@@ -16,7 +16,7 @@ function auditPages(pages, today) {
     Number.isFinite(Date.parse(value)) && new Date(value).toISOString().startsWith(value);
   for (const row of pages) {
     if (row.verdict === "replaced") continue;
-    if (!row.baseline?.trim() || !date(row.verdictDue)) {
+    if (!row.baseline?.trim() || !date(row.verdictDue) || (row.finalVerdictDue && !date(row.finalVerdictDue))) {
       throw new Error(row.route + " needs a baseline and verdict deadline");
     }
     const published = row.shipped || row.live;
@@ -25,6 +25,7 @@ function auditPages(pages, today) {
       if (!published || !row.verdictNote?.trim() || !date(row.verdictDate) || row.verdictDate < published) {
         throw new Error(row.route + " needs a dated verdict with evidence after publication");
       }
+      if (row.verdictDate < row.finalVerdictDue && row.finalVerdictDue <= today) due.push(row.route);
     } else if (row.verdictDue <= today) {
       (published ? due : unpublished).push(row.route);
     }

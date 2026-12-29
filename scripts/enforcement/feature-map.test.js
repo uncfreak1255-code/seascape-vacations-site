@@ -15,6 +15,15 @@ test("replay #994: the published homepage at 9376072e lacked baseline and deadli
   audit(readPageLedger().pages);
 });
 
+test("replay #1391: the Sarasota interim result cannot clear the later final deadline", () => {
+  const row = { route: "/guides/sarasota-area-guide/", baseline: "Position about 42",
+    shipped: "2026-11-19", verdictDue: "2026-11-30", finalVerdictDue: "2026-12-21",
+    verdict: "keep-no-lift", verdictDate: "2026-11-29", verdictNote: "Watch the 50 line at the final." };
+  assert.deepEqual(auditPages([row], "2026-12-20").due, []);
+  assert.deepEqual(auditPages([row], "2026-12-21").due, [row.route]);
+  assert.deepEqual(auditPages([{ ...row, verdictDate: "2026-12-21" }], "2026-12-29").due, []);
+});
+
 test("feature map covers every discovered desktop and phone case exactly once", () => {
   const cases = featureMap();
   const pairs = discover();
