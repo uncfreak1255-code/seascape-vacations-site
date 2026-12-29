@@ -1,0 +1,29 @@
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const { featureMap, discover, checkCoverage, checkReport } = require("./feature-map");
+
+test("feature map covers every discovered desktop and phone case exactly once", () => {
+  const cases = featureMap();
+  const pairs = discover();
+  checkCoverage(cases, pairs);
+  const stale = new Map(cases);
+  stale.delete(pairs[0].title);
+  stale.set("obsolete journey", "booking.md");
+  assert.throws(() => checkCoverage(stale, pairs), /Unmapped/);
+  assert.throws(() => checkCoverage(cases, pairs.slice(1)), /Missing from browser/);
+  assert.throws(() => checkCoverage(cases, pairs.concat(pairs[0])), /duplicate/);
+});
+
+test("green runner status cannot hide a missing, skipped, retried or uncleared journey", () => {
+  const pair = { id: "x", title: "signup", target: "mobile-chromium", titlePath: ["signup"] };
+  const attempt = { cleanup: "complete" };
+  const result = { id: "x", targetId: pair.target, titlePath: pair.titlePath, status: "passed", attempts: [attempt] };
+  const verify = results => checkReport([pair], { status: "passed", exitCode: 0, results });
+  verify([result]);
+  assert.throws(() => verify([]), /Missing results/);
+  assert.throws(() => verify([result, result]), /repeated/);
+  for (const defect of [{ status: "skipped" }, { attempts: [attempt, attempt] },
+    { attempts: [{ cleanup: "failed" }] }, { targetId: "desktop-chromium" }]) {
+    assert.throws(() => verify([{ ...result, ...defect }]), /signup/);
+  }
+});
