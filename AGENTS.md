@@ -135,6 +135,8 @@ The box for guides is `docs/design/guides.md`.
 
 ## Testing
 
+- For agent rules, run `npm run test:rules`. It replays past failures against
+  current checks without building the site. See [coverage and limits](docs/process/site-rule-proof.md).
 - Fast gates: `npm run lint:content` for copy-only work; `npm run build` (worktree
   lock, optional projection check, Eleventy, availability validation) for structural
   source work.
