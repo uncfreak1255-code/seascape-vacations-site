@@ -127,8 +127,14 @@
                 (params.placement === "sticky_book_bar" || params.placement === "mobile_cta_bar") &&
                 pathname === "/stays/vacation-rentals-near-anna-maria-island/") return true;
 {%- endif %}
+{%- if page.url == "/guides/best-time-visit-anna-maria-island/" %}
             return eventName === "guide_book_direct_click" && params.placement === "best_time_season_choice" &&
                 /^\/stays\/(anna-maria-island-vacation-rentals|large-group-vacation-rentals-bradenton)\/$/.test(pathname);
+{%- elif page.url == "/stays/anna-maria-island-vacation-rentals/" or page.url == "/stays/large-group-vacation-rentals-bradenton/" %}
+            return eventName === "guide_book_direct_click" && params.placement === "best_time_season_choice" && pathname === "{{ page.url }}";
+{%- else %}
+            return false;
+{%- endif %}
         }
         function stageGuideCard(eventName, params) {
             if (typeof params.event_callback !== "function") return false;
