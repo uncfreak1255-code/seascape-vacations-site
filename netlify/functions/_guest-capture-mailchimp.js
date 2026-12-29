@@ -78,6 +78,7 @@ async function submitToMailchimpApi(payload, receipt, config, injectedFetch) {
   const warnings = [];
   const event = buildGuestMailchimpEvent(receipt);
   let appliedTags = [];
+  let tagRejectionStatus;
 
   if (firstName) {
     mergeFields.FNAME = firstName;
@@ -118,6 +119,8 @@ async function submitToMailchimpApi(payload, receipt, config, injectedFetch) {
       console.error("mailchimp_tags_sync_failed", {
         message: error && error.message ? error.message : String(error)
       });
+      // A timeout or server error can arrive after the provider applied the tags.
+      if (error?.status === 429) tagRejectionStatus = 429;
       warnings.push("mailchimp_tags_sync_failed");
     }
   }
@@ -143,6 +146,7 @@ async function submitToMailchimpApi(payload, receipt, config, injectedFetch) {
     mode: "marketing_api",
     warnings,
     tags: appliedTags,
+    tagRejectionStatus,
     eventName: event ? event.name : MAILCHIMP_EVENT_NAME,
     subscriberHash
   };

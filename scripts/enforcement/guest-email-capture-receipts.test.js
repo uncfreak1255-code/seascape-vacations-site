@@ -119,7 +119,7 @@ function buildMailchimpFetch({ failTags = false, calls = [] } = {}) {
     if (parsed.pathname.endsWith("/tags") && failTags) {
       return {
         ok: false,
-        status: 500,
+        status: 429,
         async text() {
           return JSON.stringify({ detail: "tag sync failed" });
         }
@@ -710,7 +710,7 @@ test("guest email capture durably queues tag failure without claiming tagged suc
         if (parsed.pathname.endsWith("/tags")) {
           return {
             ok: false,
-            status: 500,
+            status: 429,
             async text() {
               return JSON.stringify({ detail: "tag sync failed" });
             }
@@ -782,7 +782,7 @@ test("duplicate submission preserves the durable retry without another contact u
     if (parsed.pathname.endsWith("/tags")) {
       return {
         ok: false,
-        status: 500,
+        status: 429,
         async text() {
           return JSON.stringify({ detail: "tag sync failed" });
         }
