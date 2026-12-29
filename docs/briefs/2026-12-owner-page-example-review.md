@@ -48,7 +48,7 @@
 | Seascape gap | The page asked for an address before showing what comes back |
 | Search fit | Title, meta description, H1 and the fee table caption keep the search wording |
 | Local/GBP proof | The Google profile links here and brought 15 of the 15 clicks in the window; the profile is not edited |
-| AEO/readback note | The fee section and the visible FAQ with its matching schema are unchanged |
+| AEO/readback note | The fee statement is unchanged. On 2026-12-29 the FAQ was rewritten around the questions other managers' owner FAQs answer (Vacasa, SkyRun Anna Maria, Island Real, Evolve, read 2026-12-29). Kept: a buyer's question on comparing fees and services, because long question-style searches already show this page (12 impressions, position 2.3, 2026-06-26 to 2026-12-26). Added: switching with guests booked, who pays for cleaning, licenses, where we manage. Removed: market support, what to read, remote managers, full-service list. Google stopped showing FAQ rich results on 2026-05-07, so the markup only mirrors the visible answers |
 | Recommendation | Lead with a real home and one address box, then the homes we manage |
 | Attack status | completed |
 | Query variants inspected | vacation rental property management Bradenton Sarasota Florida owners |
@@ -78,7 +78,8 @@
 ## Page Builder Tasks
 
 - source files likely to change: `src/property-management/index.njk`, `src/_includes/partials/owner-hub-why.njk`, `src/_includes/partials/owner-editorial-proof.njk`, `src/_includes/partials/owner-hub-service-rows.njk`, `src/_includes/partials/owner-fee-section.njk`, `src/_includes/partials/owner-management-faq.njk`, `src/css/owner-hub.css`
-- redirect or schema work: `dateModified` only
+- redirect or schema work: `dateModified`, and `FAQPage` kept word for word with the visible answers
+- questions left out until Sawyer or Patrick settles the answer: owner stays, guest damage, insurance, who keeps the listing and reviews on leaving, start-up time
 - photo weight: the homes row uses 480-pixel copies from `node scripts/prepare-property-photos.js --owner-page`
 - internal-link or CTA work: the `fee-section` and `guides` button placements are removed; the rest are kept
 - money CTA and downstream tracking event to verify: `owner_primary_cta_click` with placement `hero`, then `owner_form_start`
