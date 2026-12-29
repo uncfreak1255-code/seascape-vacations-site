@@ -2,7 +2,7 @@
 # Seascape SEO Strategy Refresh
 
 Date: 2026-04-18
-Refreshes: `docs/plans/2026-04-01-seo-strategy.md`
+Refreshes: [April 1](2026-04-01-seo-strategy.md)
 Grounded in:
 - `docs/reports/2026-04-18-full-seo-audit.md`
 - `docs/reports/2026-04-18-seo-action-plan.md`

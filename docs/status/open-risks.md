@@ -19,7 +19,7 @@
 Spec: keep high-level strategy tied to the current `docs/status/next-batch.md`
 receipt, but do not treat per-URL index-loss, 404, or legacy-Google-residue
 claims as fully measured until the missing GSC Pages export is captured.
-`rank-tracker-latest.md` says the GSC Performance and Indexing totals were
+`docs/reports/rank-tracker-2026-06-03.md` (formerly `rank-tracker-latest.md`) says the GSC Performance and Indexing totals were
 pulled, but the GSC Pages tab and Compare mode were not pullable, leaving the
 dropped URL set and new 404 list unenumerated. That means the next useful
 action belongs in `seascape-analytics` or a manual Search Console export:
