@@ -34,10 +34,8 @@ test("committed review data carries first names only", () => {
   assert.deepEqual(withSurname, [], "store each review author as guestFirstName(author)");
 });
 
-// seoPages.json still holds three full names on one stay page. Changing that file needs a search
-// brief (scripts/enforcement/search-brief-gate.js), so it is tracked in issue #1271. This ceiling
-// only goes down: lower it when those names are fixed, and never raise it.
-const SEO_PAGE_FULL_NAME_CEILING = 3;
+// The last three full names on a stay page were removed for issue #1271. Never raise this ceiling.
+const SEO_PAGE_FULL_NAME_CEILING = 0;
 
 test("search page review data does not gain more full names", () => {
   let fullNames = 0;

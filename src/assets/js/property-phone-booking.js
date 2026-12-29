@@ -35,22 +35,21 @@
     var words = { open: length + ' · open', 'needs-guests': length + ' · open', pending: length + ' · checking', booked: 'Booked at this home', restricted: 'Not available for these dates', invalid: 'Choose different dates' };
     lineDates.textContent = dates || 'Add your dates';
     lineNote.textContent = !dates ? 'See which nights are open' : words[state] || length;
+    var limit = form.dataset.maximumStay;
+    if (dates && limit) lineNote.textContent = limit === '60' ? 'Check up to 60 nights at a time' : limit + '-night limit for these dates';
     lineGuests.textContent = sheets.trip.guests() || 'Add guests';
   }
   new MutationObserver(rows).observe(form, { attributes: true, attributeFilter: ['data-availability-state', 'data-notice'] });
   form.addEventListener('input', rows); form.addEventListener('change', rows);
   rows();
 
-  // The next stays this home can take, from the calendar already on screen: every night open, check-in and check-out
-  // allowed, at least the minimum stay. A trip already chosen sets the length and, when it is booked, where to look from.
   function nextStays(nights, today) {
     var chosen = arrive.value && depart.value && arrive.value >= today, found = [];
     var date = chosen && form.dataset.availabilityState === 'booked' ? arrive.value : addDays(today, 1);
     var wanted = chosen ? count(arrive.value, depart.value) : 0;
     while (found.length < 3 && nights[date]) {
-      var first = nights[date], length = Math.max(wanted, first.minimumStay || 1), end = addDays(date, length), ok = first.open && first.checkIn && length <= 60;
-      for (var i = 0; ok && i < length; i++) { var night = nights[addDays(date, i)]; ok = !!night && night.open; }
-      if (ok && nights[end] && nights[end].checkOut) { found.push([date, end]); date = end; } else date = addDays(date, 1);
+      var length = Math.max(wanted, nights[date].minimumStay || 1), end = addDays(date, length);
+      if (calendar.canStay(date, end, nights)) { found.push([date, end]); date = end; } else date = addDays(date, 1);
     }
     return found;
   }
@@ -96,8 +95,7 @@
     if (asking) { asking.abort(); asking = null; }
     delete view.cal.trip.dataset.stayPriced;
     var party = Number(guests.value), limit = Number(form.dataset.confirmAbove || form.dataset.maxGuests);
-    if (!phone.matches || !view.nights || !view.start || !view.end || !party || party > limit) return;
-    for (var d = view.start; d < view.end; d = addDays(d, 1)) if (!view.nights[d] || !view.nights[d].open) return;
+    if (!phone.matches || !calendar.canStay(view.start, view.end, view.nights) || !party || party > limit) return;
     var trip = new URLSearchParams({ home: form.dataset.propertySlug, arrive: view.start, depart: view.end, guests: party }).toString();
     function show(price) {
       var line = view.cal.trip, before = price.beforeTax > 0 && price.beforeTax < price.total;
