@@ -37,7 +37,6 @@
 .g-collection-end{display:block;margin-top:30px}
 .g-collection-end .g-button{margin-top:8px}
 .g-organizer,.g-local{grid-template-columns:1fr;gap:36px}
-.g-organizer h2,.g-local h2{font-size:36px}
 .g-organizer li{gap:20px}
 .g-organizer h3{font-size:23px}
 .g-guide-list a{font-size:25px}

@@ -1,8 +1,8 @@
 # Brief: Seascape Vacations reviews page (Florida identity)
 
-- lifecycle: active
+- lifecycle: completed
 - task scope: new indexable `/reviews/` page that wins the branded query "Seascape Vacations reviews" for the Bradenton/Sarasota, Florida manager, plus small inbound links and machine-surface disambiguation. Not an analytics-gated expansion batch.
-- completion or successor: not complete until this source change merges
+- completion or successor: The page merged in #1034. The first-name update merged in #1275.
 
 ## Content Gate Inputs
 

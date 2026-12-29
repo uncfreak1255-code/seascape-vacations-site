@@ -1,5 +1,4 @@
-    {% if seoPage.propertyFacts and seoPage.propertyFacts.length > 0 and seoPage.propertyFacts[0].pageUrl and false %}
-    {% elif properties and properties | length and seoPage.matchingProperties and seoPage.matchingProperties.length > 0 %}
+    {% if properties and properties | length and seoPage.matchingProperties and seoPage.matchingProperties.length > 0 %}
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -41,7 +40,6 @@
                         "price": {{ property.price | json | safe }},
                         "priceCurrency": "USD",
                         "unitText": "NIGHT",
-                        "availability": "https://schema.org/InStock",
                         "url": "{{ property.bookingUrl }}"
                     }{% endif %}
                 }
@@ -52,5 +50,4 @@
         ]
     }
     </script>
-    {% elif properties and properties | length %}
     {% endif %}

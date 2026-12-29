@@ -1,8 +1,8 @@
 # Brief: Stay facts resolve from property truth
 
-- lifecycle: active
+- lifecycle: completed
 - task scope: bind stay-page capacity, heat, and home-count copy to `properties.js` / catalog tokens so a catalog change cannot leave hand-typed sleeps, heat-included, or home-count claims behind
-- completion or successor: stacked with fail-closed contract; do not merge until Sawyer merges the stack
+- completion or successor: Source merged in #732 and #944.
 
 ## Content Gate Inputs
 

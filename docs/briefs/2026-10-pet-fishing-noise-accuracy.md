@@ -1,8 +1,8 @@
 # Brief: Pet, fishing and noise guide accuracy repairs
 
-- lifecycle: active
+- lifecycle: completed
 - task scope: Sawyer approved correcting these three existing guides on October 27, 2026, preserving SEO and booking links and leaving held guides unchanged. Accuracy and duplicate-section cleanup only; no new search intent, layout, route, keyword targeting or growth batch.
-- completion or successor: this Codex chat owns source review and merge; normal production publication and live proof remain separate results.
+- completion or successor: Source merged in #821.
 - mutation owner: Codex chat 01a17ebb-5b0b-73b2-8874-810ec98c2bac; sole writer and merger.
 
 ## Content Gate Inputs

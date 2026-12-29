@@ -1,6 +1,7 @@
 # Dockside Dreams and Sarasota Luxe pet-policy correction
 
-- lifecycle: active
+- lifecycle: completed
+- completion or successor: Source merged in #1023, #1065 and #1071.
 - task scope: Sawyer's November 19 all-surface correction for Dockside Dreams 206016 and Sarasota Luxe 135881: ordinary pets are no longer permitted for future reservations. After this, no Seascape home permits ordinary pets. Source change only, no production publish.
 - persona: Guests checking whether their dog can stay.
 - primary keyword: pet-friendly vacation rentals Bradenton.

@@ -46,11 +46,8 @@ const argValue = (flag, fallback) => {
   return i >= 0 && args[i + 1] ? args[i + 1] : fallback;
 };
 const SITE = path.resolve(ROOT, argValue("--site", "_site"));
-const OUT = path.resolve(ROOT, argValue("--out", ".design-sync/out"));
-const SYNC_ROOT = path.join(ROOT, ".design-sync");
-if (!(OUT === SYNC_ROOT || OUT.startsWith(SYNC_ROOT + path.sep))) {
-  throw new Error(`--out must resolve inside ${SYNC_ROOT}; got ${OUT}`);
-}
+const { validateGeneratedOutputPath } = require("../../enforcement/generated-output-path");
+const OUT = validateGeneratedOutputPath(ROOT, ".design-sync", argValue("--out", ".design-sync/out"));
 const { LIVE, extract, absolutize } = require("./markup");
 const { numberWord } = require("../../enforcement/home-count-word");
 

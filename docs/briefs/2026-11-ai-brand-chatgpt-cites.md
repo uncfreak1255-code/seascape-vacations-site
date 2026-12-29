@@ -1,8 +1,8 @@
 # Brief: Brand naming on ChatGPT-cited pages
 
-- lifecycle: active
+- lifecycle: completed
 - task scope: On stay pages ChatGPT already cites, put "Seascape Vacations" in the most quotable intro and FAQ sentences. Covers `/stays/large-group-vacation-rentals-bradenton/` and `/stays/vacation-rentals-near-anna-maria-island/`. The AMI company-guide edits live in `docs/briefs/2026-11-ai-brand-ami-companies.md`. Minimal truthful edits. No homepage, title/meta, layout, or keyword stuffing. December 19, 2026 follow-up: name Seascape Vacations in the large-group `heroBookingAction` first extract, pair both Bradenton large-group homes in the intro, and rewrite hyphen-dash FAQ answers. Leave title, description, and `relatedStaySlugs` unchanged.
-- completion or successor: not complete until these brand-naming edits merge.
+- completion or successor: Source merged in #1301.
 
 ## Content Gate Inputs
 

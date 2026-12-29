@@ -1,8 +1,8 @@
 # Brief: November 2026 GSC content-gap hygiene
 
-- lifecycle: active
+- lifecycle: completed
 - task scope: existing-page SEO hygiene from the 2026-11-26 Search Console content-gap scan; no new guest pages
-- completion or successor: draft PR only; do not merge
+- completion or successor: Source merged in #1099 and #1245.
 - link map: enforced
 
 ## Content Gate Inputs

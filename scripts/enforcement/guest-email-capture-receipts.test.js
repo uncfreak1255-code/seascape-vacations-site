@@ -1,5 +1,6 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
+const { withTestMetricsCas } = require("./fixtures/metrics-cas-store");
 const fs = require("fs");
 const path = require("path");
 const Module = require("module");
@@ -62,14 +63,7 @@ const {
 
 const projectRoot = path.resolve(__dirname, "..", "..");
 
-function restoreEnvValue(name, value) {
-  if (value === undefined) {
-    delete process.env[name];
-    return;
-  }
-
-  process.env[name] = value;
-}
+const { restoreEnvValue, configureTestMailchimp } = require("./fixtures/guest-capture-env");
 
 function patchConsoleMethod(methodName) {
   const original = console[methodName];
@@ -83,26 +77,6 @@ function patchConsoleMethod(methodName) {
     restore() {
       console[methodName] = original;
     }
-  };
-}
-
-function configureTestMailchimp() {
-  const previous = {
-    apiKey: process.env.MAILCHIMP_API_KEY,
-    audienceId: process.env.MAILCHIMP_AUDIENCE_ID,
-    audienceIds: process.env.MAILCHIMP_AUDIENCE_IDS,
-    serverPrefix: process.env.MAILCHIMP_SERVER_PREFIX
-  };
-  process.env.MAILCHIMP_API_KEY = "test-key-us6";
-  process.env.MAILCHIMP_AUDIENCE_ID = "95e5a594d1";
-  delete process.env.MAILCHIMP_AUDIENCE_IDS;
-  delete process.env.MAILCHIMP_SERVER_PREFIX;
-
-  return function restore() {
-    restoreEnvValue("MAILCHIMP_API_KEY", previous.apiKey);
-    restoreEnvValue("MAILCHIMP_AUDIENCE_ID", previous.audienceId);
-    restoreEnvValue("MAILCHIMP_AUDIENCE_IDS", previous.audienceIds);
-    restoreEnvValue("MAILCHIMP_SERVER_PREFIX", previous.serverPrefix);
   };
 }
 
@@ -435,19 +409,20 @@ test("guest capture blobs config helper reads explicit server-side fallback cred
 });
 
 test("guest email capture stores sanitized metrics after a successful Mailchimp marketing API sync", async () => {
-  let storedMetrics = null;
+  let storedMetrics = null, taggedState = null;
   const fetchCalls = [];
-  const mockStore = {
+  const mockStore = withTestMetricsCas({
     async get(key) {
-      if (key.startsWith("guest_capture_state_v1/")) return null;
+      if (key.startsWith("guest_capture_state_v1/")) return taggedState;
       assert.equal(key, GUEST_EMAIL_CAPTURE_METRICS_KEY);
       return storedMetrics;
     },
     async set(key, value) {
+      if (key.startsWith("guest_capture_state_v1/")) { taggedState = value; return; }
       assert.equal(key, GUEST_EMAIL_CAPTURE_METRICS_KEY);
       storedMetrics = value;
     }
-  };
+  });
 
   const previousApiKey = process.env.MAILCHIMP_API_KEY;
   const previousAudienceId = process.env.MAILCHIMP_AUDIENCE_ID;
@@ -559,7 +534,7 @@ test("guest email capture fails closed when marketing API credentials are missin
   let storeTouched = false;
   const errors = [];
   const originalError = console.error;
-  const mockStore = {
+  const mockStore = withTestMetricsCas({
     async get() {
       storeTouched = true;
       return null;
@@ -567,7 +542,7 @@ test("guest email capture fails closed when marketing API credentials are missin
     async set() {
       storeTouched = true;
     }
-  };
+  });
 
   const previousApiKey = process.env.MAILCHIMP_API_KEY;
   const previousAudienceId = process.env.MAILCHIMP_AUDIENCE_ID;
@@ -624,18 +599,10 @@ test("guest email capture fails closed when marketing API credentials are missin
 });
 
 test("guest email capture fails closed when marketing API submit fails", async () => {
-  let storedMetrics = null;
   const errors = [];
   const fetchCalls = [];
   const originalError = console.error;
-  const mockStore = {
-    async get() {
-      return storedMetrics;
-    },
-    async set(_key, value) {
-      storedMetrics = value;
-    }
-  };
+  const mockStore = createMemoryStore();
 
   const previousApiKey = process.env.MAILCHIMP_API_KEY;
   const previousAudienceId = process.env.MAILCHIMP_AUDIENCE_ID;
@@ -685,7 +652,7 @@ test("guest email capture fails closed when marketing API submit fails", async (
       deliveryMode: null,
       reason: "marketing_api_submit_failed"
     });
-    assert.equal(storedMetrics, null);
+    assert.equal(mockStore.values.has(GUEST_EMAIL_CAPTURE_METRICS_KEY), false);
     assert.deepEqual(fetchCalls.map((call) => call.method), ["PUT"]);
     assert.equal(errors.some((entry) => entry.label === "marketing_api_submit_failed"), true);
     assert.equal(errors.some((entry) => entry.label === "guest_capture_mailchimp_incomplete"), true);
@@ -702,14 +669,14 @@ test("guest email capture durably queues tag failure without claiming tagged suc
   const storedValues = new Map();
   const errors = [];
   const originalError = console.error;
-  const mockStore = {
+  const mockStore = withTestMetricsCas({
     async get(key) {
       return storedValues.get(key) || null;
     },
     async set(key, value) {
       storedValues.set(key, value);
     }
-  };
+  });
 
   const previousApiKey = process.env.MAILCHIMP_API_KEY;
   const previousAudienceId = process.env.MAILCHIMP_AUDIENCE_ID;
@@ -951,7 +918,7 @@ test("later capture from the same email keeps its own queued attribution tags", 
 test("tag failure is visibly failed when durable retry persistence fails", async () => {
   const restoreMailchimp = configureTestMailchimp();
   const errorLogs = patchConsoleMethod("error");
-  const store = createMemoryStore({ failStateWrites: true });
+  const store = createMemoryStore({ failRetryWrites: true });
 
   try {
     const response = await handleGuestEmailCapture(
@@ -1239,58 +1206,6 @@ test("guest email capture rejects malformed json before touching the store", asy
   }
 });
 
-test("guest email capture does not use untagged legacy Mailchimp form when marketing API is unconfigured", async () => {
-  const previousApiKey = process.env.MAILCHIMP_API_KEY;
-  const previousAudienceId = process.env.MAILCHIMP_AUDIENCE_ID;
-  const previousAudienceIds = process.env.MAILCHIMP_AUDIENCE_IDS;
-  const previousServerPrefix = process.env.MAILCHIMP_SERVER_PREFIX;
-  const errorLogs = patchConsoleMethod("error");
-  delete process.env.MAILCHIMP_API_KEY;
-  delete process.env.MAILCHIMP_AUDIENCE_ID;
-  delete process.env.MAILCHIMP_AUDIENCE_IDS;
-  delete process.env.MAILCHIMP_SERVER_PREFIX;
-
-  try {
-    const response = await handleGuestEmailCapture(
-      {
-        httpMethod: "POST",
-        headers: { origin: "https://seascape-vacations.com" },
-        body: JSON.stringify({
-          name: "Sawyer",
-          email: "sawyer@example.com",
-          pagePath: "/",
-          placement: "popup"
-        })
-      },
-      undefined,
-      {
-        async get() {
-          throw new Error("store should not be used");
-        },
-        async set() {
-          throw new Error("store should not be used");
-        }
-      },
-      async () => {
-        assert.fail("legacy list-manage form must not be called");
-      }
-    );
-
-    assert.equal(response.statusCode, 502);
-    assert.equal(JSON.parse(response.body).reason, "marketing_api_unconfigured");
-    assert.equal(JSON.parse(response.body).tagged, false);
-    assert.equal(
-      errorLogs.calls.some((entry) => entry[0] === "marketing_api_unconfigured"),
-      true
-    );
-  } finally {
-    errorLogs.restore();
-    restoreEnvValue("MAILCHIMP_API_KEY", previousApiKey);
-    restoreEnvValue("MAILCHIMP_AUDIENCE_ID", previousAudienceId);
-    restoreEnvValue("MAILCHIMP_AUDIENCE_IDS", previousAudienceIds);
-    restoreEnvValue("MAILCHIMP_SERVER_PREFIX", previousServerPrefix);
-  }
-});
 
 test("guest email capture returns stored false when metrics write fails after Mailchimp success", async () => {
   const previousApiKey = process.env.MAILCHIMP_API_KEY;
@@ -1321,14 +1236,7 @@ test("guest email capture returns stored false when metrics write fails after Ma
         })
       },
       undefined,
-      {
-        async get() {
-          return null;
-        },
-        async set() {
-          throw new Error("blob write failed");
-        }
-      },
+      createMemoryStore({ failMetricsWrites: 1 }),
       async (url, options = {}) => {
         const parsed = new URL(url);
         if (parsed.pathname.endsWith("/events") || parsed.pathname.endsWith("/tags")) {
@@ -1375,6 +1283,7 @@ test("guest email capture returns stored false when metrics write fails after Ma
 });
 
 test("guest email capture returns stored false when metrics read fails after Mailchimp success", async () => {
+  const store = createMemoryStore({ failMetricsReads: true });
   const previousApiKey = process.env.MAILCHIMP_API_KEY;
   const previousAudienceId = process.env.MAILCHIMP_AUDIENCE_ID;
   const previousAudienceIds = process.env.MAILCHIMP_AUDIENCE_IDS;
@@ -1403,14 +1312,7 @@ test("guest email capture returns stored false when metrics read fails after Mai
         })
       },
       undefined,
-      {
-        async get() {
-          throw new Error("blob read failed");
-        },
-        async set() {
-          throw new Error("store write should not run");
-        }
-      },
+      store,
       async (url) => {
         const parsed = new URL(url);
         if (parsed.pathname.endsWith("/events") || parsed.pathname.endsWith("/tags")) {
@@ -1434,6 +1336,7 @@ test("guest email capture returns stored false when metrics read fails after Mai
     );
 
     assert.equal(response.statusCode, 200);
+    assert.equal(store.values.has(GUEST_EMAIL_CAPTURE_METRICS_KEY), false);
     assert.deepEqual(JSON.parse(response.body), {
       stored: false,
       tagged: true,
@@ -1734,7 +1637,7 @@ test("guest capture proof-label endpoint relabels matching receipts behind owner
         })
       },
       undefined,
-      {
+      withTestMetricsCas({
         async get() {
           return {
             totalCaptures: 1,
@@ -1755,7 +1658,7 @@ test("guest capture proof-label endpoint relabels matching receipts behind owner
           };
         },
         async set() {}
-      }
+      })
     );
 
     const body = JSON.parse(response.body);
@@ -1792,7 +1695,7 @@ test("guest capture proof-label endpoint logs update failures", async () => {
           })
         },
         undefined,
-        {
+        withTestMetricsCas({
           async get() {
             return {
               totalCaptures: 1,
@@ -1804,7 +1707,7 @@ test("guest capture proof-label endpoint logs update failures", async () => {
           async set() {
             throw new Error("guest proof label write failed");
           }
-        }
+        })
       ),
       /guest proof label write failed/
     );
