@@ -4,7 +4,7 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const { STEPS, parseArgs, runVerifyCi } = require("./verify-ci");
 
-test("verify-ci runs the same PR gates CI runs, and refuses an empty step list", () => {
+test("verify-ci runs the documented local checks and refuses an empty step list", () => {
   assert.deepEqual(
     STEPS.map((step) => [step.name, step.command, step.args.join(" ")]),
     [
@@ -48,4 +48,22 @@ test("verify-ci succeeds only when every configured gate exits 0", () => {
   });
   assert.equal(status, 0);
   assert.equal(calls.length, STEPS.length);
+});
+
+test("local verification reports only what it ran", () => {
+  let output = "";
+  runVerifyCi({
+    argv: [], spawn: () => ({ status: 0 }),
+    stdout: { write(chunk) { output += chunk; } }
+  });
+  assert.doesNotMatch(output, /CI-equivalent/i);
+  const instructions = require("node:fs").readFileSync(
+    require("node:path").join(__dirname, "../../AGENTS.md"), "utf8"
+  );
+  const testing = instructions.split("## Testing\n")[1].split("\n## ")[0];
+  assert.doesNotMatch(testing, /Hostaway cache sync|same PR gates CI runs/i);
+  for (const step of STEPS) {
+    assert.ok(testing.includes(`\`${step.args.slice(1).join(" ")}\``),
+      `AGENTS.md lost the local command for ${step.name}`);
+  }
 });
