@@ -25,8 +25,26 @@ no historical failure was established for that row.
 | Instructions | `agent-text-pointers.test.js`, `agent-rules.test.js` and `verify-ci.test.js` check references, shared rules and local commands. | `19d6aeec` promised cache sync and CI parity. The old verification command also claimed CI equivalence. |
 | Property claims | `property-truth-invariants.test.js` compares the catalog and generated surfaces. `property-dock-copy-invariants.test.js` checks named guides and dock fishing claims. | Blue House had 10 guests at `c464b163`. The guide at `259b01f7` said “pools, docks”. |
 | Owner proof and copy | `owner-proof-freshness.js` checks expiry. The full suite adds owner proof, fee, content and brief checks. They cannot verify a new business promise. | The pack at `8d085642` expired on May 26, 2026. The replay uses May 27. |
-| Experiments and design | Ledger, baseline, screenshot and performance checks cover recorded data and rendered changes. Review the applicable freeze, approvals, judge independence, timing and outcome separately. | — |
 | Release | `verify-release.js` checks changed files, property truth, build and tests. `verify:merge-live` checks branch inclusion. Netlify and live smoke still need separate evidence. | — |
+
+## Outstanding evidence for #1387
+
+These checks need evidence beyond the local test run. No confirmed historical
+violation is recorded here for these rows. Keep each open until the cited
+evidence can be checked against a real failure and a passing control.
+
+| Rule | What to check and why local tests cannot settle it |
+| --- | --- |
+| Guide title and description freeze | Compare the same page and query over the approved rank windows. A diff shows the rewrite but cannot establish a drop of more than two positions without the dated search data. |
+| Baseline and verdict | Match the page ledger row to its frozen baseline, merge and keep-or-revert date. A future verdict needs the completed measurement window. |
+| Owner page exception | Confirm the page type and check the reviewer's identity against the author. A shared Git account cannot distinguish agents. Keep the independent review of voice, indexability, usefulness and inquiry path with the PR. |
+| Design alternatives | Check the three people, eight ideas and two or three versions against the design record. A single winning diff omits rejected versions and cannot show the judge had fresh context. |
+| Design approval | Read the PR for the comparison pictures and recording, then verify Sawyer's merge on GitHub. Local screenshots and performance results do not establish approval. |
+| Unanswered design PRs | At 14 days check GitHub for Sawyer's response and the PR state. For a closed proposal confirm the idea in `docs/design/explored-concepts.md`. A checkout has no reply history or timer. |
+| Weekly results | Compare actual owner inquiries and guide-to-home opens with the frozen baseline and the weekly report. Event tests cannot count real outcomes or show that the report arrived. |
+| AI referral work | Check the dated OpenSEO visibility baseline before work starts. A source diff cannot establish when the external measurement ran. |
+| PR coordination and cleanup | Inspect open PRs, drafts and responses, then check worktree status at closeout. A pre-commit hook cannot prove later coordination or cleanup. |
+| External code and business decisions | Review provenance for copied code, the Hub for business changes and original approvals for restricted actions. Names in a diff cannot prove authorship or consent. |
 
 Source checks cannot observe a message sent from another app, a payment,
 an approval given in conversation, who read a document, or whether a new
