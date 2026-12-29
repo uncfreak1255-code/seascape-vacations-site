@@ -1,4 +1,5 @@
 # Seascape Vacations Site — Agent Entry Point
+Decisions follow seascape-hub `context/how-we-manage-agents.md`; success is measured by seascape-hub `projects/seascape-project-goals.md`.
 
 Every session first follows `docs/process/git-session-rules.md` -> Source
 currency (read the rest before edits or publication), then reads
