@@ -31,12 +31,12 @@ const crypto = require("node:crypto");
 const fs = require("node:fs");
 const path = require("node:path");
 const { allowEmptyState, refuseSkip } = require("./fail-closed");
+const { createProofRunner } = require("./proof-runner");
 
 const LOG = "[proof-gate]";
 const RECEIPT_DIR = path.join(".guardrails", "receipts");
 const LOOP_STATE_FILE = path.join(RECEIPT_DIR, "proof-loop-state.json");
 const OUTPUT_TAIL_SOURCE_BYTES = 4 * 1024;
-const TEST_TIMEOUT_MS = 10 * 60 * 1000;
 
 function outputTail(output) {
   const tail = String(output).split("\n").slice(-20).join("\n");
@@ -466,64 +466,6 @@ function invalidateHeadReceipt(projectRoot, headSha) {
   fs.rmSync(path.join(projectRoot, RECEIPT_DIR, `proof-${headSha}.json`), {
     force: true,
   });
-}
-
-function terminateProcessGroup(pid) {
-  if (!Number.isInteger(pid) || pid <= 0) {
-    return;
-  }
-
-  if (process.platform === "win32") {
-    spawnSync("taskkill", ["/pid", String(pid), "/T", "/F"], {
-      stdio: "ignore",
-    });
-    return;
-  }
-
-  try {
-    // createProofRunner launches a detached shell, so its pid is the process
-    // group id. Killing the group prevents inherited proof descendants from
-    // continuing to touch _site after repo-build is released.
-    process.kill(-pid, "SIGKILL");
-  } catch (error) {
-    if (error.code !== "ESRCH") {
-      throw error;
-    }
-  }
-}
-
-function createProofRunner(
-  projectRoot,
-  {
-    now = Date.now,
-    spawn = spawnSync,
-    terminateProcessTree = terminateProcessGroup,
-    timeoutMs = TEST_TIMEOUT_MS,
-  } = {},
-) {
-  const deadline = now() + timeoutMs;
-  return (command) => {
-    const run = spawn(command, {
-      cwd: projectRoot,
-      shell: true,
-      encoding: "utf8",
-      // The timeout must be able to reap npm/Node/Eleventy descendants as a
-      // group before the outer repo-build lock is released.
-      detached: true,
-      // .keel/verify and testCommand share one deadline so the hook's outer
-      // timeout always has room to report the result and persist the receipt.
-      timeout: Math.max(1, deadline - now()),
-    });
-
-    if (run.error?.code === "ETIMEDOUT" || run.signal) {
-      terminateProcessTree(run.pid);
-    }
-
-    return {
-      status: run.status === null ? 1 : run.status,
-      output: `${run.stdout || ""}${run.stderr || ""}`,
-    };
-  };
 }
 
 function runProofUnderRepoBuildLock(projectRoot, fn) {

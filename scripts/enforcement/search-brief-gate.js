@@ -83,7 +83,7 @@ function getChangedFiles(range, cwd = process.cwd()) {
     return [];
   }
 
-  const output = capture("git", ["diff", "--name-only", "--diff-filter=ACMR", range], { cwd });
+  const output = capture("git", ["diff", "--name-only", "--no-renames", "--diff-filter=ACMRD", range], { cwd });
   return output ? output.split("\n").filter(Boolean) : [];
 }
 
@@ -431,7 +431,9 @@ function assertSearchDecisionBriefContract({
     };
   }
 
-  const changedBriefFiles = findChangedBriefFiles(changedFiles);
+  const changedBriefFiles = findChangedBriefFiles(changedFiles).filter((file) =>
+    fs.existsSync(path.join(rootDir, file))
+  );
   if (changedBriefFiles.length === 0) {
     throw new Error(
       [

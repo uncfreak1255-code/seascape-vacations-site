@@ -2,10 +2,12 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const path = require("node:path");
 const fs = require("node:fs");
+const os = require("node:os");
 
 const { loadRubric } = require(path.resolve(__dirname, "lib/rubric.js"));
 
-const FIXTURES_DIR = path.resolve(__dirname, "__fixtures__");
+const FIXTURES_DIR = fs.mkdtempSync(path.join(os.tmpdir(), "site-eval-rubric-"));
+test.after(() => fs.rmSync(FIXTURES_DIR, { recursive: true, force: true }));
 
 const VALID_RUBRIC_MD = `# Owner Copy Evaluation Rubric
 

@@ -9,7 +9,6 @@ pageScript: "/assets/js/property-gallery.js"
 {% set facts = property.guestFacts %}
 {% set presentation = propertyPresentation[property.slug] %}
 {% set galleryPhotos = property.photography.photos | galleryOrder(presentation.photos) %}
-{% set noOrdinaryPets = true %}
 {# The taller phone photo crops the sides, so it needs a wider file. #}
 {% set phoneSize = "(max-width: 700px) 150vw" %}
 {% set airbnbRow = property.listingId | airbnbRating %}
@@ -113,7 +112,7 @@ pageScript: "/assets/js/property-gallery.js"
     </section>
     {% include "partials/property-reviews.njk" %}
     {% set story = stayStories[property.slug] %}{% if story %}{% include "partials/stay-story.njk" %}{% endif %}
-    <section class="g-detail-section g-question" id="ask-about-home"><h2>Ask about this home</h2><p>{% if noOrdinaryPets %}Boat size, a sleeping arrangement, or service and assistance animals. Send the question with your trip details so we can help.{% else %}Dog approval, boat size, or a sleeping arrangement. Send the question with your trip details so we can help.{% endif %}</p><label for="question-topic">What would you like to check?</label><select id="question-topic"><option value="sleeping arrangements">Sleeping arrangements</option>{% if noOrdinaryPets %}<option value="service or assistance animals">Service or assistance animals</option>{% else %}<option value="pet approval">Bringing a dog</option>{% endif %}<option value="boat and parking space">Boat or parking space</option><option value="steps and access needs">Steps and access</option><option value="pool heating">Pool heating</option><option value="my group size">My group size</option></select><a class="g-button btn-brand" data-question-email href="mailto:info@seascape-vacations.com">Prepare an email</a><a class="g-inline-link" href="tel:9417048545">Or call (941) 704-8545</a><p class="g-small">Opens your email app with the home and trip details. You add your question and send it.</p></section>
+    <section class="g-detail-section g-question" id="ask-about-home"><h2>Ask about this home</h2><p>Boat size, a sleeping arrangement, or service and assistance animals. Send the question with your trip details so we can help.</p><label for="question-topic">What would you like to check?</label><select id="question-topic"><option value="sleeping arrangements">Sleeping arrangements</option><option value="service or assistance animals">Service or assistance animals</option><option value="boat and parking space">Boat or parking space</option><option value="steps and access needs">Steps and access</option><option value="pool heating">Pool heating</option><option value="my group size">My group size</option></select><a class="g-button btn-brand" data-question-email href="mailto:info@seascape-vacations.com">Prepare an email</a><a class="g-inline-link" href="tel:9417048545">Or call (941) 704-8545</a><p class="g-small">Opens your email app with the home and trip details. You add your question and send it.</p></section>
   </div>
   <aside class="g-booking" id="booking" aria-label="Dates and booking">
     <span id="check-availability" aria-hidden="true"></span>

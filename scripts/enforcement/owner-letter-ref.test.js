@@ -1,3 +1,4 @@
+const { withTestMetricsCas } = require("./fixtures/metrics-cas-store");
 const test = require("node:test");
 const assert = require("node:assert/strict");
 
@@ -86,7 +87,7 @@ test("internal notify email prints Letter code from firstTouch.ref and owner ack
 
 test("submission-created keeps firstTouch.ref in contacts and out of public metrics and success pings", async () => {
   let metricsBlob = null;
-  const metricsStore = { async get() { return metricsBlob; }, async set(_k, v) { metricsBlob = v; } };
+  const metricsStore = withTestMetricsCas({ async get() { return metricsBlob; }, async set(_k, v) { metricsBlob = v; } });
   const contactStore = createContactStore();
   const payload = ownerSubmitPayload();
 

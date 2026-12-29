@@ -2,10 +2,12 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const path = require("node:path");
 const fs = require("node:fs");
+const os = require("node:os");
 
 const { validateGoldenFixture, loadGoldenDir } = require(path.resolve(__dirname, "lib/golden.js"));
 
-const FIXTURES_DIR = path.resolve(__dirname, "__fixtures__", "golden");
+const FIXTURES_DIR = fs.mkdtempSync(path.join(os.tmpdir(), "site-eval-golden-"));
+test.after(() => fs.rmSync(FIXTURES_DIR, { recursive: true, force: true }));
 
 const VALID_HIGH = {
   name: "owner-index-high",
@@ -104,7 +106,6 @@ test("loadGoldenDir: returns empty array if dir missing", () => {
 
 test("loadGoldenDir: loads valid fixture files from fixtures dir", () => {
   // Write fixture files
-  fs.mkdirSync(FIXTURES_DIR, { recursive: true });
   fs.writeFileSync(
     path.join(FIXTURES_DIR, "valid-high.json"),
     JSON.stringify(VALID_HIGH),

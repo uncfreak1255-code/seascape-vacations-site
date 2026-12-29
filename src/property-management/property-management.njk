@@ -19,7 +19,6 @@ eleventyComputed:
 {% set ownerMoneyPage = seoPage.slug == "vacation-rental-management-fees-florida"
   or seoPage.slug == "vacation-rental-licensing-florida"
   or seoPage.slug == "vrbo-management-services-florida" %}
-{% set showOwnerBenchmarkPath = ownerMoneyPage %}
 {% set pageQuarantined = seoPage.quarantined == true %}
 <!DOCTYPE html>
 <html lang="en">
@@ -179,7 +178,7 @@ eleventyComputed:
                     </div>
                     <p class="g-lander-subcopy">{{ seoPage.ctaSubcopy or "We break down management fees, booking-source costs, and what your current setup is actually costing you before you decide anything." }}</p>
                 </div>
-                {% if showOwnerBenchmarkPath %}
+                {% if ownerMoneyPage %}
                 <div class="g-lander-path">
                     <p class="g-label">{% if ownerNetBridgePage %}Start Here{% else %}Before You Switch{% endif %}</p>
                     <p>
@@ -509,11 +508,11 @@ eleventyComputed:
                         <p class="g-label">Related Resources</p>
                         <h2>More for Property Owners</h2>
                     </div>
-                    {% if showOwnerBenchmarkPath %}
+                    {% if ownerMoneyPage %}
                     <p>Use the fee guide, management-cost pages, and review request together instead of treating fees, licensing, and booking channels like separate decisions.</p>
                     {% endif %}
                 </div>
-                {% if showOwnerBenchmarkPath %}
+                {% if ownerMoneyPage %}
                 <p class="g-owner-links g-lander-path-links">
                     <a class="g-inline-link" href="/research/owner-fee-revenue-leak-benchmark-2026/">
                         Read the fee guide
