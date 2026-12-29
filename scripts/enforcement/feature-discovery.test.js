@@ -20,6 +20,9 @@ test("catalog additions need evidence per new route, independent of copy and ord
       after: JSON.stringify({ owner: [{ slug: "manage" }], vacationer: [{ slug: "stay" }] }) }
   ];
   assert.deepEqual(missingTests(changes), ["/properties/new-home/", "/property-management/manage/", "/stays/stay/"]);
+  const route = "/properties/new-home/";
+  const pageTest = proof.after.replace(source, route).replace(/await expect.*/, 'await expect(page).toHaveURL("/properties/new-home/");');
+  assert.deepEqual(missingTests([...changes, { ...proof, after: pageTest }]), ["/property-management/manage/", "/stays/stay/"]);
 });
 const proof = { file: spec, before: null, after: `test("src/assets/js/room-filters.js filters photos", async ({ page }) => {
   await expect(page.locator(".room-tabs")).toBeVisible();
@@ -57,12 +60,18 @@ test("a new script needs related test evidence even if other tests changed", () 
     proof.after.replace("async (", "{ skip: 'offline' }, async ("),
     proof.after.replace("await expect", "// await expect"),
     proof.after.replace(/await expect.*/, "assert.ok(true);"),
+    proof.after.replace(/await expect.*/, "assert.equal(process.exitCode, undefined);"),
+    proof.after.replace(".room-tabs", ".unrelated"),
     proof.after.replace(/await expect.*/, "assert.equal(1, 1);"),
     proof.after.replace(/await expect.*/, "expect('fixed').toBe('fixed');"),
     proof.after.replace(/await expect.*/, "expect(page);"),
     proof.after.replace("await expect", "/* await expect") + " */",
   ]) assert.deepEqual(missingTests([feature, { ...proof, after }]), [source]);
   assert.deepEqual(missingTests([feature, proof]), []);
+  const broken = { ...feature, after: "throw new Error()" };
+  assert.deepEqual(missingTests([broken, proof]), [source]);
+  const direct = proof.after.replace(/await expect.*/, 'assert.equal(require("../../src/assets/js/room-filters.js").count(), 3);');
+  assert.deepEqual(missingTests([feature, { file: "scripts/enforcement/gallery.test.js", before: null, after: direct }]), []);
   assert.deepEqual(missingTests([feature, { ...proof, before: proof.after }]), [source]);
   assert.deepEqual(missingTests([feature, { ...proof, before: proof.after.replace(source, "old") }]), [source]);
 });
@@ -75,7 +84,7 @@ test("new routes, public functions and interactions surface independently of the
     { file: page, before: null, after: "<h1>Gift cards</h1>" },
     { file: api, before: null, after: "export default handler" },
     { file: home, before: "<button>Buy</button>", after: "<button>Buy</button><form></form>" },
-    { file: source, before: "init()", after: "init(); el.addEventListener('click', save)" },
+    { file: source, before: "init()", after: "init(); document.querySelector('.room-tabs').addEventListener('click', save)" },
   ];
   assert.deepEqual(missingTests(changes), [page, api, home, source]);
   assert.deepEqual(missingTests([...changes, proof]), [page, api, home]);

@@ -54,24 +54,47 @@ function assertions(text) {
   return result;
 }
 
+function exercises(line, key, change, testFile) {
+  if (change) {
+    for (const [, name] of line.matchAll(/\b(?:require|import)\(\s*["'](\.[^"']+)["']\s*\)/g)) {
+      const target = path.posix.join(path.posix.dirname(testFile), name);
+      if (target === key || target + ".js" === key) return true;
+    }
+  }
+  if (!/\b(?:locator|getBy\w+|toHaveURL|toHaveText|toContainText|toHaveAttribute|querySelector|includes)\s*\(/.test(line)) return false;
+  for (const [, literal] of line.matchAll(/["'\x60]([^"'\x60]+)["'\x60]/g)) {
+    if (!change) {
+      if (literal === key || literal.endsWith(key)) return true;
+      continue;
+    }
+    const token = literal.replace(/^[.#]/, "").replace(/^\[([\w-]+)\]$/, "$1");
+    if (token.length >= 3 && change.after.split(token).length > (change.before || "").split(token).length) return true;
+  }
+  return false;
+}
+
 function missingTests(changes) {
-  const covered = new Set();
-  for (const { before, after } of changes.filter(change => suite.test(change.file))) {
+  const required = new Map();
+  for (const change of changes) {
+    if (catalogs.has(change.file)) {
+      const known = new Set(routes(change.before));
+      for (const route of routes(change.after)) if (!known.has(route)) required.set(route, null);
+    } else if (needsTest(change)) required.set(change.file, change);
+  }
+  for (const { file, before, after } of changes.filter(change => suite.test(change.file))) {
     const old = assertions(before || "");
     const prior = new Set([...old.values()].flat());
     for (const [title, checks] of assertions(after)) {
       const previous = old.has(title) ? new Set(old.get(title)) : prior;
-      if (checks.some(line => !previous.has(line))) {
-        for (const word of title.split(/\s+/)) covered.add(word);
+      for (const key of title.split(/\s+/)) {
+        if (!required.has(key)) continue;
+        if (checks.some(line => !previous.has(line) && exercises(line, key, required.get(key), file))) {
+          required.delete(key);
+        }
       }
     }
   }
-  const required = changes.flatMap(change => {
-    if (!catalogs.has(change.file)) return needsTest(change) ? [change.file] : [];
-    const known = new Set(routes(change.before));
-    return routes(change.after).filter(route => !known.has(route));
-  });
-  return required.filter(key => !covered.has(key));
+  return [...required.keys()];
 }
 
 function assertFeatureTests(range, cwd = process.cwd()) {
@@ -88,7 +111,7 @@ function assertFeatureTests(range, cwd = process.cwd()) {
       after: right ? git("show", right + ":" + file) : fs.readFileSync(path.join(cwd, file), "utf8") });
   }
   const missing = missingTests(changes);
-  if (missing.length) throw new Error("New Site behavior needs a changed assertion. Include each listed path as a separate word in its test title (docs/process/site-rule-proof.md):\n" + missing.join("\n"));
+  if (missing.length) throw new Error("New Site behavior needs a changed assertion. Name each path in its test title and assert its selector, text, route or module (docs/process/site-rule-proof.md):\n" + missing.join("\n"));
 }
 
 module.exports = { assertFeatureTests, missingTests };

@@ -21,8 +21,13 @@ Run `npm run verify:release -- --paths-only` after staging new files.
 
 Put each reported path, separated by spaces, in the title of the test
 that exercises it. For example, use `test("src/assets/js/room-filters.js filters photos", ...)`.
-Add a one-line assertion with the observed value first, for example
-`assert.equal(actual, expected)` or `await expect(tabs).toBeVisible()`.
+Add a one-line assertion with the observed value first. Reference a new
+selector or text from the changed source, such as
+`await expect(page.locator(".room-tabs")).toBeVisible()`.
+For a generated route, assert its URL, for example
+`await expect(page).toHaveURL("/properties/new-home/")`.
+For a module, exercise its export directly in the assertion, for example
+`assert.equal(require("../../src/assets/js/example.js").count(), 3)`.
 Use a literal test title in a unit, visual or e2e suite.
 Update the feature map for e2e titles. A single test can cover several paths.
 
