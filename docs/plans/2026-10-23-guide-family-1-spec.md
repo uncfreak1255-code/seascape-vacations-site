@@ -14,7 +14,7 @@ Four legacy "getting there" guides move onto the Waterline planning-guide frame
 (`DESIGN.md`, "Planning guides (October 2026)"). Each guide also gets the one element its
 data actually supports (figure, table, or nothing), and the family's travel facts stop
 contradicting each other. This is factory run 1: judged on the clean-run definition before
-any second family starts (`docs/plans/2026-09-16-claude-design-program.md`, item 2).
+any second family starts (`docs/archive/2026-09-16-claude-design-program.md`, item 2).
 
 ## Why this family goes first
 

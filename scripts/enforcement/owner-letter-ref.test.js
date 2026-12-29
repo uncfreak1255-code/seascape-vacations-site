@@ -1,3 +1,4 @@
+const { withTestMetricsCas } = require("./fixtures/metrics-cas-store");
 const test = require("node:test");
 const assert = require("node:assert/strict");
 
@@ -84,9 +85,9 @@ test("internal notify email prints Letter code from firstTouch.ref and owner ack
   assert.equal(ownerAck.text.includes("Letter code"), false);
 });
 
-test("submission-created keeps firstTouch.ref in contacts and out of public metrics and success pings", async () => {
+test("submission-created keeps firstTouch.ref in contacts and sanitized metrics, never in success pings", async () => {
   let metricsBlob = null;
-  const metricsStore = { async get() { return metricsBlob; }, async set(_k, v) { metricsBlob = v; } };
+  const metricsStore = withTestMetricsCas({ async get() { return metricsBlob; }, async set(_k, v) { metricsBlob = v; } });
   const contactStore = createContactStore();
   const payload = ownerSubmitPayload();
 
@@ -101,12 +102,16 @@ test("submission-created keeps firstTouch.ref in contacts and out of public metr
 
   assert.equal(response.statusCode, 200);
   assert.ok(metricsBlob);
-  assert.equal(metricsBlob.includes("abc234"), false);
-  assert.equal(metricsBlob.includes('"ref"'), false);
+  const parsedMetrics = JSON.parse(metricsBlob);
+  assert.equal(parsedMetrics.receipts[0].ref, "abc234");
+  assert.equal(parsedMetrics.receipts[0].utmSource, "letter");
+  assert.equal(parsedMetrics.receipts[0].utmCampaign, "batch2");
+  assert.equal("email" in parsedMetrics.receipts[0], false);
+  assert.equal("heardAboutPrompt" in parsedMetrics.receipts[0], false);
 
   const summary = formatOwnerLeadSummary(mergeOwnerLeadMetrics(null, buildOwnerLeadReceipt(payload)));
-  assert.equal(JSON.stringify(summary).includes("abc234"), false);
-  assert.equal(JSON.stringify(summary).includes('"ref"'), false);
+  assert.equal(summary.receipts[0].ref, "abc234");
+  assert.equal(summary.receipts[0].utmSource, "letter");
 
   const stored = contactStore.readContacts().contacts[0];
   assert.equal(stored.firstTouch.ref, "abc234");

@@ -6,7 +6,7 @@
 - primary keyword: snowbird rentals Florida Gulf Coast
 - secondary keywords: monthly winter rentals Bradenton, extended stay Anna Maria Island, snowbird monthly rentals
 - audience pattern: plans in the fall for January to March, compares several monthly-rental sites, and needs to know how long a stay can be booked and how to get a quote.
-- proof source: live direct-booking calendar read 2026-09-26 for January to March 2027 (five homes cap a single online booking at 24 to 35 nights, mostly 27; Pickleball Pool Home Retreat allows up to 365); `src/_data/properties-fallback.json` pool-heat terms ("pool heating costs extra" on most homes); `content-priorities-2026-10.md` item 1.
+- proof source: live direct-booking calendar read 2026-09-26 for January to March 2027 (five homes cap a single online booking at 24 to 35 nights, mostly 27; Pickleball Pool Home Retreat allows up to 365); `src/_data/properties-fallback.json` pool-heat terms ("pool heating costs extra" on most homes); `docs/archive/content-priorities-2026-10.md` item 1.
 - required internal links: /stays/snowbird-rentals-florida-gulf-coast/, /stays/extended-stay-vacation-rentals-florida/
 - CTA target: online booking for stays up to four weeks; phone 941-704-8545 or info@seascape-vacations.com for a month or longer.
 - anti-claims: no claim that a full month books online on homes capped under 28 nights; no fixed monthly discount or rate; no claim that pool heat is included; no repeat-guest share or "most guests come back"; no statement that fall is too late to book; no on-island or beachfront promise.
@@ -26,7 +26,7 @@
 | Current Seascape URL | `/guides/snowbirds-guide-extended-stays-florida/`, `/stays/snowbird-rentals-florida-gulf-coast/` |
 | SERP observed date | 2026-09-26 |
 | SERP stale after | 2026-10-26 |
-| Current proof | `content-priorities-2026-10.md` (2026-09-01) names both URLs indexed and the guide stale since 2026-03-03; direct-booking calendar read 2026-09-26 |
+| Current proof | `docs/archive/content-priorities-2026-10.md` (2026-09-01) names both URLs indexed and the guide stale since 2026-03-03; direct-booking calendar read 2026-09-26 |
 | Top visible competitors | islandreal.com/monthly-rentals, floridarentals.com Anna Maria Island and Bradenton monthly pages, annamaria.com monthly rentals, teamduncan.com/monthly-rentals, annamariaislandbeachrentals.com snowbird rentals |
 | Competitor angle | competitors list monthly inventory with one-month minimums and utilities included, mostly on-island condos and cottages |
 | Visual/format gap | Not applicable; existing guide and stays layouts are kept |

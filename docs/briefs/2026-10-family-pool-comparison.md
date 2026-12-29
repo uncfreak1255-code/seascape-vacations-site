@@ -1,6 +1,7 @@
 # Brief: Verified family pool-home comparison
 
-- lifecycle: active
+- lifecycle: completed
+- completion or successor: Source merged in #839.
 - approved scope: Sawyer, October 31, 2026, issue #838: improve the existing family page using verified property details; keep host identities unchanged; no paid checks. Coordinator and sole mutation owner/merger: Codex chat 01a18dda-ff9c-73e3-8451-d3f1e9e059ee.
 - persona: Parent comparing mainland Bradenton private-pool homes for a family trip near Anna Maria Island.
 - primary keyword: family friendly pool home rental in Bradenton Florida

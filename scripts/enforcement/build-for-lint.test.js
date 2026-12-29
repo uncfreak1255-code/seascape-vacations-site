@@ -2,8 +2,13 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const { EventEmitter } = require("node:events");
 const { PassThrough } = require("node:stream");
+const fs = require("node:fs");
+const os = require("node:os");
+const path = require("node:path");
+const { spawn } = require("node:child_process");
 
 const { BUILD_SCRIPT, formatBuildFailure, runBuildForLint } = require("./build-for-lint");
+const { withWorktreeLock } = require("./worktree-lock");
 
 function fakeChild({ status = 0, signal = null, stdout = "", stderr = "", error = null }) {
   const child = new EventEmitter();
@@ -126,4 +131,22 @@ test("successful runs capture the build entrypoint", async () => {
   assert.deepEqual(calls[0].args, [BUILD_SCRIPT]);
   assert.equal(calls[0].options.cwd, "/tmp");
   assert.deepEqual(calls[0].options.stdio, ["ignore", "pipe", "pipe"]);
+});
+
+test("the build subprocess inherits the enclosing worktree lock", async () => {
+  const lockRootDir = fs.mkdtempSync(path.join(os.tmpdir(), "seascape-lint-lock-"));
+  const lockModule = path.join(__dirname, "worktree-lock.js");
+  const script = `const { withWorktreeLock } = require(${JSON.stringify(lockModule)});
+    withWorktreeLock({ lockRootDir: ${JSON.stringify(lockRootDir)}, waitTimeoutMs: 0 }, () => {});`;
+
+  try {
+    await withWorktreeLock({ lockRootDir }, () =>
+      runBuildForLint({
+        output: quietOutput,
+        spawn: (command, args, options) => spawn(command, ["-e", script], options)
+      })
+    );
+  } finally {
+    fs.rmSync(lockRootDir, { recursive: true, force: true });
+  }
 });

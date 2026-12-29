@@ -84,6 +84,26 @@ fees or minimums. This is a founder exception to the new-page gate for those
 types only; the brief, content gate, page ledger and keep-or-revert date still
 apply.
 
+Standing design authority (Sawyer, 2026-12-26): on guides and the owner
+acquisition pages (the owner inquiry page, the property management hub and the
+three owner page types above), agents own the design end to end, with no
+preview approval from Sawyer; Sawyer is the merger. The route is `docs/design/idea-first.md`
+(three real people, eight ideas, two or three built) and the fresh judge, which
+ranks the versions against the current page and asks whether each still reads
+as the same site beside two live pages; the current page can win. The judge's
+winner goes up as a ready PR with the before-and-after pictures and recording,
+and Sawyer merges it or says what to change; a PR he has not answered in 14
+days is closed and its idea kept in `docs/design/explored-concepts.md`. Each
+merge is a tracked change: frozen baseline, page-ledger row, keep-or-revert
+date. The measure is owner inquiries that arrive (owner pages) and readers who
+go on to open a home (guides). Owner pages come before guides. Sawyer gets one
+weekly note of what he merged and what each change did. Sawyer still
+decides: fee amounts, legal wording, anything an owner signs, the homepage,
+property pages and shared shell, and any new script or asset past
+`npm run perf:budget`. Work justified as "for AI referrals" starts only after
+an AI-visibility baseline exists in OpenSEO (`docs/process/openseo.md`).
+The box for guides is `docs/design/guides.md`.
+
 ## Non-Negotiable Rules
 
 - Root `main` is sync-only. Non-trivial work happens on `codex/<task>` in
@@ -116,7 +136,7 @@ apply.
 ## Testing
 
 - Fast gates: `npm run lint:content` for copy-only work; `npm run build` (worktree
-  lock, Hostaway cache sync, Eleventy, availability validation) for structural
+  lock, optional projection check, Eleventy, availability validation) for structural
   source work.
 - A lone `node --test` skips `pretest`. Tests that read `_site/` fail in a
   fresh worktree until `npm run build` has run once.
@@ -125,7 +145,7 @@ apply.
   unchanged full verification. On a dirty worktree, stage new files first:
   the gate then diffs the working tree from where the branch left
   `origin/main`, and it stops and names any untracked file.
-- `npm run verify:ci` runs the same PR gates CI runs: `verify:release`,
+- `npm run verify:ci` runs these checks locally: `verify:release`,
   `test:visual -- --workers=2`, `test:e2e`, `perf:budget`, and `perf:ratchet`.
   Screenshot comparison stays authoritative on hosted macOS.
 - Required-check budget, typical full-suite PR (29 recent PRs): `release-safety`

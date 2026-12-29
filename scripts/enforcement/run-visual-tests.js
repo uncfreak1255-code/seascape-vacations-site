@@ -3,7 +3,7 @@
 const path = require("node:path");
 const { spawn, spawnSync } = require("node:child_process");
 const { closeServer, startStaticServer } = require("./serve-static");
-const { withWorktreeLock } = require("./worktree-lock");
+const { withWorktreeLock, worktreeLockEnv } = require("./worktree-lock");
 const { writeVisualSummary } = require("./visual-failure-summary");
 
 const projectRoot = path.resolve(__dirname, "..", "..");
@@ -51,7 +51,7 @@ function waitForChild(child) {
 async function runBuild(setActiveChild) {
   const child = spawnChild(process.execPath, ["scripts/enforcement/build-site.js"], {
     env: {
-      ...process.env,
+      ...worktreeLockEnv(),
       SEASCAPE_VISUAL_TEST: "1",
     },
   });
@@ -69,7 +69,7 @@ async function runBuild(setActiveChild) {
 async function runPlaywright(baseUrl, extraArgs, setActiveChild) {
   const child = spawnChild(process.execPath, [playwrightCli, "test", ...extraArgs], {
     env: {
-      ...process.env,
+      ...worktreeLockEnv(),
       PLAYWRIGHT_VISUAL_BASE_URL: baseUrl,
       SEASCAPE_VISUAL_TEST: "1",
     },

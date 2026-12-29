@@ -4,8 +4,7 @@ const {
   buildOwnerLeadReceipt,
   getOwnerLeadBlobsConfig,
   mergeOwnerLeadMetrics,
-  readOwnerLeadMetrics,
-  writeOwnerLeadMetrics
+  updateOwnerLeadMetrics
 } = require("./_owner-lead-metrics");
 const {
   buildOwnerLeadContact,
@@ -640,9 +639,9 @@ async function handleSubmissionCreated(
 
   try {
     const store = resolveWritableStore(event, injectedStore);
-    const existingMetrics = await readOwnerLeadMetrics(store);
-    const nextMetrics = mergeOwnerLeadMetrics(existingMetrics, receipt);
-    await writeOwnerLeadMetrics(store, nextMetrics);
+    const { metrics: nextMetrics } = await updateOwnerLeadMetrics(store, existingMetrics => ({
+      metrics: mergeOwnerLeadMetrics(existingMetrics, receipt)
+    }));
     metricsBody = {
       stored: true,
       totalSubmissions: nextMetrics.totalSubmissions,

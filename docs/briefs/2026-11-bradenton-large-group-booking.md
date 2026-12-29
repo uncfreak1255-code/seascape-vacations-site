@@ -1,6 +1,7 @@
 # Brief: The Oasis for groups of 16
 
-- lifecycle: active
+- lifecycle: completed
+- completion or successor: Source merged in #922 and #924.
 - task scope: Sawyer-approved copy and booking button from #921, followed by the selected A design and live delivery in #923.
 - persona: The person booking a Bradenton vacation home for a group of 16.
 - primary keyword: large vacation rental that sleeps 16 near Bradenton

@@ -3,6 +3,7 @@ const assert = require("node:assert/strict");
 const path = require("node:path");
 const { execSync, spawnSync } = require("node:child_process");
 const fs = require("node:fs");
+const os = require("node:os");
 
 const projectRoot = path.resolve(__dirname, "..", "..");
 const EVALS_DIR = path.resolve(__dirname);
@@ -10,6 +11,8 @@ const EVALS_DIR = path.resolve(__dirname);
 // path differs across machines and CI runners (a hardcoded path makes
 // spawnSync fail with status null off this container).
 const NODE = process.execPath;
+const FIXTURES_DIR = fs.mkdtempSync(path.join(os.tmpdir(), "site-eval-cli-"));
+test.after(() => fs.rmSync(FIXTURES_DIR, { recursive: true, force: true }));
 
 function runScript(scriptPath, args = [], env = {}) {
   const result = spawnSync(NODE, [scriptPath, ...args], {
@@ -65,10 +68,9 @@ try {
   process.exit(2);
 }
 `;
-  const tmpScript = path.join(EVALS_DIR, "__fixtures__", "_test-opus-refuse.js");
+  const tmpScript = path.join(FIXTURES_DIR, "_test-opus-refuse.js");
   fs.writeFileSync(tmpScript, script, "utf8");
   const result = spawnSync(NODE, [tmpScript], { encoding: "utf8" });
-  fs.unlinkSync(tmpScript);
   assert.equal(result.status, 0, `createClient should throw for opus model. Got status ${result.status}, stderr: ${result.stderr}`);
 });
 
@@ -141,10 +143,9 @@ runLane(undefined, { apiKey: "", require: false }).then(r => {
   process.exit(1);
 }).catch(() => process.exit(2));
 `;
-  const tmpPath = path.join(EVALS_DIR, "__fixtures__", "_test-missing-lane.js");
+  const tmpPath = path.join(FIXTURES_DIR, "_test-missing-lane.js");
   fs.writeFileSync(tmpPath, tempScript, "utf8");
   const result = spawnSync(NODE, [tmpPath], { encoding: "utf8" });
-  fs.unlinkSync(tmpPath);
   assert.equal(result.status, 0, `Expected exit 0 for missing lane, got ${result.status}. stderr: ${result.stderr}`);
 });
 
@@ -163,7 +164,7 @@ test("run-lane: --require with no API key returns failure for blocking lane (whe
 }
 \`\`\`
 `;
-  const tmpRubricPath = path.join(EVALS_DIR, "__fixtures__", "_require-test-rubric.md");
+  const tmpRubricPath = path.join(FIXTURES_DIR, "_require-test-rubric.md");
   fs.writeFileSync(tmpRubricPath, rubricMd, "utf8");
   // The rubric path relative to projectRoot (as used by run-lane)
   const rubricRelPath = path.relative(projectRoot, tmpRubricPath);
@@ -183,10 +184,8 @@ runLane(lane, { apiKey: "", require: true }).then(r => {
   process.exit(2);
 });
 `;
-  const tmpScriptPath = path.join(EVALS_DIR, "__fixtures__", "_test-require-flag.js");
+  const tmpScriptPath = path.join(FIXTURES_DIR, "_test-require-flag.js");
   fs.writeFileSync(tmpScriptPath, tempScript, "utf8");
   const result = spawnSync(NODE, [tmpScriptPath], { encoding: "utf8", cwd: projectRoot });
-  fs.unlinkSync(tmpScriptPath);
-  try { fs.unlinkSync(tmpRubricPath); } catch (_) {}
   assert.equal(result.status, 0, `Expected runLane to return ok=false for require+no-key. Got status ${result.status}, stderr: ${result.stderr}`);
 });

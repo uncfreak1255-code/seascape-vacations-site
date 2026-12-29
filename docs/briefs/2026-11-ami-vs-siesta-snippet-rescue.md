@@ -1,8 +1,8 @@
 # Brief: AMI vs Siesta Key snippet CTR rescue (2026-11-17)
 
-- lifecycle: active
+- lifecycle: completed
 - task scope: complete the evidence and Gate 0 attack receipt for `/guides/anna-maria-island-vs-siesta-key/`, authorized by the 2026-11-09 read in `docs/status/next-batch.md`, and replace only the meta, Open Graph, and Twitter description. Keep the title, H1, body, JSON-LD, layout, images, and CSS unchanged; update the pinned metadata test and page ledger with the description change.
-- completion or successor: metadata-only source draft plus Gate 0 evidence. The 2026-11-17 live SERP introduces a possible mobile cannibalization question, but this task does not act on it. Publication requires the normal content and release gates and the approved settle override recorded in the source commit while the page's 2026-10-25 rescue settles through 2026-11-22.
+- completion or successor: Source merged in #984. The 2026-11-17 live SERP introduces a possible mobile cannibalization question, but this task does not act on it. Publication required the normal content and release gates and the approved settle override recorded in the source commit while the page's 2026-10-25 rescue settles through 2026-11-22.
 
 ## Content Gate Inputs
 

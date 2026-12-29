@@ -1,9 +1,9 @@
 # Rainy Day C: guest plans and Coastal dates
 
-- lifecycle: active
+- lifecycle: completed
 - task scope: Publish Sawyer’s approved, copy-cleaned C on src/guides/rainy-day-activities-bradenton-sarasota.html. Approval November 2, 2026: “ship it and publish it if its ready”.
 - mutation owner and sole merger: Codex, this Rainy Day release task.
-- completion or successor: Replaces only the Rainy Day B presentation from PR823; retain its historical brief as provenance. Source merge and live publication need separate evidence.
+- completion or successor: Source merged in #858 and #1143. Replaces only the Rainy Day B presentation from PR823; retain its historical brief as provenance. Source merge and live publication need separate evidence.
 
 ## Content Gate Inputs
 
