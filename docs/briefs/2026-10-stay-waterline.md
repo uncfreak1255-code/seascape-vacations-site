@@ -120,3 +120,13 @@ Run release verification, visual floors and native screenshot gates, refreshing
 intentional baselines only via the existing workflow after inspected proof.
 
 Historical preview checkpoints are retained in [preview history](../design/stay-waterline/preview-history.md). Earlier publication holds there were superseded by the November 2 approval above.
+
+## December 29 performance follow-up (#1380)
+
+In `src/_data/staysPages.js`, match the Bradenton, beach house and Easter collections to the same local photo. On those pages, the browser waited
+for the same Dockside Dreams photo from the booking CDN. Use the site's
+copy for the visible hero and its preload only when the source URL matches.
+Keep the existing social image, text, layout, navigation and booking links.
+The rendered check in `scripts/enforcement/stay-hero-local.test.js` verifies
+photo identity and the shared URL. Compare cold phone and desktop loads
+against the December 29 live measurements in #1380 after publication.
