@@ -34,15 +34,21 @@ function needsTest({ file, before, after }) {
   return [...interactions(after)].some(([key, count]) => count > (old.get(key) || 0));
 }
 
+function observedAssertion(line) {
+  const call = line.match(/^(?:await\s+)?(expect(?:\.poll)?|assert(?:\.\w+)?)\s*\(\s*(.*)/);
+  if (!call) return false;
+  const [, method, operand] = call;
+  if (method.startsWith("expect") && !/\)\s*\.(?:not\.)?to[A-Z]\w*\s*\(/.test(operand)) return false;
+  return /^(?:await\s+)?!*(?!true\b|false\b|null\b|undefined\b|NaN\b)[A-Za-z_$]/.test(operand);
+}
+
 function assertions(text) {
   const result = new Map();
   const code = text.replace(/\/\*[\s\S]*?(?:\*\/|$)/g, "").replace(/^\s*\/\/.*$/gm, "");
   for (const block of code.split(/(?=^[ \t]*(?:test|it)\s*[.(])/m)) {
     const title = block.match(/^\s*test\s*\(\s*["'\x60]([^"'\x60]+)["'\x60]\s*,/);
     if (!title || /\b(?:test\.skip|test\.fixme|(?:todo|skip)\s*:)/.test(block)) continue;
-    const lines = block.slice(title[0].length).split("\n")
-      .filter(line => /^\s*(?:await\s+)?(?:expect(?:\.poll)?|assert(?:\.\w+)?)\s*\(/.test(line))
-      .map(line => line.trim());
+    const lines = block.slice(title[0].length).split("\n").map(line => line.trim()).filter(observedAssertion);
     if (lines.length) result.set(title[1], lines);
   }
   return result;

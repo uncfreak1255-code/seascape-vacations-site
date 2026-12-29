@@ -9,6 +9,15 @@ function readPageLedger(root = path.resolve(__dirname, "..", "..")) {
   return { ...ledger, pages: [...ledger.pages, ...read(ledger.verdictsFile).pages] };
 }
 
+function checkReadback(row, evidence) {
+  const { before, after, dataState } = evidence.gscReadback || {};
+  const span = window => Date.parse(window?.end) - Date.parse(window?.start);
+  if (row.route !== evidence.route || dataState !== "final" ||
+      !(span(before) >= 0) || span(before) !== span(after) || before.end >= after.start) {
+    throw new Error(row.route + " needs a matching final readback with equal, ordered windows");
+  }
+}
+
 function auditPages(pages, today) {
   const due = [];
   const unpublished = [];
@@ -16,6 +25,10 @@ function auditPages(pages, today) {
     Number.isFinite(Date.parse(value)) && new Date(value).toISOString().startsWith(value);
   for (const row of pages) {
     if (row.verdict === "replaced") continue;
+    if (row.readbackFile) {
+      if (!/^docs\/status\/[\w-]+\.json$/.test(row.readbackFile)) throw new Error("Unexpected readback path");
+      checkReadback(row, JSON.parse(fs.readFileSync(path.resolve(__dirname, "../..", row.readbackFile), "utf8")));
+    }
     if (!row.baseline?.trim() || !date(row.verdictDue) || (row.finalVerdictDue && !date(row.finalVerdictDue))) {
       throw new Error(row.route + " needs a baseline and verdict deadline");
     }
@@ -33,4 +46,4 @@ function auditPages(pages, today) {
   return { due, unpublished };
 }
 
-module.exports = { readPageLedger, auditPages };
+module.exports = { readPageLedger, auditPages, checkReadback };

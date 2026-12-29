@@ -21,13 +21,19 @@ Run `npm run verify:release -- --paths-only` after staging new files.
 
 Put each reported path, separated by spaces, in the title of the test
 that exercises it. For example, use `test("src/assets/js/room-filters.js filters photos", ...)`.
-Add an assertion on its own line starting with `assert`, `expect` or
-`await expect`. Use a literal test title in a unit, visual or e2e suite.
+Add a one-line assertion with the observed value first, for example
+`assert.equal(actual, expected)` or `await expect(tabs).toBeVisible()`.
+Use a literal test title in a unit, visual or e2e suite.
 Update the feature map for e2e titles. A single test can cover several paths.
 
 This is a source check. It can flag a rename or a moved control. It cannot
 detect all changes inside existing handlers, prove a test ran or tell whether
 the assertion checks the right outcome. Review the behavior and run its suite.
+
+Maintenance checks linked Search Console readbacks for the same route,
+final data and equal comparison windows. It reports due rows without linked
+comparisons separately. Consult Analytics for those records and use the
+brief's decision rule. A past deadline or a valid file cannot decide a verdict.
 
 ## What the checks see
 

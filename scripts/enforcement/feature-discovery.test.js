@@ -56,6 +56,10 @@ test("a new script needs related test evidence even if other tests changed", () 
     proof.after.replace("test(", "test.skip("),
     proof.after.replace("async (", "{ skip: 'offline' }, async ("),
     proof.after.replace("await expect", "// await expect"),
+    proof.after.replace(/await expect.*/, "assert.ok(true);"),
+    proof.after.replace(/await expect.*/, "assert.equal(1, 1);"),
+    proof.after.replace(/await expect.*/, "expect('fixed').toBe('fixed');"),
+    proof.after.replace(/await expect.*/, "expect(page);"),
     proof.after.replace("await expect", "/* await expect") + " */",
   ]) assert.deepEqual(missingTests([feature, { ...proof, after }]), [source]);
   assert.deepEqual(missingTests([feature, proof]), []);

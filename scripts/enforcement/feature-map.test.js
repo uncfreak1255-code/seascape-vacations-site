@@ -1,7 +1,17 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const { featureMap, discover, checkCoverage, checkReport } = require("./feature-map");
-const { readPageLedger, auditPages } = require("./page-ledger");
+const { readPageLedger, auditPages, checkReadback } = require("./page-ledger");
+
+test("a linked comparison must be final and cover the same page and equal windows", () => {
+  const row = { route: "/guides/shelling-guide-florida/" };
+  const evidence = require("../../docs/status/shelling-2026-11-30-readback.json");
+  checkReadback(row, evidence);
+  assert.throws(() => checkReadback({ route: "/" }, evidence), /matching final/);
+  for (const change of [{ dataState: "early" }, { after: { start: "2026-10-28", end: "2026-10-30" } }]) {
+    assert.throws(() => checkReadback(row, { ...evidence, gscReadback: { ...evidence.gscReadback, ...change } }), /matching final/);
+  }
+});
 
 test("replay #994: the published homepage at 9376072e lacked baseline and deadline", () => {
   const historical = { route: "/", pr: 994, shipped: "2026-11-17" };
