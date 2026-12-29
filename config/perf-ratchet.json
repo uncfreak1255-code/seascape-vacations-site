@@ -9,8 +9,8 @@
       "stylesheet": 88294
     },
     "/property-management/": {
-      "script": 93051,
-      "stylesheet": 66393
+      "script": 93167,
+      "stylesheet": 68996
     },
     "/property-management/vacation-rental-licensing-florida/": {
       "script": 66168,
@@ -2209,6 +2209,22 @@
       "to": 61355,
       "reason": "Sitewide owner first-touch capture: owner-first-touch.js now loads on every public page so a Google or ChatGPT landing on a guide or stay keeps the external source through an owner submit. Measured Lighthouse maxima: homepage +2945, two stay routes +2707, three owner landers +734.",
       "date": "2026-12-26"
+    },
+    {
+      "route": "/property-management/",
+      "metric": "script",
+      "from": 93051,
+      "to": 93167,
+      "reason": "Owner page redesign (#1375), measured after merging main",
+      "date": "2026-12-29"
+    },
+    {
+      "route": "/property-management/",
+      "metric": "stylesheet",
+      "from": 66393,
+      "to": 68996,
+      "reason": "Owner page redesign (#1375): full-photo hero and closing photo, photo example review, homes row, form focus fix (Sawyer's 2026-12-26 redesign request), after removing 1.6 KB of unused owner styles",
+      "date": "2026-12-29"
     }
   ]
 }
