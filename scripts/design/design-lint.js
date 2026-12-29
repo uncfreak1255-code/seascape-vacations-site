@@ -97,7 +97,6 @@ const v4Palette = createV4Palette({
   read,
 });
 const {
-  allowlistFor,
   sanctionedHexesFromDesignMd,
   paletteHexesFromSource,
   buildPaletteAllowlist,
@@ -176,7 +175,7 @@ function lintSource(source, allowlist, rel) {
 }
 
 function lintFile(rel, allowlist) {
-  return lintSource(read(rel), allowlistFor(rel, allowlist), rel);
+  return lintSource(read(rel), allowlist, rel);
 }
 
 function hasViolation(v, check) {
@@ -269,7 +268,7 @@ function buildBaseReport({ files, report, allowlist }, touched, baseRef) {
       continue;
     }
     const baseSource = readSourceAtRef(mergeBase, rel);
-    baseReport[rel] = baseSource === null ? null : lintSource(baseSource, allowlistFor(rel, allowlist), rel);
+    baseReport[rel] = baseSource === null ? null : lintSource(baseSource, allowlist, rel);
   }
   return baseReport;
 }
@@ -606,7 +605,6 @@ module.exports = {
   sanctionedHexesFromDesignMd,
   RETIRED_HEX,
   lintFile,
-  allowlistFor,
   lintSource,
   listSourceFiles,
   resolveBaseRef,

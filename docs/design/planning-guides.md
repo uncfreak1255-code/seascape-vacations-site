@@ -31,7 +31,7 @@ A third, the [guide day look](guide-day-look.md), is for guides that help a read
 
 Sawyer chose these on November 22, 2026 from still pictures of the beaches guide ("I like the map", then "Yes to both", agent-issues #90 and #91). On November 23, 2026 he approved building the first one on the beaches guide, to be shown to him before it merges (agent-issues #92). Spec: site issue #1043. Picture: PR #1042. Each guide's conversion is still its own approval. The weather, best time to visit, Anna Maria vs Siesta Key and shelling guides finished measurement on 2026-12-21 with `keep-no-lift`; the standing guide title/meta freeze still applies unless rank drops more than 2 places.
 
-**Place look (map with toggle).** For a guide whose main sections are each one place a reader could find on a map, each opening with labelled fact lines. Today that is the beaches guide only. It uses three catalog pieces, defined once in [the component catalog](component-patterns.md): Island locator, Fact strip and Disclosure. Four written exceptions to the frame above:
+**Place look (map with toggle).** For a guide whose main sections are each one place a reader could find on a map, each opening with labelled fact lines. No guide uses it since the beaches guide moved to Photo day. It uses three catalog pieces, defined once in [the component catalog](component-patterns.md): Island locator, Fact strip and Disclosure. Four written exceptions to the frame above:
 
 1. *Map under the answer.* The `islandMap` key map is this guide's Instrument: one static, labelled figure under the quick answer (from 1050px it sits beside the title and answer, the study's view a). It is drawn from OpenStreetMap data and carries its credit.
 2. *Comparison moved up.* The guide's comparison table sits under the map as the chooser and drops its section numeral; the rail lists it first, unnumbered.
@@ -40,6 +40,6 @@ Sawyer chose these on November 22, 2026 from still pictures of the beaches guide
 
 The map, insets and folded text are in the built HTML, and no script moves content. No pattern motion ships beyond the press and hover feedback each piece already has: the markers' explored entrance and the row's explored opening stay unbuilt until Sawyer selects them from a working preview ([pattern motion](pattern-motion.md)).
 
-**Day map opening.** Sawyer chose the [Island day map](island-day-map.md) on December 23, 2026 to open the beaches guide in place of the static key map in exception 1. It is the one place-look piece a script moves, and only when the reader picks a beach; exceptions 2 to 4 stand, and the rest of the page moved to [the current look](#the-current-look) with it.
+**Photo day.** The beaches guide leaves the place look for the [Photo day](component-patterns.md): it opens on a real photo, names each beach once and draws one small map lower down. On December 29, 2026 Sawyer found a map everywhere on the earlier version, so do not open a guide on a map and then repeat it in each section.
 
 **Fact-strip look.** For a guide not about places: each section opens with its labelled facts as a `factStrip`, and the rest of the section sits behind the same Disclosure row. No map. No guide qualifies without a copy change today, so the first one comes back as a picture and a brief (site issue #1047).

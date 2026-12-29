@@ -25,7 +25,7 @@ test("a wording, link or title fix is not a redesign", () => {
 });
 
 test("adding a map, a class, a style or a sheet is a redesign", () => {
-  assert.deepEqual(designAdded(plain, plain.replace("\n---\n<", "\nguideDayMap: beaches\n---\n<")), ["switch guideDayMap beaches"]);
+  assert.deepEqual(designAdded(plain, plain.replace("\n---\n<", "\nguidePhotoDay: beaches\n---\n<")), ["switch guidePhotoDay beaches"]);
   assert.deepEqual(designAdded(plain, plain.replace('class="pg-step"', 'class="pg-step hero"')), ["class hero"]);
   assert.deepEqual(designAdded(plain, plain.replace("<p>", '<p style="color: red">')), ["style color:red"]);
   assert.deepEqual(designAdded(plain, `${plain}<style>.a { color: red }</style>`), ["rule .a{color:red}"]);

@@ -1,0 +1,77 @@
+/* Photo day: one real photo per place, in day order. Markup: src/_includes/partials/photo-day.njk. */
+
+.ph-open { position: relative; display: grid; align-items: end; min-height: min(660px, 84svh); overflow: hidden; background: #1B1B1B; }
+.ph-open > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 27% 50%; }
+/* The shade belongs to the words, so it follows them up on a short phone and the headline keeps 4.5:1. */
+.ph-lead { position: relative; padding: 110px max(20px, calc(50% - 570px)) 28px; color: #FFFFFF; background: linear-gradient(transparent, rgba(0,0,0,.68) 100px, rgba(0,0,0,.84)); }
+.guide-v4 .ph-lead h1 { margin-bottom: 16px; font: 700 38px/1.06 var(--g-sans); letter-spacing: -.035em; }
+.ph-lead h1 span { display: block; }
+.ph-lead p { max-width: 58ch; font-size: 17px; line-height: 1.5; }
+.ph-cap { max-width: 1180px; margin: 0 auto; padding: 8px 20px 0; color: #5F6368; font-size: 14px; }
+
+.ph-body { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+.ph-stop { padding: 36px 0; scroll-margin-top: 20px; }
+.ph-stop + .ph-stop { border-top: 1px solid #E4E4E4; }
+.ph-stop > img { display: block; width: calc(100% + 40px); max-width: none; height: auto; margin: 0 -20px 20px; }
+.ph-when { color: #5F6368; font-weight: 500; }
+.guide-v4 .ph-stop h2 { margin: 2px 0 12px; font-size: 32px; line-height: 1.1; letter-spacing: -.03em; }
+.ph-do { margin-bottom: 8px; font-size: 19px; line-height: 1.4; font-weight: 600; letter-spacing: -.01em; }
+.ph-stop dl { margin: 20px 0; }
+.ph-stop dl > div { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 12px; padding: 12px 0; border-top: 1px solid #E4E4E4; }
+.ph-stop dt { color: #5F6368; }
+.ph-skip strong { font-weight: 600; }
+
+.ph-table { width: 100%; border-collapse: collapse; }
+.ph-table th, .ph-table td { padding: 12px 12px 12px 0; border-top: 1px solid #E4E4E4; text-align: left; vertical-align: top; line-height: 1.45; }
+.ph-table thead th { border-top: 0; font-weight: 600; }
+.ph-table tbody th { font-weight: 600; }
+
+/* Head to head: two beaches, one row per thing that decides it. */
+.ph-duel { padding: 36px 0; scroll-margin-top: 20px; }
+.guide-v4 .ph-duel h2 { margin-bottom: 12px; font-size: 32px; line-height: 1.1; letter-spacing: -.03em; }
+.ph-duel .ph-table { margin-top: 20px; table-layout: fixed; }
+.ph-duel .ph-table thead th { font-size: 19px; line-height: 1.25; letter-spacing: -.01em; scroll-margin-top: 20px; }
+.ph-duel .ph-table small { display: block; margin-bottom: 2px; color: #5F6368; font-size: 14px; font-weight: 500; letter-spacing: 0; }
+
+.ph-near { display: grid; gap: 24px; margin-top: 32px; }
+.ph-homes { display: grid; gap: 20px; align-content: start; }
+.guide-v4 .ph-home { display: block; color: #1B1B1B; text-decoration: none; }
+.ph-homes img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 16px; }
+.ph-homes b, .ph-homes small { display: block; }
+.ph-homes b { margin-top: 12px; font-weight: 600; }
+.ph-homes small { color: #5F6368; font-size: 15px; }
+.ph-notes { max-width: 1180px; margin: 0 auto; padding: 0 20px 40px; color: #5F6368; font-size: 13px; }
+.guide-v4 .ph-notes a { color: #5F6368; text-decoration: underline; }
+
+@media (min-width: 700px) {
+  .ph-homes { grid-template-columns: 1fr 1fr; }
+  .ph-homes p { grid-column: 1 / -1; }
+}
+
+/* The map needs 504px, so the homes stand beside it only when both fit. */
+@media (min-width: 1050px) {
+  .ph-near { grid-template-columns: 504px minmax(0, 340px); gap: 64px; }
+  .ph-homes { grid-template-columns: 1fr; }
+}
+
+@media (min-width: 900px) {
+  .ph-open { min-height: min(720px, 82vh); }
+  .ph-open > img { object-position: 50% 28%; }
+  .ph-body, .ph-cap, .ph-notes { padding-left: 40px; padding-right: 40px; }
+  .ph-lead { padding: 130px max(40px, calc(50% - 550px)) 48px; }
+  .guide-v4 .ph-lead h1 { font-size: 72px; }
+  .ph-lead p { font-size: 19px; }
+  .ph-stop { padding: 60px 0; }
+  .guide-v4 .ph-stop h2 { font-size: 42px; }
+  .ph-do { font-size: 21px; }
+  .ph-stop:has(> img) { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 48px; align-items: center; }
+  .ph-stop > img { width: 100%; height: 100%; max-height: 560px; margin: 0; border-radius: 16px; object-fit: cover; }
+  .ph-duel { padding: 60px 0; }
+  .guide-v4 .ph-duel h2 { font-size: 42px; }
+  .ph-duel .ph-table thead th { font-size: 26px; }
+  .ph-duel .ph-table th, .ph-duel .ph-table td { padding: 16px 32px 16px 0; }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .guide-v4 .ph-home:hover b { text-decoration: underline; text-underline-offset: 4px; }
+}

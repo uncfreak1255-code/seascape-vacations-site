@@ -6,16 +6,16 @@
 #}
 {% from "partials/guide-conversion-kit.njk" import guideConversionKit %}
 {% from "partials/island-locator.njk" import islandMap -%}
-{% from "partials/island-day-map.njk" import islandDayMap, islandDayMapNotes -%}
+{% from "partials/photo-day.njk" import photoDayOpening, photoDayNotes -%}
 {#- Place look (docs/design/planning-guides.md -> Two guide looks): opt-in per guide through
     `guidePlaceLook: { slug, keyLabel, chooser, chooserHref, chooserLabel }`. A guide without it renders as before. -#}
 {% set placeLook = guidePlaceLook -%}
-{#- Island day map: opt-in per guide through `guideDayMap: <slug in islandDayMaps>`. It opens the page
-    and carries the h1, so the guide's own title becomes the first h2 and the key map is not drawn twice. -#}
-{% set dayMap = islandDayMaps[guideDayMap] if guideDayMap else null -%}
 {#- The current design: a guide sets `guideLook: v4` and loads no sheet, font or booking-box style of the
     retired look. A guide without it keeps the old frame (docs/design/planning-guides.md -> The current look). -#}
 {% set v4 = guideLook == "v4" -%}
+{#- Photo day: opt-in per guide through `guidePhotoDay: <slug in beachDays>`. A real photo opens the page and
+    carries the h1; the page's own body places the stops. It replaces the opening grid and the side rail. -#}
+{% set photoDay = beachDays[guidePhotoDay] if guidePhotoDay else null -%}
 <!doctype html>
 <html lang="en">
 <head>
@@ -125,15 +125,13 @@
   <link rel="stylesheet" href="/css/disclosure.css">
   <link rel="stylesheet" href="/css/guide-place-look.css">
   {%- endif %}
-  {%- if dayMap %}
-  <link rel="preload" href="/assets/fonts/guest/instrument-serif-core-107d55de3480.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/island-day-map.css">
-  <link rel="stylesheet" href="/css/island-day-map-scene.css">
+  {%- if photoDay %}
+  <link rel="stylesheet" href="/css/island-locator.css">
+  <link rel="stylesheet" href="/css/photo-day.css">
   {%- endif %}
 </head>
 <body class="guest-shell planning-guide{% if v4 %} guide-v4{% endif %}">
 {% include "partials/guest-header.njk" %}
-{%- if not dayMap %}
   <nav class="breadcrumb" aria-label="Breadcrumb">
     <ol>
       <li><a href="/">Home</a></li>
@@ -143,27 +141,20 @@
       <li aria-current="page">{{ guideBreadcrumbLabel }}</li>
     </ol>
   </nav>
-{%- endif %}
 
   <main>
-    {%- if dayMap %}
-    {{ islandDayMap(dayMap, guideKit.guideSlug) }}
-  <nav class="breadcrumb" aria-label="Breadcrumb">
-    <ol>
-      <li><a href="/">Home</a></li>
-      <li aria-hidden="true">></li>
-      <li><a href="/guides/">Guides</a></li>
-      <li aria-hidden="true">></li>
-      <li aria-current="page">{{ guideBreadcrumbLabel }}</li>
-    </ol>
-  </nav>
-    {%- endif %}
-    <section class="pg-open{% if dayMap %} dm-after{% endif %}">
+    {%- if photoDay %}
+    {{ photoDayOpening(photoDay) }}
+    <article class="ph-body article-text">
+      {{ content | safe }}
+    </article>
+    {%- else %}
+    <section class="pg-open">
       <div class="pg-wrap">
-        <div class="pg-open-grid{% if placeLook and not dayMap %} pg-open-map{% endif %}">
+        <div class="pg-open-grid{% if placeLook %} pg-open-map{% endif %}">
           <div>
             <span class="pg-label">{{ guideLabel }}</span>
-            {% if dayMap %}<h2 class="pg-title">{{ guideTitle }}</h2>{% else %}<h1>{{ guideTitle }}</h1>{% endif %}
+            <h1>{{ guideTitle }}</h1>
             <p class="pg-sub">{{ guideSub }}</p>
           </div>
           <div class="guide-intro">
@@ -171,7 +162,7 @@
             <p>{{ paragraph | safe }}</p>
             {% endfor %}
           </div>
-          {%- if placeLook and not dayMap %}
+          {%- if placeLook %}
           {{ islandMap(islandOutline, guidePlaces[placeLook.slug], placeLook.keyLabel) }}
           {%- endif %}
         </div>
@@ -219,6 +210,8 @@
       </article>
     </div>
 
+    {%- endif %}
+
     <div class="pg-tail">
       {{ guideConversionKit(guideKit, guideLook) }}
       <div class="related-guides">
@@ -233,8 +226,8 @@
         </div>
       </div>
     </div>
-    {%- if dayMap %}
-    {{ islandDayMapNotes(dayMap) }}
+    {%- if photoDay %}
+    {{ photoDayNotes(photoDay) }}
     {%- endif %}
   </main>
 

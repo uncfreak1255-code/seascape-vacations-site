@@ -25,11 +25,6 @@ const easings = new Set(Object.values(wl.motion.easing).map(squash));
 const shadows = new Set(Object.values(wl.shadow).map(squash));
 const breakpoints = new Set(Object.values(wl.breakpoints).map((v) => parseInt(v, 10)));
 
-// The drawing in the island day map is the one sheet that may also use system.sky
-// (docs/design/island-day-map.md).
-const sky = new Set(Object.values(wl.sky || {}).join(' ').match(/#[0-9a-f]{6}/gi).map(squash));
-const DRAWN = new Set(['src/css/island-day-map-scene.css']);
-
 const HEX_RE = /#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3})(?![0-9a-fA-F])/g;
 const MOTION_DECL_RE = /(?:transition|animation)(?:-duration|-delay|-timing-function)?\s*:([^;}]*)/g;
 const TIME_RE = /(?<![\w.-])\d*\.?\d+m?s\b/g;
@@ -38,13 +33,12 @@ const SHADOW_DECL_RE = /box-shadow\s*:([^;}]*)/g;
 const MEDIA_RE = /@media[^{]*/g;
 const WIDTH_RE = /(?:max|min)-width:\s*(\d+)px/g;
 
-function offScale(css, drawn = false) {
+function offScale(css) {
   const body = css.replace(/\/\*[\s\S]*?\*\//g, '');
   const misses = { color: [], duration: [], easing: [], shadow: [], breakpoint: [] };
   for (const hex of body.match(HEX_RE) || []) {
     // An 8-digit hex is a palette colour plus alpha; judge the colour.
-    const colour = squash(hex.length === 9 ? hex.slice(0, 7) : hex);
-    if (!palette.has(colour) && !(drawn && sky.has(colour))) misses.color.push(hex);
+    if (!palette.has(squash(hex.length === 9 ? hex.slice(0, 7) : hex))) misses.color.push(hex);
   }
   for (const [, value] of body.matchAll(MOTION_DECL_RE)) {
     for (const t of value.match(TIME_RE) || []) if (toMs(t) !== 0 && !durations.has(toMs(t))) misses.duration.push(t);
@@ -93,13 +87,12 @@ const CEILINGS = {
   'src/css/photo-lightbox.css': {},
   'src/css/guide-place-look.css': {},
   'src/css/guide-v4.css': {},
-  'src/css/island-day-map.css': {},
-  'src/css/island-day-map-scene.css': {},
+  'src/css/photo-day.css': {},
 };
 
 for (const [file, ceiling] of Object.entries(CEILINGS)) {
   test(`${file} uses no new off-scale colours, motion, shadows or breakpoints`, () => {
-    const misses = offScale(read(file), DRAWN.has(file));
+    const misses = offScale(read(file));
     for (const [kind, found] of Object.entries(misses)) {
       const allowed = ceiling[kind] || 0;
       assert.ok(found.length <= allowed, `${file}: ${found.length} off-scale ${kind} values (ceiling ${allowed}): ${found.join(', ')}`);

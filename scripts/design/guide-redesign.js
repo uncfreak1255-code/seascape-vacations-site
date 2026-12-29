@@ -27,7 +27,7 @@ function designParts(source) {
   const layout = (front.match(/^layout:\s*(\S+)/m) || source.match(/\{%-?\s*extends\s+["']([^"']+)/) || [])[1];
   if (layout) parts.add(`layout ${layout}`);
   // Front-matter switches that turn a look, map or figure on.
-  for (const m of front.matchAll(/^(guide(?:Look|DayMap|PlaceLook|Figure)):\s*(\S*)/gm)) parts.add(`switch ${m[1]} ${m[2]}`.trim());
+  for (const m of front.matchAll(/^(guide(?:Look|PhotoDay|PlaceLook|Figure)):\s*(\S*)/gm)) parts.add(`switch ${m[1]} ${m[2]}`.trim());
   for (const m of source.matchAll(/<link\b[^>]*rel=["']stylesheet["'][^>]*>/gi)) parts.add(`sheet ${(m[0].match(/href=["']([^"'?]+)/) || [])[1]}`);
   for (const m of source.matchAll(PARTIAL)) parts.add(`partial ${m[0]}`);
   for (const m of source.matchAll(/\sclass=["']([^"']*)["']/gi)) {

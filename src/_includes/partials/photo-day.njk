@@ -1,0 +1,54 @@
+{#
+  Photo day: a guide that opens on one real photo and gives each place once, in day order.
+  Data: src/_data/beachDays.js. Styles: src/css/photo-day.css. No script.
+#}
+{% macro photoDayOpening(day) %}
+<section class="ph-open">
+  <img src="{{ day.hero.src }}" alt="{{ day.hero.alt }}" width="{{ day.hero.width }}" height="{{ day.hero.height }}" fetchpriority="high">
+  <div class="ph-lead">
+    <h1>{% for line in day.title %}<span>{{ line }}</span>{% if not loop.last %} {% endif %}{% endfor %}</h1>
+    <p>{{ day.copy }}</p>
+  </div>
+</section>
+<p class="ph-cap">{{ day.heroCaption }}</p>
+{% endmacro %}
+
+{% macro photoStop(stop) %}
+<section class="ph-stop" id="{{ stop.id }}">
+  {%- if stop.photo %}
+  <img src="{{ stop.photo.src }}" alt="{{ stop.photo.alt }}" width="{{ stop.photo.width }}" height="{{ stop.photo.height }}" loading="lazy" decoding="async">
+  {%- endif %}
+  <div class="ph-text">
+    <p class="ph-when">{{ stop.when }}</p>
+    <h2>{{ stop.name }}</h2>
+    <p class="ph-do">{{ stop.lead }}</p>
+    <p>{{ stop.copy | safe }}</p>
+    <dl>{% for fact in stop.facts %}<div><dt>{{ fact[0] }}</dt><dd>{{ fact[1] | safe }}</dd></div>{% endfor %}</dl>
+    <p class="ph-skip"><strong>Skip it if</strong> {{ stop.skip }}</p>
+  </div>
+</section>
+{% endmacro %}
+
+{% macro photoDuel(duel) %}
+<section class="ph-duel">
+  <h2>{{ duel.title }}</h2>
+  <p>{{ duel.copy }}</p>
+  <table class="ph-table">
+    <thead><tr>{% for b in duel.beaches %}<th scope="col" id="{{ b.id }}"><small>{{ b.when }}</small>{{ b.name }}</th>{% endfor %}</tr></thead>
+    <tbody>{% for row in duel.rows %}<tr>{% for cell in row.cells %}<td><small>{{ row.label }}</small>{{ cell | safe }}</td>{% endfor %}</tr>{% endfor %}</tbody>
+  </table>
+</section>
+{% endmacro %}
+
+{% macro photoDayHomes(day, guideSlug) %}
+<div class="ph-homes">
+  {%- for home in day.homes %}
+  <a class="ph-home" href="/properties/{{ home.slug }}/" data-track-event="guide_stay_click" data-guide-slug="{{ guideSlug }}" data-placement="photo_day" data-track-label="{{ home.name }}"><img src="/images/homes/{{ home.slug }}/{{ home.photo }}-800.webp" alt="{{ home.name }}" width="800" height="600" loading="lazy" decoding="async"><span><b>{{ home.name }}</b><small>{{ home.why }}</small></span></a>
+  {%- endfor %}
+  <p><a href="/properties/">See all our homes in Bradenton and Sarasota</a></p>
+</div>
+{% endmacro %}
+
+{% macro photoDayNotes(day) %}
+<p class="ph-notes">Photos, cropped and resized: {{ day.heroCaption }} by <a href="{{ day.hero.href }}">{{ day.hero.by }}</a> (<a href="{{ day.hero.license.href }}">{{ day.hero.license.name }}</a>){% for stop in day.stops %}{% if stop.photo %}; {{ stop.photo.credit or stop.name }} by <a href="{{ stop.photo.href }}">{{ stop.photo.by }}</a> (<a href="{{ stop.photo.license.href }}">{{ stop.photo.license.name }}</a>){% endif %}{% endfor %}. Beach details {% for source in day.sources %}{{ source.before }}<a href="{{ source.href }}">{{ source.name }}</a>{% endfor %}, {{ day.checked }}.</p>
+{% endmacro %}

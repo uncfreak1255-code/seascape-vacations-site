@@ -29,9 +29,8 @@ system:
     rule: "#E4E4E4"
     soft: "#F5F5F5"
     white: "#FFFFFF"
-  # Drawn backdrops on guides only (docs/design/guides.md, and the sea, sand and dusk
-  # in island-day-map.md), kept out of colors so the checks still reject these on UI,
-  # text and panels.
+  # Drawn backdrops on guides only (docs/design/guides.md), kept out of colors so
+  # the checks still reject these on UI, text and panels.
   sky:
     day: "linear-gradient(#1268D8,#3F9BF2 55%,#A9DCFF)"
     sunset: "linear-gradient(#3B2A78,#C0427A 45%,#FF7D45 75%,#FFC15A)"

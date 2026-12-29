@@ -4,7 +4,7 @@
    guide frame; their own looks stay in their sheets. system.colors only. Phone rules come
    first; wider screens override them, so every query is a min-width on the scale. */
 
-/* ---- Opening: the key map under the quick answer, when no day map opens the guide ---- */
+/* ---- Opening: the key map under the quick answer ---- */
 .pg-open-map { gap: 32px; }
 
 /* ---- Chooser: the comparison under the opening ---- */
