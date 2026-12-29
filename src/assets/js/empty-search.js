@@ -5,6 +5,7 @@ function homeName(card) {
 function reasonSentence(card, home) {
   var name = homeName(card);
   if (home.reason === "minimum-stay" && home.minimumStay) return name + " needs " + home.minimumStay + " nights.";
+  if (home.reason === "maximum-stay" && home.maximumStay) return name + " has a " + home.maximumStay + "-night limit for this check-in date.";
   if (home.reason === "closed-arrival") return name + " cannot be checked into that day.";
   if (home.reason === "closed-departure") return name + " cannot be checked out that day.";
   return name + " is booked those nights.";

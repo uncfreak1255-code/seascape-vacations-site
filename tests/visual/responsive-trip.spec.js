@@ -33,6 +33,59 @@ for (const {slug, listingId} of homes) {
       expect(['start','end','numberOfGuests'].map(k => href.searchParams.get(k))).toEqual(['2027-01-29','2027-02-25',guests]);
     }
   });
+
+  test(slug + ' corrects a saved stay over the arrival limit without losing the group', async ({page, isMobile}) => {
+    const { handleBookingAvailability, resetBookingAvailabilityCache } = require('../../netlify/functions/booking-availability');
+    const { addDays } = require('../../scripts/booking/stay-availability');
+    const [arrive, limit] = {
+      'sarasota-luxe': ['2027-03-22', 24],
+      'relaxing-oasis': ['2027-04-01', 27],
+      'bradenton-pool-home': ['2027-05-18', 27]
+    }[slug] || ['2027-01-06', 7];
+    const depart = addDays(arrive, limit), over = addDays(arrive, limit + 1);
+    const rows = Array.from({ length: 200 }, (_, i) => {
+      const date = addDays('2026-12-17', i);
+      const maximumStay = date === arrive ? limit : i === 3 ? 30 : 3;
+      return { date, isAvailable: 1, minimumStay: 2, maximumStay };
+    });
+    resetBookingAvailabilityCache();
+    await page.route('**/booking-availability?*', async route => {
+      const queryStringParameters = Object.fromEntries(new URL(route.request().url()).searchParams);
+      const reply = await handleBookingAvailability({ queryStringParameters }, {
+        fetchCalendar: async () => rows, now: new Date('2026-12-17T16:00:00Z')
+      });
+      await route.fulfill({ status: reply.statusCode, contentType: 'application/json', body: reply.body });
+    });
+    const quotes = [];
+    page.on('request', req => {
+      const url = new URL(req.url());
+      if (url.pathname === '/api/dockside-quote') quotes.push(url.searchParams.get('depart'));
+    });
+    await page.goto(`/properties/${slug}/?arrive=${arrive}&depart=${over}&guests=4`);
+    const form = page.locator('form[data-booking-url]');
+    await expect(form).toHaveAttribute('data-availability-state', 'restricted');
+    await expect(form.locator('.g-form-status')).toContainText(String(limit));
+    await expect(page.locator('a[href*="/checkout/"]')).toHaveCount(0);
+    await expect(page.locator('[data-property-booking-link][href*="start="]')).toHaveCount(0);
+    await (isMobile ? page.locator('.g-mobile-booking [data-booking-action]') : form.locator('button[data-booking-action]')).click();
+    const sheet = page.locator('#g-sheet-dates');
+    await expect(sheet.locator(`[data-date="${over}"]`)).toBeDisabled();
+    await expect(sheet.locator('.g-sheet-save')).toBeDisabled();
+    if (isMobile) {
+      const suggestions = sheet.locator('.g-next-stays button');
+      await expect(suggestions).toHaveCount(1);
+      await expect(suggestions).toHaveAttribute('data-from', '2026-12-20');
+    }
+    await sheet.locator(`[data-date="${depart}"]`).click();
+    await sheet.locator('.g-sheet-save').click();
+    await expect(form).toHaveAttribute('data-availability-state', 'open');
+    const url = new URL(await page.locator('[data-property-checkout]').getAttribute('href'));
+    expect(url.pathname).toBe('/checkout/' + listingId);
+    expect(['start','end','numberOfGuests'].map(k => url.searchParams.get(k))).toEqual([arrive,depart,'4']);
+    await expect(page.locator('[data-property-booking-link]').first()).toHaveAttribute('href', new RegExp('end=' + depart));
+    await expect.poll(() => quotes).toContain(depart);
+    expect(quotes).not.toContain(over);
+  });
 }
 
 for (const path of ['/', '/properties/', '/properties/dockside-dreams/']) {
