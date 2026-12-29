@@ -53,6 +53,7 @@
 .owner-content #faq .g-owner-faq>details:last-child{border-bottom:1px solid var(--g-line)}
 .owner-content details>p,.owner-content .g-owner-faq details p{margin:0;padding:0 0 18px;font-size:15px}
 .owner-content .g-owner-index{margin:12px 0 0;gap:24px}
+#guides{scroll-margin-top:160px}
 .owner-hub .owner-sheet{width:min(520px,100%);max-width:100%;max-height:92dvh;border:0;border-radius:20px;padding:0;color:var(--g-ink);background:var(--g-bg);margin:auto;overscroll-behavior:contain}
 .owner-sheet::backdrop{background:rgb(0 0 0 / .48)}
 html:has(.owner-sheet[open]){overflow:hidden}
