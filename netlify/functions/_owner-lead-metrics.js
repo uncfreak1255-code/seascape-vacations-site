@@ -1,4 +1,5 @@
 const { updateAttributionMetrics } = require("./_attribution-metrics-update");
+const { receiptAttribution } = require("./_owner-first-touch");
 const OWNER_LEAD_FORM_NAME = "owner-revenue-teardown";
 const OWNER_LEAD_STORE_NAME = "seascape-owner-leads";
 const OWNER_LEAD_METRICS_KEY = "owner_lead_metrics_v1.json";
@@ -9,6 +10,27 @@ const OWNER_FUNNEL_EVENTS = new Set([
   "owner_form_start",
   "owner_form_submit"
 ]);
+const HEARD_ABOUT_VALUES = new Set([
+  "google",
+  "google_maps",
+  "chatgpt",
+  "google_ai",
+  "other_ai",
+  "referral",
+  "airbnb_vrbo",
+  "social",
+  "other"
+]);
+const RECEIPT_SOURCE_STRING_FIELDS = [
+  "referrer",
+  "utmSource",
+  "utmMedium",
+  "utmCampaign",
+  "ref",
+  "landingPath",
+  "sourceCategory",
+  "heardAbout"
+];
 
 function normalizeText(value) {
   if (typeof value !== "string") return "";
@@ -60,6 +82,37 @@ function getCreatedAt(payload) {
   return normalizeText(payload.created_at || payload.createdAt || new Date().toISOString());
 }
 
+function normalizeHeardAbout(value) {
+  const text = normalizeText(value).toLowerCase();
+  return HEARD_ABOUT_VALUES.has(text) ? text : "";
+}
+
+function applyReceiptAttribution(receipt, data) {
+  const attribution = receiptAttribution(data);
+  // Legacy submissions without first-touch fields stay distinguishable from an
+  // explicitly blank direct first touch (empty strings + direct_unknown).
+  if (attribution === undefined) return receipt;
+
+  Object.assign(receipt, attribution);
+  const heardAbout = normalizeHeardAbout(data.heard_about || data.heardAbout);
+  if (heardAbout) {
+    receipt.heardAbout = heardAbout;
+  }
+  return receipt;
+}
+
+function copyReceiptSourceFields(receipt, safeReceipt) {
+  for (const key of RECEIPT_SOURCE_STRING_FIELDS) {
+    if (Object.hasOwn(receipt, key)) {
+      safeReceipt[key] = typeof receipt[key] === "string" ? receipt[key] : "";
+    }
+  }
+  if (Object.hasOwn(receipt, "aiReferrer")) {
+    safeReceipt.aiReferrer = receipt.aiReferrer === true;
+  }
+  return safeReceipt;
+}
+
 function buildOwnerLeadReceipt(rawPayload) {
   const payload = readSubmissionPayload(rawPayload);
   if (getFormName(payload) !== OWNER_LEAD_FORM_NAME) return null;
@@ -88,7 +141,7 @@ function buildOwnerLeadReceipt(rawPayload) {
     receipt.proofLabel = proofLabel;
   }
 
-  return receipt;
+  return applyReceiptAttribution(receipt, data);
 }
 
 function emptyMetrics() {
@@ -222,7 +275,7 @@ function formatOwnerLeadSummary(metrics) {
         safeReceipt.proofLabel = normalizeProofLabel(receipt.proofLabel);
       }
 
-      return safeReceipt;
+      return copyReceiptSourceFields(receipt, safeReceipt);
     })
   };
 }
