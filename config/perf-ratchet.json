@@ -10,7 +10,7 @@
     },
     "/property-management/": {
       "script": 93639,
-      "stylesheet": 67311
+      "stylesheet": 66759
     },
     "/property-management/vacation-rental-licensing-florida/": {
       "script": 66168,
@@ -2222,8 +2222,8 @@
       "route": "/property-management/",
       "metric": "stylesheet",
       "from": 66393,
-      "to": 67311,
-      "reason": "Owner page redesign (#1375): full-photo hero, photo example review, homes row, form focus fix (Sawyer's 2026-12-26 redesign request), after removing 1.6 KB of unused owner styles",
+      "to": 66759,
+      "reason": "Owner page redesign (#1375): full-photo hero with address box, homes row, form focus fix (Sawyer's 2026-12-26 redesign request), after removing 1.6 KB of unused owner styles",
       "date": "2026-12-29"
     }
   ]
