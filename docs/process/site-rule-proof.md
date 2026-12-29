@@ -6,9 +6,11 @@ Each replay uses the smallest input that exposed the problem. The same
 tests run in `npm run verify:release`. Use the full release check before
 opening a PR. The [entry point](../../AGENTS.md) owns policy.
 
-When a bug repeats, reproduce it in the test that owns the behavior. Keep
-the old input with its commit or issue number and run the corrected case
-through the same check. Prefer the existing test suite over another job.
+When a correction repeats, reproduce it in the owning test. For a source-only
+case name the test `replay #123: short description` with the actual issue or
+PR number. Keep the old input and a passing control. The rule suite checks
+that these cases stay in its fast path. For a browser failure, keep the case
+in the journey suite and link it in the feature map. Never save real form data.
 
 ## What the checks see
 
