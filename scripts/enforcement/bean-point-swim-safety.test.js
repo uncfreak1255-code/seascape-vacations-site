@@ -6,39 +6,59 @@ const assert = require("node:assert/strict");
 // Three people drowned near Bean Point in August 2025 and the city posted current warnings.
 // Pages must not describe its water as calm or invite anyone, children above all, to swim there.
 const SRC = path.join(__dirname, "..", "..", "src");
+const BEAN_POINT = /\bbean point\b|\bswim[^.]*\bnorth(ern)? tip of (anna maria|ami|the island)\b/i;
 const OTHER_BEACH = /\b(manatee|coquina|cortez|holmes|siesta|lido|bradenton) (public )?beach\b|\b(siesta key|coquina|beer can island|south lido)\b/i;
 const INVITES = new RegExp([
-  "\\b(calm(er|est)?|gentle|shallow)\\b[^.]{0,40}\\b(water|waters|gulf|surf|waves|shallows|wading|shallow|gentle)\\b",
+  "\\b(calm(er|est)?|gentle|shallow)\\b[^.]{0,40}\\b(water|waters|gulf|surf|waves|shallows|wading|shallow|gentle|clear)\\b",
   "\\b(water|waters|gulf|surf|waves)\\b[^.]{0,30}\\b(calm(er|est)?|gentle|shallow)\\b",
-  "\\bwading\\b|\\bnervous swimmers?\\b|\\btoddlers?\\b",
+  "\\b(is|stays|usually) (very |usually |always )?(calm|gentle|shallow|safe)(?=[.!,]|$)",
+  "\\bwading\\b|\\bnervous swimmers?\\b|\\btoddlers?\\b|\\bbean point is family-friendly\\b",
   "\\bswim(ming)? (at(?! your own risk)|here|off)\\b",
+  "\\b(place|spot|beach) (to|for) (swim|a swim|swimming|a dip)\\b|\\bswimming (spot|hole|beach)\\b|\\b(take|enjoy|have) a (dip|swim)\\b",
   "\\b(great|good|safe|ideal|perfect|wonderful|best) for (swimming|a swim|(young |small |little )?(kids|children|families))\\b",
   "\\bswim with caution\\b",
 ].join("|"), "i");
-const FORBIDS = /\b(not|never|don't)\b[^.]{0,25}\b(swim|swimming|calm|safe|toddlers?|kids|children|bean point)\b|\b(skip|avoid)\b|\bdangerous currents\b|\bcurrents are dangerous\b|\bcan look calm\b/i;
+// Only wording that warns about this water excuses a sentence; a stray "never" or "skip" does not.
+const FORBIDS = /\b(not|never|don't|do not)( \w+){0,2} (swim|swimming|calm|safe|wade)\b|\bnot (at |for )?(bean point|toddlers?|kids|children|swimming)\b|\b(skip|avoid) (bean point|swimming)\b|\bout of the water\b|\b(is|are) dangerous\b|\bdangerous currents\b|\btoo strong\b|\bcan look calm\b/i;
+const QUESTION = /^\W*("question": ")?(is|are|can|could|should|does|do|what|which|where|how)\b.*\?\W*$/i;
 
 // When one sentence compares beaches, only the clause about Bean Point counts.
 function invites(sentence) {
-  if (/\?\W*$/.test(sentence)) return false;
-  const text = /bean point/i.test(sentence) && OTHER_BEACH.test(sentence)
-    ? sentence.split(/[,;]/).filter((clause) => /bean point/i.test(clause)).join(", ")
+  if (QUESTION.test(sentence.trim())) return false;
+  const text = BEAN_POINT.test(sentence) && OTHER_BEACH.test(sentence)
+    ? sentence.split(/[,;]/).filter((clause) => BEAN_POINT.test(clause)).join(", ")
     : sentence;
   return INVITES.test(text) && !FORBIDS.test(sentence);
 }
 
-// Sentences are about Bean Point from the one that names it until another beach or heading takes over.
+// Sentences are about Bean Point from the one that names it until another beach takes over or a
+// heading starts a new section. A subheading stays inside the section, a table row is one block,
+// and a JSON answer belongs to the question on the line above it.
 function offending(text, { lines = false } = {}) {
   const blocks = text
-    .replace(/<(h\d)\b[^>]*>/gi, "\n\u0001")
-    .replace(/<\/(p|li|td|h\d|tr)>/gi, "\n")
+    .replace(/&nbsp;/gi, " ")
+    .replace(/<h(\d)\b[^>]*>/gi, "\n\u0001$1")
+    .replace(/<(li|p)\b[^>]*>\s*<(strong|b)\b[^>]*>/gi, "\n\u0002")
+    .replace(/<\/t[dh]>\s*/gi, ", ")
+    .replace(/<\/(p|li|h\d|tr)>/gi, "\n")
     .replace(/<[^>]+>/g, "")
     .split("\n");
   const found = [];
   let about = false;
+  let sectionLevel = 9;
+  let inSection = false;
   for (const block of blocks) {
-    if (lines || block.startsWith("\u0001")) about = false;
-    for (const sentence of block.split(/(?<=[.!?])\s+/)) {
-      if (/bean point/i.test(sentence)) about = true;
+    const level = block.startsWith("\u0001") ? Number(block[1]) : 0;
+    if (level && level <= sectionLevel) {
+      about = false;
+      sectionLevel = level;
+      inSection = BEAN_POINT.test(block.slice(2));
+    }
+    // Outside a Bean Point section, a bold label such as a restaurant name starts a new topic.
+    if (block.startsWith("\u0002") && !inSection) about = false;
+    if (lines && !/^\s*"answer":/.test(block)) about = false;
+    for (const sentence of block.replace(/^(\u0001\d|\u0002)/, "").split(/(?<=[.!?])\s+/)) {
+      if (BEAN_POINT.test(sentence)) about = true;
       else if (OTHER_BEACH.test(sentence)) about = false;
       if (about && invites(sentence)) found.push(sentence);
     }
@@ -65,6 +85,19 @@ test("the check catches invitations to swim at Bean Point", () => {
     "Bean Point is safe for children.",
     "Bean Point has calm and shallow water. City signs warn of dangerous currents.",
     "Red flag means swim with caution at Bean Point.",
+    "Bean Point is calm.",
+    "Bean Point is a great place to swim.",
+    "Bean Point is our favorite swimming spot.",
+    "Enjoy a dip at Bean Point.",
+    "Bean Point is family-friendly.",
+    "You can swim at the north tip of Anna Maria Island.",
+    "<tr><td>Bean Point</td><td>Calm, clear</td></tr>",
+    "Skip the crowds and swim at Bean Point.",
+    "Never a bad day to swim at Bean Point.",
+    "Bean Point is great for swimming, right?",
+    "<h2>Bean Point</h2><h3>Swimming</h3><p>The water is calm and shallow.</p>",
+    "<h2>Bean Point</h2><ul><li><strong>Water:</strong> calm and shallow water.</li></ul>",
+    "Bean&nbsp;Point is great for swimming.",
   ]) assert.ok(offending(bad).length, bad);
 });
 
@@ -73,6 +106,11 @@ test("the check allows warnings and calm scenery", () => {
     "Bean Point: walk here, but do not swim. The water can look calm.",
     "Bean Point is a calm place to watch the sunset.",
     "Skip Bean Point with toddlers.",
+    "Swimming at Bean Point is dangerous.",
+    "<p>Watch the sunset at Bean Point.</p><li><strong>The Waterfront Restaurant</strong> has bay views. Great for families.</li>",
+    "Keep toddlers out of the water at Bean Point.",
+    "Bean Point currents are too strong to swim, even when the water looks calm.",
+    "<h2>Bean Point</h2><p>Walk here.</p><h2>Where to swim</h2><p>The water is calm and shallow.</p>",
     "Swim at Manatee or Coquina, not at Bean Point, where the currents are dangerous.",
     "Is Bean Point good for families?",
     "Bean Point signs read “Warning. Swim at Your Own Risk. No Lifeguards.”",
@@ -80,6 +118,11 @@ test("the check allows warnings and calm scenery", () => {
     "Walk at Bean Point. Beer Can Island is a sandbar. Shallow water, good shelling.",
     "Walk at Bean Point. Coquina Beach has shallow water.",
   ]) assert.deepEqual(offending(ok), [], ok);
+});
+
+test("a JSON answer is checked against the question above it", () => {
+  const json = '"question": "Is Bean Point good for families?",\n"answer": "Yes. The water is calm."\n"other": "The water is calm."';
+  assert.equal(offending(json, { lines: true }).length, 1);
 });
 
 test("no page invites swimmers into the water at Bean Point", () => {
