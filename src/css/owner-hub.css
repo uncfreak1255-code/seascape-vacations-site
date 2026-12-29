@@ -60,7 +60,7 @@ html:has(.owner-sheet[open]){overflow:hidden}
 .owner-sheet>button{position:absolute;top:8px;right:8px;border:0;background:var(--g-bg);height:44px;width:44px;border-radius:50%;font:400 28px/1 var(--g-sans);cursor:pointer;color:inherit}
 .owner-sheet .g-owner-review{padding:26px 22px max(22px,env(safe-area-inset-bottom))}
 .owner-hub :focus-visible{outline:3px solid var(--g-focus,var(--g-link));outline-offset:3px}
-@media(hover:hover){.owner-homes a:hover{text-decoration:underline;text-underline-offset:4px}.owner-content summary:hover,.owner-content .owner-link:hover{text-decoration:underline;text-underline-offset:4px}.owner-sheet>button:hover{background:var(--g-surface)}}
+@media(hover:hover){.owner-homes a:hover,.owner-content summary:hover,.owner-content .owner-link:hover{text-decoration:underline;text-underline-offset:4px}.owner-sheet>button:hover{background:var(--g-surface)}}
 @media(min-width:1050px){
  .owner-content>section:is(#why-seascape,#what-we-do,#faq,#review),.owner-content .g-owner-fee{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);column-gap:64px;align-items:start}
  .owner-content .g-owner-fee{grid-template-rows:auto 1fr}
