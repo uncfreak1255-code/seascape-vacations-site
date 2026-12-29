@@ -162,6 +162,16 @@ test("normalizeAvailability can shorten a preferred range without dropping below
   assert.equal(availability.nextAvailable.nights, 2);
 });
 
+test("a suggested opening respects the arrival maximum even if seven nights are free", () => {
+  const days = Array.from({ length: 8 }, (_, i) => ({
+    date: `2026-05-0${i + 1}`, isAvailable: 1, minimumStay: 2, maximumStay: i ? 1 : "3"
+  }));
+  const next = () => normalizeAvailability(days, { windowStart: "2026-05-01" }).nextAvailable;
+  assert.equal(next().endDate, "2026-05-04");
+  days[0].maximumStay = 1;
+  assert.equal(next(), null);
+});
+
 test("normalizeAvailability refuses to invent next dates when available runs miss minimum stay", () => {
   const availability = normalizeAvailability(
     [
