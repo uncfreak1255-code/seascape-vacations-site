@@ -66,6 +66,7 @@ Required when the branch changes search-facing page source, `src/_data/seoPages.
 | Design/format strategy | |
 | Seascape proof available | |
 | Tools/plugins used | |
+| OpenSEO evidence | guides only: report id or tool read, YYYY-MM-DD, and the decision it informed; or `skipped: <why this small fix needed none>` |
 | Decision and reason | |
 
 A blocked or below-threshold proof lane does not complete this receipt. Record

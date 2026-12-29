@@ -296,3 +296,22 @@ test("production script order puts heard-about on owner_form_submit", () => {
   const source = fs.readFileSync(path.join(projectRoot, "src", "assets", "js", "owner-heard-about.js"), "utf8");
   assert.doesNotMatch(source, /next\.heard_about_prompt/);
 });
+
+test("the gtag fallback enriches only owner submission events and preserves the original payload", () => {
+  const form = fakeForm({ heard: "chatgpt", prompt: "private text" });
+  const { win, ready } = trackingWindow(form);
+  delete win.seascapeTrackEvent;
+  const calls = [];
+  win.gtag = (...args) => calls.push(args);
+  heardAboutJs.bind(win);
+  ready.forEach(handler => handler());
+  const payload = Object.freeze({ page_slug: "owner" });
+  win.gtag("config", "owner_form_submit", payload);
+  win.gtag("event", "another_event", payload);
+  win.gtag("event", "owner_form_submit", payload);
+  assert.deepEqual(calls, [
+    ["config", "owner_form_submit", payload],
+    ["event", "another_event", payload],
+    ["event", "owner_form_submit", { page_slug: "owner", heard_about: "chatgpt" }]
+  ]);
+});
