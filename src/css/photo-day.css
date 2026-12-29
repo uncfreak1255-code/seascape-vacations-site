@@ -1,6 +1,6 @@
 /* Photo day: one real photo per place, in day order. Markup: src/_includes/partials/photo-day.njk. */
 
-.ph-open { position: relative; display: grid; align-items: end; min-height: min(660px, 84svh); overflow: hidden; background: #1B1B1B; }
+.ph-open { position: relative; display: grid; align-items: end; min-height: min(660px, calc(100svh - 216px)); overflow: hidden; background: #1B1B1B; }
 .ph-open > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 27% 50%; }
 /* The shade belongs to the words, so it follows them up on a short phone and the headline keeps 4.5:1. */
 .ph-lead { position: relative; padding: 110px max(20px, calc(50% - 570px)) 28px; color: #FFFFFF; background: linear-gradient(transparent, rgba(0,0,0,.68) 100px, rgba(0,0,0,.84)); }
@@ -55,7 +55,7 @@
 }
 
 @media (min-width: 900px) {
-  .ph-open { min-height: min(720px, 82vh); }
+  .ph-open { min-height: min(720px, calc(100svh - 212px)); }
   .ph-open > img { object-position: 50% 28%; }
   .ph-body, .ph-cap, .ph-notes { padding-left: 40px; padding-right: 40px; }
   .ph-lead { padding: 130px max(40px, calc(50% - 550px)) 48px; }
