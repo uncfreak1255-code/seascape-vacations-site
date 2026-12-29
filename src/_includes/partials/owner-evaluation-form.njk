@@ -98,7 +98,35 @@
       </div>
 
   {% if hasFormCard %}
+      {# Netlify inserts a blocking script and a no-script challenge here at deploy.
+         Open an inert template only when the browser can also activate it. #}
+      <script>
+        (function () {
+          var form = document.currentScript.closest("form");
+          if (!form || !window.IntersectionObserver || !window.HTMLTemplateElement) return;
+
+          function activate() {
+            var slot = form.querySelector("template[data-owner-verification]");
+            if (!slot) return;
+            observer.disconnect();
+            form.removeEventListener("focusin", activate);
+            slot.replaceWith(document.importNode(slot.content, true));
+          }
+
+          var observer = new IntersectionObserver(function (entries) {
+            if (entries.some(function (entry) { return entry.isIntersecting; })) activate();
+          }, { rootMargin: "800px" });
+
+          document.addEventListener("DOMContentLoaded", function () {
+            if (form.contains(document.activeElement)) return activate();
+            observer.observe(form);
+            form.addEventListener("focusin", activate);
+          }, { once: true });
+          document.write('\x3ctemplate data-owner-verification>');
+        })();
+      </script>
       <div data-netlify-recaptcha="true"></div>
+      </template>
 
       <div class="owner-form-actions">
         <button class="btn btn-gold owner-form-submit" type="submit">{{ options.buttonLabel or "Send My Review Request" }}</button>

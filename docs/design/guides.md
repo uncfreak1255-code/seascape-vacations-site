@@ -13,6 +13,12 @@ and [Cross off what you cannot stand](explored-concepts.md) from the fresh judge
 Each one needed an exception to `DESIGN.md`. This file is the box those designs fit in,
 so the next guide needs no exception.
 
+## Search comes first
+
+Before choosing an idea or a layout, follow "Every guide starts with search
+research" in [the content gate](../agents/rules/content-gate.md). A redesign
+keeps every section that answers a search the page already earns.
+
 ## Where it applies
 
 - A guide page built or redesigned through [Idea first](idea-first.md): planning, activity,
