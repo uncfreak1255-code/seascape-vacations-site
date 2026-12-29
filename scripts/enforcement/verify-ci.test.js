@@ -50,18 +50,28 @@ test("verify-ci succeeds only when every configured gate exits 0", () => {
   assert.equal(calls.length, STEPS.length);
 });
 
+function checkLocalClaims(text) {
+  assert.doesNotMatch(text, /Hostaway cache sync|same PR gates CI runs|CI-equivalent/i);
+}
+
+test("replay #1377: reject retired build steps and false hosted CI claims", () => {
+  for (const claim of ["Hostaway cache sync", "runs the same PR gates CI runs", "all CI-equivalent checks passed"]) {
+    assert.throws(() => checkLocalClaims(claim), assert.AssertionError);
+  }
+});
+
 test("local verification reports only what it ran", () => {
   let output = "";
   runVerifyCi({
     argv: [], spawn: () => ({ status: 0 }),
     stdout: { write(chunk) { output += chunk; } }
   });
-  assert.doesNotMatch(output, /CI-equivalent/i);
+  checkLocalClaims(output);
   const instructions = require("node:fs").readFileSync(
     require("node:path").join(__dirname, "../../AGENTS.md"), "utf8"
   );
   const testing = instructions.split("## Testing\n")[1].split("\n## ")[0];
-  assert.doesNotMatch(testing, /Hostaway cache sync|same PR gates CI runs/i);
+  checkLocalClaims(testing);
   for (const step of STEPS) {
     assert.ok(testing.includes(`\`${step.args.slice(1).join(" ")}\``),
       `AGENTS.md lost the local command for ${step.name}`);

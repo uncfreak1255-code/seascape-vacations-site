@@ -5,6 +5,20 @@ const fs = require("node:fs");
 const path = require("node:path");
 const test = require("node:test");
 const yaml = require("js-yaml");
+const { assertFreshOwnerOperatorProof, readOwnerOperatorProofAssets } = require("./owner-proof-freshness");
+
+test("replay #240: expired operator examples must be retired before reuse", () => {
+  const nextDay = new Date("2026-05-27T00:00:00Z");
+  const old = { staleAfter: "2026-05-26", freshnessPolicy: "fail-after-staleAfter" };
+  assert.throws(() => assertFreshOwnerOperatorProof(old, nextDay), /stale after 2026-05-26/);
+  assertFreshOwnerOperatorProof(readOwnerOperatorProofAssets(), nextDay);
+});
+
+test("replay #1365: catch the unquoted colon that stopped the required hold job", () => {
+  const oldStep = 'run: echo "sawyer-hold: holds now use drafts."';
+  assert.throws(() => yaml.load(oldStep), yaml.YAMLException);
+  assert.equal(workflow("hold-check.yml").jobs["sawyer-hold"].name, "sawyer-hold");
+});
 
 const directory = path.resolve(__dirname, "../../.github/workflows");
 function workflow(file) {

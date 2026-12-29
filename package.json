@@ -40,6 +40,7 @@
     "verify:jsonld": "node scripts/enforcement/validate-jsonld.js",
     "verify:skills-divergence": "node scripts/enforcement/skills-divergence.js",
     "verify:release": "node scripts/enforcement/verify-release.js",
+    "test:rules": "node --test scripts/enforcement/agent-rules.test.js scripts/enforcement/agent-text-pointers.test.js scripts/enforcement/pre-commit.test.js scripts/enforcement/pre-push.test.js scripts/enforcement/pr-for-sawyer.test.js scripts/enforcement/properties-data.test.js scripts/enforcement/property-dock-copy-invariants.test.js scripts/enforcement/site-workflows.test.js scripts/enforcement/verify-ci.test.js scripts/enforcement/workflow-contract.test.js",
     "verify:ci": "node scripts/enforcement/verify-ci.js",
     "verify:ami-vs-siesta-readback": "node scripts/enforcement/assert-ami-vs-siesta-readback-gate.js",
     "dataforseo:mcp:check": "./scripts/mcp/dataforseo-mcp.sh --check",

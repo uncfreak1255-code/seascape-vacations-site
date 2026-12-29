@@ -65,16 +65,24 @@ test("Dockside surfaces never pair the dock with fishing unless they deny it", (
 });
 
 
-test("repaired guides keep water claims singular, sourced, and off the island", () => {
+function checkGuideClaims(file, source) {
   const pluralWater =
     /\b(?:pools?,\s*docks|with\s+(?:private\s+)?pools\s+and\s+docks|some\s+homes\s+include\s+docks|waterfront\s+(?:homes|rentals|properties|vacation\s+rentals)|(?:rentals|homes|properties)\s+with\s+(?:waterfront|dock)\s+access|waterfront\s+access\s+for\s+less)\b/i;
   const onIsland = /\b(?:properties\s+both\s+on\s+the\s+island|(?:our|waterfront)\s+homes?\s+on\s+AMI|island\s+and\s+near-island\s+stays)\b/i;
   const unsourced = /\b(?:\d+-foot\s+dock|\d+%\s+of\s+our\s+(?:returning\s+)?guests|most\s+of\s+our\s+returning\s+guests)\b/i;
-  for (const file of DOCK_PAGES_FIXED_IN_THIS_BATCH) {
-    const text = readSource(file).replace(/<a\b[^>]*>|<\/a>/g, "");
-    for (const [label, pattern] of [["plural dock/waterfront", pluralWater], ["on-island", onIsland], ["unsourced", unsourced]]) {
-      const match = text.match(pattern);
-      assert.equal(match, null, `${file}: ${label} claim "${match && match[0]}"`);
-    }
+  const text = source.replace(/<a\b[^>]*>|<\/a>/g, "");
+  for (const [label, pattern] of [["plural dock/waterfront", pluralWater], ["on-island", onIsland], ["unsourced", unsourced]]) {
+    const match = text.match(pattern);
+    assert.equal(match, null, `${file}: ${label} claim "${match && match[0]}"`);
   }
+}
+
+test("replay #605: the old guide and FAQ overpromised dock access and fishing", () => {
+  assert.throws(() => checkGuideClaims("259b01f7", "larger homes with pools, docks, and waterfront views"), /plural dock/);
+  assert.match("Yes. Casual dock fishing is common.", DOCK_FISHING_CLAIM);
+  assert.doesNotMatch("The dock is for access, not fishing.", DOCK_FISHING_CLAIM);
+});
+
+test("repaired guides keep water claims singular, sourced, and off the island", () => {
+  for (const file of DOCK_PAGES_FIXED_IN_THIS_BATCH) checkGuideClaims(file, readSource(file));
 });

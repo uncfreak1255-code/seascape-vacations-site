@@ -17,6 +17,9 @@ test("guardrail config treats generated deploy output as non-source", () => {
 });
 
 test("legacy archival deploy tree stays deleted from version control", () => {
+  const { findForbiddenSourcePaths } = require("./lib");
+  const old = "DEPLOY THIS FOLDER TO NETLIFY/.netlifyignore";
+  assert.deepEqual(findForbiddenSourcePaths([old, "src/index.njk"]), [old]);
   // Removed 2026-07-24; scripts/enforcement/lib.js still bans the path as a
   // forbidden source so it cannot be reintroduced.
   assert.equal(fs.existsSync("DEPLOY THIS FOLDER TO NETLIFY"), false);
