@@ -120,7 +120,7 @@ test("menu dismisses outside, on Escape and at the desktop breakpoint", async ({
 
 test("closing a review after visiting fees restores the opener and reading position", async ({ page }) => {
   await gotoMarketingRoute(page, ownerHub);
-  await page.locator(".owner-cost-link").click();
+  await page.evaluate(() => { location.hash = "how-our-management-fee-works"; });
   await expect(page.locator("#fee-title")).toBeInViewport();
   const trigger = page.locator(".owner-intro .g-button");
   await page.evaluate(() => window.scrollTo(0, 0));

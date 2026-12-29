@@ -35,7 +35,9 @@ test("owner hub fee section states the approved terms directly under the heading
   assert.equal(hub.includes('{% include "partials/owner-fee-section.njk" %}'), true);
   assert.match(hub, /pageUpdated: "2026-12-26"/);
   assert.match(hub, /"dateModified": "2026-12-26"/);
-  assert.match(serviceRows, /Sawyer and Patrick set the pricing and walk you through the reasoning whenever you want it/);
+  assert.match(faq, /Patrick handles your listing, calendar and nightly prices/);
+  assert.equal((serviceRows.match(/<h3>/g) || []).length, 5);
+  assert.equal(serviceRows.includes("<p>"), false, "each service is one line");
   assert.equal(hub.includes("Patrick sets the pricing"), false);
   assert.match(
     feeSection,

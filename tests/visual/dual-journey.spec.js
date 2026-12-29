@@ -130,8 +130,11 @@ test('the owner page leads with one photo, then a labeled example, and discloses
     'example-review', 'why-seascape', 'homes', 'what-we-do', 'how-our-management-fee-works', 'review'
   ]);
   await expect(page.locator('#homes a[href^="/properties/"]').first()).toBeVisible();
+  await expect(page.locator('.owner-intro a')).toHaveCount(1);
   await page.locator('#how-our-management-fee-works summary').click();
   await expect(page.locator('.g-owner-fee-table')).toBeVisible();
+  await page.evaluate(() => { location.hash = 'guides'; });
+  await expect(page.locator('#guides .owner-link').first()).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize().width);
 });
 
@@ -156,7 +159,7 @@ test('direct saved link opens only the stored home on first load', async ({page}
   await expect(page.locator('.catalog-card:visible')).toHaveAttribute('data-property', 'dockside-dreams');
 });
 
-test('owner evidence stays with the home and the fee link reaches the existing terms', async ({page}) => {
+test('owner evidence stays with the home and the fees section opens to the existing terms', async ({page}) => {
   const {airbnbRatingLabel} = require('../../scripts/enforcement/airbnb-rating');
   const homes = require('../../src/_data/properties-fallback.json');
   const home = homes.find(h => h.slug === 'dockside-dreams');
@@ -174,7 +177,7 @@ test('owner evidence stays with the home and the fee link reaches the existing t
   const gap = await page.locator('.owner-copy').evaluate(hero =>
     hero.querySelector('.g-button').getBoundingClientRect().top - hero.querySelector('p').getBoundingClientRect().bottom);
   expect(gap).toBeGreaterThanOrEqual(16);
-  await page.locator('.owner-cost-link').click();
+  await page.goto('/property-management/#how-our-management-fee-works');
   await expect(page.locator('#fee-title')).toBeInViewport();
   await page.locator('.g-owner-fee summary').click();
   await expect(page.locator('.g-owner-fee-table')).toBeVisible();
