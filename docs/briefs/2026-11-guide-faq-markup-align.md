@@ -1,8 +1,8 @@
 # Brief: Guide FAQ markup parity, partly matching questions (2026-11-24)
 
-- lifecycle: active
+- lifecycle: completed
 - task scope: site #1016 item 3, part two, as Sawyer set it on 2026-11-18. Fourteen guides carry FAQPage markup that only partly matches the visible page. Keep each marked-up question the page shows as a heading or summary with its answer under it, set the marked-up answer to the visible text that starts right under that question, and drop every other question. No visible copy, title, meta, heading, layout, CSS, template, link or tracking change. Excluded: the held guides (`anna-maria-island-weather`, `best-time-visit-anna-maria-island`, `anna-maria-island-vs-siesta-key`, `shelling-guide-florida`), the pets guide (`pet-friendly-anna-maria-island`, tied up in #1024, #1025 and PR #1065), `sarasota-area-guide` (settle window to 2026-12-17) and `anna-maria-island-beaches` (settle window to 2026-12-22). The shared layouts `guide-planning.njk` and `guide-field-journal.njk` are not edited.
-- completion or successor: this PR completes #1016 item 3 for every guide outside the exclusions. Part one (questions that never appear on the page) is PR #1067.
+- completion or successor: PR #1068 completed #1016 item 3 for every guide outside the exclusions. Part one (questions that never appear on the page) is PR #1067.
 
 ## Content Gate Inputs
 

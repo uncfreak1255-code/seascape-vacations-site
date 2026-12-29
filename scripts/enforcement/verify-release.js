@@ -11,7 +11,7 @@ const { assertRepoHtmlCachePolicyConsistency } = require("./release-cache-policy
 const { assertSearchDecisionBriefContract } = require("./search-brief-gate");
 const { assertNoNetAssertionRemoval } = require("./assertion-removal-gate");
 const { assertNoSettlingPageEdits } = require("./page-settle-gate");
-const { withWorktreeLock } = require("./worktree-lock");
+const { withWorktreeLock, worktreeLockEnv } = require("./worktree-lock");
 const {
   assertOwnerBenchmarkProof,
   assertFreshOwnerOperatorProof,
@@ -252,12 +252,14 @@ function assertValidFigmaBriefs(range) {
 function buildReceipt({ args, pathAssertions, checks }) {
   const combinedChecks = [...pathAssertions, ...checks];
   const failedChecks = combinedChecks.filter((check) => check.status !== "passed");
+  const incomplete = combinedChecks.length === 0;
 
   return {
     receipt_type: "release_verification",
     generated_at: new Date().toISOString(),
     source: "scripts/enforcement/verify-release.js",
     repo_root: process.cwd(),
+    mode: args.pathsOnly ? "paths-only" : "full",
     git: {
       branch: currentGitValue(["branch", "--show-current"]),
       head: currentGitValue(["rev-parse", "HEAD"]),
@@ -266,10 +268,10 @@ function buildReceipt({ args, pathAssertions, checks }) {
     path_assertions: pathAssertions,
     checks,
     summary: {
-      verdict: failedChecks.length > 0 ? "fail" : "pass",
+      verdict: failedChecks.length > 0 || incomplete ? "fail" : args.pathsOnly ? "partial" : "pass",
       total_checks: combinedChecks.length,
       failed_checks: failedChecks.length,
-      first_failure: failedChecks[0] ? failedChecks[0].label : "",
+      first_failure: failedChecks[0] ? failedChecks[0].label : incomplete ? "no checks completed" : "",
     }
   };
 }
@@ -338,6 +340,13 @@ function main() {
   try {
     args.range = resolveReleaseRange(args);
   } catch (error) {
+    pathAssertions.push({
+      label: "release range",
+      status: "failed",
+      command: "",
+      duration_ms: 0,
+      error: error.message,
+    });
     writeReceipt(args.receiptPath, buildReceipt({ args, pathAssertions, checks }));
     console.error(error.message);
     process.exit(1);
@@ -388,7 +397,7 @@ function main() {
   try {
     withWorktreeLock({ name: "repo-build" }, () => {
       for (const step of commandSteps) {
-        const result = run(step.command, step.args);
+        const result = run(step.command, step.args, { env: worktreeLockEnv() });
         checks.push({
           label: step.label,
           status: result.status === 0 ? "passed" : "failed",
@@ -412,6 +421,10 @@ function main() {
       }
     });
   } catch (error) {
+    // Lock acquisition can fail before the first command records a result.
+    if (!checks.some((check) => check.status === "failed")) {
+      checks.push({ label: "release execution", status: "failed", command: "", duration_ms: 0, error: error.message });
+    }
     writeReceipt(args.receiptPath, buildReceipt({ args, pathAssertions, checks }));
     console.error(error.message);
     process.exit(1);

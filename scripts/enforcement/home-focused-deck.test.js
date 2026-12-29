@@ -85,14 +85,24 @@ function selectorActiveInPhoneState(selector, active = PHONE_ACTIVE_CLASSES) {
 
 function cascadeDeclarations(css, predicate) {
   const declarations = {};
+  const ranks = new Map();
   walkCss(css, (prelude, body, mediaStack) => {
     if (!mediaStack.every((query) => mediaMatchesPhone(query))) return;
-    const matches = prelude.split(',').some((raw) => {
+    // The simulated phone state matches class selectors and their :not() guards.
+    const specificity = Math.max(-1, ...prelude.split(',').map((raw) => {
       const selector = raw.trim();
-      return predicate(selector) && selectorActiveInPhoneState(selector);
-    });
-    if (!matches) return;
-    Object.assign(declarations, parseDeclarations(body));
+      if (!predicate(selector) || !selectorActiveInPhoneState(selector)) return -1;
+      return [...selector.matchAll(/\.[\w-]+|\[[^\]]*\]/g)].length;
+    }));
+    if (specificity < 0) return;
+    for (const [property, value] of Object.entries(parseDeclarations(body))) {
+      const important = /\s*!important$/i.test(value);
+      const previous = ranks.get(property);
+      if (previous && (previous.important && !important ||
+          previous.important === important && previous.specificity > specificity)) continue;
+      ranks.set(property, { important, specificity });
+      declarations[property] = value.replace(/\s*!important$/i, '');
+    }
   });
   return declarations;
 }
@@ -229,6 +239,14 @@ test('a horizontal homepage carousel fails the phone stack contract', () => {
     () => assertPhoneHomeCardsStacked(
       stackedHtml,
       `${stackedCss}.g-home .hd-ready .g-postcard{position:absolute;left:50%;width:420px}`
+    ),
+    /overlay single-home deck/
+  );
+  assert.throws(
+    () => assertPhoneHomeCardsStacked(
+      stackedHtml,
+      `${stackedCss}.g-home .hd-ready .g-postcard{position:absolute;left:50%;width:420px}`
+        + '.g-home .g-postcard{position:static}'
     ),
     /overlay single-home deck/
   );

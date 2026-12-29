@@ -138,6 +138,30 @@ test("release receipt counts path assertions and command checks and names the fi
   });
   assert.equal(
     buildReceipt({ args: { range: "" }, pathAssertions: [], checks: [] }).summary.verdict,
-    "pass"
+    "fail"
   );
+  const limited = buildReceipt({
+    args: { range: "HEAD", pathsOnly: true },
+    pathAssertions: [{ label: "paths", status: "passed" }],
+    checks: []
+  });
+  assert.equal(limited.mode, "paths-only");
+  assert.equal(limited.summary.verdict, "partial");
+});
+
+test("failed range resolution writes a failing receipt", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "verify-release-receipt-"));
+  try {
+    const receipt = path.join(dir, "receipt.json");
+    const { spawnSync } = require("node:child_process");
+    const result = spawnSync(process.execPath, [
+      path.join(__dirname, "verify-release.js"), "--range", "", "--receipt", receipt
+    ], { encoding: "utf8" });
+    assert.equal(result.status, 1);
+    const payload = JSON.parse(fs.readFileSync(receipt, "utf8"));
+    assert.equal(payload.summary.verdict, "fail");
+    assert.equal(payload.summary.first_failure, "release range");
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
 });

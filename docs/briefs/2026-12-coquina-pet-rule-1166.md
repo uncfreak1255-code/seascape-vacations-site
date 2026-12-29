@@ -1,6 +1,7 @@
 # Brief: correct Coquina Beach pet guidance in two guides
 
-- lifecycle: active — accuracy repair for Site #1166; set `completed` with the merged PR number when it lands.
+- lifecycle: completed — accuracy repair for Site #1166.
+- completion or successor: Source merged in #1169.
 - task scope: the Coquina Beach pet-friendly claims in `src/guides/bradenton-beach.html` (hero, beach paragraph, Pet-Friendly Tip card, pet-guide related-card teaser) and the one comparison line in `src/guides/anna-maria-city.html`. Titles, meta descriptions, routes, layout, house rules, service-animal policy, the held guides and the dedicated pet guide are outside this repair.
 - persona: a guest planning an Anna Maria Island trip with a dog
 - primary keyword: Bradenton Beach Anna Maria Island guide

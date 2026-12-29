@@ -1,8 +1,8 @@
 # Brief: Sarasota area guide title truth repair
 
-- lifecycle: active
+- lifecycle: completed
 - task scope: rewrite the Google snippet on `/guides/sarasota-area-guide/` so it no longer calls Sarasota Luxe a beach home. Title, meta description, Open Graph and Twitter mirrors only. No homepage, H1, body, FAQ, or layout change.
-- completion or successor: not complete until this title/meta repair merges.
+- completion or successor: Source merged in #996.
 
 ## Content Gate Inputs
 

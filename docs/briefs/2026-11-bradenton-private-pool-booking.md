@@ -1,6 +1,7 @@
 # Brief: Bradenton private-pool booking
 
-- lifecycle: active
+- lifecycle: completed
+- completion or successor: Source merged in #967.
 - task scope: Sawyer-approved existing-page improvement in agent-issues #72; Site Codex session 01a1dcb8-9959-77e3-a393-1bba291588ce is the sole Site writer and merger.
 - persona: A guest comparing a private-pool home in Bradenton before checking dates.
 - primary keyword: Bradenton vacation rentals with private pools

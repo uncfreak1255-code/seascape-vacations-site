@@ -1,6 +1,7 @@
 # Brief: Guide FAQ schema parity (best-time and family guides)
 
-- lifecycle: active
+- lifecycle: completed
+- completion or successor: Source merged in #691.
 - persona: Traveler asking an AI assistant or search engine a trip-planning question about Anna Maria Island.
 - primary keyword: best time to visit Anna Maria Island; Anna Maria Island family vacation
 - secondary keywords: Anna Maria Island hurricanes, Anna Maria Island safe for families

@@ -1,6 +1,8 @@
 # Live availability for AI agents
 
-- lifecycle: active. Issue #1204, under Sawyer's November 18 standing SEO rule (#1008). Sawyer, 2026-12-10, in a Claude Code session chat: "i want you to plan this out and get this done end to end."
+- lifecycle: completed
+- completion or successor: Source merged in #1205.
+- Issue #1204, under Sawyer's November 18 standing SEO rule (#1008). Sawyer, 2026-12-10, in a Claude Code session chat: "i want you to plan this out and get this done end to end."
 - task scope: tell AI agents about the existing read-only check `/.netlify/functions/booking-availability` in `src/ai-discovery.json.njk` (new `live_availability` block), `src/llms.txt` and `src/.well-known/ai.txt.njk`. It covers open or booked status only, with no prices. Also add `hot-tub` to Sarasota Luxe `amenities` in `src/_data/properties-fallback.json`. The function itself does not change.
 - persona: a guest's AI assistant comparing local pool homes for set dates and a budget
 - primary keyword: none; this is an agent-readable capability and accuracy change, not a ranking change

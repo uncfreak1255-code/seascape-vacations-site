@@ -147,7 +147,7 @@ test("judge: tolerates trailing spaces in json block before closing fence", asyn
   const responseWithTrailingSpaces = `Reasoning step.
 
 \`\`\`json
-{"decision-answer": 4, "proof-density": 3}
+{"decision-answer": 4, "proof-density": 3}${"   "}
 \`\`\``;
   const client = makeMockClient(responseWithTrailingSpaces);
   const scores = await judge({ copy: COPY, rubric: RUBRIC, client });

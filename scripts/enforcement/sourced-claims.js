@@ -216,9 +216,6 @@ function assertUnderlyingSource(source, file, slug, index, root = DEFAULT_ROOT) 
 }
 
 function loadSourcedClaims(claims, root = DEFAULT_ROOT) {
-  if (claims == null) {
-    throw new Error(`${OWNER_FILE} is missing`);
-  }
   if (!Array.isArray(claims)) {
     throw new Error(`${OWNER_FILE} is missing`);
   }

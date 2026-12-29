@@ -59,7 +59,7 @@ function memoryStore() {
       if (options.onlyIfMatch && options.onlyIfMatch !== String(versions.get(key))) return { modified: false };
       values.set(key, typeof value === "string" ? value : JSON.stringify(value));
       versions.set(key, (versions.get(key) || 0) + 1);
-      return { modified: true };
+      return { modified: true, etag: String(versions.get(key)) };
     }
   };
 }

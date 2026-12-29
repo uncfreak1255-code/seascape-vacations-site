@@ -1,8 +1,8 @@
 # Brief: Guest facts and AMI guide handoff repair
 
-- lifecycle: active
+- lifecycle: completed
 - task scope: user-authorized source-backed corrections to pool/group policy and mainland location claims in the existing near-AMI stay collection; native tracked links on existing AMI area-guide property cards. Preserve layout, titles and approved pool-heat terms. Correct inherited false on-island metadata and remove unsupported schema-only pet/walk questions without a title or ranking experiment; put mainland/drive guidance in the existing featured-home subtitle. No new growth batch.
-- completion or successor: source patch under review on codex/marketing-guest-facts-20261114; publication belongs to the parent coordinator.
+- completion or successor: Source merged in #954.
 
 ## Content Gate Inputs
 

@@ -10,14 +10,14 @@ column before pushing; read the CI column when a PR check is red.
 | Local command | What it proves | CI job that repeats it |
 | --- | --- | --- |
 | `npm run build` | Eleventy build under the worktree lock plus availability-output validation | inside `release-safety`, `performance-budget`, `preview-surface` |
-| `npm test` (`test:unit`) | `node --test` over `scripts/live`, `scripts/enforcement`, `scripts/recovery`, `scripts/evals` and `scripts/perf` tests, after a fresh build | inside `release-safety` via `verify:release` |
+| `npm test` (builds first) or `npm run test:unit` (uses the existing build) | `node --test` over `scripts/live`, `scripts/enforcement`, `scripts/recovery`, `scripts/evals` and `scripts/perf` tests | inside `release-safety` via `verify:release` |
 | `node --test scripts/enforcement/<name>.test.js` | one gate from the `docs/status/current-state.md` -> Code map table, without rebuilding | same |
-| `npm run lint:content` | `content-voice.test.js` and sourced-claim enforcement against the fresh build | inside `release-safety` via `verify:release` |
+| `npm run lint:content` | `content-voice.test.js`, `content-gate-docs.test.js` and `p0-factual-integrity.test.js` without rebuilding | inside `release-safety` via `verify:release` |
 | `npm run verify:release` | build, full suite and release checks under one lock | `release-safety` |
-| `npm run verify:ci` | the same PR gates CI runs, in one local command | `release-safety`, `browser-functional`, `visual-regression`, `e2e-flows`, `performance-budget` |
-| `npm run audit:deps` | `npm audit` at moderate on production dependencies | `release-safety` |
+| `npm run verify:ci` | release checks, visual and functional tests, E2E, Lighthouse and the size ratchet. Run the dependency audit separately when applicable | `release-safety`, `browser-functional`, `visual-regression`, `e2e-flows`, `performance-budget` |
+| `npm run audit:deps` | `npm audit` at moderate on production dependencies | `release-safety` on pushes to main and PRs flagged by its dependency change check |
 | `node scripts/enforcement/run-visual-tests.js tests/visual/accessibility.spec.js` | existing desktop/mobile accessibility assertions with the installed lockfile | inside required `release-safety` when dependency manifests or that workflow change |
-| `npm run test:e2e` | 19 guest-flow journeys (desktop and mobile Chromium) against a fresh build | `e2e-flows` |
+| `npm run test:e2e` | Guest and owner journeys plus booking state tests (desktop and mobile Chromium) against a fresh build | `e2e-flows` |
 | `npm run test:visual` | everything in `tests/visual/`: both rows below in one run | split across the jobs below |
 | `npm run test:visual -- --grep-invert @screenshot` | clicks, links, overflow, state, images and axe accessibility | `browser-functional-shard` (three machines), reported by `browser-functional` |
 | `npm run test:visual -- --grep @screenshot` | screenshot diffs against `tests/visual/__screenshots__/` | `visual-regression` |
@@ -52,6 +52,27 @@ If a property film plays to the end but fails on Replay, check the local
 server's response to a byte-range request for that MP4. The public host
 returns `206 Partial Content` with `video/mp4` and a `Content-Range`.
 Chromium's seekable range should span the film when it ends.
+
+The required Performance Budget job checks the built pages on full PR and manual runs.
+The existing daily run checks production instead, using the deployed manifest even if
+main is ahead. A miss fails the run. See the job summary for missed routes and the
+`page-loads` artifact for all timings, retained for seven days. Docs and test-only
+changes keep the existing performance scope.
+
+The local `npm run perf:budget` also runs `npm run perf:pages` after Lighthouse.
+For the page check alone, build first and install Chromium with `npm run test:visual:install`.
+Run `node scripts/perf/page-load.js > /tmp/pages.json` to save the results.
+It serves the build on loopback and checks every HTML file in fresh phone and desktop
+Chromium contexts. Both loadEventEnd and the largest contentful paint observed by
+1.1 seconds (or load, if later) must be positive and below 1,000 ms. Missing timings,
+unexpected routes and HTTP failures fail the command. Inspect the JSON rows for details.
+
+For a live comparison, use `node scripts/perf/page-load.js --origin https://seascape-vacations.com`
+to read the production manifest. It visits one page at a time with the developer
+marker. Both modes block analytics and Airbnb requests. These are single lab
+samples on the runner’s connection. They cannot establish a visitor percentile
+or predict later paints. Check the slow routes again against the same build
+and connection when investigating variation.
 
 Before publishing browser JavaScript or CSS changes, run `npm run perf:budget`
 and then `npm run perf:ratchet` against the fresh reports from that same source.

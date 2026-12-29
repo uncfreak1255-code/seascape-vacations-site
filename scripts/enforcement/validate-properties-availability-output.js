@@ -7,9 +7,6 @@ const { normalizeProperties } = require("../../src/_data/properties");
 const canonicalProperties = normalizeProperties(require("../../src/_data/properties-fallback.json"));
 const DEFAULT_EXPECTED_CARDS = canonicalProperties.length;
 
-function shouldRequirePropertiesAvailabilityOutput(_env = process.env) {
-  return true;
-}
 
 function countMatches(html, pattern) {
   return (html.match(pattern) || []).length;
@@ -105,6 +102,5 @@ if (require.main === module) {
 module.exports = {
   analyzePropertiesAvailabilityOutput,
   main,
-  shouldRequirePropertiesAvailabilityOutput,
   validatePropertiesAvailabilityOutput
 };

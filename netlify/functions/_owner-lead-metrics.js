@@ -1,3 +1,5 @@
+const { updateAttributionMetrics } = require("./_attribution-metrics-update");
+const { receiptAttribution } = require("./_owner-first-touch");
 const OWNER_LEAD_FORM_NAME = "owner-revenue-teardown";
 const OWNER_LEAD_STORE_NAME = "seascape-owner-leads";
 const OWNER_LEAD_METRICS_KEY = "owner_lead_metrics_v1.json";
@@ -8,6 +10,27 @@ const OWNER_FUNNEL_EVENTS = new Set([
   "owner_form_start",
   "owner_form_submit"
 ]);
+const HEARD_ABOUT_VALUES = new Set([
+  "google",
+  "google_maps",
+  "chatgpt",
+  "google_ai",
+  "other_ai",
+  "referral",
+  "airbnb_vrbo",
+  "social",
+  "other"
+]);
+const RECEIPT_SOURCE_STRING_FIELDS = [
+  "referrer",
+  "utmSource",
+  "utmMedium",
+  "utmCampaign",
+  "ref",
+  "landingPath",
+  "sourceCategory",
+  "heardAbout"
+];
 
 function normalizeText(value) {
   if (typeof value !== "string") return "";
@@ -59,6 +82,37 @@ function getCreatedAt(payload) {
   return normalizeText(payload.created_at || payload.createdAt || new Date().toISOString());
 }
 
+function normalizeHeardAbout(value) {
+  const text = normalizeText(value).toLowerCase();
+  return HEARD_ABOUT_VALUES.has(text) ? text : "";
+}
+
+function applyReceiptAttribution(receipt, data) {
+  const attribution = receiptAttribution(data);
+  // Legacy submissions without first-touch fields stay distinguishable from an
+  // explicitly blank direct first touch (empty strings + direct_unknown).
+  if (attribution === undefined) return receipt;
+
+  Object.assign(receipt, attribution);
+  const heardAbout = normalizeHeardAbout(data.heard_about || data.heardAbout);
+  if (heardAbout) {
+    receipt.heardAbout = heardAbout;
+  }
+  return receipt;
+}
+
+function copyReceiptSourceFields(receipt, safeReceipt) {
+  for (const key of RECEIPT_SOURCE_STRING_FIELDS) {
+    if (Object.hasOwn(receipt, key)) {
+      safeReceipt[key] = typeof receipt[key] === "string" ? receipt[key] : "";
+    }
+  }
+  if (Object.hasOwn(receipt, "aiReferrer")) {
+    safeReceipt.aiReferrer = receipt.aiReferrer === true;
+  }
+  return safeReceipt;
+}
+
 function buildOwnerLeadReceipt(rawPayload) {
   const payload = readSubmissionPayload(rawPayload);
   if (getFormName(payload) !== OWNER_LEAD_FORM_NAME) return null;
@@ -87,7 +141,7 @@ function buildOwnerLeadReceipt(rawPayload) {
     receipt.proofLabel = proofLabel;
   }
 
-  return receipt;
+  return applyReceiptAttribution(receipt, data);
 }
 
 function emptyMetrics() {
@@ -221,7 +275,7 @@ function formatOwnerLeadSummary(metrics) {
         safeReceipt.proofLabel = normalizeProofLabel(receipt.proofLabel);
       }
 
-      return safeReceipt;
+      return copyReceiptSourceFields(receipt, safeReceipt);
     })
   };
 }
@@ -266,25 +320,28 @@ function parseStoredMetrics(value) {
 }
 
 async function readOwnerLeadMetrics(store) {
+  let jsonError;
   try {
-    return parseStoredMetrics(await store.get(OWNER_LEAD_METRICS_KEY, { type: "json" }));
-  } catch (_error) {
-    if (!store || typeof store.get !== "function") return null;
+    const value = await store.get(OWNER_LEAD_METRICS_KEY, { type: "json", consistency: "strong" });
+    if (value === null || value === undefined) return null;
+    const metrics = parseStoredMetrics(value);
+    if (!metrics || Array.isArray(metrics) || !Array.isArray(metrics.receipts)) throw new Error("invalid_owner_lead_metrics");
+    return metrics;
+  } catch (error) {
+    jsonError = error;
   }
 
   try {
-    return parseStoredMetrics(await store.get(OWNER_LEAD_METRICS_KEY, { type: "text" }));
+    const metrics = parseStoredMetrics(await store.get(OWNER_LEAD_METRICS_KEY, { type: "text", consistency: "strong" }));
+    if (metrics && !Array.isArray(metrics) && Array.isArray(metrics.receipts)) return metrics;
   } catch (_error) {
-    return null;
+    // A failed fallback cannot establish that the blob is absent.
   }
+  throw jsonError;
 }
 
-async function writeOwnerLeadMetrics(store, metrics) {
-  await store.set(
-    OWNER_LEAD_METRICS_KEY,
-    JSON.stringify(metrics),
-    { contentType: "application/json; charset=utf-8" }
-  );
+async function updateOwnerLeadMetrics(store, mutate) {
+  return updateAttributionMetrics(store, OWNER_LEAD_METRICS_KEY, mutate);
 }
 
 module.exports = {
@@ -299,5 +356,5 @@ module.exports = {
   getOwnerLeadBlobsConfig,
   parseStoredMetrics,
   readOwnerLeadMetrics,
-  writeOwnerLeadMetrics
+  updateOwnerLeadMetrics
 };

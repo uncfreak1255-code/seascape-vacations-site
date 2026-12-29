@@ -12,19 +12,16 @@ for (const key of Object.keys(process.env)) {
 }
 
 const HOOK = path.resolve(__dirname, "..", "..", ".githooks", "pre-commit");
-const GUARDRAIL_LINE = 'node "/Users/sawbeck/.codex/guardrail-kit/bin/guardrail-pre-commit.js"\n';
 
-// Runs a copy of the real hook in a scratch repo: the machine-wide guardrail
-// line is dropped and the repo's own checks are stubbed, so only the proof
-// command block is under test. HOME points at the scratch repo so a leftover
-// ~/.keel install cannot change the result.
+// The scratch HOME provides a stub kit, so the real hook runs without depending
+// on the machine's installation.
 function runHook(t, proof) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "hook-proof-"));
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
   assert.equal(spawnSync("git", ["init", "-q"], { cwd: root }).status, 0);
-  const hook = fs.readFileSync(HOOK, "utf8");
-  assert.ok(hook.includes(GUARDRAIL_LINE), "hook layout changed; update this test");
-  fs.writeFileSync(path.join(root, "hook"), hook.replace(GUARDRAIL_LINE, ""));
+  const kitBin = path.join(root, ".codex", "guardrail-kit", "bin");
+  fs.mkdirSync(kitBin, { recursive: true });
+  fs.writeFileSync(path.join(kitBin, "guardrail-pre-commit.js"), "");
   fs.mkdirSync(path.join(root, "scripts/enforcement"), { recursive: true });
   for (const name of ["pre-commit.js", "check-staged-file-size.js"]) {
     fs.writeFileSync(path.join(root, "scripts/enforcement", name), "");
@@ -33,7 +30,7 @@ function runHook(t, proof) {
     fs.mkdirSync(path.join(root, ".keel"));
     fs.writeFileSync(path.join(root, ".keel", "verify"), proof);
   }
-  return spawnSync("sh", [path.join(root, "hook")], {
+  return spawnSync("sh", [HOOK], {
     cwd: root,
     env: { ...process.env, HOME: root },
     encoding: "utf8",

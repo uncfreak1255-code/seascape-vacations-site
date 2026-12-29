@@ -61,6 +61,12 @@ const REQUIRED_NAMED_CHECKS = [
   ["SERP", /\b(?:serp|search results?|dataforseo)\b/i],
   ["competitor-page", /\bcompetitor(?:s|\s+(?:page|pages|url|urls|guide|guides|site|sites))?\b/i]
 ];
+const GUIDE_PATH_PATTERN = /^src\/guides\/.+\.(html|njk)$/i;
+const OPENSEO_FIELD = "OpenSEO evidence";
+const OPENSEO_MAX_AGE_DAYS = 90;
+const REPORT_ID_PATTERN = /\b[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}\b/i;
+const OPENSEO_READ_PATTERN = /\b(?:get|research|inspect|list|find|run)_[a-z_]+\b/i;
+const OPENSEO_SKIP_PATTERN = /^skipped:\s*(.*)$/i;
 const AUTHORIZED_SOURCE_SECTION_PATTERN =
   /\b(?:source files?\s+(?:likely to change|changed(?:\s+in\s+this\s+batch)?)|changed public source files?)\b/i;
 
@@ -83,7 +89,7 @@ function getChangedFiles(range, cwd = process.cwd()) {
     return [];
   }
 
-  const output = capture("git", ["diff", "--name-only", "--diff-filter=ACMR", range], { cwd });
+  const output = capture("git", ["diff", "--name-only", "--no-renames", "--diff-filter=ACMRD", range], { cwd });
   return output ? output.split("\n").filter(Boolean) : [];
 }
 
@@ -410,6 +416,66 @@ function findMissingGate0Fields(briefContent) {
   return missingFields;
 }
 
+// A changed guide names the OpenSEO report or read behind it, the date and the
+// decision, or says why a small factual fix needed none.
+function findOpenSeoEvidenceProblem(briefContent) {
+  const rows = parseGate0Rows(extractGate0Section(briefContent));
+  const row = rows.find(({ field }) => field.toLowerCase() === OPENSEO_FIELD.toLowerCase());
+  const value = row ? row.value : "";
+  if (!value || PLACEHOLDER_VALUE_PATTERN.test(value)) {
+    return `${OPENSEO_FIELD} (report id or tool read, date, and the decision it informed)`;
+  }
+  const skip = value.match(OPENSEO_SKIP_PATTERN);
+  if (skip) {
+    return skip[1].split(/\s+/).filter(Boolean).length >= 4
+      ? ""
+      : `${OPENSEO_FIELD} (a skip needs its reason)`;
+  }
+  if (!REPORT_ID_PATTERN.test(value) && !OPENSEO_READ_PATTERN.test(value)) {
+    return `${OPENSEO_FIELD} (name the report id or the tool read)`;
+  }
+  const date = value.match(DATE_TOKEN_PATTERN);
+  if (!date) {
+    return `${OPENSEO_FIELD} (add the YYYY-MM-DD date)`;
+  }
+  const decision = value.slice(date.index + date[0].length).split(/[^\w'-]+/).filter(Boolean);
+  if (decision.length < 3) {
+    return `${OPENSEO_FIELD} (after the date, say what it decided)`;
+  }
+  // Compared with the brief's own SERP date, not today, so a finished PR never expires.
+  const observed = rows.find(({ field }) => field.toLowerCase() === "serp observed date");
+  const ageDays = observed ? (Date.parse(observed.value) - Date.parse(date[0])) / 86400000 : 0;
+  return ageDays > OPENSEO_MAX_AGE_DAYS
+    ? `${OPENSEO_FIELD} (older than ${OPENSEO_MAX_AGE_DAYS} days at the SERP observed date)`
+    : "";
+}
+
+function assertGuideOpenSeoEvidence(rootDir, searchDecisionFiles, changedBriefFiles) {
+  const guides = searchDecisionFiles.filter((file) => GUIDE_PATH_PATTERN.test(file));
+  const briefs = changedBriefFiles.map((briefPath) => ({ briefPath, content: read(rootDir, briefPath) }));
+  const problems = new Set();
+
+  for (const guide of guides) {
+    const owners = briefs.length === 1
+      ? briefs
+      : briefs.filter(({ content }) => briefMentionsSearchDecisionFile(content, guide));
+    const results = owners.map(({ briefPath, content }) => [briefPath, findOpenSeoEvidenceProblem(content)]);
+    if (results.every(([, problem]) => problem)) {
+      results.forEach(([briefPath, problem]) => problems.add(`- ${briefPath}: ${problem}`));
+    }
+  }
+
+  if (problems.size > 0) {
+    throw new Error(
+      [
+        "Every guide change needs its search research recorded in the active brief's Gate 0 table.",
+        "Follow `docs/agents/rules/content-gate.md` -> Every guide starts with search research.",
+        ...problems
+      ].join("\n")
+    );
+  }
+}
+
 function assertSearchDecisionBriefContract({
   range,
   rootDir = process.cwd(),
@@ -431,7 +497,9 @@ function assertSearchDecisionBriefContract({
     };
   }
 
-  const changedBriefFiles = findChangedBriefFiles(changedFiles);
+  const changedBriefFiles = findChangedBriefFiles(changedFiles).filter((file) =>
+    fs.existsSync(path.join(rootDir, file))
+  );
   if (changedBriefFiles.length === 0) {
     throw new Error(
       [
@@ -472,6 +540,8 @@ function assertSearchDecisionBriefContract({
     );
   }
 
+  assertGuideOpenSeoEvidence(rootDir, searchDecisionFiles, changedBriefFiles);
+
   return {
     changedFiles,
     searchDecisionFiles,
@@ -504,6 +574,7 @@ module.exports = {
   extractSearchFacingText,
   findChangedBriefFiles,
   findMissingGate0Fields,
+  findOpenSeoEvidenceProblem,
   findSearchDecisionFiles,
   findSearchFacingCopyChanges,
   findUncoveredSearchDecisionFiles,

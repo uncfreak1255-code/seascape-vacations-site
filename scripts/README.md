@@ -2,8 +2,7 @@
 
 ## Safe Hostaway projection path
 
-Builds should consume the ops-owned safe projection instead of raw Hostaway
-credentials:
+By default the build uses the local property catalog and requests availability from the public booking calendar. To supply the Ops projection, set its path before building.
 
 ```bash
 SEASCAPE_SAFE_PROPERTY_PROJECTION_PATH=/path/to/properties-latest.json npm run build
@@ -32,11 +31,11 @@ as safe projections from `seascape-ops`.
 
 ## `regenerate-property-surfaces.js`
 
-Regenerates derived property fact surfaces from `src/_data/properties-fallback.json` without calling Hostaway:
+The script reads `src/_data/poolHeatPolicy.json` through `src/_data/poolHeat.js` and updates `guestFacts.poolHeat` for paid homes in `src/_data/properties-fallback.json`. The catalog owns the other facts, including free heat. Neither command calls Hostaway.
 
 ```bash
 npm run property:truth:regen
 npm run property:truth:check
 ```
 
-Use `property:truth:regen` after hand-editing the fallback file. Use `property:truth:check` in verification; it exits non-zero if `src/llms.txt` or any per-property template has drifted from the fallback authority.
+Run `property:truth:regen` after an approved source change. The read-only `property:truth:check` fails if regeneration would change the catalog, `src/llms.txt` or a property template.
