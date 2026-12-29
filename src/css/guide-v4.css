@@ -125,7 +125,7 @@
 .email-popup-code { display: inline-block; margin: 0 0 16px; padding: 12px 20px; border-radius: 8px; background: #F5F5F5; font-size: 24px; font-weight: 700; line-height: 1.2; }
 
 @media (min-width: 700px) {
-  .pg-step.pg-panel { margin: 0; padding: 36px; border-radius: 16px; }
+  .pg-step.pg-panel { margin: 32px 0 0; padding: 36px; border-radius: 16px; }
   .guide-conversion-shell { margin: 0; padding: 40px; border-radius: 16px; }
   .guide-email-capture { padding: 28px; }
 }
