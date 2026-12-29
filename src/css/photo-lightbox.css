@@ -1,5 +1,5 @@
 /* Photo lightbox: a home's photos room by room, in a native dialog (docs/design/photo-lightbox.md).
-   Linked by the page that uses the partial; no page does yet. Script: src/assets/js/photo-lightbox.js.
+   Linked by the page that uses the partial; the Sarasota owner page does. Script: src/assets/js/photo-lightbox.js.
    Colours, spacing and durations are Waterline scale literals (scripts/enforcement/waterline-tokens.test.js).
    Three layouts: a feed of photos up to 899px, with the phone surface of
    docs/design/cards-and-phone-surfaces.md at 700px and narrower, then a rail beside one large photo.
@@ -116,8 +116,9 @@
   /* The stage: one photo, whole, in a 3:2 box no taller than the window leaves room for. */
   .plb .plb-stage { grid-area: stage; display: flex; flex-direction: column; gap: 20px; min-width: 0; padding: 40px; border-left: 1px solid #E4E4E4; }
   .plb .plb-stage > * { width: min(100%, calc((100vh - 160px) * 1.5)); width: min(100%, calc((100dvh - 160px) * 1.5)); }
-  .plb .plb-stage-photo { display: block; aspect-ratio: 3 / 2; background: #F5F5F5; color: inherit; }
-  .plb .plb-stage-photo img { display: block; width: 100%; max-width: none; height: 100%; object-fit: contain; }
+  .plb .plb-stage-photo { display: block; position: relative; min-height: 0; aspect-ratio: 3 / 2; background: #F5F5F5; color: inherit; }
+  /* Out of flow, so a square photo cannot stretch the box and push the buttons off the window. */
+  .plb .plb-stage-photo img { display: block; position: absolute; inset: 0; width: 100%; max-width: none; height: 100%; object-fit: contain; }
   .plb .plb-stage-bar { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
   .plb .plb-stage-text { min-width: 0; margin: 0; }
   .plb .plb-stage-label { display: block; color: #1B1B1B; font: italic 400 30px/1.08 "Instrument Serif", Georgia, serif; letter-spacing: -.03em; }

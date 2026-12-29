@@ -164,6 +164,7 @@ test('generated owner pages require the same submitter authority before the revi
 
   await form.locator('[name="name"]').fill('Test Owner');
   await form.locator('[name="email"]').fill('test-owner@example.com');
+  await form.getByText('Add more, if you like').click();
   await form.locator('[name="what_feels_off"]').fill('I want to understand my current payout.');
   expect(await form.evaluate((el) => el.checkValidity())).toBe(false);
   expect(await authority.evaluate((el) => el.validity.valueMissing)).toBe(true);
@@ -258,3 +259,27 @@ test('no-JavaScript visitors retain owner access without an unsafe signup submis
   await expect(page.locator('.g-home-owners a[href="/property-management/#owner-cta"]')).toBeVisible();
   await context.close();
 });
+
+for (const [size, viewport] of Object.entries({ computer: { width: 1280, height: 800 }, phone: { width: 390, height: 844 } })) {
+  test(`sarasota owner review: a small photo opens larger, on that photo (${size})`, async ({ page }) => {
+    await page.setViewportSize(viewport);
+    await page.goto('/property-management/airbnb-management-services-sarasota/');
+    const strip = page.locator('.sr-strip a');
+    await expect(strip).toHaveCount(12);
+    await strip.nth(9).click();
+    const viewer = page.locator('#review-photos');
+    await expect(viewer).toBeVisible();
+    if (size === 'computer') {
+      await expect(viewer.locator('[data-plb-stage-label]')).toHaveText('Pool at dusk');
+      const next = viewer.getByRole('button', { name: 'Next photo' });
+      await expect(next).toBeInViewport({ ratio: 1 });
+      await next.click();
+      await expect(viewer.locator('[data-plb-stage-position]')).toHaveText('11 of 12');
+    } else {
+      await expect(viewer.locator('[data-plb-photo]').nth(9)).toBeInViewport();
+    }
+    await viewer.getByRole('button', { name: 'Close' }).click();
+    await expect(viewer).toBeHidden();
+    await expect(strip.nth(9)).toBeFocused();
+  });
+}

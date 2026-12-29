@@ -4730,11 +4730,12 @@
     },
     {
       "slug": "airbnb-management-services-sarasota",
+      "landerPartial": "owner-sarasota-review",
       "destination": "sarasota",
       "title": "Airbnb Property Management in Sarasota, FL",
       "h1": "Airbnb Management in Sarasota",
       "description": "Local, owner-operated Airbnb management for Sarasota homes. Pricing is set per home. Send your listing for a one-page review, usually within 48 hours.",
-      "intro": "Ready to hand off your Sarasota Airbnb? You\u2019ll work directly with Sawyer and Patrick. We quote management pricing for your home after a review.",
+      "intro": "Ready to hand off your Sarasota Airbnb? You\u2019ll work directly with the two owners. We quote management pricing for your home after a review.",
       "benefits": [
         "Your home listed on Airbnb, Vrbo and our own direct-booking site, with one connected calendar across all three",
         "Nightly rates set for your home and reviewed with you",
@@ -4768,7 +4769,7 @@
         {
           "value": "Local",
           "label": "Owner-operated team",
-          "detail": "Sawyer and Patrick answer the phone. Patrick sets the pricing and walks you through the reasoning."
+          "detail": "The two owners answer the phone, set the pricing and walk you through the reasoning."
         }
       ],
       "cta": "Request Your Revenue Review",
@@ -4786,7 +4787,7 @@
         },
         {
           "q": "Who will I talk to about my home?",
-          "a": "Sawyer and Patrick. They run Seascape and they answer the phone. Patrick sets the pricing for your home and walks you through the reasoning whenever you want it."
+          "a": "One of the two owners. We run Seascape and we answer the phone. We set the pricing for your home and walk you through the reasoning whenever you want it."
         },
         {
           "q": "Do you only list my home on Airbnb?",

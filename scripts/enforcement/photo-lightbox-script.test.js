@@ -44,7 +44,7 @@ test('the script does nothing on a page with no lightbox, or with no document', 
 test('the script reads only hooks the partial prints, and runs no animation of its own', () => {
   const html = render(sample);
   const code = script.replace(/\/\/.*$/gm, '');
-  const hooks = [...new Set(code.match(/data-plb-[a-z-]+/g))].filter((hook) => hook !== 'data-plb-open');
+  const hooks = [...new Set(code.match(/data-plb-[a-z-]+/g))].filter((hook) => !['data-plb-open', 'data-plb-start'].includes(hook));
   assert.ok(hooks.length >= 9);
   for (const hook of hooks) assert.match(html, new RegExp(` ${hook}[=> ]`), `${hook} is not in the partial's markup`);
   // The canvas's motion is not built: docs/design/photo-lightbox.md, "Motion record".
@@ -185,4 +185,20 @@ test('a window that changes layout with the dialog open is redrawn: the room on 
   assert.deepEqual(current(), [], 'a closed dialog is drawn when it next opens');
   opener.fire('click');
   assert.deepEqual(current(), [sample.rooms[2].photos[0].label]);
+});
+
+test('an opener can name the photo to start on, and a link opener keeps a modified click', () => {
+  const doc = parse(`<a href="/x.webp" data-plb-open="photos" data-plb-start="7">Photo 8</a>${render(sample)}`);
+  const link = doc.querySelector('[data-plb-open]');
+  const dialog = doc.querySelector('dialog');
+  link.attrs['data-plb-open'] = dialog.attrs.id;
+  const calls = [];
+  dialog.showModal = () => calls.push('showModal');
+  doc.querySelector('[data-plb-stage]').getClientRects = () => [];
+  lightbox.start(doc);
+  link.fire('click', { metaKey: true });
+  assert.deepEqual(calls, [], 'a modified click follows the link to the file');
+  link.fire('click');
+  assert.deepEqual(calls, ['showModal']);
+  assert.equal(doc.querySelectorAll('[data-plb-room]').map((room) => room.attrs['aria-pressed']).join(), 'false,true,false,false');
 });

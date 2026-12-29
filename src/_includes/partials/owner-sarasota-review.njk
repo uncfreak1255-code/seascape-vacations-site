@@ -1,0 +1,152 @@
+{#- Sarasota owner lander, "judge the review before you ask for one"
+    (docs/briefs/2026-12-sarasota-owner-review-page.md). The page shows a one-page
+    review of a home Seascape manages before it asks for the owner's listing.
+    Fee amounts stay on the owner hub (#1217): this page explains the basis and links. -#}
+{% from "partials/photo-lightbox.njk" import photoLightbox %}
+{% macro ownPhoto(id, alt, sizes, eager=false) -%}
+<img src="/images/homes/sarasota-luxe/{{ id }}-800.webp" srcset="/images/homes/sarasota-luxe/{{ id }}-800.webp 800w, /images/homes/sarasota-luxe/{{ id }}.webp 1400w" sizes="{{ sizes }}" alt="{{ alt }}" {% if eager %}fetchpriority="high"{% else %}loading="lazy"{% endif %} decoding="async">
+{%- endmacro %}
+{% set strip = [["01", "Front of the house"], ["22", "Living room"], ["16", "Bunk room"], ["11", "Kitchen"], ["02", "Dining area"], ["04", "Bedroom"], ["07", "Bedroom"], ["18", "Bedroom"], ["08", "Bathroom"], ["03", "Pool at dusk"], ["05", "Spa"], ["26", "Backyard seating"]] %}
+        <section class="sr-hero" aria-labelledby="lander-title">
+            {{ ownPhoto("03", "Sarasota Luxe, the lit pool and patio at dusk", "100vw", true) }}
+            <div class="g-wrap">
+                <nav class="sr-crumbs" aria-label="Breadcrumb">
+                    <a href="/">Home</a><span aria-hidden="true">/</span>
+                    <a href="/property-management/">Property Management</a><span aria-hidden="true">/</span>
+                    <span aria-current="page">{{ seoPage.h1 }}</span>
+                </nav>
+                <h1 id="lander-title">Airbnb management in Sarasota, by the two people who answer the phone.</h1>
+                <div class="sr-hero-row">
+                    <a href="#owner-cta" class="g-button sr-button" data-track-event="owner_primary_cta_click" data-page-slug="{{ seoPage.slug }}" data-placement="hero">Get my one-page review</a>
+                    <p>Send us your listing. One of us tells you what looks right and what we’d look at again, usually within 48 hours.</p>
+                </div>
+                <p class="sr-caption">Sarasota Luxe, a home we manage.</p>
+            </div>
+        </section>
+
+        <section class="sr-section">
+            <fieldset class="g-wrap sr-pick">
+                <legend class="sr-sr">Which photo would you click?</legend>
+                <div class="sr-pick-copy">
+                    <h2>Same house. Which one would you click?</h2>
+                    <p class="sr-lede">On Airbnb, one photo speaks for your home before anyone reads a word. Tap the one that would stop you.</p>
+                </div>
+                <div class="sr-pick-photos">
+                    <label><input type="radio" name="cover-photo" value="door">{{ ownPhoto("01", "The front of Sarasota Luxe, with palms and a blue front door", "(max-width: 900px) 46vw, 340px") }}<b>The front door</b><span>4 bedrooms, Sarasota</span></label>
+                    <label><input type="radio" name="cover-photo" value="pool">{{ ownPhoto("03", "The screened pool at Sarasota Luxe, lit up at dusk", "(max-width: 900px) 46vw, 340px") }}<b>The pool at dusk</b><span>4 bedrooms, Sarasota</span></label>
+                </div>
+                <div class="sr-pick-answer" aria-live="polite">
+                    <p data-answer="none"><b>This is the first thing we look at on your listing.</b> The photo guests see first, and whether a better one is sitting further down.</p>
+                    <p data-answer="door"><b>Fair. It’s a good-looking house.</b> But it doesn’t show what a guest gets to do there. We’d test the pool as the cover and see which one more people click.</p>
+                    <p data-answer="pool"><b>That’s the one we’d test.</b> It shows the evening a group is picturing. Your listing may have a photo like this sitting further down.</p>
+                </div>
+            </fieldset>
+        </section>
+
+        <section class="sr-section sr-sky">
+            <div class="g-wrap">
+                <h2>Here’s a review. We did it on our own listing first.</h2>
+                <p class="sr-lede">Yours comes back like this: one page, with specifics from your home.</p>
+                <article class="sr-sheet">
+                    <header><h3>Sarasota Luxe</h3><p>Example review, using a home we already manage</p></header>
+                    <ol class="sr-strip">
+                        {% for photo in strip %}
+                        <li{% if photo[0] == "03" %} class="is-found"{% endif %}><a href="/images/homes/sarasota-luxe/{{ photo[0] }}.webp" data-plb-open="review-photos" data-plb-start="{{ loop.index0 }}"><img src="/images/homes/sarasota-luxe/{{ photo[0] }}-160.webp" width="160" height="160" alt="Photo {{ loop.index }}: {{ photo[1] }}" loading="lazy" decoding="async"><span aria-hidden="true">{{ loop.index }}</span></a></li>
+                        {% endfor %}
+                    </ol>
+                    <p class="sr-fine">Tap a photo to see it larger. These are the 12 photos, in the order our own website showed them on December 26, 2026.</p>
+                    <div class="sr-three">
+                        <div><h4>What looks right</h4><p>Every bedroom is pictured: three kings and a bunk room. A group can see who sleeps where.</p></div>
+                        <div><h4>What deserves a second look</h4><p>The front of the house came first. The pool at dusk was photo 10. We’d test the pool as the cover.</p></div>
+                        <div><h4>What we’d check next</h4><p>The price for each week, next to other four-bedroom pool homes in Sarasota.</p></div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="sr-section">
+            <div class="g-wrap">
+                <h2>Two fees come out. Know both before you compare.</h2>
+                <div class="sr-two">
+                    <div>
+                        <h3>First, Airbnb takes its fee</h3>
+                        <div class="sr-bar" role="img" aria-label="Of $1,000 charged on Airbnb, $155 goes to Airbnb and $845 is left before other costs"><span>$155</span><span>$845</span></div>
+                        <p class="sr-bar-key" aria-hidden="true"><span>to Airbnb</span><span>left before other costs</span></p>
+                        <p>That’s 15.5% of a $1,000 example. Airbnb says most listings on its single-fee structure pay that rate. <a href="https://www.airbnb.com/help/article/1857" target="_blank" rel="noopener">Check Airbnb’s current terms</a>.</p>
+                    </div>
+                    <div>
+                        <h3>Then, the manager</h3>
+                        <p class="sr-basis">Net rent, not gross.</p>
+                        <p>That’s what our share comes out of. Homes that earn more can pay a lower rate. We quote yours after looking at the home, and you get the basis, the services and any separate charges in writing.</p>
+                        <p><a class="sr-rate" href="/property-management/#how-our-management-fee-works">See our current rate</a></p>
+                    </div>
+                </div>
+                <div class="sr-ask">
+                    <h3>Ask every manager these three things, including us</h3>
+                    <ul><li>What is the percentage taken from?</li><li>Which charges sit outside it?</li><li>Who answers my guests?</li></ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="sr-team">
+            {{ ownPhoto("02", "The dining table and kitchen at Sarasota Luxe", "100vw") }}
+            <div class="g-wrap sr-section">
+                <h2>Two owners. No account manager in between.</h2>
+                <div class="sr-two">
+                    <div><h3>We run the listing</h3><ul><li>Your home goes on Airbnb, Vrbo and our own direct-booking site, with one connected calendar.</li><li>We handle your nightly prices and walk you through the reasoning.</li><li>Every month you get your payout, plus a statement of what your home earned and what was spent. Taxes are remitted for you.</li></ul></div>
+                    <div><h3>We look after the house</h3><ul><li>Cleaning and maintenance get coordinated and checked.</li><li>You hear about a problem from us before you have to ask.</li><li>A real local person screens your guests and answers them.</li></ul></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="sr-section sr-questions">
+            <div class="g-wrap">
+                <h2>What Sarasota owners ask</h2>
+                <div>
+                    {% for faq in seoPage.faqs %}
+                    <details{% if loop.first %} open{% endif %}><summary>{{ faq.q }}</summary><p>{{ faq.a }}</p></details>
+                    {% endfor %}
+                    <p class="sr-fine">For the city’s rules, start with the <a href="https://www.sarasotafl.gov/I-Want-to/Register-a-Vacation-Rental" target="_blank" rel="noopener">City of Sarasota vacation rental registration page</a>.</p>
+                    <p class="sr-fine g-updated-stamp">{{ site.author }}. Updated {{ pageUpdatedLabel }}</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="sr-end cta-section">
+            {{ ownPhoto("05", "", "100vw") }}
+            <div class="g-wrap" id="owner-cta">
+                {{ ownerEvaluationForm({
+                    title: "What would we change on yours?",
+                    intro: "Send the link and we’ll tell you. It’s free, it’s one page, and you decide what to do with it.",
+                    formTitle: "Get my one-page review",
+                    pageSlug: seoPage.slug,
+                    market: seoPage.destination,
+                    leadType: "owner-revenue-teardown",
+                    buttonLabel: "Get my one-page review",
+                    propertyFieldLabel: "Listing link or property address",
+                    propertyFieldPlaceholder: "airbnb.com/h/your-listing, vrbo.com/..., or full street address",
+                    showBenchmarkFields: true,
+                    collapseOptional: true,
+                    suppressNote: true,
+                    fileHelp: "PDF, spreadsheet, or screenshot. You can submit the form without an upload."
+                }) }}
+                <p class="sr-call">Rather talk? <a href="tel:+19417048545" data-track-event="owner_phone_click" data-page-slug="{{ seoPage.slug }}">(941) 704-8545</a></p>
+            </div>
+        </section>
+
+        <section class="sr-section sr-more">
+            <div class="g-wrap">
+                <h2>More for Sarasota owners</h2>
+                <ul>
+                    {% for relatedSlug in seoPage.relatedOwnerResources %}{% for related in seoPages.owner %}{% if related.slug == relatedSlug %}
+                    <li><a href="/property-management/{{ related.slug }}/">{{ related.title }}</a></li>
+                    {% endif %}{% endfor %}{% endfor %}
+                    <li><a href="/research/owner-fee-revenue-leak-benchmark-2026/">Owner fee guide</a></li>
+                </ul>
+            </div>
+        </section>
+
+        {% set large = [] %}
+        {% for photo in strip %}{% set file = "/images/homes/sarasota-luxe/" ~ photo[0] %}{% set _ = large.push({ src: file ~ ".webp", srcset: file ~ "-800.webp 800w, " ~ file ~ ".webp 1400w", alt: photo[1] ~ " at Sarasota Luxe", label: photo[1], width: 1400, height: 1400 if photo[0] in ["01", "16", "03", "05", "26"] else 933 }) %}{% endfor %}
+        {{ photoLightbox("review-photos", "Sarasota Luxe", [{ name: "website order", photos: large }]) }}
+        <script defer src="/assets/js/photo-lightbox.js"></script>

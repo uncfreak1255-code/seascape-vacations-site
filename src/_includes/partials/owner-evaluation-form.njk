@@ -71,6 +71,7 @@
         </label>
         {% if options.showBenchmarkFields %}
         <input type="hidden" name="listing_url">
+        {% if options.collapseOptional %}<details class="owner-form-more"><summary>Add more, if you like</summary><div class="owner-form-grid">{% endif %}
         <label class="owner-form-field">
           <span>Current manager (optional)</span>
           <input type="text" name="current_manager" placeholder="Manager name or self-managed">
@@ -88,6 +89,7 @@
           <input type="file" name="owner_statement" accept="{{ options.fileAccept or '.pdf,.csv,.xls,.xlsx,.png,.jpg,.jpeg,.webp' }}">
           <small class="owner-form-help">{{ options.fileHelp or "PDF, spreadsheet, or screenshot. You can submit the form without an upload." }}</small>
         </label>
+        {% if options.collapseOptional %}</div></details>{% endif %}
         {% endif %}
         {% set heardAboutFieldClass = "owner-form-field owner-form-field--wide" %}
         {% include "partials/owner-heard-about-field.njk" %}
