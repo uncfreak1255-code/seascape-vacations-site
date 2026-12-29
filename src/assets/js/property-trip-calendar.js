@@ -216,7 +216,7 @@
       b.removeAttribute('data-tag');
     });
     var min = start && avail && avail[start] && avail[start].minimumStay;
-    var startDay = start && days.filter(function (b) { return b.getAttribute('data-date') === start; })[0];
+    var startDay = start && days.find(function (b) { return b.dataset.date === start; });
     // The minimum stay shows as a small tag above the arrival day; the line under the title says it for a screen reader.
     if (startDay && !end && min > 1) {
       var col = new Date(start + 'T12:00:00Z').getUTCDay();
@@ -240,6 +240,7 @@
     cal.clear.disabled = !start; cal.save.disabled = start ? !end : !saved;
     tabStop();
     if (sheets.onPaint) sheets.onPaint(cal, start, end, avail, today);
+    return startDay;
   }
 
   function save() {
@@ -252,16 +253,21 @@
   }
 
   // An answer that comes after the days are on screen waits for the next opening.
-  function reveal(turn) {
+  function reveal(turn, editDeparture) {
     if (turn !== opening || !cal.el.open || !cal.el.classList.contains('is-waiting')) return;
     avail = latest;
     if (start && end && nights(start, end) > maxStay(avail && avail[start])) {
       reason = limitMessage(maxStay(avail && avail[start]));
       end = '';
     }
-    paint();
+    var from = paint();
     cal.el.classList.remove('is-waiting');
-    var from = start && cal.body.querySelector('[data-date="' + start + '"]');
+    // The rejected checkout can be a month past every selectable date.
+    if (editDeparture && from && !phone.matches && form.dataset.maximumStay) {
+      var limit = addDays(start, +form.dataset.maximumStay);
+      var last = days.filter(function (b) { return !b.disabled && b.dataset.date <= limit; }).pop() || from;
+      page = Math.max(months.indexOf(from.closest('section')), months.indexOf(last.closest('section')) - 1);
+    }
     layout();
     cal.body.scrollTop = phone.matches && from ? Math.max(0, from.closest('.g-cal-month').offsetTop - cal.body.offsetTop - 8) : 0;
   }
@@ -282,9 +288,10 @@
     paint();
     cal.clear.disabled = cal.save.disabled = true;
     show(cal.el);
-    if (fresh()) { reveal(turn); return; }
-    load().then(function () { reveal(turn); });
-    setTimeout(function () { reveal(turn); }, LONGEST_WAIT);
+    function ready() { reveal(turn, editDeparture); }
+    if (fresh()) { ready(); return; }
+    load().then(ready);
+    setTimeout(ready, LONGEST_WAIT);
   }
 
   sheets.calendar = { open: open, load: load, canStay: canStay, shortDay: shortDay, dayLabel: dayLabel, thisYear: function () { return today.slice(0, 4); } };
