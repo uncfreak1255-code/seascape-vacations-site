@@ -35,6 +35,9 @@ function getChangedFiles(range) {
 }
 
 function buildVerificationPlan({ refs, changedFiles, range }) {
+  if (refs.some(ref => ref.remoteRef === "refs/heads/production")) {
+    throw new Error("Direct pushes to production are disabled. Publish Production owns this branch.");
+  }
   const commands = [
     {
       command: "node",

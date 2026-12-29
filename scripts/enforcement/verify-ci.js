@@ -2,8 +2,7 @@
 
 "use strict";
 
-// One local command for the same PR gates GitHub runs. Screenshot comparison
-// stays authoritative on hosted macOS; this still runs the identical commands.
+// Screenshot comparison stays authoritative on hosted macOS.
 const { spawnSync } = require("node:child_process");
 const path = require("node:path");
 
@@ -60,7 +59,7 @@ function runVerifyCi({
     }
   }
 
-  stdout.write("\nverify-ci: all CI-equivalent checks passed\n");
+  stdout.write("\nverify-ci: all local checks passed. Check GitHub for hosted results.\n");
   return 0;
 }
 

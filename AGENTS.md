@@ -135,11 +135,9 @@ The box for guides is `docs/design/guides.md`.
 
 ## Testing
 
-- Fast gates: `npm run lint:content` for copy-only work; `npm run build` (worktree
-  lock, optional projection check, Eleventy, availability validation) for structural
-  source work.
-- A lone `node --test` skips `pretest`. Tests that read `_site/` fail in a
-  fresh worktree until `npm run build` has run once.
+- Run `npm run test:rules` for [source checks and replays](docs/process/site-rule-proof.md).
+  For copy use `npm run lint:content`. For structural work and before standalone
+  tests that read `_site/`, run `npm run build`.
 - `npm run verify:release` is the one full pre-PR gate. Use standalone
   `npm test` and `npm run lint:content` only for iteration, not before an
   unchanged full verification. On a dirty worktree, stage new files first:
@@ -152,8 +150,8 @@ The box for guides is `docs/design/guides.md`.
   about 1 minute, `build` a few seconds, `browser-functional` about 8 minutes of
   shard work, `e2e-flows` about 3 minutes, `performance-budget` about 5 minutes,
   `sawyer-hold` a few seconds. Do not add a slow or AI-powered check.
-- Before closeout on a booking, guide-handoff, email-capture or owner-inquiry
-  change, load the `verify-seascape-site` skill.
+- Before closing a guest or owner journey change, load `verify-seascape-site`.
+  Run `npm run test:features` for a full [feature map](.agents/skills/verify-seascape-site/features/README.md) audit.
 
 ## Deploy
 
