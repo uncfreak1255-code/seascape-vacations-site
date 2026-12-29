@@ -46,6 +46,28 @@ approved examples. If they disagree, the stricter rule wins.
 The named data files and scripts hold or generate reader copy. Use this rule
 for edits elsewhere that change the copy visitors see.
 
+## Every guide starts with search research
+
+Sawyer, 2026-12-29: "anytime a guide is worked on I want to ensure everything is
+strategized seo seo use openseo tooling when needed without me being the expert
+or telling agents to". Do this on every guide without being asked, redesigns
+included, and never ask him which keywords to use:
+
+1. Read the guide's Search Console queries and positions, its page-ledger row
+   and saved OpenSEO reports. These are free.
+2. If they do not show what people search, what they ask and who ranks now, run
+   a lookup within the cost boundary in `docs/process/openseo.md` and save it as
+   a report.
+3. Decide which searches the guide should win, which questions it must answer
+   and which sections must stay, before choosing copy or layout.
+4. Record it in the brief's Gate 0 `OpenSEO evidence` row. A small factual,
+   safety or typo fix writes `skipped:` and the reason instead.
+
+The release check fails a guide change whose text changed and whose brief lacks
+that row. It cannot see a layout-only change, so follow the steps there too.
+
+## Before drafting
+
 For new guides, substantive rewrites, and search-presentation changes, read
 `docs/process/openseo.md` before drafting. Confirm the local Seascape project
 and read relevant saved evidence through its tools. In the active brief, name
