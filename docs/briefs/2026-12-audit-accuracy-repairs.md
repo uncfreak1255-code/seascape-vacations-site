@@ -77,7 +77,7 @@ Verify the built summer, pool, group, wedding and guide routes, the guest-facing
 
 ## Bean Point swim safety (December 29, 2026)
 
-Several guides and stay pages sent children or weak swimmers into the water at Bean Point, or called it calm. Replace that with the posted warning, point swimmers to the beaches with lifeguards, and say to stay out on a red flag. The guides listed above also stop promising calm or shallow water at other island beaches, because conditions change; they name the lifeguards and the flag. This is a safety correction, not a search change: titles, descriptions and URLs stay the same.
+Several guides and stay pages sent children or weak swimmers into the water at Bean Point, or called it calm. Replace that with the posted warning, point swimmers to the beaches with lifeguards, and say to stay out on a red flag. The guides listed above also stop promising calm or shallow water at other island beaches, because conditions change. Where they suggest swimming, they point to a beach with lifeguards or to the flag. This is a safety correction, not a search change: titles, descriptions and URLs stay the same.
 
 ## Visual verification
 
