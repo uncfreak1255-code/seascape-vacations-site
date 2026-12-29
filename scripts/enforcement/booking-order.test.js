@@ -84,6 +84,79 @@ test("only the current date request may render or populate the cache across 324 
   assert.equal(await explore(harness(source)), 324);
 });
 
+// Start A, B, then revisit A or B. An answer can land between any two starts.
+// A cache hit has no outstanding fetch, so omit its completion from the trace.
+async function revisit(create) {
+  let runs = 0;
+  const outcomes = [...replies, "restricted"];
+  async function drive(days, edit, trace) {
+    const requests = [];
+    const renders = [];
+    const app = create(() => {
+      const request = Promise.withResolvers();
+      requests.push(request);
+      return request.promise;
+    }, state => renders.push(state));
+    const pending = new Map();
+    const expected = [];
+    let started = 0, latest, cached;
+    for (const step of trace) {
+      if (step === "start") {
+        latest = started++;
+        const day = days[latest];
+        const before = requests.length;
+        const promise = app.start(day);
+        if (cached?.day === day) {
+          assert.equal(requests.length, before);
+          await promise;
+          expected.push(cached.state);
+        } else {
+          assert.equal(requests.length, before + 1);
+          pending.set(latest, { request: requests.at(-1), promise });
+          expected.push("pending");
+        }
+        if (edit && started === 2) {
+          app.edit();
+          latest = null;
+          expected.push("invalid");
+        }
+      } else {
+        const { id, state } = step;
+        const { request, promise } = pending.get(id);
+        pending.delete(id);
+        if (state === "failed") request.reject(new Error("offline"));
+        else request.resolve({ ok: true, json: () => ({ ok: true, homes: [{
+          slug: "blue-house", bookable: state === "open",
+          reason: state === "restricted" ? "closed-arrival" : undefined
+        }] }) });
+        await promise;
+        if (id === latest) {
+          expected.push(state);
+          if (state !== "failed") cached = { day: days[id], state };
+        }
+      }
+    }
+    const label = JSON.stringify({ days, edit, trace });
+    assert.deepEqual(renders, expected, label);
+    assert.equal(app.cache(), cached && "2026-11-0" + cached.day + "|2026-11-14", label);
+    if (started === days.length && !pending.size) runs++;
+    if (started < days.length) await drive(days, edit, [...trace, "start"]);
+    for (const id of pending.keys()) for (const state of outcomes) {
+      await drive(days, edit, [...trace, { id, state }]);
+    }
+  }
+  for (const last of [1, 2]) for (const edit of [false, true]) {
+    await drive([1, 2, last], edit, []);
+  }
+  return runs;
+}
+
+test("interleaved date changes reuse only matching cached answers", async () => {
+  assert.equal(await revisit(harness(source)), 3435);
+  const wrongDates = source.replace("stayResult.dates===dates", "true");
+  await assert.rejects(revisit(harness(wrongDates)), { code: "ERR_ASSERTION" });
+});
+
 test("removing either response guard or edit invalidation produces a counterexample", async () => {
   const guard = "if(request!==stayRequest)return null;";
   const edits = source.indexOf("function datesEdited(");

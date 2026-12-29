@@ -4,6 +4,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { execFileSync } = require("node:child_process");
 const assert = require("node:assert/strict");
+const { readPageLedger, auditPages } = require("./page-ledger");
 
 const root = path.resolve(__dirname, "../..");
 const directory = path.join(root, ".agents/skills/verify-seascape-site/features");
@@ -69,6 +70,15 @@ function discover() {
 }
 
 function maintain() {
+  const today = new Date().toLocaleDateString("en-CA", { timeZone: "America/New_York" });
+  const { pages } = readPageLedger();
+  const { due, unpublished } = auditPages(pages, today);
+  const linked = pages.filter(row => row.readbackFile && row.verdict !== "replaced").map(row => row.route);
+  console.log("Validated local comparisons:", linked.join(" ") || "none");
+  const external = due.filter(route => !linked.includes(route));
+  if (external.length) console.log("Due without a linked local comparison:", external.length, "Check Analytics and each brief.");
+  if (due.length) console.log("Verdicts due (" + due.length + "):", due.join(" "));
+  if (unpublished.length) console.log("Check publication before measurement:", unpublished.join(" "));
   const cases = featureMap();
   const pairs = discover();
   checkCoverage(cases, pairs);

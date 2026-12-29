@@ -12,6 +12,34 @@ PR number. Keep the old input and a passing control. The rule suite checks
 that these cases stay in its fast path. For a browser failure, keep the case
 in the journey suite and link it in the feature map. Never save real form data.
 
+## New features
+
+Release verification compares the same Git range as the other path checks.
+It reports new page templates, browser scripts, public functions, generated
+home and SEO routes, and increases in form control or event listener counts.
+Run `npm run verify:release -- --paths-only` after staging new files.
+
+Put each reported path, separated by spaces, in the title of the test
+that exercises it. For example, use `test("src/assets/js/room-filters.js filters photos", ...)`.
+Add a one-line assertion with the observed value first. Reference a new
+selector or text from the changed source, such as
+`await expect(page.locator(".room-tabs")).toBeVisible()`.
+For a generated route, assert its URL, for example
+`await expect(page).toHaveURL("/properties/new-home/")`.
+For a module, exercise its export directly in the assertion, for example
+`assert.equal(require("../../src/assets/js/example.js").count(), 3)`.
+Use a literal test title in a unit, visual or e2e suite.
+Update the feature map for e2e titles. A single test can cover several paths.
+
+This is a source check. It can flag a rename or a moved control. It cannot
+detect all changes inside existing handlers, prove a test ran or tell whether
+the assertion checks the right outcome. Review the behavior and run its suite.
+
+Maintenance checks linked Search Console readbacks for the same route,
+final data and equal comparison windows. It reports due rows without linked
+comparisons separately. Consult Analytics for those records and use the
+brief's decision rule. A past deadline or a valid file cannot decide a verdict.
+
 ## What the checks see
 
 Files below are under `scripts/enforcement/` unless a path is given.
@@ -38,7 +66,7 @@ evidence can be checked against a real failure and a passing control.
 | Rule | What to check and why local tests cannot settle it |
 | --- | --- |
 | Guide title and description freeze | Compare the same page and query over the approved rank windows. A diff shows the rewrite but cannot establish a drop of more than two positions without the dated search data. |
-| Baseline and verdict | Match the page ledger row to its frozen baseline, merge and keep-or-revert date. A future verdict needs the completed measurement window. |
+| Measurement outcome | The ledger check replays the missing homepage baseline and deadline at `9376072e`. It validates dates and notes. Check the actual comparison, publication and approval records separately. |
 | Owner page exception | Confirm the page type and check the reviewer's identity against the author. A shared Git account cannot distinguish agents. Keep the independent review of voice, indexability, usefulness and inquiry path with the PR. |
 | Design alternatives | Check the three people, eight ideas and two or three versions against the design record. A single winning diff omits rejected versions and cannot show the judge had fresh context. |
 | Design approval | Read the PR for the comparison pictures and recording, then verify Sawyer's merge on GitHub. Local screenshots and performance results do not establish approval. |
