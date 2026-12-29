@@ -1,6 +1,19 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const { featureMap, discover, checkCoverage, checkReport } = require("./feature-map");
+const { readPageLedger, auditPages } = require("./page-ledger");
+
+test("replay #994: the published homepage at 9376072e lacked baseline and deadline", () => {
+  const historical = { route: "/", pr: 994, shipped: "2026-11-17" };
+  const audit = rows => auditPages(rows, "2026-12-29");
+  assert.throws(() => audit([historical]), /baseline and verdict deadline/);
+  const corrected = { ...historical, baseline: "m-9bc33e40cfbb0377", verdictDue: "2026-12-21" };
+  const shared = { ...corrected, route: "/shared/", shipped: null, live: historical.shipped };
+  const pending = { ...shared, route: "/waiting/", live: null };
+  assert.deepEqual(audit([corrected, shared, pending]), { due: ["/", "/shared/"], unpublished: ["/waiting/"] });
+  assert.throws(() => audit([{ ...corrected, verdict: "keep" }]), /dated verdict/);
+  audit(readPageLedger().pages);
+});
 
 test("feature map covers every discovered desktop and phone case exactly once", () => {
   const cases = featureMap();

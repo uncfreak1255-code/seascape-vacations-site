@@ -9,4 +9,27 @@ function readPageLedger(root = path.resolve(__dirname, "..", "..")) {
   return { ...ledger, pages: [...ledger.pages, ...read(ledger.verdictsFile).pages] };
 }
 
-module.exports = { readPageLedger };
+function auditPages(pages, today) {
+  const due = [];
+  const unpublished = [];
+  const date = value => /^\d{4}-\d\d-\d\d$/.test(value) &&
+    Number.isFinite(Date.parse(value)) && new Date(value).toISOString().startsWith(value);
+  for (const row of pages) {
+    if (row.verdict === "replaced") continue;
+    if (!row.baseline?.trim() || !date(row.verdictDue)) {
+      throw new Error(row.route + " needs a baseline and verdict deadline");
+    }
+    const published = row.shipped || row.live;
+    if (published && !date(published)) throw new Error(row.route + " has an invalid publication date");
+    if (row.verdict) {
+      if (!published || !row.verdictNote?.trim() || !date(row.verdictDate) || row.verdictDate < published) {
+        throw new Error(row.route + " needs a dated verdict with evidence after publication");
+      }
+    } else if (row.verdictDue <= today) {
+      (published ? due : unpublished).push(row.route);
+    }
+  }
+  return { due, unpublished };
+}
+
+module.exports = { readPageLedger, auditPages };
