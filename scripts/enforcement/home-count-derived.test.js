@@ -166,8 +166,8 @@ test("the property-management page states the catalog size it is built from", ()
   const html = fs.readFileSync(built, "utf8");
   const word = catalogHomeCountWord();
   assert.match(html, new RegExp(`${catalogHomeCountHeading().replace(".", "\\.")}`));
-  assert.match(html, new RegExp(`See all ${word} homes`));
-  assert.match(html, new RegExp(`our own ${word} homes`));
+  const homes = html.slice(html.indexOf('class="owner-homes"')).split("</ul>")[0];
+  assert.equal(require("../../src/_data/properties-fallback.json").length, (homes.match(/<li>/g) || []).length, "the homes row shows every home");
   assert.match(html, new RegExp(`Why ${homeOperator(word)}`));
   assert.doesNotMatch(html, /Why a eight-home operator/);
 });

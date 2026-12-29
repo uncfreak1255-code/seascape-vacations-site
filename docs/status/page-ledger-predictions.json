@@ -244,9 +244,9 @@
    "direction": "flat",
    "band": "none",
    "control": "/property-management/vacation-rental-management-fees-florida/",
-   "baselineRef": "GA4 2026-09-14..12-12: 0 owner key events on /property-management/; GSC 8b1ea0eb for the Sarasota route",
+   "baselineRef": "GA4 2026-11-14..12-25: 43 users, 0 owner key events on /property-management/; GSC 2026-09-24..12-24 clean URL 0 clicks, 622 impressions, position 10.0",
    "earlyReadSeen": false,
-   "why": "One link adds no hub demand, so hub owner starts stay 0 to 1. Expected side effect: the Sarasota page is recrawled within two weeks and its lead query gains 1 to 3 places.",
+   "why": "A visible example review should make asking easier, but about 43 users in six weeks can add only 0 to 2 starts. Search clicks stay flat because title and meta do not change.",
    "secondary": {
     "metric": "gsc-clicks",
     "direction": "flat",

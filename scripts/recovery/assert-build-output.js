@@ -413,7 +413,7 @@ if (phase === "remediation") {
   );
   expectContains("_site/property-management/index.html", "What we do for your home");
   expectContains("_site/property-management/index.html", "The homes we manage");
-  expectContains("_site/property-management/index.html", "What Gulf Coast owners usually ask first");
+  expectContains("_site/property-management/index.html", 'id="faq-title">Questions<');
   require("./assert-owner-remediation").assertOwnerHeroRemediation({
     expectContains,
     expectNotContains,

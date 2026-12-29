@@ -190,7 +190,7 @@ test("owner revenue review form lowers friction without losing tracking or inten
     /<input type="checkbox" name="submitter_authority" value="owner_or_authorized_representative" required>/,
     "the shared owner form posts to the same receipt, so it must require the same authority confirmation"
   );
-  assert.equal(ownerLanding.includes("Three quick details. Sawyer or Patrick reads your request and sends back a one-page review."), true);
+  assert.equal(ownerLanding.includes("Sawyer or Patrick reads your request. You get a one-page review, usually within 48 hours."), true);
   assert.equal(ownerLanding.includes("Four short questions take about two minutes."), false);
   assert.match(ownerFormPartial, /An Airbnb or Vrbo link works in place of an address/);
   assert.doesNotMatch(ownerFormPartial, /Got it\./);
@@ -208,7 +208,6 @@ test("owner revenue review form lowers friction without losing tracking or inten
   assert.equal(ownerTemplate.includes('propertyFieldLabel: "Listing URL or property address"'), true);
   assert.equal(ownerLanding.includes("Get my review"), true);
   assert.equal(ownerLanding.includes("Request My Review"), false);
-  assert.equal(ownerLanding.includes("If something is missing we will ask for it rather than fill in the blanks."), true);
   assert.equal(ownerLanding.includes("No sales call"), false);
   assert.equal(conversionTracking.includes("function validateOwnerFormContext(form)"), true);
   assert.equal(conversionTracking.includes('form.dataset.ownerContextRequired !== "true"'), true);

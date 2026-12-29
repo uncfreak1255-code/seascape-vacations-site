@@ -116,19 +116,26 @@ test('amenity results use property facts even when taglines omit the feature', a
   }
 });
 
-test('the owner page leads with one photo and discloses fees after homes', async ({ page }) => {
+test('the owner page leads with one photo, then the real homes, and discloses fees after the work', async ({ page }) => {
   await page.goto('/property-management/');
-  await expect(page.locator('main img')).toHaveCount(1);
+  await expect(page.locator('.owner-intro img')).toHaveCount(1);
   await expect(page.locator('.owner-intro img')).toBeVisible();
   await expect(page.locator('.owner-intro')).not.toContainText(/\$|\d+%/);
-  const sections = page.locator('#why-seascape, #what-we-do, #homes, #how-our-management-fee-works, #review');
+  await expect(page.locator('.owner-intro .g-button')).toBeInViewport();
+  await expect(page.locator('.owner-hub')).not.toContainText(/made-up|made up/i);
+  const sections = page.locator('#homes, #what-we-do, #how-our-management-fee-works, #review');
   expect(await sections.evaluateAll(nodes => nodes.map(node => node.id))).toEqual([
-    'why-seascape', 'what-we-do', 'homes', 'how-our-management-fee-works', 'review'
+    'homes', 'what-we-do', 'how-our-management-fee-works', 'review'
   ]);
-  await page.locator('#homes summary').click();
   await expect(page.locator('#homes a[href^="/properties/"]').first()).toBeVisible();
+  await expect(page.locator('.owner-intro a')).toHaveCount(0);
+  await expect(page.locator('.owner-intro').getByRole('textbox', { name: 'Request a revenue review' })).toBeVisible();
   await page.locator('#how-our-management-fee-works summary').click();
   await expect(page.locator('.g-owner-fee-table')).toBeVisible();
+  await page.evaluate(() => { location.hash = 'why-seascape'; });
+  await expect(page.locator('#why-seascape')).toBeVisible();
+  await page.evaluate(() => { location.hash = 'guides'; });
+  await expect(page.locator('#guides .owner-link').first()).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize().width);
 });
 
@@ -153,13 +160,13 @@ test('direct saved link opens only the stored home on first load', async ({page}
   await expect(page.locator('.catalog-card:visible')).toHaveAttribute('data-property', 'dockside-dreams');
 });
 
-test('owner evidence stays with the home and the fee link reaches the existing terms', async ({page}) => {
+test('owner evidence stays with the home and the fees section opens to the existing terms', async ({page}) => {
   const {airbnbRatingLabel} = require('../../scripts/enforcement/airbnb-rating');
   const homes = require('../../src/_data/properties-fallback.json');
   const home = homes.find(h => h.slug === 'dockside-dreams');
   const rating = airbnbRatingLabel(home.listingId);
   await page.goto('/property-management/');
-  await expect(page.locator('main img')).toHaveCount(1);
+  await expect(page.locator('.owner-intro img')).toHaveCount(1);
   const caption = page.locator('.owner-intro figcaption');
   await expect(caption).toContainText(home.name);
   await expect(caption).toContainText(rating && !rating.isNew ? rating.text : 'Managed by Seascape');
@@ -168,10 +175,14 @@ test('owner evidence stays with the home and the fee link reaches the existing t
     const month = new Date(readAt).toLocaleDateString('en-US', {month:'long',year:'numeric',timeZone:'UTC'});
     await expect(caption).toContainText(month);
   }
-  const gap = await page.locator('.owner-copy').evaluate(hero =>
-    hero.querySelector('.g-button').getBoundingClientRect().top - hero.querySelector('p').getBoundingClientRect().bottom);
+  // The address box sits beside the copy on wide screens and below it on phones.
+  const gap = await page.locator('.owner-intro').evaluate(hero => {
+    const copy = hero.querySelector('.owner-copy').getBoundingClientRect();
+    const box = hero.querySelector('.owner-address').getBoundingClientRect();
+    return Math.max(box.left - copy.right, box.top - copy.bottom);
+  });
   expect(gap).toBeGreaterThanOrEqual(16);
-  await page.locator('.owner-cost-link').click();
+  await page.goto('/property-management/#how-our-management-fee-works');
   await expect(page.locator('#fee-title')).toBeInViewport();
   await page.locator('.g-owner-fee summary').click();
   await expect(page.locator('.g-owner-fee-table')).toBeVisible();
