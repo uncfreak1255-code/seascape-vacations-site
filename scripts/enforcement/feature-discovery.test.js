@@ -29,6 +29,11 @@ const proof = { file: spec, before: null, after: `test("src/assets/js/room-filte
 });` };
 
 test("release compares tracked edits and committed ranges including their actual right endpoint", t => {
+  // A pre-push hook exports the real worktree's Git paths. Both the fixture
+  // setup and the release reader must discover the temporary repo from cwd.
+  const inherited = Object.entries(process.env).filter(([key]) => key.startsWith("GIT_"));
+  t.after(() => Object.assign(process.env, Object.fromEntries(inherited)));
+  for (const [key] of inherited) delete process.env[key];
   const cwd = fs.mkdtempSync(path.join(os.tmpdir(), "feature-discovery-"));
   t.after(() => fs.rmSync(cwd, { recursive: true, force: true }));
   const git = (...args) => execFileSync("git", ["-c", "core.hooksPath=/dev/null", "-c",
