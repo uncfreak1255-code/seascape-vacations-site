@@ -2,7 +2,7 @@
   "offBrandHex": [
     "src/_includes/partials/card-link-surface.njk",
     "src/_includes/partials/email-popup.njk",
-    "src/_includes/partials/guide-conversion-kit-old-look.njk",
+    "src/_includes/partials/guide-conversion-kit.njk",
     "src/_includes/partials/guide-stay-here.njk",
     "src/_includes/partials/property-card-image.njk",
     "src/_includes/partials/save50-offer.njk",
