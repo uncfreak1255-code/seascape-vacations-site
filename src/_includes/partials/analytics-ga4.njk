@@ -128,7 +128,7 @@
                 pathname === "/stays/vacation-rentals-near-anna-maria-island/") return true;
 {%- endif %}
             return eventName === "guide_book_direct_click" && params.placement === "best_time_season_choice" &&
-                /^\/stays\/anna-maria-island-(vacation|beachfront)-rentals\/$/.test(pathname);
+                /^\/stays\/(anna-maria-island-vacation-rentals|large-group-vacation-rentals-bradenton)\/$/.test(pathname);
         }
         function stageGuideCard(eventName, params) {
             if (typeof params.event_callback !== "function") return false;

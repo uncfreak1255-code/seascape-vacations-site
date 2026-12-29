@@ -91,7 +91,8 @@
 - hypothesis: removing 12 overlapping pages loses no clicks and does not hurt
   the pages they forward to.
 - primary event: combined Search Console clicks and impressions for the eight
-  destination stay pages.
+  destination stay pages. `/properties/` is read on its own line, because
+  many other links feed it.
 - guardrail event: `stay_view_property_click` on the destination stay pages.
 - entry criteria: merged, published to `production`, live smoke passing.
 - readback window: T is the ET date of the first production publish with this
@@ -104,7 +105,8 @@
      destination that does not load, is fixed at once and is not a verdict.
   2. revert: destination impressions fall 30% or more, or a destination with
      100 or more baseline impressions loses 5 or more positions, while the
-     control does not move the same way. Restoring pages is proposed to Sawyer.
+     control does not move the same way. The same tests apply to `/properties/`
+     separately. Restoring pages is proposed to Sawyer.
   3. keep: checks pass and no revert test is met.
   4. keep-no-lift: keep, with no impression gain beyond the control's.
   5. insufficient evidence: a page with fewer than 100 baseline impressions is
@@ -122,6 +124,9 @@ Search Console, web, final data, 2026-11-29 to 2026-12-26, read 2026-12-29
 - Destinations, combined 2 / 835: AMI rentals 1/371/25.3; near beaches
   0/217/28.0; large group Bradenton 1/193/7.8; waterfront 0/47/6.0; honeymoon
   0/5/6.4; near AMI 0/1/2.0; Bradenton 0/1/6.0; pool and hot tub no rows.
+- `/properties/`, separate line: 2/238/12.6 (result
+  `11f6247c-3fc7-44a4-be33-db7a1d3627ed`). It receives Florida Gulf Coast and
+  week-long, 311 of the 678 retired impressions.
 - Control: `/stays/accessible-vacation-rentals-florida/` 4/244/17.9.
 - GA4, 2026-09-26 to 2026-12-26, engaged seconds on the retired pages: family
   383, beachfront 184, four-bedroom 113, week-long 95, romantic 44,
@@ -133,7 +138,8 @@ Search Console, web, final data, 2026-11-29 to 2026-12-26, read 2026-12-29
 | Metric | Direction | Band | Control | baselineRef | earlyReadSeen | Why |
 | --- | --- | --- | --- | --- | --- | --- |
 | Destination clicks | flat | 0 to 5 in 28 days | accessible stay page | 2 clicks above | no | the retired pages had no clicks to pass on |
-| Destination impressions | up or flat | -10% to +40% | accessible stay page | 835 above | no | some of the 678 retired impressions may move over |
+| Destination impressions | up or flat | -10% to +40% | accessible stay page | 835 above | no | up to 367 retired impressions forward to these pages |
+| `/properties/` impressions | up or flat | -10% to +60% | accessible stay page | 238 above | no | up to 311 retired impressions forward here |
 
 ### Confounds
 
@@ -141,6 +147,9 @@ Search Console, web, final data, 2026-11-29 to 2026-12-26, read 2026-12-29
   "Updated" date and sitemap date.
 - Guide links changed on the same date, including the best-time guide. Its
   2027-01-04 watch ends before this change can go live.
+- Two edited guides have open verdicts in the page ledger: AMI vs Longboat Key
+  (2027-01-11) and rainy-day activities (2027-02-22). Only link targets and
+  labels change there; note this publish date in both verdicts.
 - January is peak planning season, so impressions may rise everywhere; the
   control covers that only partly.
 

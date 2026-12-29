@@ -63,6 +63,7 @@ test("checkout source separates checkout options from capped manual arrangements
   assert.doesNotMatch(highlight.value, /\$280|whole stay|remaining nights/);
   assert.match(img.heroBookingAction.note, CHECKOUT_OPTION);
   assert.match(img.heroBookingAction.note, CHECKOUT_PRICE_CUE);
+  assert.match(heated.geoIntro, /The spa and the pool cannot warm at the same time\./);
   assert.match(img.heroBookingAction.note, /The spa and the pool cannot warm at the same time\./);
   assert.match(img.heroBookingAction.note, /Pets are not permitted\./);
 });

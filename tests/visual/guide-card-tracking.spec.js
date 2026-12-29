@@ -104,7 +104,7 @@ test("middle-click opens the property in a new tab and tracks the same guide cli
 const timingGuide = "https://seascape-vacations.com/guides/best-time-visit-anna-maria-island/";
 for (const [label, destinationPath] of [
   ["See homes closer to AMI", "/stays/anna-maria-island-vacation-rentals/"],
-  ["Compare the space tradeoff", "/stays/large-group-vacation-rentals-bradenton/"],
+  ["See homes for larger groups", "/stays/large-group-vacation-rentals-bradenton/"],
 ]) {
   test(`timing guide records one same-tab click for ${label}`, async ({ page, context }) => {
     const received = await interceptGuideTracking(context);
