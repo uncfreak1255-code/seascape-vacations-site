@@ -101,8 +101,9 @@ test("review returns to the same place and keeps an unfinished inquiry", async (
   await expect(trigger).toBeFocused();
 });
 
-test("the first-screen address carries into the form and never into the web address", async ({ page }) => {
+test("src/property-management/index.njk src/assets/js/owner-review.js first-screen address carries into the form and never into the web address", async ({ page }) => {
   await gotoMarketingRoute(page, ownerHub);
+  await expect(page.locator("[data-owner-address]")).toBeVisible();
   const box = page.locator("#owner-address");
   const sheet = page.getByRole("dialog");
   const field = sheet.locator('[name="property_address"]');
