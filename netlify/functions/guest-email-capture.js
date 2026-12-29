@@ -366,23 +366,32 @@ async function handleGuestEmailCapture(event, _context, injectedStore, injectedF
   }
 
   if (!deliveryHasGuestCaptureTag(delivery)) {
+    if (delivery.tagRejectionStatus !== 429) {
+      const outcome = buildGuestCaptureState({
+        state: MANUAL_ATTENTION, payload, receipt, attempts: 1, reason: "tag_delivery_unknown"
+      });
+      try {
+        await finishInitialGuestDelivery(store, taggedKey, claim.etag, outcome);
+      } catch {
+        // Keep the claim closed even if writing the manual outcome failed.
+        console.error("guest_capture_unknown_tag_write_failed", { submissionId: receipt.submissionId });
+        return unavailableDeliveryResponse(receipt);
+      }
+      console.error("guest_capture_initial_manual_attention", { submissionId: receipt.submissionId, reason: outcome.reason });
+      return reportManualAttention(store, receipt, outcome);
+    }
     retryAttempts = 1;
-    incompleteReason = delivery.warnings && delivery.warnings.includes("mailchimp_tags_sync_failed")
-      ? "mailchimp_tags_sync_failed"
-      : "guest_capture_tag_missing";
+    incompleteReason = "mailchimp_tags_sync_failed";
     captureState = CAPTURE_STATES.RETRY_QUEUED;
 
     try {
       await writeGuestCaptureState(
         store,
         stateKey,
-        buildGuestCaptureState({
-          state: captureState,
-          payload,
-          receipt,
-          attempts: retryAttempts,
-          reason: incompleteReason
-        })
+        {
+          ...buildGuestCaptureState({ state: captureState, payload, receipt, attempts: retryAttempts, reason: incompleteReason }),
+          tagRejectionStatus: delivery.tagRejectionStatus
+        }
       );
     } catch (error) {
       console.error("guest_capture_retry_persistence_failed", {

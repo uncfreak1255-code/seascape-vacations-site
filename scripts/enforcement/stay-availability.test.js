@@ -5,7 +5,9 @@ const assert = require("node:assert/strict");
 const {
   LISTINGS,
   addDays,
-  evaluateStay
+  evaluateStay,
+  homeCalendar,
+  normalizeMaximumStay
 } = require("../booking/stay-availability");
 const {
   handleBookingAvailability,
@@ -27,6 +29,74 @@ function day(date, overrides = {}) {
 function stay(start, nights, overrides = {}) {
   return Array.from({ length: nights + 1 }, (_, offset) => day(addDays(start, offset), overrides));
 }
+
+function maximumStayCalendars() {
+  return Object.fromEntries(LISTINGS.map((listing, index) => {
+    const days = stay("2027-03-22", 12);
+    days[0].maximumStay = String(index + 2);
+    days[1].maximumStay = 1;
+    return [listing.slug, days];
+  }));
+}
+
+test("the arrival maximum limits each home's availability range", async () => {
+  resetBookingAvailabilityCache();
+  const calendars = maximumStayCalendars();
+  const options = { fetchCalendar: async (id) => calendars[LISTINGS.find((listing) => listing.id === id).slug] };
+  for (const [index, listing] of LISTINGS.entries()) {
+    const maximumStay = index + 2;
+    for (const nights of [maximumStay + 1, maximumStay]) {
+      const response = await handleBookingAvailability({ queryStringParameters: {
+        arrive: "2027-03-22", depart: addDays("2027-03-22", nights)
+      } }, options);
+      assert.equal(response.statusCode, 200);
+      const home = JSON.parse(response.body).homes.find((item) => item.slug === listing.slug);
+      assert.equal(home.bookable, nights === maximumStay, listing.slug);
+      assert.equal(home.reason, nights === maximumStay ? null : "maximum-stay", listing.slug);
+      assert.equal(home.maximumStay, maximumStay, listing.slug);
+    }
+  }
+});
+
+test("each home's calendar exposes the arrival maximum for date selection", async () => {
+  resetBookingAvailabilityCache();
+  const calendars = maximumStayCalendars();
+  const options = { fetchCalendar: async (id) => calendars[LISTINGS.find((listing) => listing.id === id).slug] };
+  for (const [index, listing] of LISTINGS.entries()) {
+    const response = await handleBookingAvailability({ queryStringParameters: { home: listing.slug } }, options);
+    assert.equal(response.statusCode, 200);
+    const days = JSON.parse(response.body).days;
+    assert.equal(days[0].maximumStay, index + 2, listing.slug);
+    assert.equal(days[1].maximumStay, 1, listing.slug);
+  }
+});
+
+test("only positive integer maximums constrain the arrival", () => {
+  for (const value of [undefined, null, "", "0", 0, -1, 2.5, "2.5", "2 nights", " 2", true]) {
+    assert.equal(normalizeMaximumStay(value), null, String(value));
+    const days = stay("2027-03-22", 4, { maximumStay: value });
+    assert.equal(evaluateStay(days, "2027-03-22", "2027-03-26").bookable, true);
+    assert.equal("maximumStay" in homeCalendar(days)[0], false);
+  }
+  assert.equal(normalizeMaximumStay("24"), 24);
+  assert.equal(normalizeMaximumStay(27), 27);
+});
+
+test("coverage and booked nights take precedence over an exceeded maximum", () => {
+  const days = stay("2027-03-22", 4, { maximumStay: 2 });
+  days[1].isAvailable = 0;
+  assert.equal(evaluateStay(days, "2027-03-22", "2027-03-26").reason, "booked");
+  days.pop();
+  assert.equal(evaluateStay(days, "2027-03-22", "2027-03-26").reason, "no-calendar");
+});
+
+test("the site rejects ranges over 60 nights before loading calendars", async () => {
+  const response = await handleBookingAvailability({ queryStringParameters: {
+    arrive: "2027-03-22", depart: addDays("2027-03-22", 61)
+  } }, { fetchCalendar: async () => { throw new Error("must not load"); } });
+  assert.equal(response.statusCode, 400);
+  assert.equal(JSON.parse(response.body).error, "range-too-long");
+});
 
 test("a reserved night is not bookable even when the departure morning is open", () => {
   const days = stay("2026-10-18", 4);
