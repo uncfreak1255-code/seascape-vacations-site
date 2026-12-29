@@ -2720,15 +2720,15 @@
       "title": "Beach Wedding Vacation Rentals Florida",
       "h1": "Vacation Homes for Beach Weddings",
       "description": "Planning a beach wedding? Stay in our vacation rentals and get married on Gulf Coast beaches.",
-      "intro": "Book a big private home as your beach-wedding base \u2014 room for the party to get ready, gather by the pool, and keep celebrating after the ceremony.",
+      "intro": "Stay together in a private home in Bradenton or Sarasota for your Gulf Coast beach wedding.",
       "faqs": [
         {
           "question": "Can I use the rental for wedding prep?",
-          "answer": "Yes \u2014 multiple bedrooms for getting ready, big bathrooms with good light, and open living areas for the party to gather before the ceremony."
+          "answer": "Overnight guests can get ready at the home before heading to the ceremony. Count any visitors toward the home's guest limit."
         },
         {
           "question": "Where can I have a beach wedding nearby?",
-          "answer": "Anna Maria Island, Bean Point, Coquina Beach, and Lido Beach are the popular spots. Local planners and officiants handle the beach permits and logistics."
+          "answer": "Look into Bean Point, Coquina Beach, or Lido Beach. Check permit requirements with the local authority before booking your ceremony."
         },
         {
           "question": "Can I host the reception at the rental?",
@@ -2736,7 +2736,7 @@
         },
         {
           "question": "How many wedding guests can you accommodate overnight?",
-          "answer": "The homes sleep {sleeps-matching}. For a larger party, we can line up a second home nearby so guests stay close with their own space."
+          "answer": "The homes sleep {sleeps-matching}. If your group needs more beds, check the same dates at a second home nearby."
         },
         {
           "question": "What wedding vendors do you recommend?",
@@ -2755,19 +2755,19 @@
       ],
       "decisionHighlights": [
         {
-          "label": "Room for the party",
-          "value": "Homes sleeping {sleeps-matching} \u2014 get ready, gather by the pool, and host the after-party in one private place."
+          "label": "Overnight space",
+          "value": "Compare bedroom layouts in homes that sleep {sleeps-matching}."
         },
         {
           "label": "Near the ceremony",
-          "value": "10\u201330 minutes from the beaches couples marry on \u2014 Bean Point, Coquina, Lido \u2014 with planners who handle permits."
+          "value": "Check the drive from each home to your venue before booking."
         },
         {
           "label": "Group-sized options",
-          "value": "The Oasis for {sleeps:the-oasis}, Dockside Dreams for {sleeps:dockside-dreams}, River House for {sleeps:river-house}, or a second home held nearby for a bigger list."
+          "value": "The Oasis for {sleeps:the-oasis}, Dockside Dreams for {sleeps:dockside-dreams}, or River House for {sleeps:river-house}."
         }
       ],
-      "geoIntro": "<p>A Gulf Coast beach wedding needs a home base more than a hotel block: somewhere the party can get ready, the pool's open all afternoon, and the celebration keeps going after the ceremony. These Seascape homes sit 10\u201330 minutes from the Anna Maria and Sarasota beaches where couples marry, with space for the wedding party to stay together.</p><p>Pick by group size: <strong>The Oasis</strong> {sleeps-phrase:the-oasis} with two hot tubs and a putting green; <strong>Dockside Dreams</strong> {sleeps-phrase:dockside-dreams} with a dock; River House {sleeps-phrase:river-house} and Sarasota Luxe {sleeps-phrase:sarasota-luxe}. For a bigger guest list, we can hold a second home nearby so everyone stays close.</p><p>The ceremony's on the sand \u2014 Bean Point, Coquina, or Lido \u2014 and local planners handle permits and vendors. The house handles everything else: prep, photos, and the after-party. Compare the same dates and complete checkout total across channels.</p>"
+      "geoIntro": "<p>Book a separate venue for the ceremony and reception. These Seascape homes give overnight guests space to stay together near the beaches of Anna Maria Island and Sarasota.</p><p><strong>The Oasis</strong> {sleeps-phrase:the-oasis} and has two hot tubs and a putting green. <strong>Dockside Dreams</strong> {sleeps-phrase:dockside-dreams} and has a dock. River House {sleeps-phrase:river-house} and Sarasota Luxe {sleeps-phrase:sarasota-luxe}.</p><p>Check dates for the homes that fit your overnight group and compare the full checkout totals.</p>"
     },
     {
       "slug": "honeymoon-rentals-anna-maria-island",

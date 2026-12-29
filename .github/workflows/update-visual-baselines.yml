@@ -52,9 +52,9 @@ jobs:
           INPUT_BRANCH: ${{ inputs.branch }}
         run: |
           case "$INPUT_BRANCH" in
-            codex/*|claude/*) ;;
+            codex/*|claude/*|cursor/*) ;;
             *)
-              echo "::error::Baseline updates may only target codex/* or claude/* task branches."
+              echo "::error::Baseline updates may only target codex/*, claude/* or cursor/* task branches."
               exit 1
               ;;
           esac
@@ -111,9 +111,9 @@ jobs:
           INPUT_BRANCH: ${{ inputs.branch }}
         run: |
           case "$INPUT_BRANCH" in
-            codex/*|claude/*) ;;
+            codex/*|claude/*|cursor/*) ;;
             *)
-              echo "::error::Baseline updates may only target codex/* or claude/* task branches."
+              echo "::error::Baseline updates may only target codex/*, claude/* or cursor/* task branches."
               exit 1
               ;;
           esac
@@ -192,9 +192,9 @@ jobs:
           INPUT_BRANCH: ${{ inputs.branch }}
         run: |
           case "$INPUT_BRANCH" in
-            codex/*|claude/*) ;;
+            codex/*|claude/*|cursor/*) ;;
             *)
-              echo "::error::Baseline updates may only target codex/* or claude/* task branches."
+              echo "::error::Baseline updates may only target codex/*, claude/* or cursor/* task branches."
               exit 1
               ;;
           esac

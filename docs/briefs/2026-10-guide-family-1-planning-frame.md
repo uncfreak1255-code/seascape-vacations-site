@@ -1,6 +1,7 @@
 # Brief: Guide Family 1 Planning Frame
 
-- lifecycle: active
+- lifecycle: completed
+- completion or successor: Source merged in #778, #780, #782, #798 and #799.
 - scope: layout lane (L0 to L4) of `docs/plans/2026-10-23-guide-family-1-spec.md`.
   L0 lifts the planning-guide frame out of the cost guide; L1 to L4 move the car,
   how-to-get-to, flights and SRQ guides onto it, one PR each.

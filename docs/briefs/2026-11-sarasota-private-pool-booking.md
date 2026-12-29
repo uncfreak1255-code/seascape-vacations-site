@@ -1,8 +1,8 @@
 # Brief: Sarasota private-pool booking dates
 
-- lifecycle: active
+- lifecycle: completed
 - task scope: Add a tracked date-panel link on `/stays/sarasota-vacation-rentals-with-pool/` for the one matching Sarasota home, copying the #967 Bradenton pool-homes pattern. geoIntro only. No homepage, title, meta, FAQ, layout, or second Sarasota home.
-- completion or successor: not complete until this date-link repair merges.
+- completion or successor: Source merged in #997.
 
 ## Content Gate Inputs
 

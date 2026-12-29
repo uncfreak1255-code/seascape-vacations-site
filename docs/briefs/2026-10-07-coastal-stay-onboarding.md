@@ -1,6 +1,7 @@
 # The Coastal direct-booking onboarding
 
-- lifecycle: active
+- lifecycle: completed
+- completion or successor: Source merged in #698, #700, #703, #706 and #705.
 - task scope: Sawyer October 7 final Airbnb-reference approval; prepare the seventh managed home's Site source using the existing Blue House pattern. Sawyer's October 9 Operating Episode 001 decision replaces the public working title with the approved Hostaway name, The Coastal. Source branch only; no main merge or Netlify deployment authorized.
 - persona: Guests choosing a Bradenton private-pool home for up to ten people.
 - primary keyword: The Coastal Bradenton vacation rental

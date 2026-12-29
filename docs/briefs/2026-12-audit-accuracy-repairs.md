@@ -57,4 +57,17 @@
 - [Florida FWC visitor license rules](https://myfwc.com/license/recreational/visitors/)
 - `src/_data/properties-fallback.json` and `src/_data/poolHeatPolicy.json`
 
-Verify the built summer, pool, group and guide routes, the guest-facing links, and the compiled redirect order. Run `npm run verify:release`.
+The December 26 review also found that `/stays/beach-wedding-vacation-rentals-florida/` advertised an after-party at the rental despite its existing no-parties FAQ. Describe the homes as overnight lodging and direct guests to a separate event venue. The house rules and guest limits stay in effect.
+
+Verify the built summer, pool, group, wedding and guide routes, the guest-facing links, and the compiled redirect order. Run `npm run verify:release`.
+
+## Visual verification
+
+The accuracy repairs change the visible trolley and fishing guidance on the family guide and remove unsupported rating and travel-time claims from the stay booking cards. The [hosted before-and-after proof](https://github.com/uncfreak1255-code/seascape-vacations-site/actions/runs/52056053062/artifacts/17954249548) covers desktop and mobile baselines for these four routes:
+
+- `/guides/siesta-key-vs-anna-maria-island-families/`
+- `/stays/bradenton-vacation-rentals-near-beaches/`
+- `/stays/family-vacation-rentals-anna-maria-island/`
+- `/stays/fishing-vacation-rentals-bradenton/`
+
+The eight committed baselines match the hosted artifact. The local comparison passed all eight after the refresh. Verify the same routes in the hosted visual gate before merging.

@@ -26,15 +26,16 @@
  *   case this module returns an empty map so callers fall back to the old
  *   per-file behaviour: degraded but honest, never invented.
  *
- * - Blobs are fetched through ONE `git cat-file --batch` process. Spawning
- *   `git show` per revision costs ~100ms each inside a loaded build process
- *   (vs ~9ms standalone) and added ~6.4s to the site build.
+ * - Resolve object IDs once, then load and parse each distinct blob in a
+ *   small window of revisions. Keep the batch processes that replaced
+ *   per-revision `git show` and avoid holding the whole history in memory.
  */
 
 const { execFileSync } = require("node:child_process");
 
 const SEO_PAGES_PATH = "src/_data/seoPages.json";
 const SEO_PAGE_GROUPS = ["owner", "vacationer"];
+const REVISIONS_PER_BATCH = 12;
 
 // Git hooks export repo-location variables (GIT_DIR, GIT_INDEX_FILE, ...).
 // Inherited, they override `cwd` discovery and silently point every git call
@@ -72,7 +73,7 @@ function isShallowRepository(cwd) {
 // takes one revision spec per line on stdin and replies with
 // "<oid> <type> <size>\n<contents>\n" per hit, or "<spec> missing\n".
 // Returns contents positionally, with null for anything missing.
-function readBlobBatch(cwd, specs) {
+function readBlobBatch(cwd, specs, { failFast = false } = {}) {
   if (!specs.length) {
     return [];
   }
@@ -85,7 +86,8 @@ function readBlobBatch(cwd, specs) {
       maxBuffer: 512 * 1024 * 1024,
       env: cleanGitEnv(),
     });
-  } catch {
+  } catch (error) {
+    if (failFast) throw error;
     return specs.map(() => null);
   }
 
@@ -174,50 +176,70 @@ function buildSeoPageHistory({ cwd, seoPagesPath = SEO_PAGES_PATH, warn = () => 
     };
   });
 
-  const specs = [];
-  for (const revision of revisions) {
-    specs.push(`${revision.sha}:${seoPagesPath}`);
-    if (revision.parents[0]) {
-      specs.push(`${revision.parents[0]}:${seoPagesPath}`);
-    }
+  const comparisons = revisions.map(({ sha, parents, iso }) => ({
+    current: `${sha}:${seoPagesPath}`,
+    parent: parents[0] ? `${parents[0]}:${seoPagesPath}` : null,
+    iso,
+  }));
+  const specs = [...new Set(comparisons.flatMap(({ current, parent }) =>
+    parent ? [current, parent] : [current]
+  ))];
+
+  let objects;
+  try {
+    objects = git(cwd, ["cat-file", "--batch-check=%(objectname) %(objecttype)"], {
+      input: `${specs.join("\n")}\n`,
+      maxBuffer: 16 * 1024 * 1024,
+    }).trimEnd().split("\n");
+  } catch {
+    return history;
   }
-  const blobs = readBlobBatch(cwd, specs);
-  const blobBySpec = new Map(specs.map((spec, index) => [spec, blobs[index]]));
+  const oidBySpec = new Map(specs.map((spec, index) => {
+    const object = objects[index];
+    return [spec, object?.endsWith(" blob") ? object.slice(0, -5) : null];
+  }));
 
-  // Compare each revision with its actual first parent. Consecutive rows from
-  // a path-limited log are not a safe substitute for parent relationships.
-  for (const revision of revisions) {
-    const currentBlob = blobBySpec.get(`${revision.sha}:${seoPagesPath}`);
-    if (!currentBlob) {
-      continue;
-    }
-
-    let currentDocument;
+  for (let offset = 0; offset < comparisons.length; offset += REVISIONS_PER_BATCH) {
+    const batch = comparisons.slice(offset, offset + REVISIONS_PER_BATCH);
+    const oids = [...new Set(batch.flatMap(({ current, parent }) =>
+      [oidBySpec.get(current), oidBySpec.get(parent)]
+    ).filter(Boolean))];
+    let blobs;
     try {
-      currentDocument = JSON.parse(currentBlob);
+      blobs = readBlobBatch(cwd, oids, { failFast: true });
     } catch {
-      continue;
+      // A failed batch must not leave a plausible-looking partial history.
+      history.clear();
+      return history;
     }
-
-    let parentDocument = null;
-    if (revision.parents[0]) {
-      const parentBlob = blobBySpec.get(`${revision.parents[0]}:${seoPagesPath}`);
-      if (!parentBlob) {
-        continue;
-      }
+    const documentsByOid = new Map();
+    for (const [index, oid] of oids.entries()) {
+      if (!blobs[index]) continue;
+      let document;
       try {
-        parentDocument = JSON.parse(parentBlob);
+        document = JSON.parse(blobs[index]);
       } catch {
-        // A missing parent blob cannot prove an entry changed at this revision.
         continue;
       }
+      documentsByOid.set(oid, { document });
     }
 
-    const currentEntries = entryMap(currentDocument);
-    const parentEntries = entryMap(parentDocument);
-    for (const [key, value] of currentEntries.entries()) {
-      if (parentEntries.get(key) !== value && !history.has(key)) {
-        history.set(key, revision.iso);
+    // A path-limited log does not establish parent relationships. Compare
+    // with the actual parent, and skip a revision when its parent is missing.
+    for (const { current, parent, iso } of batch) {
+      const currentDoc = documentsByOid.get(oidBySpec.get(current));
+      const parentDoc = documentsByOid.get(oidBySpec.get(parent));
+      if (!currentDoc || (parent && !parentDoc)) {
+        continue;
+      }
+      const currentEntries = currentDoc.entries ??= entryMap(currentDoc.document);
+      const parentEntries = parentDoc
+        ? (parentDoc.entries ??= entryMap(parentDoc.document))
+        : new Map();
+      for (const [key, value] of currentEntries) {
+        if (parentEntries.get(key) !== value && !history.has(key)) {
+          history.set(key, iso);
+        }
       }
     }
   }

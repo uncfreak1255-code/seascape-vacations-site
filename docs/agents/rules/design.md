@@ -41,6 +41,9 @@ Claude loads it when it reads a file matching `paths:` above, through the
   [Idea first](../../design/idea-first.md), before any layout or component
   choice. Skip it for booking, calendars, checkout, phone property pages,
   the phone home page and small fixes.
+- On a guide built or redesigned through Idea first, [Guides](../../design/guides.md)
+  is the box: what needs no exception, and what never changes. Check the
+  file with `npm run design:check -- --guide <file>`.
 - For site design work, use the design craft skill your harness has: `emil-design` in Codex, `emil-design-eng` in Claude. If neither is available, name the gap; do not claim it was used.
 - `DESIGN.md` is the visual law: read it before UI work and use only its
   colors, fonts, spacing, radius, shadows, and component styles in production.
@@ -71,6 +74,9 @@ Claude loads it when it reads a file matching `paths:` above, through the
 - Phone property pages and the phone home page (Sawyer, 2026-12-02): "copy
   Airbnb" is the spec (`DESIGN.md` -> Phone property pages). Build the closest
   version and ask only for one phone check.
+- Guides and owner acquisition pages take the fresh judge's winner straight to
+  a ready PR under the standing design authority in `AGENTS.md`, with the
+  before-and-after and a page-ledger row; Sawyer merges; owner pages first.
 - Sawyer cannot steer design by describing it. Show any other visible
   change rendered (deploy-preview link or screenshots) beside the current page:
   the fresh judge's winner with one sentence on why it won, or, for work Idea

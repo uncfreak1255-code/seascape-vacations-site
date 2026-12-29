@@ -10,13 +10,14 @@ column before pushing; read the CI column when a PR check is red.
 | Local command | What it proves | CI job that repeats it |
 | --- | --- | --- |
 | `npm run build` | Eleventy build under the worktree lock plus availability-output validation | inside `release-safety`, `performance-budget`, `preview-surface` |
-| `npm test` (`test:unit`) | `node --test` over `scripts/live`, `scripts/enforcement`, `scripts/recovery`, `scripts/evals` and `scripts/perf` tests, after a fresh build | inside `release-safety` via `verify:release` |
+| `npm test` (builds first) or `npm run test:unit` (uses the existing build) | `node --test` over `scripts/live`, `scripts/enforcement`, `scripts/recovery`, `scripts/evals` and `scripts/perf` tests | inside `release-safety` via `verify:release` |
 | `node --test scripts/enforcement/<name>.test.js` | one gate from the `docs/status/current-state.md` -> Code map table, without rebuilding | same |
-| `npm run lint:content` | `content-voice.test.js` and sourced-claim enforcement against the fresh build | inside `release-safety` via `verify:release` |
+| `npm run lint:content` | `content-voice.test.js`, `content-gate-docs.test.js` and `p0-factual-integrity.test.js` without rebuilding | inside `release-safety` via `verify:release` |
 | `npm run verify:release` | build, full suite and release checks under one lock | `release-safety` |
-| `npm run audit:deps` | `npm audit` at moderate on production dependencies | `release-safety` |
+| `npm run verify:ci` | release checks, visual and functional tests, E2E, Lighthouse and the size ratchet. Run the dependency audit separately when applicable | `release-safety`, `browser-functional`, `visual-regression`, `e2e-flows`, `performance-budget` |
+| `npm run audit:deps` | `npm audit` at moderate on production dependencies | `release-safety` on pushes to main and PRs flagged by its dependency change check |
 | `node scripts/enforcement/run-visual-tests.js tests/visual/accessibility.spec.js` | existing desktop/mobile accessibility assertions with the installed lockfile | inside required `release-safety` when dependency manifests or that workflow change |
-| `npm run test:e2e` | 19 guest-flow journeys (desktop and mobile Chromium) against a fresh build | `e2e-flows` |
+| `npm run test:e2e` | Guest and owner journeys plus booking state tests (desktop and mobile Chromium) against a fresh build | `e2e-flows` |
 | `npm run test:visual` | everything in `tests/visual/`: both rows below in one run | split across the jobs below |
 | `npm run test:visual -- --grep-invert @screenshot` | clicks, links, overflow, state, images and axe accessibility | `browser-functional-shard` (three machines), reported by `browser-functional` |
 | `npm run test:visual -- --grep @screenshot` | screenshot diffs against `tests/visual/__screenshots__/` | `visual-regression` |
@@ -73,8 +74,11 @@ reduced median full-suite time from 934.9s to 470.4s (49.7%) with identical
 tolerances stayed fixed. Local defaults remain one worker; use `--workers=2`
 to reproduce the measured concurrency. CI uploads the native JSON results as
 `functional-results-<shard>` and `visual-results` for seven days on success or failure,
-alongside each job's failure reports. The visual workflow retains its existing checkout because its
-blobless trial did not establish a repeatable benefit.
+alongside each job's failure reports. Visual jobs keep full commit history for
+page dates, defer historical file contents with `filter: blob:none`, and fetch
+the versions Eleventy needs in one batch through `prefetch-page-history.sh`.
+The earlier blobless trial skipped that prefetch, so on-demand date reads ate
+the checkout savings.
 
 The hosted release and performance jobs keep full commit history for range
 checks and page dates. They defer historical file contents during checkout and
@@ -92,12 +96,14 @@ documentation or the unit tests listed in `performance-scope.js`; other paths,
 `scripts/live/` tests included, run the suite. When the script cannot read the changed files, the
 job fails at "Determine browser scope".
 
-The `main-protection` ruleset on `main` requires exactly five status checks:
-`build`, `release-safety`, `performance-budget`, `browser-functional` and
-`e2e-flows` (the last two since 2026-12-15, Sawyer approved). Every other job
-is informational and a red one does not block a merge by itself; read it
-anyway. A PR whose branch predates `browser-functional` needs `main` merged in
-before that check can report.
+The `main-protection` ruleset on `main` requires six status checks:
+`build`, `release-safety`, `performance-budget`, `browser-functional`,
+`e2e-flows` and `sawyer-hold`. Holds now use GitHub drafts, so `sawyer-hold`
+always passes and does not read labels. Every other job is informational and a
+red one does not block a merge by itself; read it anyway. A PR whose branch
+predates `browser-functional` needs `main` merged in before that check can
+report. Sawyer can later remove `sawyer-hold` from the ruleset in GitHub
+settings.
 
 | Workflow | Job (check name) | Runs when | Runner | Required |
 | --- | --- | --- | --- | --- |
@@ -107,7 +113,8 @@ before that check can report.
 | `e2e-flows.yml` (E2E Guest Flows) | `e2e-flows` | every PR to `main` (no paths filter, so it always reports) | `macos-latest` for every PR | yes; docs/unit-test-only PRs report without running the suite |
 | `preview-surface.yml` | `preview-surface` | every PR to `main` | `ubuntu-latest` | no, by design |
 | `pr-file-overlap.yml` | `pr-file-overlap` | every PR event to `main`, including close; warning only | `ubuntu-latest` | no; names other open PRs that change the same files and never blocks merge. Drafts, Dependabot PRs and lockfile-only overlap are ignored |
-| `sawyer-hold.yml` | `sawyer-hold` | every PR event, label added or removed included; runs the base copy (`pull_request_target`) | `ubuntu-latest` | not yet; fails while a hold label such as `needs-sawyer` or `do-not-merge` is on. Joins the `main` ruleset after its first green runs (Sawyer approved, 2026-12-11) |
+| `pr-for-sawyer.yml` | `pr-for-sawyer` | every PR open, edit, or ready event to `main`; warning only | `ubuntu-latest` | no; warns when the body does not start with What / Risk / You and never blocks merge |
+| `hold-check.yml` | `sawyer-hold` | every PR open, push, or ready event to `main` | `ubuntu-latest` | yes; always passes. Holds now use drafts |
 | `live-smoke.yml` | `live-smoke` (`report-failure` on `ubuntu-latest`) | daily 10:17 UTC; manual dispatch by Sawyer's account only | self-hosted `[self-hosted, macOS, arm64]` | not a PR check |
 | `publish-production.yml` | `publish` | daily 09:05 UTC; manual dispatch by Sawyer's account only | `ubuntu-latest` | not a PR check |
 | `update-visual-baselines.yml` | `generate-baselines`, `review-baselines`, then `commit-baselines` | manual dispatch by any agent with write access; commits without a manual approval, only from the workflow on `main` | `macos-latest`, then `ubuntu-latest` | not a check; see Refreshing visual baselines below |
@@ -129,12 +136,15 @@ agent PR carries Sawyer's account, so routing by actor sent them all there.
   2026-12-03; he checks design changes on his phone before merge). Dispatch it
   from `main`; on any other ref the commit job skips. It accepts only `.png` files under
   `tests/visual/__screenshots__/`. The bot commit does not start the PR checks
-  again; push one real commit to
+  again; push one real commit, or close and reopen the PR, to
   run them. Use only your own PR branch and report the run ID and the pushed
   commit. Never use it to clear a diff you did not intend; that is a
   regression to fix.
-- `visual-regression` is not a required check, so content PRs can merge with
-  stale baselines. On 2026-11-23 it failed on every PR for that reason (42
+- A PR that changes how a pictured page looks refreshes that page's pictures in
+  the same PR, before merge. Skipping it turns every later PR red: #1320 did,
+  and its 16 stale pictures were in 19 of 26 red `visual-regression` runs sampled
+  2026-12-24 to 2026-12-26.
+- When `main` itself has stale pictures: on 2026-11-23 it failed on every PR for that reason (42
   routes, reproduced locally on the runner Mac). Before refreshing, run
   `npm run test:visual` on `main`; if the failing routes match merged intended
   changes, refresh them in one PR. For an interaction or accessibility failure,

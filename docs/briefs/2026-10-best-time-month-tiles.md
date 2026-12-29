@@ -1,8 +1,8 @@
 # Brief: Best-time guide twelve-month tiles
 
-- lifecycle: active
+- lifecycle: completed
 - task scope: add one build-time HTML figure (twelve month tiles: normal high and the table's own crowd label; May and November marked "Best balance", as the page's TL;DR already says) directly under the TL;DR on `/guides/best-time-visit-anna-maria-island/`. Uses only values already in that page's table. No new fact, no copy change outside the figure caption, no schema change, no date change (dateModified and "Updated July 2026" stay).
-- completion or successor: not complete; record the merged PR here when it lands. Successor to the table fix in #710 and sibling of the weather strip (#720).
+- completion or successor: Source merged in #747. Successor to the table fix in #710 and sibling of the weather strip (#720).
 
 ## Content Gate Inputs
 

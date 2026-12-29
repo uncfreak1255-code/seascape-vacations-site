@@ -198,27 +198,25 @@ scheduled tag retry. Legacy records need no migration. A replay records a stale
 initial claim for operator review. It never restarts an outcome the provider may
 already have accepted.
 
-## 7. Owner wizard/first touch — explicit/implicit
+## 7. Owner hub form and first touch
 
-Source: src/property-management/index.njk inline wizard, sitewide
-owner-first-touch.js (loaded from analytics-ga4.njk), conversion-tracking.js,
-_owner-first-touch.js, _owner-lead-metrics.js. States: steps 0–3 × submitting;
-concerns/authority; first-touch absent/stored/storage-unavailable. Invariants:
-final submission requires all required fields plus listing/address OR concern;
-navigation alone isn't inquiry creation; source fields are sanitized, no raw
-referrer URL; first landing path is query-stripped and allowlisted; metrics
-receipts never carry names, emails, phones, addresses, GA4 client ids, or
-heardAboutPrompt.
+`src/property-management/index.njk` validates the hub form. `owner-review.js`
+opens it in a dialog and leaves it inline without JavaScript. The separate
+`owner-evaluation-form.njk` on landers requires an authority checkbox.
+Sitewide `owner-first-touch.js` (loaded from `analytics-ga4.njk`) keeps the
+referring host, cleaned campaign fields, and first landing path. Server
+sanitize lives in `_owner-first-touch.js` and `_owner-lead-metrics.js`.
+Invariants: final submission requires all required fields plus listing/address
+OR concern; source fields are sanitized with no raw referrer URL; landing path
+is query-stripped and allowlisted; metrics receipts never carry names, emails,
+phones, addresses, GA4 client ids, or heardAboutPrompt.
 
-| From | Event/guard | To/action |
+| From | Event or guard | Result |
 | --- | --- | --- |
-| step i | Next/forward dot, current fields valid | selected step; rebuild confirmation at 3 |
-| step i | Back/earlier dot | prior step |
-| any | concern/note edit | sync hidden/confirmation; clear alternative-context error |
-| any | invalid submit | reveal invalid panel; report validity |
-| any | valid submit | submitting; delayed native POST |
-| submitting | repeat submit | prevent |
-| away | browser returns/reloads | restored/reinitialized form; E2E tests recovery |
+| Editing | Missing listing link or address, blank name or invalid phone or email | Show the field error and stay on the form |
+| Editing | Valid submit | Set the submitting flag, track `owner_form_submit` and schedule a native POST after 120 ms |
+| Submitting | Repeat submit | Prevent a second POST |
+| Returning | `pageshow` | Clear the submitting flag so the owner can retry |
 | no first-touch | first page (any public page) | store sanitized touch + landing path, even empty |
 | stored touch | later page (including owner form) | reuse; never overwrite a blank direct touch with later UTMs |
 | blocked storage | page load | use current page touch |
@@ -231,8 +229,8 @@ Receipt `sourceCategory` values: `organic_search`, `ai_assistant`, `social`,
 `paidsearch`, `email`, …) win over a Google referrer. Sheet "Came from" stays
 on the separate `sourceCategory()` Google / AI answer mapping and is unchanged.
 
-Proof: owner-first-touch/intake, owner-lead-receipts, owner-form-steps,
-TesterArmy owner recovery. Empty first-touch is preserved.
+Proof: owner-first-touch/intake, owner-lead-receipts, owner-lead-receipt-source,
+owner-form-steps, TesterArmy owner recovery. Empty first-touch is preserved.
 
 ## 8. Owner intake/delivery/rate reservation — explicit
 

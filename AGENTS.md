@@ -84,12 +84,35 @@ fees or minimums. This is a founder exception to the new-page gate for those
 types only; the brief, content gate, page ledger and keep-or-revert date still
 apply.
 
+Standing design authority (Sawyer, 2026-12-26): on guides and the owner
+acquisition pages (the owner inquiry page, the property management hub and the
+three owner page types above), agents own the design end to end, with no
+preview approval from Sawyer; Sawyer is the merger. The route is `docs/design/idea-first.md`
+(three real people, eight ideas, two or three built) and the fresh judge, which
+ranks the versions against the current page and asks whether each still reads
+as the same site beside two live pages; the current page can win. The judge's
+winner goes up as a ready PR with the before-and-after pictures and recording,
+and Sawyer merges it or says what to change; a PR he has not answered in 14
+days is closed and its idea kept in `docs/design/explored-concepts.md`. Each
+merge is a tracked change: frozen baseline, page-ledger row, keep-or-revert
+date. The measure is owner inquiries that arrive (owner pages) and readers who
+go on to open a home (guides). Owner pages come before guides. Sawyer gets one
+weekly note of what he merged and what each change did. Sawyer still
+decides: fee amounts, legal wording, anything an owner signs, the homepage,
+property pages and shared shell, and any new script or asset past
+`npm run perf:budget`. Work justified as "for AI referrals" starts only after
+an AI-visibility baseline exists in OpenSEO (`docs/process/openseo.md`).
+The box for guides is `docs/design/guides.md`.
+
 ## Non-Negotiable Rules
 
 - Root `main` is sync-only. Non-trivial work happens on `codex/<task>` in
   `.worktrees/<task>`; a Claude session pinned to `.claude/worktrees/<name>`
   already satisfies this.
 - If the `pr-file-overlap` check warns that another open PR changes the same files, read that warning and coordinate before continuing.
+- Holds are drafts. Never use labels as holds. A PR that is ready and green is mergeable. GitHub will not merge a draft.
+- Every PR body starts with a For Sawyer block: What, Risk, and You. Changes Sawyer must read first are pool heaters, pool-heat billing, charges or refunds, guest messages, Hostaway writes, owner money, or anything guests see on the website.
+- Keep CI within the required-check budget in Testing. Do not add a check that slows PRs past that budget without saying why in the For Sawyer block.
 - Amenity and capacity claims trace to `src/_data/properties.js` (and
   `properties-fallback.json`). Owner-proof claims trace to
   `src/_data/ownerProofAssets.json`. No invented equipment, waterfront spread,
@@ -113,7 +136,7 @@ apply.
 ## Testing
 
 - Fast gates: `npm run lint:content` for copy-only work; `npm run build` (worktree
-  lock, Hostaway cache sync, Eleventy, availability validation) for structural
+  lock, optional projection check, Eleventy, availability validation) for structural
   source work.
 - A lone `node --test` skips `pretest`. Tests that read `_site/` fail in a
   fresh worktree until `npm run build` has run once.
@@ -122,6 +145,13 @@ apply.
   unchanged full verification. On a dirty worktree, stage new files first:
   the gate then diffs the working tree from where the branch left
   `origin/main`, and it stops and names any untracked file.
+- `npm run verify:ci` runs these checks locally: `verify:release`,
+  `test:visual -- --workers=2`, `test:e2e`, `perf:budget`, and `perf:ratchet`.
+  Screenshot comparison stays authoritative on hosted macOS.
+- Required-check budget, typical full-suite PR (29 recent PRs): `release-safety`
+  about 1 minute, `build` a few seconds, `browser-functional` about 8 minutes of
+  shard work, `e2e-flows` about 3 minutes, `performance-budget` about 5 minutes,
+  `sawyer-hold` a few seconds. Do not add a slow or AI-powered check.
 - Before closeout on a booking, guide-handoff, email-capture or owner-inquiry
   change, load the `verify-seascape-site` skill.
 

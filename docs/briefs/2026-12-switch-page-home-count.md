@@ -1,6 +1,7 @@
 # Brief: switch-page operating-set home count tracks the catalog
 
-- lifecycle: active — accuracy repair under Sawyer's November 18 standing SEO rule (#1008). Set to completed with the merged PR number when it lands. Source completion is not proof that it is live.
+- lifecycle: completed — accuracy repair under Sawyer's November 18 standing SEO rule (#1008). Source completion is not proof that it is live.
+- completion or successor: Source merged in #1334.
 - task scope: replace the hardcoded `5` on `/property-management/switch-vacation-rental-management-company/` proof ledger (`Active homes in the operating set`) with the live catalog count, wire that proofStat to `catalogHomeCount`, resolve the token through `src/_data/ownerPages.js`, and extend the home-count gate so `seoPages.json` portfolio proofStats cannot hardcode a digit again. The owner lander pagination key changes from `seoPages.owner` to `ownerPages` so the oversized template does not grow. Titles, meta, H1, body copy, FAQ, routes, and settle-gated `src/property-management/index.njk` are outside this repair.
 - persona: a vacation-rental owner comparing whether to switch managers and checking whether Seascape is a small local operator
 - primary keyword: switch vacation rental management company

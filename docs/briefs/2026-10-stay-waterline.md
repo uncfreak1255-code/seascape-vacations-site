@@ -1,6 +1,7 @@
 # Brief: Shared stay collections on Waterline
 
-- lifecycle: active
+- lifecycle: completed
+- completion or successor: Source merged in #856.
 - approved scope: Sawyer approved the guide-first browse preview on November 2, 2026, then authorized PR, normal publication and live verification. Preserve original copy, SEO, booking links and host identities; no paid checks or manual early publish. Earlier preview-only holds are superseded.
 - owner: Codex chat 01a18dda-ff9c-73e3-8451-d3f1e9e059ee, sole writer and eventual merger; worktree .worktrees/stay-waterline, branch codex/stay-waterline, base 696f0abf185630596d01a50554f6747cc66602c2.
 - persona: Guest comparing real Bradenton/Sarasota homes and their trip tradeoffs before opening property details.

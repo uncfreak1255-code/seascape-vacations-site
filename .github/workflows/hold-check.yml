@@ -1,0 +1,28 @@
+name: Sawyer hold
+
+# Required check name stays `sawyer-hold` so the main-protection ruleset keeps
+# reporting. Holds now use GitHub drafts, which GitHub itself will not merge.
+# This job always passes quickly and does not read labels.
+# Renamed from sawyer-hold.yml on 2026-12-26: while main held an unreadable copy,
+# GitHub refused to start that path on every PR, its own repair included.
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sawyer-hold-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  sawyer-hold:
+    name: sawyer-hold
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Holds now use drafts
+        run: 'echo "sawyer-hold - holds now use drafts."'

@@ -158,11 +158,11 @@ function buildCaptureResponseBody({
   return body;
 }
 
-async function persistGuestCaptureMetrics(store, receipt) {
+async function persistGuestCaptureMetrics(store, receipt, options) {
   try {
     if (!store) throw new Error("guest_capture_metrics_store_unavailable");
     const { metrics: nextMetrics } = await updateGuestEmailCaptureMetrics(store, existingMetrics => ({
-      metrics: mergeGuestEmailCaptureMetrics(existingMetrics, receipt)
+      metrics: mergeGuestEmailCaptureMetrics(existingMetrics, receipt, options)
     }));
     return { stored: true, totalCaptures: nextMetrics.totalCaptures };
   } catch (error) {
@@ -272,7 +272,7 @@ async function handleGuestEmailCapture(event, _context, injectedStore, injectedF
     const deliveredReceipt = withMailchimpDelivery(receipt, taggedState.delivery || {
       mode: "marketing_api", tags: taggedState.tags || []
     });
-    const metrics = await persistGuestCaptureMetrics(store, deliveredReceipt);
+    const metrics = await persistGuestCaptureMetrics(store, deliveredReceipt, { replay: true });
     return {
       statusCode: 200, headers: { "content-type": "application/json; charset=utf-8" },
       body: JSON.stringify(buildCaptureResponseBody({ stored: metrics.stored, tagged: true,

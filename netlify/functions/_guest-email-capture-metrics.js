@@ -300,7 +300,7 @@ function emptyMetrics() {
   };
 }
 
-function mergeGuestEmailCaptureMetrics(existingMetrics, receipt) {
+function mergeGuestEmailCaptureMetrics(existingMetrics, receipt, { replay = false } = {}) {
   const base = {
     ...emptyMetrics(),
     ...(existingMetrics || {}),
@@ -316,11 +316,15 @@ function mergeGuestEmailCaptureMetrics(existingMetrics, receipt) {
     return base;
   }
 
-  base.receipts.push(receipt);
-  base.receipts.sort((left, right) => left.createdAt.localeCompare(right.createdAt));
-  if (base.receipts.length > MAX_RECEIPTS) {
-    base.receipts = base.receipts.slice(-MAX_RECEIPTS);
+  const receipts = [...base.receipts, receipt];
+  receipts.sort((left, right) => left.createdAt.localeCompare(right.createdAt));
+  const retentionStart = Math.max(0, receipts.length - MAX_RECEIPTS);
+  // An equal-time replay at the cutoff could rotate counted receipts back in.
+  if (replay && retentionStart > 0 &&
+      receipt.createdAt.localeCompare(receipts[retentionStart - 1].createdAt) <= 0) {
+    return base;
   }
+  base.receipts = receipts.slice(retentionStart);
 
   base.totalCaptures = base.receipts.length;
   base.byPagePath[receipt.pagePath] = (base.byPagePath[receipt.pagePath] || 0) + 1;

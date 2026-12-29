@@ -43,7 +43,7 @@ function git(cwd, ...args) {
 
 function commitDoc(repo, doc, message, isoDate) {
   fs.mkdirSync(path.join(repo, path.dirname(SEO_REL)), { recursive: true });
-  fs.writeFileSync(path.join(repo, SEO_REL), JSON.stringify(doc, null, 2));
+  fs.writeFileSync(path.join(repo, SEO_REL), typeof doc === "string" ? doc : JSON.stringify(doc, null, 2));
   git(repo, "add", "-A");
   execFileSync("git", ["commit", "-q", "-m", message], {
     cwd: repo,
@@ -222,6 +222,42 @@ test("vacationer entries resolve under their own group key", () => {
     const history = buildSeoPageHistory({ cwd: repo });
     assert.equal(history.get("owner/shared-slug").slice(0, 10), "2026-01-10");
     assert.equal(history.get("vacationer/shared-slug").slice(0, 10), "2026-04-01");
+  } finally {
+    fs.rmSync(repo, { recursive: true, force: true });
+  }
+});
+
+test("the newest edit and older unchanged entries survive multiple history batches", () => {
+  const repo = makeRepo();
+  try {
+    for (let day = 1; day <= 14; day += 1) {
+      const iso = `2026-01-${String(day).padStart(2, "0")}T10:00:00Z`;
+      commitDoc(
+        repo,
+        doc([{ slug: "active", title: `Revision ${day}` }, { slug: "untouched", title: "Original" }]),
+        `revision ${day}`,
+        iso
+      );
+    }
+
+    const history = buildSeoPageHistory({ cwd: repo });
+    assert.equal(history.get("owner/active").slice(0, 10), "2026-01-14");
+    assert.equal(history.get("owner/untouched").slice(0, 10), "2026-01-01");
+  } finally {
+    fs.rmSync(repo, { recursive: true, force: true });
+  }
+});
+
+test("an uncomparable document does not abort dates from valid history", () => {
+  const repo = makeRepo();
+  try {
+    commitDoc(repo, doc([{ slug: "alpha", title: "Original" }]), "initial", "2026-01-01T10:00:00Z");
+    commitDoc(repo, "not JSON", "broken parent", "2026-01-02T10:00:00Z");
+    commitDoc(repo, { owner: {} }, "uncomparable shape", "2026-01-03T10:00:00Z");
+    commitDoc(repo, "not JSON", "broken child", "2026-01-04T10:00:00Z");
+
+    const history = buildSeoPageHistory({ cwd: repo });
+    assert.equal(history.get("owner/alpha").slice(0, 10), "2026-01-01");
   } finally {
     fs.rmSync(repo, { recursive: true, force: true });
   }

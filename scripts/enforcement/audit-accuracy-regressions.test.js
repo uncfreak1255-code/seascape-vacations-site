@@ -22,6 +22,17 @@ test("summer stay advice sends guests indoors when they hear thunder", () => {
   assert.doesNotMatch(html, /pool when the brief afternoon storm|use the pool or stay in during the rain|afternoons for the pool/);
 });
 
+test("wedding stay page offers overnight lodging and sends receptions to a separate venue", () => {
+  const html = readRoute("stays/beach-wedding-vacation-rentals-florida");
+  assert.equal(/after-party|keep celebrating after the ceremony|celebration keeps going after the ceremony/i.test(html), false,
+    "a stay page with a no-parties policy must not advertise an on-site celebration");
+  assert.match(html, /Book a separate venue for the ceremony and reception/);
+  assert.match(html, /<p class="faq-answer">Parties and events are not permitted/);
+  const faq = schemaNodes(html).find((node) => node["@type"] === "FAQPage");
+  assert.match(faq.mainEntity.find(({ name }) => name === "Can I host the reception at the rental?").acceptedAnswer.text,
+    /^Parties and events are not permitted/);
+});
+
 test("stay pages omit unsourced rating, drive-time and availability defaults", () => {
   const html = readRoute("stays/summer-vacation-rentals-florida-gulf-coast");
   assert.match(html, /Compare full checkout totals/);
