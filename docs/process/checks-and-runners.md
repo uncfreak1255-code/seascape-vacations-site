@@ -53,6 +53,12 @@ server's response to a byte-range request for that MP4. The public host
 returns `206 Partial Content` with `video/mp4` and a `Content-Range`.
 Chromium's seekable range should span the film when it ends.
 
+The required Performance Budget job checks the built pages on full PR and manual runs.
+The existing daily run checks production instead, using the deployed manifest even if
+main is ahead. A miss fails the run. See the job summary for missed routes and the
+`page-loads` artifact for all timings, retained for seven days. Docs and test-only
+changes keep the existing performance scope.
+
 The local `npm run perf:budget` also runs `npm run perf:pages` after Lighthouse.
 For the page check alone, build first and install Chromium with `npm run test:visual:install`.
 Run `node scripts/perf/page-load.js > /tmp/pages.json` to save the results.
@@ -62,7 +68,7 @@ Chromium contexts. Both loadEventEnd and the largest contentful paint observed b
 unexpected routes and HTTP failures fail the command. Inspect the JSON rows for details.
 
 For a live comparison, use `node scripts/perf/page-load.js --origin https://seascape-vacations.com`
-with a build matching production. It visits one page at a time with the developer
+to read the production manifest. It visits one page at a time with the developer
 marker. Both modes block analytics and Airbnb requests. These are single lab
 samples on the runner’s connection. They cannot establish a visitor percentile
 or predict later paints. Check the slow routes again against the same build

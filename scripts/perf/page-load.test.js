@@ -3,7 +3,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const os = require("node:os");
 const path = require("node:path");
-const { checkedOrigin, htmlRoutes, blockedRequest, passes } = require("./page-load");
+const { publishedRoutes, checkedOrigin, htmlRoutes, blockedRequest, passes } = require("./page-load");
 
 test("enumerates built HTML including error pages and nested indexes", (t) => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "page-load-"));
@@ -33,4 +33,13 @@ test("requires both timings below one second and the expected response", () => {
     assert.equal(passes({ ...row, ...change }), false);
   }
   assert.equal(passes({ ...row, route: "/404.html", status: 200 }), true);
+});
+
+test("published pages follow the live manifest and exclude assets and off-site URLs", () => {
+  const pages = { "/": "a", "/404.html": "b", "/guide/": "c", "/main.js": "d" };
+  assert.deepEqual(publishedRoutes({ pages }), ["/", "/404.html", "/guide/"]);
+  assert.throws(() => publishedRoutes({ pages: {} }), /Incomplete/);
+  for (const key of ["//example.com/", "/../", "https://example.com/"]) {
+    assert.throws(() => publishedRoutes({ pages: { ...pages, [key]: "e" } }), /Invalid/);
+  }
 });

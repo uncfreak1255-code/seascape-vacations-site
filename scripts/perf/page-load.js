@@ -41,6 +41,26 @@ function htmlRoutes(root) {
   return routes.sort();
 }
 
+function publishedRoutes(manifest) {
+  const routes = Object.keys(manifest.pages).filter((key) => /(?:\/|\.html)$/.test(key));
+  if (!routes.includes("/") || !routes.includes("/404.html")) throw new Error("Incomplete live manifest");
+  for (const route of routes) {
+    const url = new URL(route, "https://seascape-vacations.com");
+    if (url.origin !== "https://seascape-vacations.com" || url.pathname !== route) {
+      throw new Error("Invalid live page path");
+    }
+  }
+  return routes.sort();
+}
+
+async function liveManifest(origin) {
+  const response = await fetch(origin + "/live-manifest.json?sv_developer=1", {
+    redirect: "error", signal: AbortSignal.timeout(15000),
+  });
+  if (!response.ok) throw new Error("Live manifest HTTP " + response.status);
+  return response.json();
+}
+
 function blockedRequest(value) {
   let host;
   try { host = new URL(value).hostname.toLowerCase(); } catch { return true; }
@@ -96,9 +116,17 @@ async function main(args) {
     options[key] = args[i + 1];
   }
   const target = options.origin && checkedOrigin(options.origin);
-  const concurrency = Number(options.concurrency);
-  if (!Number.isInteger(concurrency) || concurrency < 1 || concurrency > 8) throw new Error("Concurrency must be 1–8");
-  const jobs = htmlRoutes(options.root).flatMap((route) => Object.keys(VIEWPORTS).map((viewport) => ({ route, viewport })));
+  options.concurrency = Number(options.concurrency);
+  if (!Number.isInteger(options.concurrency) || options.concurrency < 1 || options.concurrency > 8) throw new Error("Concurrency must be 1–8");
+  const manifest = target?.startsWith("https:") ? await liveManifest(target) : null;
+  if (manifest) return checkPages(target, publishedRoutes(manifest), options, manifest.commit);
+  return withWorktreeLock({ name: "repo-build" }, () =>
+    checkPages(target, htmlRoutes(options.root), options));
+}
+
+async function checkPages(target, routes, options, commit) {
+  const { concurrency } = options;
+  const jobs = routes.flatMap((route) => Object.keys(VIEWPORTS).map((viewport) => ({ route, viewport })));
   const rows = new Array(jobs.length);
   const { chromium } = require("playwright");
   const browser = await chromium.launch();
@@ -120,17 +148,29 @@ async function main(args) {
     await Promise.all([browser.close(), server && closeServer(server.server)]);
   }
   const failed = rows.filter((row) => !row.pass).length;
-  console.log(JSON.stringify({ origin, limitMs: LIMIT_MS, observationMs: OBSERVE_MS, rows,
+  console.log(JSON.stringify({ origin, commit, limitMs: LIMIT_MS, observationMs: OBSERVE_MS, rows,
     summary: { measured: rows.length, passed: rows.length - failed, failed } }, null, 2));
   for (const row of rows.filter((row) => !row.pass)) {
     console.error(row.viewport, row.route, row.error || JSON.stringify(row));
   }
+  if (process.env.GITHUB_STEP_SUMMARY) {
+    const lines = [
+      "### Page loads on " + origin,
+      (rows.length - failed) + "/" + rows.length + " under one second on both metrics.",
+      "", "| Page | Viewport | Load (ms) | LCP (ms) | HTTP |", "|---|---|---:|---:|---:|",
+    ];
+    for (const row of rows.filter((row) => !row.pass)) {
+      lines.push("| " + [encodeURI(row.route), row.viewport, row.loadMs?.toFixed(1) ?? "missing",
+        row.lcpMs ?? "missing", row.status ?? "error"].join(" | ") + " |");
+    }
+    fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, lines.join("\n") + "\n");
+  }
   if (failed) process.exitCode = 1;
 }
 
-if (require.main === module) withWorktreeLock({ name: "repo-build" }, () => main(process.argv.slice(2))).catch((error) => {
+if (require.main === module) main(process.argv.slice(2)).catch((error) => {
   console.error(error.message);
   process.exitCode = 1;
 });
 
-module.exports = { checkedOrigin, htmlRoutes, blockedRequest, passes };
+module.exports = { publishedRoutes, checkedOrigin, htmlRoutes, blockedRequest, passes };
