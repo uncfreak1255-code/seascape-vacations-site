@@ -46,12 +46,19 @@
 - `src/_includes/partials/stay-itemlist-jsonld.njk`
 - `src/_includes/partials/stay-supporting-actions.njk`
 - `src/guides/bradenton-beach-area-guide/index.html`
+- `src/guides/anna-maria-city.html`
+- `src/guides/anna-maria-island-beaches.html`
 - `src/guides/bradenton-insider-guide.html`
+- `src/guides/bradenton-vs-sarasota-beaches/index.html`
+- `src/guides/bradenton-vs-sarasota-for-families/index.html`
+- `src/guides/family-vacation-anna-maria-island.html`
 - `src/guides/is-anna-maria-island-worth-visiting.html`
 - `src/guides/siesta-key-vs-anna-maria-island-families.html`
 
 ## Fact sources
 
+- Bean Point, checked December 29, 2026: [AMI Sun year in review](https://amisun.com/anna-maria-the-year-in-review-4/) (sign wording, and the vetoed no-swim ordinance) and [The Islander](https://www.islander.org/2025/09/am-exempts-some-property-owners-from-bean-point-no-swim-order/) (August 2025 deaths). The city's 2026 ordinance list shows no newer swim rule by title.
+- Beach flags and rip currents: [Manatee County beach conditions](https://www.mymanatee.org/services-and-amenities/service-listing/service-details/check-beach-conditions)
 - [National Weather Service lightning guidance](https://www.weather.gov/safety/lightning-tips)
 - [Manatee County Route 5](https://www.mymanatee.org/services-and-amenities/service-listing/service-details/ride-route-5-anna-maria-island-trolley)
 - [Florida FWC visitor license rules](https://myfwc.com/license/recreational/visitors/)
@@ -60,6 +67,10 @@
 The December 26 review also found that `/stays/beach-wedding-vacation-rentals-florida/` advertised an after-party at the rental despite its existing no-parties FAQ. Describe the homes as overnight lodging and direct guests to a separate event venue. The house rules and guest limits stay in effect.
 
 Verify the built summer, pool, group, wedding and guide routes, the guest-facing links, and the compiled redirect order. Run `npm run verify:release`.
+
+## Bean Point swim safety (December 29, 2026)
+
+Several guides and stay pages sent children or weak swimmers into the water at Bean Point, or called it calm. Replace that with the posted warning, point swimmers to the beaches with lifeguards, and say to stay out on a red flag. This is a safety correction, not a search change: titles, descriptions and URLs stay the same.
 
 ## Visual verification
 
