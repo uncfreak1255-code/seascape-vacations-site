@@ -58,6 +58,8 @@
     "audit:deps": "npm audit --audit-level=moderate --omit=dev",
     "perf:psi": "node scripts/perf/pagespeed-insights-status.js",
     "perf:budget": "npm run build && lhci autorun --config=./lighthouserc.js",
+    "postperf:budget": "npm run perf:pages",
+    "perf:pages": "node scripts/perf/page-load.js",
     "perf:budget:check": "lhci autorun --config=./lighthouserc.js",
     "perf:ratchet": "node scripts/perf/perf-ratchet.js",
     "perf:ratchet:update": "node scripts/perf/perf-ratchet.js --update",
