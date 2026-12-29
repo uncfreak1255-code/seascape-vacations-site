@@ -42,6 +42,7 @@ Approved pictures refreshed on 2026-12-26 for only the edited pages: guide-ami-v
 | Local/GBP proof | Outside this repair |
 | AEO/readback note | Check the removed wording is absent from the rendered pages |
 | Recommendation | Remove the claims and keep neutral total-comparison advice |
+| OpenSEO evidence | skipped: factual correction that removes savings claims the pricing decision ruled out; no section, heading, title or ranking target changes |
 | Attack status | none found after named checks |
 | Query variants inspected | None; no query study needed for a factual correction |
 | SERP source | Not used |
