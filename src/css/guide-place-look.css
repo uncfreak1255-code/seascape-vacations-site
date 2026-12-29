@@ -1,51 +1,62 @@
 /* Place look for a planning guide (docs/design/planning-guides.md -> Two guide looks).
    Linked by src/_includes/layouts/guide-planning.njk only when a guide sets `guidePlaceLook`,
    after the Island locator, Fact strip and Disclosure sheets. It places those pieces in the
-   guide frame; their own looks stay in their sheets. Values are Waterline scale literals
-   (scripts/enforcement/waterline-tokens.test.js). Phone rules come first; wider screens
-   override them, so every query is a min-width on the scale. */
+   guide frame; their own looks stay in their sheets. system.colors only. Phone rules come
+   first; wider screens override them, so every query is a min-width on the scale. */
 
-/* ---- Opening: the key map under the quick answer ---- */
-.pg-open:has(.pg-open-map) { padding-bottom: 44px; }
+/* ---- Opening: the key map under the quick answer, when no day map opens the guide ---- */
 .pg-open-map { gap: 32px; }
 
-/* ---- Chooser: the comparison under the map, without a numeral ---- */
-.pg-chooser { padding-top: 44px; padding-bottom: 24px; }
-.pg-chooser .pg-step { padding: 0; border: 0; }
-.pg-chooser h2 { margin-bottom: 24px; }
-.pg-chooser .cost-table tbody { display: block; border-top: 1px solid #1b1b1b; }
-.pg-chooser .cost-table tr { padding: 24px 0 12px; }
-.pg-chooser .cost-table td { padding: 12px 0; border-top: 1px solid #CAD4CF; font-size: 15px; }
-.pg-chooser .cost-table td:first-child { padding: 0 0 12px; border-top: 0; font: 400 26px/1.15 "Instrument Serif", Georgia, serif; letter-spacing: -.01em; }
-.pg-chooser .cost-table td::before { letter-spacing: .13em; text-transform: uppercase; }
+/* ---- Chooser: the comparison under the opening ---- */
+.pg-chooser .pg-step { padding: 36px 0 40px; }
+.pg-chooser .cost-table { width: 100%; border-collapse: collapse; }
+/* Phones: one block per beach, its name first. */
+.pg-chooser .cost-table, .pg-chooser .cost-table tbody, .pg-chooser .cost-table tr { display: block; }
+.pg-chooser .cost-table thead, .pg-chooser .pg-more .cost-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.pg-chooser .cost-table tr { padding: 16px 20px; border: 1px solid #E4E4E4; border-radius: 16px; }
+.pg-chooser .cost-table tr + tr { margin-top: 12px; }
+.pg-chooser .cost-table td { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 12px; padding: 5px 0; font-size: 15px; line-height: 1.45; }
+.pg-chooser .cost-table td::before { content: attr(data-label); color: #5F6368; }
+.pg-chooser .cost-table td:first-child { display: block; padding: 0 0 8px; font-size: 19px; font-weight: 600; line-height: 1.3; letter-spacing: -.02em; }
+.pg-chooser .cost-table td:first-child::before { content: none; }
 /* Phones show two beaches (about one screen) and fold the rest under a native details row;
    its summary and plus come from disclosure.css. The folded rows stay in the HTML. */
-.pg-chooser .pg-more > .cost-table, .pg-chooser .pg-more > table { margin-top: 0; }
+.pg-chooser .pg-more { margin-top: 8px; border-bottom: 0; }
+.pg-chooser .pg-more > p { margin-top: 16px; color: #5F6368; font-size: 14px; line-height: 1.55; }
+
+/* ---- A place section: its photograph with the island pinned on it, then the facts ---- */
+.pg-place .fs-panel { display: grid; gap: 16px; margin-bottom: 12px; padding: 0; border: 0; }
+.pg-place .fs-figure { position: relative; aspect-ratio: 3 / 2; overflow: hidden; border-radius: 16px; background: #F5F5F5; }
+.pg-photo { display: block; width: 100%; height: 100%; object-fit: cover; }
+.pg-place .isl-inset { position: absolute; right: 12px; bottom: 12px; width: 64px; padding: 6px; border-radius: 12px; background: #FFFFFF; box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 6px 20px rgba(0,0,0,.10); }
+/* No licensed photograph of the place: the island itself is the picture. */
+.pg-place .isl-inset:only-child { inset: 16px 0; width: auto; height: calc(100% - 32px); margin: 0 auto; padding: 0; background: none; box-shadow: none; }
+.pg-place .isl-inset:only-child path { fill: #FFFFFF; }
 
 @media (min-width: 900px) {
-  .pg-open:has(.pg-open-map) { padding-bottom: 60px; }
   /* The frame's two columns hold title and answer; with the map as a third child the
      opening stays one column until the map's own 504px column fits beside the text. */
   .pg-open-map { grid-template-columns: minmax(0, 1fr); align-items: start; }
 
-  .pg-chooser { padding-top: 56px; padding-bottom: 60px; }
-  .pg-chooser h2 { margin-bottom: 32px; }
-  .pg-chooser .cost-table tbody { display: table-row-group; border-top: 0; }
-  .pg-chooser .cost-table th { padding: 16px 16px 16px 0; border-top: 1px solid #1b1b1b; border-bottom: 1px solid #CAD4CF; letter-spacing: .13em; }
-  .pg-chooser .cost-table th:nth-child(1) { width: 26%; }
-  .pg-chooser .cost-table th:nth-child(2) { width: 15%; }
-  .pg-chooser .cost-table th:nth-child(3) { width: 14%; }
-  .pg-chooser .cost-table th:nth-child(4) { width: 17%; }
+  .pg-chooser .pg-step { padding: 48px 0 60px; }
+  .pg-chooser .cost-table { display: table; table-layout: fixed; }
   /* The folded rows' own head row stays for screen readers; the first table's head serves the eye. */
-  .pg-chooser .pg-more .cost-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  .pg-chooser .pg-more col:nth-child(1) { width: 26%; }
-  .pg-chooser .pg-more col:nth-child(2) { width: 15%; }
-  .pg-chooser .pg-more col:nth-child(3) { width: 14%; }
-  .pg-chooser .pg-more col:nth-child(4) { width: 17%; }
-  .pg-chooser .pg-more { border-bottom: 0; }
-  .pg-chooser .cost-table td { padding: 16px 16px 16px 0; border-top: 0; border-bottom: 1px solid #CAD4CF; font: 400 15px/1.5 Poppins, system-ui, sans-serif; vertical-align: baseline; }
-  .pg-chooser .cost-table td:first-child { padding: 16px 16px 16px 0; font: 400 22px/1.2 "Instrument Serif", Georgia, serif; }
+  .pg-chooser .cost-table thead { position: static; display: table-header-group; width: auto; height: auto; clip: auto; }
+  .pg-chooser .cost-table tbody { display: table-row-group; }
+  .pg-chooser .cost-table tr { display: table-row; padding: 0; border: 0; }
+  .pg-chooser .cost-table th { padding: 12px 24px 12px 0; border-bottom: 1px solid #1B1B1B; color: #5F6368; font: 500 14px/1.4 var(--g-sans); text-align: left; }
+  .pg-chooser .cost-table th:nth-child(1), .pg-chooser .pg-more col:nth-child(1) { width: 26%; }
+  .pg-chooser .cost-table th:nth-child(2), .pg-chooser .pg-more col:nth-child(2) { width: 15%; }
+  .pg-chooser .cost-table th:nth-child(3), .pg-chooser .pg-more col:nth-child(3) { width: 14%; }
+  .pg-chooser .cost-table th:nth-child(4), .pg-chooser .pg-more col:nth-child(4) { width: 17%; }
+  .pg-chooser .pg-more { margin-top: 0; }
+  .pg-chooser .cost-table td { display: table-cell; padding: 18px 24px 18px 0; border-bottom: 1px solid #E4E4E4; vertical-align: baseline; }
+  .pg-chooser .cost-table td::before { content: none; }
+  .pg-chooser .cost-table td:first-child { display: table-cell; padding: 18px 24px 18px 0; font-size: 17px; }
   .pg-chooser .cost-table th:last-child, .pg-chooser .cost-table td:last-child { padding-right: 0; }
+
+  .pg-place .fs-panel { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 32px; align-items: center; }
+  .pg-place .isl-inset { width: 72px; }
 
   /* With room for the table the fold is open and its control is gone, where the browser can
      show a closed details' content (::details-content); elsewhere the fold stays usable. */
@@ -53,10 +64,6 @@
     .pg-chooser .pg-more > summary { display: none; }
     .pg-chooser .pg-more::details-content { content-visibility: visible; display: block; }
   }
-
-  /* The chooser is listed first in the rail, without a numeral. */
-  .pg-rail a.pg-rail-chooser { grid-template-columns: minmax(0, 1fr); }
-  .pg-rail a.pg-rail-chooser span:first-child { color: inherit; font-weight: 400; }
 }
 
 @media (min-width: 1050px) {

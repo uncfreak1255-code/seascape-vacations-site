@@ -8,7 +8,7 @@ guideOgTitle: "Ultimate Guide to Anna Maria Island Beaches | Seascape Vacations"
 guideOgDescription: "Discover Anna Maria Island's best beaches including Bean Point, Manatee Beach, and Coquina Beach. Local tips and insider guide."
 guideTwitterDescription: "Discover Anna Maria Island's best beaches including Bean Point, Manatee Beach, and Coquina Beach. Local tips and insider guide."
 guideImage: /images/anna-maria-island-og.jpg
-guideLocalFonts: true
+guideLook: v4
 guideEmailPopup: true
 guideAuthor:
   name: Seascape Vacations
@@ -86,22 +86,20 @@ guideKit:
 {%- from "partials/fact-strip.njk" import factPanel %}
 {%- from "partials/disclosure.njk" import disclosure %}
 {%- set places = guidePlaces[guidePlaceLook.slug] %}
-<section class="pg-step pg-prose" id="pg-1">
-  <p class="pg-num">01</p>
+<section class="pg-step pg-prose pg-place" id="pg-1">
   <h2>Bean Point Beach: The Locals-only find</h2>
   {% call factPanel([
     { label: "Best for:", text: "Couples, photographers, sunset watching, shelling, and solitude seekers." },
     { label: "Facilities:", text: "None — no restrooms, no lifeguards, no shade structures. Bring everything you need." },
     { label: "Parking:", text: "Limited free street parking. Arrive early on weekends." }
-  ]) %}{{ islandInset(islandOutline, places, 1) }}{% endcall %}
+  ]) %}<img class="pg-photo" src="/images/guides/beach-map/bean-point.webp" alt="White sand and open water at Bean Point" width="880" height="587" loading="lazy" decoding="async">{{ islandInset(islandOutline, places, 1) }}{% endcall %}
   {% call disclosure("More about " ~ places[0].name, true) %}
   <p>Bean Point sits at the northernmost tip of Anna Maria Island, where Tampa Bay meets the Gulf of Mexico. This undeveloped stretch of beach is consistently rated one of the best in Florida, and for good reason — there are no high-rises, no beach bars, no concession stands. Just pure, natural beauty. The convergence of bay and Gulf currents creates dramatic sandbars at low tide that extend hundreds of yards from shore, forming shallow wading pools perfect for kids and spectacular photo opportunities at sunset.</p>
   <p>Bean Point is also an exceptional <a href="/guides/shelling-guide-florida/">shelling destination</a>. The currents deposit fighting conchs, whelks, scallop shells, and olive shells along the tideline. The walk from the nearest parking (street parking at the end of North Shore Drive) takes about 10 minutes, which keeps the crowds manageable even during peak season.</p>
   {% endcall %}
 </section>
 
-<section class="pg-step pg-prose" id="pg-2">
-  <p class="pg-num">02</p>
+<section class="pg-step pg-prose pg-place" id="pg-2">
   <h2>Manatee Beach: The Family Favorite</h2>
   {% call factPanel([
     { label: "Best for:", text: "Families with children, first-time visitors, and anyone who wants full amenities." },
@@ -114,45 +112,41 @@ guideKit:
   {% endcall %}
 </section>
 
-<section class="pg-step pg-prose" id="pg-3">
-  <p class="pg-num">03</p>
+<section class="pg-step pg-prose pg-place" id="pg-3">
   <h2>Coquina Beach: The Local's Choice</h2>
   {% call factPanel([
     { label: "Best for:", text: "Locals, shellers, anglers, picnickers, and anyone avoiding peak crowds." },
     { label: "Facilities:", text: "Restrooms, picnic pavilions with grills, nature trail, large free parking lot." },
     { label: "Parking:", text: "The largest free parking area on AMI. Rarely fills up completely." }
-  ]) %}{{ islandInset(islandOutline, places, 3) }}{% endcall %}
+  ]) %}<img class="pg-photo" src="/images/guides/beach-map/coquina.webp" alt="Lifeguard tower at Coquina Beach late in the day" width="880" height="587" loading="lazy" decoding="async">{{ islandInset(islandOutline, places, 3) }}{% endcall %}
   {% call disclosure("More about " ~ places[2].name, true) %}
   <p>Stretching along the southern end of Anna Maria Island near Longboat Pass, Coquina Beach is where locals go when they want to avoid the tourist crowds. It pairs natural, uncrowded sand with the facilities a full beach day needs. The beach has plenty of free parking (the largest lot on the island), covered picnic pavilions with grills, restrooms, and a shaded nature trail that runs along the bayou behind the beach.</p>
   <p>The southern end of Coquina Beach near Longboat Pass is the most productive shelling area on the island. The tidal exchange through the pass deposits shells in concentrated bands along the shore, and after storms, you can find lightning whelks, horse conchs, and intact sand dollars. This stretch is also excellent for <a href="/guides/fishing-guide-anna-maria-sarasota/">fishing</a> — anglers cast from the pass for snook, redfish, and spanish mackerel.</p>
   {% endcall %}
 </section>
 
-<section class="pg-step pg-prose" id="pg-4">
-  <p class="pg-num">04</p>
+<section class="pg-step pg-prose pg-place" id="pg-4">
   <h2>Holmes Beach</h2>
   {% call factPanel([
     { label: "Best for:", text: "Beach walks and visitors looking for a quieter setting away from the main public beach." },
     { label: "Parking:", text: "Limited public parking near individual beach accesses. Use designated spaces and follow posted restrictions." }
-  ]) %}{{ islandInset(islandOutline, places, 4) }}{% endcall %}
+  ]) %}<img class="pg-photo" src="/images/guides/beach-map/holmes-beach.webp" alt="Sea oats and turquoise water at Holmes Beach" width="880" height="587" loading="lazy" decoding="async">{{ islandInset(islandOutline, places, 4) }}{% endcall %}
   {% call disclosure("More about " ~ places[3].name, true) %}
   <p>Beyond Manatee Public Beach, Holmes Beach has smaller public access paths tucked between residential properties. These stretches offer the island’s white sand and Gulf views in a setting that can feel quieter than the main beach park. Parking varies by access point, so check posted signs before heading onto the sand. Make a day of exploring the island, then return to one of <a href="/properties/">our vacation homes in Bradenton or Sarasota</a>.</p>
   {% endcall %}
 </section>
 
-<section class="pg-step pg-prose" id="pg-5">
-  <p class="pg-num">05</p>
+<section class="pg-step pg-prose pg-place" id="pg-5">
   <h2>Bradenton Beach</h2>
   {% call factPanel([
     { label: "Best for:", text: "Visitors who want beach access combined with walkable dining and shopping." }
-  ]) %}{{ islandInset(islandOutline, places, 5) }}{% endcall %}
+  ]) %}<img class="pg-photo" src="/images/guides/beach-map/bridge-street-pier.webp" alt="Clock tower on the Bridge Street Pier in Bradenton Beach" width="880" height="587" loading="lazy" decoding="async">{{ islandInset(islandOutline, places, 5) }}{% endcall %}
   {% call disclosure("More about " ~ places[4].name, true) %}
   <p>The southernmost town on Anna Maria Island, Bradenton Beach is a small, walkable community with direct beach access, restaurants, shops, and the Historic Bridge Street Pier. The beach here connects to Coquina Beach to the south, and the vibe is more village-like — you can walk from the beach to lunch to an ice cream shop without getting in your car. Bridge Street is particularly charming, with locally-owned boutiques, art galleries, and the old-Florida atmosphere that makes AMI special.</p>
   {% endcall %}
 </section>
 
-<section class="pg-step pg-prose" id="pg-6">
-  <p class="pg-num">06</p>
+<section class="pg-step pg-prose pg-panel" id="pg-6">
   <h2>Water Conditions and Swimming Safety</h2>
   <p>The Gulf of Mexico side of Anna Maria Island is generally calm, warm, and safe for swimming. Here is what you need to know:</p>
   <ul>
@@ -165,7 +159,6 @@ guideKit:
 </section>
 
 <section class="pg-step pg-prose" id="pg-7">
-  <p class="pg-num">07</p>
   <h2>Best Time to Visit AMI Beaches</h2>
   <p>Anna Maria Island beaches are beautiful year-round, but your experience differs significantly by season:</p>
   <ul>
@@ -176,13 +169,11 @@ guideKit:
 </section>
 
 <section class="pg-step pg-prose" id="pg-8">
-  <p class="pg-num">08</p>
   <h2>Getting Around the Island</h2>
   <p>Anna Maria Island is compact — only 7 miles long and less than 1 mile wide at most points. A <a href="/guides/how-to-get-to-anna-maria-island/">free trolley</a> runs the length of the island from Anna Maria City to Coquina Beach, stopping near all major beaches. Many of our vacation rental guests rent bicycles or golf carts to explore the island — both are popular and easy ways to beach-hop without worrying about parking.</p>
 </section>
 
 <section class="pg-step pg-prose" id="pg-9">
-  <p class="pg-num">09</p>
   <h2>Frequently Asked Questions</h2>
   <h3>What are the best beaches on Anna Maria Island?</h3>
   <p>Bean Point is the best for seclusion and sunsets, Manatee Beach is the best for families with full amenities, and Coquina Beach is the local favorite with the most parking and great shelling near Longboat Pass.</p>

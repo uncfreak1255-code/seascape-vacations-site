@@ -20,7 +20,24 @@ so the next guide needs no exception.
 - Not the shared header and footer, not the booking controls inside a guide (dates, guests,
   "Check dates": [v4 components](v4-components.md), Airbnb pattern), and not the homes rail
   cards (v4 components).
-- A guide moved to v4 as it is, with no redesign, keeps the frame in [planning guides](planning-guides.md).
+- A guide moved to v4 as it is, with no redesign, keeps the section order in [planning guides](planning-guides.md)
+  and wears [the current look](planning-guides.md#the-current-look).
+
+## The whole page moves
+
+Sawyer, December 29, 2026, on the beaches guide, whose new map opened a page still in cream, clay
+and Poppins: "my old legacy design system keeps getting incorporated". So:
+
+- When any part of a guide's design changes, the whole page moves to the current look in the same
+  PR: sections, tables, booking box, popup and every sheet the page links. A new opening on an
+  old page is not a finished redesign.
+- Before starting, open the live page and look at all of it. Cream, clay, teal, gold, Poppins,
+  Playfair, uppercase spaced labels or big 01/02/03 numerals mean it is on the old look.
+- Never copy a style from another guide; most still wear the old look. Take it from `DESIGN.md`
+  `system` and `src/css/guide-v4.css`.
+- A wording, link, title or fact fix does not trigger this.
+- `scripts/enforcement/guide-redesign.test.js` fails a branch that adds design to a guide (a
+  switch, class, style, sheet or partial) while the built page still ships a retired color or font.
 
 ## What a guide may use without asking
 

@@ -59,6 +59,9 @@ Claude loads it when it reads a file matching `paths:` above, through the
   hexes still on unmigrated pages; never copy them into new work, and never
   pick colors by grepping hexes out of `DESIGN.md`. Run
   `npm run design:check -- <file>` on a new or restyled file before showing it.
+- Redesigning any part of a guide moves the whole page to the current look in the same PR:
+  [The whole page moves](../../design/guides.md#the-whole-page-moves). Look at the full live page
+  first; most guides still wear the old look, so never copy styles from another guide.
 - Meaningful visual work (mockups, page concepts, layout, type, color,
   imagery, CTA treatment, motion) follows Emil Kowalski's main flow
   (`.claude/skills/ask-emil/SKILL.md`): `prototype` for rendered variants,

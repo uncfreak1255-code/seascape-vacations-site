@@ -9,7 +9,7 @@
 - persona: a visitor picking a beach for the day. Three worries: a parent who fears a full lot, a couple who want sunset without a crowd, and someone bringing a parent who uses a wheelchair.
 - primary keyword: anna maria island beaches (unchanged)
 - secondary keywords: best beaches anna maria island (unchanged)
-- audience pattern: the answer in the headline, then one pin per beach with the reason to go, then checked facts and homes that fit. The full guide follows, unchanged.
+- audience pattern: the answer in the headline, then one pin per beach with the reason to go, then checked facts and homes that fit. The full guide follows, same words, on the current look.
 - proof source: beach services below; home claims from `src/_data/properties.js`; distances from `src/_data/seoPages.json`; positions from `src/_data/guidePlaces.json`.
 - required internal links: /properties/, /guides/, and the five named homes
 - CTA target: the home pages and /properties/ (`guide_stay_click`, placement `day_map`); the booking kit and sticky bar are unchanged
@@ -50,6 +50,8 @@ No new paid lookup. The receipt is the saved one in [the November place-look bri
 - The h1 becomes "Before 10, Manatee. After 10, Coquina." The old h1 text, "The Ultimate Guide to Anna Maria Island Beaches", becomes the first h2.
 - Title, description, canonical, og/twitter and JSON-LD do not change.
 - The static key map is replaced. The chooser table, five beach sections, insets, FAQ, kit and related links stay.
+- Added 2026-12-29: everything below the map moves to the current look (`guideLook: v4`, `docs/design/planning-guides.md` -> The current look). Sawyer saw the map on a page still wearing the old look and approved updating the rest. Words, links, forms and tracking do not change; section numerals and two popup emoji go, and four beach sections gain the photo the map already uses.
+- Sawyer sees the whole page before anything merges.
 
 ## Source Files Changed
 

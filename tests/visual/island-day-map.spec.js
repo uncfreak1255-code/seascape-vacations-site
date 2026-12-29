@@ -39,10 +39,10 @@ test("Escape closes a card after its text is clicked", async ({ page }) => {
 
 test("a double tap never presses the button that takes its place", async ({ page }) => {
   await page.goto(route);
-  // Start and a card's button overlap at the bottom of a phone screen: tap the same point twice.
+  // The foot of Start overlaps a card's button on a phone screen: tap that same point twice.
   await page.setViewportSize({ width: 390, height: 844 });
   const start = await page.locator(".dm-start").boundingBox();
-  const tap = () => page.mouse.click(start.x + 100, start.y + 24);
+  const tap = () => page.mouse.click(start.x + 100, start.y + start.height - 8);
   await tap();
   await expect(open(page)).toHaveCount(1);
   await tap();

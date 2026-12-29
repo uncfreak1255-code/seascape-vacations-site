@@ -1,0 +1,170 @@
+/* The current look for a guide on the planning layout (docs/design/planning-guides.md -> The current look).
+   Linked by src/_includes/layouts/guide-planning.njk in place of planning-guide.css when a guide sets
+   `guideLook: v4`. It also dresses the booking box and the email popup, whose own style blocks are left
+   out of that page, so nothing from the retired look ships with it. system.colors only. */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+.guide-v4 { background: #FFFFFF; color: #1B1B1B; font: 400 16px/1.6 var(--g-sans); -webkit-font-smoothing: antialiased; }
+.guide-v4 main a { color: #1F6AE0; }
+.guide-v4 main a:focus-visible, .guide-v4 main button:focus-visible, .guide-v4 .email-popup :focus-visible { outline: 3px solid #1F6AE0; outline-offset: 3px; }
+.guide-v4 main h2, .guide-v4 main h3 { font-family: var(--g-sans); font-weight: 600; color: #1B1B1B; }
+
+.breadcrumb ol { display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; list-style: none; max-width: 1180px; margin: 0 auto; padding: 12px 20px 0; font-size: 14px; line-height: 1.3; color: #5F6368; }
+.guide-v4 .breadcrumb a { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; color: #5F6368; text-decoration: none; }
+
+/* ---- Opening: title beside the quick answer ---- */
+.pg-wrap, .pg-body, .pg-tail { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+.pg-label { color: #5F6368; font: 500 14px/1.4 var(--g-sans); }
+.pg-open { padding: 12px 0 36px; }
+.pg-open-grid { display: grid; gap: 20px; }
+.guide-v4 .pg-open h1, .guide-v4 .pg-open h2.pg-title { margin: 8px 0; font: 600 32px/1.12 var(--g-sans); letter-spacing: -.03em; }
+.pg-sub { color: #5F6368; font-size: 14px; }
+.guide-intro p:first-child { font-size: 19px; line-height: 1.5; font-weight: 500; letter-spacing: -.01em; }
+.guide-intro p + p { margin-top: 16px; }
+
+/* ---- Contents and sections ---- */
+.pg-rail { display: none; }
+.pg-step { padding: 40px 0; border-top: 1px solid #E4E4E4; scroll-margin-top: 20px; }
+.guide-v4 .pg-step h2 { margin-bottom: 20px; font-size: 28px; line-height: 1.15; letter-spacing: -.03em; }
+.guide-v4 .pg-step h3 { font-size: 18px; line-height: 1.35; letter-spacing: -.01em; }
+.pg-step p + p { margin-top: 16px; }
+.pg-prose > h3 { padding-top: 20px; border-top: 1px solid #E4E4E4; }
+.pg-prose > h3 + p { margin: 8px 0 20px; }
+
+/* A list that names each line: the name is the entry point, the sentence sits under or beside it. */
+.pg-prose > ul { margin-top: 20px; list-style: none; }
+.pg-prose > ul li { padding: 16px 0; border-top: 1px solid #E4E4E4; }
+.pg-prose > ul li:last-child { padding-bottom: 0; }
+.pg-prose > ul strong { display: block; margin-bottom: 2px; font-weight: 600; }
+
+/* The section a reader must not skim past sits on its own panel. */
+.pg-step.pg-panel { margin: 0 -20px; padding: 36px 20px; background: #F5F5F5; border-top: 0; }
+.pg-panel + .pg-step { border-top: 0; }
+
+/* ---- Booking box: one panel, the email form on a white card inside it ---- */
+.guide-conversion-shell { --kit-muted: #000000; margin: 0 -20px; padding: 36px 20px; background: #F5F5F5; color: #1B1B1B; }
+.guide-v4 .guide-conversion-label { margin-bottom: 8px; color: #5F6368; font: 500 14px/1.4 var(--g-sans); }
+.guide-v4 .guide-conversion-title { margin-bottom: 12px; font-size: 28px; line-height: 1.15; letter-spacing: -.03em; }
+.guide-v4 h3.guide-conversion-title { font-size: 21px; line-height: 1.25; letter-spacing: -.02em; }
+.guide-cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; margin-top: 20px; }
+.guide-v4 a.guide-cta-btn, .guide-v4 a.guide-save50-cta, .guide-email-capture-form button, .guide-v4 .email-popup-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 14px 24px;
+  border: 0; border-radius: 4px; background: #1B1B1B; color: #FFFFFF; font: 500 15px/1.35 var(--g-sans); text-align: center; text-decoration: none; cursor: pointer;
+}
+.guide-v4 a.guide-cta-btn--ghost, .guide-v4 a.guide-save50-secondary { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; color: #1B1B1B; font: 500 15px/1.35 var(--g-sans); text-decoration: underline; text-underline-offset: 4px; }
+.guide-cta-btn--ghost::after { content: "\2192" / ""; display: inline-block; }
+.guide-stay-module, .guide-repeat-stay-links { margin-top: 32px; }
+.guide-repeat-stay-links:not(:has(a)) { display: none; }
+.guide-v4 a.guide-stay-card, .guide-v4 a.guide-repeat-link { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 52px; padding: 12px 0; border-top: 1px solid #E4E4E4; color: #1B1B1B; text-decoration: none; }
+.guide-stay-card::after, .guide-repeat-link::after { content: "\2192" / ""; color: #5F6368; }
+.guide-stay-card strong, .guide-repeat-link strong { font-weight: 500; }
+.guide-stay-card span:empty, .guide-repeat-link span:empty { display: none; }
+
+.guide-email-capture { margin-top: 32px; padding: 24px 20px; border-radius: 16px; background: #FFFFFF; }
+.guide-email-capture-copy, .guide-email-capture-note { color: #5F6368; font-size: 15px; }
+.guide-email-capture-note { margin-top: 12px; font-size: 14px; }
+.guide-email-capture-form { display: grid; gap: 16px; margin-top: 20px; }
+.guide-email-capture-field { display: grid; gap: 6px; }
+.guide-email-capture-field > span { font-size: 14px; font-weight: 600; }
+.guide-email-capture-form input[type="text"], .guide-email-capture-form input[type="email"], .email-popup-input { width: 100%; min-height: 48px; padding: 0 14px; border: 1px solid #8A9396; border-radius: 8px; background: #FFFFFF; color: #1B1B1B; font: 400 16px/1.4 var(--g-sans); }
+.guide-email-capture-form input:focus-visible { outline: 3px solid #1F6AE0; outline-offset: 1px; }
+.guide-email-capture-success, .guide-email-capture-pending, .guide-email-capture-error { display: none; margin-top: 16px; padding: 16px; border: 1px solid #E4E4E4; border-radius: 12px; }
+.guide-email-capture-success.is-visible, .guide-email-capture-pending.is-visible, .guide-email-capture-error.is-visible { display: block; }
+.guide-email-capture [hidden], .guide-save50-sticky[hidden] { display: none !important; }
+
+/* The saved $50 offer, shown to a returning guest (utm_campaign=guest_social_proof). On a phone the
+   script moves it up beside the quick answer. */
+.guide-save50-module { margin: 0; padding: 20px; border: 1px solid #E4E4E4; border-radius: 16px; background: #FFFFFF; }
+.guide-save50-label { color: #5F6368; font-size: 14px; }
+.guide-save50-value { margin: 4px 0 16px; font-size: 21px; font-weight: 600; line-height: 1.25; letter-spacing: -.02em; }
+.guide-save50-value em { font-style: normal; }
+.guide-save50-chip { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; padding: 4px 4px 4px 16px; border: 1px solid #8A9396; border-radius: 8px; }
+.guide-save50-code dt { color: #5F6368; font-size: 12px; line-height: 1.3; }
+.guide-save50-code b { font-size: 18px; font-weight: 700; line-height: 1.3; }
+.guide-save50-copy { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 16px; border: 0; border-radius: 4px; background: #F5F5F5; color: #1B1B1B; font: 600 14px/1 var(--g-sans); cursor: pointer; }
+.guide-save50-copy.is-copied { background: #1B1B1B; color: #FFFFFF; }
+.guide-save50-copy svg { width: 14px; height: 14px; }
+.guide-save50-eligibility { margin-bottom: 16px; color: #5F6368; font-size: 14px; }
+.guide-save50-cta-wrap { display: grid; }
+.guide-save50-sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+.guide-save50-sticky { position: fixed; inset: auto 0 0; z-index: 100; display: none; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 20px calc(12px + env(safe-area-inset-bottom)); background: #FFFFFF; border-top: 1px solid #E4E4E4; text-decoration: none; }
+.guide-save50-sticky.is-visible { display: flex; }
+.guide-save50-sticky-code { display: grid; color: #1B1B1B; line-height: 1.3; }
+.guide-save50-sticky-code small { color: #5F6368; font-size: 13px; }
+.guide-save50-sticky-btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; border-radius: 999px; background: #1B1B1B; color: #FFFFFF; font-size: 15px; font-weight: 600; }
+
+/* ---- Keep reading ---- */
+.related-guides { padding: 48px 0 60px; }
+.guide-v4 .related-guides h2 { margin-bottom: 16px; font-size: 28px; line-height: 1.15; letter-spacing: -.03em; }
+.guide-v4 .related-card { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 52px; padding: 16px 0; border-top: 1px solid #E4E4E4; color: #1B1B1B; text-decoration: none; }
+.related-card::after { content: "\2192" / ""; color: #5F6368; }
+.related-card strong { display: block; font-weight: 600; }
+.related-card span span { color: #5F6368; font-size: 15px; }
+
+/* ---- Booking bar at the foot of the screen; its colors come from guest.css ---- */
+#sticky-book-bar { position: fixed; inset: auto 0 0; z-index: 99; display: flex; align-items: center; justify-content: center; gap: 16px; padding: 12px 20px; }
+#sticky-book-bar span { font-size: 14px; font-weight: 500; }
+#sticky-book-bar a { border-radius: 4px; font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+
+/* ---- Email popup ---- */
+.email-popup-overlay { position: fixed; inset: 0; z-index: 2000; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgba(0, 0, 0, .6); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 150ms cubic-bezier(.23,1,.32,1), visibility 0s 150ms; }
+.email-popup-overlay.active { opacity: 1; visibility: visible; pointer-events: auto; transition: opacity 220ms cubic-bezier(.23,1,.32,1); }
+.email-popup { position: relative; width: 100%; max-width: 440px; max-height: 100%; overflow: auto; padding: 28px 24px 24px; border-radius: 16px; background: #FFFFFF; box-shadow: 0 10px 40px #00000026; text-align: left; transform: scale(.96); transition: transform 150ms cubic-bezier(.23,1,.32,1); }
+.active > .email-popup { transform: none; transition-duration: 220ms; }
+.email-popup-close { position: absolute; top: 12px; right: 12px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: #F5F5F5; color: #1B1B1B; font: 400 22px/1 var(--g-sans); cursor: pointer; }
+.email-popup-badge { display: block; margin: 0 52px 4px 0; color: #5F6368; font-size: 14px; }
+.guide-v4 .email-popup-title { margin: 0 44px 8px 0; color: #1B1B1B; font: 600 24px/1.2 var(--g-sans); letter-spacing: -.02em; }
+.email-popup-subtitle { margin-bottom: 20px; color: #5F6368; font-size: 15px; line-height: 1.5; }
+.email-popup-form { display: grid; gap: 12px; }
+.email-popup-privacy { margin-top: 12px; color: #5F6368; font-size: 13px; }
+.email-popup-btn { width: 100%; }
+.email-popup-success, .email-popup-pending, .email-popup-error { display: none; }
+.email-popup-success.show, .email-popup-pending.show, .email-popup-error.show { display: block; }
+.email-popup-success-icon { display: none; }
+.email-popup-code { display: inline-block; margin: 0 0 16px; padding: 12px 20px; border-radius: 8px; background: #F5F5F5; font-size: 24px; font-weight: 700; line-height: 1.2; }
+
+@media (min-width: 700px) {
+  .pg-step.pg-panel { margin: 0; padding: 36px; border-radius: 16px; }
+  .guide-conversion-shell { margin: 0; padding: 40px; border-radius: 16px; }
+  .guide-email-capture { padding: 28px; }
+}
+
+@media (min-width: 900px) {
+  .pg-wrap, .pg-body, .pg-tail, .breadcrumb ol { padding-left: 40px; padding-right: 40px; }
+  .pg-open { padding: 24px 0 60px; }
+  .pg-open-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; align-items: start; }
+  .guide-v4 .pg-open h1, .guide-v4 .pg-open h2.pg-title { font-size: 48px; line-height: 1.08; }
+  .guide-intro p:first-child { font-size: 21px; }
+  .pg-body { display: flex; align-items: flex-start; gap: 64px; }
+  .pg-rail { display: block; position: sticky; top: 24px; flex: 0 0 220px; padding-top: 60px; }
+  .pg-rail .pg-label { margin-bottom: 8px; color: #1B1B1B; font-weight: 600; }
+  .pg-rail ol { list-style: none; }
+  .guide-v4 .pg-rail a { display: block; padding: 7px 0; color: #5F6368; font-size: 14px; line-height: 1.4; text-decoration: none; }
+  .pg-steps { flex: 1 1 0; min-width: 0; }
+  .pg-step { padding: 60px 0; }
+  .pg-step:first-child { border-top: 0; }
+  .guide-v4 .pg-step h2, .guide-v4 .related-guides h2, .guide-v4 h2.guide-conversion-title { font-size: 36px; }
+  .pg-step p { max-width: 68ch; }
+  .pg-prose > ul li { position: relative; padding-left: 208px; }
+  .pg-prose > ul strong { position: absolute; left: 0; width: 184px; }
+  .pg-step.pg-panel { padding: 40px; }
+  .guide-conversion-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 48px; align-items: start; }
+  .guide-email-capture { margin-top: 0; }
+  .related-guides { padding: 60px 0 96px; }
+}
+
+@media (min-width: 1025px) {
+  .guide-save50-sticky { display: none !important; }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .guide-v4 .pg-rail a:hover, .guide-v4 .breadcrumb a:hover { color: #1B1B1B; text-decoration: underline; text-underline-offset: 3px; }
+  .guide-stay-card:hover strong, .guide-repeat-link:hover strong, .related-card:hover strong { text-decoration: underline; text-underline-offset: 4px; }
+  .email-popup-close:hover { background: #E4E4E4; }
+  .guide-v4 .email-popup-btn:hover { background: #000000; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .email-popup-overlay, .email-popup-overlay.active, .email-popup { transition: none; }
+}

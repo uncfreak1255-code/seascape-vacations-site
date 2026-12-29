@@ -92,6 +92,7 @@ const CEILINGS = {
   'src/css/disclosure.css': {},
   'src/css/photo-lightbox.css': {},
   'src/css/guide-place-look.css': {},
+  'src/css/guide-v4.css': {},
   'src/css/island-day-map.css': {},
   'src/css/island-day-map-scene.css': {},
 };

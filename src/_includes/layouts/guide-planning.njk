@@ -13,6 +13,9 @@
 {#- Island day map: opt-in per guide through `guideDayMap: <slug in islandDayMaps>`. It opens the page
     and carries the h1, so the guide's own title becomes the first h2 and the key map is not drawn twice. -#}
 {% set dayMap = islandDayMaps[guideDayMap] if guideDayMap else null -%}
+{#- The current design: a guide sets `guideLook: v4` and loads no sheet, font or booking-box style of the
+    retired look. A guide without it keeps the old frame (docs/design/planning-guides.md -> The current look). -#}
+{% set v4 = guideLook == "v4" -%}
 <!doctype html>
 <html lang="en">
 <head>
@@ -92,7 +95,9 @@
   </script>
   {% endif %}
   {%- endif %}
-  {% if guideLocalFonts %}
+  {% if v4 %}
+  <link rel="stylesheet" href="/css/guide-v4.css">
+  {% elif guideLocalFonts %}
   {% include "partials/local-font-head.njk" %}
   {% else %}
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -110,7 +115,9 @@
     >
   </noscript>
   {% endif %}
+  {%- if not v4 %}
   <link rel="stylesheet" href="/css/planning-guide.css">
+  {%- endif %}
   <link rel="stylesheet" href="/css/guest.css?v=waterline-v3">
   {%- if placeLook %}
   <link rel="stylesheet" href="/css/island-locator.css">
@@ -124,7 +131,7 @@
   <link rel="stylesheet" href="/css/island-day-map-scene.css">
   {%- endif %}
 </head>
-<body class="guest-shell planning-guide">
+<body class="guest-shell planning-guide{% if v4 %} guide-v4{% endif %}">
 {% include "partials/guest-header.njk" %}
 {%- if not dayMap %}
   <nav class="breadcrumb" aria-label="Breadcrumb">
@@ -202,7 +209,7 @@
           <li><a class="pg-rail-chooser" href="{{ placeLook.chooserHref }}"><span>{{ placeLook.chooserLabel }}</span></a></li>
           {%- endif %}
           {% for step in guideSteps %}
-          <li><a href="#pg-{{ loop.index }}"><span>{% if loop.index < 10 %}0{% endif %}{{ loop.index }}</span><span>{{ step }}</span></a></li>
+          <li><a href="#pg-{{ loop.index }}">{% if not v4 %}<span>{% if loop.index < 10 %}0{% endif %}{{ loop.index }}</span>{% endif %}<span>{{ step }}</span></a></li>
           {% endfor %}
         </ol>
       </nav>
@@ -213,7 +220,7 @@
     </div>
 
     <div class="pg-tail">
-      {{ guideConversionKit(guideKit) }}
+      {{ guideConversionKit(guideKit, guideLook) }}
       <div class="related-guides">
         <h2>Keep Reading</h2>
         <div class="related-grid">
