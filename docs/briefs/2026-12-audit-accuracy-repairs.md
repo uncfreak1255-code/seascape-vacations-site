@@ -36,6 +36,7 @@
 | Design/format strategy | Existing site shell, cards, headings and navigation. |
 | Seascape proof available | Pinned render, property catalog, pool heat policy, and local release checks. |
 | Tools/plugins used | Public web search, Git source, local Eleventy build and release verification. |
+| OpenSEO evidence | skipped: factual and safety corrections only, no search change |
 | Decision and reason | Address guest safety and accuracy first. Ranking changes and growth experiments are outside the task. |
 
 ## Source files changed in this batch
@@ -47,17 +48,23 @@
 - `src/_includes/partials/stay-supporting-actions.njk`
 - `src/guides/bradenton-beach-area-guide/index.html`
 - `src/guides/anna-maria-city.html`
+- `src/guides/anna-maria-island-area-guide/index.html`
 - `src/guides/anna-maria-island-beaches.html`
+- `src/guides/anna-maria-island-vs-siesta-key.html`
 - `src/guides/bradenton-insider-guide.html`
 - `src/guides/bradenton-vs-sarasota-beaches/index.html`
 - `src/guides/bradenton-vs-sarasota-for-families/index.html`
 - `src/guides/family-vacation-anna-maria-island.html`
+- `src/guides/holmes-beach-vs-bradenton-beach.html`
 - `src/guides/is-anna-maria-island-worth-visiting.html`
 - `src/guides/siesta-key-vs-anna-maria-island-families.html`
+- `src/guides/where-to-stay-near-anna-maria-island/index.html`
 
 ## Fact sources
 
 - Bean Point, checked December 29, 2026: [AMI Sun year in review](https://amisun.com/anna-maria-the-year-in-review-4/) (sign wording, and the vetoed no-swim ordinance) and [The Islander](https://www.islander.org/2025/09/am-exempts-some-property-owners-from-bean-point-no-swim-order/) (August 2025 deaths). The city's 2026 ordinance list shows no newer swim rule by title.
+- Lifeguard beaches and hours: [Manatee County beach safety](https://www.mymanatee.org/departments/public_safety/marine_rescue/beach_safety)
+- Three drownings near Bean Point, two on August 9 and one on August 31, 2025: [Herald-Tribune](https://www.heraldtribune.com/story/news/local/2025/09/05/anna-maria-island-posts-no-swim-signs-at-bean-point-beach/85975171007/)
 - Beach flags and rip currents: [Manatee County beach conditions](https://www.mymanatee.org/services-and-amenities/service-listing/service-details/check-beach-conditions)
 - [National Weather Service lightning guidance](https://www.weather.gov/safety/lightning-tips)
 - [Manatee County Route 5](https://www.mymanatee.org/services-and-amenities/service-listing/service-details/ride-route-5-anna-maria-island-trolley)
@@ -70,7 +77,7 @@ Verify the built summer, pool, group, wedding and guide routes, the guest-facing
 
 ## Bean Point swim safety (December 29, 2026)
 
-Several guides and stay pages sent children or weak swimmers into the water at Bean Point, or called it calm. Replace that with the posted warning, point swimmers to the beaches with lifeguards, and say to stay out on a red flag. This is a safety correction, not a search change: titles, descriptions and URLs stay the same.
+Several guides and stay pages sent children or weak swimmers into the water at Bean Point, or called it calm. Replace that with the posted warning, point swimmers to the beaches with lifeguards, and say to stay out on a red flag. Other island pages stop promising calm or shallow water at any beach, because conditions change; they name the lifeguards and the flag. This is a safety correction, not a search change: titles, descriptions and URLs stay the same.
 
 ## Visual verification
 
