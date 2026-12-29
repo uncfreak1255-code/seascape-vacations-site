@@ -9,14 +9,15 @@ Use this when property facts change.
 
 ## Authority
 
-- Canonical editable authority: `src/_data/properties-fallback.json`
+- Edit shared paid pool heat in `src/_data/poolHeatPolicy.json`. `src/_data/poolHeat.js` composes the wording. Regeneration writes `guestFacts.poolHeat` for the homes in `paidHomes`.
+- Edit other property facts, including free pool heat, in `src/_data/properties-fallback.json`.
 - Derived surfaces: `src/properties/<slug>/index.njk` and `src/llms.txt`
 - Regeneration command: `npm run property:truth:regen`
 - Drift check: `npm run property:truth:check`
 
 ## Workflow
 
-1. Edit the fallback data unless the task is explicitly about the regeneration script itself.
+1. For an approved fact change, edit the owning source above. Leave generated fields to the script.
 2. Regenerate the derived surfaces:
 
 ```bash

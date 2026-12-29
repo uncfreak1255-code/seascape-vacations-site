@@ -1,6 +1,7 @@
 # Relaxing Oasis property-page preview
 
-- lifecycle: active
+- lifecycle: completed
+- completion or successor: Source merged in #824, #846 and #1153.
 - persona: guests choosing a Bradenton home for a group
 - primary keyword: Relaxing Oasis; existing exact listing identity, no search expansion
 - secondary keywords: Bradenton vacation home; no ranking or traffic claim

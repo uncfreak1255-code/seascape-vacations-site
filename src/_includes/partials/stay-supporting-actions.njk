@@ -22,8 +22,12 @@
                 </div>
                 {% if not seoPage.heroBookingAction %}
                 <div class="trust-chips" aria-label="Booking highlights">
-                    <span class="trust-chip">{{ uiIcon("star") }} {{ seoPage.reviewTrustLabel or "Rated 5.0" }}</span>
-                    <span class="trust-chip">{{ uiIcon("car") }} {{ seoPage.driveTimeLabel or "10-15 minutes to beaches" }}</span>
-                    <span class="trust-chip">{{ uiIcon("dollar") }} {{ seoPage.heroBookingAction.note or "Compare full checkout totals" }}</span>
+                    {% if seoPage.reviewTrustLabel %}
+                    <span class="trust-chip">{{ uiIcon("star") }} {{ seoPage.reviewTrustLabel }}</span>
+                    {% endif %}
+                    {% if seoPage.driveTimeLabel %}
+                    <span class="trust-chip">{{ uiIcon("car") }} {{ seoPage.driveTimeLabel }}</span>
+                    {% endif %}
+                    <span class="trust-chip">{{ uiIcon("dollar") }} Compare full checkout totals</span>
                 </div>
                 {% endif %}

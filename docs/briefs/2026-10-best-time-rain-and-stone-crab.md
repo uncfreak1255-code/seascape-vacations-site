@@ -1,8 +1,8 @@
 # Brief: Best-time guide rain and stone-crab corrections
 
-- lifecycle: active
+- lifecycle: completed
 - task scope: Sawyer approved correcting only two factual errors on 2026-10-22: the November rainfall promise and the month label for the October 15 stone-crab opening. One existing guide; no layout, search-intent, metadata, schema, routing, tracking or other copy changes.
-- completion or successor: this branch owns the two corrections and the required checks and targeted review. Source publication and live release are separate results.
+- completion or successor: Source merged in #767.
 - mutation owner: this Codex chat; sole editor and source publisher for this correction.
 
 ## Content Gate Inputs

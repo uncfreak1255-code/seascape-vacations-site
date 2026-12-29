@@ -136,7 +136,7 @@ The box for guides is `docs/design/guides.md`.
 ## Testing
 
 - Fast gates: `npm run lint:content` for copy-only work; `npm run build` (worktree
-  lock, Hostaway cache sync, Eleventy, availability validation) for structural
+  lock, optional projection check, Eleventy, availability validation) for structural
   source work.
 - A lone `node --test` skips `pretest`. Tests that read `_site/` fail in a
   fresh worktree until `npm run build` has run once.
@@ -145,7 +145,7 @@ The box for guides is `docs/design/guides.md`.
   unchanged full verification. On a dirty worktree, stage new files first:
   the gate then diffs the working tree from where the branch left
   `origin/main`, and it stops and names any untracked file.
-- `npm run verify:ci` runs the same PR gates CI runs: `verify:release`,
+- `npm run verify:ci` runs these checks locally: `verify:release`,
   `test:visual -- --workers=2`, `test:e2e`, `perf:budget`, and `perf:ratchet`.
   Screenshot comparison stays authoritative on hosted macOS.
 - Required-check budget, typical full-suite PR (29 recent PRs): `release-safety`

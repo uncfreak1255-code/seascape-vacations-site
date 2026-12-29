@@ -1,8 +1,8 @@
 # Brief: AMI stay near-island refresh (2026-12-04)
 
-- lifecycle: active
+- lifecycle: completed
 - task scope: existing-page honesty refresh on `/stays/anna-maria-island-vacation-rentals/` only (title/H1, answer-first intro, comparison table, `propertyFacts` drive runs, FAQ order, family-guide inbound link, optional `llms.txt` blurb). No new URL. No `stay-collection.css`, visual baselines, or layout CSS. Expansion remains held per `docs/status/next-batch.md`. Bradenton owner page keeps the SEO-batch expansion slot.
-- completion or successor: lands with this PR; impact still pending post-publish GSC/GA4 readback
+- completion or successor: Source merged in #1164 and #1256. Measure impact separately in GSC and GA4.
 - prior brief: `docs/briefs/2026-06-ami-stay-regression-rescue.md` (reference for Gate 0 history)
 
 ## Content Gate Inputs

@@ -1,6 +1,7 @@
 # Dolphins guide: direct-booking review package
 
-- lifecycle: active
+- lifecycle: completed
+- completion or successor: Source merged in #841.
 - approved scope: local Decision ledger A implementation and contextual booking preview; Sawyer approved normal publication on October31,2026
 - persona: guest planning wildlife outings near Bradenton and Anna Maria Island
 - primary keyword: dolphins and manatees near Bradenton

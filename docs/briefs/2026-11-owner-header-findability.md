@@ -1,8 +1,8 @@
 # Brief: Owner header findability
 
-- lifecycle: active
+- lifecycle: completed
 - task scope: Sawyer, 2026-11-17 8:45 PM ET: keep the Airbnb-style stacked phone homepage of all eight `.g-postcard` cards from #965, and make owner info easy to find. Phone header `Owners` text link to `/property-management/` on every guest page (not duplicated next to Revenue Review on owner pages); move the existing slim homepage `FOR PROPERTY OWNERS` band to sit after the eight cards and `Compare our homes`; 301 `/owners/`, `/owner/`, and `/list-your-property/` to `/property-management/`; fix `Why a eight-home operator` to `Why an eight-home operator`. No new owner offer, fee, or ranking claim.
-- completion or successor: none yet; cite the merged PR when this ships
+- completion or successor: Source merged in #1001.
 
 ## Content Gate Inputs
 

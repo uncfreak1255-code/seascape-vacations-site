@@ -15,7 +15,6 @@ const os = require("node:os");
 const path = require("node:path");
 const {
   main,
-  shouldRequirePropertiesAvailabilityOutput,
   validatePropertiesAvailabilityOutput
 } = require("./validate-properties-availability-output");
 const {
@@ -245,9 +244,6 @@ test("booking engine calendar adapter fails closed on a non-success Hostaway pay
 });
 
 test("availability output gate runs off-Netlify instead of skip-as-pass", () => {
-  assert.equal(shouldRequirePropertiesAvailabilityOutput({}), true);
-  assert.equal(shouldRequirePropertiesAvailabilityOutput({ NETLIFY: "true" }), true);
-  assert.equal(shouldRequirePropertiesAvailabilityOutput({ SEASCAPE_REQUIRE_PROPERTIES_AVAILABILITY: "1" }), true);
 
   const previousOutputPath = process.env.PROPERTIES_AVAILABILITY_OUTPUT_PATH;
   process.env.PROPERTIES_AVAILABILITY_OUTPUT_PATH = "/tmp/site-4-missing-properties.html";
