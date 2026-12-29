@@ -121,7 +121,10 @@ test("stay pages push into tracked property actions instead of generic browse es
   assert.equal(staysTemplate.includes("seoPage.decisionHighlights"), true);
   assert.equal(staysTemplate.includes("seoPage.relatedStaySlugs"), true);
   const supportingActions = fs.readFileSync(path.join(projectRoot, "src", "_includes", "partials", "stay-supporting-actions.njk"), "utf8");
-  assert.equal(staysTemplate.includes('include "partials/stay-supporting-actions.njk"'), true);
+  const readPartial = (name) => fs.readFileSync(path.join(projectRoot, "src", "_includes", "partials", name), "utf8");
+  assert.equal(staysTemplate.includes('include "partials/stay-main-hero.njk"'), true);
+  assert.equal(readPartial("stay-main-hero.njk").includes('include "partials/stay-hero-content.njk"'), true);
+  assert.equal(readPartial("stay-hero-content.njk").includes('include "partials/stay-supporting-actions.njk"'), true);
   assert.equal(supportingActions.includes('href="#featured-homes"'), true);
   assert.equal(staysTemplate.includes("View All Properties"), false);
   assert.equal(staysTemplate.includes("Browse All Properties"), false);

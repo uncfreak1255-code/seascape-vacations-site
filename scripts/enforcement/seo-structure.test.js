@@ -68,7 +68,7 @@ test("redirects avoid the known missing legacy target pages", () => {
 
   for (const safeTarget of [
     "/stays/gulf-coast-vacation-homes-with-dock/",
-    "/stays/kayaking-vacation-rentals-bradenton/",
+    "/stays/bradenton-waterfront-vacation-rentals/",
     "/guides/things-to-do-bradenton-fl/",
     // 2026-07-24: pet-friendly-vacation-rentals-bradenton removed from safe
     // targets — it joined staysNoindexSlugs, so redirects were repointed to
@@ -93,10 +93,10 @@ test("august 2026 dead stays slugs redirect to current live destinations", () =>
     "/stays/vacation-rentals-near-siesta-key-beach/  /stays/siesta-key-area-vacation-rentals/  301",
     "/stays/riverwalk-bradenton-vacation-rentals  /stays/bradenton-waterfront-vacation-rentals/  301",
     "/stays/riverwalk-bradenton-vacation-rentals/  /stays/bradenton-waterfront-vacation-rentals/  301",
-    "/stays/waterfront-vacation-rentals-with-kayaks  /stays/kayaking-vacation-rentals-bradenton/  301",
-    "/stays/waterfront-vacation-rentals-with-kayaks/  /stays/kayaking-vacation-rentals-bradenton/  301",
-    "/stays/paddleboarding-vacation-rentals-florida  /stays/kayaking-vacation-rentals-bradenton/  301",
-    "/stays/paddleboarding-vacation-rentals-florida/  /stays/kayaking-vacation-rentals-bradenton/  301",
+    "/stays/waterfront-vacation-rentals-with-kayaks  /stays/bradenton-waterfront-vacation-rentals/  301",
+    "/stays/waterfront-vacation-rentals-with-kayaks/  /stays/bradenton-waterfront-vacation-rentals/  301",
+    "/stays/paddleboarding-vacation-rentals-florida  /stays/bradenton-waterfront-vacation-rentals/  301",
+    "/stays/paddleboarding-vacation-rentals-florida/  /stays/bradenton-waterfront-vacation-rentals/  301",
     "/stays/birdwatching-vacation-rentals-florida  /stays/dolphin-watching-vacation-rentals-florida/  301",
     "/stays/birdwatching-vacation-rentals-florida/  /stays/dolphin-watching-vacation-rentals-florida/  301",
     "/stays/de-soto-national-memorial-vacation-rentals  /stays/bradenton-vacation-rentals-near-beaches/  301",

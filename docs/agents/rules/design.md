@@ -26,7 +26,6 @@ paths:
   - "src/assets/js/property-topbar.js"
   - "src/assets/js/rainy-day.js"
   - "src/assets/js/stay-story.js"
-  - "src/assets/js/stay-weekly.js"
   - "src/assets/js/trip-sheet.js"
   - "tests/visual/**"
 ---

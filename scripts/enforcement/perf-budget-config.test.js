@@ -13,7 +13,6 @@ test("perf budget watches the tracked money routes", () => {
     "/property-management/vacation-rental-licensing-florida/",
     "/property-management/vrbo-management-services-florida/",
     "/stays/anna-maria-island-vacation-rentals/",
-    "/stays/anna-maria-island-beachfront-rentals/",
   ]);
 });
 

@@ -22,7 +22,7 @@ const guideFiles = [
     file: path.join(projectRoot, "src", "guides", "anna-maria-island-vs-siesta-key.html"),
     requiredLinks: [
       "/stays/anna-maria-island-vacation-rentals/",
-      "/stays/anna-maria-island-beachfront-rentals/",
+      "/stays/bradenton-vacation-rentals-near-beaches/",
       "/stays/siesta-key-area-vacation-rentals/"
     ]
   },
@@ -38,7 +38,7 @@ const guideFiles = [
     slug: "anna-maria-island-vacation-cost",
     file: path.join(projectRoot, "src", "guides", "anna-maria-island-vacation-cost.html"),
     requiredLinks: [
-      "/stays/affordable-vacation-rentals-florida-gulf-coast/",
+      "/stays/bradenton-vacation-rentals/",
       "/stays/extended-stay-vacation-rentals-florida/"
     ]
   },
@@ -55,7 +55,7 @@ const guideFiles = [
     file: path.join(projectRoot, "src", "guides", "best-time-visit-anna-maria-island.html"),
     requiredLinks: [
       "/stays/anna-maria-island-vacation-rentals/",
-      "/stays/anna-maria-island-beachfront-rentals/"
+      "/stays/large-group-vacation-rentals-bradenton/"
     ]
   },
   {

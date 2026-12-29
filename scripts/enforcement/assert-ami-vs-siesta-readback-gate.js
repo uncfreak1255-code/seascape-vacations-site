@@ -113,10 +113,6 @@ function main() {
     [
       "/stays/siesta-key-area-vacation-rentals/",
       "Verdict Siesta Key area stays"
-    ],
-    [
-      "/stays/anna-maria-island-beachfront-rentals/",
-      "Verdict Anna Maria Island beachfront rentals"
     ]
   ].forEach(([href, trackLabel]) => assertTrackedShortcut(source, href, trackLabel));
 

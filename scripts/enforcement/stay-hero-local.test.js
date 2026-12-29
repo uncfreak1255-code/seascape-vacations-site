@@ -4,7 +4,6 @@ const fs = require("node:fs");
 const path = require("node:path");
 
 const routes = [
-  "beach-house-rentals-florida-gulf-coast",
   "bradenton-vacation-rentals",
   "easter-vacation-rentals-florida-gulf-coast",
 ];

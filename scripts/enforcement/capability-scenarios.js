@@ -211,7 +211,7 @@ const SCENARIOS = [
         const routes = [
           "/stays/anna-maria-island-vacation-rentals/",
           "/stays/bradenton-vacation-rentals-near-beaches/",
-          "/stays/anna-maria-island-beachfront-rentals/"
+          "/stays/anna-maria-island-vacation-rentals/"
         ];
         const evidence = [];
         for (const route of routes) {

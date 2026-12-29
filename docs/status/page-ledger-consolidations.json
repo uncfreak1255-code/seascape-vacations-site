@@ -14,6 +14,27 @@
         "/property-management/increase-vacation-rental-bookings/"
       ],
       "note": "The hub carries the retired routes' intent. Keep #1242 and its 2027-01-11 verdict date intact, and treat this consolidation as a concurrent change."
+    },
+    {
+      "date": "2027-01-05",
+      "wave": "Stay Wave 1",
+      "approval": "Sawyer, 2026-12-29: \"Yes, retire them\" (12 zero-click stay pages, starting January 5)",
+      "destination": "per-route targets in scripts/redirects/retired-stays and docs/briefs/2027-01-stay-page-retirement.md",
+      "routes": [
+        "/stays/4-bedroom-vacation-rentals-florida/",
+        "/stays/affordable-vacation-rentals-florida-gulf-coast/",
+        "/stays/anna-maria-island-beachfront-rentals/",
+        "/stays/beach-house-rentals-florida-gulf-coast/",
+        "/stays/florida-gulf-coast-vacation-rentals/",
+        "/stays/family-vacation-rentals-anna-maria-island/",
+        "/stays/large-group-vacation-rentals-anna-maria-island/",
+        "/stays/kayaking-vacation-rentals-bradenton/",
+        "/stays/multigenerational-vacation-rentals-florida/",
+        "/stays/romantic-getaway-anna-maria-island/",
+        "/stays/week-long-vacation-rentals-florida/",
+        "/stays/bradenton-vacation-rentals-with-hot-tub/"
+      ],
+      "note": "Date is the approved start. Record the actual publish date as T in the brief. Keep-or-revert verdict due Monday 2027-02-08."
     }
   ]
 }

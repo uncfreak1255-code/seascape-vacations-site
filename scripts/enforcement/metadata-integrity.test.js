@@ -123,10 +123,6 @@ test("winner guide metadata and conversion markers stay decision-forward", () =>
   );
   assert.match(
     amiVsSiesta,
-    /Stay-base table Anna Maria Island beachfront rentals/
-  );
-  assert.match(
-    amiVsSiesta,
     /Stay-base table Siesta Key area stays/
   );
   assert.match(

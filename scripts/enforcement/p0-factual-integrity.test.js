@@ -407,7 +407,7 @@ test("P0 routes and professional-review quarantines remain intact", () => {
 const AMI_VSIESTA_GUIDE = "src/guides/anna-maria-island-vs-siesta-key.html";
 const NEAR_ISLAND_STAY_HREFS = [
   "/stays/anna-maria-island-vacation-rentals/",
-  "/stays/anna-maria-island-beachfront-rentals/"
+  "/stays/bradenton-vacation-rentals-near-beaches/"
 ];
 const NEAR_ISLAND_REFERRAL_PROMISES = [
   /Gulf-front/i,
@@ -458,7 +458,8 @@ test("AMI vs Siesta guide referrals to near-island stays do not promise beachfro
   const source = read(AMI_VSIESTA_GUIDE);
 
   assert.match(source, /\/stays\/anna-maria-island-vacation-rentals\//);
-  assert.match(source, /\/stays\/anna-maria-island-beachfront-rentals\//);
+  assert.match(source, /\/stays\/bradenton-vacation-rentals-near-beaches\//);
+  assert.doesNotMatch(source, /href[:=]\s*"\/stays\/anna-maria-island-beachfront-rentals\//, "retired beachfront page must stay unlinked");
 
   for (const lie of KNOWN_FALSE_NEAR_ISLAND_REFERRALS) {
     assert.ok(
@@ -478,20 +479,6 @@ test("AMI vs Siesta guide referrals to near-island stays do not promise beachfro
         assert.doesNotMatch(unit, pattern);
       }
     }
-  }
-
-  const beachfrontTitles = [
-    ...source.matchAll(/href:\s*"\/stays\/anna-maria-island-beachfront-rentals\/"[\s\S]*?title:\s*"([^"]+)"/g)
-  ].map((match) => match[1]);
-  const beachfrontLinkText = [
-    ...source.matchAll(/<a\b[^>]*href="\/stays\/anna-maria-island-beachfront-rentals\/"[^>]*>([\s\S]*?)<\/a>/g)
-  ].map((match) => match[1].replace(/<[^>]+>/g, "").trim());
-
-  assert.ok(beachfrontTitles.length > 0, "expected a conversion-kit title for the beachfront alternative page");
-  assert.ok(beachfrontLinkText.length > 0, "expected visible links to the beachfront alternative page");
-
-  for (const label of [...beachfrontTitles, ...beachfrontLinkText]) {
-    assert.match(label, /alternative/i);
   }
 
   assert.doesNotMatch(source, /small kids can wade without you hovering/i);

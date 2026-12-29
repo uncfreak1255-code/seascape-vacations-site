@@ -32,7 +32,6 @@ const priorityRoutes = new Set([
   "/property-management/vacation-rental-management-anna-maria-island/",
   "/property-management/vacation-rental-management-sarasota/",
   "/stays/anna-maria-island-vacation-rentals/",
-  "/stays/anna-maria-island-beachfront-rentals/",
   "/stays/vacation-rentals-near-anna-maria-island/",
   "/guides/bradenton-vs-sarasota/",
   "/guides/anna-maria-island-vs-siesta-key/",

@@ -242,7 +242,7 @@ module.exports = function(eleventyConfig) {
         fs.copyFileSync(source, target);
       }
     }
-    for (const fragment of ["owner-aliases", "reviews-canonical", "legacy-platform-aliases", "cms-probes", "retired-guides"]) {
+    for (const fragment of ["owner-aliases", "reviews-canonical", "legacy-platform-aliases", "cms-probes", "retired-guides", "retired-stays"]) {
       fs.appendFileSync(
         path.join(root, "_site", "_redirects"),
         "\n" + fs.readFileSync(path.join(root, "scripts", "redirects", fragment), "utf8")

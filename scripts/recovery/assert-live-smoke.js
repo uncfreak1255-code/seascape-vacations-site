@@ -14,6 +14,7 @@ const {
 const { checkLiveSite } = require("../live/check-live-site");
 const validateOwnerLiveSurface = require("./validate-owner-live-surface");
 const { OWNER_WAVE1_REDIRECT_TARGETS, requireOwnerWave1Hub, requireMarketReportNoindex } = require("./owner-wave1-live");
+const { STAY_WAVE1_REDIRECT_TARGETS } = require("./stay-wave1-live");
 const validateCardAirbnbRatings = require("./validate-card-airbnb-ratings");
 const {
   FEE_PASSAGE_INCLUDES,
@@ -59,6 +60,7 @@ const targets = [
   { path: "/owners/", status: 301, followRedirects: false, location: "/property-management/" },
   { path: "/owner/", status: 301, followRedirects: false, location: "/property-management/" },
   ...OWNER_WAVE1_REDIRECT_TARGETS,
+  ...STAY_WAVE1_REDIRECT_TARGETS,
   { path: "/list-your-property/", status: 301, followRedirects: false, location: "/property-management/" },
   { path: "/hero-mobile.webp", status: 200 },
   { path: "/hero-optimized.webp", status: 200 },
