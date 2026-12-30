@@ -20,7 +20,7 @@
       {%- endfor %}
     </tbody>
   </table>
-  <div class="day-stay"><p>{{ compare.stay.copy }}</p>{{ datesLink(compare.stay.slug, compare.stay.name, guideSlug, "photo_day_compare") }}</div>
+  <div class="day-stay"><p>{{ compare.stay.copy }}</p>{{ datesLink(compare.stay.slug, compare.stay.name, guideSlug, "photo_day_compare") }}<small>You'll see the full total before you pay.</small></div>
 </div></section>
 {% endmacro %}
 
@@ -48,7 +48,7 @@
 <div><a href="/properties/{{ home.slug }}/" data-track-event="guide_stay_click" data-guide-slug="{{ guideSlug }}" data-placement="photo_day" data-track-label="{{ home.name }}"><img src="/images/homes/{{ home.slug }}/{{ home.photo }}-800.webp" alt="" width="800" height="600" loading="lazy" decoding="async"><b>{{ home.name }}</b></a>
 <p>{% for p in properties %}{% if p.slug == home.slug %}{{ p.bedrooms }} bedrooms, sleeps {{ p.guests }}{% endif %}{% endfor %}</p><p>{{ home.why }}</p>{{ datesLink(home.slug, home.name, guideSlug, "photo_day") }}</div>
 {%- endfor %}
-</div><p class="day-all"><a href="/properties/">See all our homes in Bradenton and Sarasota</a></p></section>
+</div><p class="day-all">You'll see the full total before you pay. <a href="/properties/">See all our homes in Bradenton and Sarasota</a></p></section>
 </section>
 {% endmacro %}
 

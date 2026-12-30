@@ -52,6 +52,7 @@ Dog-beach searches belong to `/guides/pet-friendly-anna-maria-island/` and are n
 - The h1 becomes "The Best Beaches on Anna Maria Island", with "Before 10, Manatee. After 10, Coquina." as the bold line under it. Both approved by Sawyer on 2026-12-30.
 - The sun slider replaces the photo opening. In that day's review a fresh judge ranked the slider preview first.
 - The FAQ keeps its three answers and gains "Where is public beach access on Anna Maria Island?" and "What time do Anna Maria Island beaches close?". The visible text and the JSON-LD match.
+- Every safety sentence from the live page stays, including where children should swim and the water safety heading.
 - The Article JSON-LD headline follows the h1.
 - Title, description, canonical and og/twitter do not change.
 - Each beach appears once as a card. The map in every section, the chooser and the opening map go; one small map stays.

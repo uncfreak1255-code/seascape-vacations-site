@@ -35,12 +35,16 @@ test("src/assets/js/sun-day.js moves the page with the sun and pauses the water"
   await expect(sun).toHaveAttribute("aria-valuetext", "3:45pm");
   await page.locator(".day-pause").click();
   await expect(page.locator(".day-pause")).toHaveAttribute("aria-pressed", "true");
-  await expect(page.locator(".day-pause")).toHaveText("Move the water");
+  for (const link of await page.locator(".day-homes a, .day-stay a").all()) await link.click({ trial: true });
 });
 
 test("the sun holds still for readers who ask for less motion", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto(GUIDE);
   await expect(page.locator(".day-pause")).toBeHidden();
-  await expect(page.locator("#pg-1")).toBeVisible();
+  const sun = page.locator(".day-dial input");
+  await sun.focus();
+  await page.keyboard.press("ArrowRight");
+  await page.keyboard.press("ArrowRight");
+  await expect(page.locator('.day-dial a[href="#pg-2"]')).toHaveAttribute("aria-current", "true");
 });

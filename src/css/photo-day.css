@@ -21,7 +21,7 @@
 .day-dial ol { position: relative; height: 24px; margin: 0; padding: 0; list-style: none; }
 .day-dial li { position: absolute; left: calc(14px + var(--p) * (100% - 28px)); transform: translateX(-50%); margin: 0; }
 .day-dial li:first-child { transform: translateX(-14px); } .day-dial li:last-child { transform: translateX(calc(-100% + 14px)); }
-.guide-v4 .day-dial a { display: block; padding: 2px 0 10px; color: #FFFFFF; font: 600 13px/1.3 var(--g-sans); letter-spacing: -.01em; text-decoration: none; white-space: nowrap; }
+.guide-v4 .day-dial a { display: block; box-sizing: border-box; min-width: 44px; min-height: 44px; margin-top: -8px; padding: 10px 0 17px; text-align: center; color: #FFFFFF; font: 600 13px/1.3 var(--g-sans); letter-spacing: -.01em; text-decoration: none; white-space: nowrap; }
 .guide-v4 .day-dial a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
 .day-on .day-pause:not([hidden]) { display: grid; place-items: center; position: absolute; z-index: 3; top: 16px; right: 16px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgb(8 58 140 / .45); color: #FFFFFF; cursor: pointer; }
 .day-pause span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
@@ -29,7 +29,7 @@
 .day-pause[aria-pressed="true"] i { width: 0; height: 0; border-width: 7px 0 7px 12px; border-color: transparent transparent transparent #FFFFFF; margin-left: 3px; }
 
 .day-open, .day-stop { position: relative; z-index: 2; box-sizing: border-box; max-width: 1360px; margin: 0 auto; padding: 0 20px; pointer-events: none; }
-.day-open > *, .day-card, .day-sheet, .day-say { pointer-events: auto; }
+.day-open > *, .day-card, .day-sheet, .day-say, .day-homes { pointer-events: auto; }
 .day-open { min-height: 100svh; padding-top: 22px; }
 .guide-v4 .day h1 { margin: 0; color: #FFFFFF; font: 800 clamp(28px, 9.4vw, 56px)/1 var(--g-sans); letter-spacing: -.055em; }
 .guide-v4 .day-open .day-lead { max-width: none; margin-top: 14px; font: 800 clamp(20px, 6vw, 28px)/1.15 var(--g-sans); letter-spacing: -.035em; }
@@ -58,7 +58,7 @@
 .day-sheet small { display: block; margin-top: 2px; color: #5F6368; font-size: 14px; font-weight: 500; }
 .guide-v4 .day-sheet tbody a { color: #1B1B1B; }
 .day-stay { display: grid; gap: 14px; justify-items: start; margin-top: 8px; padding-top: 20px; border-top: 1px solid #E4E4E4; }
-.day-stay p { margin: 0; }
+.day-stay p { margin: 0; } .day-stay small { color: #5F6368; font-size: 14px; }
 .guide-v4 .day-dates { display: inline-flex; align-items: center; justify-content: center; align-self: flex-start; min-height: 48px; padding: 0 22px; border-radius: 99px; background: #1B1B1B; color: #FFFFFF; font: 600 16px/1.2 var(--g-sans); text-decoration: none; transition: transform 120ms cubic-bezier(.23,1,.32,1); }
 .guide-v4 .day-dates:active { transform: scale(.97); }
 
@@ -74,7 +74,7 @@
 @media (hover: hover) and (pointer: fine) { .day-homes a:hover img { transform: scale(1.03); } }
 .day a:focus-visible, .day button:focus-visible { outline: 3px solid #FFFFFF; outline-offset: 3px; } :is(.day-card, .day-sheet, .day-homes) a:focus-visible { outline-color: #1F6AE0; } .day-homes a:first-child:focus-visible { outline-offset: -3px; }
 @media not all and (min-width: 900px) {
-  .day-dial li { opacity: 0; } .day-dial li:has([aria-current]), .day-dial li:focus-within { opacity: 1; }
+  .day-dial li { opacity: 0; pointer-events: none; } .day-dial li:has([aria-current]), .day-dial li:focus-within { opacity: 1; pointer-events: auto; }
   .day-dial ol::before { content: ''; } .day-hint { position: absolute; inset: auto 0 0; text-align: center; font: 600 14px/24px var(--g-sans); opacity: 0; transition: opacity 200ms; pointer-events: none; } .is-start .day-hint { opacity: 1; } .is-start li { opacity: 0 !important; }
   .day-say { margin-bottom: 56svh; } .is-home .day-say { margin-bottom: 40px; }
   .day-stop:has(.day-say) { padding-top: 46svh; }
@@ -103,7 +103,7 @@
   .day-sheet table { margin-top: 28px; }
   .day-sheet :is(th, td) { padding: 16px 28px 16px 0; font-size: 17px; }
   .day-sheet small, .day-sheet thead th { font-size: 15px; }
-  .day-stay { grid-template-columns: 1fr auto; align-items: center; }
+  .day-stay { grid-template-columns: 1fr auto; align-items: center; } .day-stay small { grid-column: 1 / -1; margin-top: -8px; justify-self: end; }
 }
 .day-after { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
 .guide-v4 .day-after h2 { font: 800 36px/1.02 var(--g-sans); letter-spacing: -.045em; }

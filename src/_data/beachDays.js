@@ -17,7 +17,7 @@ module.exports = {
     stops: [
       {
         id: 'pg-1', hour: 9.25, dial: 'Manatee', name: 'Manatee Beach', title: 'Be parked at Manatee Beach before 10',
-        copy: 'Restrooms, showers, food, picnic tables and a playground. Lifeguards from 9am to 5pm.',
+        copy: 'Restrooms, showers, food, picnic tables and a playground. Lifeguards from 9am to 5pm. Check the flag on the tower, and keep young children within arm’s reach.',
         facts: [
           ['Best for', '<a href="/guides/family-vacation-anna-maria-island/">Kids</a>. The playground, café and lifeguards are all beside the sand'],
           ['Parking', 'Free. About 200 spaces, full by 10am on peak-season weekends. It can flood after summer rain'],
@@ -65,7 +65,7 @@ module.exports = {
       {
         id: 'pg-5', hour: 18.5, dial: 'Sunset', name: 'Bean Point', say: ['Bean Point for sunset.', 'Not for swimming.'], title: 'Do not plan to swim here',
         lead: 'Come for the light and the shells.',
-        copy: 'The bay and the Gulf meet here and the currents are dangerous. <a href="https://www.heraldtribune.com/story/news/local/2025/09/05/anna-maria-island-posts-no-swim-signs-at-bean-point-beach/85975171007/">Three people drowned near here in August 2025</a>. The <a href="https://amisun.com/anna-maria-the-year-in-review-4/">signs the city put up that September</a> read “Warning. Dangerous Currents. Swim at Your Own Risk. No Lifeguards.”',
+        copy: 'The bay and the Gulf meet at this point and the currents are dangerous. <a href="https://www.heraldtribune.com/story/news/local/2025/09/05/anna-maria-island-posts-no-swim-signs-at-bean-point-beach/85975171007/">Three people drowned near here in August 2025</a>. The <a href="https://amisun.com/anna-maria-the-year-in-review-4/">signs the city put up that September</a> read “Warning. Dangerous Currents. Swim at Your Own Risk. No Lifeguards.” Take children to swim at Manatee Beach or Coquina Beach, where there are lifeguards.',
         photo: photo('bean-point', 'White sand and sea oats at Bean Point', 'Gzzz', 'Anna_Maria_Bean_Point_Beach.jpg', BY_SA_4),
         facts: [['Parking', 'A little free street parking, about a 10 minute walk away'], ['Bring', 'Everything. There are no restrooms, no shade and no lifeguards'], ['Skip it if', 'Anyone in the group wants to get in the water']],
       },

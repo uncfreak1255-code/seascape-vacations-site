@@ -246,14 +246,16 @@ void main(){
   range.addEventListener('pointerdown', () => { clearTimeout(letGo); dragging = held = true; wake(); });
   for (const e of ['pointerup', 'pointercancel']) range.addEventListener(e, () => { release(450); range.blur(); });
   range.addEventListener('input', () => { held = true; if (!dragging) release(700); scrollTo({ top: yAt(+range.value), behavior: 'instant' }); wake(); });
-  pause.hidden = still.matches;
-  pause.addEventListener('click', () => { running = !running; pause.setAttribute('aria-pressed', String(!running)); pause.querySelector('span').textContent = running ? 'Pause the water' : 'Move the water'; wake(); });
+  /* With less motion the hour snaps from stop to stop, so each key press moves one stop. */
+  const calm = () => { pause.hidden = still.matches; range.step = still.matches ? '1' : '.02'; };
+  calm();
+  pause.addEventListener('click', () => { running = !running; pause.setAttribute('aria-pressed', String(!running)); wake(); });
   if (matchMedia('(hover: hover)').matches) day.addEventListener('pointermove', (e) => { const r = stage.getBoundingClientRect(); ptr = [(e.clientX - r.left) / w, 1 - (e.clientY - r.top) / h]; }, { passive: true });
   addEventListener('scroll', wake, { passive: true });
   addEventListener('resize', () => { size(); measure(); wake(); });
   addEventListener('load', () => { measure(); wake(); });
   document.addEventListener('visibilitychange', wake);
-  still.addEventListener('change', () => { running = !still.matches; pause.hidden = still.matches; wake(); });
+  still.addEventListener('change', () => { running = !still.matches; calm(); wake(); });
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; wake(); }).observe(day);
   new ResizeObserver(() => { measure(); }).observe(day);
   document.documentElement.classList.add('day-on');
