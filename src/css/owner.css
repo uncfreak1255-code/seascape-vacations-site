@@ -10,13 +10,7 @@
 .g-owner-hero .g-label{margin-bottom:16px;color:var(--g-rule)}
 .guest-site .g-owner-hero .g-owner-lede{font-size:17px;line-height:1.55;max-width:48ch;margin:24px 0 32px;color:var(--g-paper)}
 .guest-site .g-owner-hero-caption{margin:32px 0 0;font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--g-rule)}
-.g-owner-editorial-proof{grid-column:1;grid-row:2;max-width:600px;margin:0}
-.g-owner-editorial-proof img{display:block;width:100%;height:234px;object-fit:cover;border-radius:12px}
-.g-owner-editorial-proof .g-photo-unavailable{height:234px;border-radius:12px}
-.g-owner-editorial-proof figcaption{margin-top:9px;font-size:12px;line-height:1.4;color:var(--g-muted)}
 .g-owner-actions{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}
-.g-owner-phone{display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:500;text-decoration:underline;text-underline-offset:5px}
-.g-owner-phone:hover{color:var(--g-accent)}
 /* Review panel: light Direction A card directly in the hero, 1-step 3-field form. */
 .g-owner-review{grid-column:2;grid-row:1;align-self:end;width:100%;scroll-margin-top:24px;background:var(--g-bg);color:var(--g-ink);border:1px solid var(--g-line-control);border-radius:12px;padding:24px}
 .g-owner-hero .g-owner-review>.g-label{margin-bottom:8px;color:var(--g-muted)}
@@ -53,8 +47,8 @@ html.sv-js .g-owner-form .owner-heard-about-prompt:not(.is-open){display:none}
 }
 .guest-site .g-lander .owner-form-authority input:focus-visible{outline:2px solid var(--g-accent);outline-offset:2px}
 .g-owner-review-foot a{color:var(--g-ink)}
-.g-owner-three p a,.g-owner-switchers p a,.g-owner-faq details p a,.g-owner-review-foot a{text-decoration:underline;text-underline-offset:4px}
-.g-owner-three p a:hover,.g-owner-switchers p a:hover,.g-owner-faq details p a:hover{color:var(--g-accent)}
+.g-owner-faq details p a{text-decoration:underline;text-underline-offset:4px}
+.g-owner-faq details p a:hover{color:var(--g-accent)}
 /* Sections */
 .g-owner-section{padding:76px 0;border-bottom:1px solid var(--g-rule)}
 .g-owner-section-last{border-bottom:0}
@@ -66,9 +60,6 @@ html.sv-js .g-owner-form .owner-heard-about-prompt:not(.is-open){display:none}
 .g-owner-rows li>span{font:36px/1 'Instrument Serif',Georgia,serif;color:var(--g-accent)}
 .g-owner-rows h3{font-size:26px;margin:0 0 8px}
 .g-owner-rows p{margin:0;max-width:64ch}
-.g-owner-three{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;border-top:1px solid var(--g-ink);padding-top:28px}
-.g-owner-three h3{font-size:28px;margin:0 0 10px}
-.g-owner-three p{margin:0}
 .g-owner-fee h2{max-width:16em;margin:0 0 18px}
 .g-owner-fee h3{margin:28px 0 10px}
 .g-owner-fee p{max-width:68ch}
@@ -83,15 +74,9 @@ html.sv-js .g-owner-form .owner-heard-about-prompt:not(.is-open){display:none}
 .g-owner-fee .g-owner-actions{margin:8px 0 20px}
 .g-owner-fee .g-owner-links{max-width:none}
 .g-owner-links{display:flex;flex-wrap:wrap;gap:8px 32px;margin:16px 0 0!important;font-size:14px}
-.g-owner-two{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:start}
-.g-owner-two .g-owner-lede{margin-top:0}
-.g-owner-two .g-owner-actions{margin-top:28px}
 .g-owner-checklist{list-style:none;margin:0;padding:0;border-top:1px solid var(--g-ink)}
 .g-owner-checklist li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:16px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--g-rule);font-size:15px}
 .g-owner-checklist li span{font:26px/1 'Instrument Serif',Georgia,serif;color:var(--g-accent)}
-.g-owner-switchers{background:var(--g-soft);border:1px solid var(--g-rule);padding:24px 28px;margin:0 0 48px;font-size:14px}
-.g-owner-switchers .g-label{margin-bottom:8px}
-.g-owner-switchers p{margin:0}
 .g-owner-index{display:grid;grid-template-columns:1fr 1fr;gap:64px;margin-top:64px}
 .g-owner-index .g-label{margin-bottom:14px}
 .g-owner-index ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--g-ink)}
@@ -111,16 +96,12 @@ html.sv-js .g-owner-form .owner-heard-about-prompt:not(.is-open){display:none}
 .g-owner-faq details[open] summary::after{content:"\2013"}
 .g-owner-faq details p{font-size:14px;margin:0;padding:0 0 22px 38px;max-width:60ch}
 @media(max-width:1050px){
-.g-owner-editorial-proof{grid-column:1;grid-row:2}
-.g-owner-three{grid-template-columns:1fr 1fr}
 }
 @media(max-width:700px){
 .g-owner-hero>.g-wrap{grid-template-rows:auto minmax(124px,auto) calc(32px + 12px * 1.55)}
 .g-owner-hero{min-height:calc(100svh - 92px);padding:36px 0 24px}
 .guest-site .g-owner-hero h1{max-width:none;font-size:44px}
 .guest-site .g-owner-hero .g-owner-lede{font-size:15px;margin:16px 0 24px}
-.g-owner-editorial-proof img{height:210px}
-.g-owner-editorial-proof .g-photo-unavailable{height:210px}
 .g-owner-review{padding:20px}
 .g-owner-form-actions{flex-direction:column;align-items:stretch}
 .guest-site .g-owner-form .g-button{width:100%}
@@ -130,8 +111,7 @@ html.sv-js .g-owner-form .owner-heard-about-prompt:not(.is-open){display:none}
 .g-owner-rows li{grid-template-columns:44px minmax(0,1fr);gap:16px;padding:22px 0}
 .g-owner-rows li>span{font-size:30px}
 .g-owner-rows h3{font-size:24px}
-.g-owner-three,.g-owner-two,.g-owner-index{grid-template-columns:1fr;gap:32px}
-.g-owner-three h3{font-size:26px}
+.g-owner-index{grid-template-columns:1fr;gap:32px}
 .g-owner-fee-table thead{display:none}
 .g-owner-fee-table,.g-owner-fee-table tbody,.g-owner-fee-table tr,.g-owner-fee-table td{display:block;width:100%}
 .g-owner-fee-table caption{display:block;width:100%}

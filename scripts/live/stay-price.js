@@ -11,7 +11,7 @@ function check(condition, reason) {
 // Prefer a week to exercise discounts. Don't assume that all homes have the same open dates.
 function selectStay(days, today, maxNights) {
   const calendar = days.map(day => ({
-    date: day.date, isAvailable: day.open === true, minimumStay: day.minimumStay,
+    date: day.date, isAvailable: day.open === true, minimumStay: day.minimumStay, maximumStay: day.maximumStay,
     closedOnArrival: day.checkIn !== true, closedOnDeparture: day.checkOut !== true
   }));
   const lengths = Array.from({length: Math.min(maxNights, 60)}, (_, i) => i + 1);

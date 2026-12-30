@@ -225,7 +225,7 @@ test('owner editorial photo keeps the hero and review action steady while loadin
   await registerStableNetwork(page);
   let release;
   const ready = new Promise(resolve => { release = resolve; });
-  await page.route(/\/images\/homes\/dockside-dreams\/04(?:-800)?\.webp$/, async route => {
+  await page.route(/\/images\/homes\/dockside-dreams\/02(?:-800)?\.webp$/, async route => {
     await ready;
     await route.continue();
   });

@@ -26,11 +26,14 @@ can win. An effect belongs only when it is the answer.
    person's life and one that would work as plain text.
 5. **Drop the weak ones.** An idea goes if a competitor could use it by swapping
    the logo, it needs explaining, it is only a look, it asks for work before
-   giving anything, or it impresses a designer without helping the person.
+   giving anything, or it impresses a designer without helping the person. It also
+   goes if it needs a "made-up" or "example" label to be honest: use a real one or
+   leave it out. A guide's worked example that helps the reader plan is fine.
 6. **Build the best two or three.** Each gets at most one memorable interaction,
    and that interaction answers the worry. Everything else stays quieter.
 7. **Show before you ask.** The first phone screen gives a true, useful answer
-   before any field, button or claim about us.
+   before any field, button or claim about us. On an owner acquisition page the
+   useful answer is what we do and the homes we run, and one field may sit beside it.
 8. **Write headlines to the worry, in plain words.** Say what the person is
    wondering, or answer it. Leave out the topic label and the slogan. A guide's visible
    headline may change; its search title, description and facts stay as they are.
@@ -41,7 +44,8 @@ can win. An effect belongs only when it is the answer.
 10. **Get a fresh judge.** Give an agent that has not seen the work the current
     page and each new version, unlabeled and in mixed order, on phone and
     desktop. For each it answers: What is this? What would you do next? What do
-    you remember? Set beside two live pages, does it read as the same site?
+    you remember? What does each section tell you, in one sentence, and would a
+    leading company in this business run it? Cut any section it cannot explain. Set beside two live pages, does it read as the same site?
     Then it picks the one that helps the three people most and
     says why. The current page can win. If what it remembers is a color or an
     effect, go back to step 4.
