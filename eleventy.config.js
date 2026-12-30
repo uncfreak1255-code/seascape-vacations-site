@@ -242,7 +242,7 @@ module.exports = function(eleventyConfig) {
         fs.copyFileSync(source, target);
       }
     }
-    for (const fragment of ["owner-aliases", "reviews-canonical", "cms-probes", "retired-guides"]) {
+    for (const fragment of ["owner-aliases", "reviews-canonical", "legacy-platform-aliases", "cms-probes", "retired-guides"]) {
       fs.appendFileSync(
         path.join(root, "_site", "_redirects"),
         "\n" + fs.readFileSync(path.join(root, "scripts", "redirects", fragment), "utf8")
@@ -277,7 +277,6 @@ module.exports = function(eleventyConfig) {
     require("./scripts/fonts/fallbacks").writeFontFallbacks(root);
   });
 
-  // Simple title filter - just appends site name if not already there
   eleventyConfig.addFilter("propertySchemaAmenities", require("./scripts/regenerate-property-surfaces").renderSchemaAmenityLabels);
   eleventyConfig.addFilter("propertyAmenityItems", require("./scripts/property-amenity-items").propertyAmenityItems);
   eleventyConfig.addFilter("propertyAmenityGroups", require("./scripts/property-amenity-items").propertyAmenityGroups);
@@ -315,7 +314,6 @@ module.exports = function(eleventyConfig) {
     return `${title} | Seascape Vacations`;
   });
   
-  // Simple description filter - provides fallback
   eleventyConfig.addFilter("seoDescription", function(description) {
     if (!description) return "Luxury vacation rentals on Florida's Gulf Coast. Book direct and save.";
     return description;

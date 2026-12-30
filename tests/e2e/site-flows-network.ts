@@ -1,5 +1,6 @@
 // Local-only network fixture for site-flows.e2e.ts: every request is answered here or blocked.
 import path from "node:path";
+import { readFileSync } from "node:fs";
 import type { Browser } from "@e2e-dev/web";
 
 export type AvailabilityReply = {
@@ -37,14 +38,9 @@ export function createNetworkState(): NetworkState {
   };
 }
 
-export const properties = [
-  "dockside-dreams",
-  "the-oasis",
-  "sarasota-luxe",
-  "river-house",
-  "bradenton-pool-home",
-  "blue-house",
-];
+export const properties: string[] = JSON.parse(
+  readFileSync("src/_data/properties-fallback.json", "utf8")
+).map((home: { slug: string }) => home.slug);
 
 /** Fixes the page's clock at 2026-10-04 so trip dates never fall into the past. */
 export async function installFixtureClock(browser: Browser) {
@@ -86,6 +82,11 @@ export async function installLocalOnlyRoutes(browser: Browser, state: NetworkSta
     }
 
     if (isLocal && url.pathname === "/.netlify/functions/booking-availability") {
+      // The month calendar preloads on the first scroll. It is not a stay check, so it must not use up a stay reply.
+      if (url.searchParams.has("home")) {
+        await route.fulfill({ json: { ok: true, days: [] } });
+        return;
+      }
       state.availabilityCalls.push(url.href);
       const reply = state.availabilityReplies.shift() ?? { bookable: true, reason: null, minimumStay: 2 };
       await reply.hold;

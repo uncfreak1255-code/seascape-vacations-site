@@ -131,9 +131,6 @@ function withConversionTrackingStubs(callback) {
   }
 }
 
-function loadConversionTrackingWithStubs() {
-  return withConversionTrackingStubs(({ api }) => api);
-}
 
 test("shared guide conversion kit exposes savings, stay, repeat-stay, and email capture modules", () => {
   const partialPath = path.join(projectRoot, "src", "_includes", "partials", "guide-conversion-kit.njk");

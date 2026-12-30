@@ -1,8 +1,8 @@
 # Homepage focused property deck
 
-- lifecycle: active
+- lifecycle: completed
 - task scope: approved After A property collection on `/`; `src/index.njk`, `src/_includes/partials/home-deck-controls.njk`, `src/assets/js/home-deck.js`
-- completion or successor: native-library blocker repaired; Sawyer authorized homepage-only baseline refresh and merge when verified on November 13, 2026; photo viewer excluded; final release evidence belongs to the PR
+- completion or successor: Source merged in #951, #965 and #1143. Native-library blocker repaired; Sawyer authorized homepage-only baseline refresh and merge when verified on November 13, 2026; photo viewer excluded; final release evidence belongs to the PR
 - source files likely to change:
   - `src/index.njk`
   - `src/_includes/layouts/guest.njk`

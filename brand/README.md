@@ -80,7 +80,7 @@ Each type exists to help its reader make one decision. Lead with the answer to i
 
 ## Voice
 
-This kit sets only how a document looks. Wording follows the site's `docs/style/` and the Hub's `context/voice-examples.md`.
+This kit sets only how a document looks. Before writing a letter, email or post for a guest or owner, read [Would they repeat it?](../docs/style/would-they-repeat-it.md). Wording also follows the site's `docs/style/` and the Hub's `context/voice-examples.md`.
 
 ## Checking your work
 

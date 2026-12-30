@@ -1,6 +1,7 @@
 # Bradenton vs Sarasota: approved full-article rollout
 
-- lifecycle: active
+- lifecycle: completed
+- completion or successor: Source merged in #819 and #820.
 - task scope: Publish the approved Compound Writing copy in Sawyer's selected October 27 Waterline A layout on this existing comparison route; preserve SEO and booking contracts through normal review and publication.
 - mutation owner and sole merger: Codex chat 01a17ebb-5b0b-73b2-8874-810ec98c2bac.
 

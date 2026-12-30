@@ -45,19 +45,32 @@ test("guides hub surfaces the stranded guide and stay clusters instead of cappin
   assert.equal(guidesHub.includes("loop.index <= 3"), false);
 });
 
-test("owner hub links to the long-tail owner pages that were previously orphaned", () => {
+test("owner hub folds retired operations intent into stable section anchors", () => {
   const ownerHub = ["src/property-management/index.njk", "src/_includes/partials/owner-hub-operations-links.njk"]
     .map((file) => fs.readFileSync(path.join(projectRoot, file), "utf8"))
     .join("\n");
 
   for (const marker of [
     "/property-management/new-vacation-rental-owner-guide-florida/",
-    "/property-management/increase-vacation-rental-bookings/",
-    "/property-management/vacation-rental-cleaning-services-florida/",
-    "/property-management/vacation-rental-guest-screening/",
     "/property-management/buy-vacation-rental-property-florida/"
   ]) {
     assert.equal(ownerHub.includes(marker), true, `owner hub missing ${marker}`);
+  }
+
+  const serviceRows = fs.readFileSync(path.join(projectRoot, "src", "_includes", "partials", "owner-hub-service-rows.njk"), "utf8");
+  for (const id of ["listing", "pricing", "guest-screening", "cleaning-maintenance", "payouts"]) {
+    assert.equal(serviceRows.includes(`id="${id}"`), true, `service rows missing anchor ${id}`);
+  }
+
+  for (const retired of [
+    "vacation-rental-cleaning-services-florida",
+    "vacation-rental-maintenance-florida",
+    "vacation-rental-marketing-florida",
+    "vacation-rental-guest-screening",
+    "maximize-vacation-rental-income-florida",
+    "increase-vacation-rental-bookings"
+  ]) {
+    assert.equal(ownerHub.includes(retired), false, `owner hub still links retired ${retired}`);
   }
 
   assert.equal(
@@ -76,8 +89,7 @@ test("remaining orphan guides, stays, and owner scenarios are routed into the hu
     "/guides/bradenton-insider-guide/",
     "/guides/snowbirds-guide-extended-stays-florida/",
     "5-bedroom-vacation-rentals-florida",
-    "vacation-rentals-sleeps-16-florida",
-    "vacation-rentals-with-outdoor-grill"
+    "vacation-rentals-sleeps-16-florida"
   ]) {
     assert.equal(guidesHub.includes(marker), true, `guides hub still missing ${marker}`);
   }
@@ -87,7 +99,6 @@ test("remaining orphan guides, stays, and owner scenarios are routed into the hu
     "/property-management/switch-from-airbnb-self-manage/",
     "/property-management/vacation-rental-interior-design-florida/",
     "/property-management/vacation-rental-licensing-florida/",
-    "/property-management/vacation-rental-maintenance-florida/",
     "/property-management/vacation-rental-management-siesta-key/",
     "/property-management/vacation-rental-photography-florida/",
     "/property-management/vrbo-management-services-florida/",
@@ -123,7 +134,7 @@ test("strong guide pages link to the selected indexation rescue targets", () => 
 
   for (const marker of [
     "/property-management/condo-rental-management-florida/",
-    "/property-management/vacation-rental-maintenance-florida/"
+    "/property-management/#cleaning-maintenance"
   ]) {
     assert.equal(marketReport.includes(marker), true, `market report missing ${marker}`);
   }

@@ -11,7 +11,7 @@ function check(condition, reason) {
 // Prefer a week to exercise discounts. Don't assume that all homes have the same open dates.
 function selectStay(days, today, maxNights) {
   const calendar = days.map(day => ({
-    date: day.date, isAvailable: day.open === true, minimumStay: day.minimumStay,
+    date: day.date, isAvailable: day.open === true, minimumStay: day.minimumStay, maximumStay: day.maximumStay,
     closedOnArrival: day.checkIn !== true, closedOnDeparture: day.checkOut !== true
   }));
   const lengths = Array.from({length: Math.min(maxNights, 60)}, (_, i) => i + 1);
@@ -74,8 +74,9 @@ function comparePrice({before, total}, {heading, phone, note}) {
     const displayed = text.replace(/\s+/g, " ").match(/\$[\d,.]+ before taxes/)?.[0];
     check(displayed === expected, where + " expected " + expected + ", observed " + (displayed || "no subtotal"));
   }
-  const shown = note.match(/\$[\d,.]+ with taxes/)?.[0];
-  check(shown === money(total) + " with taxes", "expected " + money(total) + " with taxes, observed " + (shown || "no total"));
+  // The total moved from the note into the heading, at the size of the first price.
+  const shown = (heading + " " + note).replace(/\s+/g, " ").match(/(\$[\d,.]+) (?:Total )?with taxes/)?.[1];
+  check(shown === money(total), "expected " + money(total) + " with taxes, observed " + (shown || "no total"));
 }
 
 module.exports = { selectStay, checkoutPrice, comparePrice, money, check, PricingError };

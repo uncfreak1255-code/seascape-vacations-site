@@ -100,3 +100,14 @@ test("legacy generation without randomUUID also survives the privacy filter", ()
   assert.match(sessionId, /^svs_[a-z-]+$/);
   assert.equal(window.seascapeSanitizeAnalyticsPayload({ sessionId }).sessionId, sessionId);
 });
+
+test("owner first-touch capture stays off GA4 and never invents a client id", () => {
+  const source = fs.readFileSync(path.join(__dirname, "../../src/assets/js/owner-first-touch.js"), "utf8");
+  assert.doesNotMatch(source, /\bgtag\b/);
+  assert.doesNotMatch(source, /\bdataLayer\b/);
+  assert.doesNotMatch(source, /\bseascapeTrackEvent\b/);
+  assert.doesNotMatch(source, /client[_-]?id/i);
+  assert.doesNotMatch(source, /\bGA4\b/);
+  assert.match(source, /sv_owner_first_touch/);
+  assert.match(source, /landing_path/);
+});

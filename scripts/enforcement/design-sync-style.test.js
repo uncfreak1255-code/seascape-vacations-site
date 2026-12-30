@@ -15,7 +15,7 @@ const result = spawnSync(process.execPath, ['scripts/design/design-sync/build.js
 
 test('standalone design export carries the canonical style dependencies', () => {
   assert.equal(result.status, 0, result.stderr || result.stdout);
-  for (const name of ['writing-style-guide.md', 'voice.md', 'banned-patterns.md', 'approved-examples.md']) {
+  for (const name of ['writing-style-guide.md', 'voice.md', 'banned-patterns.md', 'approved-examples.md', 'would-they-repeat-it.md']) {
     assert.ok(fs.existsSync(path.join(root, out, 'waterline', name)), `Export dependency missing: ${name}`);
     assert.equal(exported(name), source(`docs/style/${name}`));
   }
@@ -112,9 +112,6 @@ test('preview cards define --g-sans and ship the Plus Jakarta face', () => {
   assert.match(synced('waterline', 'fonts.css'), /--g-accent:#1b1b1b/i);
   assert.match(synced('preview', 'nav.html'), /\.g-homepage \.g-header\{height:80px/, 'header card must inline shell-v4.css');
   assert.match(synced('waterline', 'tokens.css'), /--wl-sky-sunset:[^;]+; \/\* @kind color/);
-  assert.throws(() => {
-    assert.match('', /--g-sans:"Plus Jakarta Sans"/, 'empty preview must fail');
-  }, /empty preview must fail/);
 });
 
 test('_sync-push.json holds DesignSync-ready arguments matching the manifest', () => {

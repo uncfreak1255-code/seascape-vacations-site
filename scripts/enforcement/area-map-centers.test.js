@@ -28,17 +28,16 @@ function miles(a, b) {
   return 2 * R * Math.asin(Math.sqrt(s));
 }
 
-test("an empty house-coordinate map fails the area-map contract", () => {
-  assert.throws(() => {
-    assert.ok(Object.keys({}).length > 0, "house coordinates required");
-  }, /house coordinates required/);
-});
 
 test("each mapped home sits inside its one-mile general-area circle", () => {
   assert.deepEqual(Object.keys(HOUSE).sort(), [...MAPPED_SLUGS].sort(), "house coordinates required");
   for (const [slug, house] of Object.entries(HOUSE)) {
     const row = locations[slug];
     assert.ok(row && row.center, `${slug}: missing map center`);
+    assert.ok(
+      Number.isInteger(row.zoom) && row.zoom >= 12 && row.zoom <= 13,
+      `${slug}: zoom must be 12 or 13 for island/beach context (got ${row.zoom})`
+    );
     const distance = miles(house, row.center);
     assert.ok(
       distance > 0.05,

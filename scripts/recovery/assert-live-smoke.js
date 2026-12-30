@@ -13,6 +13,7 @@ const {
 } = require("./live-smoke-rendered-checks");
 const { checkLiveSite } = require("../live/check-live-site");
 const validateOwnerLiveSurface = require("./validate-owner-live-surface");
+const { OWNER_WAVE1_REDIRECT_TARGETS, requireOwnerWave1Hub, requireMarketReportNoindex } = require("./owner-wave1-live");
 const validateCardAirbnbRatings = require("./validate-card-airbnb-ratings");
 const {
   FEE_PASSAGE_INCLUDES,
@@ -57,6 +58,7 @@ const targets = [
   { path: "/property-owners/", status: 301, followRedirects: false },
   { path: "/owners/", status: 301, followRedirects: false, location: "/property-management/" },
   { path: "/owner/", status: 301, followRedirects: false, location: "/property-management/" },
+  ...OWNER_WAVE1_REDIRECT_TARGETS,
   { path: "/list-your-property/", status: 301, followRedirects: false, location: "/property-management/" },
   { path: "/hero-mobile.webp", status: 200 },
   { path: "/hero-optimized.webp", status: 200 },
@@ -165,7 +167,7 @@ function validateTargetResponse(target, response) {
     validateOwnerLiveSurface(response.body, { requireIncludes, requireExcludes });
     requireIncludes("/property-management/ live-smoke fee passage", response.body, FEE_PASSAGE_INCLUDES);
     requireExcludes("/property-management/ live-smoke fee numbers", response.body, FEE_PASSAGE_EXCLUDES);
-    requireIncludes("/property-management/ Sarasota Airbnb link", response.body, ['href="/property-management/airbnb-management-services-sarasota/"']);
+    requireOwnerWave1Hub(response.body);
     assertNoPublishedFeeNumbers(response.body);
     assertNoPublishedOwnerAdminFee(response.body, target.path);
   }
@@ -234,6 +236,7 @@ function validateTargetResponse(target, response) {
   if (target.path === "/guides/florida-gulf-coast-vacation-rental-market-report-2026/") {
     requireIncludes(target.path, response.body, ["Numeric findings are withheld"]);
     requireExcludes(target.path, response.body, ["from five", "545 confirmed", "value of this small dataset", "records the fixed dataset and method"]);
+    requireMarketReportNoindex(response.body);
   }
 
   if (target.path === "/guides/bradenton-vs-sarasota-restaurants/") {

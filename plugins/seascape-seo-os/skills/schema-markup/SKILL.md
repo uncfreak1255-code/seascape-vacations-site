@@ -17,8 +17,8 @@ separate outcomes.
   ratings, amenities, prices, dates, or content to fill schema fields.
 - Preserve entity identifiers and avoid conflicting duplicate markup. Use
   `@graph` when it helps relate multiple entities.
-- Property facts belong to `src/_data/properties-fallback.json` and its
-  regeneration path. Owner claims belong to `src/_data/ownerProofAssets.json`.
+- Read property facts from `src/_data/properties-fallback.json`. Regeneration builds paid pool-heat wording from `src/_data/poolHeatPolicy.json` through `src/_data/poolHeat.js`.
+- Owner claims belong to `src/_data/ownerProofAssets.json`.
 - Check current official Google requirements for the targeted rich result;
   examples are not an eligibility contract. Do not recommend HowTo rich results
   or FAQPage outside Google's eligibility policy.

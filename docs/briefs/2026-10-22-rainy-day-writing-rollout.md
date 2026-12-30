@@ -1,8 +1,8 @@
 # Brief: rainy-day writing guidance rollout
 
-- lifecycle: active
+- lifecycle: completed
 - task scope: src/guides/rainy-day-activities-bradenton-sarasota.html opening and already-sampled recommendations only; approved 2026-10-22.
-- completion or successor: Source review and publication pending; measured effect pending a compatible post-publication window.
+- completion or successor: Source merged in #766.
 
 ## Content gate inputs
 

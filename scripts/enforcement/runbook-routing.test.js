@@ -71,3 +71,16 @@ test("release and analytics workflow docs route failures to the runbooks", () =>
   assert.match(releaseCheatSheet, /docs\/runbooks\/release-incident\.md/);
   assert.match(aiAudit, /docs\/runbooks\/stale-analytics-receipt\.md/);
 });
+
+test("git release cheat sheet stays a short pointer, not a second workflow", () => {
+  const releaseCheatSheet = read("docs/process/git-release-cheat-sheet.md");
+  const lines = releaseCheatSheet.split(/\n/).filter((line) => line.trim()).length;
+  assert.ok(lines > 0, "git release cheat sheet must not be empty");
+  assert.ok(
+    lines <= 12,
+    `git release cheat sheet grew back to ${lines} non-empty lines; keep it a pointer to git-session-rules.md`
+  );
+  assert.match(releaseCheatSheet, /docs\/process\/git-session-rules\.md/);
+  assert.match(releaseCheatSheet, /docs\/process\/agent-safety-standard\.md/);
+  assert.match(releaseCheatSheet, /AGENTS\.md/);
+});

@@ -1,6 +1,7 @@
 # Brief: Weekly Florida guide photo-card A
 
-- lifecycle: active
+- lifecycle: completed
+- completion or successor: Source merged in #976.
 - task scope: Sawyer-approved A photo-card design for the existing /stays/week-long-vacation-rentals-florida/ only, approved 2026-11-17 in Aside task fJTJMsoXwFLlzJ3w. No merge or deployment approval.
 - persona: A guest comparing a week-long Gulf Coast rental for their group.
 - primary keyword: weekly Florida vacation rentals

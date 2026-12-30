@@ -36,6 +36,7 @@ eleventyComputed:
   <meta name="description" content="{{ pageDescription }}">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="{{ site.url }}/stays/">
+  <link rel="icon" href="/logo-optimized.png" type="image/png">
   <meta property="og:type" content="website">
   <meta property="og:url" content="{{ site.url }}/stays/">
   <meta property="og:title" content="{{ pageTitle }} | Seascape Vacations">
@@ -360,6 +361,11 @@ eleventyComputed:
       }
 
       .cta-panel {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .section-head {
         flex-direction: column;
         align-items: flex-start;
       }

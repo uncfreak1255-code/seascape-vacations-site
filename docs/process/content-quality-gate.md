@@ -64,6 +64,7 @@ must also carry one filled `## Gate 0 ...` block from
 - `Visual/format gap`
 - `Seascape gap`
 - `Search fit`
+- `OpenSEO evidence` (guides only)
 - `Local/GBP proof`
 - `AEO/readback note`
 - `Recommendation` or `Recommended action`

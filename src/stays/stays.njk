@@ -12,7 +12,6 @@ eleventyComputed:
 {% from "partials/ui-icon.njk" import uiIcon %}
 {% set pageUpdatedIso = seoPageLastModifiedIso("vacationer", seoPage.slug, page.inputPath, "src/_data/staysPages.js") %}
 {% set pageUpdatedDate = seoPageLastModifiedDate("vacationer", seoPage.slug, page.inputPath, "src/_data/staysPages.js") %}
-{% set pageUpdatedLabel = seoPageLastModifiedLabel("vacationer", seoPage.slug, page.inputPath, "src/_data/staysPages.js") %}
 {% set featuredProperty = properties[0] %}
 {% set heroImage = seoPage.heroImage or (featuredProperty and featuredProperty.image) or "/images/seascape-og-default.jpg" %}
 {% set ctaImage = seoPage.ctaImage or heroImage %}
@@ -322,30 +321,7 @@ eleventyComputed:
         </section>
         {% endif %}
 
-        {% if hasReviews %}
-        <section class="section section--soft" id="reviews">
-            <div class="container">
-                <div class="section-header">
-                    <p class="section-tag">Guest notes</p>
-                    <h2 class="section-title">{{ seoPage.reviewHeading or "Guest notes after booking direct" }}</h2>
-                    {% if seoPage.reviewIntro %}
-                    <p class="section-subtitle">{{ seoPage.reviewIntro }}</p>
-                    {% endif %}
-                </div>
-                <div class="card-grid">
-                    {% for review in seoPage.reviewProof %}
-                    <article class="review-card">
-                        <div class="review-stars" aria-label="Five star review">
-                            {{ uiIcon("star") }}{{ uiIcon("star") }}{{ uiIcon("star") }}{{ uiIcon("star") }}{{ uiIcon("star") }}
-                        </div>
-                        <p class="review-copy">&ldquo;{{ review.text or review.quote }}&rdquo;</p>
-                        <p class="review-source">{{ review.name or review.author }}</p>
-                    </article>
-                    {% endfor %}
-                </div>
-            </div>
-        </section>
-        {% endif %}
+        {% include "partials/stay-reviews-section.njk" %}
 
         {% include "partials/stay-faq-section.njk" %}
 

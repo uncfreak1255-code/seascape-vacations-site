@@ -2,6 +2,11 @@
 
 These are editorial reference patterns, not a reusable fact bank or approval of every current sentence on the linked pages. Copy the thinking, not the exact sentences. Verify each property fact, estimate, offer and experience claim against its owning source before reuse.
 
+## Lines a reader would repeat
+
+- Approved pattern: the reader's real question, a verified fact turned into something they recognize, then the catch.
+- Reuse when: a guest or owner is weighing a choice. The rule and its before-and-after pairs are in [Would they repeat it?](would-they-repeat-it.md).
+
 ## `src/guides/booking-direct-vacation-rentals.html`
 
 - Approved pattern: a direct answer first, then a neutral comparison checklist.

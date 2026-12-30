@@ -121,6 +121,8 @@
 .g-sheets-ready .g-booking .g-trip-form input[type=date]{color:transparent}
 .g-sheets-ready .g-booking .g-trip-form input[type=date]::-webkit-calendar-picker-indicator{opacity:0}
 .g-sheets-ready .g-dates-hit:focus-visible{outline:3px solid #2b7fff;outline-offset:-3px}
+/* base.css zeros every margin, which pins the native dialog to the top-left. */
+.g-photo-dialog{margin:auto}
 }
 
 @media(min-width:701px) and (prefers-reduced-motion:no-preference){

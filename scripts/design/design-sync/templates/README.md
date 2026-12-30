@@ -23,7 +23,7 @@ This project is **generated from the repository**, not authored here. Synced {{S
 | `src/assets/fonts/` (copied to `waterline/fonts/`) | Self-hosted Plus Jakarta Sans and Instrument Serif (SIL OFL); Poppins files remain for guides not yet moved |
 | `docs/design/*.md` linked from `DESIGN.md`, and the docs beside them that those link (copied to `waterline/`) | The rules `DESIGN.md` points to, including `cards-and-phone-surfaces.md` (phones, 700px and narrower) |
 | `docs/process/design-review-workflow.md` | How a design becomes a change on the site |
-| `docs/style/writing-style-guide.md` | Editorial entry point; companion `voice.md`, `banned-patterns.md`, and `approved-examples.md` are copied beside it |
+| `docs/style/writing-style-guide.md` | Editorial entry point; companion `voice.md`, `banned-patterns.md`, `approved-examples.md` and `would-they-repeat-it.md` (how good the writing has to be) are copied beside it |
 
 ## Folder map
 
@@ -77,7 +77,7 @@ The pre-Waterline layers that used to live here (v1 `colors_and_type.css`, v2 `d
 
 **Shape and space.** Buttons 4px, controls 8px, cards 12px, features 16px, pills for search and filters. A component's own spec in `waterline/v4-components.md` wins over these. Separate with space or a thin rule before adding a panel or shadow. Controls are at least 44px tall.
 
-**Guides that help choose what to do.** Use the guide day look: a drawn sky, two questions and one lead answer. Its colors, heavy title and larger corners stay inside that look. Rules in `waterline/guide-day-look.md`; see the `guide-day-look` card. No page uses it yet, and each guide needs Sawyer's approval.
+**Guides that help choose what to do.** Use the guide day look: a drawn sky, two questions and one lead answer. Its colors, heavy title and larger corners stay inside that look. Rules in `waterline/guide-day-look.md`; see the `guide-day-look` card. No page uses it yet. For each guide, follow Idea first and the fresh judge review. Sawyer merges the winning PR after seeing the pictures and recording.
 
 **Phones, 700px and narrower.** These override the shape rules above on phones only: photos 16px corners with a 1px neutral inner outline, panels 20px, buttons and fields 12px, small toggles (Compare, chips, the header phone button) are pills, and the search pill, Compare and the header phone button sit on a soft shadow ring instead of an outline, field text 16px, cards press to `scale(0.98)` in 160ms (off under reduced motion). Rules in `waterline/cards-and-phone-surfaces.md`; CSS in the phone blocks of `waterline/trip-sheet.css`; see the `phone-surfaces` card.
 

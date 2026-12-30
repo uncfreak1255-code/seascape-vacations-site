@@ -1,6 +1,6 @@
 ---
 pagination:
-  data: seoPages.owner
+  data: ownerPages
   size: 1
   alias: seoPage
 permalink: "/property-management/{{ seoPage.slug }}/"
@@ -16,11 +16,9 @@ eleventyComputed:
 {% set pageUpdatedLabel = seoPageLastModifiedLabel("owner", seoPage.slug, page.inputPath, ownerProofSource) %}
 {% set proofAsset = seoPage.proofAssetKey and ownerProofAssets[seoPage.proofAssetKey] %}
 {% set pageProofStats = seoPage.proofStats or (proofAsset and proofAsset.stats) %}
-{% set ownerNetBridgePage = seoPage.slug == "maximize-vacation-rental-income-florida" %}
 {% set ownerMoneyPage = seoPage.slug == "vacation-rental-management-fees-florida"
   or seoPage.slug == "vacation-rental-licensing-florida"
   or seoPage.slug == "vrbo-management-services-florida" %}
-{% set showOwnerBenchmarkPath = ownerMoneyPage or ownerNetBridgePage %}
 {% set pageQuarantined = seoPage.quarantined == true %}
 <!DOCTYPE html>
 <html lang="en">
@@ -180,7 +178,7 @@ eleventyComputed:
                     </div>
                     <p class="g-lander-subcopy">{{ seoPage.ctaSubcopy or "We break down management fees, booking-source costs, and what your current setup is actually costing you before you decide anything." }}</p>
                 </div>
-                {% if showOwnerBenchmarkPath %}
+                {% if ownerMoneyPage %}
                 <div class="g-lander-path">
                     <p class="g-label">{% if ownerNetBridgePage %}Start Here{% else %}Before You Switch{% endif %}</p>
                     <p>
@@ -242,7 +240,7 @@ eleventyComputed:
                     {% endif %}
                     {% if proofAsset.benchmarkUrl %}
                     <p><strong>Owner fee guide:</strong> <a href="{{ proofAsset.benchmarkUrl }}">Compare Airbnb, card-processing, and management charges</a></p>
-                    <p>Read the <a href="/property-management/vacation-rental-management-fees-florida/">fee reality page</a> and the <a href="/property-management/maximize-vacation-rental-income-florida/">owner income guide</a> before you compare managers on headline percentage alone.</p>
+                    <p>Read the <a href="/property-management/vacation-rental-management-fees-florida/">fee reality page</a> and the <a href="/property-management/#pricing">Seascape pricing overview</a> before you compare managers on headline percentage alone.</p>
                     {% endif %}
                     {% if proofAsset.methodology %}
                     <p class="g-lander-muted"><strong>Methodology:</strong> {{ proofAsset.methodology }}</p>
@@ -510,11 +508,11 @@ eleventyComputed:
                         <p class="g-label">Related Resources</p>
                         <h2>More for Property Owners</h2>
                     </div>
-                    {% if showOwnerBenchmarkPath %}
+                    {% if ownerMoneyPage %}
                     <p>Use the fee guide, management-cost pages, and review request together instead of treating fees, licensing, and booking channels like separate decisions.</p>
                     {% endif %}
                 </div>
-                {% if showOwnerBenchmarkPath %}
+                {% if ownerMoneyPage %}
                 <p class="g-owner-links g-lander-path-links">
                     <a class="g-inline-link" href="/research/owner-fee-revenue-leak-benchmark-2026/">
                         Read the fee guide

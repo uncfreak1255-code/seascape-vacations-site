@@ -1,6 +1,7 @@
 const { test, expect } = require('@playwright/test');
 const AxeBuilder = require('@axe-core/playwright').default;
 const properties = require('../../src/_data/properties-fallback.json');
+const save50 = require('../../src/_data/save50.json');
 const { roomParts } = require('../../scripts/property-amenity-items');
 const { axeBlocking, openTripSheet, registerStableNetwork, prepareFullPageScreenshot } = require('./test-helpers');
 const itinerary = 'arrive=2026-11-07&depart=2026-11-14&guests=8';
@@ -176,8 +177,9 @@ test('the catalog and property pages retain their approved offer coverage',async
   expect(properties.map(p=>p.slug)).toContain('coastal-stay');
   for(const route of ['/properties/',...properties.map(p=>'/properties/'+p.slug+'/')]) {
     await visit(page,route+'?promo=save50');
-    // Preserve Relaxing Oasis's existing absence of this promotional module.
-    const offerCount = route === '/properties/relaxing-oasis/' ? 0 : 1;
+    // Homes outside the Hostaway coupon never show the code: checkout would reject it.
+    const home = properties.find(p => route === '/properties/' + p.slug + '/');
+    const offerCount = !home || save50.listingIds.includes(String(home.listingId)) ? 1 : 0;
     await expect(page.locator('aside[data-save50-offer]')).toHaveCount(offerCount);
     if (offerCount) await expect(page.locator('aside[data-save50-offer]')).toBeVisible();
   }

@@ -1,8 +1,8 @@
 # Brief: Correct unsupported licensing and price claims
 
-- lifecycle: active
+- lifecycle: completed
 - task scope: Sawyer's November 3 approval to remove proposed Manatee rental requirements presented as law, unsupported fixed savings/prices, and stale current portfolio counts; preserve existing corrections and held guides
-- completion or successor: local proof complete; originating issue #861 is filed with the approved unchanged spec; final-head review, source release and scheduled production readback remain required
+- completion or successor: Source merged in #862. The original scope is in #861.
 
 ## Content Gate Inputs
 

@@ -1,8 +1,8 @@
 # Brief: Existing-page AEO entity graph JSON-LD repair
 
-- lifecycle: active
+- lifecycle: completed
 - task scope: Fix conflicting Organization/LocalBusiness/WebSite/VacationRental JSON-LD so the live site emits one canonical entity graph. No public copy rewrite. No expansion batch. No robots or crawler-policy change.
-- completion or successor: Record the merged PR number when this source change lands.
+- completion or successor: Source merged in #1161 and #1235.
 
 ## Content Gate Inputs
 

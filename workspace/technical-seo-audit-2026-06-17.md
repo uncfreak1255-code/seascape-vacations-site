@@ -2,7 +2,7 @@
 **Date:** 2026-06-17
 **Repo:** seascape-vacations-site (11ty static → Netlify)
 **Trigger:** Guide pages dropping rank; traffic not trending up
-**Method:** Codebase audit (src + built `_site/`) + repo validators + live spot-checks. No GSC/Ahrefs MCP connected this session — SERP/index figures cited from the repo's own `rank-tracker-latest.md` (2026-06-03).
+**Method:** Codebase audit (src + built `_site/`) + repo validators + live spot-checks. No GSC/Ahrefs MCP connected this session — SERP/index figures cited from the repo's own `docs/reports/rank-tracker-2026-06-03.md` (2026-06-03).
 
 **Overall score: 82/100** — *The technical foundation is sound. The ranking/traffic problem is not a crawl or indexing bug. It is index-footprint shrink driven by thin, under-linked programmatic pages, plus content competition on your best guide.*
 

@@ -10,7 +10,8 @@ const petGuide = fs.readFileSync(
 );
 const propertiesCatalog = fs.readFileSync(path.join(root, "src/properties/index.njk"), "utf8");
 const seoPages = JSON.parse(fs.readFileSync(path.join(root, "src/_data/seoPages.json"), "utf8"));
-const ledger = JSON.parse(fs.readFileSync(path.join(root, "docs/status/page-ledger.json"), "utf8"));
+const { readPageLedger } = require("./page-ledger");
+const ledger = readPageLedger();
 const cities = new Set(
   require("../../src/_data/properties-fallback.json").map((property) => property.city)
 );

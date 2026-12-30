@@ -1,3 +1,8 @@
+**For Sawyer**
+- What: <!-- What changes, in plain words. -->
+- Risk: <!-- low, or name the risky area: pool heaters, pool-heat billing, charges or refunds, guest messages, Hostaway writes, owner money, or anything guests see on the website. -->
+- You: <!-- merge on green, read first because…, or on hold until… -->
+
 ## What and why
 
 <!-- One or two sentences on the outcome. Name the brief for public copy. -->

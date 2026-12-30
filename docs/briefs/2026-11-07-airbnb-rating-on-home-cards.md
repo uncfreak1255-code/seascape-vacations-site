@@ -1,8 +1,8 @@
 # Brief: Airbnb rating on home cards
 
-- lifecycle: active
+- lifecycle: completed
 - task scope: show each home's real Airbnb rating and review count beside each home name on the `/` and `/properties/` cards (Airbnb's own layout, "★ 5.0 (44)", with one "Ratings from Airbnb" label per list), and use the same rating for the star badges on `/stays/` cards; source is the dated snapshot `src/_data/airbnbRatings.json`
-- completion or successor: ships with PR #892; the nightly snapshot refresh is a separate seascape-analytics task
+- completion or successor: Source merged in #892. The nightly snapshot refresh is a separate seascape-analytics task
 
 ## Content Gate Inputs
 

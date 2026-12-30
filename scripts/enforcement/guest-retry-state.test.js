@@ -12,7 +12,7 @@ function fixture(t, options = {}) {
   t.after(() => { for (const k of ['MAILCHIMP_API_KEY','MAILCHIMP_AUDIENCE_ID','MAILCHIMP_AUDIENCE_IDS']) {
     if (prior[k] === undefined) delete process.env[k]; else process.env[k] = prior[k];
   }});
-  const values = new Map([[key, JSON.stringify({ state: CAPTURE_STATES.RETRY_QUEUED,
+  const values = new Map([[key, JSON.stringify({ state: CAPTURE_STATES.RETRY_QUEUED, tagRejectionStatus: 429,
     queueId: 'fixture', audienceId: 'fixture', subscriberHash: 'fake', tags: ['guest-capture'], attempts: 1 })]]);
   const versions = new Map([[key, 1]]);
   const store = {

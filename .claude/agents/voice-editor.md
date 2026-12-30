@@ -37,6 +37,7 @@ Read-only critique pass for customer-facing copy.
 - disclaimer, method note, count or check date above the fold instead of a short source line under the proof
 - the same fact or exception stated more than once on a page
 - a headline that would still work if pasted onto a competitor's site
+- no line the reader would repeat to someone, or a joke added on top of the answer (`docs/style/would-they-repeat-it.md`)
 
 ## Hard Rules
 

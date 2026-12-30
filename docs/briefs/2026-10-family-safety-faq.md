@@ -1,6 +1,7 @@
 # Brief: Family-guide safety FAQ correction
 
-- lifecycle: active
+- lifecycle: completed
+- completion or successor: Source merged in #693.
 - persona: Parent planning an Anna Maria Island beach trip with children.
 - primary keyword: Anna Maria Island safe for families
 - secondary keywords: Anna Maria Island family vacation, family beach safety

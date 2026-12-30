@@ -159,63 +159,44 @@ recovery. No pending polling; tabs/forms are independent, not global deduplicati
 
 ## 6. Guest capture server/retry — explicit
 
-Source: netlify/functions/guest-email-capture.js and guest-email-capture-retry.js.
-States: absent/rejected/visible_failure/guest_capture_tag_applied/retry_queued/
-retry_running (internal)/manual_attention_required. Identity: hash(subscriber hash
-+ submission ID). Records contain hashes/tags, no raw names/email. Invariants:
-strong-read ETag claim precedes POST; subsequent writes match claim ETag;
-storage failure never turns success/ambiguity into queued. Terminal queue state
-is authoritative until archive/delete completes.
+[Guest capture and Mailchimp retry states](guest-capture-retry.md) covers the
+initial claim, manual reconciliation, and scheduled worker. Only an explicit
+HTTP 429 permits an automatic tag retry. The worker rotates through batches
+of ten so blocked entries cannot permanently hide later work in a stable queue.
 
-| From | Event/guard | To/action |
+## 7. Owner hub form and first touch
+
+`src/property-management/index.njk` validates the hub form. `owner-review.js`
+opens it in a dialog and leaves it inline without JavaScript. The separate
+`owner-evaluation-form.njk` on landers requires an authority checkbox.
+Sitewide `owner-first-touch.js` (loaded from `analytics-ga4.njk`) keeps the
+referring host, cleaned campaign fields, and first landing path. Server
+sanitize lives in `_owner-first-touch.js` and `_owner-lead-metrics.js`.
+Invariants: final submission requires all required fields plus listing/address
+OR concern; source fields are sanitized with no raw referrer URL; landing path
+is query-stripped and allowlisted; metrics receipts never carry names, emails,
+phones, addresses, GA4 client ids, or heardAboutPrompt.
+
+| From | Event or guard | Result |
 | --- | --- | --- |
-| incoming | method/malformed/bot or undeliverable-domain rejection |405/400/422; no marketing call |
-| absent | member upsert fails | visible_failure502 |
-| accepted member | tags succeed | tagged200; metrics best effort |
-| accepted member | tags fail, queue persists | queued202, attempts 1 |
-| accepted member | queue write fails/conflicts | failure503; no overwrite |
-| queued/running | duplicate HTTP capture | pending202; no provider replay |
-| tagged/manual | duplicate, canonical or archive |200/503; no provider replay |
-| queued | valid config, attempts<=3, CAS wins | running; consume attempt before POST |
-| queued | CAS loses | skip; no call |
-| queued | missing CAS/read/write failure | worker failure; no call |
-| running | lease age 0–120s | skip |
-| running | stale/invalid lease | manual, retry_delivery_unknown |
-| running | provider success | CAS tagged; archive/delete |
-| running | HTTP failure below/at cap | CAS queued/manual |
-| running | transport/body ambiguity | CAS manual, retry_delivery_unknown |
-| terminal | archive/delete fails | retain terminal; next run retries cleanup only |
-| active | outcome write fails | worker fails; persisted claim blocks replay |
-| queued | invalid config/exhausted attempts | manual; no call |
-
-Proof: guest-retry-state.test.js covers overlap, cleanup, lease, missing CAS,
-duplicates and lost response; receipt suite covers cap/recovery. Legacy records need no migration. HTTP errors retain existing retry policy. Initial successful capture doesn't create a retry archive:
-global initial-request/event deduplication is not established. Initial capture
-read errors remain a separate risk, not proven repaired.
-
-## 7. Owner wizard/first touch — explicit/implicit
-
-Source: src/property-management/index.njk inline wizard, owner-first-touch.js,
-conversion-tracking.js. States: steps 0–3 × submitting; concerns/authority;
-first-touch absent/stored/storage-unavailable. Invariants: final submission
-requires all required fields plus listing/address OR concern; navigation alone
-isn't inquiry creation; source fields are sanitized, no raw referrer URL.
-
-| From | Event/guard | To/action |
-| --- | --- | --- |
-| step i | Next/forward dot, current fields valid | selected step; rebuild confirmation at 3 |
-| step i | Back/earlier dot | prior step |
-| any | concern/note edit | sync hidden/confirmation; clear alternative-context error |
-| any | invalid submit | reveal invalid panel; report validity |
-| any | valid submit | submitting; delayed native POST |
-| submitting | repeat submit | prevent |
-| away | browser returns/reloads | restored/reinitialized form; E2E tests recovery |
-| no first-touch | first page | store sanitized touch, even empty |
-| stored touch | later page | reuse |
+| Editing | Missing listing link or address, blank name or invalid phone or email | Show the field error and stay on the form |
+| Editing | Valid submit | Set the submitting flag, track `owner_form_submit` and schedule a native POST after 120 ms |
+| Submitting | Repeat submit | Prevent a second POST |
+| Returning | `pageshow` | Clear the submitting flag so the owner can retry |
+| no first-touch | first page (any public page) | store sanitized touch + landing path, even empty |
+| stored touch | later page (including owner form) | reuse; never overwrite a blank direct touch with later UTMs |
 | blocked storage | page load | use current page touch |
+| submit with first-touch fields | metrics write | receipt gets referrer, utmSource, utmMedium, utmCampaign, ref, landingPath, sourceCategory, aiReferrer, optional heardAbout |
+| submit without first-touch fields | metrics write | legacy receipt: no source keys (distinct from blank direct_unknown) |
+| server sanitize | AI host/source/medium | aiReferrer true; sourceCategory ai_assistant (never trust a client AI flag) |
 
-Proof: owner-first-touch/intake, owner-form-steps, TesterArmy owner recovery.
-Empty first-touch is preserved.
+Receipt `sourceCategory` values: `organic_search`, `ai_assistant`, `social`,
+`referral`, `paid`, `direct_unknown`. Explicit campaign media (`cpc`, `ppc`,
+`paidsearch`, `email`, …) win over a Google referrer. Sheet "Came from" stays
+on the separate `sourceCategory()` Google / AI answer mapping and is unchanged.
+
+Proof: owner-first-touch/intake, owner-lead-receipts, owner-lead-receipt-source,
+owner-form-steps, TesterArmy owner recovery. Empty first-touch is preserved.
 
 ## 8. Owner intake/delivery/rate reservation — explicit
 

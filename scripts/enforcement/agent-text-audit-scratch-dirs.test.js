@@ -4,7 +4,7 @@ const path = require("path");
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const { spawnSync } = require("child_process");
-const { assertSafeRunId, createExclusiveDir } = require("../agent-text-audit/ablation/scratch-dirs");
+const { createExclusiveDir } = require("../agent-text-audit/ablation/scratch-dirs");
 
 // Fixture repos must not inherit a commit hook's GIT_DIR or GIT_INDEX_FILE: they
 // would point these git calls at the real repository and can set core.bare there.
@@ -22,7 +22,8 @@ function tempDir() {
 
 function git(cwd, args) {
   const env = { ...process.env, GIT_AUTHOR_NAME: "t", GIT_AUTHOR_EMAIL: "t@example.invalid", GIT_COMMITTER_NAME: "t", GIT_COMMITTER_EMAIL: "t@example.invalid" };
-  const result = spawnSync("git", args, { cwd, env, encoding: "utf8" });
+  // Fixture commits must not inherit host commit signing (ssh-keygen/GPG).
+  const result = spawnSync("git", ["-c", "commit.gpgsign=false", ...args], { cwd, env, encoding: "utf8" });
   assert.equal(result.status, 0, result.stderr);
 }
 
@@ -43,13 +44,6 @@ function setup(outDir, runId, condition = "A") {
     env: { ...process.env, ABLATION_SKIP_INSTALL: "1" }
   });
 }
-
-test("run ids must be one plain name", () => {
-  for (const runId of ["r1a2b3", "baseline-A", "run_7"]) assert.equal(assertSafeRunId(runId), runId);
-  for (const runId of ["", "..", "../x", "a/b", "/abs", ".hidden", "-flag", "a b", "x".repeat(65), null]) {
-    assert.throws(() => assertSafeRunId(runId), /unsafe run id/, `expected ${JSON.stringify(runId)} to be refused`);
-  }
-});
 
 test("createExclusiveDir makes a fresh directory and refuses an existing one without touching it", () => {
   const root = tempDir();

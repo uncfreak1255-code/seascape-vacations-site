@@ -2,8 +2,7 @@
 
 Sawyer selected this look on December 23, 2026 from rendered desktop and phone versions of
 the Bradenton things-to-do guide. [The mock](../mockups/guide-day-look/README.md) is the picture
-to match. No page uses it yet. Each guide that takes it still gets its own before-and-after
-pictures and its own approval from Sawyer.
+to match. No page uses it yet. Follow [Idea first](idea-first.md) for each guide. The fresh judge compares versions. Send the winner to Sawyer as a ready PR with before-and-after pictures and a recording for him to merge.
 
 ## When to use it
 
@@ -40,7 +39,7 @@ The sky follows the first question. Sunset is the opening state in the mock.
 | Other cards | `surface`, 20px corners, three across; one across at 700px and below |
 | Homes | Three across; a sideways row at 82% width on phones |
 
-The 800 weight, 20px and 24px corners and the card shadow are exceptions for this look only.
+The 800 weight, 20px and 24px corners and the card shadow are inside the box every idea-led guide may use ([Guides](guides.md)).
 The sky colors belong to the drawn sky only: never on a button, link, card, panel or text, and
 never as a page background elsewhere. The color checks reject them on purpose; the first page to
 use this look allows them for its sky styles only.

@@ -1,6 +1,7 @@
 # AMI vs Clearwater: selected Decision ledger A
 
-- lifecycle: active
+- lifecycle: completed
+- completion or successor: Source merged in #825.
 - task scope: October28,2026 Sawyer approved the SVG-polished A preview and said to ship this guide through the normal process. Preserve reader words, SEO, ratings and booking contracts; leave held guides alone.
 - mutation owner and sole merger: Codex chat01a17ebb-5b0b-73b2-8874-810ec98c2bac.
 - persona: a Gulf Coast visitor comparing a quiet beach trip with a livelier resort destination.
