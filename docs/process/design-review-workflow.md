@@ -57,7 +57,9 @@ That includes:
   `trip-sheet-cards.css`, which is joined into it), a `docs/design/`
   file `DESIGN.md` links, or the guest partials. `npm run design:sync:stale` lists
   what changed since the last push, and `verify:release` prints the same warning.
-  Build from clean, freshly verified main. After a successful push, verify the remote README revision and the changed files, then run it with `-- --record`: it records the merged commit the
+  Build and record only from a clean main checkout or a clean detached
+  worktree at freshly fetched `origin/main`. Move the receipt to a separate
+  branch for review, leaving the main checkout untouched. After a successful push, verify the remote README revision and the changed files, then run it with `-- --record`: it records the merged commit the
   bundle was built from. Commit `last-sync.json`.
   The project's `colors_and_type.css`, `design-system/`, `ui_kits/`,
   `explorations/` and `live-mockup/` folders are pre-v4 history and never

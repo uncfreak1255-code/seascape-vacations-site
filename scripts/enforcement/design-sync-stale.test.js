@@ -47,7 +47,7 @@ test('a changed source is reported, an unrelated one is not, and a missing commi
     return result.stdout.trim();
   };
   const write = (name, text) => fs.writeFileSync(path.join(cwd, name), text);
-  git('init', '-q');
+  git('init', '-q', '-b', 'main');
   write('DESIGN.md', 'one');
   write('other.md', 'one');
   git('add', '.');
@@ -58,11 +58,23 @@ test('a changed source is reported, an unrelated one is not, and a missing commi
   // Only a commit on origin/main may be recorded as published.
   git('update-ref', 'refs/remotes/origin/main', 'HEAD');
   assert.equal(mergedCommit(record.commit.slice(0, 8), cwd), record.commit);
-  const sources = ['DESIGN.md'];
-  const manifest = { commit: record.commit.slice(0, 8), cleanRevision: cleanRevision(cwd, sources) };
-  const recordable = (data = manifest) => recordableRevision(data, cwd, sources);
+  const manifest = { commit: record.commit.slice(0, 8), cleanRevision: cleanRevision(cwd) };
+  const recordable = (data = manifest) => recordableRevision(data, cwd);
   assert.equal(recordable(), record.commit);
   assert.equal(recordable({ ...manifest, cleanRevision: null }), null);
+  git('switch', '-qc', 'feature');
+  assert.equal(cleanRevision(cwd), null);
+  assert.equal(recordable(), null);
+  git('switch', '--detach', '-q', 'origin/main');
+  assert.equal(recordable(), record.commit);
+  git('switch', '-q', 'main');
+  write('other.md', 'dirty');
+  assert.equal(recordable(), null);
+  write('other.md', 'one');
+  write('extra.md', 'untracked');
+  assert.equal(recordable(), null);
+  fs.unlinkSync(path.join(cwd, 'extra.md'));
+  assert.equal(recordable(), record.commit);
   write('DESIGN.md', 'dirty');
   assert.equal(recordable(), null);
   write('DESIGN.md', 'one');

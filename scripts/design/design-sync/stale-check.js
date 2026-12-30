@@ -63,14 +63,19 @@ function mergedCommit(commit, cwd = ROOT) {
 }
 
 // A draft export is useful for local review but cannot certify a published revision.
-function cleanRevision(cwd = ROOT, sources = bundleSources()) {
-  const status = git(["status", "--porcelain", "--untracked-files=all", "--", ...sources], cwd);
-  return status === "" ? git(["rev-parse", "HEAD"], cwd) : null;
+function cleanRevision(cwd = ROOT) {
+  // An isolated detached checkout of origin/main also leaves the user's main untouched.
+  const branch = git(["rev-parse", "--abbrev-ref", "HEAD"], cwd);
+  if (branch !== "main" && branch !== "HEAD") return null;
+  const status = git(["status", "--porcelain", "--untracked-files=all"], cwd);
+  if (status !== "") return null;
+  const head = git(["rev-parse", "HEAD"], cwd);
+  return head && head === git(["rev-parse", "origin/main"], cwd) ? head : null;
 }
 
-function recordableRevision(manifest, cwd = ROOT, sources = bundleSources()) {
-  const current = cleanRevision(cwd, sources);
-  if (!current || manifest.cleanRevision !== current || current !== git(["rev-parse", "origin/main"], cwd)) return null;
+function recordableRevision(manifest, cwd = ROOT) {
+  const current = cleanRevision(cwd);
+  if (!current || manifest.cleanRevision !== current) return null;
   return mergedCommit(manifest.commit, cwd) === current ? current : null;
 }
 
