@@ -38,6 +38,19 @@ function isClosed(value) {
   return value === 1 || value === true || value === "1" || (typeof value === "string" && value.toLowerCase() === "true");
 }
 
+function normalizeMaximumStay(value) {
+  if (typeof value === "string" && !/^\d+$/.test(value)) return null;
+  if (typeof value !== "string" && typeof value !== "number") return null;
+  const nights = Number(value);
+  return Number.isSafeInteger(nights) && nights > 0 ? nights : null;
+}
+
+function stayLimits(day) {
+  const minimumStay = Number(day.minimumStay) || null;
+  const maximumStay = normalizeMaximumStay(day.maximumStay);
+  return maximumStay ? { minimumStay, maximumStay } : { minimumStay };
+}
+
 function evaluateStay(days, arrive, depart) {
   const nights = nightCount(arrive, depart);
   if (!Number.isFinite(nights) || nights < 1) {
@@ -57,27 +70,31 @@ function evaluateStay(days, arrive, depart) {
   }
   const arrival = byDate.get(arrive);
 
-  const minimumStay = Number(arrival.minimumStay) || null;
-  if (!isOpenDay(arrival)) return { bookable: false, reason: "booked", minimumStay };
-  if (isClosed(arrival.closedOnArrival)) return { bookable: false, reason: "closed-arrival", minimumStay };
+  const limits = stayLimits(arrival);
+  if (!isOpenDay(arrival)) return { bookable: false, reason: "booked", ...limits };
+  if (isClosed(arrival.closedOnArrival)) return { bookable: false, reason: "closed-arrival", ...limits };
 
   for (let offset = 0; offset < nights; offset += 1) {
     const night = byDate.get(addDays(arrive, offset));
     if (!isOpenDay(night)) {
-      return { bookable: false, reason: "booked", minimumStay };
+      return { bookable: false, reason: "booked", ...limits };
     }
   }
 
-  if (minimumStay && minimumStay > nights) {
-    return { bookable: false, reason: "minimum-stay", minimumStay };
+  if (limits.minimumStay > nights) {
+    return { bookable: false, reason: "minimum-stay", ...limits };
   }
 
   const departure = byDate.get(depart);
   if (isClosed(departure.closedOnDeparture)) {
-    return { bookable: false, reason: "closed-departure", minimumStay };
+    return { bookable: false, reason: "closed-departure", ...limits };
   }
 
-  return { bookable: true, reason: null, minimumStay };
+  if (limits.maximumStay && nights > limits.maximumStay) {
+    return { bookable: false, reason: "maximum-stay", ...limits };
+  }
+
+  return { bookable: true, reason: null, ...limits };
 }
 
 // One home's nights for the dates calendar, with the same rules evaluateStay uses. The calendar
@@ -90,7 +107,7 @@ function homeCalendar(days) {
       open: isOpenDay(day),
       checkIn: !isClosed(day.closedOnArrival),
       checkOut: !isClosed(day.closedOnDeparture),
-      minimumStay: Number(day.minimumStay) || null
+      ...stayLimits(day)
     }))
     .sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
 }
@@ -112,7 +129,8 @@ function summarizeStay(calendarsBySlug, arrive, depart) {
       slug: listing.slug,
       bookable: result.bookable,
       reason: result.reason,
-      minimumStay: result.minimumStay
+      minimumStay: result.minimumStay,
+      ...(result.maximumStay ? { maximumStay: result.maximumStay } : {})
     };
   });
 }
@@ -124,6 +142,7 @@ module.exports = {
   evaluateStay,
   homeCalendar,
   nightCount,
+  normalizeMaximumStay,
   summarizeStay,
   validateRange
 };

@@ -72,6 +72,32 @@ function catalogHomeCount(catalog = require("../../src/_data/properties-fallback
   return Array.isArray(catalog) ? catalog.length : 0;
 }
 
+// Count phrases hide inside links and other tags. Scan the reader-visible
+// text, not the raw markup, or "We manage <a>eight vacation homes</a>" slips through.
+function readerVisibleCountText(source) {
+  return String(source || "")
+    .replace(/<script[\s\S]*?<\/script>/gi, " ")
+    .replace(/<style[\s\S]*?<\/style>/gi, " ")
+    // Keep block boundaries so a heading ending in "Manage" cannot glue to the
+    // next paragraph's "Two of our Bradenton properties".
+    .replace(/<\/(?:p|h[1-6]|li|div|section|article|td|th|tr|blockquote|figcaption)>/gi, ". ")
+    .replace(/<br\s*\/?>/gi, ". ")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&nbsp;/gi, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function findHardcodedPortfolioCounts(source) {
+  const text = readerVisibleCountText(source);
+  const hits = [];
+  for (const pattern of TOTAL_COUNT_PATTERNS) {
+    const match = text.match(pattern);
+    if (match) hits.push(match[0]);
+  }
+  return [...new Set(hits)];
+}
+
 // proofStats may store catalogHomeCount instead of a digit so the rendered
 // ledger tracks the live catalog. Non-token values pass through unchanged.
 function resolveProofStatValue(value, catalog) {
@@ -114,6 +140,8 @@ module.exports = {
   catalogHomeCount,
   catalogHomeCountWord,
   catalogHomeCountHeading,
+  readerVisibleCountText,
+  findHardcodedPortfolioCounts,
   resolveProofStatValue,
   resolveSeoPagesProofStats
 };

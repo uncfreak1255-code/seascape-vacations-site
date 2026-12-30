@@ -56,6 +56,8 @@ finished rows so the ledger keeps room for open ones. In the PR that writes a
 row's last verdict, move the whole row there unchanged. A row stays in the
 ledger while `finalVerdictDue` or a dated watch in its note is still ahead. The
 gate reads both files, so a moved row holds its page until its window ends.
+Finished fact-fix rows move the same way, from `liveChecks` in
+`page-ledger-live-checks.json` to `liveChecks` in the verdicts file.
 Before moving a row that has a prediction, confirm `scripts/seo_desk.py` on
 seascape-analytics `main` reads `verdictsFile`; until it does, the move makes
 the Desk hold every candidate for an unmatched prediction.

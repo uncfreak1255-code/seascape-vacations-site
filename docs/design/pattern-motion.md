@@ -1,13 +1,27 @@
-# Pattern motion (November 2026)
+# Pattern motion
 
-`DESIGN.md` gives motion three jobs and links here for the one route past them.
-This file carries the same authority. Sawyer approved the wider rule on
-November 22, 2026 (site issue #1041, item 2).
+## Creative exploration
 
-## The route
+Choose the technique yourself. In labeled nonpublic prototypes outside
+publishable source, explore atmosphere, spatial storytelling, native 3D,
+lighting, coordinated transitions or scroll-linked scenes when they improve
+orientation, understanding or delight. Test the defining moment against a
+simpler treatment on phone and desktop. Show the effect in motion.
 
-A pattern in the [component catalog](component-patterns.md) may use motion
-beyond the three jobs on a production page when both hold:
+Respect normal scrolling, keyboard access, visible focus and performance
+budgets throughout. Never trap input, flash, autoplay media or advance
+content automatically. Keep a complete, instant reduced-motion experience
+and usable static HTML. Provide a pause or stop control for sustained
+ambient motion. Nothing may obscure controls or delay a result or booking.
+No new dependency, spending or production approval follows from a prototype.
+
+## Production
+
+Keep existing component feedback and approved guide treatments. For a
+guide, [Guides](guides.md) defines what its judge can select. That choice
+does not grant a sitewide exception. For motion beyond approved behavior,
+follow the [component catalog](component-patterns.md) route approved in
+issue #1041. Both requirements apply:
 
 1. Sawyer selected the pattern from a working preview, and its catalog entry
    says so (status `selected`, or `implemented` once that choice is built). An
@@ -25,7 +39,7 @@ turn recorded in [Selected page-turn booklet](page-turn-booklet.md).
 
 ## What stays as it was
 
-- Every limit in `DESIGN.md` binds pattern motion too: browser-native
+- Every production limit in `DESIGN.md` binds shipped pattern motion too: browser-native
   technology only, the banned effects, complete reduced-motion and
   no-JavaScript paths, and no animation that delays booking or is needed to
   reveal essential information.
@@ -37,5 +51,4 @@ turn recorded in [Selected page-turn booklet](page-turn-booklet.md).
 ## Entrances
 
 Under this route an entry may record an entrance that plays once when the
-pattern first appears, with the content readable before it starts. Motion that
-loops, or that advances content on its own, stays banned as autoplay.
+pattern first appears, with the content readable before it starts. Production loops and automatic content changes stay banned.

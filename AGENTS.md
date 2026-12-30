@@ -1,4 +1,5 @@
 # Seascape Vacations Site — Agent Entry Point
+Decisions follow seascape-hub `context/how-we-manage-agents.md`; success is measured by seascape-hub `projects/seascape-project-goals.md`.
 
 Every session first follows `docs/process/git-session-rules.md` -> Source
 currency (read the rest before edits or publication), then reads
@@ -11,6 +12,7 @@ approval recorded in the owning repo. No agent issues a refund, even with approv
 
 ## Load context for the task
 
+- For creative work, follow `docs/design/idea-first.md` within its scope. Decide how to achieve the outcome without asking Sawyer to specify techniques.
 - UI, CSS, templates or layout: `DESIGN.md`, then `docs/process/design-review-workflow.md`
 - An output that is not a website page (owner statement, email, document, deck): `brand/README.md` (the `seascape-brand` skill)
 - Public copy or SEO copy: `CONTENT.md` first, then select the brief through `docs/briefs/README.md`, then the content gate
@@ -87,8 +89,8 @@ apply.
 Standing design authority (Sawyer, 2026-12-26): on guides and the owner
 acquisition pages (the owner inquiry page, the property management hub and the
 three owner page types above), agents own the design end to end, with no
-preview approval from Sawyer; Sawyer is the merger. The route is `docs/design/idea-first.md`
-(three real people, eight ideas, two or three built) and the fresh judge, which
+preview approval from Sawyer. Sawyer merges. Follow the fresh judge review
+in `docs/design/idea-first.md`, which
 ranks the versions against the current page and asks whether each still reads
 as the same site beside two live pages; the current page can win. The judge's
 winner goes up as a ready PR with the before-and-after pictures and recording,
@@ -135,11 +137,9 @@ The box for guides is `docs/design/guides.md`.
 
 ## Testing
 
-- Fast gates: `npm run lint:content` for copy-only work; `npm run build` (worktree
-  lock, optional projection check, Eleventy, availability validation) for structural
-  source work.
-- A lone `node --test` skips `pretest`. Tests that read `_site/` fail in a
-  fresh worktree until `npm run build` has run once.
+- Run `npm run test:rules` for [source checks and replays](docs/process/site-rule-proof.md).
+  For copy use `npm run lint:content`. For structural work and before standalone
+  tests that read `_site/`, run `npm run build`.
 - `npm run verify:release` is the one full pre-PR gate. Use standalone
   `npm test` and `npm run lint:content` only for iteration, not before an
   unchanged full verification. On a dirty worktree, stage new files first:
@@ -152,8 +152,8 @@ The box for guides is `docs/design/guides.md`.
   about 1 minute, `build` a few seconds, `browser-functional` about 8 minutes of
   shard work, `e2e-flows` about 3 minutes, `performance-budget` about 5 minutes,
   `sawyer-hold` a few seconds. Do not add a slow or AI-powered check.
-- Before closeout on a booking, guide-handoff, email-capture or owner-inquiry
-  change, load the `verify-seascape-site` skill.
+- Before closing a guest or owner journey change, load `verify-seascape-site`.
+  Run `npm run test:features` for a full [feature map](.agents/skills/verify-seascape-site/features/README.md) audit.
 
 ## Deploy
 

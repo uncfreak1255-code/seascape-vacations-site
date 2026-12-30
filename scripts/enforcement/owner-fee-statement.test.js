@@ -33,13 +33,15 @@ test("owner fee statement is the approved two-sentence answer", () => {
 
 test("owner hub fee section states the approved terms directly under the heading", () => {
   assert.equal(hub.includes('{% include "partials/owner-fee-section.njk" %}'), true);
-  assert.match(hub, /pageUpdated: "2026-12-14"/);
-  assert.match(hub, /"dateModified": "2026-12-14"/);
-  assert.match(serviceRows, /Sawyer and Patrick set the pricing and walk you through the reasoning whenever you want it/);
+  assert.match(hub, /pageUpdated: "2026-12-29"/);
+  assert.match(hub, /"dateModified": "2026-12-29"/);
+  assert.match(faq, /Patrick handles your listing, calendar and nightly prices/);
+  assert.equal((serviceRows.match(/<h3>/g) || []).length, 5);
+  assert.equal(serviceRows.includes("<p>"), false, "each service is one line");
   assert.equal(hub.includes("Patrick sets the pricing"), false);
   assert.match(
     feeSection,
-    /<h2 id="fee-title">Vacation rental management fees in Bradenton and Sarasota<\/h2>\s*<p>\{% include "partials\/owner-fee-statement\.njk" %\}<\/p>/
+    /<h2 id="fee-title">Management fees<\/h2>\s*<p>\{% include "partials\/owner-fee-statement\.njk" %\}<\/p>/
   );
   assert.match(feeSection, /Fee details as of December 11, 2026/);
   assert.match(feeSection, /Sawyer and Patrick, \(941\) 704-8545/);

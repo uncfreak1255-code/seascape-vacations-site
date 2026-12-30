@@ -14,8 +14,14 @@ If Chromium is not installed locally, install it with
 
 ## Covered flows
 
+Use [the feature map](../../.agents/skills/verify-seascape-site/features/README.md)
+for the current cases. `npm run test:features` runs the full suite once and
+checks its report against that map. A focused grep cannot replace this pass.
+
 | Guest or owner flow | TesterArmy SDK coverage | Existing Playwright coverage |
 | --- | --- | --- |
+| Save a home, compare it, visit it and return to saved homes | Separate heart and comparison state, plus guest count | `dual-journey` |
+| Check tracked property actions for every catalog slug | Suppressed events retain property identity | `guest-decision-journey` |
 | Search dates and party size, filter to a suitable home, carry the trip into its details, and follow a checkout CTA | Homepage search through an intercepted checkout | `home-booking-button`, `catalog-card-checkout`, `open-house-journey` |
 | Recover from an unreadable availability calendar, retry after changing dates, and keep oversized groups away from checkout | Property availability recovery and capacity guard | `availability-truth`, `home-booking-button`, `open-house-journey` |
 | Follow a guide detour through a stay collection into a property while retaining dates, party size, and campaign | Guide-to-stay-to-property continuity | `guest-decision-journey`, `trip-continuity` |

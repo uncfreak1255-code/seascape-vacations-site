@@ -70,12 +70,23 @@ function oldLook(html, readSheet, legacyHex = loadDesign().legacyHex) {
   return found;
 }
 
+// A guide permalink or CSS link must resolve inside the built site.
+function readBuilt(siteDir, url) {
+  const root = fs.realpathSync(siteDir);
+  const file = path.join(root, url);
+  if (!file.startsWith(root + path.sep)) throw new Error("Outside built site");
+  if (!fs.existsSync(file)) return null;
+  const real = fs.realpathSync(file);
+  if (!real.startsWith(root + path.sep)) throw new Error("Outside built site");
+  return fs.readFileSync(real, "utf8");
+}
+
 // The page a guide source builds to, read from its permalink or its file name.
 function builtPage(rel, source, siteDir) {
   const permalink = (source.match(/^permalink:\s*["']?([^"'\s]+)/m) || [])[1];
-  const url = permalink || `/guides/${path.basename(rel).replace(/\.(html|njk)$/, "")}/`;
-  const file = path.join(siteDir, url, url.endsWith(".html") ? "" : "index.html");
-  return fs.existsSync(file) ? fs.readFileSync(file, "utf8") : null;
+  const route = rel.replace(/^src\//, "").replace(/\.(html|njk)$/, "").replace(/\/index$/, "");
+  const url = permalink || "/" + route + "/";
+  return readBuilt(siteDir, url.endsWith(".html") ? url : url + "/index.html");
 }
 
-module.exports = { builtPage, designAdded, designParts, oldLook };
+module.exports = { readBuilt, builtPage, designAdded, designParts, oldLook };

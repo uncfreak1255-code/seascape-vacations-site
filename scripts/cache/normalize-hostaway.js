@@ -1,3 +1,4 @@
+const { MAX_NIGHTS, normalizeMaximumStay } = require("../booking/stay-availability");
 const HOSTAWAY_PREFIX = "https://hostaway-platform.s3.us-west-2.amazonaws.com/";
 const CDN_PREFIX = "https://bookingenginecdn.hostaway.com/";
 const PLACEHOLDER_IMAGE = "/images/seascape-og-default.jpg";
@@ -117,6 +118,7 @@ function normalizeCalendarDay(day) {
     date,
     isAvailable,
     minimumStay: minimumStay && minimumStay > 0 ? Math.ceil(minimumStay) : 1,
+    maximumStay: normalizeMaximumStay(day.maximumStay),
     price: price && price > 0 ? Math.round(price) : null,
     closedOnArrival: truthyAvailability(day.closedOnArrival),
     closedOnDeparture: truthyAvailability(day.closedOnDeparture)
@@ -165,7 +167,7 @@ function findNextAvailable(days, daysByDate, fallbackPrice, preferredNights) {
 
     // Checkout needs a calendar row and must be allowed that morning. The
     // checkout date is not a stayed night and can already be occupied.
-    let nights = Math.max(minimumStay, Math.min(preferredNights, runLength));
+    let nights = Math.min(MAX_NIGHTS, startDay.maximumStay || MAX_NIGHTS, runLength, Math.max(minimumStay, preferredNights));
     let endDate;
     for (; nights >= minimumStay; nights -= 1) {
       const checkoutDate = addDays(startDay.date, nights);

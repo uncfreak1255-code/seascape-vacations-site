@@ -24,10 +24,10 @@ function requireOwnerWave1Hub(body) {
     "The two owners run it themselves",
     "Sawyer or Patrick reads your request",
     ...["listing", "pricing", "guest-screening", "cleaning-maintenance", "payouts"].map((id) => 'id="' + id + '"'),
-    "How do you screen guests?",
-    "Guest screening, messaging and the stay itself are handled by a local person, not a call center.",
-    "Where is my home listed, and how do you fill the calendar?",
-    "When do I get paid, and how do I see how the home is doing?",
+    "Who screens guests and answers their messages?",
+    "A real local person screens guests and handles messages and stays, not a call center.",
+    "Where is my home listed, and who sets the rates?",
+    "When do I get paid?",
     "You are paid monthly once stay payouts land."
   ]);
   requireExcludes(

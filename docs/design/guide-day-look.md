@@ -1,8 +1,8 @@
 # Guide day look: "Pick your day"
 
 Sawyer selected this look on December 23, 2026 from rendered desktop and phone versions of
-the Bradenton things-to-do guide. [The mock](../mockups/guide-day-look/README.md) is the picture
-to match. No page uses it yet. Follow [Idea first](idea-first.md) for each guide. The fresh judge compares versions. Send the winner to Sawyer as a ready PR with before-and-after pictures and a recording for him to merge.
+the Bradenton things-to-do guide. [The mock](../mockups/guide-day-look/README.md) is the reference
+when implementing this treatment. Other guide concepts may differ. No page uses it yet. Follow [Idea first](idea-first.md) for each guide. The fresh judge compares versions. Send the winner to Sawyer as a ready PR with before-and-after pictures and a recording for him to merge.
 
 ## When to use it
 

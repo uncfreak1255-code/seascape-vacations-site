@@ -7,14 +7,22 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const { execFileSync } = require("node:child_process");
-const { builtPage, designAdded, oldLook } = require("../design/guide-redesign");
+const { readBuilt, builtPage, designAdded, oldLook } = require("../design/guide-redesign");
 const { changedFiles, resolveBaseRef } = require("../design/design-lint");
 
 const root = path.resolve(__dirname, "..", "..");
 const site = path.join(root, "_site");
 const git = (args) => execFileSync("git", args, { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] });
-const readSheet = (href) => fs.readFileSync(path.join(site, href), "utf8");
-const isGuide = (rel) => /^src\/guides\/[^/]+\.(html|njk)$/.test(rel);
+const readSheet = (href) => {
+  const css = readBuilt(site, href);
+  assert.notEqual(css, null, "Missing built sheet " + href);
+  return css;
+};
+function guideSources(dir) {
+  return fs.readdirSync(dir, { recursive: true, withFileTypes: true })
+    .filter((entry) => entry.isFile() && /\.(html|njk)$/.test(entry.name))
+    .map((entry) => path.posix.join("src/guides", path.relative(dir, entry.parentPath), entry.name));
+}
 
 const page = (front, body) => `---\nlayout: layouts/guide-planning.njk\n${front}\n---\n${body}`;
 const plain = page('pageTitle: "A"', '<section class="pg-step"><p>Old words. <a href="/a/">Link</a></p></section>');
@@ -44,14 +52,28 @@ test("old colors and fonts are found in the page, its styles and its sheets", ()
   assert.deepEqual(oldLook('<p style="color:#173D42">x</p><style>h2{font-family:"Playfair Display"}</style>', read), ["the page itself: #173d42, Playfair"]);
 });
 
+test("nested guides resolve their own built page unless a permalink overrides it", (t) => {
+  const dir = fs.mkdtempSync(path.join(require("node:os").tmpdir(), "guide-source-"));
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  fs.mkdirSync(path.join(dir, "guides", "nested"), { recursive: true });
+  fs.writeFileSync(path.join(dir, "guides", "nested", "index.html"), '<p style="color:#a4533e">Old</p>');
+  const [rel] = guideSources(path.join(dir, "guides"));
+  assert.equal(rel, "src/guides/nested/index.html");
+  assert.deepEqual(oldLook(builtPage(rel, "", dir)), ["the page itself: #a4533e"]);
+  assert.equal(builtPage(rel, "permalink: /elsewhere/", dir), null);
+});
+
+test("built guide and sheet paths stay inside the output directory", () => {
+  assert.throws(() => builtPage("a.njk", "permalink: /../outside/", root), /Outside built site/);
+  assert.throws(() => readBuilt(root, "/css/../../outside.css"), /Outside built site/);
+});
+
 test("every guide redesigned on this branch, or already on the current look, ships none of the old look", () => {
   const baseRef = resolveBaseRef([]);
   const base = git(["merge-base", "HEAD", baseRef]).trim();
   const touched = changedFiles(baseRef);
   const problems = [];
-  for (const name of fs.readdirSync(path.join(root, "src", "guides"))) {
-    const rel = `src/guides/${name}`;
-    if (!isGuide(rel)) continue;
+  for (const rel of guideSources(path.join(root, "src", "guides"))) {
     const source = fs.readFileSync(path.join(root, rel), "utf8");
     let added = [];
     if (touched.has(rel)) {

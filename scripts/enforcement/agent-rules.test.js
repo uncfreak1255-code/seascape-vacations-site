@@ -7,6 +7,16 @@ const projectRoot = path.resolve(__dirname, "..", "..");
 const claudeRulesDir = path.join(projectRoot, ".claude", "rules");
 const sharedRulesDir = path.join(projectRoot, "docs", "agents", "rules");
 
+test("source replays stay in the fast rule suite", () => {
+  const files = new Set(require("../../package.json").scripts["test:rules"].split(/\s+/));
+  for (const file of fs.readdirSync(__dirname).filter(name => name.endsWith(".test.js"))) {
+    const body = fs.readFileSync(path.join(__dirname, file), "utf8");
+    if (/^\s*test\(\s*["'`]replay #\d+:/m.test(body)) {
+      assert.ok(files.has("scripts/enforcement/" + file), `Add ${file} to test:rules`);
+    }
+  }
+});
+
 // Claude loads .claude/rules/*.md on a matching file read; Codex reaches the same
 // text only through the AGENTS.md pointer. An @import inside a rule loads at
 // session start, so each rule must stay a symlink to its shared file.

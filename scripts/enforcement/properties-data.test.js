@@ -207,6 +207,17 @@ test("River House gallery leads with the dusk outdoor set and keeps one daytime 
   );
 });
 
+function checkBlueHouseCapacity(home) {
+  assert.equal(home.guests, 11, "Blue House capacity");
+  assert.equal(home.specs, "4 BR · 2 BA · Sleeps 11");
+}
+
+test("replay #638: catch the old ten-guest Blue House listing", () => {
+  const old = fallbackProperties.map(home => home.slug === "blue-house" ? { ...home, guests: 10 } : home);
+  const home = propertiesData.normalizeProperties(old).find(row => row.slug === "blue-house");
+  assert.throws(() => checkBlueHouseCapacity(home), /Blue House capacity/);
+});
+
 test("Blue House normalizes to the verified Hostaway identity and local photography", () => {
   const blueHouse = propertiesData
     .normalizeProperties(fallbackProperties)
@@ -214,8 +225,7 @@ test("Blue House normalizes to the verified Hostaway identity and local photogra
 
   assert.ok(blueHouse);
   assert.equal(blueHouse.id, "589288");
-  assert.equal(blueHouse.guests, 11);
-  assert.equal(blueHouse.specs, "4 BR · 2 BA · Sleeps 11");
+  checkBlueHouseCapacity(blueHouse);
   assert.equal(blueHouse.bookingUrl, "https://book.seascape-vacations.com/listings/589288");
   assert.equal(blueHouse.pageUrl, "/properties/blue-house/");
   assert.equal(blueHouse.latitude, 27.51);

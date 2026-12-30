@@ -53,22 +53,20 @@ jobs:
         if: steps.performance_scope.outputs.run_lighthouse == 'true'
         run: node scripts/enforcement/build-site.js
 
-      - name: Check performance budgets
-        if: steps.performance_scope.outputs.run_lighthouse == 'true'
-        run: npx --no-install lhci autorun --config=./lighthouserc.js
-
-      - name: Check byte-size ratchet
-        if: steps.performance_scope.outputs.run_lighthouse == 'true'
-        run: node scripts/perf/perf-ratchet.js
-
       - name: Install Chromium for page timing
         if: "!cancelled() && steps.performance_scope.outputs.run_lighthouse == 'true'"
         id: page_browser
         run: npx --no-install playwright install --only-shell chromium
 
-      - name: Check every built page
-        if: "!cancelled() && steps.page_browser.outcome == 'success' && github.event_name != 'schedule'"
-        run: node scripts/perf/page-load.js > page-loads.json
+      - name: Check performance budgets
+        if: steps.performance_scope.outputs.run_lighthouse == 'true'
+        env:
+          PAGE_BROWSER_OUTCOME: ${{ steps.page_browser.outcome }}
+        run: bash scripts/perf/budget-with-page-timing.sh
+
+      - name: Check byte-size ratchet
+        if: steps.performance_scope.outputs.run_lighthouse == 'true'
+        run: node scripts/perf/perf-ratchet.js
 
       - name: Report every published page
         if: "!cancelled() && steps.page_browser.outcome == 'success' && github.event_name == 'schedule'"

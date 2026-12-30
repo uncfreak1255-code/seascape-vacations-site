@@ -10,6 +10,7 @@ const { assertValidFigmaBriefHandoffs } = require("./figma-brief-handoff");
 const { assertRepoHtmlCachePolicyConsistency } = require("./release-cache-policy");
 const { assertSearchDecisionBriefContract } = require("./search-brief-gate");
 const { assertNoNetAssertionRemoval } = require("./assertion-removal-gate");
+const { assertFeatureTests } = require("./feature-discovery");
 const { assertNoSettlingPageEdits } = require("./page-settle-gate");
 const { withWorktreeLock, worktreeLockEnv } = require("./worktree-lock");
 const {
@@ -368,6 +369,7 @@ function main() {
     recordAssertion(pathAssertions, "test assertion removal", () =>
       assertNoNetAssertionRemoval({ range: args.range })
     );
+    recordAssertion(pathAssertions, "new feature test evidence", () => assertFeatureTests(args.range));
     recordAssertion(pathAssertions, "settling page edits", () =>
       // origin/main's ledger always applies, so a hold added after this branch
       // split still blocks the dirty-tree default (a merge-base range).

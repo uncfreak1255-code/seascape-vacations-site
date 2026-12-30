@@ -79,6 +79,9 @@ test("choose a contiguous legal week, respect checkout restrictions and never sk
   assert.deepEqual(selectStay(days, today, 60), {arrive:"2027-01-03", depart:"2027-01-10", nights:7});
   days[2].checkIn = false;
   assert.equal(selectStay(days, today, 60).nights, 8);
+  days[1].maximumStay = 7;
+  assert.throws(() => selectStay(days, today, 60), /no verifiable/);
+  days[1].maximumStay = 8;
   days.splice(4, 1);
   assert.throws(() => selectStay(days, today, 60), /no verifiable/);
 });
