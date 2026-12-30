@@ -53,7 +53,11 @@
 - AMI vs Siesta: keep FAQPage, which the winner-guide schema expects, and show answers taken from the current comparison. FAQ drive times use words: "35 to 40 minutes" and "10 to 15 minutes".
 - Pet-friendly: keep the visible dog-friendly H2, and show the other four questions with answers already supported by the page.
 - Sarasota: drop the hidden tourism FAQPage. The live page is a downtown stay page; adding those 11 old questions would make it worse.
-- Beaches: keep the visible FAQ answers and set the markup to that text. No guest-facing wording change. The swimming answer keeps its existing em dash while the beaches measurement window runs through 2026-12-28.
+- Beaches: keep the visible FAQ answers and set the markup to that text. No guest-facing wording change. After the 2026-12-30 restack, this branch matches main's Bean Point swim-safety answers from #1383. The swimming answer has no em dash.
+
+## Visual baselines
+
+Weather and AMI vs Siesta gained a visible FAQ, so their full-page pictures grew. On 2026-12-30 the `update-visual-baselines` workflow committed new `guide-weather` and `guide-ami-vs-siesta-key` screenshots for desktop and mobile.
 
 ## Source Files Changed In This Batch
 
