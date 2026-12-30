@@ -12,6 +12,7 @@ approval recorded in the owning repo. No agent issues a refund, even with approv
 
 ## Load context for the task
 
+- For creative work, follow `docs/design/idea-first.md` within its scope. Decide how to achieve the outcome without asking Sawyer to specify techniques.
 - UI, CSS, templates or layout: `DESIGN.md`, then `docs/process/design-review-workflow.md`
 - An output that is not a website page (owner statement, email, document, deck): `brand/README.md` (the `seascape-brand` skill)
 - Public copy or SEO copy: `CONTENT.md` first, then select the brief through `docs/briefs/README.md`, then the content gate
@@ -88,8 +89,8 @@ apply.
 Standing design authority (Sawyer, 2026-12-26): on guides and the owner
 acquisition pages (the owner inquiry page, the property management hub and the
 three owner page types above), agents own the design end to end, with no
-preview approval from Sawyer; Sawyer is the merger. The route is `docs/design/idea-first.md`
-(three real people, eight ideas, two or three built) and the fresh judge, which
+preview approval from Sawyer. Sawyer merges. Follow the fresh judge review
+in `docs/design/idea-first.md`, which
 ranks the versions against the current page and asks whether each still reads
 as the same site beside two live pages; the current page can win. The judge's
 winner goes up as a ready PR with the before-and-after pictures and recording,

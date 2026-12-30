@@ -42,20 +42,21 @@ Claude loads it when it reads a file matching `paths:` above, through the
   choice. Skip it for booking, calendars, checkout, phone property pages,
   the phone home page and small fixes.
 - On a guide built or redesigned through Idea first, [Guides](../../design/guides.md)
-  is the box: what needs no exception, and what never changes. Check the
+  sets production options and safeguards. Check the
   file with `npm run design:check -- --guide <file>`.
 - For site design work, use the design craft skill your harness has: `emil-design` in Codex, `emil-design-eng` in Claude. If neither is available, name the gap; do not claim it was used.
-- `DESIGN.md` is the visual law: read it before UI work and use only its
-  colors, fonts, spacing, radius, shadows, and component styles in production.
-  Isolated, explicitly labeled explorations may propose new geometry and motion
-  under the component catalog; they do not change production defaults. Figma, Stitch,
+- `DESIGN.md` sets production tokens and requirements. Read it before UI work.
+  Use its colors, fonts, spacing, radius and shadows. Respect required control
+  and page behavior. Create original components where the catalog falls short.
+  Isolated, explicitly labeled explorations may propose new type treatments,
+  geometry, interaction and motion under [pattern motion](../../design/pattern-motion.md); they do not change production defaults. Figma, Stitch,
   and other outside tools are donors; a new direction from any tool lands as a
   `DESIGN.md` change first. Claude Design is the approved mock surface only
   while synced by `npm run design:sync`.
 - Any Seascape-branded surface, built in this repo or anywhere else (an
   artifact, a prototype, an email, a deck), takes colors only from
-  `DESIGN.md` `system.colors` on `origin/main` (`system.sky` is for the drawn sky on the
-  guide day look only). `system.legacy` holds pre-v4
+  `DESIGN.md` `system.colors` on `origin/main` (`system.sky` is for drawn guide
+  backdrops only). `system.legacy` holds pre-v4
   hexes still on unmigrated pages; never copy them into new work, and never
   pick colors by grepping hexes out of `DESIGN.md`. Run
   `npm run design:check -- <file>` on a new or restyled file before showing it.
@@ -77,7 +78,7 @@ Claude loads it when it reads a file matching `paths:` above, through the
 - Guides and owner acquisition pages take the fresh judge's winner straight to
   a ready PR under the standing design authority in `AGENTS.md`, with the
   before-and-after and a page-ledger row; Sawyer merges; owner pages first.
-- Sawyer cannot steer design by describing it. Show any other visible
+- Own the design decisions. Show any other visible
   change rendered (deploy-preview link or screenshots) beside the current page:
   the fresh judge's winner with one sentence on why it won, or, for work Idea
   first skips, the one change. Ask only "this or the current one" or "keep X,
@@ -89,10 +90,9 @@ Claude loads it when it reads a file matching `paths:` above, through the
   Bring a before-and-after recording of you using the page too (Sawyer,
   2026-12-15); `docs/process/before-user-review-checklist.md` section 6 says how.
 - Choose by task, after the idea. For each section, name the reader's job
-  (compare, narrow a set, read numbers, open detail, follow a photo sequence,
-  act), pick the [component catalog](../../design/component-patterns.md) pattern
-  built for it and say why it fits. The catalog's statuses govern: a
-  `reference` or `explored` pattern, or a new piece when none fits, enters as a
+  and say why an existing [component catalog](../../design/component-patterns.md)
+  pattern or an original treatment serves it. Catalog statuses still govern
+  production. A new, `reference` or `explored` treatment starts as a
   labeled exploration. Record the Emil guidance actually used; an installed
   skill or donor scan is not evidence of invocation.
 - For a new or materially changed guide component (including changes to the fields it displays),

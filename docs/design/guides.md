@@ -1,4 +1,4 @@
-# Guides: the box an agent works in
+# Guides: creative direction and production safeguards
 
 `DESIGN.md` points here. This file has the same authority as `DESIGN.md`.
 
@@ -10,8 +10,9 @@ Sawyer rejected a plain white restyle of the guides as "very blah and dull and b
 (#1321) and chose idea-led designs instead: the [rainy day planner](../mockups/rainy-day-planner/README.md)
 as the design bar (December 13), the [guide day look](guide-day-look.md) (December 23),
 and [Cross off what you cannot stand](explored-concepts.md) from the fresh judge (86 of 100).
-Each one needed an exception to `DESIGN.md`. This file is the box those designs fit in,
-so the next guide needs no exception.
+Use these as examples of solving a travel decision. The next guide may need
+a different visual world, structure or interaction. Explore it under
+[Idea first](idea-first.md) and [pattern motion](pattern-motion.md).
 
 ## Search comes first
 
@@ -28,7 +29,11 @@ keeps every section that answers a search the page already earns.
   cards (v4 components).
 - A guide moved to v4 as it is, with no redesign, keeps the frame in [planning guides](planning-guides.md).
 
-## What a guide may use without asking
+## Approved production options
+
+These are reusable options. Choose, combine or omit them to suit the reader.
+The conditions on each apply when using it. A departure can be prototyped
+before requesting a production exception. The safeguards below always apply.
 
 1. **A drawn backdrop.** A sky, weather, water or time of day behind the opening. Colors come
    from `system.sky` in `DESIGN.md`. It depicts no place and no home, so it is not a
@@ -40,19 +45,20 @@ keeps every section that answers a search the page already earns.
    Regular for the headline or the quick answer, one of the two, one color, no italics. On a
    phone the H1 may go down to 36px when that keeps the questions and the answer on the first
    screen. Floor F1 holds.
-3. **One instrument.** One control that answers the reader's question: choose, cross off, drag,
-   slide. Script is allowed when all of these hold: every idea, heading, fact, link and source
-   is in the built HTML and readable without JavaScript; the control only narrows, highlights or
-   reorders what is already there; the controls are real buttons with `aria-pressed` or native
-   inputs, with a visible group label, visible focus, keyboard use and 44px targets; the result
-   is announced; a choice with no match says so and offers a reset. The chart gate in
-   [guide figures](guide-figures.md) is for charts of published data. An instrument is not a
-   chart.
+3. **Interactive planning.** Use the controls that help someone decide.
+   They can work together, for example a route and a linked itinerary.
+   Keep every idea, heading, fact, link and source readable in the built HTML
+   without JavaScript. Interactions must use the same verified content.
+   Use real buttons with `aria-pressed` for toggles or native inputs, visible
+   group labels, visible focus, keyboard support and 44px targets. Announce
+   results. Explain an empty result and offer a reset. Apply the [guide figures](guide-figures.md)
+   checks to charts of published data.
 4. **Shape.** Corners up to 24px on the question card and panels, 20px on result cards, pills for
    choices. One shadow from `system.shadow`. Primary buttons keep the v4 button.
-5. **Motion.** Only in answer to a choice. Durations and easings from `system.motion`, opacity
-   and transform only. Nothing moves by itself. Reduced motion swaps at once. Results never
-   wait for the backdrop.
+5. **Motion.** Coordinate useful feedback and transitions with `system.motion`.
+   Follow [pattern motion](pattern-motion.md) for exploration and production
+   approval. Standard guide motion uses opacity and transform in response
+   to the reader. Reduced motion swaps at once. Results never wait.
 6. **A plan written to the reader.** A sentence heading ("A rainy afternoon in Bradenton with
    young kids.") then one lead pick and lighter "also a good fit" rows. The visible headline
    may change; the search title, description, facts, sources and links stay the same
@@ -79,16 +85,26 @@ keeps every section that answers a search the page already earns.
   `docs/status/next-batch.md` still decide when a guide may change. Owner acquisition pages
   come before guides in the queue.
 
+## The whole page moves
+
+When adding a new guide or changing a guide’s design, check the whole built page,
+including inherited stylesheets. Do not layer a new idea over retired colors or
+Poppins or Playfair. Choose the composition freely within the production safeguards.
+A title, link or wording fix alone does not trigger a redesign. The
+`guide-redesign.test.js` check catches additions to guide source and rechecks
+`guideLook: v4` pages. Review shared layout and CSS changes on affected routes too.
+
 ## How a guide ships
 
-1. [Idea first](idea-first.md), steps 1 to 9. Three real people, eight ideas, keep two or three.
+1. [Idea first](idea-first.md), steps 1 to 9. Render the strongest ideas for the decision.
 2. The fresh judge (step 10) ranks the versions beside the current page. The current page can win.
 3. The winner goes up as a ready PR under the standing design authority in `AGENTS.md`: no
    preview approval, Sawyer merges. The PR carries the before-and-after pictures, the recording,
    one sentence on why it won, the frozen baseline and the page-ledger row with its
    keep-or-revert date.
 4. The judge's pick is the implementation contract. It also selects every catalog piece the
-   picture shows for that guide, so no separate "selected" status is needed before build.
+   picture shows within these production limits for that guide only. New motion beyond
+   those limits still needs [pattern motion](pattern-motion.md) approval.
    Record each new piece in [component patterns](component-patterns.md) as `implemented`
    when the guide merges.
 5. Build it closely. Name any deviation with its reason: truth, accessibility, performance,

@@ -57,11 +57,11 @@ const DESIGN_FAMILIES = {
   },
 };
 
-// Interface direction starts at the repo's own component catalog, so no outside
+// The reader’s task drives the direction. No outside
 // interface skill is listed in KNOWN_DONORS: each is ranked from its name and
 // description like any other skill. The rule itself lives in design.md.
 const CHOOSE_BY_TASK =
-  "Settle the idea first (docs/design/idea-first.md). Choose by task, as docs/agents/rules/design.md sets out: for each section, name the reader's job, pick the pattern in docs/design/component-patterns.md built for it and say why.";
+  "Settle the idea first (docs/design/idea-first.md). Choose by task, as docs/agents/rules/design.md sets out: for each section, name the reader's job, consider docs/design/component-patterns.md and say why a catalog pattern or an original treatment fits.";
 
 const KNOWN_DONORS = {
   "better-layout": {

@@ -28,6 +28,8 @@
 
 ## Proof
 
+<!-- Design or copy: what transfers? Link the evidence and updated guidance for a reusable change. Leave one-off examples here. Skip if nothing transfers. See docs/process/design-review-workflow.md#upkeep. -->
+
 <!-- The command you ran and its result, for the behavior this changes. -->
 
 ## Merge danger
