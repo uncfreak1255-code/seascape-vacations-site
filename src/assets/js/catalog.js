@@ -23,7 +23,7 @@
   var availabilityRequest = 0, clearPrices;
   var visualTestMode = params.get("visual-test") === "1";
   // Homes open for the last search.
-  var openHomes = [];
+  var openHomes = [], dateLimit = "";
   // Only while the form still shows it.
   function searched() { return arrive.value === trip.arrive && depart.value === trip.depart; }
   function labels(off) { cards.forEach(function (card) { var label = card.querySelector("[data-available]"); if (label) label.hidden = off || card.hidden || !trip.arrive || !searched() || !openHomes.includes(card.dataset.property); }); }
@@ -63,8 +63,8 @@
     return query;
   }
   function syncItinerary(query) {
-    ["arrive","depart","checkin","checkout","guests","area","compare"].forEach(function (key) { query.delete(key); });
-    itineraryParams().forEach(function (value,key) { query.set(key,value); });
+    for (const key of ["arrive","depart","checkin","checkout","guests","area","compare"]) query.delete(key);
+    itineraryParams().forEach((value, key) => query.set(key, value));
   }
   function syncUrl() {
     var url = new URL(location.href);
@@ -102,7 +102,8 @@
       // Use the opening's dates, even after the guest edits their trip.
       if (home) data.trackEvent = "catalog_book_direct_click";
       var url = preserveSave50Params(new URL(data.bookingBase || originalLinks.get(link)));
-      if (!opening && trip.arrive && trip.depart) {
+      data.omitStayDates = !opening && dateLimit ? "1" : "";
+      if (!opening && !dateLimit && trip.arrive && trip.depart) {
         url.searchParams.set("start",trip.arrive);
         url.searchParams.set("end",trip.depart);
       }
@@ -126,7 +127,8 @@
     root.querySelectorAll("[data-capacity]").forEach(function (cell) {
       cell.textContent = trip.guests && Number(trip.guests) > Number(cell.dataset.capacity) ? "Too small for your group" : "";
     });
-    byId("comparison-trip").textContent = tripText() + (isOpen(openHomes[0]) ? " · These dates are open." : " · Dates and prices need confirmation.");
+    var notice = dateLimit || (isOpen(openHomes[0]) ? "These dates are open." : "Dates and prices need confirmation.");
+    byId("comparison-trip").textContent = tripText() + " · " + notice;
   }
   var favorites = null;
   document.addEventListener("saved-filter", function (event) {
@@ -139,6 +141,9 @@
     syncLinks();
     document.dispatchEvent(new Event("catalog-results"));
   }
+  function fitsGroup(card) {
+    return !trip.guests || Number(card.dataset.maxGuests) >= Number(trip.guests);
+  }
   function render() {
     // Even a render with no date request supersedes an outstanding response.
     availabilityRequest++;
@@ -149,8 +154,7 @@
     var count = 0;
     cards.forEach(function (card) {
       var fitsArea = activeFilter === "all" || card.dataset.filters.split("|").includes(activeFilter);
-      var fitsGroup = !trip.guests || Number(card.dataset.maxGuests) >= Number(trip.guests);
-      card.hidden = !(fitsArea && fitsGroup && (!favorites || favorites.has(card.dataset.property)));
+      card.hidden = !(fitsArea && fitsGroup(card) && (!favorites || favorites.has(card.dataset.property)));
       if (!card.hidden) count++;
     });
     filters.forEach(function (button) {
@@ -159,13 +163,12 @@
     });
     text.dateOptions(false);
     byId("reset-filter").hidden = activeFilter === "all";
-    var checkDates = trip.arrive && trip.depart && count > 0 && !visualTestMode;
-    if (checkDates) {
-      countLabel.textContent = status.textContent = "Checking these dates.";
-      emptyPanel.hidden = true;
-    } else {
-      showCapacityState(count);
-    }
+    dateLimit = (Date.parse(trip.depart) - Date.parse(trip.arrive)) / 86400000 > 60
+      ? "You can check up to 60 nights at a time. Choose an earlier check-out." : "";
+    var checkDates = trip.arrive && trip.depart && count > 0 && !visualTestMode && !dateLimit;
+    if (checkDates) emptyPanel.hidden = true;
+    else showCapacityState(count);
+    if (dateLimit || checkDates) countLabel.textContent = status.textContent = dateLimit || "Checking these dates.";
     byId("clear-dates").hidden = !trip.arrive && !trip.depart;
     root.querySelectorAll(".catalog-opening").forEach(function (opening) {
       var age = Date.now() - Date.parse(opening.dataset.openingSynced);
@@ -181,12 +184,13 @@
     if (!count) emit("catalog_no_fit", {reason: "capacity"});
   }
   function visibleCards() {
-    return cards.filter(function (card) { return !card.hidden; });
+    return cards.filter(card => !card.hidden);
   }
   function applyDateAvailability() {
     var request = availabilityRequest;
     var candidates = visibleCards();
-    fetch("/.netlify/functions/booking-availability?arrive=" + encodeURIComponent(trip.arrive) + "&depart=" + encodeURIComponent(trip.depart), { headers: { accept: "application/json" } })
+    var dates = new URLSearchParams({arrive: trip.arrive, depart: trip.depart});
+    fetch("/.netlify/functions/booking-availability?" + dates, { headers: { accept: "application/json" } })
       .then(function (response) {
         if (!response.ok) throw new Error("availability check failed");
         return response.json();
@@ -194,26 +198,15 @@
       .then(function (body) {
         if (request !== availabilityRequest || !trip.arrive || !trip.depart) return;
         if (!body || body.ok !== true || !Array.isArray(body.homes)) throw new Error("availability check failed");
-        var bySlug = new Map(body.homes.map(function (home) { return [home.slug, home]; }));
-        if (candidates.some(function (card) {
-          var home = bySlug.get(card.dataset.property);
-          return !home || home.reason === "no-calendar";
-        })) throw new Error("availability check incomplete");
-        candidates.forEach(function (card) {
-          var home = bySlug.get(card.dataset.property);
-          if (!home.bookable) {
-            card.hidden = true;
-          }
-        });
-        selected = selected.filter(function (slug) {
-          // A favorite filter only narrows browsing. Still check selected homes for the trip.
-          const home = bySlug.get(slug);
-          return home?.bookable && cards.some(function (card) {
-            return card.dataset.property === slug && (!trip.guests || Number(card.dataset.maxGuests) >= Number(trip.guests));
-          });
-        });
+        var bySlug = new Map(body.homes.map(home => [home.slug, home]));
+        const resultFor = card => bySlug.get(card.dataset.property);
+        if (candidates.map(resultFor).some(home => !home || home.reason === "no-calendar")) throw new Error("availability check incomplete");
+        candidates.forEach(card => { card.hidden = !resultFor(card).bookable; });
+        // A favorite filter only narrows browsing. Still check selected homes for the trip.
+        selected = selected.filter(slug => bySlug.get(slug)?.bookable &&
+          cards.some(card => card.dataset.property === slug && fitsGroup(card)));
         if (selected.length < 2 && dialog.open) dialog.close();
-        openHomes = visibleCards().map(function (card) { return card.dataset.property; });
+        openHomes = visibleCards().map(card => card.dataset.property);
         labels();
         var openCount = openHomes.length;
         var emptyMessage = favorites ? "No saved homes match these dates and filters." : text.emptyAvailability(activeFilter);

@@ -99,6 +99,61 @@ for (const {slug, listingId} of homes) {
   });
 }
 
+test('catalog explains both the date limit and why a large group needs multiple homes', async ({ page }) => {
+  await page.goto('/properties/?arrive=2027-08-01&depart=2027-10-01&guests=17');
+  await expect(page.locator('#catalog-empty')).toBeVisible();
+  await expect(page.locator('#catalog-empty-copy')).toContainText('largest home sleeps 16');
+  await expect(page.locator('#catalog-count')).toContainText('up to 60 nights');
+  await expect(page.locator('#trip-status')).toContainText('earlier check-out');
+  await expect(page.locator('.catalog-card:visible')).toHaveCount(0);
+});
+
+test('catalog keeps an over-limit trip editable and sends only the corrected dates', async ({ page, context }) => {
+  const arrive = '2027-08-01', over = '2027-10-01', last = '2027-09-30';
+  const requests = [];
+  page.on('request', r => {
+    const url = new URL(r.url());
+    if (/\/(booking-availability|dockside-quote)$/.test(url.pathname)) requests.push(url.searchParams.get('depart'));
+  });
+  await page.route('**/booking-availability?*', route => {
+    if (new URL(route.request().url()).searchParams.get('depart') === over) {
+      return route.fulfill({ status: 400, json: { ok: false, error: 'range-too-long' } });
+    }
+    return route.fallback();
+  });
+  await context.route('https://book.seascape-vacations.com/**', route => route.fulfill({ body: 'Booking link check only' }));
+  await page.goto('/properties/?arrive=' + arrive + '&depart=' + over + '&guests=4&compare=blue-house,coastal-stay');
+  const count = page.locator('#catalog-count');
+  await expect(count).toContainText('up to 60 nights');
+  await expect(page.locator('#trip-status')).toContainText('earlier check-out');
+  await expect(page.locator('#trip-depart')).toHaveValue(over);
+  await expect(page.locator('.catalog-card:visible')).toHaveCount(homes.length);
+  await expect(page.locator('a[href*="/checkout/"]')).toHaveCount(0);
+  await expect(page.locator('a[href*="book.seascape-vacations.com"][href*="end=' + over + '"]')).toHaveCount(0);
+  await page.locator('#open-comparison').click();
+  await expect(page.locator('#comparison-trip')).toContainText('60 nights');
+  const link = page.locator('#catalog-comparison a[data-booking-base]:visible').first();
+  const opened = context.waitForEvent('page');
+  await link.click();
+  const listing = await opened;
+  await listing.waitForLoadState();
+  const url = new URL(listing.url());
+  expect(url.pathname).toContain('/listings/');
+  expect(url.searchParams.has('start') || url.searchParams.has('end')).toBe(false);
+  expect(url.searchParams.get('numberOfGuests')).toBe('4');
+  await listing.close();
+  await page.locator('#close-comparison').click();
+  await openTripSheet(page);
+  await page.locator('#trip-depart').fill(last);
+  await page.locator('#catalog-trip-form [type=submit]').click();
+  await expect(count).toContainText('open for these dates');
+  const restored = new URL(await page.locator('[data-property="blue-house"] .catalog-check-dates').getAttribute('href'));
+  expect(restored.pathname).toContain('/checkout/');
+  expect(['start', 'end', 'numberOfGuests'].map(k => restored.searchParams.get(k))).toEqual([arrive, last, '4']);
+  expect(requests).toContain(last);
+  expect(requests).not.toContain(over);
+});
+
 for (const path of ['/', '/properties/', '/properties/dockside-dreams/']) {
   test('resize with an open keyboard calendar on ' + path, async ({page}) => {
     await resize(page, 1280);
