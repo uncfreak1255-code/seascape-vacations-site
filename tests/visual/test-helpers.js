@@ -231,6 +231,25 @@ async function assertRoutePhotosLoad(page) {
   if (badPhotos.length) throw new Error("Refusing visual proof: property photos missing or mismatched " + JSON.stringify(badPhotos));
 }
 
+// The phone property pages' slim bar (property-topbar.js) follows an IntersectionObserver, which reports
+// some time after the page moves, so it can still be on right after the scroll back to the top.
+// A new observer's first report comes after the page's older ones for the same frame: wait for it,
+// then for the bar to be hidden.
+async function waitForTopbarHidden(page) {
+  await page.evaluate(() => new Promise((resolve) => {
+    const observer = new IntersectionObserver(() => {
+      observer.disconnect();
+      resolve();
+    });
+    observer.observe(document.body);
+  }));
+  await page.waitForFunction(() => {
+    const bar = document.querySelector("[data-topbar]");
+    // Wider screens do not render the bar at all.
+    return !bar || !bar.getClientRects().length || (!bar.classList.contains("is-on") && getComputedStyle(bar).visibility === "hidden");
+  });
+}
+
 async function prepareFullPageScreenshot(page) {
   await assertRoutePhotosLoad(page);
   await waitForFonts(page);
@@ -239,6 +258,7 @@ async function prepareFullPageScreenshot(page) {
   // Warm up full-page reflow. Only the subsequent lossless baseline capture is compared.
   await page.screenshot({ fullPage: true, scale: "css", type: "jpeg", quality: 1 });
   await waitForStableLayout(page);
+  await waitForTopbarHidden(page);
 }
 
 // A phone photo strip scrolls inside its card link, and a focusable element is
