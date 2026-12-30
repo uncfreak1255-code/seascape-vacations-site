@@ -80,6 +80,12 @@ html:has(.owner-sheet[open]){overflow:hidden}
  body:has(.owner-hub) .g-header .g-header-phone{display:none}
  body:has(.owner-hub) .g-header .g-menu-button{width:auto;white-space:nowrap}
 }
+@media(max-width:360px){
+ /* 17px placeholder "Address or listing link" needs ~169px; the 320px row leaves 138px. */
+ .owner-address div{flex-wrap:wrap}
+ .guest-site .owner-address input{flex:1 1 100%}
+ .guest-site .owner-address .g-button{margin-left:auto}
+}
 @media(prefers-reduced-motion:no-preference){
  .owner-content summary:after{transition:transform 160ms var(--g-ease-out)}
  .owner-hub .owner-sheet{opacity:0;transform:translateY(14px) scale(.98);transition:transform 150ms var(--g-ease-out),opacity 150ms ease-out,display 150ms allow-discrete,overlay 150ms allow-discrete}

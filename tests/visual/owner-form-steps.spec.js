@@ -101,6 +101,22 @@ test("review returns to the same place and keeps an unfinished inquiry", async (
   await expect(trigger).toBeFocused();
 });
 
+test("owner address placeholder stays fully visible at 320px", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 740 });
+  await gotoMarketingRoute(page, ownerHub);
+  const clip = await page.locator("#owner-address").evaluate((input) => {
+    const cs = getComputedStyle(input);
+    const canvas = document.createElement("canvas");
+    const ctx = canvas.getContext("2d");
+    ctx.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+    const textW = ctx.measureText(input.placeholder).width;
+    const inner = input.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    return { textW, inner, placeholder: input.placeholder };
+  });
+  expect(clip.placeholder).toBe("Address or listing link");
+  expect(clip.inner, `placeholder ${clip.textW}px does not fit in ${clip.inner}px field`).toBeGreaterThanOrEqual(clip.textW);
+});
+
 test("src/property-management/index.njk src/assets/js/owner-review.js first-screen address carries into the form and never into the web address", async ({ page }) => {
   await gotoMarketingRoute(page, ownerHub);
   await expect(page.locator("[data-owner-address]")).toBeVisible();
