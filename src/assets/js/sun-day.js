@@ -1,5 +1,6 @@
 /* The day stage: one drawn sky and sea, the hour standing in the water, scroll or drag to move it. */
 (() => {
+  const start = () => {
   const day = document.querySelector('.day');
   const stage = day && day.querySelector('.day-stage');
   if (!stage) return;
@@ -123,12 +124,14 @@ void main(){
   gl_FragColor=vec4(c,1.);
 }`;
   let pr, U;
-  const build = () => {
+  const link = () => {
   const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; };
   pr = gl.createProgram();
   gl.attachShader(pr, sh(gl.VERTEX_SHADER, 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'));
   const fs = sh(gl.FRAGMENT_SHADER, FRAG);
   gl.attachShader(pr, fs); gl.linkProgram(pr);
+  };
+  const build = () => {
   if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { return false; }
   gl.useProgram(pr);
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
@@ -138,10 +141,15 @@ void main(){
   gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
   for (const [k, v] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
   return true; };
-  let lost = false;
+  /* Let the browser compile the scene off the main thread where it can, then begin. */
+  const spare = gl.getExtension('KHR_parallel_shader_compile');
+  link();
+  const ready = () => {
+  if (spare && !gl.isContextLost() && !gl.getProgramParameter(pr, spare.COMPLETION_STATUS_KHR)) { setTimeout(ready, 30); return; }
   if (!build()) return;
+  let lost = false;
   canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); lost = true; stage.classList.remove('is-drawn'); });
-  canvas.addEventListener('webglcontextrestored', () => { lost = !build(); shown = ''; size(); wake(); });
+  canvas.addEventListener('webglcontextrestored', () => { link(); lost = !build(); shown = ''; size(); wake(); });
 
   /* The hour, as type. Drawn once per change and handed to the scene as a texture. */
   const ink = document.createElement('canvas'), cx = ink.getContext('2d');
@@ -231,12 +239,12 @@ void main(){
     return Math.abs(x - cx0) > .001 || Math.abs(s - sink) > .002;
   };
   const frame = (now) => {
-    raf = 0; const dt = Math.min(50, now - last || 16); last = now;
+    raf = 0; const late = last ? now - last : 16, dt = Math.min(50, late); last = now;
     const to = still.matches ? stops.reduce((p, c) => Math.abs(+c.dataset.hour - hourAt(scrollY)) < Math.abs(p - hourAt(scrollY)) ? +c.dataset.hour : p, 99) : hourAt(scrollY);
     const gap = to - hour; hour = still.matches || Math.abs(gap) < .004 ? to : hour + gap * (1 - Math.exp(-dt / 70));
     if (running) T += dt / 1000;
     const moving = place(dt); draw(); label();
-    if (running && dt > 30) { if (++slow > 24 && budget > 5e5) { budget *= .6; slow = 0; size(); } } else slow = Math.max(0, slow - 1);
+    if (running && late > 30) { slow += late / 33; if (slow > 24 && budget > 5e5) { budget *= .6; slow = 0; size(); } } else slow = Math.max(0, slow - 1);
     if (visible && (running || moving || hour !== to)) raf = requestAnimationFrame(frame);
   };
   const wake = () => { if (!raf && visible && !document.hidden) { last = 0; raf = requestAnimationFrame(frame); } };
@@ -253,12 +261,17 @@ void main(){
   if (matchMedia('(hover: hover)').matches) day.addEventListener('pointermove', (e) => { const r = stage.getBoundingClientRect(); ptr = [(e.clientX - r.left) / w, 1 - (e.clientY - r.top) / h]; }, { passive: true });
   addEventListener('scroll', wake, { passive: true });
   addEventListener('resize', () => { size(); measure(); wake(); });
-  addEventListener('load', () => { measure(); wake(); });
   document.addEventListener('visibilitychange', wake);
   still.addEventListener('change', () => { running = !still.matches; calm(); wake(); });
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; wake(); }).observe(day);
   new ResizeObserver(() => { measure(); }).observe(day);
   document.documentElement.classList.add('day-on');
-  size(); measure();
+  size(); measure(); wake();
   document.fonts.load(`800 100px ${FONT}`, '0123456789:').finally(() => { shown = ''; wake(); });
+  };
+  ready();
+  };
+  /* The page finishes loading before the sea starts. */
+  const soon = () => (window.requestIdleCallback ? requestIdleCallback(start, { timeout: 500 }) : setTimeout(start, 50));
+  if (document.readyState === 'complete') soon(); else addEventListener('load', soon, { once: true });
 })();
