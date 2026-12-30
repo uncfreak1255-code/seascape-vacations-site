@@ -35,7 +35,7 @@ test("the route and its report point at the component catalog and the Emil flow"
   assert.match(route.chooseByTask, /Choose by task/);
   assert.ok(route.authorities.includes(".claude/skills/ask-emil/SKILL.md"));
   const report = donorRouter.formatRoute(route);
-  assert.match(report, /Choose by task/);
+  assert.ok(report.includes(route.chooseByTask), "the report must preserve the full guidance, including original options");
   assert.match(report, /docs\/design\/component-patterns\.md/);
 });
 

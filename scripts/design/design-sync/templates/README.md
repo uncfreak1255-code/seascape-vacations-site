@@ -67,43 +67,43 @@ The pre-Waterline layers that used to live here (v1 `colors_and_type.css`, v2 `d
 
 ## v4 in one screen
 
-**Idea first.** Before layout or components, decide what the page does for a worried person: `waterline/idea-first.md`. Use it for new pages, redesigns, guides, the owner form, emails and decks. Skip it for booking, calendars, checkout, phone property pages, the phone home page and small fixes. Quiet can win.
+**Idea first.** Before layout or components, decide what the page does for a worried person: `waterline/idea-first.md`. Use it for new pages, redesigns, guides, the owner form, emails and decks. Skip it for booking, calendars, checkout, phone property pages, the phone home page and small fixes. Choose the approach yourself. Past favorites are examples. A quiet idea can win.
 
 **Product promise.** Help a group choose one of the real homes, understand the details that could change its choice, and arrive at Hostaway with dates and guest count intact. Seascape is small and owner-operated. Airbnb is the default for booking and basic controls, not for the idea of a page; Seascape keeps its own assets and colors.
 
 **Color.** White `#FFFFFF` canvas. Light gray `#F5F5F5` panels. Near-black `#1B1B1B` text and primary buttons. Muted `#5F6368` supporting text. Dividers `#E4E4E4`, control borders `#8A9396`. Blue `#1F6AE0` for links; blue `#2B7FFF` for stars, icons and focus, never text. The cream, teal, gold, clay and citron looks are retired.
 
-**Type.** Plus Jakarta Sans 600 for headings, tight tracking, one color, no italics (h1 `clamp(44px,5vw,72px)`, -0.03em, 1.08). Plus Jakarta Sans for body and controls. No uppercase tracked eyebrows on new surfaces. Instrument Serif is for the wordmark and at most one short headline per page (Regular, one color, no italics). Floor F1: nothing below 12px.
+**Production type.** Plus Jakarta Sans 600 for headings, tight tracking, one color, no italics (h1 `clamp(44px,5vw,72px)`, -0.03em, 1.08). Plus Jakarta Sans for body and controls. No uppercase tracked eyebrows on new surfaces. Instrument Serif is for the wordmark and at most one short headline per page (Regular, one color, no italics). Floor F1: nothing below 12px.
 
-**Shape and space.** Buttons 4px, controls 8px, cards 12px, features 16px, pills for search and filters. A component's own spec in `waterline/v4-components.md` wins over these. Separate with space or a thin rule before adding a panel or shadow. Controls are at least 44px tall.
+**Production shape and space.** Buttons 4px, controls 8px, cards 12px, features 16px, pills for search and filters. A component's own spec in `waterline/v4-components.md` wins over these. Separate with space or a thin rule before adding a panel or shadow. Controls are at least 44px tall.
 
-**Guides that help choose what to do.** Use the guide day look: a drawn sky, two questions and one lead answer. Its colors, heavy title and larger corners stay inside that look. Rules in `waterline/guide-day-look.md`; see the `guide-day-look` card. No page uses it yet. For each guide, follow Idea first and the fresh judge review. Sawyer merges the winning PR after seeing the pictures and recording.
+**Guides.** Follow `waterline/guides.md`. The drawn sky and two questions in `waterline/guide-day-look.md` are one example. See the `guide-day-look` card. Use the fresh judge review. Sawyer merges the winning PR after seeing the pictures and recording.
 
 **Phones, 700px and narrower.** These override the shape rules above on phones only: photos 16px corners with a 1px neutral inner outline, panels 20px, buttons and fields 12px, small toggles (Compare, chips, the header phone button) are pills, and the search pill, Compare and the header phone button sit on a soft shadow ring instead of an outline, field text 16px, cards press to `scale(0.98)` in 160ms (off under reduced motion). Rules in `waterline/cards-and-phone-surfaces.md`; CSS in the phone blocks of `waterline/trip-sheet.css`; see the `phone-surfaces` card.
 
 **Photography is evidence.** Only an actual photograph of the named property may illustrate it. A destination scene may illustrate a clearly named destination. No generated, retouched or substituted rooms. A missing image shows a neutral named unavailable state, never another home.
 
-**Motion.** Three jobs by default: identify a newly selected home, give the collection tactile depth, connect a photo to its detail page. A catalog pattern Sawyer selected adds only the motion its catalog entry records (`waterline/pattern-motion.md`). Browser-native, progressive, never required, never auto-rotating. Reduced-motion and no-JavaScript paths stay complete.
+**Motion.** Explore original treatments in labeled nonpublic prototypes. Follow `waterline/pattern-motion.md` for production approval. Keep delivery browser-native and progressive. Never auto-rotate or delay booking. Reduced-motion and no-JavaScript paths stay complete.
 
 **Trust.** Facts from canonical property data; unknown is not false. No universal savings, flexible-cancellation, rating or response-time claims without evidence. Capacity matching is not availability. Bradenton mainland is not Anna Maria Island; only Dockside Dreams has the dock.
 
 ## Content fundamentals
 
-Tone is laid out in `waterline/writing-style-guide.md`. The distilled rules:
+Start public copy with `waterline/CONTENT.md`. Tone is laid out in `waterline/writing-style-guide.md`. The distilled rules:
 
 The maintained rules are in that entry point and its sibling `voice.md`,
 `banned-patterns.md`, and `approved-examples.md`. Answer the reader's decision
 first, use practical specifics supported by evidence, and name the tradeoff.
 Do not invent local experience or fill proof, sentence or CTA quotas. Examples
-illustrate editorial patterns; verify their facts before reuse. Repository briefs
+illustrate editorial patterns; verify facts and confirm public-use approval before reuse. Repository briefs
 and content-quality gates still govern public-page implementation.
 
 ## Adding an idea
 
-Sawyer often finds a component, animation or guide idea elsewhere. Save it in the repository's component catalog (`docs/design/component-patterns.md`), not here, because the next sync overwrites hand edits. Record the link, what to borrow, where it could help, its license and its limits, with the status `reference`. A working preview makes it `explored`; Sawyer's named choice makes it `selected`. Only a `selected` or `implemented` entry may go on a page. The next sync brings the catalog here.
+Sawyer often finds a component, animation or guide idea elsewhere. Save it in the repository's component catalog (`docs/design/component-patterns.md`), not here, because the next sync overwrites hand edits. Record the link, what to borrow, where it could help, its license and its limits, with the status `reference`. A working preview makes it `explored`; Sawyer's named choice makes it `selected`. Follow `waterline/guides.md` for a judge’s guide-specific selection. Otherwise only a `selected` or `implemented` entry may go on a page. New motion beyond approved behavior needs Sawyer’s selection and a catalog record. The next sync brings the catalog here.
 
 ## Using this system
 
-For a mock, start from the component cards; they are the site's real markup and CSS, so class names carry over. Link `waterline/fonts.css`, `waterline/base.css`, `waterline/guest.css` and `waterline/shell-v4.css`, in that order (plus `arrival.css`, `trip-sheet.css`, `home-deck.css` then `home-desktop.css` for the homepage, `catalog.css` and `catalog-card.css` for the catalog, `property-gallery.css` for a property page, `about.css` for the about page, `owner.css` for the owner pages, or `planning-guide.css` for a planning guide `comparison-guide.css` for a comparison guide, or `activity-guide.css` for an activity guide), put `class="guest-site"` on `body` (a planning guide uses `class="guest-shell planning-guide"` instead; a converted comparison adds `comparison-guide`, an activity guide adds `activity-guide`), and use the live photo URLs the cards use. For an email, slide or PDF, use the tokens in `waterline/tokens.css` and the type and button rules above; the PNG logos in `assets/` are for those surfaces, never the site header.
+For a mock of an existing pattern, start from the component cards; they are the site's real markup and CSS, so class names carry over. Link `waterline/fonts.css`, `waterline/base.css`, `waterline/guest.css` and `waterline/shell-v4.css`, in that order (plus `arrival.css`, `trip-sheet.css`, `home-deck.css` then `home-desktop.css` for the homepage, `catalog.css` and `catalog-card.css` for the catalog, `property-gallery.css` for a property page, `about.css` for the about page, `owner.css` for the owner pages, or `planning-guide.css` for a planning guide `comparison-guide.css` for a comparison guide, or `activity-guide.css` for an activity guide), put `class="guest-site"` on `body` (a planning guide uses `class="guest-shell planning-guide"` instead; a converted comparison adds `comparison-guide`, an activity guide adds `activity-guide`), and use the live photo URLs the cards use. For an email, slide or PDF, use the tokens in `waterline/tokens.css` and the type and button rules above; the PNG logos in `assets/` are for those surfaces, never the site header.
 
 Once Sawyer approves a design here, it is the implementation contract for the site change. Implementation follows `waterline/design-review-workflow.md`, is proven with Playwright at 393px and desktop, and names any deviation before it ships. New patterns change `DESIGN.md` in the repo first; this project follows on the next sync.

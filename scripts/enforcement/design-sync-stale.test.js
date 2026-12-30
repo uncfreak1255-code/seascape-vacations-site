@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const { spawnSync } = require('node:child_process');
-const { bundleSources, checkSync, mergedCommit, message } = require('../design/design-sync/stale-check');
+const { recordableRevision, cleanRevision, bundleSources, checkSync, mergedCommit, message } = require('../design/design-sync/stale-check');
 
 const root = path.resolve(__dirname, '../..');
 // A git hook sets GIT_DIR and friends, which would point the temp repo below at this one.
@@ -13,7 +13,7 @@ for (const name of Object.keys(process.env)) if (name.startsWith('GIT_')) delete
 test('every watched source exists and covers the rules, sheets, linked docs and partials', () => {
   const sources = bundleSources();
   for (const rel of sources) assert.ok(fs.existsSync(path.join(root, rel)), `Watched source missing: ${rel}`);
-  for (const rel of ['DESIGN.md', 'src/css/guest.css', 'src/css/trip-sheet-cards.css', 'docs/design/component-patterns.md', 'docs/design/explored-concepts.md', 'src/_includes/partials/guest-header.njk']) {
+  for (const rel of ['DESIGN.md', 'CONTENT.md', 'src/css/guest.css', 'src/css/trip-sheet-cards.css', 'docs/design/component-patterns.md', 'docs/design/explored-concepts.md', 'src/_includes/partials/guest-header.njk']) {
     assert.ok(sources.includes(rel), `Not watched: ${rel}`);
   }
 });
@@ -58,7 +58,16 @@ test('a changed source is reported, an unrelated one is not, and a missing commi
   // Only a commit on origin/main may be recorded as published.
   git('update-ref', 'refs/remotes/origin/main', 'HEAD');
   assert.equal(mergedCommit(record.commit.slice(0, 8), cwd), record.commit);
+  const sources = ['DESIGN.md'];
+  const manifest = { commit: record.commit.slice(0, 8), cleanRevision: cleanRevision(cwd, sources) };
+  const recordable = (data = manifest) => recordableRevision(data, cwd, sources);
+  assert.equal(recordable(), record.commit);
+  assert.equal(recordable({ ...manifest, cleanRevision: null }), null);
+  write('DESIGN.md', 'dirty');
+  assert.equal(recordable(), null);
+  write('DESIGN.md', 'one');
   git('commit', '-q', '--allow-empty', '-m', 'unmerged');
+  assert.equal(recordable(), null);
   assert.equal(mergedCommit('HEAD', cwd), null);
 
   write('other.md', 'two');

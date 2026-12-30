@@ -51,13 +51,13 @@ That includes:
   The artifact's preview blocks images from other sites, so the script points
   the cards' live-site photos at `images/` and copies those photos from the built
   `_site` into `--dest`; run `npm run build` first and publish `images/` with the cards.
-  Re-sync after any PR that touches `DESIGN.md`,
+  Re-sync after any PR that touches `DESIGN.md`, `CONTENT.md`,
   a stylesheet listed in `scripts/design/design-sync/stylesheets.js`
   (including `trip-sheet.css`, which holds the phone rules, and
   `trip-sheet-cards.css`, which is joined into it), a `docs/design/`
   file `DESIGN.md` links, or the guest partials. `npm run design:sync:stale` lists
   what changed since the last push, and `verify:release` prints the same warning.
-  After a push, run it with `-- --record`: it records the merged commit the
+  Build from clean, freshly verified main. After a successful push, verify the remote README revision and the changed files, then run it with `-- --record`: it records the merged commit the
   bundle was built from. Commit `last-sync.json`.
   The project's `colors_and_type.css`, `design-system/`, `ui_kits/`,
   `explorations/` and `live-mockup/` folders are pre-v4 history and never
@@ -78,7 +78,7 @@ That includes:
 - Any necessary deviation from an approved direction or mockup must be named
   before or during implementation and limited to repo truth, `DESIGN.md`,
   accessibility, performance, responsive behavior, or source constraints.
-- If a new pattern, visual direction, or design-system rule is needed, update `DESIGN.md` first.
+- Update `DESIGN.md` before adopting a new production direction. Explore it first in isolation.
 
 ## Required Execution Loop
 
@@ -88,11 +88,13 @@ That includes:
 3. Follow [Idea first](../design/idea-first.md), all ten steps, unless the work
    is on its skip list. Steps 4 and 5 here are where you build and judge. Then note the source truth, the `DESIGN.md` limits, proof
    and copy boundaries, and the responsive, accessibility and performance risks.
-4. Choose by task, as `docs/agents/rules/design.md` sets out: the idea first,
-   then the catalog pattern for each section's job. Exploration is not selection
-   or permission to migrate other pages.
-5. Render the two or three ideas with `.claude/skills/prototype/SKILL.md`, kept
-   outside publishable `src/` and cleared against the bar in
+4. Choose by task, as `docs/agents/rules/design.md` sets out. Use the catalog
+   for proven options. An original approach may serve the reader better.
+   Exploration cannot authorize production or migration to another page.
+5. Render the strongest directions with Emil’s `prototype` guidance. Site scope,
+   number of concepts, judging and approvals override generic skill defaults,
+   including variant pickers and requests for Sawyer to choose a technique.
+   Keep explorations outside publishable `src/` and meet the bar in
    `docs/agents/rules/design.md`. Then run the fresh judge (Idea first, step 10)
    against the current page and bring Sawyer the winner. Work on the skip list
    has no ideas or judge: render the one change beside the current page. Report the skills and
@@ -105,7 +107,7 @@ That includes:
    implement a materially different direction after the pick.
 7. If the approved direction changes the visual law, update `DESIGN.md` first,
    then re-run `npm run design:sync` and push so Claude Design follows the law.
-8. Implement the pick closely in source, preferring existing components.
+8. Implement the pick closely in source, reusing components when they fit.
    Build motion with `animate`, several moving parts with `choreograph`, and
    touch-driven motion with `gestures`, all inside `DESIGN.md` motion limits.
    Preserve the approved hierarchy, spacing intent, imagery direction, CTA
@@ -130,10 +132,18 @@ That includes:
 15. Use `docs/process/before-user-review-checklist.md` before asking Sawyer to
     review.
 16. Before the session ends, run `learn-taste` if Sawyer corrected the design.
-    It proposes rules and writes only the ones he approves, preferring a check
-    in code over a sentence in `DESIGN.md`.
+    Treat preferences as context for the task. Only turn one into a general
+    rule or automated check when Sawyer explicitly approves that scope.
 
 ## Upkeep
+
+At step 16 decide what another designer should learn. If a reusable decision
+changed, replace the superseded advice in its existing home (DESIGN.md or the
+linked topic, CONTENT.md for copy) in the same change. Link the evidence and
+scope in the PR. Check both agent entry points and any conflicting skill or
+test. Keep safeguards and fix stale routing at its source. A one-page idea
+can stay in the PR as an example. If nothing transfers, skip the docs edit.
+Shipping alone does not establish a preference or prove a conversion lift.
 
 Outside feature work, Emil's upkeep skills audit what already ships:
 `improve-animations` (bad motion), `find-animation-opportunities` (missing
