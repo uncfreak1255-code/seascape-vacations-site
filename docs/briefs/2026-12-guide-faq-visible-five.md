@@ -22,6 +22,7 @@
 
 | Field | Evidence |
 | --- | --- |
+| OpenSEO evidence | skipped: repairs FAQ visibility mismatch from a built-page audit |
 | Target query family | Unchanged guide queries; this batch repairs FAQ markup and the matching visible answers |
 | Searcher intent | Informational trip planning |
 | Current Seascape URL | The five `/guides/` routes named in task scope |
