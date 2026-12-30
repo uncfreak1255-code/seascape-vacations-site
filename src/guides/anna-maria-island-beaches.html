@@ -64,7 +64,8 @@ guideKit:
 {%- from "partials/island-locator.njk" import islandMap %}
 {%- set day = beachDays[guidePhotoDay] %}
 {{ photoDuel(day.duel) }}
-{% for stop in day.stops %}{{ photoStop(stop) }}{% endfor %}
+<div class="ph-pair">{{ photoStop(day.stops[0]) }}{{ photoStop(day.stops[1]) }}</div>
+{{ photoStop(day.stops[2], true) }}
 
 <section class="pg-step pg-prose pg-panel" id="pg-6">
   <h2>Where it is safest to swim</h2>

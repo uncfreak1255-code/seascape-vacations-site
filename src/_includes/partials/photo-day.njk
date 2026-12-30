@@ -1,41 +1,49 @@
 {#
-  Photo day: a guide that opens on one real photo and gives each place once, in day order.
+  Photo day: a place guide that opens on the choice that matters most, as one headline and two real
+  photos side by side. The two main places are compared next, then the others follow.
   Data: src/_data/beachDays.js. Styles: src/css/photo-day.css. No script.
 #}
 {% macro photoDayOpening(day) %}
 <section class="ph-open">
-  <img src="{{ day.hero.src }}" alt="{{ day.hero.alt }}" width="{{ day.hero.width }}" height="{{ day.hero.height }}" fetchpriority="high">
-  <div class="ph-lead">
-    <h1>{% for line in day.title %}<span>{{ line }}</span>{% if not loop.last %} {% endif %}{% endfor %}</h1>
-    <p>{{ day.copy }}</p>
+  <h1>{% for line in day.title %}<span>{{ line }}</span>{% if not loop.last %} {% endif %}{% endfor %}</h1>
+  <p>{{ day.copy | safe }}</p>
+  <div class="ph-two">
+    {%- for side in day.pair %}
+    <a href="{{ side.href }}"><img src="{{ side.photo.src }}" alt="{{ side.photo.alt }}" width="{{ side.photo.width }}" height="{{ side.photo.height }}" style="object-position:{{ side.focus }}"{% if loop.first %} fetchpriority="high"{% endif %}><b>{{ side.title }}</b> <span>{{ side.copy }}</span>{% if side.warning %} <strong>{{ side.warning }}</strong>{% endif %}</a>
+    {%- endfor %}
   </div>
 </section>
-<p class="ph-cap">{{ day.heroCaption }}</p>
 {% endmacro %}
 
-{% macro photoStop(stop) %}
-<section class="ph-stop" id="{{ stop.id }}">
+{% macro photoStop(stop, wide) %}
+<section class="ph-stop{% if wide %} ph-wide{% endif %}" id="{{ stop.id }}">
   {%- if stop.photo %}
   <img src="{{ stop.photo.src }}" alt="{{ stop.photo.alt }}" width="{{ stop.photo.width }}" height="{{ stop.photo.height }}" loading="lazy" decoding="async">
   {%- endif %}
-  <div class="ph-text">
-    <p class="ph-when">{{ stop.when }}</p>
-    <h2>{{ stop.name }}</h2>
+  <div class="ph-head">
+    <h2>{{ stop.title }}</h2>
+    {%- if stop.lead %}
     <p class="ph-do">{{ stop.lead }}</p>
+    {%- endif %}
+  </div>
+  <div>
     <p>{{ stop.copy | safe }}</p>
-    <dl>{% for fact in stop.facts %}<div><dt>{{ fact[0] }}</dt><dd>{{ fact[1] | safe }}</dd></div>{% endfor %}</dl>
-    <p class="ph-skip"><strong>Skip it if</strong> {{ stop.skip }}</p>
+    <dl>{% for fact in stop.facts %}<div><dt>{{ fact[0] }}</dt><dd>{{ fact[1] | safe }}</dd></div>{% endfor %}<div><dt>Skip it if</dt><dd>{{ stop.skip }}</dd></div></dl>
   </div>
 </section>
 {% endmacro %}
 
 {% macro photoDuel(duel) %}
 <section class="ph-duel">
-  <h2>{{ duel.title }}</h2>
-  <p>{{ duel.copy }}</p>
+  <div>
+    <h2>{{ duel.title }}</h2>
+    <p>{{ duel.copy }}</p>
+  </div>
   <table class="ph-table">
-    <thead><tr>{% for b in duel.beaches %}<th scope="col" id="{{ b.id }}"><small>{{ b.when }}</small>{{ b.name }}</th>{% endfor %}</tr></thead>
-    <tbody>{% for row in duel.rows %}<tr>{% for cell in row.cells %}<td><small>{{ row.label }}</small>{{ cell | safe }}</td>{% endfor %}</tr>{% endfor %}</tbody>
+    <thead><tr>{% for b in duel.beaches %}<th scope="col" id="{{ b.id }}">{{ b.name }}<small>{{ b.when }}</small></th>{% endfor %}</tr></thead>
+    {%- for row in duel.rows %}
+    <tbody><tr><th scope="rowgroup" colspan="2"{% if row.id %} id="{{ row.id }}"{% endif %}>{{ row.label }}</th></tr><tr>{% for cell in row.cells %}<td>{{ cell | safe }}</td>{% endfor %}</tr></tbody>
+    {%- endfor %}
   </table>
 </section>
 {% endmacro %}
@@ -50,5 +58,5 @@
 {% endmacro %}
 
 {% macro photoDayNotes(day) %}
-<p class="ph-notes">Photos, cropped and resized: {{ day.heroCaption }} by <a href="{{ day.hero.href }}">{{ day.hero.by }}</a> (<a href="{{ day.hero.license.href }}">{{ day.hero.license.name }}</a>){% for stop in day.stops %}{% if stop.photo %}; {{ stop.photo.credit or stop.name }} by <a href="{{ stop.photo.href }}">{{ stop.photo.by }}</a> (<a href="{{ stop.photo.license.href }}">{{ stop.photo.license.name }}</a>){% endif %}{% endfor %}. Beach details {% for source in day.sources %}{{ source.before }}<a href="{{ source.href }}">{{ source.name }}</a>{% endfor %}, {{ day.checked }}.</p>
+<p class="ph-notes">Photos, cropped and resized: {% for side in day.pair %}{% if not loop.first %}; {% endif %}{{ side.name }} by <a href="{{ side.photo.href }}">{{ side.photo.by }}</a> (<a href="{{ side.photo.license.href }}">{{ side.photo.license.name }}</a>){% endfor %}{% for stop in day.stops %}{% if stop.photo %}; {{ stop.photo.credit or stop.name }} by <a href="{{ stop.photo.href }}">{{ stop.photo.by }}</a> (<a href="{{ stop.photo.license.href }}">{{ stop.photo.license.name }}</a>){% endif %}{% endfor %}. Beach details {% for source in day.sources %}{{ source.before }}<a href="{{ source.href }}">{{ source.name }}</a>{% endfor %}, {{ day.checked }}.</p>
 {% endmacro %}

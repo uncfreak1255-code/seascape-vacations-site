@@ -9,7 +9,7 @@
 - persona: a visitor picking a beach for the day. Three worries: a parent who fears a full lot, a couple who want sunset without a crowd, and someone bringing a parent who uses a wheelchair.
 - primary keyword: anna maria island beaches (unchanged)
 - secondary keywords: best beaches anna maria island (unchanged)
-- audience pattern: the answer in the headline, then Manatee and Coquina side by side, then the other three beaches in day order: a photo, one instruction, the facts that decide it and who should skip it. Then swimming safety, one map, getting there, questions and the homes.
+- audience pattern: the answer in the headline, then two photos, one beach to swim at and one only for the sand, then Manatee and Coquina compared, then the other three beaches: a photo, the facts that decide it and who should skip it. Then swimming safety, one map, getting there, questions and the homes.
 - proof source: beach services below; home claims from `src/_data/properties.js`; distances from `src/_data/seoPages.json`; positions from `src/_data/guidePlaces.json`.
 - required internal links: /properties/, /guides/, and two homes, Dockside Dreams and The Oasis
 - CTA target: the home pages and /properties/ (`guide_stay_click`, placement `photo_day`); the booking kit and sticky bar are unchanged
@@ -38,7 +38,7 @@
 | SERP source | Saved OpenSEO report ac07a434-5522-44c7-b9d2-29fa22873446, 2026-12-29 |
 | Competitor URLs inspected | https://www.annamariaisland.com/; https://teresaannmoon.com/; https://somewheredownsouth.com/ (results read in the report; pages not opened) |
 | Content gap and Seascape answer | Searchers ask Manatee or Coquina, can you swim, best for families, best for shells, and where to park. Each gets one direct answer |
-| Design/format strategy | One large photo per beach, one instruction, a few facts, "Skip it if". One small map |
+| Design/format strategy | Swim or sand as two photos first, then one photo per beach, a few facts, "Skip it if". One small map |
 | Seascape proof available | County and city sources below; drive times from `src/_data/seoPages.json` |
 | Tools/plugins used | OpenSEO keyword and result-page lookups (about $0.15); free Search Console reads |
 | OpenSEO evidence | ac07a434-5522-44c7-b9d2-29fa22873446, 2026-12-29: lead with Manatee versus Coquina, then swimming, families, shells and parking |
@@ -48,7 +48,8 @@ Dog-beach searches belong to `/guides/pet-friendly-anna-maria-island/` and are n
 
 ## What changes
 
-- The h1 becomes "Before 10, Manatee. After 10, Coquina."
+- The h1 becomes "Swim at Manatee or Coquina. Save Bean Point for sunset." The parking hour moves to the first paragraph.
+- 2026-12-30 redesign: a fresh judge saw four unlabeled versions and ranked this one first, the held "Before 10, Manatee. After 10, Coquina." version a close second, a sun slider third and the live page last. The Bean Point warning now sits on the first screen.
 - Title, description, canonical and og/twitter do not change.
 - Each beach appears once as a section. The map in every section, the chooser and the opening map go; one small map stays. On 2026-12-29 a fresh judge saw this version, a five-section version and the live page unlabeled and picked this one.
 - The whole page is on the current look (`guideLook: v4`).
@@ -79,6 +80,8 @@ Dog-beach searches belong to `/guides/pet-friendly-anna-maria-island/` and are n
 - Manatee County (mymanatee.org): lifeguards, restrooms, showers, playground, beach wheelchairs and mats, free parking.
 - City of Bradenton Beach (cityofbradentonbeach.com/180/Parking): city lots by Bridge Street close at 9pm.
 - Photos: Wikimedia Commons, CC BY-SA, credited at the foot of the page with links.
+
+- Larger photo files and the north end dunes come from `docs/design/experiments/guide-look-study/photos/`; sources in `photo-sources.md` there.
 
 ## Measurement
 
