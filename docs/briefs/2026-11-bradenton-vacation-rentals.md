@@ -1,9 +1,9 @@
 # Brief: Bradenton vacation rentals head-term page
 
-- lifecycle: active
+- lifecycle: completed
 - link map: enforced
 - task scope: Sawyer-approved expansion exception to ship `/stays/bradenton-vacation-rentals/` for the head term `bradenton vacation rentals`. Founder approval: 2026-11-17 at 9:04 PM ET. Site writer is this Cursor Cloud branch. Homepage (`src/index.njk`) and the `production` branch stay untouched.
-- completion or successor: not complete until the page merges; live proof waits on the daily production publish
+- completion or successor: Source merged in #1002.
 - persona: a guest searching Bradenton vacation rentals who needs to see real mainland homes and check dates
 - primary keyword: bradenton vacation rentals
 - secondary keywords: Bradenton FL vacation rentals; vacation rentals in Bradenton Florida

@@ -1,16 +1,13 @@
 # CONTENT.md: how Seascape writes
 
-This file is for every agent, bot or person who writes or edits words on seascape-vacations.com. It does for words what `DESIGN.md` does for looks.
+Use Seascape’s brand voice for site, owner and guest marketing copy. Reserve Sawyer’s
+voice for his messages. Campaign pages follow the existing brief, audience, action and
+[Hub marketing guide](https://github.com/uncfreak1255-code/seascape-hub/blob/main/docs/agent-rails/marketing-brand-settings.md).
+Ad layouts may vary. Site pages follow `DESIGN.md` and these checks. Routine edits need no marketing plugin.
 
-Use Seascape's brand voice for the site and for both owner and guest marketing. Reserve Sawyer's
-personal voice for messages he sends. For a campaign landing page, continue the existing brief
-and follow [Hub's marketing guide](https://github.com/uncfreak1255-code/seascape-hub/blob/main/docs/agent-rails/marketing-brand-settings.md).
-Keep the campaign's audience and action aligned. Advertising layouts can vary. Site pages still
-follow `DESIGN.md` and the checks below. Routine page edits need no marketing plugin.
+Read in order:
 
-It sits on top of the rules that already exist. Read them in this order:
-
-1. This file, for the voice, the patterns and the hard rules.
+1. This file.
 2. `docs/style/writing-style-guide.md`, `docs/style/voice.md`, `docs/style/banned-patterns.md`, `docs/style/approved-examples.md`.
 3. `docs/process/content-quality-gate.md` and `docs/agents/rules/content-gate.md` for the workflow and the Voice Editor.
 
@@ -55,6 +52,10 @@ Site copy is "we" (Seascape Vacations). Guest messages are Sawyer in first perso
 
 The pool-heat line in the table is the paid-home rate from `src/_data/poolHeatPolicy.json`. The Coastal and Relaxing Oasis use their own approved sentences.
 
+Use the brief to choose an angle and show the next step. Verify factual proof
+against its source and confirm approval for public use. Omit uncertain claims.
+Keep private information out of external research.
+
 ### Would they repeat it?
 
 Before drafting a page, email, ad, post or letter, read [Would they repeat it?](docs/style/would-they-repeat-it.md). Answer the reader's real question, make a true fact recognizable, say the catch and help before you sell. Prices, rules and problems stay plain.
@@ -63,9 +64,9 @@ Before drafting a page, email, ad, post or letter, read [Would they repeat it?](
 
 ## 3. Writing rules
 
-1. **Lead with what the guest gets.** The headline answers "what's in it for me". Who we are, how we checked, and when, go lower.
-2. **One job per section.** If a section explains, it does not also disclaim. Proof goes in a labeled source line under it.
-3. **One fact per sentence.** Split anything over about 25 words. Paragraphs stay at 3 sentences or fewer on guest pages.
+1. **Open with the benefit.** A headline and supporting line can share the work. Keep required answers and page formats.
+2. **Give each section a purpose.** Keep qualifications beside claims and required source lines below proof.
+3. **Write for the ear and phone.** Vary the rhythm. Make prices, exceptions and safety instructions easy to find and understand.
 4. **Use the words guests use.** Check Search Console queries and guest reviews. "Pool heat", not "pool heating service". "Sleeps 12", not "occupancy capacity".
 5. **Say "you".** Use "we" only after the page has named Seascape Vacations. Never use "we" in an error message.
 6. **Numbers as numerals.** "8 homes", "12 guests", "$40 a night". Spell out a number that starts a sentence.
@@ -100,7 +101,7 @@ The banned words and phrases list (`nestled`, `curated`, `Use this when`, `trip 
 
 Fine print is still written for people. It just sits lower and smaller.
 
-- **Order on the page:** headline (what the guest gets), then the proof itself (the reviews, the photo, the price), then one short source line.
+- **Order on the page:** opening (what the guest gets), then the proof itself (the reviews, the photo, the price), then one short source line.
 - **Source line pattern:** `From [where], [Month Year].` For example: "From guest reviews on our booking listings, September 2026." or "Details from this home's booking listing, September 2026."
 - **Review attribution:** name, month and year, rating, home. Quote word for word. Never edit a guest's words except to cut, and mark cuts with "...".
 - **Counts:** do not count quotes for the reader. Show them. A count only appears when it is the platform's own count with a source and month.
@@ -178,7 +179,7 @@ Google's own guide says optimizing for AI answers "is still SEO". Plain, specifi
 1. **Facts in visible text.** AI answers cite pages whose text supports the claim. Schema does not replace text.
 2. **Entity in the natural places.** "Seascape Vacations" plus "Bradenton" or "Sarasota" in the title, meta description, H1 or first paragraph, wherever it reads naturally. Disambiguation stays in schema `disambiguatingDescription`, `llms.txt` and About.
 3. **Answer first.** Main answer in the first 40 words. Each section's answer in its first sentence.
-4. **Quotable sentences.** One fact per sentence, with the noun named ("Pool heat at The Oasis is $40 a night"), not "It's $40" three paragraphs from the subject.
+4. **Quotable answers.** Name the subject and keep each answer accurate when quoted alone. Keep prices together with their units, conditions and relevant exceptions.
 5. **Follow-ups on the same page.** Cover the 5 to 8 questions a guest asks next. Never one page per phrasing. Google calls that scaled content abuse.
 6. **Titles:** 65 characters or fewer, unique, what the page is about first, brand last. **Meta descriptions:** 160 characters or fewer, a full sentence, no disclaimers.
 7. **Dates honest.** Change "Updated" only for a real change. Do not touch dates to look fresh.
@@ -210,7 +211,7 @@ These examples teach the voice. They are not a live-page rewrite. Check the curr
 
 Run it on every copy change, then run `npm run lint:content` and the Voice Editor as the content gate says.
 
-- [ ] Headline says what the guest (or owner) gets. It fails the competitor paste test.
+- [ ] The opening makes the benefit clear and fails the competitor paste test.
 - [ ] You can point to the line a reader would repeat (`docs/style/would-they-repeat-it.md`).
 - [ ] Main answer in the first 40 words. Required answer blocks and tables are intact.
 - [ ] No disclaimer, method note, count or check date above the fold. Source line is short, dated by month, and below the proof.
@@ -218,7 +219,7 @@ Run it on every copy change, then run `npm run lint:content` and the Voice Edito
 - [ ] Hard rules: no invented fee number, names follow section 1, "manage" not "own", catalog count and place, ratings named with source and month, no Miramar disambiguation in visible intros.
 - [ ] Primary booking and owner-inquiry CTAs have one truthful low-friction line beside or beneath the button. No invented discount, best-rate guarantee, or free-pool-heat promise.
 - [ ] One fact stated once per page. Repeats become a link or one short sentence.
-- [ ] Sentences mostly under 25 words. Paragraphs 3 sentences or fewer on guest pages.
+- [ ] The copy reads naturally aloud and essential details are easy to scan on a phone.
 - [ ] Buttons and links are {verb} + {noun}. No "Click here", "Submit" or bare "Learn more".
 - [ ] Sentence case. Numerals. Readable dates.
 - [ ] Title 65 characters or fewer, meta 160 or fewer, both without disclaimers.

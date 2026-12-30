@@ -8,10 +8,10 @@ Rules for the generated owner pages under `/property-management/<slug>/`.
   from `src/_data/seoPages.json`.
 - Page chrome uses live v4 aliases. The owner evaluation form is Direction A on
   v4 tokens: `var(--g-bg)` card, `var(--g-ink)` text, `var(--g-accent)` button
-  and focus, `var(--g-line-control)` 12px fields, site-wide Inter. The authority
+  and focus, `var(--g-line-control)` 12px fields, Plus Jakarta Sans. The authority
   checkbox is the native control.
 - The hero is the owner hub's photo hero (`.g-owner-hero` in `owner.css`): a
-  real managed home under the ink scrim, paper type, a citron CTA. Sawyer chose
+  real managed home under the ink scrim, paper type, a white button with ink text (`--g-citron` resolves to white). Sawyer chose
   this over the review-sheet and ink-band heroes on 2026-11-11.
 - The hero caption names the pictured home and its city. It never states how
   many homes Seascape manages.

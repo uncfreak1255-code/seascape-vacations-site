@@ -1,8 +1,8 @@
 # Brief: Bradenton owner page refresh (2026-11-26)
 
-- lifecycle: active
+- lifecycle: completed
 - task scope: ship reader copy on `/property-management/vacation-rental-management-bradenton/` (one `seoPages.owner` entry). No new URL, no title or H1 change, no layout, CSS, template, form, tracking, homepage or redirect change. Named-home photos stay on the existing lander caption. Parked for later PRs: Sarasota/Longboat wrong-city titles; fees-page “what a fee covers”.
-- completion or successor: copy PR lands this contract. `docs/briefs/2026-11-owner-service-area-truth.md` stays parked (`draft`).
+- completion or successor: Source merged in #1095. See `docs/status/page-ledger.json` for the December 28 measurement. The owner service-area brief remains parked.
 
 ## Gate exception
 

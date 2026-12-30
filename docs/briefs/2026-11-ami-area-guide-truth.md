@@ -1,6 +1,6 @@
 # Brief: Anna Maria Island area guide title truth repair
 
-- lifecycle: active
+- lifecycle: completed
 - task scope: existing-page truth repair on `/guides/anna-maria-island-area-guide/` (hold-and-reread; not the SEO-batch slot). Rewrite the ranking snippet and H1 so they no longer call Seascape homes luxury beach homes on the island. Remove the unsourced stats strip. Add one in-text book-direct link. Align the `llms.txt` book-direct AMI stays blurb with the book-direct guide (no fee saving). No new pages.
 - completion or successor: the title/H1/stats repair merged in #1106. Record the live check and final measurement verdict in `docs/status/page-ledger.json`.
 

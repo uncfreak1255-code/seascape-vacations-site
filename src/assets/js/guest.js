@@ -63,7 +63,7 @@
   var badDates='Choose a departure after arrival, or clear both dates to stay flexible.';
   var bookingForm=document.querySelector('form[data-booking-url]');
   var checkoutLink=document.querySelector('[data-property-checkout]');
-  var bookingDefault=bookingForm?bookingForm.querySelector('.g-form-status').textContent:'';
+  var bookingDefault=bookingForm?.querySelector('.g-form-status').textContent;
   var bookingState='none',tripNotice='',openHomes='',stayRequest=0,stayResult=null;
   var datesOpen='These dates are open. Book with Seascape’s local team. Review the full price before you pay.';
   var groupNeeded='These dates are open. Choose your group size to book them.';
@@ -81,11 +81,12 @@
   var intro=document.querySelector(groupHelp+' p'),originalIntro=intro?.textContent;
   var groupMessage='For 9–12 guests, confirm your group size with us before booking. Online checkout stops at 8.';
   function tracked(url,link){return tracking?tracking.buildBookingEngineHandoffUrl(url,link):url;}
-  function renderBooking(state,message){
+  function renderBooking(state,message,limit){
     bookingState=state;
+    bookingForm.dataset.maximumStay=limit||'';
     var open=state==='open',outbound=open||state==='failed',booked=state==='booked';
     var word=open||state==='needs-guests'?'Book direct':booked?'See open homes':'Check availability';
-    var assist=confirmGroup() && (outbound || state==='none');
+    var help=confirmGroup(),assist=help && (outbound || state==='none');
     if(assist){word='Confirm group';message=groupMessage;}
     var base=bookingForm.dataset.bookingUrl;
     var handoff=withStay(open?base.replace('/listings/','/checkout/'):base);
@@ -93,8 +94,22 @@
     ['arrive','depart','guests'].forEach(function(key){if(trip[key])homes.searchParams.set(key,trip[key]);});
     openHomes=homes.pathname+homes.search;
     checkoutLink.textContent=word;checkoutLink.dataset.trackLabel=word;
-    if(confirmGroup()||state==='oversized'||state==='invalid')checkoutLink.removeAttribute('href');
+    if(help||state==='oversized'||state==='invalid'||limit)checkoutLink.removeAttribute('href');
     else checkoutLink.href=tracked(handoff,checkoutLink);
+    document.querySelectorAll('[data-property-booking-link]').forEach(function(link){
+      link.dataset.originalLabel ||= link.textContent;
+      link.textContent=help?'Confirm group size':link.dataset.originalLabel;
+      if(help){
+        link.href=groupHelp;
+        link.removeAttribute('target');
+        link.removeAttribute('data-track-event');
+      }else{
+        link.target='_blank';
+        link.dataset.trackEvent='property_booking_page_click';
+        link.dataset.omitStayDates=limit?'1':'';
+        link.href=tracked(limit?base:withStay(base),link);
+      }
+    });
     document.querySelectorAll('[data-booking-action]').forEach(function(control){
       var link=control.tagName==='A';
       control.textContent=word;
@@ -115,7 +130,6 @@
   }
   function showOpen(){renderBooking(trip.guests?'open':'needs-guests',trip.guests?datesOpen:groupNeeded);}
   function syncTrip() {
-    var stayCheck=null;
     originalLinks.forEach(function (href, link) {
       var url = preserveSave50Params(new URL(href, location.href));
       ['arrive','depart','checkin','checkout','guests','area'].forEach(function(key){url.searchParams.delete(key);});
@@ -125,72 +139,59 @@
     });
     document.querySelectorAll('[data-trip-summary],[data-mobile-trip]').forEach(node=>node.textContent=summary());
     if (checkoutLink && bookingForm) {
-      var listing=withStay(bookingForm.dataset.bookingUrl);
-      var help=confirmGroup();
+      var help=confirmGroup(),max=bookingForm.dataset.maxGuests;
       if(intro){
         intro.textContent=help?groupMessage:originalIntro;
         if(help)topic.value='my group size';
       }
-      document.querySelectorAll('[data-property-booking-link]').forEach(function(link){
-        if(!link.dataset.originalLabel)link.dataset.originalLabel=link.textContent;
-        link.textContent=help?'Confirm group size':link.dataset.originalLabel;
-        if(help){
-          link.href=groupHelp;
-          link.removeAttribute('target');
-          link.removeAttribute('data-track-event');
-        }else{
-          link.target='_blank';
-          link.dataset.trackEvent='property_booking_page_click';
-          link.href=tracked(listing,link);
-        }
-      });
       var arrive=bookingForm.querySelector('.g-arrive'),depart=bookingForm.querySelector('.g-depart');
       var invalidDates=Boolean(arrive.value)!==Boolean(depart.value)||(arrive.value&&(depart.value<=arrive.value||arrive.value<arrive.min));
-      if(Number(trip.guests||0)>Number(bookingForm.dataset.maxGuests)){stayRequest+=1;renderBooking('oversized',tooLarge(bookingForm.dataset.maxGuests));}
+      if(Number(trip.guests)>Number(max)){stayRequest+=1;renderBooking('oversized',tooLarge(max));}
       else if(invalidDates){stayRequest+=1;renderBooking('invalid',badDates);}
+      else if((Date.parse(trip.depart)-Date.parse(trip.arrive))/86400000>60){
+        stayRequest+=1;
+        renderBooking('restricted','You can check up to 60 nights at a time. Choose an earlier check-out.',60);
+      }
       else if(trip.arrive&&trip.depart){
         // Visual captures skip the availability request and show these dates as open.
         if(new URLSearchParams(location.search).get('visual-test')==='1'){stayRequest+=1;showOpen();}
-        else stayCheck=requestStayCheck();
+        else requestStayCheck();
       }
       else {stayRequest+=1;renderBooking('none',tripNotice||bookingDefault);}
     }
     updateQuestion();
-    return stayCheck;
   }
-  function stayMessage(home){
-    if(home.reason==='minimum-stay'&&home.minimumStay)return 'This home needs '+home.minimumStay+' nights. Choose a longer stay or compare the other homes.';
-    if(home.reason==='closed-arrival')return 'Check-in is not available that day. Choose a different arrival.';
-    if(home.reason==='closed-departure')return 'Check-out is not available that day. Choose a different departure.';
-    return 'These dates are booked. Choose different dates or compare the other homes.';
+  function stayMessage({reason,minimumStay,maximumStay}){
+    if(reason==='minimum-stay'&&minimumStay)return 'This home needs '+minimumStay+' nights. Choose a longer stay or compare the other homes.';
+    if(reason==='maximum-stay'&&maximumStay)return 'This check-in date has a '+maximumStay+'-night limit. Choose an earlier check-out.';
+    if(reason==='closed-arrival')return 'Check-in is not available that day. Choose a different arrival.';
+    if(reason==='closed-departure')return 'Check-out is not available that day. Choose a different departure.';
   }
   function showStay(home){
-    // Stay rules keep the guest here.
-    var stayRule=home.reason==='closed-arrival'||home.reason==='closed-departure'||(home.reason==='minimum-stay'&&home.minimumStay);
+    var message=stayMessage(home);
     if(home.bookable)showOpen();
-    else renderBooking(stayRule?'restricted':'booked',stayMessage(home));
+    else if(message)renderBooking('restricted',message,home.reason==='maximum-stay'&&home.maximumStay);
+    else renderBooking('booked','These dates are booked. Choose different dates or compare the other homes.');
     return home;
   }
-  function requestStayCheck(){
-    var request=++stayRequest,dates=trip.arrive+'|'+trip.depart;
-    // A changed group size reuses the answer already given for the same dates.
-    if(stayResult&&stayResult.dates===dates)return Promise.resolve(showStay(stayResult.home));
+  async function requestStayCheck(){
+    var {arrive,depart}=trip;
+    var request=++stayRequest,dates=arrive+'|'+depart;
+    if(stayResult&&stayResult.dates===dates)return showStay(stayResult.home);
     renderBooking('pending','Checking these dates.');
-    return fetch('/.netlify/functions/booking-availability?arrive='+encodeURIComponent(trip.arrive)+'&depart='+encodeURIComponent(trip.depart),{headers:{accept:'application/json'}})
-      .then(function(response){if(!response.ok)throw new Error('stay check failed');return response.json();})
-      .then(function(body){
-        if(request!==stayRequest)return null;
-        if(!body||body.ok!==true||!Array.isArray(body.homes))throw new Error('stay check failed');
-        var home=body.homes.find(function(item){return item.slug===pageRoot.dataset.propertyPage;});
-        if(!home||home.reason==='no-calendar')throw new Error('stay check incomplete');
-        stayResult={dates:dates,home:home};
-        return showStay(home);
-      })
-      .catch(function(){
-        if(request!==stayRequest)return null;
-        renderBooking('failed','Availability could not be checked. Confirm it on the booking page.');
-        return null;
-      });
+    try{
+      var response=await fetch('/.netlify/functions/booking-availability?'+new URLSearchParams({arrive,depart}),{headers:{accept:'application/json'}});
+      var body=response.ok&&await response.json();
+      if(request!==stayRequest)return null;
+      var home=body?.ok===true&&Array.isArray(body.homes)&&body.homes.find(item=>item.slug===pageRoot.dataset.propertyPage);
+      if(!home||home.reason==='no-calendar')throw new Error('stay check incomplete');
+      stayResult={dates,home};
+      return showStay(home);
+    }catch{
+      if(request!==stayRequest)return null;
+      renderBooking('failed','Availability could not be checked. Confirm it on the booking page.');
+      return null;
+    }
   }
   function updateQuestion() {
     if(!question||!topic||!pageRoot)return;
@@ -241,7 +242,10 @@
       else if(bookingState==='booked'){location.assign(openHomes);return;}
       if(bookingState==='none'){form.dataset.availabilityState='none';status.textContent='Choose your arrival and departure dates.';arrive.focus();}
       else if(bookingState==='needs-guests')guests.focus();
-      else if(bookingState==='restricted')arrive.focus();
+      else if(bookingState==='restricted'){
+        var edit=form.dataset.maximumStay&&form.querySelectorAll('[data-dates-open]')[1];
+        if(edit)edit.click();else arrive.focus();
+      }
     });
     form.addEventListener('change',function(){
       var next=parseTrip(new URLSearchParams({arrive:arrive.value,depart:depart.value,guests:guests.value}));

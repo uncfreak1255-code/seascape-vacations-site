@@ -30,16 +30,16 @@ test("wildlife advice leads to the exact mainland home with guide lineage", asyn
 test("owner local alternative has matching readable schema and a real review action", async ({ page }) => {
   await gotoMarketingRoute(page, { slug: "property-management", path: "/property-management/?sv_developer=1" });
   const faq = page.locator("#local-management-alternative");
+  await page.getByText("More questions", { exact: true }).click();
   await faq.locator("summary").click();
   await expect(faq).toHaveAttribute("open", "");
   await expect(faq.locator("p").first()).toBeVisible();
   const parity = await page.evaluate(() => {
     const schema = [...document.querySelectorAll('script[type="application/ld+json"]')].map(n => JSON.parse(n.textContent)).find(n => n["@type"] === "FAQPage");
-    return schema.mainEntity.every((q, i) => {
-      const n = document.querySelectorAll(".g-owner-faq details")[i];
-      const title = n.querySelector("summary").cloneNode(true);
-      title.querySelectorAll("[aria-hidden]").forEach(x => x.remove());
-      return q.name === title.textContent.trim() && q.acceptedAnswer.text === n.querySelector("p").textContent.trim();
+    const shown = [...document.querySelectorAll(".g-owner-faq details:not(.owner-more)")];
+    return shown.length === schema.mainEntity.length && schema.mainEntity.every(q => {
+      const n = shown.find(d => d.querySelector("summary").textContent.trim() === q.name);
+      return n && q.acceptedAnswer.text === n.querySelector("p").textContent.trim();
     });
   });
   expect(parity).toBe(true);

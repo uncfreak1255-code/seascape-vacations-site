@@ -36,8 +36,9 @@ screenshots by hand or committing local `--update-snapshots` output:
    macOS runner, so a cloud thread can start it. Open the `baseline-review`
    artifact to see before and after pictures.
 3. Dispatch from `main` (the default); a skipped `commit-baselines` job means
-   the run came from another ref and nothing was committed. The workflow commits the new screenshots to the task branch as a bot commit. That commit does not restart the PR checks; push your next real
-   commit to run them again. The pre-commit hook blocks an empty one.
+   the run came from another ref and nothing was committed. The workflow commits the new screenshots to the task branch as a bot commit. That commit does not restart the PR checks. Push your next real commit,
+   or with none left, run `gh pr close <pr>` then `gh pr reopen <pr>`. The
+   pre-commit hook blocks an empty commit.
 4. Pull the branch, look at the new screenshots, and confirm they show the
    intended design before asking for review.
 

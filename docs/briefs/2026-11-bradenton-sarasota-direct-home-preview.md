@@ -1,6 +1,7 @@
 # Bradenton vs Sarasota: direct-home booking preview
 
-- lifecycle: active
+- lifecycle: completed
+- completion or successor: Source merged in #851.
 - approved scope: Sawyer November1 approved the rendered preview and normal review/publication/live verification; paid checks remain prohibited
 - persona: guest choosing Bradenton or Sarasota for a Gulf Coast vacation
 - primary keyword: Bradenton vs Sarasota

@@ -1,6 +1,7 @@
 # Brief: Family stay page safety FAQ correction
 
-- lifecycle: active
+- lifecycle: completed
+- completion or successor: Source merged in #699.
 - persona: Parent comparing family vacation rentals near Anna Maria Island and checking whether the island suits children.
 - primary keyword: Anna Maria Island safe for families
 - secondary keywords: family vacation rentals Anna Maria Island, family beach safety

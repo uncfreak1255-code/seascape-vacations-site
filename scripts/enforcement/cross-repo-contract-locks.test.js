@@ -34,6 +34,7 @@ const LOCKED_NPM_SCRIPTS = [
   "verify:jsonld",
   "verify:skills-divergence",
   "verify:release",
+  "verify:ci",
   "verify:ami-vs-siesta-readback"
 ];
 const LOCKED_SCRIPT_FILES = [
@@ -48,7 +49,23 @@ const LOCKED_SCRIPT_FILES = [
 const LOCKED_FIELDS = [
   {
     file: "netlify/functions/_owner-lead-metrics.js",
-    fields: ["submissionId", "createdAt", "pageSlug", "sourcePageSlug", "market", "leadType", "proofLabel"]
+    fields: [
+      "submissionId",
+      "createdAt",
+      "pageSlug",
+      "sourcePageSlug",
+      "market",
+      "leadType",
+      "proofLabel",
+      "referrer",
+      "utmSource",
+      "utmMedium",
+      "utmCampaign",
+      "landingPath",
+      "sourceCategory",
+      "aiReferrer",
+      "heardAbout"
+    ]
   },
   {
     file: "netlify/functions/_guest-email-capture-metrics.js",

@@ -1,5 +1,5 @@
 {
-  "description": "Declared divergences between .agents/skills/ and .claude/skills/. Every skill directory that exists in one dir but not the other must be listed here with a reason, or the test gate (scripts/enforcement/skills-divergence.test.js) fails. Scope: directories only \u2014 loose files like .claude/skills/README.md are documentation, not skills. Approved by eng-review decision D16, 2026-07-19.",
+  "description": "Declared divergences between .agents/skills/ and .claude/skills/. Every skill directory that exists in one dir but not the other must be listed here with a reason, or the test gate (scripts/enforcement/skills-divergence.test.js) fails. Scope: directories only — loose files like .claude/skills/README.md are documentation, not skills. Approved by eng-review decision D16, 2026-07-19.",
   "divergences": [
     {
       "skill": "animate",
@@ -52,6 +52,11 @@
       "reason": "Third-party UI craft skill (Emil Kowalski, MIT) at the pin in .claude/skills/NOTICE.design-skills, added 2026-11-23 with Sawyer's approval on agent-issues #91. Kept Claude-only so the portable seascape-seo-os plugin and the 220-character description cap stay unchanged."
     },
     {
+      "skill": "fix-layout-shift",
+      "only_in": ".claude",
+      "reason": "Third-party UI craft skill (Emil Kowalski, MIT) at the pin in .claude/skills/NOTICE.design-skills, added 2026-12-25 with Sawyer's approval in chat to refresh the set. Kept Claude-only so the portable seascape-seo-os plugin and the 220-character description cap stay unchanged."
+    },
+    {
       "skill": "gestures",
       "only_in": ".claude",
       "reason": "Third-party UI craft skill (Emil Kowalski, MIT) at the pin in .claude/skills/NOTICE.design-skills, added 2026-11-23 with Sawyer's approval on agent-issues #91. Kept Claude-only so the portable seascape-seo-os plugin and the 220-character description cap stay unchanged."
@@ -60,6 +65,11 @@
       "skill": "improve-animations",
       "only_in": ".claude",
       "reason": "Third-party UI craft skill (Emil Kowalski, MIT) at the pin in .claude/skills/NOTICE.design-skills, added 2026-11-23 with Sawyer's approval on agent-issues #91. Kept Claude-only so the portable seascape-seo-os plugin and the 220-character description cap stay unchanged."
+    },
+    {
+      "skill": "interrupt-ui",
+      "only_in": ".claude",
+      "reason": "Third-party UI craft skill (Emil Kowalski, MIT) at the pin in .claude/skills/NOTICE.design-skills, added 2026-12-25 with Sawyer's approval in chat to refresh the set. Kept Claude-only so the portable seascape-seo-os plugin and the 220-character description cap stay unchanged."
     },
     {
       "skill": "learn-taste",
@@ -85,6 +95,11 @@
       "skill": "review-animations",
       "only_in": ".claude",
       "reason": "Third-party UI craft skill (Emil Kowalski, MIT) at the pin in .claude/skills/NOTICE.design-skills, added 2026-11-23 with Sawyer's approval on agent-issues #91. Kept Claude-only so the portable seascape-seo-os plugin and the 220-character description cap stay unchanged."
+    },
+    {
+      "skill": "ui-research",
+      "only_in": ".claude",
+      "reason": "Third-party UI craft skill (Emil Kowalski, MIT) at the pin in .claude/skills/NOTICE.design-skills, added 2026-12-25 with Sawyer's approval in chat to refresh the set. Kept Claude-only so the portable seascape-seo-os plugin and the 220-character description cap stay unchanged."
     }
   ]
 }

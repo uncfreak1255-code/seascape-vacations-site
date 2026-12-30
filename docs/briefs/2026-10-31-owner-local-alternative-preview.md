@@ -1,6 +1,7 @@
 # Local owner alternative: factual answer and review action
 
-- lifecycle: active
+- lifecycle: completed
+- completion or successor: Source merged in #841.
 - approved scope: existing owner-hub FAQ copy/schema local preview; Sawyer approved normal publication on October31,2026
 - persona: Bradenton or Sarasota pool-home owner comparing management companies
 - primary keyword: local vacation rental management Bradenton Sarasota

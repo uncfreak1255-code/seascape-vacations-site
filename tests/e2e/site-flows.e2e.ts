@@ -63,8 +63,31 @@ test("guest searches, chooses the matching home, and reaches only the intercepte
   expect(network.blockedExternalRequests).toEqual([]);
 });
 
+test("saved homes keep the comparison and group size after a property visit", async ({ app, browser, network }) => {
+  await app.open("/properties/?guests=2");
+  const card = '.catalog-card[data-property="dockside-dreams"]';
+  await browser.locator(card + " .home-heart").tap();
+  await browser.locator(card + " [data-compare]").tap();
+  await browser.locator("[data-saved-toggle]").tap();
+  await expect(browser.locator(".catalog-card:visible")).toHaveCount(1);
+  await expect(browser.locator(card + " [data-compare]")).toHaveAttribute("aria-pressed", "true");
+  await browser.locator(card + " .catalog-title-link").tap();
+  await expect(browser).toHaveURL(/dockside-dreams\/.*guests=2/);
+  await expect(browser.locator(".home-heart")).toHaveAttribute("aria-pressed", "true");
+  await app.open("/properties/?guests=2#saved");
+  await expect(browser.locator(".catalog-card:visible")).toHaveCount(1);
+  await expect(browser.locator(card + " [data-compare]")).toHaveAttribute("aria-pressed", "true");
+  expect(network.blockedExternalRequests).toEqual([]);
+});
+
 test("all property CTAs retain their home in suppressed analytics events", async ({ app, browser, network }) => {
-  for (const slug of [...properties, "coastal-stay"]) {
+  await app.open("/properties/");
+  const slugs = await browser.evaluate(() => Array.from(
+    document.querySelectorAll<HTMLElement>(".catalog-card[data-property]"), card => card.dataset.property
+  ));
+  expect(slugs.sort()).toEqual([...properties].sort());
+  expect(slugs.length).toBeGreaterThan(0);
+  for (const slug of properties) {
     await app.open(`/properties/${slug}/`);
     const events = await browser.evaluate(() => {
       document.addEventListener("click", event => event.preventDefault(), { capture: true });

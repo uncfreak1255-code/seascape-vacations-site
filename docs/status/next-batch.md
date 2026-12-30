@@ -69,7 +69,7 @@ it and the expansion gate continues to hold.
 
 - 90-day focus: guides to bookings on existing pages; no new guest pages while
   the gate holds.
-- Former held guides (done 2026-12-21; tracked in `page-ledger.json`; title/meta
+- Former held guides (done 2026-12-21; rows per `page-ledger.md`; title/meta
   freeze unless rank drops >2; evidence
   `docs/status/held-guides-2026-12-21-readback.json`):
   - `/guides/best-time-visit-anna-maria-island/` (`#985`; final `keep-no-lift`
@@ -199,7 +199,7 @@ alone is insufficient. Keep the current dated read until a verified receipt
 replaces it.
 
 After the held-guide release, **seascape-vacations-site** owns existing-page
-fixes and verdict passes in `docs/status/page-ledger.json` (shelling `#806`
+fixes and verdict passes per `docs/status/page-ledger.md` (shelling `#806`
 `keep-no-lift` **2026-11-30**; `#985`/`#998`/`#984` final `keep-no-lift`
 **2026-12-21**, confounded — `docs/status/held-guides-2026-12-21-readback.json`),
 and **seascape-hub** owns permissioned owner-intake signals meeting the

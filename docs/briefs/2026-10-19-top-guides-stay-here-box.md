@@ -1,8 +1,8 @@
 # Brief: Top Five Guides Stay-Here Box
 
-- lifecycle: active
+- lifecycle: completed
 - task scope: add one shared "stay here" box (`src/_includes/partials/guide-stay-here.njk`, data in `src/_data/guideStayHere.json`) to the five highest-click travel guides so readers move on to a fitting Seascape home. Approved by Sawyer 2026-10-19.
-- completion or successor: set to completed with the merged PR once this ships; deployment and click lift are separate claims.
+- completion or successor: Source merged in #745.
 
 ## Content Gate Inputs
 

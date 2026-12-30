@@ -1,6 +1,7 @@
 # Simplify `/property-management/` Hero Owner Form and Photo Hierarchy
 
-- lifecycle: active
+- lifecycle: superseded
+- completion or successor: `docs/briefs/2026-12-owner-page-example-review.md` replaces the hero layout and photo placement described here. The three-field form from this brief stays.
 - task scope: simplify the hero revenue-review form in `src/property-management/index.njk` from a 4-step, 11-field wizard into a 1-step, 3-field request (`Listing link or street address`, `Name`, and `Phone or Email`) plus a visible `(941) 704-8545` call/text link. Sawyer then approved the rendered editorial direction A: a white split owner hero, a contained Dockside Dreams patio photo below the proposition, and removal of the repeated full-width Dockside photo band. Keep `src/_includes/partials/owner-evaluation-form.njk`, titles, meta descriptions, schema, and all other pages unchanged.
 - persona: Bradenton or Sarasota pool-home owner comparing local management options and requesting a 48-hour revenue review
 - primary keyword: property management Bradenton Sarasota

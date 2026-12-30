@@ -206,13 +206,6 @@
       "reason": "grandfathered current stay copy after token swaps"
     },
     {
-      "hash": "a28f02907085c91d0bce4733d7256dabc6a246d5e0203427b92975fd7faba322",
-      "sentence": "Seascape's near-AMI homes sit in Bradenton, 10–15 minutes from Holmes Beach, Bradenton Beach, and Coquina Beach",
-      "slug": "anna-maria-island-homes-with-pool",
-      "tag": "non-claim",
-      "reason": "grandfathered current stay copy after token swaps"
-    },
-    {
       "hash": "c0675050eece517374227f818b1e78cca02993855361d3cddd28eb0481a8bceb",
       "sentence": "Depending on the property: Anna Maria Island beaches (Holmes Beach, Bradenton Beach, Coquina Beach) are 10–15 minutes from our Bradenton homes",
       "slug": "beach-house-rentals-florida-gulf-coast",
@@ -307,20 +300,6 @@
       "hash": "b2c31d575d4494e8d0a25b19f327359cd123766da1c1dc8419d34eaffcb2ebf3",
       "sentence": "Our largest property under one roof",
       "slug": "family-reunion-rentals-florida",
-      "tag": "non-claim",
-      "reason": "grandfathered current stay copy after token swaps"
-    },
-    {
-      "hash": "3ae130559ba5598de38227181ab1bdeede0c192316ac3c08c675043ddada9986",
-      "sentence": "For larger families, Dockside Dreams offers 4 bedrooms with plenty of room for everyone",
-      "slug": "family-vacation-rentals-anna-maria-island",
-      "tag": "non-claim",
-      "reason": "grandfathered current stay copy after token swaps"
-    },
-    {
-      "hash": "b57a2c163a6ad80b319cb259a918c97c79c7a774be00d7c4a4ad73b9b61f6cc0",
-      "sentence": "Seascape Vacations offers family-sized vacation homes with 3–5 bedrooms, private heated pools, game rooms, and fully stocked kitchens for family meals at home",
-      "slug": "family-vacation-rentals-anna-maria-island",
       "tag": "non-claim",
       "reason": "grandfathered current stay copy after token swaps"
     },
@@ -430,13 +409,6 @@
       "reason": "grandfathered current stay copy after token swaps"
     },
     {
-      "hash": "cca2fbf93198b151742014260859d1bbc99efa3881a83420d2d5a42ae7c5cfd5",
-      "sentence": "Bradenton has Seascape homes that handle groups of , including a waterfront dock home and an oversized two-hot-tub game-room home",
-      "slug": "large-group-vacation-rentals-bradenton",
-      "tag": "non-claim",
-      "reason": "grandfathered current stay copy after token swaps"
-    },
-    {
       "hash": "c420651e52afcebe2c38acabd424d5f1727035739f8af0b0c765723051845485",
       "sentence": "Dockside Dreams across 4 bedrooms",
       "slug": "large-group-vacation-rentals-bradenton",
@@ -444,29 +416,8 @@
       "reason": "grandfathered current stay copy after token swaps"
     },
     {
-      "hash": "1b595dc36a14ff607ca62f0a24e670208c7bc7ca90316fa21648a552aaf9c5c0",
-      "sentence": "Dockside Dreams across 4 bedrooms with a private dock, pool, hot tub , and arcade",
-      "slug": "large-group-vacation-rentals-bradenton",
-      "tag": "non-claim",
-      "reason": "grandfathered current stay copy after token swaps"
-    },
-    {
-      "hash": "894e9dbb7aa129c26d75b8ad810bb142a57f8b33806d058a8ae42ffba418ea03",
-      "sentence": "For guests, The Oasis is the clear call - it has the bedrooms, the two-hot-tub setup, and the extra outdoor zones",
-      "slug": "large-group-vacation-rentals-bradenton",
-      "tag": "non-claim",
-      "reason": "grandfathered current stay copy after token swaps"
-    },
-    {
       "hash": "e7e667ef9021e5d4f5a4425987e5598a41597c670a380a1f9667bd90adb06e5d",
       "sentence": "The Oasis across 5 bedrooms",
-      "slug": "large-group-vacation-rentals-bradenton",
-      "tag": "non-claim",
-      "reason": "grandfathered current stay copy after token swaps"
-    },
-    {
-      "hash": "d2a245d450c3e0dc4c548039db2c08f308590548a7bce96aff0f5c0dca0c3038",
-      "sentence": "The Oasis across 5 bedrooms with a putting green, game room, two hot tubs , turf yard, and grill",
       "slug": "large-group-vacation-rentals-bradenton",
       "tag": "non-claim",
       "reason": "grandfathered current stay copy after token swaps"
@@ -524,27 +475,6 @@
       "hash": "0608b22bd43240639c7d8386aa2792b57548313b817bb8bf809e40afd17b825f",
       "sentence": "The Oasis ( , 5 bedrooms, 3 bathrooms) is our top multigenerational pick — it offers a large layout with separate living areas, a game room for kids, and a resort-style pool area",
       "slug": "multigenerational-vacation-rentals-florida",
-      "tag": "non-claim",
-      "reason": "grandfathered current stay copy after token swaps"
-    },
-    {
-      "hash": "e469b89bd5f37edf491038c00427df87cd2c5d217abd954b4b090df5d7c589ac",
-      "sentence": "Dockside Dreams has 4 bedrooms and ; confirm your dog’s approval before booking",
-      "slug": "pet-friendly-vacation-rentals-bradenton",
-      "tag": "non-claim",
-      "reason": "grandfathered current stay copy after token swaps"
-    },
-    {
-      "hash": "ad741e354921e683dd9ee6ec97cf0785a2f278fbe822cdd8d19f4a02ce0bde0e",
-      "sentence": "It has 4 bedrooms, , and includes a private pool, hot tub and private dock",
-      "slug": "pet-friendly-vacation-rentals-bradenton",
-      "tag": "non-claim",
-      "reason": "grandfathered current stay copy after token swaps"
-    },
-    {
-      "hash": "0cd868d0d35df0f9bfad79308171cea4265b7c1e3c846624b8d7ee9129212b8b",
-      "sentence": "Pet-friendly homes take one small dog under 30 pounds with prior approval",
-      "slug": "pet-friendly-vacation-rentals-bradenton",
       "tag": "non-claim",
       "reason": "grandfathered current stay copy after token swaps"
     },
@@ -621,20 +551,6 @@
     {
       "hash": "352de75fdf6697aaf37e9dfaf440960b04a8b61c889655314ba9ae1dc59c8472",
       "sentence": "3-5 BR, sleeps",
-      "slug": "vacation-rentals-near-anna-maria-island",
-      "tag": "non-claim",
-      "reason": "grandfathered current stay copy after token swaps"
-    },
-    {
-      "hash": "6a00321a985e655785ad5c619099150ee7a1225c1a5614f69d7d499d3dac5f34",
-      "sentence": "Coquina Beach is about 14 minutes from most Bradenton homes",
-      "slug": "vacation-rentals-near-anna-maria-island",
-      "tag": "non-claim",
-      "reason": "grandfathered current stay copy after token swaps"
-    },
-    {
-      "hash": "d2b3dc8cd4cde8324db1847371e9f35e230edc2520dd79968dc0f62976f74c8b",
-      "sentence": "Our listed homes sit 10-15 minutes inland in Bradenton and Sarasota; review each listing for its capacity, pool, parking, and drive time",
       "slug": "vacation-rentals-near-anna-maria-island",
       "tag": "non-claim",
       "reason": "grandfathered current stay copy after token swaps"
@@ -766,13 +682,6 @@
       "reason": "reverted heat-inclusion prose beyond a token swap"
     },
     {
-      "hash": "878576356da2f4dfa442f6f1d3b4f97d9d8a01e664f7c11856ed36a78d0e8e49",
-      "sentence": "Pool heat is an optional add-on; the hot tub heat is included year-round",
-      "slug": "bradenton-vacation-rentals-with-hot-tub",
-      "tag": "suspected-claim",
-      "reason": "reverted heat-inclusion prose beyond a token swap"
-    },
-    {
       "hash": "0e2bf89efe0c9c9b39c8128cbe54f29927336afba766ef1dbb36a778bda7b311",
       "sentence": "Yes — the hot tubs are heated year-round and included with your stay, kept around 100–104°F whether you visit in December or July",
       "slug": "bradenton-vacation-rentals-with-hot-tub",
@@ -818,13 +727,6 @@
       "hash": "b08ed5ce4e26c93db43870affa2734e1d181ab5a27e52315396edb3eb60ddf5c",
       "sentence": "Yes, at the five established homes with a hot tub or spa: those hot tubs run year-round and there's no shutoff time imposed by the property",
       "slug": "vacation-rentals-with-pool-and-hot-tub",
-      "tag": "suspected-claim",
-      "reason": "reverted heat-inclusion prose beyond a token swap"
-    },
-    {
-      "hash": "e2521b85bb6c8457d8f5a3532c45fc2d020d9e12ffa5346ad9491451d2d82bf0",
-      "sentence": "Warm up the pool whenever you want it, and the hot tub is included with your stay year-round",
-      "slug": "winter-vacation-rentals-florida-gulf-coast",
       "tag": "suspected-claim",
       "reason": "reverted heat-inclusion prose beyond a token swap"
     }

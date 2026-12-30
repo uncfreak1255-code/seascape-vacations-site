@@ -4,9 +4,8 @@ const {
   formatOwnerLeadSummary,
   getOwnerLeadBlobsConfig,
   readAuthToken,
-  readOwnerLeadMetrics,
   relabelOwnerLeadReceipts,
-  writeOwnerLeadMetrics
+  updateOwnerLeadMetrics
 } = require("./_owner-lead-metrics");
 
 function resolveWritableStore(event, candidateStore) {
@@ -78,14 +77,11 @@ async function handleOwnerLeadProofLabelRequest(event, _context, injectedStore) 
   }
 
   try {
-    const existingMetrics = await readOwnerLeadMetrics(store);
-    const { metrics, updatedCount, updatedSubmissionIds } = relabelOwnerLeadReceipts(
+    const { metrics, updatedCount, updatedSubmissionIds } = await updateOwnerLeadMetrics(store, existingMetrics => relabelOwnerLeadReceipts(
       existingMetrics,
       body.submissionIds,
       body.proofLabel
-    );
-
-    await writeOwnerLeadMetrics(store, metrics);
+    ));
     console.log("owner_lead_proof_label_updated", {
       requestedSubmissionIdsCount: countRequestedSubmissionIds(body),
       updatedCount

@@ -14,12 +14,18 @@ If Chromium is not installed locally, install it with
 
 ## Covered flows
 
+Use [the feature map](../../.agents/skills/verify-seascape-site/features/README.md)
+for the current cases. `npm run test:features` runs the full suite once and
+checks its report against that map. A focused grep cannot replace this pass.
+
 | Guest or owner flow | TesterArmy SDK coverage | Existing Playwright coverage |
 | --- | --- | --- |
+| Save a home, compare it, visit it and return to saved homes | Separate heart and comparison state, plus guest count | `dual-journey` |
+| Check tracked property actions for every catalog slug | Suppressed events retain property identity | `guest-decision-journey` |
 | Search dates and party size, filter to a suitable home, carry the trip into its details, and follow a checkout CTA | Homepage search through an intercepted checkout | `home-booking-button`, `catalog-card-checkout`, `open-house-journey` |
 | Recover from an unreadable availability calendar, retry after changing dates, and keep oversized groups away from checkout | Property availability recovery and capacity guard | `availability-truth`, `home-booking-button`, `open-house-journey` |
 | Follow a guide detour through a stay collection into a property while retaining dates, party size, and campaign | Guide-to-stay-to-property continuity | `guest-decision-journey`, `trip-continuity` |
-| Complete the four-step owner revenue review, require owner authority, and submit the synthetic request; recover from a temporary POST failure by returning to the form and retrying | Owner intake success and POST-failure recovery with local response fixtures | `owner-form-steps`, `waterline-owner-capture` |
+| Reject invalid contact details on the owner hub, submit a synthetic review request and retry after a failed POST. Check campaign fields on both the hub and shared evaluation forms. | Owner intake success and POST-failure recovery with local response fixtures | `owner-form-steps`, `waterline-owner-capture` |
 | Retry a failed guest-email capture, reveal the offer only after success, then browse with SAVE50 | Signup recovery and campaign handoff | `waterline-owner-capture` |
 | Prepare a property question with trip context while excluding private URL fields | Contact link inspection without opening a mail application | `open-house-journey` |
 | Open the phone navigation and reach the owner review form | Phone-sized browser journey | `open-house-journey`, `waterline-owner-capture` |

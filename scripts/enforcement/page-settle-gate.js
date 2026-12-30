@@ -48,7 +48,16 @@ function readLedgerAt(rev, cwd, env) {
   if (result.status !== 0) {
     return { settleDays: 0, pages: [] };
   }
-  return JSON.parse(result.stdout);
+  const ledger = JSON.parse(result.stdout);
+  if (!ledger.verdictsFile) {
+    return ledger;
+  }
+  // Closed rows keep holding their sources until their settle window ends.
+  const closed = JSON.parse(capture(["show", `${rev}:${ledger.verdictsFile}`], cwd, env));
+  if (!Array.isArray(closed.pages)) {
+    throw new Error(`${ledger.verdictsFile}: pages array is required`);
+  }
+  return { ...ledger, pages: [...(ledger.pages || []), ...closed.pages] };
 }
 
 function settlingEntries(ledger, now) {

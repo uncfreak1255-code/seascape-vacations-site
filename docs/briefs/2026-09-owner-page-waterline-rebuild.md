@@ -25,7 +25,7 @@ at the bottom. `seascape-hub/context/owner-offer.md` is the offer source.
 
 - The live owner page leads with Airbnb and Stripe fee definitions because the May 2026 field-report brief started from keywords and a proof pack; when the proof was retired on 2026-05-26 only the fee scaffolding remained. Three of the four numbers above the fold belong to other companies.
 - The hub's Owner Acquisition Operating Truth (2026-07-15) says the pitch leads with bookings, money coming in, reviews, guest care and proactive owner communication, and that attentiveness is the small-company advantage. The page never used it.
-- External read of eleven owner pages (see `.design-sync/research/external/owner-page-research.md` in the design-sync worktree; summary in `docs/plans/2026-09-16-claude-design-program.md`): none lead with third-party fee tables; the local winners lead with a named founder and phone, real homes, a plain service scope, a worked net example where the operator will publish one, and "what switching looks like".
+- External read of eleven owner pages (see `.design-sync/research/external/owner-page-research.md` in the design-sync worktree; summary in `docs/archive/2026-09-16-claude-design-program.md`): none lead with third-party fee tables; the local winners lead with a named founder and phone, real homes, a plain service scope, a worked net example where the operator will publish one, and "what switching looks like".
 - Waits: the 26 city landers built from `property-management.njk`; the fee guide and other owner child pages; any fee number (Patrick's lane).
 
 ## Experiment And Readback Contract
@@ -40,7 +40,7 @@ at the bottom. `seascape-hub/context/owner-offer.md` is the offer source.
 ## Page Structure And Draft Copy
 
 Design contract: `docs/mockups/2026-09-16-property-management-waterline.html` with the
-council fixes recorded in `docs/plans/2026-09-16-claude-design-program.md`
+council fixes recorded in `docs/archive/2026-09-16-claude-design-program.md`
 (shared shell, real four-step Netlify form, market grid cut back, no page
 counters, no "GPS lock" chips, Terms link and file input to 44px, submit above
 the 800px fold, guide photos restored, textarea placeholder shortened).

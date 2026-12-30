@@ -1,5 +1,6 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
+const { withTestMetricsCas } = require("./fixtures/metrics-cas-store");
 const fs = require("fs");
 const path = require("path");
 
@@ -24,20 +25,7 @@ const {
 
 const projectRoot = path.resolve(__dirname, "..", "..");
 
-function patchConsoleMethod(methodName) {
-  const original = console[methodName];
-  const calls = [];
-  console[methodName] = (...args) => {
-    calls.push(args);
-  };
-
-  return {
-    calls,
-    restore() {
-      console[methodName] = original;
-    }
-  };
-}
+const { patchConsoleMethod } = require("./fixtures/test-console");
 
 test("owner lead helper only accepts the owner revenue review form and strips PII", () => {
   const receipt = buildOwnerLeadReceipt({
@@ -403,14 +391,14 @@ test("owner lead proof label handler requires auth and relabels the requested st
     ]
   });
 
-  const mockStore = {
+  const mockStore = withTestMetricsCas({
     async get() {
       return storedMetrics;
     },
     async set(_key, value) {
       storedMetrics = value;
     }
-  };
+  });
 
   process.env.OWNER_LEAD_METRICS_TOKEN = "owner-secret";
 
@@ -468,7 +456,7 @@ test("owner lead proof label handler requires auth and relabels the requested st
 
 test("submission-created stores sanitized owner lead metrics and ignores duplicates", async () => {
   let storedMetrics = null;
-  const mockStore = {
+  const mockStore = withTestMetricsCas({
     async get(key) {
       assert.equal(key, OWNER_LEAD_METRICS_KEY);
       return storedMetrics;
@@ -477,7 +465,7 @@ test("submission-created stores sanitized owner lead metrics and ignores duplica
       assert.equal(key, OWNER_LEAD_METRICS_KEY);
       storedMetrics = value;
     }
-  };
+  });
   // Metrics-only fixture: omit email so confirmation repair is not attempted.
   // Capture/repair paths need a contact store and are covered elsewhere.
   const ownerEvent = {
@@ -550,14 +538,14 @@ test("submission-created stores sanitized owner lead metrics and ignores duplica
 
 test("submission-created ignores the Netlify context object and still uses an injected mock store when provided separately", async () => {
   let storedMetrics = null;
-  const mockStore = {
+  const mockStore = withTestMetricsCas({
     async get() {
       return storedMetrics;
     },
     async set(_key, value) {
       storedMetrics = value;
     }
-  };
+  });
 
   const response = await handleSubmissionCreated(
     {
@@ -603,7 +591,7 @@ test("stored owner lead metrics parse only valid JSON payloads", () => {
   assert.equal(parseStoredMetrics("[object Object]"), null);
 });
 
-test("owner lead metrics reader falls back safely when stored blob is malformed", async () => {
+test("owner metrics reader rejects corrupt blobs", async () => {
   const mockStore = {
     async get(_key, options) {
       if (options.type === "json") {
@@ -614,7 +602,7 @@ test("owner lead metrics reader falls back safely when stored blob is malformed"
     }
   };
 
-  assert.equal(await readOwnerLeadMetrics(mockStore), null);
+  await assert.rejects(readOwnerLeadMetrics(mockStore), SyntaxError);
 });
 
 test("owner lead metrics handler requires auth token and returns sanitized summary", async () => {
@@ -851,7 +839,7 @@ test("owner lead proof label handler logs update failures", async () => {
           })
         },
         undefined,
-        {
+        withTestMetricsCas({
           async get() {
             return {
               totalSubmissions: 1,
@@ -864,7 +852,7 @@ test("owner lead proof label handler logs update failures", async () => {
           async set() {
             throw new Error("owner proof label write failed");
           }
-        }
+        })
       ),
       /owner proof label write failed/
     );

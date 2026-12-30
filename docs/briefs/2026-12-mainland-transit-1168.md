@@ -1,6 +1,7 @@
 # Mainland transit advice on two Anna Maria Island pages
 
-- lifecycle: active — accuracy repair for issue #1168 under Sawyer's November 18 standing SEO rule (#1008). Set to completed with the merged PR number when it lands. Source completion is not proof that it is live.
+- lifecycle: completed — accuracy repair for issue #1168 under Sawyer's November 18 standing SEO rule (#1008). Source completion is not proof that it is live.
+- completion or successor: Source merged in #1171.
 - task scope: one maintenance pass on two existing pages, no new URL, layout or schema change. (1) The `anna-maria-island-beachfront-rentals` object in `src/_data/seoPages.json`: remove the car-or-rideshare-required claim wherever it repeats (description, intro, FAQ, highlight, comparison, trip cards, long content, geo intro). (2) `src/guides/how-to-get-to-anna-maria-island.html`: add MCAT Route 304 and its Route 5 trolley connection beside the ferry, and replace the categorical Cortez Bridge advice with a Florida 511 or live-directions check.
 - persona: a guest weighing a mainland Bradenton pool home against an island beachfront listing, who wants to know how beach days work without assuming a car
 - primary keyword: Anna Maria Island beachfront rentals alternative (unchanged intent)
