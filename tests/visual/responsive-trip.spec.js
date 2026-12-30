@@ -99,6 +99,15 @@ for (const {slug, listingId} of homes) {
   });
 }
 
+test('catalog explains both the date limit and why a large group needs multiple homes', async ({ page }) => {
+  await page.goto('/properties/?arrive=2027-08-01&depart=2027-10-01&guests=17');
+  await expect(page.locator('#catalog-empty')).toBeVisible();
+  await expect(page.locator('#catalog-empty-copy')).toContainText('largest home sleeps 16');
+  await expect(page.locator('#catalog-count')).toContainText('up to 60 nights');
+  await expect(page.locator('#trip-status')).toContainText('earlier check-out');
+  await expect(page.locator('.catalog-card:visible')).toHaveCount(0);
+});
+
 test('catalog keeps an over-limit trip editable and sends only the corrected dates', async ({ page, context }) => {
   const arrive = '2027-08-01', over = '2027-10-01', last = '2027-09-30';
   const requests = [];
