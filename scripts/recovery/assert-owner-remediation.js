@@ -27,7 +27,7 @@ function assertOwnerHeroRemediation({ expectContains, expectNotContains, expectM
   );
   expectMatches(
     "_site/property-management/index.html",
-    /<a\b(?=[^>]*href="#owner-cta")(?=[^>]*data-track-event="owner_primary_cta_click")(?=[^>]*data-placement="hero")[^>]*>Request a revenue review<\/a>/,
+    /<form class="owner-address" action="#owner-cta" data-owner-address>\s*<label for="owner-address">Request a revenue review<\/label>[\s\S]*?<button\b(?=[^>]*type="submit")(?=[^>]*data-track-event="owner_primary_cta_click")(?=[^>]*data-placement="hero")[^>]*>[\s\S]*?<\/form>/,
     "property management hero CTA"
   );
 }
