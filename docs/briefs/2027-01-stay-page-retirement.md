@@ -150,6 +150,9 @@ Search Console, web, final data, 2026-11-29 to 2026-12-26, read 2026-12-29
 - Two edited guides have open verdicts in the page ledger: AMI vs Longboat Key
   (2027-01-11) and rainy-day activities (2027-02-22). Only link targets and
   labels change there; note this publish date in both verdicts.
+- Guest-savings lines came off the AMI vs Siesta Key, weather, best-time and
+  shelling guides in #1372, merged 2026-12-29. Two of those guides also change
+  links here, so do not credit a shift on them to the retirement alone.
 - January is peak planning season, so impressions may rise everywhere; the
   control covers that only partly.
 
