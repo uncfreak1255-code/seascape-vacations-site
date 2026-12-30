@@ -51,6 +51,7 @@ No new paid lookup was run. The search evidence is the 2026-11-17 receipt in [th
 | Content gap and Seascape answer | Let a reader remove months by dealbreaker, name what they give up, and see an average day in a chosen week |
 | Design/format strategy | Interactive answer first, real homes next, full written guide below with the month table open |
 | Seascape proof available | NOAA month values already on the page, managed-home facts and photos |
+| OpenSEO evidence | `get_search_console_performance` read 2026-12-30 for this page, 2026-11-30 to 2026-12-27: 59 clicks, 5,361 impressions, position 4.4. Largest queries: "anna maria island weather" (305 impressions, position 5.2), "anna maria island" (271, 2.4) and "best time to visit anna maria island" (145, 2.1). Saved report `14e1e432-1117-4898-a139-dbea8f845c8e` (2026-11-17) shows an AI Overview and People Also Ask above the results. Decision: keep the best-time answer first, and keep the month-by-month weather table, the season sections and the FAQ in the page, because weather searches bring as many views as the timing ones. The free read and saved report answer this, so no paid lookup was run |
 | Tools/plugins used | OpenSEO free Search Console read for 2026-11-23 to 2026-12-20; the saved November report. No paid lookup and no Hostaway call |
 | Decision and reason | Build the preview on the existing URL. The search text is unchanged; Sawyer approved the format from working prototypes, and the held PR lets him judge it before any search traffic sees it |
 
@@ -68,3 +69,13 @@ No new paid lookup was run. The search evidence is the 2026-11-17 receipt in [th
 ## Design notes for approval
 
 The Instrument Serif answer headline, the umbrella scene and the drawn week scene are exceptions to `DESIGN.md` for this page only. They need Sawyer's approval with the before-and-after pictures.
+
+## Source files changed in this batch
+
+- `src/guides/best-time-visit-anna-maria-island.html`
+- `src/assets/js/best-time-months.js`
+- `src/assets/js/best-time-week.js`
+- `src/assets/js/best-time-sky.js`
+- `src/css/best-time-guide.css`
+- `src/css/best-time-week.css`
+- `images/best-time-sand.webp`
