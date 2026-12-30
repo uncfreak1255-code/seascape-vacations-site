@@ -2,6 +2,7 @@
 
 - lifecycle: active
 - current scope: rebuild `/guides/anna-maria-island-beaches/` around photos of the beaches, in the order a day takes them, with one small map lower down. This replaces the island day map as the opening. On 2026-12-29 Sawyer said the page looked fine but "everywhere I look there's a map" and asked for it to be read as a guest would. He approved a photo-led rebuild for him to see.
+- 2026-12-30: Sawyer called the photo round "still just basic", saw a private sun-slider preview and said "I like that guide. You can use that title and attack it With seo and aeo expertise". He asked for River House among the homes. That is what this page now is.
 - hold: do not merge before Sawyer has seen the page and says go. The 2026-12-28 verdict on PR #1056 is recorded in `docs/status/page-ledger.json` (`keep-no-lift`), so the measurement hold is over.
 
 ## Content Gate Inputs
@@ -9,10 +10,10 @@
 - persona: a visitor picking a beach for the day. Three worries: a parent who fears a full lot, a couple who want sunset without a crowd, and someone bringing a parent who uses a wheelchair.
 - primary keyword: anna maria island beaches (unchanged)
 - secondary keywords: best beaches anna maria island (unchanged)
-- audience pattern: the answer in the headline, then two photos, one beach to swim at and one only for the sand, then Manatee and Coquina compared, then the other three beaches: a photo, the facts that decide it and who should skip it. Then swimming safety, one map, getting there, questions and the homes.
+- audience pattern: the searched phrase as the headline, the answer as the bold line under it, then one day told by the sun. Each beach stands at the hour it suits, with the facts that decide it and who should skip it. After the two main beaches, "Manatee Beach or Coquina Beach?" answers in two sentences, compares all five in a table and links one home's dates. The day ends at three homes. Then swimming safety, getting there with one map, when to come and questions.
 - proof source: beach services below; home claims from `src/_data/properties.js`; distances from `src/_data/seoPages.json`; positions from `src/_data/guidePlaces.json`.
-- required internal links: /properties/, /guides/, and two homes, Dockside Dreams and The Oasis
-- CTA target: the home pages and /properties/ (`guide_stay_click`, placement `photo_day`); the booking kit and sticky bar are unchanged
+- required internal links: /properties/, /guides/, and three homes: Dockside Dreams, The Oasis and River House (no drive time; "about five miles from Anna Maria Island beaches", from `src/_data/guideStayHere.json`)
+- CTA target: "Check dates" (`guide_property_check_dates_click`, placement `photo_day_compare` after the beach choice and `photo_day` at the end), then the home pages (`guide_stay_click`, placement `photo_day`) and /properties/; the booking kit and sticky bar are unchanged
 - anti-claims: no guaranteed crowd levels, no promise of a space, no Seascape home on Anna Maria Island, no restroom, lifeguard or access claim without a source. "Full by 10am on peak-season weekends", "about 200 spaces" and "rarely fills" repeat what the guide already says; the rebuild adds no new capacity or fill time. No invitation to swim at Bean Point (`bean-point-swim-safety.test.js`). No picture of Manatee Beach that is not Manatee Beach; if it is an old postcard, the caption says so.
 
 ## Gate 0 Search And Attack Receipt
@@ -38,20 +39,22 @@
 | SERP source | Saved OpenSEO report ac07a434-5522-44c7-b9d2-29fa22873446, 2026-12-29 |
 | Competitor URLs inspected | https://www.annamariaisland.com/; https://teresaannmoon.com/; https://somewheredownsouth.com/ (results read in the report; pages not opened) |
 | Content gap and Seascape answer | Searchers ask Manatee or Coquina, can you swim, best for families, best for shells, and where to park. Each gets one direct answer |
-| Design/format strategy | Swim or sand as two photos first, then one photo per beach, a few facts, "Skip it if". One small map |
+| Design/format strategy | One drawn sky and sea that the reader moves through the day by scrolling or sliding the sun; a card per beach; one table. One small map |
 | Seascape proof available | County and city sources below; drive times from `src/_data/seoPages.json` |
 | Tools/plugins used | OpenSEO keyword and result-page lookups (about $0.15); free Search Console reads |
-| OpenSEO evidence | ac07a434-5522-44c7-b9d2-29fa22873446, 2026-12-29: lead with Manatee versus Coquina, then swimming, families, shells and parking |
+| OpenSEO evidence | ac07a434-5522-44c7-b9d2-29fa22873446, 2026-12-29: lead with Manatee versus Coquina, then swimming, families, shells and parking. Search Console, 2026-06-27 to 2026-12-27, read 2026-12-30: "best beaches anna maria island" 273 impressions at 25.9 and "best beach on anna maria island" 90 at 29.5 put "best beaches on Anna Maria Island" in the h1; "coquina beach vs manatee beach" at 11.7 keeps the comparison; public access and closing-time queries add two questions. No other page of ours competes for these |
 | Decision and reason | Rebuild on the same address. The page has almost no clicks to lose and does not answer what people ask |
 
 Dog-beach searches belong to `/guides/pet-friendly-anna-maria-island/` and are not targeted here.
 
 ## What changes
 
-- The h1 becomes "Swim at Manatee or Coquina. Save Bean Point for sunset." The parking hour moves to the first paragraph.
-- 2026-12-30 redesign: a fresh judge saw four unlabeled versions and ranked this one first, the held "Before 10, Manatee. After 10, Coquina." version a close second, a sun slider third and the live page last. The Bean Point warning now sits on the first screen.
+- The h1 becomes "The Best Beaches on Anna Maria Island", with "Before 10, Manatee. After 10, Coquina." as the bold line under it. Both approved by Sawyer on 2026-12-30.
+- The sun slider replaces the photo opening. In that day's review a fresh judge ranked the slider preview first.
+- The FAQ keeps its three answers and gains "Where is public beach access on Anna Maria Island?" and "What time do Anna Maria Island beaches close?". The visible text and the JSON-LD match.
+- The Article JSON-LD headline follows the h1.
 - Title, description, canonical and og/twitter do not change.
-- Each beach appears once as a section. The map in every section, the chooser and the opening map go; one small map stays. On 2026-12-29 a fresh judge saw this version, a five-section version and the live page unlabeled and picked this one.
+- Each beach appears once as a card. The map in every section, the chooser and the opening map go; one small map stays.
 - The whole page is on the current look (`guideLook: v4`).
 - The page says plainly that our homes are on the mainland.
 
@@ -61,8 +64,13 @@ Dog-beach searches belong to `/guides/pet-friendly-anna-maria-island/` and are n
 - src/_includes/layouts/guide-planning.njk
 - src/_includes/partials/photo-day.njk
 - src/css/photo-day.css
+- src/assets/js/sun-day.js
 - src/_data/beachDays.js
 - src/_data/guidePlaces.json
+
+## Sources checked 2026-12-30
+
+- Manatee County beach pages (links below): Manatee Beach is open sunrise to 10pm and Coquina Beach sunrise to sunset, "unless otherwise posted". Lifeguards 9am to 5pm, later in summer.
 
 ## Sources checked 2026-12-29
 
@@ -87,5 +95,5 @@ Dog-beach searches belong to `/guides/pet-friendly-anna-maria-island/` and are n
 
 - Baseline: freeze Search Console and GA4 for the 28 complete days before the go-live date, on that date. For reference, 2026-09-20 to 2026-12-20: 3 clicks, 1,244 impressions, position 15.1.
 - Verdict: 34 days after it is live, the same length as PR #1056. Revert if clicks or impressions fall 30% or more and the fall is not sitewide.
-- Also read: `guide_stay_click` with placement `photo_day`.
+- Also read: `guide_property_check_dates_click` with placements `photo_day_compare` and `photo_day`, and `guide_stay_click` with placement `photo_day`.
 - Add the page-ledger row on the go-live date, with the PR number and frozen baseline.

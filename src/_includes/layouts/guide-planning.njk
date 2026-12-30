@@ -6,15 +6,15 @@
 #}
 {% from "partials/guide-conversion-kit.njk" import guideConversionKit %}
 {% from "partials/island-locator.njk" import islandMap -%}
-{% from "partials/photo-day.njk" import photoDayOpening, photoDayNotes -%}
+{% from "partials/photo-day.njk" import photoDay as photoDayScene, photoDayNotes -%}
 {#- Place look (docs/design/planning-guides.md -> Two guide looks): opt-in per guide through
     `guidePlaceLook: { slug, keyLabel, chooser, chooserHref, chooserLabel }`. A guide without it renders as before. -#}
 {% set placeLook = guidePlaceLook -%}
 {#- The current design: a guide sets `guideLook: v4` and loads no sheet, font or booking-box style of the
     retired look. A guide without it keeps the old frame (docs/design/planning-guides.md -> The current look). -#}
 {% set v4 = guideLook == "v4" -%}
-{#- Photo day: opt-in per guide through `guidePhotoDay: <slug in beachDays>`. A real photo opens the page and
-    carries the h1; the page's own body places the stops. It replaces the opening grid and the side rail. -#}
+{#- Photo day: opt-in per guide through `guidePhotoDay: <slug in beachDays>`. The day opens the page and carries
+    the h1 and every place; the page's own body holds what follows. It replaces the opening grid and the side rail. -#}
 {% set photoDay = beachDays[guidePhotoDay] if guidePhotoDay else null -%}
 <!doctype html>
 <html lang="en">
@@ -144,8 +144,8 @@
 
   <main>
     {%- if photoDay %}
-    {{ photoDayOpening(photoDay) }}
-    <article class="ph-body article-text">
+    {{ photoDayScene(photoDay, properties, guideKit.guideSlug) }}
+    <article class="day-after article-text">
       {{ content | safe }}
     </article>
     {%- else %}
@@ -241,6 +241,7 @@
     >{{ guideSticky.label }}</a>
   </div>
 
+  {% if photoDay %}<script defer src="/assets/js/sun-day.js"></script>{% endif %}
   {% include "partials/analytics-ga4.njk" %}
 {% include "partials/guest-footer.njk" %}{% if guideEmailPopup %}{% include "partials/email-popup.njk" %}{% endif %}
 </body>

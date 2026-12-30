@@ -1,118 +1,126 @@
-/* Photo day: one choice, two photos, then the places. Markup: src/_includes/partials/photo-day.njk. */
+/* Photo day: one drawn sky and sea, with each beach in front of it at the hour it suits.
+   Markup: src/_includes/partials/photo-day.njk. Script: src/assets/js/sun-day.js. */
+.day-track { position: absolute; inset: 0; }
+.day { position: relative; color: #FFFFFF; background: #1F6AE0; isolation: isolate; }
+.day-stage { position: sticky; top: 0; height: 100svh; overflow: hidden; background: linear-gradient(#1F6AE0 63%, #1856B8 63%); }
+.day-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity 400ms cubic-bezier(.23,1,.32,1); }
+.day-stage.is-drawn canvas { opacity: 1; }
+.day-dial, .day-pause { display: none; }
+.day-on .day-dial { display: block; position: absolute; z-index: 3; left: 20px; right: 20px; bottom: calc(var(--bar, 68px) + 14px); max-width: 1180px; margin: auto; }
+.day-dial output { position: absolute; bottom: calc(100% + 2px); transform: translateX(-50%); padding: 5px 12px; border-radius: 99px; background: #FFFFFF; color: #1B1B1B; font: 700 15px/1.3 var(--g-sans); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.day-dial input { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 44px; margin: 0; background: none; cursor: grab; touch-action: pan-y; }
+.day-dial input:active { cursor: grabbing; }
+.day-dial input::-webkit-slider-runnable-track { height: 3px; border-radius: 3px; background: linear-gradient(90deg, #FFFFFF calc(var(--at,0)*100%), rgb(255 255 255 / .45) 0); }
+.day-dial input::-moz-range-track { height: 3px; border-radius: 3px; background: rgb(255 255 255 / .6); }
+.day-dial input::-webkit-slider-thumb { -webkit-appearance: none; box-sizing: border-box; width: 42px; height: 42px; margin-top: -19.5px; border: 7px solid rgb(255 255 255 / .35); border-radius: 50%; background: #FFFFFF padding-box; }
+.day-dial input::-moz-range-thumb { width: 42px; height: 42px; box-sizing: border-box; border: 7px solid rgb(255 255 255 / .35); border-radius: 50%; background: #FFFFFF padding-box; }
+.day-dial input:focus-visible { outline: 3px solid #FFFFFF; outline-offset: 2px; border-radius: 12px; }
+.day-dial { transition: opacity 200ms cubic-bezier(.23,1,.32,1), visibility 200ms; } .day-dial.is-away { opacity: 0; visibility: hidden; }
+.day-stage:has(.is-held) { z-index: 3; pointer-events: none; } .day-stage:has(.is-held) canvas { z-index: -1; } .is-held { pointer-events: auto; }
+.day-dial ol, .day-hint { text-shadow: 0 0 10px rgb(8 58 140 / .75), 0 0 3px rgb(8 58 140 / .6); }
+.day-dial ol { position: relative; height: 24px; margin: 0; padding: 0; list-style: none; }
+.day-dial li { position: absolute; left: calc(14px + var(--p) * (100% - 28px)); transform: translateX(-50%); margin: 0; }
+.day-dial li:first-child { transform: translateX(-14px); } .day-dial li:last-child { transform: translateX(calc(-100% + 14px)); }
+.guide-v4 .day-dial a { display: block; padding: 2px 0 10px; color: #FFFFFF; font: 600 13px/1.3 var(--g-sans); letter-spacing: -.01em; text-decoration: none; white-space: nowrap; }
+.guide-v4 .day-dial a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.day-on .day-pause:not([hidden]) { display: grid; place-items: center; position: absolute; z-index: 3; top: 16px; right: 16px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgb(8 58 140 / .45); color: #FFFFFF; cursor: pointer; }
+.day-pause span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.day-pause i { width: 12px; height: 14px; border: solid #FFFFFF; border-width: 0 4px; box-sizing: border-box; }
+.day-pause[aria-pressed="true"] i { width: 0; height: 0; border-width: 7px 0 7px 12px; border-color: transparent transparent transparent #FFFFFF; margin-left: 3px; }
 
-.ph-open { padding-top: 16px; }
-.guide-v4 .ph-open h1, .ph-open > p { max-width: 1180px; margin: 0 auto; padding: 0 20px; box-sizing: border-box; }
-.guide-v4 .ph-open h1 { font: 700 38px/1.05 var(--g-sans); letter-spacing: -.04em; }
-.ph-open > p { padding-top: 14px; font-size: 16px; line-height: 1.5; text-wrap: pretty; }
-/* Two beaches, edge to edge, on one horizon. They give up height first, so both captions,
-   and the warning, clear the booking bar. */
-.ph-two { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; max-width: 1800px; margin: 20px auto 0; }
-.guide-v4 .ph-two a { color: #1B1B1B; text-decoration: none; }
-.ph-two img { display: block; width: 100%; height: clamp(120px, calc(100svh - 690px), 240px); margin-bottom: 12px; object-fit: cover; }
-.ph-two :is(b, span, strong) { display: block; padding: 0 8px 0 20px; }
-.ph-two a + a :is(b, span, strong) { padding: 0 20px 0 8px; }
-.ph-two b { font-size: 20px; line-height: 1.2; font-weight: 700; letter-spacing: -.03em; }
-.ph-two :is(span, strong) { margin-top: 4px; text-wrap: balance; font-size: 14px; line-height: 1.4; }
-.ph-two strong { font-weight: 700; }
-.ph-two span { color: #5F6368; }
+.day-open, .day-stop { position: relative; z-index: 2; box-sizing: border-box; max-width: 1360px; margin: 0 auto; padding: 0 20px; pointer-events: none; }
+.day-open > *, .day-card, .day-sheet, .day-say { pointer-events: auto; }
+.day-open { min-height: 100svh; padding-top: 22px; }
+.guide-v4 .day h1 { margin: 0; color: #FFFFFF; font: 800 clamp(28px, 9.4vw, 56px)/1 var(--g-sans); letter-spacing: -.055em; }
+.guide-v4 .day-open .day-lead { max-width: none; margin-top: 14px; font: 800 clamp(20px, 6vw, 28px)/1.15 var(--g-sans); letter-spacing: -.035em; }
+.day h1 span { display: block; }
+.day-lead span { display: inline-block; }
+.day-open p { max-width: 24em; margin: 12px 0 0; font: 600 16px/1.4 var(--g-sans); text-wrap: pretty; }
+.day-stop { padding-top: 46svh; padding-bottom: 22svh; }
+.day-card, .day-sheet { scroll-margin-top: 8svh; overflow: hidden; border-radius: 24px; background: #FFFFFF; color: #1B1B1B; }
+.day-card img { display: block; width: 100%; height: auto; aspect-ratio: 3/2; object-fit: cover; }
+.day-in { padding: 22px 20px 24px; }
+.guide-v4 .day-card :is(h2, h3), .guide-v4 .day-sheet h2 { margin: 0; font: 800 34px/1 var(--g-sans); letter-spacing: -.045em; text-wrap: balance; }
+.day-card p, .day-sheet p { margin: 12px 0 0; font-size: 17px; line-height: 1.5; }
+.day-card dl { margin: 18px 0 0; } .day-card dl > div { padding: 11px 0; border-top: 1px solid #E4E4E4; display: grid; grid-template-columns: 96px 1fr; gap: 12px; font-size: 15px; line-height: 1.45; }
+.day-card dt { color: #5F6368; } .day-card dd { margin: 0; }
+.day-say { margin: 0 0 36px; }
+.guide-v4 .day-say h2 { margin: 0; color: #FFFFFF; font: 800 clamp(50px, 15vw, 64px)/.94 var(--g-sans); letter-spacing: -.055em; text-wrap: balance; }
+.day-say p { margin: 14px 0 0; font: 600 19px/1.4 var(--g-sans); }
 
-.ph-body { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+/* The comparison: a real table that fits a narrow phone, then one way to stay close by. */
+.day-sheet { padding: 24px 20px; }
+.day-sheet table { width: 100%; margin-top: 18px; border-collapse: collapse; table-layout: fixed; }
+.day-sheet :is(th, td) { padding: 12px 10px 12px 0; border-top: 1px solid #E4E4E4; text-align: left; vertical-align: top; font-size: 14px; line-height: 1.4; overflow-wrap: break-word; }
+.day-sheet :is(th, td):last-child { padding-right: 0; }
+.day-sheet thead th { padding-top: 0; border: 0; color: #5F6368; font-weight: 500; }
+.day-sheet tbody th { font-weight: 700; }
+.day-sheet small { display: block; margin-top: 2px; color: #5F6368; font-size: 14px; font-weight: 500; }
+.guide-v4 .day-sheet tbody a { color: #1B1B1B; }
+.day-stay { display: grid; gap: 14px; justify-items: start; margin-top: 8px; padding-top: 20px; border-top: 1px solid #E4E4E4; }
+.day-stay p { margin: 0; }
+.guide-v4 .day-dates { display: inline-flex; align-items: center; justify-content: center; align-self: flex-start; min-height: 48px; padding: 0 22px; border-radius: 99px; background: #1B1B1B; color: #FFFFFF; font: 600 16px/1.2 var(--g-sans); text-decoration: none; transition: transform 120ms cubic-bezier(.23,1,.32,1); }
+.guide-v4 .day-dates:active { transform: scale(.97); }
 
-/* Two beaches, one row per thing that decides it. */
-.ph-duel { padding: 48px 0 12px; }
-.guide-v4 :is(.ph-duel, .ph-stop) h2 { margin: 0; font-size: 32px; line-height: 1.08; letter-spacing: -.035em; }
-.ph-duel p { margin-top: 14px; }
-.ph-table { width: 100%; margin-top: 28px; border-collapse: collapse; table-layout: fixed; }
-.ph-table th, .ph-table td { padding: 0 14px 14px 0; text-align: left; vertical-align: top; line-height: 1.45; overflow-wrap: break-word; }
-.ph-table td + td, .ph-table thead th + th { padding-left: 14px; padding-right: 0; }
-.ph-table thead th { font-size: 20px; line-height: 1.2; font-weight: 700; letter-spacing: -.02em; scroll-margin-top: 20px; }
-.ph-table td { font-size: 15px; }
-.ph-table a[href^="tel:"] { white-space: nowrap; }
-.ph-table small { display: block; margin-top: 4px; color: #5F6368; font-size: 14px; font-weight: 500; letter-spacing: 0; }
-.ph-table tbody th { scroll-margin-top: 20px; padding: 12px 0 6px; border-top: 1px solid #E4E4E4; color: #5F6368; font-size: 14px; font-weight: 500; }
-
-.ph-pair { display: grid; gap: 44px; padding: 36px 0 48px; }
-.ph-stop { scroll-margin-top: 20px; }
-.ph-stop > img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; margin-bottom: 18px; border-radius: 16px; object-fit: cover; }
-.ph-stop p { margin-top: 10px; }
-.ph-do { font-size: 19px; line-height: 1.4; font-weight: 600; letter-spacing: -.01em; }
-.ph-stop dl { margin-top: 18px; }
-.ph-stop dl > div { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 12px; padding: 12px 0; border-top: 1px solid #E4E4E4; }
-.ph-stop dt { color: #5F6368; }
-/* The last stop closes the day at full width. */
-.ph-wide { padding-bottom: 40px; }
-.ph-wide > img { width: calc(100% + 40px); max-width: none; height: 300px; aspect-ratio: auto; margin: 0 -20px 24px; border-radius: 0; }
-.guide-v4 .ph-wide h2 { font-size: 38px; }
-
-/* A list and the sentence after it are separate thoughts. */
-.ph-body .pg-prose ul + p { margin-top: 20px; }
-
-.ph-near { display: grid; gap: 24px; margin-top: 32px; }
-.ph-homes { display: grid; gap: 20px; align-content: start; }
-.guide-v4 .ph-home { display: block; color: #1B1B1B; text-decoration: none; }
-.ph-homes img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 16px; }
-.ph-homes b, .ph-homes small { display: block; }
-.ph-homes b { margin-top: 12px; font-weight: 600; }
-.ph-homes small { color: #5F6368; font-size: 15px; }
-.ph-notes { max-width: 1180px; margin: 0 auto; padding: 0 20px 40px; color: #5F6368; font-size: 13px; }
-.guide-v4 .ph-notes a { color: #5F6368; text-decoration: underline; }
-
-@media (min-width: 700px) {
-  .ph-homes { grid-template-columns: 1fr 1fr; }
-  .ph-homes p { grid-column: 1 / -1; }
+.day-homes { display: grid; gap: 16px; }
+.day-homes > div { display: flex; flex-direction: column; overflow: hidden; border-radius: 24px; background: #FFFFFF; color: #1B1B1B; }
+.guide-v4 .day-homes > div > a:first-child { display: block; overflow: hidden; color: #1B1B1B; text-decoration: none; }
+.day-homes img { display: block; width: 100%; height: auto; aspect-ratio: 3/2; object-fit: cover; transition: transform 650ms cubic-bezier(.23,1,.32,1); }
+.day-homes b { position: relative; display: block; padding: 16px 20px 0; background: #FFFFFF; font-size: 24px; line-height: 1.2; letter-spacing: -.03em; }
+.day-homes p { margin: 6px 20px 0; color: #5F6368; font-size: 15px; line-height: 1.45; }
+.day-homes p + p { margin: 2px 20px 18px; }
+.day-homes .day-dates { margin: auto 20px 20px; }
+.day-all { margin: 20px 0 0; pointer-events: auto; } .guide-v4 .day-all a { display: inline-block; padding: 10px 0; color: #FFFFFF; font-weight: 600; }
+@media (hover: hover) and (pointer: fine) { .day-homes a:hover img { transform: scale(1.03); } }
+.day a:focus-visible, .day button:focus-visible { outline: 3px solid #FFFFFF; outline-offset: 3px; } :is(.day-card, .day-sheet, .day-homes) a:focus-visible { outline-color: #1F6AE0; } .day-homes a:first-child:focus-visible { outline-offset: -3px; }
+@media not all and (min-width: 900px) {
+  .day-dial li { opacity: 0; } .day-dial li:has([aria-current]), .day-dial li:focus-within { opacity: 1; }
+  .day-dial ol::before { content: ''; } .day-hint { position: absolute; inset: auto 0 0; text-align: center; font: 600 14px/24px var(--g-sans); opacity: 0; transition: opacity 200ms; pointer-events: none; } .is-start .day-hint { opacity: 1; } .is-start li { opacity: 0 !important; }
+  .day-say { margin-bottom: 56svh; } .is-home .day-say { margin-bottom: 40px; }
+  .day-stop:has(.day-say) { padding-top: 46svh; }
 }
-
 @media (min-width: 900px) {
-  .ph-open { padding-top: 20px; }
-  .guide-v4 .ph-open h1, .ph-open > p { padding-left: 40px; padding-right: 40px; }
-  .guide-v4 .ph-open h1 { font-size: 72px; line-height: 1.02; }
-  .ph-open h1 span { display: block; }
-  .ph-open > p { padding-top: 16px; font-size: 18px; }
-  .ph-two { margin-top: 24px; }
-  .ph-two img { height: clamp(150px, calc(100svh - 594px), 560px); margin-bottom: 14px; }
-  .ph-two :is(b, span, strong) { padding: 0 20px 0 max(40px, calc(50vw - 550px)); }
-  .ph-two a + a :is(b, span, strong) { padding: 0 max(40px, calc(50vw - 550px)) 0 24px; }
-  .ph-two b { font-size: 32px; }
-  .ph-two :is(span, strong) { font-size: 17px; }
-  .ph-body, .ph-notes { padding-left: 40px; padding-right: 40px; }
-  .ph-duel { display: grid; grid-template-columns: 4fr 8fr; gap: 72px; align-items: start; padding: 84px 0 24px; }
-  .guide-v4 .ph-duel h2 { font-size: 42px; }
-  .ph-table { margin-top: 0; }
-  .ph-table td { font-size: 17px; }
-  .ph-table thead th { font-size: 26px; }
-  .ph-table th, .ph-table td { padding-right: 28px; }
-  .ph-table td + td, .ph-table thead th + th { padding-left: 28px; }
-  /* Photo rows that change sides, then Bean Point edge to edge like the opening. */
-  .ph-pair { gap: 88px; padding: 72px 0 104px; }
-  .ph-pair .ph-stop { display: grid; grid-template-columns: 7fr 5fr; grid-template-rows: 1fr auto auto 1fr; column-gap: 64px; }
-  .ph-pair .ph-stop:has(> img) > div { grid-column: 2; }
-  .ph-pair .ph-stop > img { grid-area: 1 / 1 / -1 / 2; width: 100%; height: 100%; min-height: 440px; margin: 0; }
-  .ph-pair .ph-head { grid-row: 2; }
-  .ph-pair .ph-head + div { grid-row: 3; }
-  .ph-pair .ph-stop:nth-child(even) { grid-template-columns: 5fr 7fr; }
-  .ph-pair .ph-stop:nth-child(even):has(> img) > div { grid-column: 1; }
-  .ph-pair .ph-stop:nth-child(even) > img { grid-column: 2 / 3; }
-  .guide-v4 .ph-pair h2 { font-size: 42px; }
-  .ph-wide { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 64px; padding-bottom: 60px; }
-  .guide-v4 { overflow-x: clip; }
-  .ph-wide > img { grid-column: 1 / -1; width: min(100vw, 1800px); height: auto; aspect-ratio: 2.4; margin: 0 calc((100% - min(100vw, 1800px)) / 2) 40px; }
-  .guide-v4 .ph-wide h2 { font-size: 44px; line-height: 1.05; }
-  .ph-wide .ph-do { font-size: 24px; margin-top: 16px; }
-  .ph-wide > div:last-child p { margin-top: 0; }
+  .day-hint { position: absolute; left: 14px; bottom: 0; font: 600 15px/24px var(--g-sans); opacity: 0; transition: opacity 200ms; pointer-events: none; } .is-start .day-hint { opacity: 1; }
+  .day-open, .day-stop { padding-left: 40px; padding-right: 40px; }
+  .day-open { padding-top: 40px; }
+  .guide-v4 .day h1 { font-size: min(7.4vw, 11.4svh, 116px); line-height: .94; }
+  .guide-v4 .day-open .day-lead { margin-top: 20px; font-size: min(3.2vw, 5svh, 44px); }
+  .day-open p { max-width: 46em; margin-top: 18px; font-size: 19px; }
+  .day-on .day-dial { left: 40px; right: 40px; }
+  .guide-v4 .day-dial a { font-size: 15px; }
+  .day-stop { padding-top: 36svh; padding-bottom: 20svh; }
+  .day-card { width: 470px; } .day-stop.is-right .day-card { margin-left: auto; }
+  .day-in { padding: 28px 30px 30px; }
+  .guide-v4 .day-card :is(h2, h3) { font-size: 46px; }
+  .guide-v4 .day-say h2 { font-size: min(7.6vw, 12.6svh, 124px); }
+  .day-say h2 span { display: block; } .day-say p { font-size: 24px; } .day-say { margin-bottom: 72svh; }
+  .is-home .day-say { margin-bottom: 58svh; }
+  .day-homes { grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .day-all { text-align: center; }
+  .day-sheet { max-width: 980px; margin: 0 auto; padding: 44px 48px; }
+  .guide-v4 .day-sheet h2 { font-size: 52px; }
+  .day-sheet > p { max-width: 38em; }
+  .day-sheet table { margin-top: 28px; }
+  .day-sheet :is(th, td) { padding: 16px 28px 16px 0; font-size: 17px; }
+  .day-sheet small, .day-sheet thead th { font-size: 15px; }
+  .day-stay { grid-template-columns: 1fr auto; align-items: center; }
 }
+.day-after { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+.guide-v4 .day-after h2 { font: 800 36px/1.02 var(--g-sans); letter-spacing: -.045em; }
+.day-after section { padding: 44px 0; } .day-after section + section { border-top: 1px solid #E4E4E4; }
+.guide-v4 .day-after h2 { margin-bottom: 18px; }
+.day-after :is(p, li) { font-size: 17px; line-height: 1.55; } .day-after p + p { margin-top: 16px; }
+.day-after ul { margin-top: 20px; list-style: none; } .day-after li { padding: 14px 0; border-top: 1px solid #E4E4E4; } .day-after li strong { display: block; }
+.guide-v4 .day-after h3 { margin: 28px 0 6px; font-size: 20px; line-height: 1.3; letter-spacing: -.02em; } .day-after h2 + h3 { margin-top: 0; }
+.day-after p + :not(p, h3, ul) { margin-top: 32px; }
+@media (min-width: 900px) { .day-after { padding: 0 40px; }
+  .day-after section { display: grid; grid-template-columns: 5fr 7fr; column-gap: 72px; padding: 88px 0; } .day-after section > * { grid-column: 2; } .day-after section > h2 { grid-column: 1; grid-row: 1 / span 9; position: sticky; top: 40px; align-self: start; }
+  .guide-v4 .day-after h2 { font-size: 60px; } }
+@media (prefers-reduced-motion: reduce) { .day-stage canvas, .day-homes img, .guide-v4 .day-dates { transition: none; } .guide-v4 .day-dates:active { transform: none; } }
+@media (scripting: none) { .day-open { min-height: 0; padding-bottom: 40px; } .day .day-stop { padding-top: 24px; padding-bottom: 24px; } .day .day-say { margin-bottom: 28px; } }
+@media (max-height: 519px) { .day-on .day-dial { display: none; } .guide-v4 .day h1 { font-size: 40px; } .day h1 span { display: inline; } .day-open p { max-width: 34em; } }
+.day-dial::before { content: ''; position: absolute; z-index: -1; inset: -70px -100vw -110px; background: linear-gradient(rgb(5 28 84 / 0), rgb(5 28 84 / .72) 60%); pointer-events: none; }
 
-@media (min-width: 900px) and (max-height: 799px) {
-  .guide-v4 .ph-open h1 { font-size: 56px; }
-  .ph-open { padding-top: 8px; }
-  .ph-two { margin-top: 16px; }
-}
-
-/* The map needs 504px, so the homes stand beside it only when both fit. */
-@media (min-width: 1050px) {
-  .ph-near { grid-template-columns: 504px minmax(0, 340px); gap: 64px; }
-  .ph-homes { grid-template-columns: 1fr; }
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .guide-v4 :is(.ph-home, .ph-two a):hover b { text-decoration: underline; text-underline-offset: 4px; }
-}
+.day-notes { max-width: 1180px; margin: 0 auto; padding: 0 20px 40px; color: #5F6368; font-size: 13px; }
+.guide-v4 .day-notes a { color: #5F6368; text-decoration: underline; }
+@media (min-width: 900px) { .day-notes { padding-left: 40px; padding-right: 40px; } }

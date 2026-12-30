@@ -40,6 +40,6 @@ Sawyer chose these on November 22, 2026 from still pictures of the beaches guide
 
 The map, insets and folded text are in the built HTML, and no script moves content. No pattern motion ships beyond the press and hover feedback each piece already has: the markers' explored entrance and the row's explored opening stay unbuilt until Sawyer selects them from a working preview ([pattern motion](pattern-motion.md)).
 
-**Photo day.** The beaches guide leaves the place look for the [Photo day](component-patterns.md): it opens on a real photo, names each beach once and draws one small map lower down. On December 29, 2026 Sawyer found a map everywhere on the earlier version, so do not open a guide on a map and then repeat it in each section.
+**Photo day.** The beaches guide leaves the place look for the [Photo day](component-patterns.md): it opens on a drawn sky that follows the sun, names each beach once and draws one small map lower down. On December 29, 2026 Sawyer found a map everywhere on the earlier version, so do not open a guide on a map and then repeat it in each section.
 
 **Fact-strip look.** For a guide not about places: each section opens with its labelled facts as a `factStrip`, and the rest of the section sits behind the same Disclosure row. No map. No guide qualifies without a copy change today, so the first one comes back as a picture and a brief (site issue #1047).
