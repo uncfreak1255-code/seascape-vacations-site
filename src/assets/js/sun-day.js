@@ -174,7 +174,7 @@ void main(){
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, ink);
   };
 
-  let w = 0, h = 0, budget = 2.2e6, wide = true;
+  let w = 0, h = 0, budget = 1e4, wide = true, live = false;
   const size = () => {
     if (bar) day.style.setProperty('--bar', bar.offsetHeight + 'px');
     w = stage.clientWidth; h = stage.clientHeight; wide = w >= 900;
@@ -214,7 +214,7 @@ void main(){
     if (!held) for (const t of texts) { const q = t.getBoundingClientRect(); if (q.bottom < 0 || q.top > innerHeight) continue; const y = 1 - (q.bottom - st) / h - .045; const a = Math.min(1, Math.max(0, (y - B + .1) / .1)) * Math.min(1, q.bottom / 90); if (a > c1) { c0 = y; c1 = a; } }
     gl.uniform2f(U.C, c0, c1);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
-    if (!stage.classList.contains('is-drawn')) stage.classList.add('is-drawn');
+    if (live && !stage.classList.contains('is-drawn')) stage.classList.add('is-drawn');
   };
   const label = () => {
     const at = posAt(hour), on = Math.round(at) - 1;
@@ -244,10 +244,10 @@ void main(){
     const gap = to - hour; hour = still.matches || Math.abs(gap) < .004 ? to : hour + gap * (1 - Math.exp(-dt / 70));
     if (running) T += dt / 1000;
     const moving = place(dt); draw(); label();
-    if (running && late > 30) { slow += late / 33; if (slow > 24 && budget > 5e5) { budget *= .6; slow = 0; size(); } } else slow = Math.max(0, slow - 1);
+    if (running && late > 30) { slow += late / 33; if (slow > 24 && budget > 2.4e5) { budget *= .6; slow = 0; size(); } } else slow = Math.max(0, slow - 1);
     if (visible && (running || moving || hour !== to)) raf = requestAnimationFrame(frame);
   };
-  const wake = () => { if (!raf && visible && !document.hidden) { last = 0; raf = requestAnimationFrame(frame); } };
+  const wake = () => { if (live && !raf && visible && !document.hidden) { last = 0; raf = requestAnimationFrame(frame); } };
 
   /* While the sun is being dragged the scene comes forward; let go and the beach for that hour returns. */
   const release = (ms) => { clearTimeout(letGo); letGo = setTimeout(() => { held = dragging = false; wake(); }, ms); };
@@ -265,13 +265,35 @@ void main(){
   still.addEventListener('change', () => { running = !still.matches; calm(); wake(); });
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; wake(); }).observe(day);
   new ResizeObserver(() => { measure(); }).observe(day);
-  document.documentElement.classList.add('day-on');
-  size(); measure(); wake();
-  document.fonts.load(`800 100px ${FONT}`, '0123456789:').finally(() => { shown = ''; wake(); });
+  /* Time finished frames, unseen and small, then pick the detail this device can draw. Too slow for even that keeps the still sky. */
+  const reveal = () => { live = true; document.documentElement.classList.add('day-on'); measure(); wake(); };
+  const attempt = () => {
+    const costs = [], px = new Uint8Array(4);
+    const step = () => {
+      if (lost) return;
+      budget = costs.length < 3 ? 1e4 : 1.2e5; size();
+      const from = performance.now(); draw(); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); // waits for the frame
+      costs.push(performance.now() - from);
+      if (costs.length < 6) { requestAnimationFrame(step); return; }
+      const trip = Math.min(...costs.slice(1, 3)), cost = Math.min(...costs.slice(3)); // the first also pays for setup
+      if (cost > 50) return;
+      budget = Math.min(2.2e6, Math.max(2.4e5, 1.1e5 * 14 / Math.max(.1, cost - trip))); size(); reveal();
+    };
+    requestAnimationFrame(step);
+  };
+  size(); measure();
+  document.fonts.load(`800 100px ${FONT}`, '0123456789:').finally(attempt);
   };
   ready();
   };
-  /* The page finishes loading before the sea starts. */
-  const soon = () => (window.requestIdleCallback ? requestIdleCallback(start, { timeout: 500 }) : setTimeout(start, 50));
-  if (document.readyState === 'complete') soon(); else addEventListener('load', soon, { once: true });
+  /* The page loads and is really on screen before the sea starts. */
+  const idle = () => (window.requestIdleCallback ? requestIdleCallback(start, { timeout: 2000 }) : setTimeout(start, 50));
+  const painted = () => {
+    const kinds = (window.PerformanceObserver && PerformanceObserver.supportedEntryTypes) || [];
+    const kind = ['largest-contentful-paint', 'paint'].filter((k) => kinds.includes(k));
+    if (!kind.length) { requestAnimationFrame(() => requestAnimationFrame(idle)); return; }
+    const seen = new PerformanceObserver(() => { seen.disconnect(); idle(); });
+    for (const type of kind) seen.observe({ type, buffered: true });
+  };
+  if (document.readyState === 'complete') painted(); else addEventListener('load', painted, { once: true });
 })();

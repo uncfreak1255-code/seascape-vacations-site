@@ -41,6 +41,7 @@ test("src/assets/js/sun-day.js moves the page with the sun and pauses the water"
 test("the sun holds still for readers who ask for less motion", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto(GUIDE);
+  await expect(page.locator(".day-dial")).toBeVisible();
   await expect(page.locator(".day-pause")).toBeHidden();
   const sun = page.locator(".day-dial input");
   await sun.focus();
