@@ -23,7 +23,11 @@ back to `docs/design/idea-first.md`. Never recommend interaction for its own sak
 Check Seascape's recurring failures: clipping and broken stacks, cramped heroes
 and wrapped buttons, CTA drift, generic card grids or badge spam, analytical
 owner-proof treatment, and property cards that lose rate/spec/action clarity.
-Judge warmth, spacing, hierarchy, and restraint against the design law.
+Judge hierarchy, legibility and the intended feeling against the visitor’s task.
+A novel component, an expressive treatment or a departure from a past example
+is not a defect. Identify the actual harm or binding production requirement.
+For interactions, check what changes after input and what feedback remains
+with reduced motion. Check that the facts needed to decide are visible at the choice.
 
 Meaningful changes need desktop/mobile screenshots, with before/after evidence
 for an existing route. Interaction claims need observed state changes; use

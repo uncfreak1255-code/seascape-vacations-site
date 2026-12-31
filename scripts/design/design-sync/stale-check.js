@@ -62,6 +62,23 @@ function mergedCommit(commit, cwd = ROOT) {
   return full && git(["merge-base", "--is-ancestor", full, "origin/main"], cwd) !== null ? full : null;
 }
 
+// A draft export is useful for local review but cannot certify a published revision.
+function cleanRevision(cwd = ROOT) {
+  // An isolated detached checkout of origin/main also leaves the user's main untouched.
+  const branch = git(["rev-parse", "--abbrev-ref", "HEAD"], cwd);
+  if (branch !== "main" && branch !== "HEAD") return null;
+  const status = git(["status", "--porcelain", "--untracked-files=all"], cwd);
+  if (status !== "") return null;
+  const head = git(["rev-parse", "HEAD"], cwd);
+  return head && head === git(["rev-parse", "origin/main"], cwd) ? head : null;
+}
+
+function recordableRevision(manifest, cwd = ROOT) {
+  const current = cleanRevision(cwd);
+  if (!current || manifest.cleanRevision !== current) return null;
+  return mergedCommit(manifest.commit, cwd) === current ? current : null;
+}
+
 // changed is null when the recorded commit is not in this clone (a shallow checkout).
 function checkSync({ record = JSON.parse(fs.readFileSync(RECORD, "utf8")), cwd = ROOT, sources = bundleSources() } = {}) {
   const out = git(["diff", "--name-only", record.commit, "--", ...sources, ":(exclude)scripts/design/design-sync/last-sync.json", ":(exclude)scripts/design/design-sync/stale-check.js"], cwd);
@@ -81,10 +98,11 @@ function message({ record, changed }) {
 
 if (require.main === module) {
   if (process.argv.includes("--record")) {
-    const { commit, generatedAt } = JSON.parse(fs.readFileSync(path.join(ROOT, ".design-sync/out/_sync-manifest.json"), "utf8"));
-    const merged = mergedCommit(commit);
+    const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, ".design-sync/out/_sync-manifest.json"), "utf8"));
+    const { generatedAt } = manifest;
+    const merged = recordableRevision(manifest);
     if (!merged) {
-      console.error(`Not recorded: the bundle was built from ${commit}, which is not on origin/main. Build and push from the merged commit.`);
+      console.error(`Not recorded: rebuild from clean current origin/main, push and verify the remote copy first.`);
       process.exit(1);
     }
     fs.writeFileSync(RECORD, `${JSON.stringify({ commit: merged, date: generatedAt.slice(0, 10) }, null, 2)}\n`);
@@ -92,4 +110,4 @@ if (require.main === module) {
   console.log(message(checkSync()));
 }
 
-module.exports = { bundleSources, checkSync, mergedCommit, message };
+module.exports = { cleanRevision, recordableRevision, bundleSources, checkSync, mergedCommit, message };

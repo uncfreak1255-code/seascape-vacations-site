@@ -68,7 +68,7 @@ evidence can be checked against a real failure and a passing control.
 | Guide title and description freeze | Compare the same page and query over the approved rank windows. A diff shows the rewrite but cannot establish a drop of more than two positions without the dated search data. |
 | Measurement outcome | The ledger check replays the missing homepage baseline and deadline at `9376072e`. It validates dates and notes. Check the actual comparison, publication and approval records separately. |
 | Owner page exception | Confirm the page type and check the reviewer's identity against the author. A shared Git account cannot distinguish agents. Keep the independent review of voice, indexability, usefulness and inquiry path with the PR. |
-| Design alternatives | Check the three people, eight ideas and two or three versions against the design record. A single winning diff omits rejected versions and cannot show the judge had fresh context. |
+| Design alternatives | Check the reader’s decision and how the rendered challenger compares with the current experience. A single winning diff omits rejected versions and cannot show the judge had fresh context. |
 | Design approval | Read the PR for the comparison pictures and recording, then verify Sawyer's merge on GitHub. Local screenshots and performance results do not establish approval. |
 | Unanswered design PRs | At 14 days check GitHub for Sawyer's response and the PR state. For a closed proposal confirm the idea in `docs/design/explored-concepts.md`. A checkout has no reply history or timer. |
 | Weekly results | Compare actual owner inquiries and guide-to-home opens with the frozen baseline and the weekly report. Event tests cannot count real outcomes or show that the report arrived. |

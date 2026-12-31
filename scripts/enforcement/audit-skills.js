@@ -190,7 +190,37 @@ function claudeSkillNames(record) {
   return names;
 }
 
-function claudeUsage(projectsDir, sinceMs, known) {
+// Large sessions can exceed V8's string limit. Decode only complete UTF-8 rows.
+// If one record exceeds the bound, report unavailable rather than false zero use.
+function* sessionRows(file, chunkSize, maxRow) {
+  const fd = fs.openSync(file, "r");
+  try {
+    let pending = [], size = 0;
+    while (true) {
+      const buf = Buffer.allocUnsafe(chunkSize);
+      const count = fs.readSync(fd, buf, 0, buf.length, null);
+      if (!count) break;
+      const bytes = buf.subarray(0, count);
+      for (let start = 0; start < count;) {
+        const end = bytes.indexOf(10, start);
+        const part = bytes.subarray(start, end < 0 ? count : end);
+        size += part.length;
+        if (size > maxRow) { yield null; return; }
+        if (end < 0) { pending.push(part); break; }
+        const row = pending.length ? Buffer.concat([...pending, part], size) : part;
+        if (row.includes('"Skill"') || row.includes("SKILL.md")) yield row.toString("utf8");
+        pending = [];
+        size = 0;
+        start = end + 1;
+      }
+    }
+    if (size) yield Buffer.concat(pending, size).toString("utf8");
+  } finally {
+    fs.closeSync(fd);
+  }
+}
+
+function claudeUsage(projectsDir, sinceMs, known, chunkSize = 256 * 1024, maxRow = 64 * 1024 * 1024) {
   if (!fs.existsSync(projectsDir)) return null;
   const sessions = new Map();
   for (const project of fs.readdirSync(projectsDir)) {
@@ -204,10 +234,8 @@ function claudeUsage(projectsDir, sinceMs, known) {
     for (const file of files) {
       const full = path.join(projectDir, file);
       if (fs.statSync(full).mtimeMs < sinceMs) continue;
-      const text = fs.readFileSync(full, "utf8");
-      if (!text.includes('"Skill"') && !text.includes("SKILL.md")) continue;
-      for (const line of text.split("\n")) {
-        if (!line.includes('"Skill"') && !line.includes("SKILL.md")) continue;
+      for (const line of sessionRows(full, chunkSize, maxRow)) {
+        if (line === null) return null;
         let record;
         try {
           record = JSON.parse(line);
@@ -328,4 +356,4 @@ if (require.main === module) {
   process.stdout.write(args.json ? `${JSON.stringify(report, null, 2)}\n` : `${toMarkdown(report)}\n`);
 }
 
-module.exports = { audit, verdict, tally, codexUsage, claudeSkillNames, brokenPointers, readFrontmatter, toMarkdown };
+module.exports = { claudeUsage, audit, verdict, tally, codexUsage, claudeSkillNames, brokenPointers, readFrontmatter, toMarkdown };
