@@ -26,6 +26,8 @@ test("src/assets/js/sun-day.js moves the page with the sun and pauses the water"
   const sun = page.locator(".day-dial input");
   await expect(sun).toHaveAttribute("aria-valuetext", "8:00am");
   await sun.focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(sun).toHaveAttribute("aria-valuetext", "8:20am");
   await page.keyboard.press("End");
   await expect(sun).toHaveAttribute("aria-valuetext", "9:00pm");
   await page.evaluate(() => { document.activeElement.blur(); scrollTo(0, 0); });
@@ -36,6 +38,32 @@ test("src/assets/js/sun-day.js moves the page with the sun and pauses the water"
   await page.locator(".day-pause").click();
   await expect(page.locator(".day-pause")).toHaveAttribute("aria-pressed", "true");
   for (const link of await page.locator(".day-homes a, .day-stay a").all()) await link.click({ trial: true });
+});
+
+test("a thumb swiping up over the slider scrolls the page, and a tap or sideways slide still moves the sun", async ({ browser }) => {
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+  const page = await context.newPage();
+  const cdp = await context.newCDPSession(page);
+  const swipe = async (x, dx, dy) => {
+    await page.goto(GUIDE);
+    await expect(page.locator(".day-dial")).toBeVisible();
+    const box = await page.locator(".day-dial input").boundingBox();
+    const y = box.y + box.height / 2;
+    const touch = (type, touchPoints) => cdp.send("Input.dispatchTouchEvent", { type, touchPoints });
+    await touch("touchStart", [{ x, y }]);
+    for (let i = 1; i <= 15 && (dx || dy); i++) await touch("touchMove", [{ x: x + dx * i / 15, y: y + dy * i / 15 }]);
+    await touch("touchEnd", []);
+    await page.waitForTimeout(900);
+    return page.evaluate(() => scrollY);
+  };
+  for (const x of [200, 300]) {
+    const end = await swipe(x, 0, -300);
+    expect(end).toBeGreaterThan(150);
+    expect(end).toBeLessThan(450);
+  }
+  expect(await swipe(200, 0, 0)).toBeGreaterThan(3000);
+  expect(await swipe(41, 160, 0)).toBeGreaterThan(3000);
+  await context.close();
 });
 
 test("the sun holds still for readers who ask for less motion", async ({ page }) => {

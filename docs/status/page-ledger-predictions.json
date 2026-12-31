@@ -44,16 +44,6 @@
    }
   },
   {
-   "route": "/guides/anna-maria-island-beaches/",
-   "metric": "gsc-clicks",
-   "direction": "flat",
-   "band": "none",
-   "control": "/guides/dolphins-manatees-bradenton/",
-   "baselineRef": "m-c1dda46b3513b687",
-   "earlyReadSeen": true,
-   "why": "Layout change at position about 16 with no handoff path; early read 0 clicks / 274 impr."
-  },
-  {
    "route": "/property-management/vacation-rental-management-anna-maria-island/",
    "metric": "owner-cta-and-form-start",
    "direction": "flat",
@@ -282,6 +272,16 @@
     "direction": "flat",
     "band": "none"
    }
+  },
+  {
+   "route": "/guides/anna-maria-island-beaches/",
+   "metric": "gsc-clicks",
+   "direction": "up",
+   "band": "none",
+   "control": "/guides/dolphins-manatees-bradenton/",
+   "baselineRef": "GSC m-0ccced103deb1369 (2026-11-25 to 2026-12-22): 1 click, 526 impressions, position 14.5",
+   "earlyReadSeen": false,
+   "why": "The page now answers Manatee or Coquina first and names the searched phrase in the H1, but the title and meta do not change and it sits on page two. Expect 0 to 3 more clicks in 28 days."
   }
  ]
 }

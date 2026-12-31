@@ -36,7 +36,7 @@
 .day h1 span { display: block; }
 .day-lead span { display: inline-block; }
 .day-open p { max-width: 24em; margin: 12px 0 0; font: 600 16px/1.4 var(--g-sans); text-wrap: pretty; }
-.day-stop { padding-top: 46svh; padding-bottom: 22svh; }
+.day-stop { padding-top: 24svh; padding-bottom: 12svh; }
 .day-card, .day-sheet { scroll-margin-top: 8svh; overflow: hidden; border-radius: 24px; background: #FFFFFF; color: #1B1B1B; }
 .day-card img { display: block; width: 100%; height: auto; aspect-ratio: 3/2; object-fit: cover; }
 .day-in { padding: 22px 20px 24px; }
@@ -76,8 +76,7 @@
 @media not all and (min-width: 900px) {
   .day-dial li { opacity: 0; pointer-events: none; } .day-dial li:has([aria-current]), .day-dial li:focus-within { opacity: 1; pointer-events: auto; }
   .day-dial ol::before { content: ''; } .day-hint { position: absolute; inset: auto 0 0; text-align: center; font: 600 14px/24px var(--g-sans); opacity: 0; transition: opacity 200ms; pointer-events: none; } .is-start .day-hint { opacity: 1; } .is-start li { opacity: 0 !important; }
-  .day-say { margin-bottom: 56svh; } .is-home .day-say { margin-bottom: 40px; }
-  .day-stop:has(.day-say) { padding-top: 46svh; }
+  .day-say { margin-bottom: 44svh; } .is-home .day-say { margin-bottom: 28px; }
 }
 @media (min-width: 900px) {
   .day-hint { position: absolute; left: 14px; bottom: 0; font: 600 15px/24px var(--g-sans); opacity: 0; transition: opacity 200ms; pointer-events: none; } .is-start .day-hint { opacity: 1; }
@@ -88,13 +87,13 @@
   .day-open p { max-width: 46em; margin-top: 18px; font-size: 19px; }
   .day-on .day-dial { left: 40px; right: 40px; }
   .guide-v4 .day-dial a { font-size: 15px; }
-  .day-stop { padding-top: 36svh; padding-bottom: 20svh; }
+  .day-stop { padding-top: 22svh; padding-bottom: 12svh; }
   .day-card { width: 470px; } .day-stop.is-right .day-card { margin-left: auto; }
   .day-in { padding: 28px 30px 30px; }
   .guide-v4 .day-card :is(h2, h3) { font-size: 46px; }
   .guide-v4 .day-say h2 { font-size: min(7.6vw, 12.6svh, 124px); }
-  .day-say h2 span { display: block; } .day-say p { font-size: 24px; } .day-say { margin-bottom: 72svh; }
-  .is-home .day-say { margin-bottom: 58svh; }
+  .day-say h2 span { display: block; } .day-say p { font-size: 24px; } .day-say { margin-bottom: 56svh; }
+  .is-home .day-say { margin-bottom: 48px; }
   .day-homes { grid-template-columns: repeat(3, 1fr); gap: 24px; }
   .day-all { text-align: center; }
   .day-sheet { max-width: 980px; margin: 0 auto; padding: 44px 48px; }

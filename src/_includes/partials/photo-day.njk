@@ -2,7 +2,7 @@
   Photo day: a place guide told as one day. The answer opens the page, then each place stands at the
   hour it suits in front of one drawn sky and sea. Everything is readable without the script, which
   only draws the sky and adds the slider. Data: src/_data/beachDays.js. Styles: src/css/photo-day.css.
-  Script: src/assets/js/sun-day.js.
+  Scripts: src/assets/js/sun-day.js, with the drawing in sun-day-scene.js.
 #}
 {% macro facts(rows) %}<dl>{% for f in rows %}<div{% if f[2] %} id="{{ f[2] }}"{% endif %}><dt>{{ f[0] }}</dt><dd>{{ f[1] | safe }}</dd></div>{% endfor %}</dl>{% endmacro %}
 

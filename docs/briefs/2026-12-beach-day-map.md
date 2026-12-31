@@ -3,7 +3,7 @@
 - lifecycle: active
 - current scope: rebuild `/guides/anna-maria-island-beaches/` around photos of the beaches, in the order a day takes them, with one small map lower down. This replaces the island day map as the opening. On 2026-12-29 Sawyer said the page looked fine but "everywhere I look there's a map" and asked for it to be read as a guest would. He approved a photo-led rebuild for him to see.
 - 2026-12-30: Sawyer called the photo round "still just basic", saw a private sun-slider preview and said "I like that guide. You can use that title and attack it With seo and aeo expertise". He asked for River House among the homes. That is what this page now is.
-- hold: do not merge before Sawyer has seen the page and says go. The 2026-12-28 verdict on PR #1056 is recorded in `docs/status/page-ledger.json` (`keep-no-lift`), so the measurement hold is over.
+- approval: on 2026-12-30 Sawyer said "yes move the homes up and fix the FAQ answer" and "run pstack on it and merge when you think its ready". The 2026-12-28 verdict on PR #1056 is recorded in `docs/status/page-ledger-verdicts.json` (`keep-no-lift`), so the measurement hold is over.
 
 ## Content Gate Inputs
 
@@ -33,7 +33,7 @@
 | Search fit | Title, description and canonical stay (guide title and meta freeze). The h1, headings and body change, and the FAQ text and its JSON-LD change together |
 | Local/GBP proof | Not applicable: no local-pack or Google Business change |
 | AEO/readback note | "Manatee or Coquina?" is a related question on both main queries, so the page answers it first, in plain text. The effect on AI answers is unmeasured |
-| Recommendation | Improve the existing page; hold for Sawyer |
+| Recommendation | Improve the existing page; approved by Sawyer on 2026-12-30 |
 | Attack status | completed |
 | Query variants inspected | best beaches anna maria island; best beach on anna maria island; anna maria island beaches; two more in the report, all mobile |
 | SERP source | Saved OpenSEO report ac07a434-5522-44c7-b9d2-29fa22873446, 2026-12-29 |
@@ -51,7 +51,7 @@ Dog-beach searches belong to `/guides/pet-friendly-anna-maria-island/` and are n
 
 - The h1 becomes "The Best Beaches on Anna Maria Island", with "Before 10, Manatee. After 10, Coquina." as the bold line under it. Both approved by Sawyer on 2026-12-30.
 - The sun slider replaces the photo opening. In that day's review a fresh judge ranked the slider preview first.
-- The FAQ keeps its three answers and gains "Where is public beach access on Anna Maria Island?" and "What time do Anna Maria Island beaches close?". The visible text and the JSON-LD match.
+- The FAQ's best-beaches answer now leads with Manatee and Coquina, and sends people to Bean Point for sunset and shells, not swimming. The FAQ gains "Where is public beach access on Anna Maria Island?" and "What time do Anna Maria Island beaches close?". The visible text and the JSON-LD match.
 - Every safety sentence from the live page stays, including where children should swim and the water safety heading.
 - The Article JSON-LD headline follows the h1.
 - Title, description, canonical and og/twitter do not change.
@@ -66,6 +66,7 @@ Dog-beach searches belong to `/guides/pet-friendly-anna-maria-island/` and are n
 - src/_includes/partials/photo-day.njk
 - src/css/photo-day.css
 - src/assets/js/sun-day.js
+- src/assets/js/sun-day-scene.js
 - src/_data/beachDays.js
 - src/_data/guidePlaces.json
 
@@ -90,11 +91,11 @@ Dog-beach searches belong to `/guides/pet-friendly-anna-maria-island/` and are n
 - City of Bradenton Beach (cityofbradentonbeach.com/180/Parking): city lots by Bridge Street close at 9pm.
 - Photos: Wikimedia Commons, CC BY-SA, credited at the foot of the page with links.
 
-- Larger photo files and the north end dunes come from `docs/design/experiments/guide-look-study/photos/`; sources in `photo-sources.md` there.
+- Larger photo files come from `docs/design/experiments/guide-look-study/photos/`; sources in `photo-sources.md` there.
 
 ## Measurement
 
-- Baseline: freeze Search Console and GA4 for the 28 complete days before the go-live date, on that date. For reference, 2026-09-20 to 2026-12-20: 3 clicks, 1,244 impressions, position 15.1.
-- Verdict: 34 days after it is live, the same length as PR #1056. Revert if clicks or impressions fall 30% or more and the fall is not sitewide.
+- Baseline, frozen 2026-12-30: the 28 days from 2026-11-25 to 2026-12-22. Search Console, final: 1 click, 526 impressions, position 14.5 (results log `m-0ccced103deb1369`). GA4: 4 organic sessions, 0 organic stay clicks (the 2026-12-29 verdict note in `page-ledger-verdicts.json`). The window overlaps the December core update.
+- Verdict: the Monday on or after 34 days live, so 2027-02-08 if it publishes on 2026-12-31. Revert if clicks or impressions fall 30% or more and the fall is not sitewide.
 - Also read: `guide_property_check_dates_click` with placements `photo_day_compare` and `photo_day`, and `guide_stay_click` with placement `photo_day`.
-- Add the page-ledger row on the go-live date, with the PR number and frozen baseline.
+- The page-ledger row and prediction ship in PR #1328. Set `shipped` to the first publish date.
