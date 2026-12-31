@@ -14,12 +14,7 @@ const root = path.resolve(__dirname, '../..');
 const guidesDir = path.join(root, '_site/guides');
 
 const EXCLUDED = {
-  'anna-maria-island-weather': 'held guide (AGENTS.md)',
-  'best-time-visit-anna-maria-island': 'held guide (AGENTS.md)',
-  'anna-maria-island-vs-siesta-key': 'held guide (AGENTS.md)',
-  'pet-friendly-anna-maria-island': 'tied up in #1024, #1025 and PR #1065',
-  'sarasota-area-guide': 'settle window to 2026-12-17 (page ledger)',
-  'anna-maria-island-beaches': 'settle window to 2026-12-22 (page ledger)',
+  'best-time-visit-anna-maria-island': 'held guide (AGENTS.md); PR #1327 owns this page',
 };
 
 const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', mdash: '—', ndash: '–', rsquo: "'", lsquo: "'", ldquo: '"', rdquo: '"', hellip: '…', deg: '°' };
@@ -100,6 +95,23 @@ const routes = fs.existsSync(guidesDir)
 
 test('built guides exist (run npm run build first)', () => {
   assert.ok(routes.length > 20, `expected built guides under ${guidesDir}`);
+});
+
+test('the five formerly excluded FAQ guides are checked', () => {
+  for (const route of [
+    'anna-maria-island-weather',
+    'anna-maria-island-vs-siesta-key',
+    'pet-friendly-anna-maria-island',
+    'sarasota-area-guide',
+    'anna-maria-island-beaches',
+  ]) {
+    assert.equal(
+      Object.prototype.hasOwnProperty.call(EXCLUDED, route),
+      false,
+      `${route} must stay in the FAQ visibility check`
+    );
+    assert.ok(routes.includes(route), `built ${route} is missing; run npm run build`);
+  }
 });
 
 test('shelling guide FAQ markup is no longer excluded after the 2026-12-21 hold ended', () => {
