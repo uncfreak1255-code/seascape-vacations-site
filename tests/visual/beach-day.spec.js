@@ -40,6 +40,20 @@ test("src/assets/js/sun-day.js moves the page with the sun and pauses the water"
   for (const link of await page.locator(".day-homes a, .day-stay a").all()) await link.click({ trial: true });
 });
 
+test("src/assets/js/sun-day-scene.js draws the sea, and without it the page reads with no slider or errors", async ({ page }) => {
+  await page.goto(GUIDE);
+  await expect(page.locator(".day-stage")).toHaveClass(/is-drawn/);
+  const errors = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  await page.route("**/assets/js/sun-day-scene.js*", (route) => route.abort());
+  await page.goto(GUIDE);
+  await page.waitForTimeout(2500); // longer than the sea takes to start
+  await expect(page.locator(".day-dial")).toBeHidden();
+  await expect(page.locator("h1")).toBeVisible();
+  await expect(page.locator(".day-card")).toHaveCount(5);
+  expect(errors).toEqual([]);
+});
+
 test("a thumb swiping up over the slider scrolls the page, and a tap or sideways slide still moves the sun", async ({ browser }) => {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
   const page = await context.newPage();
