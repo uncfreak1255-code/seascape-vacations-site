@@ -2,6 +2,11 @@ const { test, expect } = require("@playwright/test");
 
 const GUIDE = "/guides/anna-maria-island-beaches/";
 const top = (page, id) => page.locator(id).evaluate((el) => el.getBoundingClientRect().top / innerHeight);
+/* The page updates in its next drawn frame, which can be slow on a shared machine, so wait for frames and fades, not for time. */
+const settle = (page) => page.evaluate(async () => {
+  for (let i = 0; i < 3; i++) await new Promise(requestAnimationFrame);
+  await Promise.allSettled(document.querySelector(".day").getAnimations({ subtree: true }).map((a) => a.finished));
+});
 
 test("src/_includes/partials/photo-day.njk keeps every beach, the comparison and the homes without the script", async ({ browser, baseURL }) => {
   const context = await browser.newContext({ baseURL, javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
@@ -68,13 +73,20 @@ test("a thumb swiping up over the slider scrolls the page, and a tap or sideways
     await touch("touchStart", [{ x, y }]);
     for (let i = 1; i <= 15 && (dx || dy); i++) await touch("touchMove", [{ x: x + dx * i / 15, y: y + dy * i / 15 }]);
     await touch("touchEnd", []);
-    await page.waitForTimeout(900);
-    return page.evaluate(() => scrollY);
+    let last = -1, same = 0; // done once the page has stopped moving and the sun is let go
+    await expect.poll(async () => {
+      await settle(page);
+      const now = await page.evaluate(() => scrollY);
+      same = now === last ? same + 1 : 0;
+      last = now;
+      return same >= 3 && await page.locator(".is-held").count() === 0;
+    }, { intervals: [200] }).toBe(true);
+    return last;
   };
   for (const x of [200, 300]) {
     const end = await swipe(x, 0, -300);
     expect(end).toBeGreaterThan(150);
-    expect(end).toBeLessThan(450);
+    expect(end).toBeLessThan(1200); // a 300px swipe coasts to 370-560 anywhere on the page; a caught slider jumps past 4,000
   }
   expect(await swipe(200, 0, 0)).toBeGreaterThan(3000);
   expect(await swipe(41, 160, 0)).toBeGreaterThan(3000);
@@ -103,19 +115,25 @@ test("the pause button works by tap at the top of a phone or tablet, and nothing
     const box = await pause.boundingBox();
     await page.touchscreen.tap(box.x + 22, box.y + 22);
     await expect(pause).toHaveAttribute("aria-pressed", "true");
-    const covered = await page.evaluate(async () => {
-      const found = [], button = document.querySelector(".day-pause"), end = document.querySelector(".day").offsetHeight - innerHeight;
-      for (let y = 0; y < end; y += 150) {
-        scrollTo({ top: y, behavior: "instant" });
-        await new Promise((r) => setTimeout(r, 60));
-        if (button.classList.contains("is-away")) continue;
+    const { covered, reached } = await page.evaluate(async () => {
+      const covered = [], button = document.querySelector(".day-pause"), end = document.querySelector(".day").offsetHeight - innerHeight;
+      let reached = 0;
+      const look = () => {
+        if (button.classList.contains("is-away")) return "away";
         const b = button.getBoundingClientRect();
-        if (b.top < 0 || b.bottom > innerHeight) continue;
-        if (!button.contains(document.elementFromPoint(b.x + 22, b.y + 22))) found.push(y);
+        return button.contains(document.elementFromPoint(b.x + 22, b.y + 22)) ? "reached" : "covered";
+      };
+      for (let y = 0; y < end && covered.length < 3; y += 150) {
+        scrollTo({ top: y, behavior: "instant" });
+        const limit = performance.now() + 3000;
+        do await new Promise(requestAnimationFrame); while (look() === "covered" && performance.now() < limit);
+        if (look() === "covered") covered.push(y);
+        if (look() === "reached") reached++;
       }
-      return found;
+      return { covered, reached };
     });
-    expect(covered).toEqual([]);
+        expect(covered).toEqual([]);
+    expect(reached).toBeGreaterThan(10); // stepping aside everywhere would not count
     await context.close();
   }
 });
@@ -147,7 +165,8 @@ for (const [name, width, height, steps] of [["a laptop, after moving the sun", 1
     for (let i = 0; i < steps; i++) await page.keyboard.press("ArrowRight");
     for (const link of await page.locator(".day-dial a").all()) {
       await page.keyboard.press("Tab");
-      await page.waitForTimeout(1000); // longer than the slider takes to step aside
+      await expect(page.locator(".day-dial")).not.toHaveClass(/is-held/); // only then can the slider step aside
+      await settle(page);
       await expect(link).toBeFocused();
       const seen = await link.evaluate((el) => {
         const r = el.getBoundingClientRect(), hit = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
@@ -170,7 +189,8 @@ test("a mouse press that is never let go does not leave the sea over the beaches
     const at = { x: box.x + 21 + along, y: box.y + box.height / 2 };
     await cdp.send("Input.dispatchMouseEvent", { type: "mouseMoved", ...at });
     await cdp.send("Input.dispatchMouseEvent", { type: "mousePressed", ...at, button, clickCount: 1 });
-    await page.waitForTimeout(300);
+    if (along) await expect(page.locator(".day-dial")).toHaveClass(/is-held/);
+    await settle(page);
     await page.evaluate(() => document.querySelector("#pg-1").scrollIntoView({ block: "start", behavior: "instant" }));
     await expect.poll(() => page.locator("#pg-1").evaluate((el) => {
       const r = el.getBoundingClientRect();
