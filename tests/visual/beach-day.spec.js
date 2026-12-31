@@ -92,3 +92,90 @@ test("the sun holds still for readers who ask for less motion", async ({ page })
   await page.keyboard.press("ArrowRight");
   await expect(page.locator('.day-dial a[href="#pg-2"]')).toHaveAttribute("aria-current", "true");
 });
+
+test("the pause button works by tap at the top of a phone or tablet, and nothing covers it further down", async ({ browser }) => {
+  for (const [width, height] of [[390, 844], [768, 1024]]) {
+    const context = await browser.newContext({ viewport: { width, height }, hasTouch: true, isMobile: true, reducedMotion: "no-preference" });
+    const page = await context.newPage();
+    await page.goto(GUIDE);
+    const pause = page.locator(".day-pause");
+    await expect(pause).toBeVisible();
+    const box = await pause.boundingBox();
+    await page.touchscreen.tap(box.x + 22, box.y + 22);
+    await expect(pause).toHaveAttribute("aria-pressed", "true");
+    const covered = await page.evaluate(async () => {
+      const found = [], button = document.querySelector(".day-pause"), end = document.querySelector(".day").offsetHeight - innerHeight;
+      for (let y = 0; y < end; y += 150) {
+        scrollTo({ top: y, behavior: "instant" });
+        await new Promise((r) => setTimeout(r, 60));
+        if (button.classList.contains("is-away")) continue;
+        const b = button.getBoundingClientRect();
+        if (b.top < 0 || b.bottom > innerHeight) continue;
+        if (!button.contains(document.elementFromPoint(b.x + 22, b.y + 22))) found.push(y);
+      }
+      return found;
+    });
+    expect(covered).toEqual([]);
+    await context.close();
+  }
+});
+
+test("a returning guest on a phone gets the saved $50 offer right after the opening, and nobody else sees it", async ({ browser }) => {
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+  const page = await context.newPage();
+  const topOf = (sel) => page.locator(sel).evaluate((el) => el.getBoundingClientRect().top + scrollY);
+  await page.goto(GUIDE);
+  await expect(page.locator(".guide-save50-module")).toBeHidden();
+  await expect(page.locator(".day .guide-save50-module")).toHaveCount(0);
+  await page.goto(`${GUIDE}?utm_campaign=guest_social_proof`);
+  const offer = page.locator(".guide-save50-module");
+  await expect(offer).toBeVisible();
+  expect(await topOf(".guide-save50-module")).toBeLessThan(1300);
+  expect(await topOf(".guide-save50-module")).toBeGreaterThanOrEqual(844);
+  await expect(offer.locator(".guide-save50-value")).toHaveCSS("color", "rgb(27, 27, 27)");
+  await offer.locator(".guide-save50-copy").click({ trial: true });
+  await context.close();
+});
+
+for (const [name, width, height, steps] of [["a laptop, after moving the sun", 1280, 800, 4], ["a narrow window", 640, 800, 0], ["a phone", 390, 844, 0]]) {
+  test(`the keyboard reaches every beach in turn, and each focused link can be seen, on ${name}`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await page.setViewportSize({ width, height });
+    await page.goto(GUIDE);
+    await expect(page.locator(".day-dial")).toBeVisible();
+    await page.locator(".day-dial input").focus();
+    for (let i = 0; i < steps; i++) await page.keyboard.press("ArrowRight");
+    for (const link of await page.locator(".day-dial a").all()) {
+      await page.keyboard.press("Tab");
+      await page.waitForTimeout(1000); // longer than the slider takes to step aside
+      await expect(link).toBeFocused();
+      const seen = await link.evaluate((el) => {
+        const r = el.getBoundingClientRect(), hit = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
+        return { opacity: getComputedStyle(el.parentElement).opacity, dial: getComputedStyle(el.closest(".day-dial")).opacity, onTop: el === hit };
+      });
+      expect(seen).toEqual({ opacity: "1", dial: "1", onTop: true });
+      await expect(link).toHaveCSS("outline-color", "rgb(255, 255, 255)");
+    }
+  });
+}
+
+test("a mouse press that is never let go does not leave the sea over the beaches", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.setViewportSize({ width: 1280, height: 800 });
+  const cdp = await page.context().newCDPSession(page);
+  for (const [button, along] of [["right", 0], ["left", 0], ["left", 300]]) {
+    await page.goto(GUIDE);
+    await expect(page.locator(".day-dial")).toBeVisible();
+    const box = await page.locator(".day-dial input").boundingBox();
+    const at = { x: box.x + 21 + along, y: box.y + box.height / 2 };
+    await cdp.send("Input.dispatchMouseEvent", { type: "mouseMoved", ...at });
+    await cdp.send("Input.dispatchMouseEvent", { type: "mousePressed", ...at, button, clickCount: 1 });
+    await page.waitForTimeout(300);
+    await page.evaluate(() => document.querySelector("#pg-1").scrollIntoView({ block: "start", behavior: "instant" }));
+    await expect.poll(() => page.locator("#pg-1").evaluate((el) => {
+      const r = el.getBoundingClientRect();
+      return el.contains(document.elementFromPoint(r.x + 60, r.y + 200)) && !document.querySelector(".is-held");
+    })).toBe(true);
+    await cdp.send("Input.dispatchMouseEvent", { type: "mouseReleased", ...at, button, clickCount: 1 });
+  }
+});

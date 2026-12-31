@@ -27,10 +27,11 @@
 {% macro photoDay(day, properties, guideSlug) %}
 {%- set last = day.stops | length + 1 %}
 <section class="day">
-<div class="day-track"><div class="day-stage"><canvas aria-hidden="true"></canvas>
-<button class="day-pause" type="button" aria-pressed="false"><i aria-hidden="true"></i><span>Pause the water</span></button>
-<div class="day-dial"><output aria-hidden="true"></output><input type="range" min="0" max="{{ last }}" step="0.02" value="0" aria-label="Time of day"><ol>{% for stop in day.stops %}<li style="--p:{{ loop.index / last }}"><a href="#{{ stop.id }}">{{ stop.dial }}</a></li>{% endfor %}<li style="--p:1"><a href="#{{ day.home.id }}">{{ day.home.dial }}</a></li></ol><span class="day-hint" aria-hidden="true">Slide the sun</span></div></div></div>
-<div class="day-open" data-hour="{{ day.start }}"><h1>{% for line in day.title %}<span>{{ line }}</span>{% if not loop.last %} {% endif %}{% endfor %}</h1>
+<div class="day-track"><div class="day-stage"><canvas aria-hidden="true"></canvas></div></div>
+<div class="day-track is-top"><div class="day-tools"><button class="day-pause" type="button" aria-pressed="false"><i aria-hidden="true"></i><span>Pause the water</span></button>
+<div class="day-dial"><output aria-hidden="true"></output><div class="day-slide"><input type="range" min="0" max="{{ last }}" step="0.02" value="0" aria-label="Time of day"></div><ol>{% for stop in day.stops %}<li style="--p:{{ loop.index / last }}"><a href="#{{ stop.id }}">{{ stop.dial }}</a></li>{% endfor %}<li style="--p:1"><a href="#{{ day.home.id }}">{{ day.home.dial }}</a></li></ol><span class="day-hint" aria-hidden="true">Slide the sun</span></div></div></div>
+{# guide-intro: on a phone the saved $50 offer moves in after this block. #}
+<div class="day-open guide-intro" data-hour="{{ day.start }}"><h1>{% for line in day.title %}<span>{{ line }}</span>{% if not loop.last %} {% endif %}{% endfor %}</h1>
 <p class="day-lead">{% for line in day.lead %}<span>{{ line }}</span>{% if not loop.last %} {% endif %}{% endfor %}</p>
 <p>{{ day.copy }}</p></div>
 {%- for stop in day.stops %}

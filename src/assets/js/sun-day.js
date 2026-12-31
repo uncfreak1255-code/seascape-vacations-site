@@ -6,15 +6,15 @@
   const stage = day && day.querySelector('.day-stage');
   if (!stage) return;
   const canvas = stage.querySelector('canvas');
-  const range = stage.querySelector('input');
-  const out = stage.querySelector('output');
-  const dial = stage.querySelector('.day-dial');
-  const cards = [...day.querySelectorAll('.day-card')], says = [...day.querySelectorAll('.day-say, .day-homes, .day-all, .day-sheet')], blocks = [...cards, ...says];
+  const range = day.querySelector('.day-slide input'), slide = range.parentElement;
+  const out = day.querySelector('output');
+  const dial = day.querySelector('.day-dial');
+  const cards = [...day.querySelectorAll('.day-card')], says = [...day.querySelectorAll('.day-say, .day-homes, .day-all, .day-sheet, .guide-save50-module')], blocks = [...cards, ...says];
   const intro = day.querySelector('.day-open p:last-child'), bar = document.getElementById('sticky-book-bar');
   const heads = [...day.querySelectorAll('.day-say h2')], texts = [intro, ...heads];
   const face = { top: .4, bottom: .7 }; let held = false, letGo = 0, cx0 = .5, sink = 0, tight = false;
-  const pause = stage.querySelector('.day-pause');
-  const links = [...stage.querySelectorAll('.day-dial a')];
+  const pause = day.querySelector('.day-pause'), solid = [...day.querySelectorAll('.day-card, .day-sheet, .day-homes > div, .guide-save50-module')];
+  const links = [...day.querySelectorAll('.day-dial a')];
   const stops = [...day.querySelectorAll('[data-hour]')];
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const gl = canvas.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'low-power' });
@@ -125,7 +125,9 @@
     dial.classList.toggle('is-held', held); dial.classList.toggle('is-start', at < .4);
     const half = out.offsetWidth / 2, run = dial.clientWidth, px = 21 + at / range.max * (run - 42);
     out.style.left = `${Math.max(half, Math.min(run - half, px))}px`;
-    dial.classList.toggle('is-away', !held && document.activeElement !== range && [intro, ...blocks].some((el) => { const r = el.getBoundingClientRect(); return r.top < d.bottom && r.bottom > d.top - 30; }));
+    dial.classList.toggle('is-away', !held && !dial.querySelector(':focus-visible') && [intro, ...blocks].some((el) => { const r = el.getBoundingClientRect(); return r.top < d.bottom && r.bottom > d.top - 30; }));
+    const b = pause.getBoundingClientRect(); // like the dial, it steps aside for a card
+    pause.classList.toggle('is-away', !held && !pause.matches(':focus-visible') && solid.some((el) => { const r = el.getBoundingClientRect(); return r.top < b.bottom && r.bottom > b.top && r.left < b.right && r.right > b.left; }));
   };
   /* Where the hour stands: it slides clear of a card and sinks under a passing headline. */
   const place = (dt) => {
@@ -151,22 +153,29 @@
 
   /* While the sun is being dragged the scene comes forward; let go and the beach for that hour returns. */
   const release = (ms) => { clearTimeout(letGo); letGo = setTimeout(() => { held = dragging = false; wake(); }, ms); };
-  const go = (to) => { held = true; if (!dragging) release(700); scrollTo({ top: yAt(to), behavior: 'instant' }); wake(); };
+  let aimed = 0, grip = null;
+  const go = (to) => { held = true; if (!dragging) release(700); scrollTo({ top: yAt(to), behavior: 'instant' }); aimed = scrollY; wake(); };
   /* A finger landing here may only be scrolling past, so the page waits for a tap or a sideways slide. */
-  let touch = null;
-  range.addEventListener('pointerdown', (e) => { clearTimeout(letGo); if (e.pointerType === 'touch') { touch = {}; return; } dragging = held = true; wake(); });
-  range.addEventListener('pointerup', () => { if (touch && touch.to !== undefined) go(touch.to); touch = null; release(450); range.blur(); });
-  range.addEventListener('pointercancel', () => { touch = null; release(450); range.blur(); });
-  range.addEventListener('input', () => {
-    const to = +range.value;
-    if (touch) {
-      if (touch.from === undefined) touch.from = to;
-      touch.to = to;
-      if (Math.abs(to - touch.from) / range.max * range.clientWidth < 8) return;
-      touch = null; dragging = true;
-    }
-    go(to);
+  const along = (x) => { const r = slide.getBoundingClientRect(), step = +range.step; return Math.round(Math.min(1, Math.max(0, (x - r.left - 21) / (r.width - 42))) * range.max / step) * step; };
+  const drop = () => { grip = null; if (held) release(450); };
+  slide.addEventListener('pointerdown', (e) => {
+    if (!e.isPrimary || e.button || e.ctrlKey) return;
+    const r = slide.getBoundingClientRect(), off = e.clientX - (r.left + 21 + range.value / range.max * (r.width - 42)), on = Math.abs(off) <= 21;
+    grip = { id: e.pointerId, x: e.clientX, off: on ? off : 0, on, mouse: e.pointerType === 'mouse', moved: false };
+    if (!grip.mouse) return;
+    slide.setPointerCapture(e.pointerId);
+    if (!on) { clearTimeout(letGo); dragging = true; go(along(e.clientX)); }
   });
+  slide.addEventListener('pointermove', (e) => {
+    if (!grip || e.pointerId !== grip.id) return;
+    if (grip.mouse && !e.buttons) { drop(); return; } // let go somewhere the page never heard about
+    if (!grip.moved && Math.abs(e.clientX - grip.x) < (grip.mouse ? 2 : 8)) return;
+    clearTimeout(letGo); grip.moved = dragging = true; go(along(e.clientX - grip.off));
+  });
+  slide.addEventListener('pointerup', (e) => { if (!grip || e.pointerId !== grip.id) return; if (!grip.mouse && !grip.moved && !grip.on) go(along(e.clientX)); drop(); });
+  slide.addEventListener('pointercancel', drop);
+  range.addEventListener('input', () => go(+range.value));
+  for (const type of ['focusin', 'focusout']) dial.addEventListener(type, wake);
   range.addEventListener('keydown', (e) => {
     const way = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key];
     if (!way || still.matches) return;
@@ -177,7 +186,7 @@
   calm();
   pause.addEventListener('click', () => { running = !running; pause.setAttribute('aria-pressed', String(!running)); wake(); });
   if (matchMedia('(hover: hover)').matches) day.addEventListener('pointermove', (e) => { const r = stage.getBoundingClientRect(); ptr = [(e.clientX - r.left) / w, 1 - (e.clientY - r.top) / h]; }, { passive: true });
-  addEventListener('scroll', wake, { passive: true });
+  addEventListener('scroll', () => { if (held && Math.abs(scrollY - aimed) > 2) held = dragging = false; wake(); }, { passive: true }); // scrolled some other way
   addEventListener('resize', () => { size(); measure(); wake(); });
   document.addEventListener('visibilitychange', wake);
   still.addEventListener('change', () => { running = !still.matches; calm(); wake(); });

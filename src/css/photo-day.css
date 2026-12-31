@@ -1,6 +1,7 @@
 /* Photo day: one drawn sky and sea, with each beach in front of it at the hour it suits.
    Markup: src/_includes/partials/photo-day.njk. Script: src/assets/js/sun-day.js. */
-.day-track { position: absolute; inset: 0; }
+.day-track { position: absolute; inset: 0; } .day-track.is-top { z-index: 4; pointer-events: none; }
+.day-tools { position: sticky; top: 0; height: 100svh; overflow: hidden; }
 .day { position: relative; color: #FFFFFF; background: #1F6AE0; isolation: isolate; }
 .day-stage { position: sticky; top: 0; height: 100svh; overflow: hidden; background: linear-gradient(#1F6AE0 63%, #1856B8 63%); }
 .day-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity 400ms cubic-bezier(.23,1,.32,1); }
@@ -8,15 +9,16 @@
 .day-dial, .day-pause { display: none; }
 .day-on .day-dial { display: block; position: absolute; z-index: 3; left: 20px; right: 20px; bottom: calc(var(--bar, 68px) + 14px); max-width: 1180px; margin: auto; }
 .day-dial output { position: absolute; bottom: calc(100% + 2px); transform: translateX(-50%); padding: 5px 12px; border-radius: 99px; background: #FFFFFF; color: #1B1B1B; font: 700 15px/1.3 var(--g-sans); white-space: nowrap; font-variant-numeric: tabular-nums; }
-.day-dial input { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 44px; margin: 0; background: none; cursor: grab; touch-action: pan-y; }
-.day-dial input:active { cursor: grabbing; }
+.day-dial input { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 44px; margin: 0; background: none; pointer-events: none; }
+/* The strip takes the finger, not the input: iPhone Safari never scrolls from a range thumb. */
+.day-slide { cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; } .day-slide:active { cursor: grabbing; }
 .day-dial input::-webkit-slider-runnable-track { height: 3px; border-radius: 3px; background: linear-gradient(90deg, #FFFFFF calc(var(--at,0)*100%), rgb(255 255 255 / .45) 0); }
 .day-dial input::-moz-range-track { height: 3px; border-radius: 3px; background: rgb(255 255 255 / .6); }
 .day-dial input::-webkit-slider-thumb { -webkit-appearance: none; box-sizing: border-box; width: 42px; height: 42px; margin-top: -19.5px; border: 7px solid rgb(255 255 255 / .35); border-radius: 50%; background: #FFFFFF padding-box; }
 .day-dial input::-moz-range-thumb { width: 42px; height: 42px; box-sizing: border-box; border: 7px solid rgb(255 255 255 / .35); border-radius: 50%; background: #FFFFFF padding-box; }
 .day-dial input:focus-visible { outline: 3px solid #FFFFFF; outline-offset: 2px; border-radius: 12px; }
-.day-dial { transition: opacity 200ms cubic-bezier(.23,1,.32,1), visibility 200ms; } .day-dial.is-away { opacity: 0; visibility: hidden; }
-.day-stage:has(.is-held) { z-index: 3; pointer-events: none; } .day-stage:has(.is-held) canvas { z-index: -1; } .is-held { pointer-events: auto; }
+.day-dial, .day-pause { pointer-events: auto; transition: opacity 200ms cubic-bezier(.23,1,.32,1), visibility 200ms; } .day-tools .is-away { opacity: 0; visibility: hidden; }
+.day:has(.is-held) .day-stage { z-index: 3; pointer-events: none; }
 .day-dial ol, .day-hint { text-shadow: 0 0 10px rgb(8 58 140 / .75), 0 0 3px rgb(8 58 140 / .6); }
 .day-dial ol { position: relative; height: 24px; margin: 0; padding: 0; list-style: none; }
 .day-dial li { position: absolute; left: calc(14px + var(--p) * (100% - 28px)); transform: translateX(-50%); margin: 0; }
@@ -32,10 +34,10 @@
 .day-open > *, .day-card, .day-sheet, .day-say, .day-homes { pointer-events: auto; }
 .day-open { min-height: 100svh; padding-top: 22px; }
 .guide-v4 .day h1 { margin: 0; color: #FFFFFF; font: 800 clamp(28px, 9.4vw, 56px)/1 var(--g-sans); letter-spacing: -.055em; }
-.guide-v4 .day-open .day-lead { max-width: none; margin-top: 14px; font: 800 clamp(20px, 6vw, 28px)/1.15 var(--g-sans); letter-spacing: -.035em; }
+.guide-v4 .day .day-open .day-lead { max-width: none; margin-top: 14px; font: 800 clamp(20px, 6vw, 28px)/1.15 var(--g-sans); letter-spacing: -.035em; }
 .day h1 span { display: block; }
 .day-lead span { display: inline-block; }
-.day-open p { max-width: 24em; margin: 12px 0 0; font: 600 16px/1.4 var(--g-sans); text-wrap: pretty; }
+.day .day-open p { max-width: 24em; margin: 12px 0 0; font: 600 16px/1.4 var(--g-sans); text-wrap: pretty; }
 .day-stop { padding-top: 24svh; padding-bottom: 12svh; }
 .day-card, .day-sheet { scroll-margin-top: 8svh; overflow: hidden; border-radius: 24px; background: #FFFFFF; color: #1B1B1B; }
 .day-card img { display: block; width: 100%; height: auto; aspect-ratio: 3/2; object-fit: cover; }
@@ -62,6 +64,9 @@
 .guide-v4 .day-dates { display: inline-flex; align-items: center; justify-content: center; align-self: flex-start; min-height: 48px; padding: 0 22px; border-radius: 99px; background: #1B1B1B; color: #FFFFFF; font: 600 16px/1.2 var(--g-sans); text-decoration: none; transition: transform 120ms cubic-bezier(.23,1,.32,1); }
 .guide-v4 .day-dates:active { transform: scale(.97); }
 
+/* The saved offer, moved in under the opening for a returning guest on a phone. */
+.day > .guide-save50-module { position: relative; z-index: 2; margin: 0 20px; color: #1B1B1B; }
+
 .day-homes { display: grid; gap: 16px; }
 .day-homes > div { display: flex; flex-direction: column; overflow: hidden; border-radius: 24px; background: #FFFFFF; color: #1B1B1B; }
 .guide-v4 .day-homes > div > a:first-child { display: block; overflow: hidden; color: #1B1B1B; text-decoration: none; }
@@ -72,10 +77,10 @@
 .day-homes .day-dates { margin: auto 20px 20px; }
 .day-all { margin: 20px 0 0; pointer-events: auto; } .guide-v4 .day-all a { display: inline-block; padding: 10px 0; color: #FFFFFF; font-weight: 600; }
 @media (hover: hover) and (pointer: fine) { .day-homes a:hover img { transform: scale(1.03); } }
-.day a:focus-visible, .day button:focus-visible { outline: 3px solid #FFFFFF; outline-offset: 3px; } :is(.day-card, .day-sheet, .day-homes) a:focus-visible { outline-color: #1F6AE0; } .day-homes a:first-child:focus-visible { outline-offset: -3px; }
+.day a:focus-visible, .day button:focus-visible { outline: 3px solid #FFFFFF; outline-offset: 3px; } :is(.day-card, .day-sheet, .day-homes) a:focus-visible { outline-color: #1F6AE0; } .day-homes a:first-child:focus-visible { outline-offset: -3px; } .guide-v4 .day .day-dial a:focus-visible { outline: 3px solid #FFFFFF; outline-offset: -3px; }
 @media not all and (min-width: 900px) {
   .day-dial li { opacity: 0; pointer-events: none; } .day-dial li:has([aria-current]), .day-dial li:focus-within { opacity: 1; pointer-events: auto; }
-  .day-dial ol::before { content: ''; } .day-hint { position: absolute; inset: auto 0 0; text-align: center; font: 600 14px/24px var(--g-sans); opacity: 0; transition: opacity 200ms; pointer-events: none; } .is-start .day-hint { opacity: 1; } .is-start li { opacity: 0 !important; }
+  .day-dial ol::before { content: ''; } .day-hint { position: absolute; inset: auto 0 0; text-align: center; font: 600 14px/24px var(--g-sans); opacity: 0; transition: opacity 200ms; pointer-events: none; } .is-start .day-hint { opacity: 1; } .is-start li:not(:focus-within), .day-dial ol:focus-within li:not(:focus-within) { opacity: 0 !important; } .day-dial ol:focus-within + .day-hint { opacity: 0; }
   .day-say { margin-bottom: 44svh; } .is-home .day-say { margin-bottom: 28px; }
 }
 @media (min-width: 900px) {
@@ -83,8 +88,8 @@
   .day-open, .day-stop { padding-left: 40px; padding-right: 40px; }
   .day-open { padding-top: 40px; }
   .guide-v4 .day h1 { font-size: min(7.4vw, 11.4svh, 116px); line-height: .94; }
-  .guide-v4 .day-open .day-lead { margin-top: 20px; font-size: min(3.2vw, 5svh, 44px); }
-  .day-open p { max-width: 46em; margin-top: 18px; font-size: 19px; }
+  .guide-v4 .day .day-open .day-lead { margin-top: 20px; font-size: min(3.2vw, 5svh, 44px); }
+  .day .day-open p { max-width: 46em; margin-top: 18px; font-size: 19px; }
   .day-on .day-dial { left: 40px; right: 40px; }
   .guide-v4 .day-dial a { font-size: 15px; }
   .day-stop { padding-top: 22svh; padding-bottom: 12svh; }
@@ -117,7 +122,7 @@
   .guide-v4 .day-after h2 { font-size: 60px; } }
 @media (prefers-reduced-motion: reduce) { .day-stage canvas, .day-homes img, .guide-v4 .day-dates { transition: none; } .guide-v4 .day-dates:active { transform: none; } }
 @media (scripting: none) { .day-open { min-height: 0; padding-bottom: 40px; } .day .day-stop { padding-top: 24px; padding-bottom: 24px; } .day .day-say { margin-bottom: 28px; } }
-@media (max-height: 519px) { .day-on .day-dial { display: none; } .guide-v4 .day h1 { font-size: 40px; } .day h1 span { display: inline; } .day-open p { max-width: 34em; } }
+@media (max-height: 519px) { .day-on .day-dial { display: none; } .guide-v4 .day h1 { font-size: 40px; } .day h1 span { display: inline; } .day .day-open p { max-width: 34em; } }
 .day-dial::before { content: ''; position: absolute; z-index: -1; inset: -70px -100vw -110px; background: linear-gradient(rgb(5 28 84 / 0), rgb(5 28 84 / .72) 60%); pointer-events: none; }
 
 .day-notes { max-width: 1180px; margin: 0 auto; padding: 0 20px 40px; color: #5F6368; font-size: 13px; }
