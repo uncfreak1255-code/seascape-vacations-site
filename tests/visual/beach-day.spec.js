@@ -2,11 +2,31 @@ const { test, expect } = require("@playwright/test");
 
 const GUIDE = "/guides/anna-maria-island-beaches/";
 const top = (page, id) => page.locator(id).evaluate((el) => el.getBoundingClientRect().top / innerHeight);
+/* The page times three small frames, then three larger ones, and keeps a still sky if the larger ones are too slow.
+   That depends on how busy the machine is, so each test says how long they take. The email popup stays out of the way. */
+const device = (target, frame = 14) => target.addInitScript((ms) => {
+  localStorage.setItem("seascape_email_popup_shown", String(Date.now()));
+  window.timedFrames = 0;
+  WebGLRenderingContext.prototype.readPixels = () => {
+    window.timedFrames++;
+    const end = performance.now() + (window.timedFrames > 3 ? ms : 0);
+    while (performance.now() < end);
+  };
+  const ask = HTMLCanvasElement.prototype.getContext;
+  HTMLCanvasElement.prototype.getContext = function (...args) { window.seaAsked = true; return ask.apply(this, args); };
+}, frame);
+const phone = async (browser, options, frame) => {
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, ...options });
+  await device(context, frame);
+  return context;
+};
 /* The page updates in its next drawn frame, which can be slow on a shared machine, so wait for frames and fades, not for time. */
 const settle = (page) => page.evaluate(async () => {
   for (let i = 0; i < 3; i++) await new Promise(requestAnimationFrame);
   await Promise.allSettled(document.querySelector(".day").getAnimations({ subtree: true }).map((a) => a.finished));
 });
+
+test.beforeEach(({ page }) => device(page));
 
 test("src/_includes/partials/photo-day.njk keeps every beach, the comparison and the homes without the script", async ({ browser, baseURL }) => {
   const context = await browser.newContext({ baseURL, javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
@@ -53,15 +73,28 @@ test("src/assets/js/sun-day-scene.js draws the sea, and without it the page read
   page.on("pageerror", (error) => errors.push(error.message));
   await page.route("**/assets/js/sun-day-scene.js*", (route) => route.abort());
   await page.goto(GUIDE);
-  await page.waitForTimeout(2500); // longer than the sea takes to start
+  await page.waitForFunction(() => window.seaAsked); // the script has started, and stops here without the drawing
+  await settle(page);
   await expect(page.locator(".day-dial")).toBeHidden();
   await expect(page.locator("h1")).toBeVisible();
   await expect(page.locator(".day-card")).toHaveCount(5);
   expect(errors).toEqual([]);
 });
 
+test("a device too slow for the sea keeps the still sky, with no slider", async ({ browser }) => {
+  const context = await phone(browser, {}, 70);
+  const page = await context.newPage();
+  await page.goto(GUIDE);
+  await page.waitForFunction(() => window.timedFrames === 6);
+  await settle(page);
+  await expect(page.locator(".day-stage")).not.toHaveClass(/is-drawn/);
+  await expect(page.locator(".day-dial")).toBeHidden();
+  await expect(page.locator(".day-card")).toHaveCount(5);
+  await context.close();
+});
+
 test("a thumb swiping up over the slider scrolls the page, and a tap or sideways slide still moves the sun", async ({ browser }) => {
-  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+  const context = await phone(browser);
   const page = await context.newPage();
   const cdp = await context.newCDPSession(page);
   const swipe = async (x, dx, dy) => {
@@ -69,9 +102,11 @@ test("a thumb swiping up over the slider scrolls the page, and a tap or sideways
     await expect(page.locator(".day-dial")).toBeVisible();
     const box = await page.locator(".day-dial input").boundingBox();
     const y = box.y + box.height / 2;
-    const touch = (type, touchPoints) => cdp.send("Input.dispatchTouchEvent", { type, touchPoints });
+    let timestamp = Date.now() / 1000; // evenly timed, or a busy machine makes Chromium misjudge the speed and coast backwards
+    const touch = (type, touchPoints) => cdp.send("Input.dispatchTouchEvent", { type, touchPoints, timestamp: timestamp += 0.016 });
     await touch("touchStart", [{ x, y }]);
     for (let i = 1; i <= 15 && (dx || dy); i++) await touch("touchMove", [{ x: x + dx * i / 15, y: y + dy * i / 15 }]);
+    for (let i = 0; i < 8 && (dx || dy); i++) await touch("touchMove", [{ x: x + dx, y: y + dy + i % 2 }]); // the finger stops before it lifts
     await touch("touchEnd", []);
     let last = -1, same = 0; // done once the page has stopped moving and the sun is let go
     await expect.poll(async () => {
@@ -86,7 +121,7 @@ test("a thumb swiping up over the slider scrolls the page, and a tap or sideways
   for (const x of [200, 300]) {
     const end = await swipe(x, 0, -300);
     expect(end).toBeGreaterThan(150);
-    expect(end).toBeLessThan(1200); // a 300px swipe coasts to 370-560 anywhere on the page; a caught slider jumps past 4,000
+    expect(end).toBeLessThan(450);
   }
   expect(await swipe(200, 0, 0)).toBeGreaterThan(3000);
   expect(await swipe(41, 160, 0)).toBeGreaterThan(3000);
@@ -107,7 +142,7 @@ test("the sun holds still for readers who ask for less motion", async ({ page })
 
 test("the pause button works by tap at the top of a phone or tablet, and nothing covers it further down", async ({ browser }) => {
   for (const [width, height] of [[390, 844], [768, 1024]]) {
-    const context = await browser.newContext({ viewport: { width, height }, hasTouch: true, isMobile: true, reducedMotion: "no-preference" });
+    const context = await phone(browser, { viewport: { width, height }, reducedMotion: "no-preference" });
     const page = await context.newPage();
     await page.goto(GUIDE);
     const pause = page.locator(".day-pause");
@@ -139,7 +174,7 @@ test("the pause button works by tap at the top of a phone or tablet, and nothing
 });
 
 test("a returning guest on a phone gets the saved $50 offer right after the opening, and nobody else sees it", async ({ browser }) => {
-  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+  const context = await phone(browser);
   const page = await context.newPage();
   const topOf = (sel) => page.locator(sel).evaluate((el) => el.getBoundingClientRect().top + scrollY);
   await page.goto(GUIDE);
