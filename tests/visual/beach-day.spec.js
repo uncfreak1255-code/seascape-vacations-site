@@ -42,6 +42,7 @@ test("src/assets/js/sun-day.js moves the page with the sun and pauses the water"
 
 test("src/assets/js/sun-day-scene.js draws the sea, and without it the page reads with no slider or errors", async ({ page }) => {
   await page.goto(GUIDE);
+  expect(await page.evaluate(() => window.sunDayScene.includes("void main"))).toBe(true);
   await expect(page.locator(".day-stage")).toHaveClass(/is-drawn/);
   const errors = [];
   page.on("pageerror", (error) => errors.push(error.message));
