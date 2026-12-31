@@ -10,8 +10,7 @@
  * and machine gates for content, JSON-LD, links, and SEO — but nothing enforces
  * the visual law. A page can ship with off-brand color, Google Fonts loaded
  * in-page, or emoji decoration and pass build + npm test + lint:content. This
- * script closes that gap the same way the other enforcement gates work: a plain
- * node scan that returns a non-zero exit on new violations.
+ * plain node scan returns a non-zero exit on new violations.
  *
  * WHAT IT CHECKS (per source file)
  *   offBrandHex : hex color literals in style="" / <style> / a .css file NOT part

@@ -2,7 +2,13 @@ const { moneyRoutes } = require("./routes");
 
 // Shared by design-floors.spec.js and design-floors-desktop-overflow.spec.js so
 // both F3 checks cover the same routes and measure overflow the same way.
-const floorRoutes = moneyRoutes.concat(require("./extra-property-routes"));
+// The beaches guide is the first on the current guide look; its floors are checked
+// here without a screenshot baseline.
+const floorRoutes = moneyRoutes.concat(require("./extra-property-routes"), {
+  slug: "guide-ami-beaches",
+  path: "/guides/anna-maria-island-beaches/",
+  readySelector: "main h1",
+});
 
 function measureOverflow() {
   // Compare against the layout viewport, not window.innerWidth: under mobile
