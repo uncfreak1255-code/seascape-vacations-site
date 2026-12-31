@@ -153,6 +153,9 @@ Search Console, web, final data, 2026-11-29 to 2026-12-26, read 2026-12-29
 - Guest-savings lines came off the AMI vs Siesta Key, weather, best-time and
   shelling guides in #1372, merged 2026-12-29. Two of those guides also change
   links here, so do not credit a shift on them to the retirement alone.
+- #1351, merged 2026-12-31 UTC, matched FAQ markup to visible answers on the AMI vs
+  Siesta Key, weather, pet-friendly and Sarasota area guides. Treat a shift on
+  those guides the same way.
 - January is peak planning season, so impressions may rise everywhere; the
   control covers that only partly.
 
