@@ -22,12 +22,17 @@ function resolveReadableStore(event, candidateStore) {
     return getStore(explicitConfig);
   }
 
+  // The SDK prefers this per-runtime context over the Lambda compatibility
+  // environment. Without it, reconnect on every invocation so cached Lambda
+  // credentials cannot select the preceding request's store.
+  if (globalThis.netlifyBlobsContext) {
+    return getStore(GUEST_EMAIL_CAPTURE_STORE_NAME);
+  }
   connectLambda(event);
   return getStore(GUEST_EMAIL_CAPTURE_STORE_NAME);
 }
 
 async function handleGuestEmailCaptureMetricsRequest(event, _context, injectedStore) {
-  const store = resolveReadableStore(event, injectedStore);
   if (event.httpMethod !== "GET") {
     return { statusCode: 405, body: "Method Not Allowed" };
   }
@@ -45,15 +50,31 @@ async function handleGuestEmailCaptureMetricsRequest(event, _context, injectedSt
     return { statusCode: 401, body: "Unauthorized" };
   }
 
-  const [metrics, rejections] = await Promise.all([
-    readGuestEmailCaptureMetrics(store),
-    readGuestCaptureRejections(store)
-  ]);
-  return {
-    statusCode: 200,
-    headers: { "content-type": "application/json; charset=utf-8" },
-    body: JSON.stringify({ ...formatGuestEmailCaptureSummary(metrics), rejections })
-  };
+  try {
+    const store = resolveReadableStore(event, injectedStore);
+    const [metrics, rejections] = await Promise.all([
+      readGuestEmailCaptureMetrics(store),
+      readGuestCaptureRejections(store)
+    ]);
+    return {
+      statusCode: 200,
+      headers: { "content-type": "application/json; charset=utf-8" },
+      body: JSON.stringify({ ...formatGuestEmailCaptureSummary(metrics), rejections })
+    };
+  } catch (error) {
+    // Avoid logging upstream messages, which can contain signed URLs or tokens.
+    console.error("guest_capture_metrics_read_failed", {
+      category: error?.name === "BlobsConsistencyError" ? "consistency_unavailable" : "source_unavailable"
+    });
+    return {
+      statusCode: 502,
+      headers: { "content-type": "application/json; charset=utf-8" },
+      body: JSON.stringify({
+        error: "guest_capture_metrics_unavailable",
+        reason: error?.name === "BlobsConsistencyError" ? "consistency_unavailable" : "source_unavailable"
+      })
+    };
+  }
 }
 
 async function handler(event, context) {
