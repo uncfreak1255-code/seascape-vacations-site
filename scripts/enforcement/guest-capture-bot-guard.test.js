@@ -301,6 +301,8 @@ test("the token-protected metrics endpoint returns the private rejection counts"
   try {
     const { handleGuestEmailCaptureMetricsRequest } = require(endpointPath);
     const store = memoryStore();
+    const { GUEST_EMAIL_CAPTURE_METRICS_KEY } = require("../../netlify/functions/_guest-email-capture-metrics");
+    store.entries.set(GUEST_EMAIL_CAPTURE_METRICS_KEY, JSON.stringify({ totalCaptures: 0, receipts: [] }));
     await postRejected(store, { trip_url: "x", placement: "home_exit_intent" });
     const response = await handleGuestEmailCaptureMetricsRequest(
       { httpMethod: "GET", headers: { authorization: "Bearer metrics-test-token" } },

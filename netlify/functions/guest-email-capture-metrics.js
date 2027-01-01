@@ -56,6 +56,10 @@ async function handleGuestEmailCaptureMetricsRequest(event, _context, injectedSt
       readGuestEmailCaptureMetrics(store),
       readGuestCaptureRejections(store)
     ]);
+    // The formatter defaults missing data to zero. Only report a verified count.
+    if (!Number.isSafeInteger(metrics?.totalCaptures) || metrics.totalCaptures < metrics.receipts.length) {
+      throw new Error("invalid_guest_capture_count");
+    }
     return {
       statusCode: 200,
       headers: { "content-type": "application/json; charset=utf-8" },

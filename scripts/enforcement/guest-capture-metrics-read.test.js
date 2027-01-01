@@ -36,6 +36,24 @@ test("source errors remain failures and do not expose upstream messages", async 
   });
 });
 
+test("only a stored empty signup record reports zero", async t => {
+  t.mock.method(console, "error", () => {});
+  const read = metrics => handleGuestEmailCaptureMetricsRequest(event, undefined, {
+    async get(key) { return key.includes("rejections") ? null : metrics; }
+  });
+  for (const record of [null, undefined, { receipts: [] }, { totalCaptures: -1, receipts: [] },
+    { totalCaptures: 0, receipts: [{ submissionId: "existing" }] }]) {
+    const response = await read(record);
+    assert.equal(response.statusCode, 502);
+    assert.deepEqual(JSON.parse(response.body), {
+      error: "guest_capture_metrics_unavailable", reason: "source_unavailable"
+    });
+  }
+  const empty = await read({ totalCaptures: 0, receipts: [] });
+  assert.equal(empty.statusCode, 200);
+  assert.equal(JSON.parse(empty.body).totalCaptures, 0);
+});
+
 test("a strong-read control returns the stored receipt", async () => {
   const store = { async get(key) {
     return key.includes("rejections") ? null : { totalCaptures: 1, receipts: [{ submissionId: "synthetic" }] };
