@@ -1,7 +1,3 @@
-# Apple Design: Design foundations — the eight principles
-
-Moved whole from `SKILL.md` so that file passes the repo's file-size gate.
-
 ## 16. Design foundations — the eight principles
 
 The motion and craft above serve Apple's eight design principles (*Principles of Great Design*, WWDC 2026). Use these as the names you reason with:
