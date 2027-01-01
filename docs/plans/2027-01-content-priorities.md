@@ -1,7 +1,7 @@
 # Content Priorities — January 2027
 
-> Status: **DRAFT for Sawyer's review**, written 2027-01-01 by the monthly priorities routine. The [December plan](2026-12-content-priorities.md) stays the approved queue until Sawyer approves this file.
-> This draft approves no live-page change, send, spend, new page or early publish. Items marked **needs Sawyer yes/no** wait for that answer. This project asks before a live-page change, which is stricter than the standing SEO authority in `AGENTS.md`.
+> Status: **APPROVED by Sawyer on 2027-01-01** as the January queue (project chat: "yes but can you bring me the before and after or help me understand the work"). It supersedes the [December plan](2026-12-content-priorities.md), whose approvals and policy evidence remain.
+> This queue approves no live-page change, send, spend, new page or early publish. Items marked **needs Sawyer yes/no** wait for that answer. This project asks before a live-page change, which is stricter than the standing SEO authority in `AGENTS.md`.
 > Homes: **8 published homes**, all in Bradenton or Sarasota; **none on Anna Maria Island** (Hub `context/seascape-properties.md`, read 2027-01-01; Site property data agrees).
 
 ## 1. Gate status and authority
@@ -48,8 +48,8 @@ Order and scores stay as in December: Bradenton private-pool homes (20), Sarasot
 
 | Item | Evidence | Approval |
 |---|---|---|
-| Add the Bean Point swim warning to three pages, #1409 | Two are known test exceptions; the third is in the Clearwater Beach comparison | **Needs Sawyer yes/no** |
-| Remove Mixon Fruit Farms from four guides. Correct Duffy's Tavern to Holmes Beach in the family, best-restaurants and Bradenton vs Sarasota restaurants guides. Repair the broken family-guide description | [Farm closed in July 2023](https://fox13news.com/news/floridas-sweetest-attraction-mixon-fruit-farms-closes-doors-after-more-than-80-years); [county bought the site](https://www.mymanatee.org/mixon). The lines are on `main` at `3a29c65` | **Needs Sawyer yes/no.** The description repair is an exception to the guide freeze, so the yes must cover it |
+| Add the Bean Point swim warning to three pages, #1409 | Two are known test exceptions; the third is in the Clearwater Beach comparison | Sawyer approved on January 1 |
+| Remove Mixon Fruit Farms from four guides. Correct Duffy's Tavern to Holmes Beach in the family, best-restaurants and Bradenton vs Sarasota restaurants guides. Repair the broken family-guide description | [Farm closed in July 2023](https://fox13news.com/news/floridas-sweetest-attraction-mixon-fruit-farms-closes-doors-after-more-than-80-years); [county bought the site](https://www.mymanatee.org/mixon). The lines are on `main` at `3a29c65` | Farm removal: Sawyer approved on January 1. Duffy's Tavern and the description: **needs Sawyer yes/no**; the description repair is an exception to the guide freeze |
 | Retire 12 stay pages that had no clicks, draft #1397 | 0 clicks on 678 impressions, November 29–December 26 | Sawyer approved on December 29. Hold until January 5, then refresh, recheck and review the final commit |
 | Replace the dead airport source link, #1243 | The source page returned 404. The same guide has an open January 18 row | Truth repair. Recheck against #1373 before merge |
 | Restore email sign-up reads, #1413 | #1414 merged January 1. Publication and live counts still need proof | No new approval; existing owner continues |
@@ -78,7 +78,7 @@ Keep the original windows in [`page-ledger.json`](../status/page-ledger.json) an
 
 ## 5. Pool-heat truth
 
-Use the current rule in `next-batch.md` and [November §5](2026-11-content-priorities.md#5-pool-heat-truth-and-verification-block-expansion-not-rescue). Both are newer than December §5. This draft changes no wording, price or checkout rule.
+Use the current rule in `next-batch.md` and [November §5](2026-11-content-priorities.md#5-pool-heat-truth-and-verification-block-expansion-not-rescue). Both are newer than December §5. This queue changes no wording, price or checkout rule.
 
 ## 6. Do not start this month
 
