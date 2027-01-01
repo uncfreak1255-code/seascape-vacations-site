@@ -110,14 +110,14 @@ That includes:
 7. If the approved direction changes the visual law, update `DESIGN.md` first,
    then re-run `npm run design:sync` and push so Claude Design follows the law.
 8. Implement the pick closely in source, reusing components when they fit.
-   Build motion with `animate`, several moving parts with `choreograph`, and
+   Build motion with `emil-design-eng`, several moving parts with `choreograph`, and
    touch-driven motion with `gestures`, all inside `DESIGN.md` motion limits.
    Preserve the approved hierarchy, spacing intent, imagery direction, CTA
    treatment, and interaction intent unless a named constraint requires
    adjustment.
 9. Rebuild the branch output locally.
 10. Try to break it: `break-ui` with worst-case content, `mobile-native` for
-    the phone, and `review-animations` on any motion. Then run the repo-local
+    the phone, and `improve-animations review` on any motion. Then run the repo-local
     `.agents/skills/design-review/SKILL.md` against the affected routes, or its
     diff-aware mode when the change scope is branch-specific.
 11. Fix any high- or medium-impact rendered issues it finds before asking for
@@ -147,10 +147,10 @@ test. Keep safeguards and fix stale routing at its source. A one-page idea
 can stay in the PR as an example. If nothing transfers, skip the docs edit.
 Shipping alone does not establish a preference or prove a conversion lift.
 
-Outside feature work, Emil's upkeep skills audit what already ships:
-`improve-animations` (bad motion), `find-animation-opportunities` (missing
-motion) and `remove-animations` (too much motion). The first two are
-read-only and file their plans as issues; the third only subtracts.
+Outside feature work, Emil's `improve-animations` skill audits what already
+ships: `audit` (bad motion), `find` (missing motion) and `remove` (too much
+motion). The first two are read-only and file their plans as issues; the third
+only subtracts.
 
 ## Iconography Rule
 

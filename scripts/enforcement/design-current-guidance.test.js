@@ -72,7 +72,7 @@ test("the design rule and workflow route through Emil's flow and the v4 colors",
     assert.match(text, /system\.colors/);
     assert.match(text, /npm run design:check/);
   }
-  for (const skill of ["ask-emil", "prototype", "break-ui", "learn-taste", "review-animations"]) {
+  for (const skill of ["ask-emil", "prototype", "break-ui", "learn-taste", "improve-animations"]) {
     assert.ok(fs.existsSync(path.join(root, ".claude/skills", skill, "SKILL.md")), `${skill} must stay vendored`);
   }
 });

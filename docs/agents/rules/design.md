@@ -66,8 +66,8 @@ Claude loads it when it reads a file matching `paths:` above, through the
 - Meaningful visual work (mockups, page concepts, layout, type, color,
   imagery, CTA treatment, motion) follows Emil Kowalski's main flow
   (`.claude/skills/ask-emil/SKILL.md`): `prototype` for rendered variants,
-  `animate`, `choreograph` or `gestures` to build motion, then `break-ui`,
-  `mobile-native` and `review-animations` before calling it done, and
+  `emil-design-eng`, `choreograph` or `gestures` to build motion, then `break-ui`,
+  `mobile-native` and `improve-animations review` before calling it done, and
   `learn-taste` at the end of a session with design corrections. It ends with
   the `design-review` rendered QA loop. Visual changes also need
   `npm run test:visual` and fresh desktop and mobile screenshots;
@@ -103,7 +103,7 @@ Claude loads it when it reads a file matching `paths:` above, through the
   For a beach comparison, try the longest place name and a missing optional photo on a narrow phone.
   Use Emil’s `break-ui` guide for that check. Keep fixtures outside publishable
   `src/` and verify that the name, comparison and next action still work.
-  In implementation, fix observed breaks before using `review-animations`
+  In implementation, fix observed breaks before using `improve-animations review`
   on the final interaction. Skip the motion review for a static component.
   [Emil Kowalski’s component workflow](https://aiforui.dev/build-something-new)
 - Keep UI lean: cut marketing filler and repeated labels; keep accessible

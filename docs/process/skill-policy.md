@@ -303,3 +303,11 @@ hidden, nothing led an agent to them unless a person typed the name. The other
 fifteen stay hidden, because the listing budget is shared with this repo's own
 skills. A desktop-app worktree reads skills from the main checkout, so a skill
 change loads only after it merges and that checkout is pulled.
+
+### 2027-01-01 — Emil 2.0 refresh
+
+**KEEP**, moved to the pin in `NOTICE.design-skills`. Upstream 2.0 folds
+`animate` into `emil-design-eng`, and `review-animations`,
+`find-animation-opportunities`, `remove-animations`, `interrupt-ui` and
+`animation-performance` into `improve-animations`, so those six folders are
+removed. `ui-research` is now listed. `find-me-a-prompt` is not installed.
