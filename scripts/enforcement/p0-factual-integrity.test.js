@@ -2,6 +2,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const test = require("node:test");
 const assert = require("node:assert/strict");
+const { assertMixedRateExpiry } = require("./fixtures/mixed-rate-expiry");
 
 const root = path.resolve(__dirname, "..", "..");
 
@@ -332,24 +333,7 @@ test("planted qualitative price-advantage on an unlisted slug fails", () => {
     "planted-unsourced-better-rates"
   );
 
-  const mixedClaims = [
-    ...claims,
-    {
-      slug: "planted-mixed-rates",
-      quote: "better rates",
-      source: "https://example.test/paired-checkout-capture",
-      expires: "2026-12-31"
-    }
-  ];
-  const mixed = [...pages, { slug: "planted-mixed-rates", intro: "better rates and premium rates" }];
-  assert.throws(
-    () => assertNoUnsourcedPriceAdvantages(mixed, mixedClaims),
-    /src\/_data\/sourcedClaims\.json is missing a sourced-claim row for premium rates on planted-mixed-rates/
-  );
-  assert.equal(
-    unsourcedPriceAdvantages(mixed, mixedClaims).map((hit) => `${hit.match}@${hit.slug}`).join(","),
-    "premium rates@planted-mixed-rates"
-  );
+  assertMixedRateExpiry();
 });
 
 test("savings percents stay green only while unexpired dated-quote rows exist", () => {

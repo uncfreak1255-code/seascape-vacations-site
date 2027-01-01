@@ -59,7 +59,10 @@ async function handleGuestEmailCaptureMetricsRequest(event, _context, injectedSt
     return {
       statusCode: 200,
       headers: { "content-type": "application/json; charset=utf-8" },
-      body: JSON.stringify({ ...formatGuestEmailCaptureSummary(metrics), rejections })
+      body: JSON.stringify({
+        ...formatGuestEmailCaptureSummary(metrics),
+        rejections: rejections.readFailed ? { readFailed: true, total: null } : rejections
+      })
     };
   } catch (error) {
     // Avoid logging upstream messages, which can contain signed URLs or tokens.

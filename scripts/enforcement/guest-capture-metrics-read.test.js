@@ -43,6 +43,20 @@ test("a strong-read control returns the stored receipt", async () => {
   const response = await handleGuestEmailCaptureMetricsRequest(event, undefined, store);
   assert.equal(response.statusCode, 200);
   assert.equal(JSON.parse(response.body).receipts[0].submissionId, "synthetic");
+  assert.equal(JSON.parse(response.body).rejections.total, 0);
+});
+
+test("a failed rejection read leaves its total unknown and preserves healthy signups", async () => {
+  const store = { async get(key) {
+    if (key.includes("rejections")) throw new Error("sensitive diagnostic failure");
+    return { totalCaptures: 1, receipts: [{ submissionId: "synthetic" }] };
+  } };
+  const response = await handleGuestEmailCaptureMetricsRequest(event, undefined, store);
+  assert.equal(response.statusCode, 200);
+  const payload = JSON.parse(response.body);
+  assert.equal(payload.receipts[0].submissionId, "synthetic");
+  assert.deepEqual(payload.rejections, { readFailed: true, total: null });
+  assert.doesNotMatch(response.body, /sensitive diagnostic failure/);
 });
 
 test("native SDK context wins on cold and warm requests, while legacy events reconnect per request", async t => {
