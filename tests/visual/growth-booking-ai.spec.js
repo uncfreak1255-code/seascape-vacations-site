@@ -49,20 +49,19 @@ test("owner local alternative has matching readable schema and a real review act
 });
 
 
-test("family collection names the verified mainland home and opens its booking page", async ({ page }) => {
-  await gotoMarketingRoute(page, { slug: "family-pool", path: "/stays/family-vacation-rentals-anna-maria-island/?sv_developer=1" });
+test("near-island collection names the verified mainland home and opens its booking page", async ({ page }) => {
+  await gotoMarketingRoute(page, { slug: "stay-near-ami", path: "/stays/vacation-rentals-near-anna-maria-island/?sv_developer=1" });
   const main = page.locator("main");
   await expect(main).toContainText("mainland Bradenton");
   await expect(main).not.toContainText("all our pools have proper safety fencing");
   await expect(main).not.toContainText("at no additional charge");
   await expect(main).not.toContainText("10-15 minutes to beaches");
-  const card = page.locator('.catalog-card[data-property="bradenton-pool-home"]');
+  const card = page.locator(".property-card").filter({ has: page.getByRole("heading", { name: "Bradenton Pool Home", exact: true }) });
   await expect(card).toHaveCount(1);
   await expect(card.locator('h3')).toHaveText('Bradenton Pool Home');
   await expect(card).toContainText("3 BR");
   await expect(card).toContainText("Sleeps 10");
   await expect(card.locator("img")).toHaveAttribute("src", /bradenton-pool-home/);
-  await expect(card.getByRole("link", { name: "Check dates for Bradenton Pool Home", exact: true })).toHaveAttribute("href", /book\.seascape-vacations\.com\/listings\/487798/);
   await card.locator('[data-placement="stay_property_card"]').click();
   await expect(page).toHaveURL(/\/properties\/bradenton-pool-home\//);
   await expect(page.locator("main h1")).toContainText("Bradenton Pool Home");

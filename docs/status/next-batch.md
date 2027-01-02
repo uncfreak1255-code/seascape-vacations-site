@@ -155,12 +155,11 @@ while that gate holds; it does not block the 2026-12-09 page work above.
    respect the title/meta freeze and best-time's Jan 4 watch. Use
    `docs/process/ranking-regression-rescue.md` when a fresh rank read
    confirms a winner or money-page regression
-2. rerun the targeted operator read on the five tracked money pages after more recrawl time using the last 7 complete days:
+2. rerun the targeted operator read on the four tracked money pages after more recrawl time using the last 7 complete days:
    - `/property-management/vacation-rental-management-fees-florida/`
    - `/property-management/vacation-rental-licensing-florida/`
    - `/property-management/vrbo-management-services-florida/`
    - `/stays/anna-maria-island-vacation-rentals/`
-   - `/stays/anna-maria-island-beachfront-rentals/`
 3. open `owner-ctr-rewrite-round-2` only if all three owner money pages have a Search Console last crawl date later than the latest owner-page deploy and the joined 7-day read shows:
    - weighted owner-money CTR `< 0.20%`
    - weighted owner-money average position `<= 10`
@@ -262,7 +261,7 @@ Sawyer approved 2026-11-26 9:04 AM ET: activate `docs/briefs/2026-11-bradenton-o
 - Authority order for this dispute: enforcement tests, rendered build output, live GSC/analytics, then agent opinion. `scripts/enforcement/owner-proof-clean.test.js` settles the AMI income guide: keep `src/guides/vacation-rental-income-anna-maria.html` noindexed and keep owner-income intent routed to `/research/owner-fee-revenue-leak-benchmark-2026/`.
 - Do not force-reindex the pruned URL set from the June 2026 indexing drop. The June 3 rank tracker showed clicks and CTR rising while indexed pages shrank, so export the dropped URLs first and rescue only URLs with clicks, links, owner value, or a clear canonical mistake.
 - `/guides/bradenton-vs-sarasota/` remains the defensible winner-defense target because the June 3 rank tracker recorded a #1 to #5 drop on the existing page. That supports a narrow rescue of the current page, not a new comparison page or broad expansion batch.
-- `/stays/summer-vacation-rentals-florida-gulf-coast/` is resolved for now: keep it served but suppressed. Current source still puts it in `seoGovernance.staysNoindexSlugs`, `docs/portfolio/pseo-inventory-triage.md` classifies it as `noindex`, and `docs/portfolio/stay-money-pages.md` gives the stay winner lane to `/stays/anna-maria-island-vacation-rentals/` and `/stays/anna-maria-island-beachfront-rentals/`, not this seasonal slug. Retire it from the near-term July refresh queue unless a separate GSC + SERP proof pack and a defined money destination justify a rebuild.
+- `/stays/summer-vacation-rentals-florida-gulf-coast/` is resolved for now: keep it served but suppressed. Current source still puts it in `seoGovernance.staysNoindexSlugs`, `docs/portfolio/pseo-inventory-triage.md` classifies it as `noindex`, and `docs/portfolio/stay-money-pages.md` gives the stay winner lane to `/stays/anna-maria-island-vacation-rentals/`, not this seasonal slug. Retire it from the near-term July refresh queue unless a separate GSC + SERP proof pack and a defined money destination justify a rebuild.
 
 ## Planned Later: Real Stay Alerts & Stays Page A/B Test
 

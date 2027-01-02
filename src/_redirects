@@ -25,7 +25,7 @@
 # Keep legacy aliases on the nearest current routes.
 /stays/pet-friendly-vacation-rentals-anna-maria-island   /guides/pet-friendly-anna-maria-island/   301
 /stays/pet-friendly-vacation-rentals-anna-maria-island/   /guides/pet-friendly-anna-maria-island/   301
-/stays/spring-break-vacation-rentals-florida-gulf-coast/   /stays/family-vacation-rentals-anna-maria-island/   301
+/stays/spring-break-vacation-rentals-florida-gulf-coast/   /stays/vacation-rentals-near-anna-maria-island/   301
 /stays/sunset-cruise-vacation-rentals-bradenton/   /guides/things-to-do-bradenton-fl/   301
 /stays/vacation-rentals-with-outdoor-kitchen-florida/   /properties/   301
 /stays/vacation-rentals-with-private-pool-florida/   /stays/anna-maria-island-homes-with-pool/   301
@@ -58,11 +58,11 @@
 
 # Water Sports & Boat Rentals
 /travel-spot-guide/bluwave-boat-rental   /stays/gulf-coast-vacation-homes-with-dock/   301
-/travel-spot-guide/cortez-watersports   /stays/kayaking-vacation-rentals-bradenton/   301
+/travel-spot-guide/cortez-watersports   /stays/bradenton-waterfront-vacation-rentals/   301
 /travel-spot-guide/yolo-parasailing-adventures   /guides/things-to-do-bradenton-fl/   301
 /travel-spot-guide/shore-thing-tiki-cruises   /guides/things-to-do-bradenton-fl/   301
-/travel-spot-guide/desoto-kayak-tours   /stays/kayaking-vacation-rentals-bradenton/   301
-/travel-spot-guide/paddleboarding   /stays/kayaking-vacation-rentals-bradenton/   301
+/travel-spot-guide/desoto-kayak-tours   /stays/bradenton-waterfront-vacation-rentals/   301
+/travel-spot-guide/paddleboarding   /stays/bradenton-waterfront-vacation-rentals/   301
 
 # Bike & Equipment Rentals
 /travel-spot-guide/better-on-bikes   /guides/do-you-need-a-car-anna-maria-island/   301
@@ -226,7 +226,7 @@
 /stays/travel-insurance-florida-vacation/  /guides/hurricane-preparedness-florida-vacation/  301
 /stays/vacation-rentals-with-heated-pool/  /stays/vacation-rentals-with-pool-and-hot-tub/  301
 /stays/equipment-rentals-florida-vacation/  /guides/anna-maria-island-area-guide/  301
-/stays/coquina-beach-vacation-rentals/  /stays/anna-maria-island-beachfront-rentals/  301
+/stays/coquina-beach-vacation-rentals/  /stays/anna-maria-island-vacation-rentals/  301
 /stays/college-recruitment-visit-rentals-bradenton/  /stays/large-group-vacation-rentals-bradenton/  301
 /stays/img-academy-vacation-rentals-bradenton/  /stays/large-group-vacation-rentals-bradenton/  301
 /stays/tennis-parents-vacation-rentals-bradenton/  /stays/large-group-vacation-rentals-bradenton/  301
@@ -246,11 +246,11 @@
 /stays/holmes-beach-vacation-rentals/  /stays/vacation-rentals-near-anna-maria-island/  301
 /stays/longboat-key-vacation-rentals  /stays/luxury-vacation-rentals-sarasota/  301
 /stays/sarasota-waterfront-vacation-rentals  /stays/luxury-vacation-rentals-sarasota/  301
-/stays/book-direct-vacation-rentals-anna-maria-island  /stays/family-vacation-rentals-anna-maria-island/  301
+/stays/book-direct-vacation-rentals-anna-maria-island  /stays/book-direct-anna-maria-island/  301
 /stays/luxury-vacation-rentals-anna-maria-island  /stays/anna-maria-island-homes-with-pool/  301
-/stays/anna-maria-island-vacation-rentals-book-direct  /stays/family-vacation-rentals-anna-maria-island/  301
+/stays/anna-maria-island-vacation-rentals-book-direct  /stays/book-direct-anna-maria-island/  301
 /stays/fishing-vacation-rentals-bradenton-beach  /stays/fishing-vacation-rentals-bradenton/  301
-/stays/beachfront-vacation-homes-sarasota-county  /stays/beach-house-rentals-florida-gulf-coast/  301
+/stays/beachfront-vacation-homes-sarasota-county  /stays/bradenton-vacation-rentals-near-beaches/  301
 /stays/luxury-vacation-rentals-bradenton  /stays/bradenton-waterfront-vacation-rentals/  301
 /property-management/ami-real-estate-investment-guide/  /property-management/buy-vacation-rental-property-florida/  301
 /property-management/rental-performance-comparison/  /property-management/  301
@@ -391,10 +391,10 @@
 /stays/vacation-rentals-near-siesta-key-beach/  /stays/siesta-key-area-vacation-rentals/  301
 /stays/riverwalk-bradenton-vacation-rentals  /stays/bradenton-waterfront-vacation-rentals/  301
 /stays/riverwalk-bradenton-vacation-rentals/  /stays/bradenton-waterfront-vacation-rentals/  301
-/stays/waterfront-vacation-rentals-with-kayaks  /stays/kayaking-vacation-rentals-bradenton/  301
-/stays/waterfront-vacation-rentals-with-kayaks/  /stays/kayaking-vacation-rentals-bradenton/  301
-/stays/paddleboarding-vacation-rentals-florida  /stays/kayaking-vacation-rentals-bradenton/  301
-/stays/paddleboarding-vacation-rentals-florida/  /stays/kayaking-vacation-rentals-bradenton/  301
+/stays/waterfront-vacation-rentals-with-kayaks  /stays/bradenton-waterfront-vacation-rentals/  301
+/stays/waterfront-vacation-rentals-with-kayaks/  /stays/bradenton-waterfront-vacation-rentals/  301
+/stays/paddleboarding-vacation-rentals-florida  /stays/bradenton-waterfront-vacation-rentals/  301
+/stays/paddleboarding-vacation-rentals-florida/  /stays/bradenton-waterfront-vacation-rentals/  301
 /stays/birdwatching-vacation-rentals-florida  /stays/dolphin-watching-vacation-rentals-florida/  301
 /stays/birdwatching-vacation-rentals-florida/  /stays/dolphin-watching-vacation-rentals-florida/  301
 /stays/de-soto-national-memorial-vacation-rentals  /stays/bradenton-vacation-rentals-near-beaches/  301

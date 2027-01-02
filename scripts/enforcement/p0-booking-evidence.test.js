@@ -299,16 +299,15 @@ test('deployment smoke rejects withdrawn counts without matching the Seascape ph
   }
 });
 
-test('family stay page safety FAQ gives practical guidance without unsupported crime or safety claims', () => {
-  const stayPath = '_site/stays/family-vacation-rentals-anna-maria-island/index.html';
-  const source = read(stayPath);
-  assert.doesNotMatch(source, /safest vacation destinations|low crime|explore the island safely/i);
-  const question = 'Is Anna Maria Island safe for families?';
-  const schema = extractFaqJsonLd(source).find((entry) => entry.name === question);
-  assert.ok(schema, 'family stay page safety FAQPage entry is missing');
-  for (const answer of [schema.acceptedAnswer.text, visibleText(source.match(/Is Anna Maria Island safe for families\?[\s\S]*?<\/(?:p|div)>/)[0])]) {
-    assert.match(answer, /lifeguard on duty/);
-    assert.match(answer, /posted warnings/);
-    assert.match(answer, /supervise children closely/);
+test('stay pages give practical beach-safety guidance without unsupported crime or safety claims', () => {
+  const pages = fs.readdirSync(path.join(root, '_site/stays'), { withFileTypes: true }).filter((entry) => entry.isDirectory());
+  assert.ok(pages.length > 40, 'built stay pages are missing');
+  for (const { name } of pages) {
+    assert.doesNotMatch(read(`_site/stays/${name}/index.html`), /safest vacation destinations|low crime|explore the island safely/i, name);
   }
+  const source = read('_site/stays/anna-maria-island-vacation-rentals/index.html');
+  const schema = extractFaqJsonLd(source).find((entry) => entry.name === 'Where should I stay on Anna Maria Island with young kids?');
+  assert.ok(schema, 'near-island stay page young-kids FAQPage entry is missing');
+  assert.match(schema.acceptedAnswer.text, /lifeguarded beach areas/);
+  assert.match(visibleText(source), /close supervision around the water/);
 });

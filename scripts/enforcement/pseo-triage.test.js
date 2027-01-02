@@ -8,11 +8,11 @@ const seoGovernance = require("../../src/_data/seoGovernance.js");
 
 const rootDir = path.resolve(__dirname, "../..");
 const triagePath = path.join(rootDir, "docs/portfolio/pseo-inventory-triage.md");
-const redirectsPath = path.join(rootDir, "src", "_redirects");
+const redirectsPaths = ["src/_redirects", "scripts/redirects/retired-stays"].map((file) => path.join(rootDir, file));
 
 function redirectMap() {
   const redirects = new Map();
-  const source = fs.readFileSync(redirectsPath, "utf8");
+  const source = redirectsPaths.map((file) => fs.readFileSync(file, "utf8")).join("\n");
   for (const line of source.split(/\r?\n/)) {
     const trimmed = line.trim();
     if (!trimmed || trimmed.startsWith("#")) {

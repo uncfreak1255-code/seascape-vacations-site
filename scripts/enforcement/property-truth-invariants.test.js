@@ -126,7 +126,7 @@ test("strict rendered dock and waterfront stay pages only feature Dockside Dream
 test("stay collection schema uses canonical property URLs and accommodation facts instead of stale priceRange strings", () => {
   const stayPages = [
     "stays/bradenton-vacation-rentals-near-beaches/index.html",
-    "stays/large-group-vacation-rentals-anna-maria-island/index.html"
+    "stays/large-group-vacation-rentals-bradenton/index.html"
   ];
 
   for (const relativePath of stayPages) {
@@ -154,16 +154,18 @@ test("stay collection schema uses canonical property URLs and accommodation fact
   }
 });
 
-test("River House kayaking copy stays framed as a nearby public launch, not on-property waterfront", () => {
-  const html = readBuilt("stays/kayaking-vacation-rentals-bradenton/index.html");
+test("stay pages keep River House framed as near a public launch, not on-property waterfront", () => {
+  const headTerm = readBuilt("stays/bradenton-vacation-rentals/index.html");
+  assert.match(headTerm, /near the Warner Bayou boat ramp/i);
 
-  assert.match(html, /River House isn(?:['’]t|&#39;t) on the water/i);
-  assert.match(html, /public Warner Bayou boat ramp/i);
-  assert.doesNotMatch(
-    html,
-    /River House[^.]{0,160}\b(private dock|waterfront|canal-front|canal[- ]side)\b/i,
-    "River House must not inherit Dockside-only waterfront language on kayaking pages"
-  );
+  const { vacationer } = require("../../src/_data/seoPages.json");
+  for (const page of vacationer.filter((entry) => !entry.rehomeTo)) {
+    assert.doesNotMatch(
+      JSON.stringify(page),
+      /River House[^.]{0,160}\b(private dock|waterfront|canal-front|canal[- ]side)\b/i,
+      `${page.slug}: River House must not inherit Dockside-only waterfront language`
+    );
+  }
 });
 
 test("River House property page keeps water access framed as the nearby boat ramp, not a riverfront stay", () => {

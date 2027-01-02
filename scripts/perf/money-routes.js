@@ -5,7 +5,6 @@ const moneyRoutes = [
   "/property-management/vacation-rental-licensing-florida/",
   "/property-management/vrbo-management-services-florida/",
   "/stays/anna-maria-island-vacation-rentals/",
-  "/stays/anna-maria-island-beachfront-rentals/",
 ];
 
 // One page per guest and owner journey beyond the homepage: the property

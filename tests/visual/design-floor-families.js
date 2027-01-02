@@ -5,7 +5,7 @@ const WHOLE_PAGE_CLASSES = ["guest-site", "planning-guide"];
 const WHOLE_PAGE_FAMILIES = {
   beaches: ["guide-ami-beaches", "planning-guide"],
   weather: ["guide-weather", "planning-guide"],
-  stay: ["stay-family-pool", "guest-site"],
+  stay: ["stay-near-ami", "guest-site"],
   owner: ["property-management", "guest-site"],
   about: ["about-seascape", "guest-site"],
   catalog: ["properties-catalog", "guest-site"],

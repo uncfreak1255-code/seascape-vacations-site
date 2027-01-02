@@ -29,7 +29,7 @@ test("guides hub surfaces the stranded guide and stay clusters instead of cappin
     "/guides/holmes-beach-area-guide/",
     "/services/concierge-services/",
     "accessible-vacation-rentals-florida",
-    "week-long-vacation-rentals-florida"
+    "vacation-rentals-sleeps-12-florida"
   ]) {
     assert.equal(guidesHub.includes(marker), true, `guides hub missing ${marker}`);
   }

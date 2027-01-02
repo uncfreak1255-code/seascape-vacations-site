@@ -9,7 +9,7 @@
         {% endfor %}
     </dl>
     {% endif %}
-    {% if not isFamilyBrowse %}{% include "partials/stay-supporting-actions.njk" %}{% endif %}
+    {% include "partials/stay-supporting-actions.njk" %}
     {% if seoPage.heroBookingAction %}
     <p class="group-note">{{ seoPage.heroBookingAction.note }}</p>
     <p class="group-note group-sleep-note">{{ seoPage.heroBookingAction.sharingNote }}</p>

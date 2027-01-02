@@ -144,7 +144,6 @@ test("Bradenton donor guides keep the brief's required stay destinations", () =>
   for (const slug of [
     "bradenton-vacation-rentals-near-beaches",
     "bradenton-waterfront-vacation-rentals",
-    "bradenton-vacation-rentals-with-hot-tub",
     "large-group-vacation-rentals-bradenton",
     "fishing-vacation-rentals-bradenton"
   ]) {

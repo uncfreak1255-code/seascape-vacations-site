@@ -32,25 +32,27 @@ function visibleStayText(page) {
   ].join(" ");
 }
 
-test("family collection connects Bradenton options to property truth without blanket child-safety promises", () => {
-  const page = vacationerPages().find((item) => item.slug === "family-vacation-rentals-anna-maria-island");
-  const familySlugs = ["bradenton-pool-home", "the-oasis", "dockside-dreams", "river-house"];
+test("Bradenton collection follows property truth and no stay page makes blanket child-safety promises", () => {
+  const page = vacationerPages().find((item) => item.slug === "bradenton-vacation-rentals");
+  const homeSlugs = ["bradenton-pool-home", "the-oasis", "dockside-dreams", "river-house"];
   assert.ok(page.matchingProperties.includes("bradenton-pool-home"), "include the verified three-bedroom Bradenton option");
   assert.ok(!page.matchingProperties.includes("sarasota-luxe"), "keep Sarasota distinct from this Bradenton comparison");
   assertNoHandTypedStayFacts(page);
   assertStayCapacityBindings(page, fallback);
-  for (const slug of familySlugs) {
+  for (const slug of homeSlugs) {
     const updated = fallback.map((home) => home.slug === slug ? { ...home, guests: 97 } : home);
-    const resolved = applyStayFacts(page, updated);
-    const paragraph = resolved.geoIntro.split(/<p>/).find((part) => part.includes(`href="/properties/${slug}/"`));
+    const resolved = applyStayFacts(structuredClone(page), updated);
+    const paragraph = resolved.geoIntro.split(/<p>/).find((part) => part.includes(`href="/properties/${slug}/`));
     assert.ok(paragraph, `provide an exact property link for ${slug}`);
     assert.match(paragraph, /sleeps 97\b/, `${slug} comparison must follow catalog capacity`);
   }
-  const text = visibleStayText(applyStayFacts(page, fallback));
-  assert.match(text, /Bradenton/);
-  assert.match(text, /mainland/);
-  assert.doesNotMatch(text, /all our pools have proper safety fencing|gates that meet Florida code|at no additional charge|safely ride bikes|best for families with young children/i);
-  assert.match(text, /pool and spa cannot be heated at the same time/i);
+  for (const item of vacationerPages()) {
+    assert.doesNotMatch(
+      visibleStayText(applyStayFacts(structuredClone(item), fallback)),
+      /all our pools have proper safety fencing|gates that meet Florida code|at no additional charge|safely ride bikes|best for families with young children/i,
+      item.slug
+    );
+  }
 });
 
 test("hand-typed sleeps, heat, and home-count facts fail stay JSON", () => {
@@ -372,14 +374,14 @@ test("matching occupancy and home count come from the page list, not an unrelate
   assert.match(JSON.stringify(amiPool.faqs), /\{br-matching\} bedrooms and sleep \{sleeps-matching\}/);
   assert.doesNotMatch(JSON.stringify(amiPool.faqs), /4.5 bedrooms sleeping/);
 
-  const source = vacationerPages().find((page) => page.slug === "4-bedroom-vacation-rentals-florida");
-  assert.ok(source, "4-bedroom stay must exist");
+  const source = vacationerPages().find((page) => page.slug === "vacation-rentals-sleeps-16-florida");
+  assert.ok(source, "sleeps-16 stay must exist");
   assert.match(JSON.stringify(source.faqs), /sleeps-matching/);
   assert.doesNotMatch(JSON.stringify(source.faqs), /coastal-stay/);
   const page = applyStayFacts(structuredClone(source), catalog);
   const faq = page.faqs.map((item) => `${item.question} ${item.answer}`).join(" ");
-  assert.match(faq, /sleep 12/);
-  assert.doesNotMatch(faq, /sleep 10/);
+  assert.match(faq, /sleeps? 16/);
+  assert.doesNotMatch(faq, /sleeps? 1[02]\b/);
 
   const twelve = vacationerPages().find((page) => page.slug === "vacation-rentals-sleeps-12-florida");
   assert.ok(twelve, "sleeps-12 stay must exist");
@@ -387,11 +389,12 @@ test("matching occupancy and home count come from the page list, not an unrelate
   const twelvePage = applyStayFacts(structuredClone(twelve), catalog);
   assert.match(twelvePage.geoIntro, /three Seascape homes that hold 12/);
 
-  const withRiverFacts = vacationerPages().find((page) =>
-    JSON.stringify(page.propertyFacts || []).includes("River House")
-  );
-  assert.ok(withRiverFacts, "a stay must publish River House property facts");
-  assert.match(JSON.stringify(withRiverFacts.propertyFacts), /\{br:river-house\}/);
+  const riverPages = vacationerPages().filter((page) => /href="\/properties\/river-house\//.test(page.geoIntro || ""));
+  assert.ok(riverPages.length > 0, "a stay must introduce River House");
+  for (const riverPage of riverPages) {
+    const intro = riverPage.geoIntro.split(/<p>/).find((part) => part.includes('href="/properties/river-house/'));
+    assert.match(intro, /\{(?:sleeps|sleeps-phrase|br):river-house\}/, `${riverPage.slug}: River House numbers must come from the catalog`);
+  }
 
   const sarasotaPage = vacationerPages().find((page) => page.slug === "sarasota-vacation-rentals-with-pool");
   assert.ok(sarasotaPage, "Sarasota stay must exist");

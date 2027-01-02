@@ -168,7 +168,7 @@ test("src/llms.txt does not steer AI crawlers to noindexed pages", () => {
 });
 
 test("no redirect targets a noindexed stay page", () => {
-  const redirects = read("src/_redirects");
+  const redirects = `${read("src/_redirects")}\n${read("scripts/redirects/retired-stays")}`;
   const offenders = [];
 
   for (const line of redirects.split("\n")) {
@@ -198,7 +198,7 @@ test("every rehomed stay page has redirect parity to its rehomeTo target", () =>
   // staysPages.js drops rehomeTo records from the build, so without a matching
   // redirect the live URL 404s. Today all six have rules only because someone
   // remembered by hand.
-  const redirects = read("src/_redirects");
+  const redirects = `${read("src/_redirects")}\n${read("scripts/redirects/retired-stays")}`;
   const rules = redirects
     .split("\n")
     .map((line) => line.trim())

@@ -25,7 +25,7 @@ test('Longboat retains the approved ledger, source icons and original conversion
   assert.match(source, /uiIcon\("info"\)/);
   assert.match(source, /data-track-event="guide_book_direct_click" data-guide-slug="anna-maria-island-vs-longboat-key"/);
   assert.doesNotMatch(source, /<style\b|\bstyle=|data-prototype-ui|preview-toolbar/);
-  for (const href of ['/properties/dockside-dreams/','/properties/the-oasis/','/properties/river-house/','/properties/sarasota-luxe/','/properties/','/stays/bradenton-waterfront-vacation-rentals/','/stays/family-vacation-rentals-anna-maria-island/']) assert.ok(source.includes(`href="${href}"`), href);
+  for (const href of ['/properties/dockside-dreams/','/properties/the-oasis/','/properties/river-house/','/properties/sarasota-luxe/','/properties/','/stays/bradenton-waterfront-vacation-rentals/','/stays/vacation-rentals-near-anna-maria-island/','/stays/book-direct-anna-maria-island/']) assert.ok(source.includes(`href="${href}"`), href);
 });
 
 test('Longboat comparison adds the two-home stay handoff after the stay verdict', () => {

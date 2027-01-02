@@ -12,7 +12,7 @@ const { parseRedirects } = require("./validate-redirect-targets");
 
 const projectRoot = path.resolve(__dirname, "..", "..");
 const inventory = readPageFamilyInventory(projectRoot);
-const redirects = parseRedirects(path.join(projectRoot, "src", "_redirects"));
+const redirects = ["src/_redirects", "scripts/redirects/retired-stays"].flatMap((file) => parseRedirects(path.join(projectRoot, file)));
 const seoPages = require(path.join(projectRoot, "src", "_data", "seoPages.json"));
 const seoGovernance = require(path.join(projectRoot, "src", "_data", "seoGovernance.js"));
 const supportedEvents = require("./conversion-event-contract");
@@ -49,7 +49,7 @@ test("documented portfolio aliases redirect directly to their winner URL", () =>
   for (const entry of inventory) {
     for (const alias of entry.aliases) {
       const rule = redirectFor(alias);
-      assert.ok(rule, `${entry.winnerUrl} documents alias ${alias}, but src/_redirects has no rule`);
+      assert.ok(rule, `${entry.winnerUrl} documents alias ${alias}, but no redirect file has a rule`);
       assert.match(String(rule.code), /^301!?$/, `${alias} should be a permanent redirect`);
       assert.equal(
         normalizeComparablePath(rule.to),
