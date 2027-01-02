@@ -55,8 +55,7 @@ test("the design rules carry the choose-by-task step and the process docs prefer
   }
 });
 
-test("CLAUDE.md and AGENTS.md agree that the Emil craft skill is required", () => {
-  assert.match(read("AGENTS.md"), /required Emil craft skill/);
-  const claude = read("CLAUDE.md").replace(/\s+/g, " ");
-  assert.match(claude, /`emil-design-eng` is the craft skill `docs\/agents\/rules\/design\.md` requires/);
+test("CLAUDE.md points to AGENTS.md, which requires the Emil craft skill", () => {
+  assert.match(read("AGENTS.md"), /required Emil craft skill: `emil-design-eng`/);
+  assert.equal(read("CLAUDE.md"), "@AGENTS.md\n");
 });
