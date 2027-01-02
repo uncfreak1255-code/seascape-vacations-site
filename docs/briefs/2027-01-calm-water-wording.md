@@ -54,7 +54,9 @@
 - `src/guides/siesta-key-area-guide/index.html`
 - `src/guides/bradenton-vs-tampa-vacation-rentals.html`
 
-Left as they are: pages that retire with PR 1397, "calmer" used about crowds or neighborhoods, and canal or river water described for boating.
+Also removed: "easy water entry" in the families answer on `/stays/bradenton-vacation-rentals-near-beaches/`, which no repo source supports.
+
+Left as they are: `anna-maria-island-vs-siesta-key` (checked; its "calm" wording is about crowds and pace), pages that retire with PR 1397, "calmer" used about crowds or neighborhoods, and canal or river water described for boating.
 
 ## Link map
 
