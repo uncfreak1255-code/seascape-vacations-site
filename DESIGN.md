@@ -29,8 +29,8 @@ system:
     rule: "#E4E4E4"
     soft: "#F5F5F5"
     white: "#FFFFFF"
-  # The drawn sky on the guide day look only, kept out of colors so the checks
-  # still reject these on UI, text and panels. See docs/design/guide-day-look.md.
+  # Drawn backdrops on guides only (docs/design/guides.md), kept out of colors so
+  # the checks still reject these on UI, text and panels.
   sky:
     day: "linear-gradient(#1268D8,#3F9BF2 55%,#A9DCFF)"
     sunset: "linear-gradient(#3B2A78,#C0427A 45%,#FF7D45 75%,#FFC15A)"
@@ -155,7 +155,9 @@ system:
 
 ## Start with the idea
 
-Before any layout or component choice on a new page, redesign, guide, owner form, email or deck, follow [Idea first](docs/design/idea-first.md): what the page does for a worried person comes first, and the current page can win. Booking, calendars, checkout, phone property pages, the phone home page and small fixes skip it. It does not mean games or big effects.
+Before any layout or component choice on a new page, redesign, guide, owner form, email or deck, follow [Idea first](docs/design/idea-first.md): what the page does for a worried person comes first, and the current page can win. Booking, calendars, checkout, phone property pages, the phone home page and small fixes skip it. Let the visitor’s needs and the intended feeling determine the treatment.
+
+Treat the catalog as examples of shipped work. Invent a better pattern when the task warrants it. For a lasting change, update the owning guidance with the evidence as part of [design review](docs/process/design-review-workflow.md#upkeep).
 
 ## Design for the decision
 
@@ -169,19 +171,25 @@ Help a group compare real Bradenton and Sarasota homes and reach Hostaway with i
 
 ## Choose the pattern
 
-Once the idea is settled:
+For [Idea first](docs/design/idea-first.md) work, explore original composition,
+type, imagery, depth and motion before settling on components. In labeled
+nonpublic prototypes, type treatments, shapes and interaction techniques
+may depart from v4. Keep brand colors, authentic photography, legibility,
+accessibility, performance and factual safeguards throughout. The specifications
+below govern production and approved builds. A prototype changes no defaults.
 
-1. Find the same task and viewport in the [v4 components](docs/design/v4-components.md). Reuse that Seascape component first. Route-specific dimensions and states take precedence over generic examples, including `button-primary` above. Keep the color, accessibility, photography and trust rules here throughout.
+1. Find the same task and viewport in the [v4 components](docs/design/v4-components.md). Reuse a fitting Seascape component where it serves the idea. Route-specific dimensions and states take precedence over generic examples, including `button-primary` above. Keep the color, accessibility, photography and trust rules here throughout.
 2. Compare the rendered reference with the template, active styles and interaction states. Check the initialized view and its fallback separately. If they disagree with the spec, check the approved change and its tests before copying the difference. Flag unresolved drift.
-3. For an uncovered interaction, use Airbnb as a reference within these constraints. Follow [design review](docs/process/design-review-workflow.md) for changes to the approved pattern.
+3. For booking conventions use saved Airbnb references only. Never automate guest browsing. For other interactions choose references by the visitor’s task. Follow [design review](docs/process/design-review-workflow.md) for changes to the approved pattern.
 
-### Parts for guides
+### Guides
 
-These supply parts once the guide's idea is chosen; none of them is the idea. Keep the guide's approved content.
+[Guides](docs/design/guides.md) sets the safeguards and approved treatments.
+The examples below illustrate decisions. A new concept may take a different form.
 
 - **Choosing by need:** the [Anna Maria Island area guide](https://seascape-vacations.com/guides/anna-maria-island-area-guide/) ([styles](src/css/ami-area-guide.css), #1106): unframed 16px-radius photo hero, 44px phone headline, one 48px ink action, 36px section padding, and white fact cards with a thin gray border, 12px corners and 20px padding. Let the hero grow on short phones.
 - **Browsing named places:** the [phone homepage](https://seascape-vacations.com/) (#1107): stacked photo cards, bold names, a muted detail line and [filter chips](docs/design/v4-components.md) when filtering helps.
-- **Choosing by the kind of day:** the [guide day look](docs/design/guide-day-look.md), selected December 23, 2026: a drawn sky, two questions and one lead answer. No page has shipped it, so its mock is the reference. Its sky colors, heavier title and larger corners stay inside that look.
+- **Choosing by the kind of day:** the [guide day look](docs/design/guide-day-look.md), selected December 23, 2026: a drawn sky, two questions and one lead answer. No page has shipped it, so its mock is the reference.
 
 ## Phone property pages (Sawyer, 2026-12-02)
 For phone property pages and the phone home page, "copy Airbnb" is the spec: his two Airbnb app screen recordings (project Library) and `docs/design/v4-components.md`. Do not ask him to pick among looks for these pages; build the closest-to-Airbnb version and bring one phone check. Phone layouts apply at 700px and below; the current property mosaic and desktop listing styles apply from 701px (`src/css/property-desktop.css`). The 900px `mid` scale is not a booklet breakpoint. Photos stay real, copy and facts follow the content gate, and no platform logos, icons or fonts are copied. Ratings retain explicit Airbnb attribution in the rating/review treatment specified by `docs/design/v4-components.md`; use verified figures only.
@@ -193,13 +201,13 @@ Exception (Sawyer, 2026-12-23): all eight homes use the booking-first phone scre
 Keep the homepage grid visible while guests change the hero manually. Property pages use the five-photo mosaic and sticky booking card from 701px.
 
 ## Current source routes
-Header, footer and the desktop homepage consume v4 in `src/css/shell-v4.css` and `src/css/home-desktop.css`; the phone list combines `home-deck.css`, `trip-sheet.css` and `trip-sheet-cards.css` in that directory. Property pages use `src/css/property-phone.css` and `src/css/property-desktop.css`, with the component catalog covering reviews, sheets, maps and the current reading order. Stay collections and guides retain their own approved content/layout contracts until a separate authorized migration:
+Header, footer and the desktop homepage consume v4 in `src/css/shell-v4.css` and `src/css/home-desktop.css`; the phone list combines `home-deck.css`, `trip-sheet.css` and `trip-sheet-cards.css` in that directory. Property pages use `src/css/property-phone.css` and `src/css/property-desktop.css`, with the component catalog covering reviews, sheets, maps and the current reading order. Stay collections keep their own approved layout until a separate authorized migration. A guide nobody is redesigning may still carry the old look; one whose design changes moves to v4 whole, in the same PR ([rule](docs/design/guides.md#the-whole-page-moves)):
 
-[cards](docs/design/cards-and-phone-surfaces.md) · [stay collections](docs/design/stay-collections.md) · [planning guides](docs/design/planning-guides.md) · [activity guides](docs/design/activity-guides.md) · [component patterns](docs/design/component-patterns.md) · [iconography](docs/design/iconography.md) · [guide figures](docs/design/guide-figures.md) · [chart patterns](docs/design/chart-patterns.md)
+[guides](docs/design/guides.md) · [cards](docs/design/cards-and-phone-surfaces.md) · [stay collections](docs/design/stay-collections.md) · [planning guides](docs/design/planning-guides.md) · [activity guides](docs/design/activity-guides.md) · [component patterns](docs/design/component-patterns.md) · [iconography](docs/design/iconography.md) · [guide figures](docs/design/guide-figures.md) · [chart patterns](docs/design/chart-patterns.md)
 
 Display type is Plus Jakarta Sans 600, tight tracking, one color, no italics (self-hosted variable woff2, weights 400–800, `font-display: swap`). Instrument Serif (SIL OFL) is for the wordmark and at most one short headline per page: Regular, one color, no italics, never on booking or phone property pages. Body italics are for real emphasis in copy only. Never auto-rotate homepage scenes. Controls stay at least 44px tall. No animation may delay booking or be required to reveal essential information.
 
-- Motion has three jobs: identify a newly selected home, give the collection tactile depth, and connect its photo to the detail page; a catalog pattern Sawyer selected adds [its recorded motion](docs/design/pattern-motion.md). Use browser-native CSS/Web Animations and same-origin view transitions as progressive enhancements. No loader, scroll hijacking, autoplay, custom cursor, or required animation library. The static reduced-motion and no-JavaScript paths remain complete. v4 also: opacity and transform only; no tilt, rotate, parallax; reduced motion is instant; motion never hides the homes grid or booking controls.
+- In production, the home collection uses motion for selection, tactile depth and photo continuity. Follow [pattern motion](docs/design/pattern-motion.md) for creative exploration. New production motion beyond existing approvals requires Sawyer’s selection and a catalog record. Use browser-native CSS/Web Animations and same-origin view transitions as progressive enhancements. No loader, scroll hijacking, autoplay, custom cursor, or required animation library. The static reduced-motion and no-JavaScript paths remain complete. Standard v4 production motion: opacity and transform only; no tilt, rotate, parallax; reduced motion is instant; motion never hides the homes grid or booking controls.
 
 ## Photography is evidence
 Only an actual photograph of the named property may illustrate its accommodation. A destination scene may illustrate a clearly named destination, never a failed home photo.
@@ -228,10 +236,10 @@ Floors (the contract every change to these routes must leave true, enforced in `
 - F5 — One shared shell: every built HTML page has exactly one `class="g-header"` and one `class="g-footer"`.
 - F6 — Internal-link distribution: a hub page the shared shell links to stays linked from at least 70% of built pages. Editing a shared header or footer redistributes internal links across the whole site at once, and no other gate here can see it: URLs, titles, canonicals and JSON-LD stay identical, the link validator only checks that links which exist still resolve, and the visual gate's per-route pixel tolerance absorbs a footer change without a diff.
 
-F1 and F2 apply to the whole page on guest routes (`body.guest-site`, including stay collections) and, on every other route, to the shared header, mobile menu and footer only. A converted planning guide (`body.planning-guide`) joins the whole-page scope. Other pages carry the shared shell but keep legacy body typography until redesigned.
+F1 and F2 apply to the whole page on guest routes (`body.guest-site`, including stay collections) and, on every other route, to the shared header, mobile menu and footer only. A converted planning guide (`body.planning-guide`) joins the whole-page scope. Other pages carry the shared shell but keep legacy body typography until any part of their design changes; then the whole page moves.
 
 ## Scales, states and forms
-The `space`, `motion`, `shadow` and `breakpoints` keys in the `system:` block are the scales. How they are used, plus state rules and form patterns, live in `docs/design/scales-states-forms.md`. On the property management hub, use one real managed-home photo, a local team introduction, services and a compact home directory before management fees. Keep fee qualifications and FAQ answers available. Link guides by topic without a second photo grid. Open the existing review form as a bottom sheet through 700px and a centered dialog above it. Keep the inline form without scripts. See [owner experience](docs/design/owner-experience.md).
+The `space`, `motion`, `shadow` and `breakpoints` keys in the `system:` block are the scales. How they are used, plus state rules and form patterns, live in `docs/design/scales-states-forms.md`. On the property management hub, open with one full-width real managed-home photo, then a local team introduction, a compact home directory and services before management fees. Keep fee qualifications and FAQ answers available. Link guides by topic without a second photo grid. Open the existing review form as a bottom sheet through 700px and a centered dialog above it. Keep the inline form without scripts. See [owner experience](docs/design/owner-experience.md).
 
 The owner evaluation form is Direction A on v4 tokens (`--g-bg`, `--g-ink`, `--g-line-control`, accent button and focus, site-wide Plus Jakarta Sans).
 
@@ -239,7 +247,7 @@ The owner evaluation form is Direction A on v4 tokens (`--g-bg`, `--g-ink`, `--g
 This file records current choices, not proof they are good. See [how to revise it and design history](docs/design/direction-changes.md). A direction change is finished when the Seascape Vacations Design System in Claude has been synced from the merged commit; until then, report it as not synced.
 
 ## Retired on new surfaces
-Every new Seascape-branded surface, in this repo or outside it (artifacts, prototypes, email, decks), takes colors only from `system.colors` as it stands on `origin/main`. `system.legacy` hexes are retired on new surfaces. `npm run design:check -- <file>` flags both legacy hexes and uppercase tracked eyebrows. For a surface that is not a website page (owner statement, email, document, deck), start from the generated kit in [`brand/`](brand/README.md).
+Every new Seascape-branded surface, in this repo or outside it (artifacts, prototypes, email, decks), takes colors only from `system.colors` as it stands on `origin/main`; a guide's drawn backdrop may add `system.sky` ([Guides](docs/design/guides.md)). `system.legacy` hexes are retired on new surfaces. `npm run design:check -- <file>` flags both legacy hexes and uppercase tracked eyebrows. For a surface that is not a website page (owner statement, email, document, deck), start from the generated kit in [`brand/`](brand/README.md).
 
 Each property opens its overview with one [four-item highlight grid](docs/design/v4-components.md). Use the home's verified features in the same order at every size. Show two columns on phones and beside a narrow booking sidebar, then four across from 1050px. Keep the eight outline amenities and searchable list separate. Keep soft-clay icons in the four property highlights and the approved desktop-only home and catalog filters and card captions. Preserve the phone filter and card treatment. They do not add a color token, authorize clay surfaces elsewhere, or replace real accommodation photography.
 

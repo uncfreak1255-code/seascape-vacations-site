@@ -82,6 +82,9 @@ test("the browser suites report on every PR and skip only what the scope says", 
       const [checkout, scope, ...rest] = job.steps;
       assert.match(checkout.uses, /^actions\/checkout@/);
       assert.equal(checkout.with["fetch-depth"], 0, "the scope needs the base commit");
+      if (file === "playwright-visual.yml") {
+        assert.equal(checkout.with.filter, "blob:none", "visual jobs defer historical file contents");
+      }
       assert.deepEqual(scope, {
         name: "Determine browser scope", id: "browser_scope", run: "node scripts/enforcement/browser-scope.js",
       });
@@ -97,8 +100,14 @@ test("the browser suites report on every PR and skip only what the scope says", 
       assert.deepEqual(ran({ run_browser: "false" }, false), [], `${name}: nothing runs for docs`);
       assert.deepEqual(ran({}, true), [], `${name}: nothing runs after a failed scope`);
       const suite = ran({ run_browser: "true" }, false).map((step) => step.run).filter(Boolean);
-      assert.equal(suite.length, 3, `${name}: install, browser, suite`);
-      assert.match(suite[2], /run-visual-tests\.js|npm run test:e2e/);
+      if (file === "playwright-visual.yml") {
+        assert.equal(suite.length, 4, `${name}: prefetch, install, browser, suite`);
+        assert.equal(suite[0], "bash scripts/enforcement/prefetch-page-history.sh");
+        assert.match(suite[3], /run-visual-tests\.js/);
+      } else {
+        assert.equal(suite.length, 3, `${name}: install, browser, suite`);
+        assert.match(suite[2], /npm run test:e2e/);
+      }
       const uploads = rest.filter((step) => /upload-artifact/.test(step.uses || ""));
       assert.ok(uploads.every((step) => ran({ run_browser: "true" }, true).includes(step)), `${name}: failures keep their evidence`);
       // upload-artifact leaves out dot-folders by default and only warns.

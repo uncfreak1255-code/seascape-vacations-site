@@ -105,7 +105,6 @@ eleventyComputed:
   { "url": "/guides/pet-friendly-anna-maria-island/", "label": "Pet-Friendly Anna Maria Guide" },
   { "url": "/services/concierge-services/", "label": "Concierge Services" }
 ] %}
-{% set pageUpdatedLabel = gitLastModifiedLabel(page.inputPath) %}
 <!doctype html>
 <html lang="en">
 <head>
@@ -116,6 +115,7 @@ eleventyComputed:
   <meta name="author" content="{{ site.name }}">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="{{ site.url }}/guides/">
+  <link rel="icon" href="/logo-optimized.png" type="image/png">
   <meta property="og:type" content="website">
   <meta property="og:url" content="{{ site.url }}/guides/">
   <meta property="og:title" content="{{ pageTitle }} | Seascape Vacations">
@@ -146,6 +146,7 @@ eleventyComputed:
     "url": "{{ site.url }}/guides/"
   }
   </script>
+  <link rel="preload" as="image" href="{{ featuredStory.image }}" fetchpriority="high">
   {% include "partials/local-font-head.njk" %}
 <link rel="stylesheet" href="/css/guest.css?v=waterline-v3">
 <link rel="stylesheet" href="/css/guides-index.css">

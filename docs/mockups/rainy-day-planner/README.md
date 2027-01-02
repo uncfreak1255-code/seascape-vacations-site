@@ -52,6 +52,10 @@ This is a prototype, not a page. A real guide built from it must still:
 
 ## Known `DESIGN.md` conflicts
 
+Since December 26, 2026, [Guides](../../design/guides.md) allows the serif headline or answer, the
+`system.sky` backdrop, a 36px phone H1 and the drawn area map. The remaining conflicts are the
+sky gradients that are not in `system.sky` and the map's label type.
+
 - Headings and labels use Instrument Serif and Plus Jakarta Sans, not the v4 all-sans Inter stack.
 - The sky gradients are off-token colours.
 - The phone H1 is 38px, not 44px, so the questions and answer fit on one screen.

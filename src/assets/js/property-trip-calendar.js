@@ -37,16 +37,24 @@
     return request;
   }
   function canArrive(date) { var d = avail && avail[date]; return !d || (d.open && d.checkIn); }
-  // A departure needs every night before it open, the arrival's minimum stay, and check-out allowed that day.
-  function leaveRule(date) {
-    var n = nights(start, date);
-    if (n < 1 || n > MAX_NIGHTS) return 'far';
-    if (!avail) return '';
-    for (var i = 0; i < n; i++) { var night = avail[addDays(start, i)]; if (night && !night.open) return 'far'; }
-    var first = avail[start], last = avail[date];
+  function maxStay(first) { return Math.min(MAX_NIGHTS, first && first.maximumStay || MAX_NIGHTS); }
+  function leaveRule(date, from, available, requireCoverage) {
+    var n = nights(from, date);
+    if (!Number.isFinite(n) || n < 1 || n > MAX_NIGHTS) return 'far';
+    if (!available) return '';
+    var first = available[from], last = available[date];
+    if (n > maxStay(first)) return 'long';
+    for (var i = 0; i < n; i++) { var night = available[addDays(from, i)]; if (night ? !night.open : requireCoverage) return 'far'; }
     if (first && first.minimumStay && n < first.minimumStay) return 'short';
     if (last && !last.checkOut) return 'short';
     return '';
+  }
+  function canStay(from, to, available) {
+    if (!from || !to || !available || !available[from] || !available[from].open || !available[from].checkIn || !available[to]) return false;
+    return !leaveRule(to, from, available, true);
+  }
+  function limitMessage(limit) {
+    return (limit === MAX_NIGHTS ? 'You can check up to 60 nights at a time.' : 'This check-in date has a ' + limit + '-night limit.') + ' Choose an earlier check-out.';
   }
 
   // Keep at most a year of buttons in the DOM. Search can move the window
@@ -195,20 +203,20 @@
       var date = b.getAttribute('data-date'), isStart = date === start, isEnd = date === end;
       var known = avail && avail[date], taken = !!known && !known.open, rule = '';
       if (date < today) rule = 'past';
-      else if (picking && date > start) rule = leaveRule(date);
+      else if (picking && date > start) rule = leaveRule(date, start, avail);
       else if (!isStart && !isEnd && !canArrive(date)) rule = taken ? 'far' : 'short';
       b.disabled = !!rule;
-      b.classList.toggle('is-short', rule === 'short' || (rule === 'far' && !taken));
+      b.classList.toggle('is-short', rule === 'short' || rule === 'long' || (rule === 'far' && !taken));
       b.classList.toggle('is-start', isStart); b.classList.toggle('is-end', isEnd);
       b.classList.toggle('is-in', !!end && date > start && date < end);
       b.classList.toggle('has-end', isStart && !!end);
       b.setAttribute('aria-pressed', isStart || isEnd ? 'true' : 'false');
-      var why = rule === 'past' ? '' : taken ? (rule ? ', booked' : picking && date > start ? ', check-out only' : '') : rule === 'short' ? (picking && date > start ? ', under the minimum stay' : ', no check-in') : rule === 'far' ? ', not available' : '';
+      var why = rule === 'past' ? '' : taken ? (rule ? ', booked' : picking && date > start ? ', check-out only' : '') : rule === 'long' ? ', over the maximum stay' : rule === 'short' ? (picking && date > start ? ', under the minimum stay' : ', no check-in') : rule === 'far' ? ', not available' : '';
       b.setAttribute('aria-label', longDay(date) + why);
       b.removeAttribute('data-tag');
     });
     var min = start && avail && avail[start] && avail[start].minimumStay;
-    var startDay = start && days.filter(function (b) { return b.getAttribute('data-date') === start; })[0];
+    var startDay = start && days.find(function (b) { return b.dataset.date === start; });
     // The minimum stay shows as a small tag above the arrival day; the line under the title says it for a screen reader.
     if (startDay && !end && min > 1) {
       var col = new Date(start + 'T12:00:00Z').getUTCDay();
@@ -217,7 +225,11 @@
     }
     var span = !start || !end ? '' : start.slice(0, 4) === end.slice(0, 4) ? dayLabel(start) + ' – ' + dayLabel(end) : fullDay(start) + ' – ' + fullDay(end);
     if (!start) { cal.title.textContent = 'Select check-in date'; cal.sub.textContent = 'Add your trip dates.'; }
-    else if (!end) { cal.title.textContent = 'Select check-out date'; cal.sub.innerHTML = '<span class="g-sr-only">Arriving ' + longDay(start) + '.</span><span aria-hidden="true">' + dayLabel(start) + ' –</span>' + (min > 1 ? '<span> ' + min + '-night minimum.</span>' : ''); }
+    else if (!end) {
+      var max = maxStay(avail && avail[start]);
+      cal.title.textContent = 'Select check-out date';
+      cal.sub.innerHTML = '<span class="g-sr-only">Arriving ' + longDay(start) + '.</span><span aria-hidden="true">' + dayLabel(start) + ' –</span>' + (min > 1 ? '<span> ' + min + '-night minimum.</span>' : '') + (max < MAX_NIGHTS ? '<span> ' + max + '-night maximum.</span>' : '');
+    }
     else {
       var n = nights(start, end);
       cal.title.textContent = n + (n === 1 ? ' night' : ' nights');
@@ -228,6 +240,7 @@
     cal.clear.disabled = !start; cal.save.disabled = start ? !end : !saved;
     tabStop();
     if (sheets.onPaint) sheets.onPaint(cal, start, end, avail, today);
+    return startDay;
   }
 
   function save() {
@@ -240,12 +253,21 @@
   }
 
   // An answer that comes after the days are on screen waits for the next opening.
-  function reveal(turn) {
+  function reveal(turn, editDeparture) {
     if (turn !== opening || !cal.el.open || !cal.el.classList.contains('is-waiting')) return;
     avail = latest;
-    paint();
+    if (start && end && nights(start, end) > maxStay(avail && avail[start])) {
+      reason = limitMessage(maxStay(avail && avail[start]));
+      end = '';
+    }
+    var from = paint();
     cal.el.classList.remove('is-waiting');
-    var from = start && cal.body.querySelector('[data-date="' + start + '"]');
+    // The rejected checkout can be a month past every selectable date.
+    if (editDeparture && from && !phone.matches && form.dataset.maximumStay) {
+      var limit = addDays(start, +form.dataset.maximumStay);
+      var last = days.filter(function (b) { return !b.disabled && b.dataset.date <= limit; }).pop() || from;
+      page = Math.max(months.indexOf(from.closest('section')), months.indexOf(last.closest('section')) - 1);
+    }
     layout();
     cal.body.scrollTop = phone.matches && from ? Math.max(0, from.closest('.g-cal-month').offsetTop - cal.body.offsetTop - 8) : 0;
   }
@@ -266,10 +288,11 @@
     paint();
     cal.clear.disabled = cal.save.disabled = true;
     show(cal.el);
-    if (fresh()) { reveal(turn); return; }
-    load().then(function () { reveal(turn); });
-    setTimeout(function () { reveal(turn); }, LONGEST_WAIT);
+    function ready() { reveal(turn, editDeparture); }
+    if (fresh()) { ready(); return; }
+    load().then(ready);
+    setTimeout(ready, LONGEST_WAIT);
   }
 
-  sheets.calendar = { open: open, load: load, shortDay: shortDay, dayLabel: dayLabel, thisYear: function () { return today.slice(0, 4); } };
+  sheets.calendar = { open: open, load: load, canStay: canStay, shortDay: shortDay, dayLabel: dayLabel, thisYear: function () { return today.slice(0, 4); } };
 })();

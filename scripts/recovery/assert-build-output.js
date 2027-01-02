@@ -75,18 +75,6 @@ function escapeRegex(value) {
   return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
-function buildAnchorPattern({ href, className, text, extraAttributes = "" }) {
-  const hrefPattern = `href="${escapeRegex(href)}"`;
-  const classPattern = className
-    ? `(?=[^>]*class="(?:[^"]*\\s)?${escapeRegex(className)}(?:\\s[^"]*)?")`
-    : "";
-  const extraPattern = extraAttributes ? `(?=[^>]*${extraAttributes})` : "";
-  const textPattern = escapeRegex(text);
-
-  return new RegExp(
-    `<a\\b(?=[^>]*${hrefPattern})${classPattern}${extraPattern}[^>]*>${textPattern}<\\/a>`
-  );
-}
 
 function expectNoMarkers(file, markers, description) {
   const matches = findMarkerMatches(read(file), markers);
@@ -425,7 +413,7 @@ if (phase === "remediation") {
   );
   expectContains("_site/property-management/index.html", "What we do for your home");
   expectContains("_site/property-management/index.html", "The homes we manage");
-  expectContains("_site/property-management/index.html", "What Gulf Coast owners usually ask first");
+  expectContains("_site/property-management/index.html", 'id="faq-title">Questions<');
   require("./assert-owner-remediation").assertOwnerHeroRemediation({
     expectContains,
     expectNotContains,

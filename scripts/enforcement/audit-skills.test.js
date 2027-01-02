@@ -119,3 +119,20 @@ test("codexUsage counts a skill read on a later line of a multiline command", ()
     fs.rmSync(dir, { recursive: true, force: true });
   }
 });
+
+test("Claude counts fragmented UTF-8 JSONL once per session and fails closed on oversized rows", (t) => {
+  const { claudeUsage } = require("./audit-skills");
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "usage-"));
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  fs.mkdirSync(path.join(dir, "project"));
+  const record = (skill, timestamp = "2026-12-01") => JSON.stringify({ timestamp, message: {
+    content: [{ type: "tool_use", name: "Skill", input: { skill } }]
+  } });
+  fs.writeFileSync(path.join(dir, "project", "a.jsonl"),
+    [record("old", "2020-01-01"), "bad Skill", record("a"), record("a"), record("café")].join("\n"));
+  const read = (max) => claudeUsage(dir, Date.parse("2026-01-01"), new Set(["a", "café", "old"]), 1, max);
+  assert.equal(read().a.all, 1);
+  assert.equal(read()["café"].all, 1);
+  assert.equal(read().old?.all || 0, 0);
+  assert.equal(read(10), null);
+});

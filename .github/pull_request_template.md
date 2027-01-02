@@ -1,3 +1,8 @@
+**For Sawyer**
+- What: <!-- What changes, in plain words. -->
+- Risk: <!-- low, or name the risky area: pool heaters, pool-heat billing, charges or refunds, guest messages, Hostaway writes, owner money, or anything guests see on the website. -->
+- You: <!-- merge on green, read first because…, or on hold until… -->
+
 ## What and why
 
 <!-- One or two sentences on the outcome. Name the brief for public copy. -->
@@ -22,6 +27,8 @@
 - **Decision** — State what you want Sawyer to approve in one sentence.
 
 ## Proof
+
+<!-- Design or copy: what transfers? Link the evidence and updated guidance for a reusable change. Leave one-off examples here. Skip if nothing transfers. See docs/process/design-review-workflow.md#upkeep. -->
 
 <!-- The command you ran and its result, for the behavior this changes. -->
 

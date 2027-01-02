@@ -6,7 +6,7 @@
 - primary keyword: Anna Maria Island vs Siesta Key
 - secondary keywords: Siesta Key vs Anna Maria Island, Anna Maria Island or Siesta Key, AMI vs Siesta Key
 - audience pattern: organic reader comparing the two Gulf beaches who already sees this URL but often skips it because the snippet still leads with stay-base framing instead of beach, crowds, and where to stay
-- proof source: `docs/status/next-batch.md` joined read for 2026-09-05 to 2026-09-11 (`guide_winners` 23 clicks / 3,202 impressions / 0.72% CTR / position 5.25). Query-level GSC from `rank-tracker-latest.md` for 2026-05-05 to 2026-06-01: `siesta key vs anna maria island` 607/1.0%/5.8; `anna maria island vs siesta key` 566/1.4%/5.9. Live WebSearch SERP observed 2026-09-21. OpenSEO AIO citations plus those GSC impressions; Jev next-fix Choice picked this page after weather/best-time/SRQ CTR titles shipped in PR #606.
+- proof source: `docs/status/next-batch.md` joined read for 2026-09-05 to 2026-09-11 (`guide_winners` 23 clicks / 3,202 impressions / 0.72% CTR / position 5.25). Query-level GSC from `docs/reports/rank-tracker-2026-06-03.md` for 2026-05-05 to 2026-06-01: `siesta key vs anna maria island` 607/1.0%/5.8; `anna maria island vs siesta key` 566/1.4%/5.9. Live WebSearch SERP observed 2026-09-21. OpenSEO AIO citations plus those GSC impressions; Jev next-fix Choice picked this page after weather/best-time/SRQ CTR titles shipped in PR #606.
 - offer claim: n/a (guest lane)
 - required internal links: /stays/anna-maria-island-vacation-rentals/, /stays/siesta-key-area-vacation-rentals/
 - CTA target: unchanged. Title and meta description only; keep every existing on-page CTA and event contract.
@@ -42,7 +42,7 @@ These are links the page already carries. This batch does not add or remove inte
 | Current Seascape URL | `/guides/anna-maria-island-vs-siesta-key/` |
 | SERP observed date | 2026-09-21 |
 | SERP stale after | 2026-09-28 |
-| Current proof | Joined `guide_winners` read 2026-09-05 to 2026-09-11: 23/3,202/0.72%/5.25. Query-level GSC 2026-05-05 to 2026-06-01 in `rank-tracker-latest.md`: `siesta key vs anna maria island` 607/1.0%/5.8; `anna maria island vs siesta key` 566/1.4%/5.9. Live WebSearch on 2026-09-21 returned this URL with the current `Where to Stay` title. |
+| Current proof | Joined `guide_winners` read 2026-09-05 to 2026-09-11: 23/3,202/0.72%/5.25. Query-level GSC 2026-05-05 to 2026-06-01 in `docs/reports/rank-tracker-2026-06-03.md`: `siesta key vs anna maria island` 607/1.0%/5.8; `anna maria island vs siesta key` 566/1.4%/5.9. Live WebSearch on 2026-09-21 returned this URL with the current `Where to Stay` title. |
 | Top visible competitors | luxurytraveldiarie.com, belleontheboardwalk.com, mousinaround.com, vacationflorida.tv. Seascape's own family comparison also appeared on the same query family. |
 | Competitor angle | Which-beach-to-visit titles, family and lifestyle comparisons, and three-island (AMI / Siesta / Longboat) roundups. Visible titles lead with beach fit, not stay-base inventory. |
 | Visual/format gap | None. No layout change. The page already has a direct answer, comparison table, crowd/parking sections, and stay CTAs. |
@@ -58,7 +58,7 @@ These are links the page already carries. This batch does not add or remove inte
 | Content gap and Seascape answer | No new content needed. The page already says AMI fits quieter beach days and easier logistics, Siesta fits famous sand and busier days, and then routes to stay collections. |
 | Design/format strategy | Unchanged. Metadata only. |
 | Seascape proof available | Current source page plus the dated GSC windows named above. Every rewritten claim is already on the page. |
-| Tools/plugins used | Repo source inspection, `docs/status/next-batch.md`, `rank-tracker-latest.md`, PR #606 as the prior CTR title ship, and Cursor WebSearch on 2026-09-21 |
+| Tools/plugins used | Repo source inspection, `docs/status/next-batch.md`, `docs/reports/rank-tracker-2026-06-03.md`, PR #606 as the prior CTR title ship, and Cursor WebSearch on 2026-09-21 |
 | Decision and reason | Ship title and meta only on this already-ranking winner. `docs/status/next-batch.md` is fresh but below threshold, so this is a bounded snippet rescue after weather/best-time/SRQ, not expansion. |
 
 ## Source Files Changed In This Batch

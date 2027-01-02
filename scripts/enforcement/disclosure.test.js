@@ -40,7 +40,7 @@ test('no label, no body, or no {% call %}: no markup', () => {
 
 test('a row that ends a guide section draws no bottom rule and takes the section\'s bottom padding', () => {
   assert.match(row('<p>Body.</p>', 'label, ends=true'), /^<details class="dsc dsc-ends">/);
-  assert.match(css, /\.dsc \{ border-bottom: 1px solid #CAD4CF; \}/);
+  assert.match(css, /\.dsc \{ border-bottom: 1px solid #E4E4E4; \}/);
   assert.match(css, /\.dsc-ends \{ border-bottom: 0; \}/);
   assert.match(css, /\.pg-step:has\(> \.dsc-ends:last-child\) \{ padding-bottom: 0; \}/);
 });
@@ -48,7 +48,7 @@ test('a row that ends a guide section draws no bottom rule and takes the section
 test('the whole row is the target, at least 44px tall, with the shared focus ring', () => {
   const summary = css.match(/\.dsc > summary \{([^}]*)\}/)[1];
   assert.ok(Number(summary.match(/min-height: (\d+)px/)[1]) >= 44);
-  assert.match(css, /\.dsc > summary:focus-visible \{ outline: 3px solid #A4533E; outline-offset: 4px; \}/);
+  assert.match(css, /\.dsc > summary:focus-visible \{ outline: 3px solid #1F6AE0; outline-offset: 4px; \}/);
 });
 
 test('the plus is drawn with borders, and the paragraph gap outranks a guide\'s own', () => {

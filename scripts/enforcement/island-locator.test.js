@@ -23,11 +23,11 @@ test('the key map is static markup: one numbered link and marker per place, in t
   const links = [...html.matchAll(/<a class="isl-link" href="([^"]+)" style="--fx:([\d.]+);--fy:([\d.]+)">([\s\S]*?)<\/a>/g)];
   assert.deepEqual(links.map((m) => m[1]), places.map((p) => p.href));
   links.forEach(([, , fx, fy, inner], i) => {
-    const n = String(i + 1).padStart(2, '0');
+    const n = String(i + 1);
     assert.ok(Math.abs(Number(fx) - places[i].x / island.width) < 0.001, `place ${n}: --fx ${fx}`);
     assert.ok(Math.abs(Number(fy) - places[i].y / island.height) < 0.001, `place ${n}: --fy ${fy}`);
     assert.ok(inner.includes(`<span class="isl-dot" data-n="${n}" aria-hidden="true"></span>`), `place ${n}: marker`);
-    // The space keeps the link's name "02 Manatee Beach", not "02Manatee Beach", for a screen reader.
+    // The space keeps the link's name "2 Manatee Beach", not "2Manatee Beach", for a screen reader.
     assert.ok(inner.includes(`<span class="isl-n">${n}</span> <span class="isl-name">${nunjucks.lib.escape(places[i].name)}</span>`), `place ${n}: name`);
   });
   assert.match(html, /<div class="isl-stage" aria-hidden="true">/, 'the drawing is hidden from assistive tech; the key carries the names');

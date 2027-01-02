@@ -28,9 +28,7 @@
  *     --out must stay inside .design-sync/ (the folder is wiped on every build)
  *   node scripts/design/design-sync/render-check.js   # Playwright proof of every card
  *
- * The push itself is done with the DesignSync tool from Claude Code, using the arguments
- * in _sync-push.json; the build prints the call order. Re-sync triggers: see
- * docs/process/design-review-workflow.md.
+ * Claude Code pushes via DesignSync with _sync-push.json. See docs/process/design-review-workflow.md.
  */
 
 const fs = require("fs");
@@ -46,11 +44,8 @@ const argValue = (flag, fallback) => {
   return i >= 0 && args[i + 1] ? args[i + 1] : fallback;
 };
 const SITE = path.resolve(ROOT, argValue("--site", "_site"));
-const OUT = path.resolve(ROOT, argValue("--out", ".design-sync/out"));
-const SYNC_ROOT = path.join(ROOT, ".design-sync");
-if (!(OUT === SYNC_ROOT || OUT.startsWith(SYNC_ROOT + path.sep))) {
-  throw new Error(`--out must resolve inside ${SYNC_ROOT}; got ${OUT}`);
-}
+const { validateGeneratedOutputPath } = require("../../enforcement/generated-output-path");
+const OUT = validateGeneratedOutputPath(ROOT, ".design-sync", argValue("--out", ".design-sync/out"));
 const { LIVE, extract, absolutize } = require("./markup");
 const { numberWord } = require("../../enforcement/home-count-word");
 
@@ -90,6 +85,7 @@ if (!wl || !wl.colors || !wl.typography) {
 }
 const C = wl.colors;
 const T = wl.typography;
+const cleanRevision = require("./stale-check").cleanRevision();
 let commit = "unknown";
 try {
   commit = execSync("git rev-parse --short HEAD", { cwd: ROOT }).toString().trim();
@@ -145,7 +141,7 @@ for (const [src] of fonts) copy(src, `waterline/fonts/${path.basename(src)}`);
 copy("src/assets/fonts/guest/OFL.txt", "waterline/fonts/OFL-instrument-serif.txt");
 copy(guestUiFont.woff2Src, guestUiFont.woff2Dest);
 copy(guestUiFont.oflSrc, guestUiFont.oflDest);
-require("./copy-reference-documents")(copy, designMd);
+require("./copy-reference-documents")(copy, designMd, write);
 for (const [name, css] of Object.entries(sheets)) {
   write(`waterline/${name}.css`, name === "guest" ? `/* Verbatim src/css/guest.css minus @font-face (see fonts.css). */\n${css}` : css);
 }
@@ -453,7 +449,7 @@ const deletes = require("./legacy-deletes");
 
 fs.writeFileSync(
   path.join(OUT, "_sync-manifest.json"),
-  JSON.stringify({ generatedAt: new Date().toISOString(), commit, site: SITE, writes, deletes }, null, 2)
+  JSON.stringify({ generatedAt: new Date().toISOString(), cleanRevision, commit, site: SITE, writes, deletes }, null, 2)
 );
 
 const { buildPushPayload, pushRecipe } = require("./push-payload");

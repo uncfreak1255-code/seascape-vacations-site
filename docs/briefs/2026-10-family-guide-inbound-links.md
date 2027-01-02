@@ -1,8 +1,8 @@
 # Brief: Family vacation guide, inbound internal links
 
-- lifecycle: active
+- lifecycle: completed
 - task scope: add four contextual inbound links to `/guides/family-vacation-anna-maria-island/` from four related guides. Links only. No title, meta, schema or other copy change. Approved by Sawyer on 2026-10-12.
-- completion or successor: record the merged source PR here when it lands
+- completion or successor: Source merged in #713.
 
 ## Content Gate Inputs
 

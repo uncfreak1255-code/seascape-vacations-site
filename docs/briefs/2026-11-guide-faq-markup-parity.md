@@ -1,8 +1,8 @@
 # Brief: Guide FAQ markup parity, hidden questions (2026-11-24)
 
-- lifecycle: active
+- lifecycle: completed
 - task scope: site #1016 item 3, part one, as Sawyer set it on 2026-11-18. Thirteen guides carry FAQPage markup whose questions never appear on the visible page. Drop that markup. No visible copy, title, meta, heading, layout, CSS, template, link or tracking change. Excluded: the held guides (`anna-maria-island-weather`, `best-time-visit-anna-maria-island`, `anna-maria-island-vs-siesta-key`, `shelling-guide-florida`), the pets guide (`pet-friendly-anna-maria-island`, tied up in #1024, #1025 and PR #1065), and `sarasota-area-guide` (settle window to 2026-12-17). The shared layouts `guide-planning.njk` and `guide-field-journal.njk` are not edited, so every other guide renders byte-identical.
-- completion or successor: this PR. Guides whose markup only partly matches the page ship in a second parity PR on #1016.
+- completion or successor: Source merged in #1067. See #1068 for the second pass.
 
 ## Content Gate Inputs
 

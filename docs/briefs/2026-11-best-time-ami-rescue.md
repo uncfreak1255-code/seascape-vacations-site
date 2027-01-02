@@ -1,8 +1,8 @@
 # Brief: Best-time AMI guide click-decline rescue (2026-11-12)
 
-- lifecycle: active
+- lifecycle: completed
 - task scope: Rescue the existing guide `/guides/best-time-visit-anna-maria-island/` under `docs/process/ranking-regression-rescue.md`, opened from the 2026-11-09 `docs/status/next-batch.md` read (window 2026-11-01 to 2026-11-07), which names this page the primary money-guide rescue. Sawyer approved finishing the brief on 2026-11-12 and the paid Gate 0 SERP on 2026-11-17. The implementation scope is one honest freshness correction plus title and description changes that state the page's existing month answer.
-- completion or successor: implementation is in progress. Gate 0 completed 2026-11-17 from the approved local OpenSEO run. Earlier best-time briefs (`2026-07-best-time-guide-transfer-fix.md`, `2026-10-best-time-month-tiles.md`, `2026-10-best-time-rain-and-stone-crab.md`, `2026-10-best-time-temperature-reconcile.md`) cover past scoped changes; this brief does not reopen them.
+- completion or successor: Source merged in #985. Gate 0 completed 2026-11-17 from the approved local OpenSEO run. Earlier best-time briefs (`2026-07-best-time-guide-transfer-fix.md`, `2026-10-best-time-month-tiles.md`, `2026-10-best-time-rain-and-stone-crab.md`, `2026-10-best-time-temperature-reconcile.md`) cover past scoped changes; this brief does not reopen them.
 
 ## Content Gate Inputs
 

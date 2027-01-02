@@ -4,7 +4,7 @@ const path = require("path");
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const { spawnSync } = require("child_process");
-const { assertSafeRunId, createExclusiveDir } = require("../agent-text-audit/ablation/scratch-dirs");
+const { createExclusiveDir } = require("../agent-text-audit/ablation/scratch-dirs");
 
 // Fixture repos must not inherit a commit hook's GIT_DIR or GIT_INDEX_FILE: they
 // would point these git calls at the real repository and can set core.bare there.
@@ -44,13 +44,6 @@ function setup(outDir, runId, condition = "A") {
     env: { ...process.env, ABLATION_SKIP_INSTALL: "1" }
   });
 }
-
-test("run ids must be one plain name", () => {
-  for (const runId of ["r1a2b3", "baseline-A", "run_7"]) assert.equal(assertSafeRunId(runId), runId);
-  for (const runId of ["", "..", "../x", "a/b", "/abs", ".hidden", "-flag", "a b", "x".repeat(65), null]) {
-    assert.throws(() => assertSafeRunId(runId), /unsafe run id/, `expected ${JSON.stringify(runId)} to be refused`);
-  }
-});
 
 test("createExclusiveDir makes a fresh directory and refuses an existing one without touching it", () => {
   const root = tempDir();

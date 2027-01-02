@@ -118,3 +118,21 @@ test("a branch cut before a hold landed on main is still held", () => {
   const gate = (range) => assertNoSettlingPageEdits({ range, cwd: dir, env: FIXTURE_ENV, now: NOW });
   assert.throws(() => gate("main...topic"), /\/guides\/a\/ .*settles until/);
 });
+
+test("a closed row in the verdicts file still holds its page, and a missing file fails", () => {
+  const { dir, git, run } = makeRepo();
+  const verdictsFile = "docs/status/page-ledger-verdicts.json";
+  fs.writeFileSync(path.join(dir, LEDGER_PATH), JSON.stringify({ settleDays: 28, verdictsFile, pages: [] }));
+  fs.writeFileSync(path.join(dir, verdictsFile), ledger("2026-10-25"));
+  git("add", ".");
+  git("commit", "-q", "-m", "close a");
+  git("branch", "-f", "base");
+  fs.writeFileSync(path.join(dir, "src/guides/a.html"), "<title>A again</title>\n");
+  git("commit", "-q", "-am", "retitle");
+  assert.throws(() => run(), /\/guides\/a\/ .*settles until/);
+
+  git("checkout", "-q", "base");
+  git("rm", "-q", verdictsFile);
+  git("commit", "-q", "-m", "lose the closed rows");
+  assert.throws(() => run("HEAD"), /page-ledger-verdicts\.json/);
+});

@@ -15,6 +15,13 @@ const result = spawnSync(process.execPath, ['scripts/design/design-sync/build.js
 
 test('standalone design export carries the canonical style dependencies', () => {
   assert.equal(result.status, 0, result.stderr || result.stdout);
+  let expected = source('CONTENT.md');
+  for (const [rel, name] of expected.matchAll(/docs\/(?:style|process|agents\/rules)\/([a-z-]+\.md)/g)) {
+    assert.equal(exported(name), source(rel));
+    expected = expected.replaceAll(rel, name);
+  }
+  assert.equal(exported('CONTENT.md'), expected);
+  assert.match(exported('CONTENT.md'), /`content-quality-gate\.md`/);
   for (const name of ['writing-style-guide.md', 'voice.md', 'banned-patterns.md', 'approved-examples.md', 'would-they-repeat-it.md']) {
     assert.ok(fs.existsSync(path.join(root, out, 'waterline', name)), `Export dependency missing: ${name}`);
     assert.equal(exported(name), source(`docs/style/${name}`));
@@ -65,16 +72,14 @@ test('a design doc that an exported design doc links beside itself ships too, su
   );
 });
 
-// Text checks: they catch the pattern route losing its link or its gate wording, and a motion ban
-// being reworded or moved out of DESIGN.md. They cannot prove an agent reads the rule the right way.
-test('the motion law links the pattern route beside its unchanged bans, and the export README points at the same file', () => {
+// Check the production boundary and exported references, not a count of creative options.
+test('creative exploration keeps production motion safeguards in both design entry points', () => {
   assert.equal(result.status, 0, result.stderr || result.stdout);
   const design = source('DESIGN.md');
   const law = design.split('\n').find((line) => line.includes('(docs/design/pattern-motion.md)'));
   assert.ok(law, 'DESIGN.md no longer links docs/design/pattern-motion.md');
   for (const sentence of [
-    'Motion has three jobs:',
-    'a catalog pattern Sawyer selected adds',
+    'requires Sawyer’s selection and a catalog record',
     'No loader, scroll hijacking, autoplay, custom cursor, or required animation library.',
     'The static reduced-motion and no-JavaScript paths remain complete.'
   ]) assert.ok(law.includes(sentence), `DESIGN.md's motion bullet no longer says: ${sentence}`);
@@ -83,9 +88,17 @@ test('the motion law links the pattern route beside its unchanged bans, and the 
   assert.match(rule, /Sawyer selected the pattern/);
   assert.match(rule, /`reference` or `explored` pattern[^.]*stay in a labeled exploration\./);
   assert.match(rule, /\]\(component-patterns\.md\)/);
-  const readme = fs.readFileSync(path.join(root, out, 'README.md'), 'utf8');
-  assert.doesNotMatch(readme, /Three jobs only/);
-  assert.match(readme, /catalog pattern Sawyer selected[^.]*`waterline\/pattern-motion\.md`/);
+  assert.match(rule, /duration and curve/);
+  assert.match(rule, /reduced-motion and no-JavaScript/);
+  assert.equal(exported('pattern-motion.md'), rule);
+  assert.equal(exported('idea-first.md'), source('docs/design/idea-first.md'));
+  assert.equal(exported('guides.md'), source('docs/design/guides.md'));
+  for (const name of ['README.md', 'SKILL.md']) {
+    const entry = fs.readFileSync(path.join(root, out, name), 'utf8');
+    for (const doc of ['pattern-motion', 'idea-first', 'guides']) {
+      assert.ok(entry.includes(`waterline/${doc}.md`), `${name} must point to ${doc}`);
+    }
+  }
 });
 
 test('the phone surfaces card carries the live phone CSS', () => {
@@ -112,9 +125,6 @@ test('preview cards define --g-sans and ship the Plus Jakarta face', () => {
   assert.match(synced('waterline', 'fonts.css'), /--g-accent:#1b1b1b/i);
   assert.match(synced('preview', 'nav.html'), /\.g-homepage \.g-header\{height:80px/, 'header card must inline shell-v4.css');
   assert.match(synced('waterline', 'tokens.css'), /--wl-sky-sunset:[^;]+; \/\* @kind color/);
-  assert.throws(() => {
-    assert.match('', /--g-sans:"Plus Jakarta Sans"/, 'empty preview must fail');
-  }, /empty preview must fail/);
 });
 
 test('_sync-push.json holds DesignSync-ready arguments matching the manifest', () => {

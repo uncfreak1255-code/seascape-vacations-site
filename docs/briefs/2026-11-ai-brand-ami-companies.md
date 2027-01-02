@@ -1,8 +1,8 @@
 # Brief: Brand naming on the ChatGPT-cited AMI company guide
 
-- lifecycle: active
+- lifecycle: completed
 - task scope: Put "Seascape Vacations" in the hero BLUF and first FAQ JSON-LD answer on `/guides/best-vacation-rental-companies-ami/`. Companion to `docs/briefs/2026-11-ai-brand-chatgpt-cites.md`. No homepage, title/meta, table, or layout change.
-- completion or successor: not complete until this brand-naming edit merges.
+- completion or successor: Source merged in #999.
 
 ## Content Gate Inputs
 

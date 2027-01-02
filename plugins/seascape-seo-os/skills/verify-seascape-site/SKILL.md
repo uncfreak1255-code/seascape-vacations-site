@@ -1,35 +1,78 @@
 ---
 name: verify-seascape-site
-description: Use when verifying guest booking, guide handoff, email capture, or owner inquiry on the Seascape Vacations local website with browser fixtures.
+description: Verify guest booking, saved homes, guide handoff, email capture, owner inquiry, navigation and attribution on the local website. Use for feature map upkeep and booking response races.
 ---
 
 # Verify Seascape Site
 
-Run from the Site task worktree. Record `git rev-parse HEAD` and
-`git status --short`. Use the Node version in `.nvmrc` and the setup
-in `.github/workflows/e2e-flows.yml` if dependencies or Chromium are missing.
+## Launch and doctor
 
-Run `npm run test:e2e` and save output and exit status outside the checkout.
-The repository runner builds the site, starts an ephemeral loopback server,
-and runs the journeys on desktop and mobile Chromium.
+In a Site task worktree, check `git status -sb` and `git rev-parse HEAD`.
+Use the Node version in `.nvmrc`, run `npm ci` in a fresh checkout and follow
+`.github/workflows/e2e-flows.yml` for Chromium. Run one build at a time.
 
-| Journey | Existing proof |
-| --- | --- |
-| Guest search, availability, booking handoff, and property events | `tests/e2e/site-flows.e2e.ts` checks how dates, party size, availability and property identity reach a fixture checkout. |
-| Owner inquiry and guest email capture | The same suite exercises validation, interception, and retry against fake responses. |
-| Guide and collection handoff | `tests/e2e/guide-handoff.e2e.ts` and the guide detour case in `site-flows.e2e.ts` check onward navigation and preservation of trip details. |
+Run `npm run test:rules` for source checks. For maintenance, run
+`npm run test:features`. It checks the [feature map](features/README.md)
+against discovered tests, builds the site, then drives desktop and mobile
+Chromium with caching disabled. Each target starts its own loopback server
+and checks `/__health` before use. If a launch or drive fails, keep the
+trace and diagnose it before starting a fresh session.
 
-To see one booking state with a screenshot and receipt, run `npm run drive -- --help`; its states and transitions are in `docs/architecture/state-machines.md` section 2.
+## Drive
 
-Keep the existing network interception enabled. Use synthetic inputs and
-the local runner for checkout and form submission journeys. Keep screenshots,
-traces and server logs from the run when investigating a failure.
+Read the affected feature and compare its source entries with the current
+UI. For one journey use `npm run test:e2e -- --grep 'saved homes keep'`
+with an unambiguous title fragment. Confirm the expected tests ran.
+For a single booking screenshot, run `npm run drive -- --list`, then
+`npm run drive -- booking --home blue-house --state booked --device phone`.
+Keep the fixed clock, synthetic data and local interception. No external
+submissions, payments, bookings or live availability claims.
 
-Report the revision, tested journey, both browser targets, exit status and
-receipt location. If the journey is missing, report the coverage gap.
-When changing a flow covered by `docs/runbooks/tester-army-e2e.md`, run
-`npm run test:e2e -- --grep '<test title>'`. When fixing a demonstrated flow
-bug, add or update a journey that fails on the bug and passes on the fix.
-These journeys prove local behavior with intercepted external services.
-Production deploy, live attribution and delivery each have their own proof
-in the repository's release procedures.
+## Evidence and cleanup
+
+Keep the printed evidence directory. Read `report.json` there after the
+runner exits. Report commit, dirty state, target, journey, observed result
+and any skip. Only the phone menu case skips desktop. The runner owns its
+servers and browsers. Check the attempt cleanup fields and `.e2e/site.log`
+after failures. Never kill a shared process. Keep earlier evidence when
+reproducing a failure. Local checks cannot prove live delivery or attribution.
+
+## Maintain on demand
+
+1. Inspect the map and changed entry points since the previous verified
+   revision. Release checks flag new features
+   without matching test changes. Inspect existing handlers for changed behavior
+   and verify that each assertion exercises the promised outcome.
+2. Run `npm run test:features` once for the whole map. Correct stale steps
+   or broken fixtures together and rerun. If the product broke, preserve
+   the counterexample and report it separately. Never change expectations
+   to match a regression.
+3. Report due ledger rows separately. Check publication before measuring.
+   Follow `docs/status/page-ledger.md` for evidence. A deadline alone cannot
+   establish a verdict.
+4. Report clean, changed or blocked with the evidence path. Name any
+   unreachable route and missing prerequisite. On a repeated correction,
+   retain the failing input and corrected control in the owning test.
+   See `docs/process/site-rule-proof.md` for the replay convention.
+
+## Booking response order
+
+On changes to `src/assets/js/guest.js` run
+`node --test scripts/enforcement/booking-order.test.js` with pinned Node.
+Checked against 04790b86. Compare `requestStayCheck`, `showStay` and
+`datesEdited` with section 2 of `docs/architecture/state-machines.md`.
+The latest request alone may render or cache its result. Clearing the
+dates revokes every pending reply. An old open answer could otherwise
+invite checkout for unavailable dates.
+
+The check runs the actual handlers with stubbed network and rendering.
+Three distinct dates start before replies. Try all six completion orders,
+27 combinations of open, booked and rejected, with and without clearing
+the dates first. Another 3,435 traces start A, B, then A or B again.
+Responses can finish between starts and include restricted arrivals. The
+guest may clear dates just after starting B. Cache hits skip the fetch.
+Promise handlers settle between actions. DOM effects, longer sequences
+and real providers remain outside this check.
+Reproduce it in the browser. If the harness assumptions changed, update the
+bound and mutation controls, then advance the checked revision only after
+the controls and real source pass. Report a real stale response as a bug.

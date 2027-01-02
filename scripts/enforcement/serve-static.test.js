@@ -34,6 +34,9 @@ test("startStaticServer serves files and a health endpoint from an ephemeral por
 
       const missingResponse = await fetch(`${started.url}/missing`);
       assert.equal(missingResponse.status, 404);
+      const malformedResponse = await fetch(`${started.url}/%`);
+      assert.equal(malformedResponse.status, 400);
+      assert.equal((await fetch(`${started.url}/__health`)).status, 200);
     } finally {
       await closeServer(started.server);
     }

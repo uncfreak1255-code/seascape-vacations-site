@@ -18,7 +18,7 @@ test("docs-only performance runs keep the required job but execute no Lighthouse
       always: () => true
     });
   }
-  const expensive = job.steps.filter((step) => step.run && /npm ci|build-site\.js|lhci autorun|perf-ratchet\.js/.test(step.run));
+  const expensive = job.steps.filter((step) => step.run && /npm ci|build-site\.js|lhci autorun|budget-with-page-timing\.sh|perf-ratchet\.js/.test(step.run));
   assert.equal(expensive.length, 4);
   assert.equal(expensive.filter((step) => runs(step, false)).length, 0);
   assert.equal(expensive.filter((step) => runs(step, true)).length, 4);
@@ -107,7 +107,11 @@ test("performance budget keeps PR proof and full scheduled proof bounded", () =>
   assert.match(workflow, /cancel-in-progress:\s*true/);
   assert.match(workflow, /timeout-minutes:\s*\d+/);
   assert.match(workflow, /run:\s*node scripts\/enforcement\/build-site\.js/);
-  assert.match(workflow, /run:\s*npx --no-install lhci autorun --config=\.\/lighthouserc\.js/);
+  assert.match(workflow, /run:\s*bash scripts\/perf\/budget-with-page-timing\.sh/);
+  assert.match(
+    fs.readFileSync(path.join(projectRoot, "scripts/perf/budget-with-page-timing.sh"), "utf8"),
+    /npx --no-install lhci autorun --config=\.\/lighthouserc\.js/
+  );
   assert.match(workflow, /run:\s*node scripts\/perf\/perf-ratchet\.js/);
   // performance-budget is a required status check on main (decision
   // 2026-09-24). A required check that only runs when a paths filter matches
@@ -137,12 +141,14 @@ test("CI speed lane keeps the gates on hosted runners without an npm cache", () 
   for (const workflow of [visual, performance]) {
     assert.doesNotMatch(workflow, /cache:\s*"npm"/);
   }
+  assert.match(visual, /filter:\s*blob:none/);
+  assert.match(visual, /prefetch-page-history\.sh/);
   assert.match(visual, /run:\s*npx --no-install playwright install chromium/);
   assert.match(visual, /run:\s*node scripts\/enforcement\/run-visual-tests\.js/);
   assert.match(visual, /- run: node scripts\/enforcement\/capture-visual-proof\.js\n\s+if: failure\(\)/);
   assert.match(visual, /name: Upload visual proof bundle\n\s+if: failure\(\)/);
   assert.match(performance, /run:\s*node scripts\/enforcement\/build-site\.js/);
-  assert.match(performance, /run:\s*npx --no-install lhci autorun --config=\.\/lighthouserc\.js/);
+  assert.match(performance, /run:\s*bash scripts\/perf\/budget-with-page-timing\.sh/);
   // Lighthouse and the release checks need no Mac pixels, so neither may
   // queue on the single Mac runner behind the visual gate.
   for (const workflow of [release, performance]) {
@@ -227,6 +233,26 @@ test("PR visual and e2e checks always run on hosted macOS, whoever opens the PR"
     const { jobs } = require("js-yaml").load(readWorkflow(file));
     assert.deepEqual(Object.fromEntries(Object.entries(jobs).map(([name, job]) => [name, job["runs-on"]])), runners, file);
   }
+});
+
+test("GitHub can read every workflow file", () => {
+  // #1365 shipped a sawyer-hold.yml that was not valid YAML. The required check
+  // never reported, so no PR opened after it could merge.
+  const dir = path.join(projectRoot, ".github", "workflows");
+  const files = fs.readdirSync(dir).filter(name => /\.ya?ml$/.test(name));
+  assert.ok(files.length);
+  for (const name of files) {
+    let workflow;
+    assert.doesNotThrow(() => { workflow = require("js-yaml").load(fs.readFileSync(path.join(dir, name), "utf8")); }, name);
+    assert.ok(workflow.on && Object.keys(workflow.jobs ?? {}).length, `${name}: needs on and jobs`);
+  }
+});
+
+test("every agent's task branches can refresh baselines, and nothing else can", () => {
+  // cursor/* was missing, so Cursor PRs could not update their own pictures.
+  const patterns = [...readWorkflow("update-visual-baselines.yml").matchAll(/^ +(\S+)\) ;;$/gm)].map(([, list]) => list);
+  assert.equal(patterns.length, 3, "each job validates the branch itself");
+  for (const list of patterns) assert.deepEqual(list.split("|"), ["codex/*", "claude/*", "cursor/*"]);
 });
 
 test("baseline commit checkout cannot stall until the job timeout", () => {
@@ -325,3 +351,5 @@ test("pricing proof runs on Live Smoke and pricing changes retain the issue", ()
   }
   checkIssue(["README.md"], "Fixes #1");
 });
+
+

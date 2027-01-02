@@ -448,7 +448,6 @@
 
     copyHandoffParams(currentParams, query);
 
-    // Prefer an explicitly selected destination range; do not mix it with page dates.
     var dateKeys = ["start", "end", "startingDate", "endingDate"];
     var explicitDates = dateKeys.some(function (key) { return query.has(key); });
     var trip = readTripParams(currentParams);
@@ -457,7 +456,7 @@
       depart: query.get("end") || query.get("endingDate") || "",
       guests: query.get("numberOfGuests") || trip.guests || ""
     }));
-    var chosenTrip = explicitDates ? destinationTrip : trip;
+    var chosenTrip = data.omitStayDates ? {} : explicitDates ? destinationTrip : trip;
     dateKeys.forEach(function (key) { query.delete(key); });
     if (chosenTrip.arrive) {
       query.set("start", chosenTrip.arrive);

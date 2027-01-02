@@ -30,9 +30,9 @@ function ownerHubBody({
       <ol class="g-owner-rows">
         <li id="listing">01</li><li id="pricing">02</li><li id="guest-screening">03</li><li id="cleaning-maintenance">04</li><li id="payouts">05</li>
       </ol>
-      <details><summary>How do you screen guests?</summary><p>Guest screening, messaging and the stay itself are handled by a local person, not a call center. You reach the people who run your home.</p></details>
-      <details><summary>Where is my home listed, and how do you fill the calendar?</summary><p>We list your home on Airbnb, Vrbo and our own booking site.</p></details>
-      <details><summary>When do I get paid, and how do I see how the home is doing?</summary><p>You are paid monthly once stay payouts land.</p></details>
+      <details><summary>Who screens guests and answers their messages?</summary><p>A real local person screens guests and handles messages and stays, not a call center.</p></details>
+      <details><summary>Where is my home listed, and who sets the rates?</summary><p>We list your home on Airbnb, Vrbo and our own booking site.</p></details>
+      <details><summary>When do I get paid?</summary><p>You are paid monthly once stay payouts land.</p></details>
       <h2>Vacation rental management fees in Bradenton and Sarasota</h2>
       <p>${FEE_PASSAGE}</p>
       <a href="#owner-cta">Get my review</a>

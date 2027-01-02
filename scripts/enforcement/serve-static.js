@@ -55,7 +55,8 @@ function parseArgs(argv) {
 
 function safeJoin(root, pathname) {
   const candidate = path.resolve(root, `.${pathname}`);
-  if (!candidate.startsWith(root)) {
+  const relative = path.relative(path.resolve(root), candidate);
+  if (relative === ".." || relative.startsWith(".." + path.sep) || path.isAbsolute(relative)) {
     return null;
   }
   return candidate;
@@ -77,9 +78,15 @@ function resolveFile(root, pathname) {
   }
 
   for (const candidate of candidates) {
-    if (!candidate.startsWith(root)) continue;
-    if (fs.existsSync(candidate) && fs.statSync(candidate).isFile()) {
-      return candidate;
+    if (!safeJoin(root, "/" + path.relative(root, candidate))) continue;
+    try {
+      const realRoot = fs.realpathSync(root);
+      const realCandidate = fs.realpathSync(candidate);
+      const relative = path.relative(realRoot, realCandidate);
+      if (relative === ".." || relative.startsWith(".." + path.sep) || path.isAbsolute(relative)) continue;
+      if (fs.statSync(realCandidate).isFile()) return realCandidate;
+    } catch (error) {
+      if (error.code !== "ENOENT" && error.code !== "ENOTDIR") throw error;
     }
   }
 
@@ -96,8 +103,15 @@ function validateRoot(root) {
 
 function createRequestHandler(root) {
   return (request, response) => {
-    const requestUrl = new URL(request.url || "/", "http://127.0.0.1");
-    const pathname = decodeURIComponent(requestUrl.pathname);
+    let pathname;
+    try {
+      const requestUrl = new URL(request.url || "/", "http://127.0.0.1");
+      pathname = decodeURIComponent(requestUrl.pathname);
+    } catch {
+      response.writeHead(400, { "content-type": "text/plain; charset=utf-8" });
+      response.end("Bad request");
+      return;
+    }
 
     if (pathname === "/__health") {
       response.writeHead(200, {

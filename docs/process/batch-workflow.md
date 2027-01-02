@@ -155,8 +155,8 @@ add the page to `docs/status/page-ledger.json` in the same PR (route, sources,
 PR, shipped date once published, target query). For 28 days after `shipped`,
 `npm run verify:release` fails any range that edits those sources unless a
 commit carries `Settle-Override: <reason>`; use the override only for a real
-break or a rescue the readback supports, and name it in the PR body. Remove the
-entry after its window ends and the readback is recorded. Fact-fix liveChecks
+break or a rescue the readback supports, and name it in the PR body. Move the
+entry to `docs/status/page-ledger-verdicts.json` when its last verdict is written. Fact-fix liveChecks
 go in `docs/status/page-ledger-live-checks.json`; the settle gate does not read
 them.
 

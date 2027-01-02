@@ -1,6 +1,7 @@
 # Desktop property photo booklet
 
-- lifecycle: active
+- lifecycle: completed
+- completion or successor: Source merged in #1006.
 - task scope: Implement Sawyer's selected booklet on property detail pages at 900px and above, preserve the existing mobile/tablet gallery, harden loading and carry through release. Assess shared use across properties and listing cards.
 - persona: A guest inspecting a home before choosing dates.
 - primary keyword: existing property names; no search-presentation change.

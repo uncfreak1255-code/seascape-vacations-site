@@ -1,6 +1,7 @@
 # Oasis and River House pet-policy correction
 
-- lifecycle: active
+- lifecycle: completed
+- completion or successor: Source merged in #716.
 - task scope: Sawyer's October 12 all-surface correction for The Oasis 189511 and River House/Riverview 135880; source publication only, no unrelated production batch release.
 - persona: Guests checking whether their dog can stay.
 - primary keyword: pet-friendly vacation rentals Bradenton.

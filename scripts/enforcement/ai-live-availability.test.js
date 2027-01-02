@@ -34,7 +34,7 @@ test("documented reasons and errors match the function, and its responses carry 
   const live=payload.live_availability;
   const stay=fs.readFileSync(path.join(projectRoot,"scripts","booking","stay-availability.js"),"utf8");
   const fn=fs.readFileSync(path.join(projectRoot,"netlify","functions","booking-availability.js"),"utf8");
-  for (const reason of ["booked","minimum-stay","closed-arrival","closed-departure"]) {
+  for (const reason of ["booked","minimum-stay","maximum-stay","closed-arrival","closed-departure"]) {
     assert.match(stay,new RegExp(`reason: "${reason}"`),reason);
     assert.match(live.returns,new RegExp(reason),reason);
   }

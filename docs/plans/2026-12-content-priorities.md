@@ -1,6 +1,6 @@
 # Content Priorities — December 2026
 
-> Status: **APPROVED by Sawyer on 2026-12-02.** Direct reply to the revised commercial queue: “i agree can you take action on your reccomendations”. Source: this conversation; stable message URL and exact timestamp unavailable.
+> Status: HISTORICAL — superseded as the work queue by the [January plan](2027-01-content-priorities.md), approved 2027-01-01. **Approved by Sawyer on 2026-12-02.** Direct reply to the revised commercial queue: “i agree can you take action on your reccomendations”. Source: this conversation; stable message URL and exact timestamp unavailable.
 > Supersedes November's queue; its approvals and policy evidence remain. Drafted December 1; reconciled December 2.
 > Canon: Hub `context/seascape-properties.md` and Site property data: **8 homes**, all in Bradenton or Sarasota; **none on Anna Maria Island**. Outcomes: direct bookings and qualified owner acquisition.
 

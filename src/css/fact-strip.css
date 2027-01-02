@@ -11,33 +11,31 @@
    without container queries keeps the phone layout. */
 
 .fs-list { margin: 0; }
-.fs-fact { padding: 16px 0; border-top: 1px solid #CAD4CF; color: #1b1b1b; font:400 15px/1.55 var(--g-sans); }
+.fs-fact { padding: 16px 0; border-top: 1px solid #E4E4E4; color: #1b1b1b; font:400 15px/1.55 var(--g-sans); }
 .fs-fact:first-child { border-top: 0; }
-.fs-fact dt { margin: 0 0 4px; font:500 12px/1.4 var(--g-sans); letter-spacing: .13em; text-transform: uppercase; }
+.fs-fact dt { margin: 0 0 2px; font: 600 15px/1.45 var(--g-sans); }
 .fs-fact dd { max-width: 68ch; margin: 0; }
 .fs-fact a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 
 /* ---- Strip: opens a section; the first fact is the lead ---- */
-.fs-strip { container-type: inline-size; border-top: 1px solid #1b1b1b; border-bottom: 1px solid #CAD4CF; }
-.fs-strip dt { color: #52676A; }
-.fs-strip .fs-fact:first-child dd { max-width: 40ch; font: 400 21px/1.3 "Instrument Serif", Georgia, serif; letter-spacing: -.005em; }
+.fs-strip { container-type: inline-size; border-top: 1px solid #1b1b1b; border-bottom: 1px solid #E4E4E4; }
+.fs-strip .fs-fact:first-child dd { max-width: 40ch; font: 600 19px/1.4 var(--g-sans); letter-spacing: -.01em; }
 
 /* Two or three facts sit side by side once the strip is 720px wide; below that a
    third column's line is under 20 characters. Four or more facts stay rows. */
 @container (min-width: 720px) {
-  .fs-strip .fs-fact:first-child dd { font-size: 24px; }
+  .fs-strip .fs-fact:first-child dd { font-size: 21px; }
   .fs-cols-2 > .fs-list, .fs-cols-3 > .fs-list { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
   .fs-cols-3 > .fs-list { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr); }
   .fs-cols-2 .fs-fact, .fs-cols-3 .fs-fact { padding: 24px 24px 24px 0; border-top: 0; }
-  .fs-cols-2 .fs-fact + .fs-fact, .fs-cols-3 .fs-fact + .fs-fact { padding-left: 24px; border-left: 1px solid #CAD4CF; }
+  .fs-cols-2 .fs-fact + .fs-fact, .fs-cols-3 .fs-fact + .fs-fact { padding-left: 24px; border-left: 1px solid #E4E4E4; }
   .fs-cols-2 .fs-fact:last-child, .fs-cols-3 .fs-fact:last-child { padding-right: 0; }
 }
 
 /* ---- Panel: a figure beside ruled rows ---- */
-.fs-panel { display: flex; align-items: flex-start; gap: 16px; padding: 16px 0; border-top: 1px solid #1b1b1b; border-bottom: 1px solid #CAD4CF; }
+.fs-panel { display: flex; align-items: flex-start; gap: 16px; padding: 16px 0; border-top: 1px solid #1b1b1b; border-bottom: 1px solid #E4E4E4; }
 .fs-figure { flex: none; }
 .fs-rows { container-type: inline-size; flex: 1 1 0; min-width: 0; }
-.fs-rows dt { color: #A4533E; }
 .fs-rows .fs-fact:first-child { padding-top: 0; }
 .fs-rows .fs-fact:last-child { padding-bottom: 0; }
 /* One fact beside a tall figure sits at its middle, not under an empty band. */

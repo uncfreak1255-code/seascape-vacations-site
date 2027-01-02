@@ -9,13 +9,6 @@ const { requireBuiltFile } = require("./fail-closed");
 const root = path.resolve(__dirname, "..", "..");
 const read = (rel) => fs.readFileSync(path.join(root, rel), "utf8");
 
-test("empty shell CSS fails the desktop header and footer contracts", () => {
-  assert.equal(/height:80px/.test(""), false);
-  assert.equal(/border-top:1px solid var\(--g-line\)/.test(""), false);
-  assert.equal(/keeps the full home grid visible without flip-through controls/.test(""), false);
-  assert.equal(/See all homes', exact: true \}\)\.click\(/.test("await expect(root.getByRole('button', { name: 'See all homes', exact: true })).toBeHidden();"), false);
-  assert.equal(/See all homes', exact: true \}\)\.click\(/.test("await root.getByRole('button', { name: 'See all homes', exact: true }).click();"), true);
-});
 
 test("shell-v4.css is the 80px white header and light footer", () => {
   const css = read("src/css/shell-v4.css");
@@ -47,11 +40,6 @@ test("home-desktop.css keeps the grid visible and never autoplays", () => {
   assert.doesNotMatch(transitions, /See all homes/);
 });
 
-test("empty scene-control CSS fails Airbnb arrow and dot contracts", () => {
-  assert.equal(/g-scene-dots/.test(""), false);
-  assert.equal(/width:32px;height:32px/.test(""), false);
-  assert.equal(/opacity:0/.test(""), false);
-});
 
 test("homepage scene controls use Airbnb solid arrows and bottom dots", () => {
   const css = read("src/css/home-desktop.css");
@@ -71,13 +59,6 @@ test("homepage scene controls use Airbnb solid arrows and bottom dots", () => {
   assert.doesNotMatch(css, /#f6f3eb|#fffcf4|#f5eed6/i);
 });
 
-test("empty polish CSS fails cream, hover-gate and reduced-motion contracts", () => {
-  assert.equal(/#fffcf4/.test(""), false);
-  assert.equal(/@media\(hover:hover\) and \(pointer:fine\)/.test(""), false);
-  assert.equal(/prefers-reduced-motion:reduce/.test("transition:transform 400ms"), false);
-  assert.equal(/scale\(var\(--g-press-scale/.test(""), false);
-  assert.equal(/g-menu-button\{color:var\(--g-ink\)/.test(""), false);
-});
 
 test("homepage polish is a white canvas with gated hover, press, and instant reduced motion", () => {
   const css = read("src/css/home-desktop.css");

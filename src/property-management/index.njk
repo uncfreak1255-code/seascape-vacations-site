@@ -5,7 +5,7 @@ pageTitle: "Vacation Rental Property Management | Seascape Vacations"
 pageDescription: "Seascape manages pool homes in Bradenton and Sarasota. One local team lists, prices, hosts and cleans each home, pays you monthly, and answers the phone."
 pageAuthor: "Seascape Vacations Team"
 pageImage: "https://seascape-vacations.com/images/seascape-og-default.jpg"
-pageUpdated: "2026-12-14"
+pageUpdated: "2026-12-29"
 navActive: "owners"
 navButtonHref: "#owner-cta"
 navButtonLabel: "Revenue Review"
@@ -38,7 +38,7 @@ headExtra: |
     "name": "Vacation Rental Property Management | Seascape Vacations",
     "url": "https://seascape-vacations.com/property-management/",
     "description": "Owner-facing page: what Seascape does for a managed home, who answers the phone, the homes it manages, and how to request a 48-hour revenue review.",
-    "dateModified": "2026-12-14",
+    "dateModified": "2026-12-29",
     "author": { "@id": "https://seascape-vacations.com/#organization" },
     "about": [
       { "@type": "Thing", "name": "Vacation rental management" },
@@ -58,6 +58,7 @@ headExtra: |
   }
   </script>
 ---
+{% from "partials/ui-icon.njk" import uiIcon %}
 {% set homeCountWord = properties | length | numberWord %}
 {% set proofHome = properties | propertyBySlug("dockside-dreams") %}
 <div class="g-owner owner-hub" data-owner-page>
@@ -66,21 +67,22 @@ headExtra: |
       {% include "partials/owner-editorial-proof.njk" %}
       <div class="owner-copy">
         <h1 id="owner-title">Local vacation rental management</h1>
-        <p>{{ homeCountWord | capitalize }} homes. One local team. The two owners run it themselves, with no account manager in between.</p>
-        <div class="owner-actions">
-          <a class="g-button" href="#owner-cta" data-track-event="owner_primary_cta_click" data-page-slug="property-management" data-placement="hero">Request a revenue review</a>
-          <a class="owner-cost-link" href="#how-our-management-fee-works">See management fees</a>
-        </div>
-        <p class="owner-timing">A one-page review, usually within 48 hours.</p>
+        <p>{{ homeCountWord | capitalize }} homes. One local team. The two owners run it themselves.</p>
       </div>
+      <form class="owner-address" action="#owner-cta" data-owner-address>
+        <label for="owner-address">Request a revenue review</label>
+        <div>
+          <input id="owner-address" type="text" autocomplete="street-address" placeholder="Address or listing link">
+          <button class="g-button" type="submit" aria-label="Continue to request a revenue review" data-track-event="owner_primary_cta_click" data-page-slug="property-management" data-placement="hero" aria-haspopup="dialog"><span class="owner-continue">Continue</span>{{ uiIcon("chevron-right") }}</button>
+        </div>
+      </form>
     </div>
   </section>
   <div class="owner-content">
     <div data-review-panel>
       <aside class="g-owner-review" id="owner-cta" aria-labelledby="owner-review-title">
-        <p class="g-label">48-hour revenue review</p>
-        <h2 id="owner-review-title">Send us your listing. We send back a one-page review.</h2>
-        <p class="g-owner-review-intro">Three quick details. Sawyer or Patrick reads your request and sends back a one-page review.</p>
+        <h2 id="owner-review-title">Send us your listing</h2>
+        <p class="g-owner-review-intro">Sawyer or Patrick reads your request. You get a one-page review, usually within 48 hours.</p>
         <form class="g-owner-form" name="owner-revenue-teardown" method="POST" action="/property-management/revenue-review-requested/" enctype="multipart/form-data" data-netlify="true" data-netlify-recaptcha="true" netlify-honeypot="bot-field" data-track-form="owner" data-form-start-event="owner_form_start" data-form-submit-event="owner_form_submit" data-skip-global-submit-track="true" data-page-slug="property-management" data-source-page-slug="property-management" data-market="florida-gulf-coast" data-form-placement="hero-review-panel">
           <input type="hidden" name="form-name" value="owner-revenue-teardown">
           <input type="hidden" name="page_slug" value="property-management">
@@ -101,43 +103,31 @@ headExtra: |
             <a class="g-owner-hero-phone" href="tel:+19417048545" data-track-event="owner_phone_click" data-page-slug="property-management" data-placement="hero-call-text">Prefer to call or text? (941) 704-8545</a>
           </div>
         </form>
-        <p class="g-owner-review-foot">If something is missing we will ask for it rather than fill in the blanks.</p>
       </aside>
     </div>
-    {% include "partials/owner-hub-why.njk" %}
+    <section id="homes" aria-labelledby="homes-title">
+      <h2 id="homes-title">The homes we manage</h2>
+      <ul class="owner-homes" tabindex="0" aria-label="Homes we manage">
+        {% for property in properties | reverse %}
+          <li><a href="{{ property.pageUrl }}"><img src="{{ property.photography.photos[0].src | replace('.webp', '-480.webp') }}" width="480" height="320" alt="" loading="lazy" decoding="async">{{ property.name }}<span>{{ property.city }}</span></a></li>
+        {% endfor %}
+      </ul>
+    </section>
     <section id="what-we-do" aria-labelledby="what-we-do-title">
       <h2 id="what-we-do-title">What we do for your home</h2>
       {% include "partials/owner-hub-service-rows.njk" %}
     </section>
-    <section id="homes" aria-labelledby="homes-title">
-      <h2 id="homes-title">The homes we manage</h2>
-      <details>
-        <summary>See all {{ homeCountWord }} homes</summary>
-        {% for property in properties %}
-          <a class="owner-link" href="{{ property.pageUrl }}">{{ property.name }} · {{ property.city }}</a>
-        {% endfor %}
-        <a class="owner-link" href="/properties/">Compare homes</a>
-      </details>
-    </section>
     {% include "partials/owner-fee-section.njk" %}
-    <section id="review" aria-labelledby="review-title">
-      <h2 id="review-title">What would we change about your listing?</h2>
-      <p>Send the listing link or the address, and a sentence on what feels off. Sawyer or Patrick reads it. Back comes a one-page review of what deserves a second look and what we would check next, usually within 48 hours.</p>
-      <a class="g-button" href="#owner-cta" data-track-event="owner_primary_cta_click" data-page-slug="property-management" data-placement="review-section">Request a revenue review</a>
-      <a class="owner-link" href="tel:+19417048545" data-track-event="owner_phone_click" data-page-slug="property-management" data-placement="review-section">Prefer to talk first? (941) 704-8545</a>
-    </section>
     <section id="faq" aria-labelledby="faq-title">
-      <h2 id="faq-title">What Gulf Coast owners usually ask first</h2>
+      <h2 id="faq-title">Questions</h2>
+      <div>
+      {% include "partials/owner-hub-why.njk" %}
       {% include "partials/owner-management-faq.njk" %}
-      {% include "partials/owner-hub-wave1-faq.njk" %}
-    </section>
-    <section id="guides" aria-labelledby="guides-title">
-      <h2 id="guides-title">Owner guides</h2>
-      <a class="owner-link" href="/property-management/vacation-rental-management-fees-florida/">How management fees work</a>
-      <a class="owner-link" href="/property-management/switch-vacation-rental-management-company/">Switching property managers</a>
       <details>
-        <summary>More owner guides</summary>
-        <a class="owner-link" href="/property-management/#pricing">What cuts into owner income</a>
+        <summary>Owner guides</summary>
+        <div id="guides">
+        <a class="owner-link" href="/property-management/vacation-rental-management-fees-florida/">How management fees work</a>
+        <a class="owner-link" href="/property-management/switch-vacation-rental-management-company/">Switching property managers</a>
         <a class="owner-link" href="/research/owner-fee-revenue-leak-benchmark-2026/">Airbnb host fees vs card processing</a>
       <div class="g-owner-index">
         {% include "partials/owner-hub-operations-links.njk" %}
@@ -156,9 +146,17 @@ headExtra: |
           </ol>
         </div>
       </div>
+        </div>
       </details>
+      </div>
     </section>
-    <a class="g-button" href="#owner-cta" data-track-event="owner_primary_cta_click" data-page-slug="property-management" data-placement="guides">Request a revenue review</a>
+    <section id="review" aria-labelledby="review-title">
+      <h2 id="review-title">Have us read your listing</h2>
+      <div class="owner-actions">
+        <a class="g-button" href="#owner-cta" data-track-event="owner_primary_cta_click" data-page-slug="property-management" data-placement="review-section">Request a revenue review</a>
+        <a class="owner-call-link" href="tel:+19417048545" data-track-event="owner_phone_click" data-page-slug="property-management" data-placement="review-section">Prefer to talk first? (941) 704-8545</a>
+      </div>
+    </section>
   </div>
 </div>
 

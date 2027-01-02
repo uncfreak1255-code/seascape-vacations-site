@@ -29,7 +29,7 @@ eleventyExcludeFromCollections: true
     "home_calendar_query": "{{ site.url }}/.netlify/functions/booking-availability?home=<slug>",
     "maximum_nights": 60,
     "home_slugs": [{% for property in properties %}{{ property.slug | json | safe }}{% if not loop.last %}, {% endif %}{% endfor %}],
-    "returns": "Date-range query: one entry per home with slug, bookable (true or false), reason (booked, minimum-stay, closed-arrival or closed-departure when not bookable) and minimumStay. Home query: that home's nights with open, checkIn, checkOut and minimumStay.",
+    "returns": "A date range returns each home's slug, bookable (true or false) and reason (booked, minimum-stay, maximum-stay, closed-arrival or closed-departure when unavailable). A home calendar returns open, checkIn and checkOut for each date. Both include minimumStay and, when provided, maximumStay in nights for that arrival. The site checks up to 60 nights even if the home allows more.",
     "prices": "Does not return prices or totals. The booking page calculates the complete total for the dates and guest count.",
     "freshness": "Read from the booking calendar and cached for up to 3 minutes. A bookable result does not hold or reserve a home.",
     "errors": "400 invalid-dates, range-too-long or unknown-home; 503 calendar-unavailable. On 503, use the home's booking page."

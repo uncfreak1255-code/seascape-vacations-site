@@ -1,6 +1,7 @@
 # Brief: Shared stay collections on Waterline
 
-- lifecycle: active
+- lifecycle: completed
+- completion or successor: Source merged in #856.
 - approved scope: Sawyer approved the guide-first browse preview on November 2, 2026, then authorized PR, normal publication and live verification. Preserve original copy, SEO, booking links and host identities; no paid checks or manual early publish. Earlier preview-only holds are superseded.
 - owner: Codex chat 01a18dda-ff9c-73e3-8451-d3f1e9e059ee, sole writer and eventual merger; worktree .worktrees/stay-waterline, branch codex/stay-waterline, base 696f0abf185630596d01a50554f6747cc66602c2.
 - persona: Guest comparing real Bradenton/Sarasota homes and their trip tradeoffs before opening property details.
@@ -119,3 +120,13 @@ Run release verification, visual floors and native screenshot gates, refreshing
 intentional baselines only via the existing workflow after inspected proof.
 
 Historical preview checkpoints are retained in [preview history](../design/stay-waterline/preview-history.md). Earlier publication holds there were superseded by the November 2 approval above.
+
+## December 29 performance follow-up (#1380)
+
+In `src/_data/staysPages.js`, match the Bradenton, beach house and Easter collections to the same local photo. On those pages, the browser waited
+for the same Dockside Dreams photo from the booking CDN. Use the site's
+copy for the visible hero and its preload only when the source URL matches.
+Keep the existing social image, text, layout, navigation and booking links.
+The rendered check in `scripts/enforcement/stay-hero-local.test.js` verifies
+photo identity and the shared URL. Compare cold phone and desktop loads
+against the December 29 live measurements in #1380 after publication.
