@@ -119,6 +119,14 @@ html .guest-site .g-home-owners{gap:32px;grid-template-columns:1fr}
 .g-home-owner-photo img{height:280px}
 }
 }
+/* Tablet homepage search: 20px field padding clips mm/dd/yyyy at 701px and "Choose group size" through 800px. */
+@media not all and (max-width:700px){
+@media(max-width:900px){
+.g-home-trip .g-trip-form>div{padding:8px 6px}
+.g-home-trip .g-trip-form select{font-size:13px}
+.g-home-trip .g-trip-form .g-button{padding:0 16px}
+}
+}
 @media(prefers-reduced-motion:reduce){
 .g-scene-photo,.g-scene-caption,html .guest-site .g-home .ts-chip,html .guest-site .g-home .g-postcard-photo img,.g-scene-controls button,.g-scene-controls button>span{transition:none!important}
 html .guest-site .g-home .g-postcard:hover .g-postcard-photo img,html .guest-site .g-home .ts-chip:active,.g-scene-controls button:active>span{transform:none}
