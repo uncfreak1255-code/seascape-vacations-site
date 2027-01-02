@@ -40,6 +40,12 @@ function machineArgs(jobName) {
 function listJob(jobName) {
   return machineArgs(jobName).flatMap((args) => {
     const tests = listTests(args);
+    if (jobName === FUNCTIONAL && tests.some(({ file, key }) =>
+      key.startsWith("mobile-chromium ") &&
+      ["property-phone-booking.spec.js", "guide-card-tracking.spec.js"].includes(file)
+    )) {
+      assert.ok(args.includes("--shard=3/3"), "keep mobile price and guide checks on the macOS shard");
+    }
     assert.ok(tests.length > 0, `${jobName} ${args.join(" ")} selects no tests`);
     return tests;
   });

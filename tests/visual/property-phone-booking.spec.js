@@ -201,6 +201,8 @@ test.describe('phone', () => {
         await page.setViewportSize({ width, height });
         await visit(page, trip(50, 53, Math.min(guests, 4)), { home: '/properties/' + slug + '/', quote: { total: 10813.42, beforeTax: 9569.4 } });
         await expect(bar(page)).toContainText('$10,813.42 Total with taxes');
+        await page.evaluate(async () => { await document.fonts.ready; });
+        await expect(bar(page)).toBeVisible();
         const price = bar(page).locator('.g-price-line').last();
         const fits = await price.evaluate(el => {
           const text = document.createRange();
@@ -211,8 +213,16 @@ test.describe('phone', () => {
             bounds.left >= 0 && bounds.right <= button.getBoundingClientRect().left;
         });
         expect(fits).toBe(true);
-        const line = await page.locator('[data-line-guests]').boundingBox();
-        expect(line.y + line.height).toBeLessThanOrEqual((await bar(page).boundingBox()).y);
+        // Read both edges in one frame, after the sticky bar has appeared.
+        const line = page.locator('[data-line-guests]');
+        await expect(line).toBeVisible();
+        const [guestsBottom, barTop] = await page.evaluate(() => {
+          const guests = document.querySelector('[data-line-guests]').getBoundingClientRect();
+          const sticky = document.querySelector('.g-mobile-booking').getBoundingClientRect();
+          return [guests.bottom, sticky.top];
+        });
+        expect(guestsBottom).toBeGreaterThan(0);
+        expect(guestsBottom).toBeLessThanOrEqual(barTop);
         expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
         await page.unrouteAll();
       }

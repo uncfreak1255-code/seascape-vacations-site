@@ -16,7 +16,7 @@ const day = (page, n) => dates(page).locator(`.g-cal-day[data-date="${plus(t, n)
 const openSheets = page => page.locator('dialog[open]');
 // history.go() answers a moment later, so a Back pressed by the test waits for the page's own step first.
 const backStep = page => page.evaluate(() => (history.state && history.state.gSheet) || 0);
-const back = page => page.evaluate(() => history.back());
+const back = page => page.goBack({ waitUntil: 'commit' });
 const tripInUrl = page => page.evaluate(() => { const q = new URLSearchParams(location.search); return [q.get('arrive'), q.get('depart'), q.get('guests')]; });
 
 async function calendar(page, reply = route => route.fulfill({ json: bookedCalendar() })) {
