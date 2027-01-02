@@ -53,7 +53,7 @@ const {
 } = require("../../netlify/functions/guest-email-capture");
 const {
   handleGuestEmailCaptureMetricsRequest
-} = require("../../netlify/functions/_guest-metrics-read");
+} = require("../../netlify/lib/signup-metrics");
 const {
   handleGuestCaptureRetries
 } = require("../../netlify/functions/guest-email-capture-retry");
@@ -1361,7 +1361,7 @@ test("guest email capture returns stored false when metrics read fails after Mai
 
 test("guest email capture metrics endpoint initializes blobs lambda compatibility before calling getStore", () => {
   const metricsHandler = fs.readFileSync(
-    path.join(projectRoot, "netlify", "functions", "_guest-metrics-read.js"),
+    path.join(projectRoot, "netlify", "lib", "signup-metrics.js"),
     "utf8"
   );
   const captureHandler = fs.readFileSync(
@@ -1421,9 +1421,9 @@ test("guest capture metrics endpoint falls back to the owner metrics token", asy
   process.env.OWNER_LEAD_METRICS_TOKEN = "owner-secret";
   delete process.env.GUEST_EMAIL_CAPTURE_METRICS_TOKEN;
 
-  const metricsModulePath = require.resolve("../../netlify/functions/_guest-metrics-read");
+  const metricsModulePath = require.resolve("../../netlify/lib/signup-metrics");
   delete require.cache[metricsModulePath];
-  const { handleGuestEmailCaptureMetricsRequest } = require("../../netlify/functions/_guest-metrics-read");
+  const { handleGuestEmailCaptureMetricsRequest } = require("../../netlify/lib/signup-metrics");
 
   const response = await handleGuestEmailCaptureMetricsRequest(
     {
@@ -1452,9 +1452,9 @@ test("guest capture metrics endpoint logs missing token configuration", async ()
   delete process.env.OWNER_LEAD_METRICS_TOKEN;
   delete process.env.GUEST_EMAIL_CAPTURE_METRICS_TOKEN;
 
-  const metricsModulePath = require.resolve("../../netlify/functions/_guest-metrics-read");
+  const metricsModulePath = require.resolve("../../netlify/lib/signup-metrics");
   delete require.cache[metricsModulePath];
-  const { handleGuestEmailCaptureMetricsRequest } = require("../../netlify/functions/_guest-metrics-read");
+  const { handleGuestEmailCaptureMetricsRequest } = require("../../netlify/lib/signup-metrics");
   const errorLogs = patchConsoleMethod("error");
 
   try {
@@ -1482,9 +1482,9 @@ test("guest capture metrics endpoint logs missing token configuration", async ()
 test("guest capture metrics endpoint logs unauthorized reads", async () => {
   process.env.GUEST_EMAIL_CAPTURE_METRICS_TOKEN = "guest-secret";
 
-  const metricsModulePath = require.resolve("../../netlify/functions/_guest-metrics-read");
+  const metricsModulePath = require.resolve("../../netlify/lib/signup-metrics");
   delete require.cache[metricsModulePath];
-  const { handleGuestEmailCaptureMetricsRequest } = require("../../netlify/functions/_guest-metrics-read");
+  const { handleGuestEmailCaptureMetricsRequest } = require("../../netlify/lib/signup-metrics");
   const warningLogs = patchConsoleMethod("warn");
 
   try {

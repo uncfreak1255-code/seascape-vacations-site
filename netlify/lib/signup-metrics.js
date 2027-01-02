@@ -5,8 +5,8 @@ const {
   getGuestEmailCaptureBlobsConfig,
   readAuthToken,
   readGuestEmailCaptureMetrics
-} = require("./_guest-email-capture-metrics");
-const { readGuestCaptureRejections } = require("./_guest-capture-rejection-metrics");
+} = require("../functions/_guest-email-capture-metrics");
+const { readGuestCaptureRejections } = require("../functions/_guest-capture-rejection-metrics");
 
 const GUEST_EMAIL_CAPTURE_METRICS_TOKEN =
   process.env.GUEST_EMAIL_CAPTURE_METRICS_TOKEN ||

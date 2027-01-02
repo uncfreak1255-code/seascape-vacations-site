@@ -1,4 +1,4 @@
-import reader from "./_guest-metrics-read.js";
+import reader from "../lib/signup-metrics.js";
 
 // Netlify's native Functions API supplies the uncached Blobs endpoint.
 export default async function signupMetrics(request, context) {
