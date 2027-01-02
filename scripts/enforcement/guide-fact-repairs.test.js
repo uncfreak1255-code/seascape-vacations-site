@@ -14,7 +14,9 @@ test('airport estimates identify one destination and agree across cards and tabl
   }
   assert.doesNotMatch(source, /just 25 minutes|20 miles \/ ~25|55 miles|60-75 min/);
   assert.match(source, /without traffic/);
-  assert.match(source, /2026-11-16/);
+  assert.match(source, /2026-12-14/);
+  assert.doesNotMatch(source, /amiexplorer\.com\/know/);
+  assert.match(source, /openstreetmap\.org\/directions/);
 });
 
 test('named guide guarantees cannot survive in prose or structured answers', () => {
