@@ -1,38 +1,34 @@
-const { connectLambda, getStore } = require("@netlify/blobs");
 const {
   GUEST_EMAIL_CAPTURE_STORE_NAME,
   formatGuestEmailCaptureSummary,
   getGuestEmailCaptureBlobsConfig,
   readAuthToken,
   readGuestEmailCaptureMetrics
-} = require("./_guest-email-capture-metrics");
-const { readGuestCaptureRejections } = require("./_guest-capture-rejection-metrics");
+} = require("../functions/_guest-email-capture-metrics");
+const { readGuestCaptureRejections } = require("../functions/_guest-capture-rejection-metrics");
 
 const GUEST_EMAIL_CAPTURE_METRICS_TOKEN =
   process.env.GUEST_EMAIL_CAPTURE_METRICS_TOKEN ||
   process.env.OWNER_LEAD_METRICS_TOKEN;
 
-function resolveReadableStore(event, candidateStore) {
+function resolveReadableStore(event, candidateStore, sdk) {
   if (candidateStore && typeof candidateStore.get === "function") {
     return candidateStore;
   }
 
+  const { connectLambda, getStore } = sdk;
   const explicitConfig = getGuestEmailCaptureBlobsConfig();
   if (explicitConfig) {
     return getStore(explicitConfig);
   }
 
-  // The SDK prefers this per-runtime context over the Lambda compatibility
-  // environment. Without it, reconnect on every invocation so cached Lambda
-  // credentials cannot select the preceding request's store.
-  if (globalThis.netlifyBlobsContext) {
-    return getStore(GUEST_EMAIL_CAPTURE_STORE_NAME);
-  }
-  connectLambda(event);
+  // Native requests get the SDK's full context, including the uncached URL.
+  // Only a legacy invocation provides a Lambda payload to reconnect.
+  if (event.blobs && !globalThis.netlifyBlobsContext) connectLambda(event);
   return getStore(GUEST_EMAIL_CAPTURE_STORE_NAME);
 }
 
-async function handleGuestEmailCaptureMetricsRequest(event, _context, injectedStore) {
+async function handleGuestEmailCaptureMetricsRequest(event, _context, injectedStore, sdk = require("@netlify/blobs")) {
   if (event.httpMethod !== "GET") {
     return { statusCode: 405, body: "Method Not Allowed" };
   }
@@ -51,7 +47,7 @@ async function handleGuestEmailCaptureMetricsRequest(event, _context, injectedSt
   }
 
   try {
-    const store = resolveReadableStore(event, injectedStore);
+    const store = resolveReadableStore(event, injectedStore, sdk);
     const [metrics, rejections] = await Promise.all([
       readGuestEmailCaptureMetrics(store),
       readGuestCaptureRejections(store)
@@ -84,9 +80,4 @@ async function handleGuestEmailCaptureMetricsRequest(event, _context, injectedSt
   }
 }
 
-async function handler(event, context) {
-  return handleGuestEmailCaptureMetricsRequest(event, context);
-}
-
 exports.handleGuestEmailCaptureMetricsRequest = handleGuestEmailCaptureMetricsRequest;
-exports.handler = handler;
