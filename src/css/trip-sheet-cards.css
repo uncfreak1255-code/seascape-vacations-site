@@ -20,3 +20,7 @@
   html .guest-site .ts-chip:focus-visible,html .guest-site .catalog-page .catalog-filter:focus-visible{outline:none}
   html .guest-site .ts-chip:focus-visible::before,html .guest-site .catalog-page .catalog-filter:focus-visible::before{outline:2px solid var(--g-ink);outline-offset:2px}
 }
+/* 320px phones: two date columns clip the native mm/dd/yyyy placeholder. Stack the fields so each one can show the full hint. */
+@media(max-width:360px){
+  .guest-site .ts-dialog .g-trip-form,.guest-site .ts-dialog #catalog-trip-form{grid-template-columns:minmax(0,1fr)}
+}
