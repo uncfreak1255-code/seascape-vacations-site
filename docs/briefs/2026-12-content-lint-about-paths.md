@@ -22,6 +22,7 @@
 
 | Field | Evidence |
 | --- | --- |
+| OpenSEO evidence | skipped: voice repair that removes banned reader words; no title, heading, or ranking target changes |
 | Target query family | seascape vacations about; local vacation rental manager |
 | Searcher intent | Confirm who operates the homes and how a stay is handled |
 | Current Seascape URL | `/about-us/` |
