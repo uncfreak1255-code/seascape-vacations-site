@@ -153,10 +153,8 @@ test("an FAQ answer about parking at Bean Point carries the swim warning", () =>
     assert.equal(parkingWithoutWarning(wrap(bare)).length, 1, wrap(bare));
     assert.deepEqual(parkingWithoutWarning(wrap(warned)), []);
   }
-  // These answers on two other pages predate this rule. Remove each one when its page gets the warning.
-  const known = ["_data/seoPages.json: Our nearest properties are 15", "guides/bradenton-vs-sarasota-beaches/index.html: Bean Point at the northern tip"];
   const found = files(SRC).flatMap((f) => parkingWithoutWarning(fs.readFileSync(f, "utf8")).map((a) => `${path.relative(SRC, f)}: ${a}`));
-  assert.deepEqual(found.filter((a) => !known.some((k) => a.startsWith(k))), []);
+  assert.deepEqual(found, []);
 });
 
 test("guide copy in src/_data is read, and a bad sentence there is caught", () => {
