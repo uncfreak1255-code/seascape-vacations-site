@@ -8,7 +8,11 @@ const PUBLIC_CONTENT_PATTERNS = [
   /^src\/property-management\/.+\.njk$/i,
   /^src\/stays\/.+\.njk$/i,
   /^src\/index\.njk$/i,
-  /^src\/reviews\/.+\.njk$/i
+  /^src\/reviews\/.+\.njk$/i,
+  /^src\/about-us\/.+\.njk$/i,
+  /^src\/guest-support\/.+\.njk$/i,
+  /^src\/services\/.+\.njk$/i,
+  /^src\/404\.njk$/i
 ];
 
 const ALWAYS_SCANNED_PUBLIC_COPY_PATH_PATTERNS = [

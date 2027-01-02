@@ -16,7 +16,10 @@ const BANNED = [
   "routed through",
   "OTA drag",
   "rate power",
-  "fee stack"
+  "fee stack",
+  "cleaner handoffs",
+  "a hand-off plan",
+  "a nearby water proxy"
 ];
 
 test("each funnel-mechanics, meta-commentary and owner shorthand phrase is banned", () => {
