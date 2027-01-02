@@ -156,6 +156,9 @@ Search Console, web, final data, 2026-11-29 to 2026-12-26, read 2026-12-29
 - #1351, merged 2026-12-31 UTC, matched FAQ markup to visible answers on the AMI vs
   Siesta Key, weather, pet-friendly and Sarasota area guides. Treat a shift on
   those guides the same way.
+- #1328 rebuilt the AMI beaches guide (live 2026-12-31, settling until 2027-01-28).
+  This change repoints its links to retired pages (Settle-Override: link repair
+  only), so treat a shift on that guide as confounded.
 - January is peak planning season, so impressions may rise everywhere; the
   control covers that only partly.
 
