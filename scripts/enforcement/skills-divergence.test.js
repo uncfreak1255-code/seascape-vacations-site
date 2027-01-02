@@ -75,11 +75,6 @@ const DESCRIPTION_TRIGGERS = {
     "CTR",
     "page intent"
   ],
-  "site-architecture": [
-    "site architecture",
-    "visual sitemaps",
-    "excludes XML sitemaps"
-  ],
   "seascape-content": [
     "visible words",
     "CONTENT.md"
