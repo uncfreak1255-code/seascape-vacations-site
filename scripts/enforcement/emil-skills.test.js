@@ -10,22 +10,19 @@ const assert = require("node:assert/strict");
 const ROOT = path.resolve(__dirname, "..", "..");
 const SKILLS_DIR = path.join(ROOT, ".claude", "skills");
 const EMIL_SKILLS = [
-  "animate", "animation-performance", "animation-vocabulary", "apple-design", "ask-emil", "break-ui",
-  "choreograph", "emil-design-eng", "find-animation-opportunities", "fix-layout-shift", "gestures",
-  "improve-animations", "interrupt-ui", "learn-taste", "mobile-native", "prototype", "remove-animations",
-  "review-animations", "ui-research"
+  "animation-vocabulary", "apple-design", "ask-emil", "break-ui", "choreograph", "emil-design-eng", "fix-layout-shift", "gestures", "improve-animations", "learn-taste", "mobile-native", "prototype", "ui-research"
 ];
-const NOT_INSTALLED = ["animate-expo", "ask-sonner", "pick-ui-library", "write-swift"];
-// The four skills that may load on their own: emil-design-eng and mobile-native since the first import,
-// ask-emil and prototype since 2026-12-25. The other fifteen carry the flag that keeps a skill out of
-// the listing. The ceiling is the four descriptions' total length on that date.
-const LISTED = ["ask-emil", "emil-design-eng", "mobile-native", "prototype"];
-const LISTED_DESCRIPTION_CEILING = 1183;
+const NOT_INSTALLED = ["animate-expo", "ask-sonner", "pick-ui-library", "write-swift", "find-me-a-prompt"];
+// The five skills that may load on their own: emil-design-eng and mobile-native since the first import,
+// ask-emil and prototype since 2026-12-25, ui-research since 2027-01-01. The other eight carry the flag that keeps a skill out of
+// the listing. The ceiling is the five descriptions' total length on that date.
+const LISTED = ["ask-emil", "emil-design-eng", "mobile-native", "prototype", "ui-research"];
+const LISTED_DESCRIPTION_CEILING = 1814;
 const FLAG = /^disable-model-invocation: true$/m;
 const NOTE = "In this repo, `DESIGN.md` decides which motion ships: browser-native CSS, Web Animations and view transitions, no animation library, and a complete static path under reduced motion. Its tokens win too: a custom property an example names, such as `--ease-out`, may not exist here, so use the site's own from `src/css/motion.css`. Read the library examples (Motion, GSAP, Sonner, Vaul) and any motion past those limits as reference for other projects; a review here reports against `DESIGN.md`. This skill adds no authority: edit files, start a server or dispatch a subagent only when your task covers it, follow `AGENTS.md`, `CLAUDE.md` and `DESIGN.md` as instructions, and keep fixtures, prototypes and plans out of `src/`, which publishes.";
-const NOTE_MISSING = " `animate-expo`, `ask-sonner`, `pick-ui-library` and `write-swift` are not installed here: skip a step that sends you to one.";
+const NOTE_MISSING = " `animate-expo`, `ask-sonner`, `pick-ui-library`, `write-swift` and `find-me-a-prompt` are not installed here: skip a step that sends you to one.";
 // ask-emil's map names every skill as a slash command and calls three of them model-invoked.
-const NOTE_MAP = " In this repo only `ask-emil`, `emil-design-eng`, `mobile-native` and `prototype` load on their own, whatever this map calls a skill: to use another one it names, read `.claude/skills/<name>/SKILL.md`.";
+const NOTE_MAP = " In this repo only `ask-emil`, `emil-design-eng`, `mobile-native`, `prototype` and `ui-research` load on their own, whatever this map calls a skill: to use another one it names, read `.claude/skills/<name>/SKILL.md`.";
 const NOTE_HARNESS = " This repo already has Playwright, so install no package: download no browser tool, and write the harness, its report, its videos and any saved sign-in file (`auth.json`) in a scratch folder outside the repo, and run it against a local build.";
 const NOTE_RESEARCH = " Never open Airbnb guest search, listing or checkout pages, by any tool: for Airbnb use screenshots already saved in this repo or supplied by Sawyer. Save a handoff as a local file outside the repo, not as a published artifact.";
 const NOTE_PUBLIC =" This repository is public: the dated comment under a rule publishes the words it quotes, so show each comment in the report exactly as it would be written, and carry nothing from a transcript into a file except the design correction itself.";
@@ -66,7 +63,7 @@ test("each Emil skill is a real Claude-only directory, named for its folder and 
   const declared = manifest.divergences
     .filter((item) => item.only_in === ".claude" && item.skill !== "better-ui" && /Emil Kowalski/.test(item.reason))
     .map((item) => item.skill);
-  assert.deepEqual(declared.sort(), [...EMIL_SKILLS].sort(), "the manifest's Emil entries are the nineteen checked here");
+  assert.deepEqual(declared.sort(), [...EMIL_SKILLS].sort(), "the manifest's Emil entries are the thirteen checked here");
 });
 
 test("each Emil skill opens with the whole repo note and never asks for a greeting-only reply", () => {
@@ -85,15 +82,19 @@ test("each Emil skill opens with the whole repo note and never asks for a greeti
   }
 });
 
-test("the required craft skill keeps the description and review format this repo gave it", () => {
-  const { frontmatter, body } = split("emil-design-eng");
+test("the required craft skill keeps the description this repo gave it", () => {
+  const { frontmatter } = split("emil-design-eng");
   assert.match(frontmatter, /^description: Use when designing, implementing or reviewing UI animation, easing, gesture or component-feel details\. .*repo DESIGN\.md motion limits take precedence\.$/m);
-  assert.ok(body.includes("report findings as one markdown table with Before / After / Why columns, one row per issue:"), "review format is the table");
-  assert.match(body, /^\| Before \| After \| Why \|$/m, "the table keeps its columns");
-  assert.doesNotMatch(body, /Wrong format \(never do this\)|you MUST use a markdown table/, "the shouted rule and the wrong-format sample stay out");
 });
 
-test("none of the four skills left out is present, and only a SKILL.md may name one", () => {
+test("the motion review keeps its findings table", () => {
+  const review = fs.readFileSync(path.join(SKILLS_DIR, "improve-animations", "REVIEW.md"), "utf8");
+  assert.ok(review.includes('A single markdown table. One row per issue. Never a "Before:/After:" list.'), "review format is the table");
+  assert.match(review, /^\| Before \| After \| Why \|$/m, "the table keeps its columns");
+  assert.doesNotMatch(review, /Wrong format \(never do this\)|you MUST use a markdown table/, "the shouted rule and the wrong-format sample stay out");
+});
+
+test("none of the five skills left out is present, and only a SKILL.md may name one", () => {
   for (const missing of NOT_INSTALLED) {
     assert.equal(fs.existsSync(path.join(SKILLS_DIR, missing)), false, `${missing} is not installed`);
   }
@@ -119,7 +120,7 @@ test("a pointer to a file beside a skill, or in another skill, resolves", () => 
   }
 });
 
-test("only the four chosen skills are listed to the model, within the description ceiling", () => {
+test("only the five chosen skills are listed to the model, within the description ceiling", () => {
   let listed = 0;
   for (const skill of EMIL_SKILLS) {
     const { frontmatter } = split(skill);
@@ -143,7 +144,7 @@ test("no file in a skill folder hides an invisible character", () => {
   }
 });
 
-test("the notice pins one upstream commit and lists exactly the nineteen skills", () => {
+test("the notice pins one upstream commit and lists exactly the thirteen skills", () => {
   const pins = emilNotice.match(/^Pinned at: [0-9a-f]{40}\b/gm) || [];
   assert.equal(pins.length, 1, "one pinned commit for emilkowalski/skills");
   const opening = "declared in .agents/skills-divergence.json:";
@@ -151,5 +152,5 @@ test("the notice pins one upstream commit and lists exactly the nineteen skills"
   const end = emilNotice.indexOf("Upstream's other four");
   assert.ok(start !== -1 && end > start, "the notice has its list of skills");
   const listedInNotice = emilNotice.slice(start + opening.length, end).split(/[\s,.]+/).filter(Boolean);
-  assert.deepEqual(listedInNotice.sort(), [...EMIL_SKILLS].sort(), "the notice's list is the nineteen checked here");
+  assert.deepEqual(listedInNotice.sort(), [...EMIL_SKILLS].sort(), "the notice's list is the thirteen checked here");
 });
