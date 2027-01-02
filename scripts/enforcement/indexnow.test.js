@@ -16,8 +16,8 @@ const {
   parseSitemapUrls,
   selectUrlsByLastmod,
   submitBatches
-} = require("../indexnow/lib");
-const { runIndexNow } = require("../../plugins/indexnow");
+} = require("../../plugins/indexnow/lib");
+const { runIndexNow } = require("../../plugins/indexnow/runner");
 
 const projectRoot = path.resolve(__dirname, "..", "..");
 const keyFile = path.join(projectRoot, "src", `${DEFAULT_KEY}.txt`);
