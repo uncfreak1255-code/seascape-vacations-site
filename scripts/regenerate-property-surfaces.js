@@ -102,10 +102,14 @@ function renderPropertySummary(property) {
   return `${bedrooms}BR/${bathrooms}BA in ${property.city || "Bradenton"}${amenityPhrase}, sleeps ${guests}`;
 }
 
+const LLMS_PROPERTIES_HUB =
+  "- [Bradenton and Sarasota Vacation Rentals](https://seascape-vacations.com/properties/): Hub for the current Seascape homes with listing-specific features, capacity, and booking links";
+
 function generateLlmsPropertiesBlock(properties) {
   return [
     "## Properties",
     "",
+    LLMS_PROPERTIES_HUB,
     ...properties.map((property) => {
       return `- [${property.name}](https://seascape-vacations.com/properties/${property.slug}/): ${renderPropertySummary(property)}`;
     }),

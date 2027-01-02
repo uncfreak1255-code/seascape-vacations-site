@@ -229,6 +229,10 @@ module.exports = function(eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ "src/_redirects": "_redirects" });
   eleventyConfig.addPassthroughCopy({ "src/llms.txt": "llms.txt" });
   eleventyConfig.addPassthroughCopy({ "src/robots.txt": "robots.txt" });
+  // IndexNow ownership key (public by design): https://www.indexnow.org/documentation
+  eleventyConfig.addPassthroughCopy({
+    "src/e2d90a819ed5456a8cd4a51bfebaf8d1.txt": "e2d90a819ed5456a8cd4a51bfebaf8d1.txt"
+  });
   eleventyConfig.addPassthroughCopy({ "src/assets": "assets" });
 
   eleventyConfig.on("eleventy.after", () => {
@@ -236,7 +240,11 @@ module.exports = function(eleventyConfig) {
     for (const [source, target] of [
       [path.join(root, "src", "_redirects"), path.join(root, "_site", "_redirects")],
       [path.join(root, "src", "llms.txt"), path.join(root, "_site", "llms.txt")],
-      [path.join(root, "src", "robots.txt"), path.join(root, "_site", "robots.txt")]
+      [path.join(root, "src", "robots.txt"), path.join(root, "_site", "robots.txt")],
+      [
+        path.join(root, "src", "e2d90a819ed5456a8cd4a51bfebaf8d1.txt"),
+        path.join(root, "_site", "e2d90a819ed5456a8cd4a51bfebaf8d1.txt")
+      ]
     ]) {
       if (fs.existsSync(source)) {
         fs.copyFileSync(source, target);
