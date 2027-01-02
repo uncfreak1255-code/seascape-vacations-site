@@ -213,6 +213,8 @@ test.describe('AMI area native navigation', () => {
 test("Best-time AMI Oasis card and Hostaway handoff dispatch the same guide click ID", async ({ page, context }) => {
   const received = await interceptGuideTracking(context);
   await page.goto(timingGuide);
+  // The card sits in the winter section, which starts closed.
+  await page.getByText("Peak Season: December Through April", { exact: true }).click();
   await page.locator(guideCard + '[data-property-slug="the-oasis"]').click();
   await expect(page).toHaveURL(/\/properties\/the-oasis\//);
   const clickId = new URL(page.url()).searchParams.get("sv_guide_click_id");
