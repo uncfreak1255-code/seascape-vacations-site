@@ -16,7 +16,8 @@ const SKIP_PREFIXES = [
   ".cursor/",
   ".github/",
   ".githooks/",
-  "plugins/",
+  // Agent skill pack only. Deploy plugins under plugins/indexnow/ must still build.
+  "plugins/seascape-seo-os/",
   "skills/",
   "seo-findings/",
   "workspace/",

@@ -4,6 +4,11 @@
   # Skip production deploys for agent-only merges while live availability is fresh.
   ignore = "node scripts/enforcement/netlify-ignore-build.js"
 
+# Notify Bing/Copilot of changed URLs after a successful production deploy.
+# Failures are soft: the plugin never fails the Netlify deploy.
+[[plugins]]
+  package = "./plugins/indexnow"
+
 [functions."guest-email-capture-retry"]
   schedule = "*/15 * * * *"
 

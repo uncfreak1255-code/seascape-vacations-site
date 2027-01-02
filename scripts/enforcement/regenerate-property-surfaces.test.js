@@ -45,6 +45,10 @@ const properties = [
 test("renders llms property bullets from fallback property facts", () => {
   const block = generateLlmsPropertiesBlock(properties);
 
+  assert.match(
+    block,
+    /\[Bradenton and Sarasota Vacation Rentals\]\(https:\/\/seascape-vacations\.com\/properties\/\)/
+  );
   assert.match(block, /Bradenton Pool Home.*3BR\/3\.5BA.*sleeps 10/);
   assert.match(block, /Dockside Dreams.*4BR\/3BA.*sleeps 12/);
   assert.match(block, /outdoor grill/);

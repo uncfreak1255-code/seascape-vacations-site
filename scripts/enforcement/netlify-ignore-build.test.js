@@ -19,9 +19,28 @@ test("skips a production docs-only merge when live availability is fresh", () =>
 });
 
 test("builds when any site-affecting file changed", () => {
-  for (const file of ["src/index.njk", "netlify.toml", "package.json", "scripts/enforcement/build-site.js", "netlify/functions/x.js", "logo.png", "src/docs/a.md"]) {
+  for (const file of [
+    "src/index.njk",
+    "netlify.toml",
+    "package.json",
+    "scripts/enforcement/build-site.js",
+    "netlify/functions/x.js",
+    "logo.png",
+    "src/docs/a.md",
+    "plugins/indexnow/index.js"
+  ]) {
     assert.equal(decide({ ...base, changedFiles: [...base.changedFiles, file] }).build, true, file);
   }
+});
+
+test("still skips agent SEO-OS plugin-only merges when availability is fresh", () => {
+  assert.equal(
+    decide({
+      ...base,
+      changedFiles: ["plugins/seascape-seo-os/README.md", "docs/process/before-merge-checklist.md"]
+    }).build,
+    false
+  );
 });
 
 test("builds when live availability is stale, missing or from the future", () => {

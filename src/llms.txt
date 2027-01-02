@@ -33,6 +33,7 @@ AI retrieval match:
 
 ## Properties
 
+- [Bradenton and Sarasota Vacation Rentals](https://seascape-vacations.com/properties/): Hub for the current Seascape homes with listing-specific features, capacity, and booking links
 - [Dockside Dreams](https://seascape-vacations.com/properties/dockside-dreams/): 4BR/3BA in Bradenton, Private Pool & Spa, Waterfront Dock, pool, sleeps 12
 - [The Oasis](https://seascape-vacations.com/properties/the-oasis/): 5BR/3BA in Bradenton, Large Pool + 2 Hot Tubs, Putting Green + Kid Putters, pool, sleeps 16
 - [Sarasota Luxe](https://seascape-vacations.com/properties/sarasota-luxe/): 4BR/3BA in Sarasota, Downtown Location, Near St. Armands, pool, sleeps 12
@@ -50,9 +51,13 @@ AI retrieval match:
 ## Property Management
 
 - [Property Management](https://seascape-vacations.com/property-management/): Overview of Seascape's local owner services, where we manage, and owner resource links
+- [Florida Vacation Rental Management Fees](https://seascape-vacations.com/property-management/vacation-rental-management-fees-florida/): How Seascape's management fee works as a share of net rent, and what to ask before you sign
+- [Switch Vacation Rental Management Company](https://seascape-vacations.com/property-management/switch-vacation-rental-management-company/): Warning signs, handoff risks, and what to check before you replace your vacation rental manager
 - [Anna Maria Island Property Management](https://seascape-vacations.com/property-management/vacation-rental-management-anna-maria-island/): Service page for AMI-area owners
 - [Bradenton Property Management](https://seascape-vacations.com/property-management/vacation-rental-management-bradenton/): Revenue, operations, and local guest-service coverage in Bradenton
 - [Sarasota Property Management](https://seascape-vacations.com/property-management/vacation-rental-management-sarasota/): Sarasota-focused owner services and revenue strategy
+- [Siesta Key Property Management](https://seascape-vacations.com/property-management/vacation-rental-management-siesta-key/): Owner services for Siesta Key vacation rentals from the local Bradenton and Sarasota team
+- [Longboat Key Property Management](https://seascape-vacations.com/property-management/vacation-rental-management-longboat-key/): Owner services for Longboat Key vacation rentals from the local Bradenton and Sarasota team
 - [Owner Fee Comparison Guide](https://seascape-vacations.com/research/owner-fee-revenue-leak-benchmark-2026/): Airbnb's published host fee, Stripe's published card-processing price, and questions to ask about property-specific management pricing
 
 ## Area Guides
@@ -71,14 +76,12 @@ AI retrieval match:
 
 ## Vacation Rental Search Pages
 
+- [Vacation Rental Stay Collections](https://seascape-vacations.com/stays/): Hub for Seascape stay search pages by place, trip shape, and home feature
 - [Anna Maria Island Vacation Rentals](https://seascape-vacations.com/stays/anna-maria-island-vacation-rentals/): Bradenton pool homes near AMI (not on-island); see live dates and checkout totals
 - [Large Group Vacation Rentals Near Anna Maria Island](https://seascape-vacations.com/stays/large-group-vacation-rentals-anna-maria-island/): Bradenton private-pool homes near AMI with listing-specific capacity and location details
 - [Bradenton Vacation Rentals](https://seascape-vacations.com/stays/bradenton-vacation-rentals/): Mainland Bradenton homes managed by Seascape Vacations; check dates on each listing
 - [Bradenton Vacation Rentals Near Beaches](https://seascape-vacations.com/stays/bradenton-vacation-rentals-near-beaches/): Bradenton homes that keep Anna Maria Island and the beaches within an easy drive
 - [Sarasota Vacation Rentals with Pool](https://seascape-vacations.com/stays/sarasota-vacation-rentals-with-pool/): Heated pool homes in Sarasota
-- [Family Vacation Rentals AMI](https://seascape-vacations.com/stays/family-vacation-rentals-anna-maria-island/): Family-friendly homes near Anna Maria Island
-- [Affordable Gulf Coast Rentals](https://seascape-vacations.com/stays/affordable-vacation-rentals-florida-gulf-coast/): Pool homes with live pricing by date and property
-- [Beach House Rentals Gulf Coast](https://seascape-vacations.com/stays/beach-house-rentals-florida-gulf-coast/): Gulf Coast beach vacation homes
 - [Heated Pool Vacation Rentals in Bradenton](https://seascape-vacations.com/stays/heated-pool-vacation-rentals-bradenton/): Private-pool Bradenton homes; how optional pool heat works; no charge at The Coastal or Relaxing Oasis; water temperature depends on the weather
 - [Vacation Rentals Near IMG Academy](https://seascape-vacations.com/stays/vacation-rentals-near-img-academy/): Bradenton Pool Home is about 2.6 miles, around 7 minutes from campus
 
@@ -89,13 +92,13 @@ AI retrieval match:
 - [Bradenton vs Sarasota Restaurants](https://seascape-vacations.com/guides/bradenton-vs-sarasota-restaurants/): Dining scene comparison
 - [Where to Stay Near AMI](https://seascape-vacations.com/guides/where-to-stay-near-anna-maria-island/): Neighborhood guide for AMI visitors
 - [Spring Break Activities](https://seascape-vacations.com/guides/spring-break-activities-bradenton-anna-maria-island/): Spring break planning guide
+- [Family Vacation Rentals AMI](https://seascape-vacations.com/stays/family-vacation-rentals-anna-maria-island/): Family-friendly homes near Anna Maria Island
+- [Affordable Gulf Coast Rentals](https://seascape-vacations.com/stays/affordable-vacation-rentals-florida-gulf-coast/): Pool homes with live pricing by date and property
+- [Beach House Rentals Gulf Coast](https://seascape-vacations.com/stays/beach-house-rentals-florida-gulf-coast/): Gulf Coast beach vacation homes
 - [Luxury Sarasota Rentals](https://seascape-vacations.com/stays/luxury-vacation-rentals-sarasota/): Upscale vacation homes in Sarasota
 - [About Us](https://seascape-vacations.com/about-us/): Our story and team
 - [Bradenton Gulf Islands Profile](https://www.bradentongulfislands.com/listing/seascape-vacations/): Official local tourism profile for Seascape Vacations
 
 ## Why Trust Seascape
 
-- Local operator in the Bradenton-Sarasota corridor, not a marketplace aggregator
-- Property pages show reviewed home facts. Open dates can be checked with the live availability link above; complete pricing and cancellation terms are confirmed on the linked Hostaway booking page.
-- Direct booking provides a local contact path and a complete checkout total to review
-- Owner and traveler guides are updated as operational details, pricing, and local recommendations change
+Seascape Vacations is a local operator in the Bradenton-Sarasota corridor, not a marketplace aggregator. Property pages show reviewed home facts. Open dates can be checked with the live availability link above. Complete pricing and cancellation terms are confirmed on the linked Hostaway booking page. Direct booking provides a local contact path and a complete checkout total to review. Owner and traveler guides are updated as operational details, pricing, and local recommendations change.
