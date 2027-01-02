@@ -80,12 +80,16 @@ function normalizePublishPath(filePath) {
 }
 
 function chooseSubmissionUrls({ sitemapEntries, changedPaths, now = Date.now(), host = DEFAULT_HOST } = {}) {
+  // Path mapping cannot see routes generated from src/_data/*.json, so always
+  // union mapped page URLs with sitemap lastmod-window URLs.
   const changed = selectChangedUrls(sitemapEntries || [], changedPaths, { host });
-  if (changed.length > 0) {
-    return { urls: uniquePreserveOrder(changed), strategy: "changed-paths" };
-  }
   const recent = selectUrlsByLastmod(sitemapEntries || [], { now });
-  return { urls: uniquePreserveOrder(recent), strategy: "lastmod-window" };
+  const urls = uniquePreserveOrder([...changed, ...recent]);
+  let strategy = "none";
+  if (changed.length > 0 && recent.length > 0) strategy = "changed-paths-and-lastmod-window";
+  else if (changed.length > 0) strategy = "changed-paths";
+  else if (recent.length > 0) strategy = "lastmod-window";
+  return { urls, strategy };
 }
 
 function uniquePreserveOrder(values) {

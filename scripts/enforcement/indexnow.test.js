@@ -54,13 +54,33 @@ test("selectUrlsByLastmod keeps only URLs inside the two-day window", () => {
   assert.deepEqual(urls, ["https://seascape-vacations.com/a/"]);
 });
 
-test("changed paths win over the lastmod fallback", () => {
+test("changed paths merge with recent lastmod URLs for data-driven pages", () => {
   const sitemapEntries = [
     { loc: "https://seascape-vacations.com/about-us/", lastmod: "2026-01-01" },
-    { loc: "https://seascape-vacations.com/stays/", lastmod: "2026-12-29" }
+    {
+      loc: "https://seascape-vacations.com/property-management/vacation-rental-management-fees-florida/",
+      lastmod: "2026-12-29"
+    },
+    { loc: "https://seascape-vacations.com/stays/", lastmod: "2026-12-20" }
   ];
   const selected = chooseSubmissionUrls({
     sitemapEntries,
+    changedPaths: ["src/about-us/index.njk", "src/_data/seoPages.json"],
+    now: Date.parse("2026-12-30T12:00:00.000Z")
+  });
+  assert.equal(selected.strategy, "changed-paths-and-lastmod-window");
+  assert.deepEqual(selected.urls, [
+    "https://seascape-vacations.com/about-us/",
+    "https://seascape-vacations.com/property-management/vacation-rental-management-fees-florida/"
+  ]);
+});
+
+test("mapped-only changes still submit when no sitemap lastmod is recent", () => {
+  const selected = chooseSubmissionUrls({
+    sitemapEntries: [
+      { loc: "https://seascape-vacations.com/about-us/", lastmod: "2026-01-01" },
+      { loc: "https://seascape-vacations.com/stays/", lastmod: "2026-12-20" }
+    ],
     changedPaths: ["src/about-us/index.njk"],
     now: Date.parse("2026-12-30T12:00:00.000Z")
   });
