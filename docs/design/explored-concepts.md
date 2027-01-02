@@ -1,9 +1,9 @@
 # Explored concepts: December 2026 winners
 
-Two directions that won their round with a fresh judge in December 2026. Both are
-**explored**: a working preview exists and Sawyer has not chosen either for the live
-site. Borrow the idea, then make a new version for the page at hand. Neither preview's look, copy
-or facts are approved. The preview links are private to Sawyer.
+Two directions that won their round with a fresh judge in December 2026. Each entry says
+what Sawyer chose and where it was built. For any other page, borrow the idea and make a new
+version: no approval here carries over to another page's look, copy or facts. The preview
+links are private to Sawyer.
 
 ## Cross off what you cannot stand
 
@@ -12,7 +12,9 @@ or facts are approved. The preview links are private to Sawyer.
   crosses off what they can't stand, and the months that fail drop out.
 - **Keep:** when every month is ruled out, say which dislike to give up. Never show an empty result.
 - **Preview:** [guide concept](https://claude.ai/artifact/SfYqcvATiYWCrfDRbMZa3T), 86 out of 100.
-  A hidden page preview is held in
+- **Chosen:** Sawyer approved it on December 23, 2026 for the best time to visit Anna Maria Island
+  guide, to go live after January 4, 2027. The same page includes "See your week", the drawn beach
+  that runs from morning to sunset. It is built and held in
   [the Site pull request](https://github.com/uncfreak1255-code/seascape-vacations-site/pull/1327).
 
 ## Judge the review before you ask for one
