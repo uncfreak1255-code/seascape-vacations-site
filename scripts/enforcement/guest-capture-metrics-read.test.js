@@ -3,7 +3,7 @@ const assert = require("node:assert/strict");
 const { getStore } = require("@netlify/blobs");
 
 process.env.GUEST_EMAIL_CAPTURE_METRICS_TOKEN = "synthetic-test-token";
-const { handleGuestEmailCaptureMetricsRequest } = require("../../netlify/functions/guest-email-capture-metrics");
+const { handleGuestEmailCaptureMetricsRequest } = require("../../netlify/functions/_guest-metrics-read");
 const event = { httpMethod: "GET", headers: { authorization: "Bearer synthetic-test-token" } };
 
 test("legacy edge contexts report unavailable strong reads without returning stale data", async t => {

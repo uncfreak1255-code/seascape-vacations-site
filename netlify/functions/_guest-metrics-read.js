@@ -22,13 +22,9 @@ function resolveReadableStore(event, candidateStore) {
     return getStore(explicitConfig);
   }
 
-  // The SDK prefers this per-runtime context over the Lambda compatibility
-  // environment. Without it, reconnect on every invocation so cached Lambda
-  // credentials cannot select the preceding request's store.
-  if (globalThis.netlifyBlobsContext) {
-    return getStore(GUEST_EMAIL_CAPTURE_STORE_NAME);
-  }
-  connectLambda(event);
+  // Native requests get the SDK's full context, including the uncached URL.
+  // Only a legacy invocation provides a Lambda payload to reconnect.
+  if (event.blobs && !globalThis.netlifyBlobsContext) connectLambda(event);
   return getStore(GUEST_EMAIL_CAPTURE_STORE_NAME);
 }
 
@@ -84,9 +80,4 @@ async function handleGuestEmailCaptureMetricsRequest(event, _context, injectedSt
   }
 }
 
-async function handler(event, context) {
-  return handleGuestEmailCaptureMetricsRequest(event, context);
-}
-
 exports.handleGuestEmailCaptureMetricsRequest = handleGuestEmailCaptureMetricsRequest;
-exports.handler = handler;

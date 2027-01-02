@@ -53,7 +53,7 @@ const {
 } = require("../../netlify/functions/guest-email-capture");
 const {
   handleGuestEmailCaptureMetricsRequest
-} = require("../../netlify/functions/guest-email-capture-metrics");
+} = require("../../netlify/functions/_guest-metrics-read");
 const {
   handleGuestCaptureRetries
 } = require("../../netlify/functions/guest-email-capture-retry");
@@ -1361,7 +1361,7 @@ test("guest email capture returns stored false when metrics read fails after Mai
 
 test("guest email capture metrics endpoint initializes blobs lambda compatibility before calling getStore", () => {
   const metricsHandler = fs.readFileSync(
-    path.join(projectRoot, "netlify", "functions", "guest-email-capture-metrics.js"),
+    path.join(projectRoot, "netlify", "functions", "_guest-metrics-read.js"),
     "utf8"
   );
   const captureHandler = fs.readFileSync(
@@ -1372,14 +1372,14 @@ test("guest email capture metrics endpoint initializes blobs lambda compatibilit
     path.join(projectRoot, "netlify", "functions", "guest-email-capture-proof-label.js"),
     "utf8"
   );
-  const guestEmailCaptureMetricsModule = require("../../netlify/functions/guest-email-capture-metrics");
+  const nativeReader = require("../../netlify/functions/guest-email-capture-metrics.mjs").default;
   const guestEmailCaptureModule = require("../../netlify/functions/guest-email-capture");
   const guestEmailCaptureProofLabelModule = require("../../netlify/functions/guest-email-capture-proof-label");
 
   assert.equal(metricsHandler.includes("connectLambda(event);"), true);
   assert.equal(captureHandler.includes("connectLambda(event);"), true);
   assert.equal(proofLabelHandler.includes("connectLambda(event);"), true);
-  assert.equal(guestEmailCaptureMetricsModule.handler.length, 2);
+  assert.equal(nativeReader.length, 2);
   assert.equal(handleGuestEmailCaptureMetricsRequest.length, 3);
   assert.equal(guestEmailCaptureModule.handler.length, 2);
   assert.equal(handleGuestEmailCapture.length, 4);
@@ -1421,9 +1421,9 @@ test("guest capture metrics endpoint falls back to the owner metrics token", asy
   process.env.OWNER_LEAD_METRICS_TOKEN = "owner-secret";
   delete process.env.GUEST_EMAIL_CAPTURE_METRICS_TOKEN;
 
-  const metricsModulePath = require.resolve("../../netlify/functions/guest-email-capture-metrics");
+  const metricsModulePath = require.resolve("../../netlify/functions/_guest-metrics-read");
   delete require.cache[metricsModulePath];
-  const { handleGuestEmailCaptureMetricsRequest } = require("../../netlify/functions/guest-email-capture-metrics");
+  const { handleGuestEmailCaptureMetricsRequest } = require("../../netlify/functions/_guest-metrics-read");
 
   const response = await handleGuestEmailCaptureMetricsRequest(
     {
@@ -1452,9 +1452,9 @@ test("guest capture metrics endpoint logs missing token configuration", async ()
   delete process.env.OWNER_LEAD_METRICS_TOKEN;
   delete process.env.GUEST_EMAIL_CAPTURE_METRICS_TOKEN;
 
-  const metricsModulePath = require.resolve("../../netlify/functions/guest-email-capture-metrics");
+  const metricsModulePath = require.resolve("../../netlify/functions/_guest-metrics-read");
   delete require.cache[metricsModulePath];
-  const { handleGuestEmailCaptureMetricsRequest } = require("../../netlify/functions/guest-email-capture-metrics");
+  const { handleGuestEmailCaptureMetricsRequest } = require("../../netlify/functions/_guest-metrics-read");
   const errorLogs = patchConsoleMethod("error");
 
   try {
@@ -1482,9 +1482,9 @@ test("guest capture metrics endpoint logs missing token configuration", async ()
 test("guest capture metrics endpoint logs unauthorized reads", async () => {
   process.env.GUEST_EMAIL_CAPTURE_METRICS_TOKEN = "guest-secret";
 
-  const metricsModulePath = require.resolve("../../netlify/functions/guest-email-capture-metrics");
+  const metricsModulePath = require.resolve("../../netlify/functions/_guest-metrics-read");
   delete require.cache[metricsModulePath];
-  const { handleGuestEmailCaptureMetricsRequest } = require("../../netlify/functions/guest-email-capture-metrics");
+  const { handleGuestEmailCaptureMetricsRequest } = require("../../netlify/functions/_guest-metrics-read");
   const warningLogs = patchConsoleMethod("warn");
 
   try {

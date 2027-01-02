@@ -296,7 +296,7 @@ test("a failed read of the rejection counts is flagged rather than reported as z
 test("the token-protected metrics endpoint returns the private rejection counts", async () => {
   const previousToken = process.env.GUEST_EMAIL_CAPTURE_METRICS_TOKEN;
   process.env.GUEST_EMAIL_CAPTURE_METRICS_TOKEN = "metrics-test-token";
-  const endpointPath = require.resolve("../../netlify/functions/guest-email-capture-metrics");
+  const endpointPath = require.resolve("../../netlify/functions/_guest-metrics-read");
   delete require.cache[endpointPath];
   try {
     const { handleGuestEmailCaptureMetricsRequest } = require(endpointPath);

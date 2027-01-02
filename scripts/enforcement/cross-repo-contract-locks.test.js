@@ -82,7 +82,8 @@ const LOCKED_FIELDS = [
 function findLockViolations({ hasFile, scripts, readFile }) {
   const violations = [];
   for (const endpoint of LOCKED_FUNCTION_ENDPOINTS) {
-    if (!hasFile(`netlify/functions/${endpoint}.js`)) violations.push(`missing function endpoint ${endpoint}`);
+    const extension = endpoint === "guest-email-capture-metrics" ? "mjs" : "js";
+    if (!hasFile(`netlify/functions/${endpoint}.${extension}`)) violations.push(`missing function endpoint ${endpoint}`);
   }
   for (const name of LOCKED_NPM_SCRIPTS) {
     if (!scripts[name]) violations.push(`missing npm script ${name}`);
