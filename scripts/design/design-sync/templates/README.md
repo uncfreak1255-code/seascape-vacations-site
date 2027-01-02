@@ -13,7 +13,7 @@ This project is **generated from the repository**, not authored here. Synced {{S
 | Repo file | Role |
 | --- | --- |
 | `DESIGN.md` (copied to `waterline/DESIGN.md`) | The visual law: tokens, product promise, photography rules, floors F1 to F6, button treatments, direction decisions |
-| `src/css/base.css`, `src/css/guest.css`, `src/css/motion.css`, `src/css/arrival.css`, `src/css/catalog.css`, `src/css/catalog-card.css`, `src/css/about.css`, `src/css/property-gallery.css`, `src/css/property-sheets.css`, `src/css/owner.css`, `src/css/planning-guide.css`, `src/css/comparison-guide.css`, `src/css/activity-guide.css`, `src/css/trip-sheet.css` + `src/css/trip-sheet-cards.css`, `src/css/shell-v4.css`, `src/css/home-deck.css`, `src/css/home-desktop.css` (copied to `waterline/`; the two trip-sheet files join into `trip-sheet.css` as the site ships them) | The live stylesheets the guest routes, owner pages and converted guides ship; `trip-sheet.css` holds the phone rules (700px and narrower); `shell-v4.css` is concatenated into `/css/guest.css` |
+| `src/css/base.css`, `src/css/guest.css`, `src/css/motion.css`, `src/css/arrival.css`, `src/css/catalog.css`, `src/css/catalog-card.css`, `src/css/about.css`, `src/css/property-gallery.css`, `src/css/property-sheets.css`, `src/css/owner.css`, `src/css/planning-guide.css`, `src/css/guide-v4.css`, `src/css/comparison-guide.css`, `src/css/activity-guide.css`, `src/css/trip-sheet.css` + `src/css/trip-sheet-cards.css`, `src/css/shell-v4.css`, `src/css/home-deck.css`, `src/css/home-desktop.css` (copied to `waterline/`; the two trip-sheet files join into `trip-sheet.css` as the site ships them) | The live stylesheets the guest routes, owner pages and converted guides ship; `trip-sheet.css` holds the phone rules (700px and narrower); `shell-v4.css` is concatenated into `/css/guest.css` |
 | `src/_includes/partials/guest-*.njk`, `src/_includes/layouts/guest.njk` | The shared shell and guest components; the cards use their built output |
 | `src/css/property-desktop.css`, `property-phone.css`, `property-sheets.css` | The booking panel and phone bar cards read these at build time, as a property page loads them |
 | `src/css/island-locator.css` (copied to `waterline/`), `src/_includes/partials/island-locator.njk` | A catalog piece no page uses yet; its cards render the partial with sample places. Rules: "Island locator" in `waterline/component-patterns.md` |
@@ -37,7 +37,7 @@ This project is **generated from the repository**, not authored here. Synced {{S
 │   ├── tokens.css               generated CSS custom properties (--wl-*)
 │   ├── fonts.css, fonts/        self-hosted faces
 │   ├── base.css, guest.css, motion.css, arrival.css, catalog.css, catalog-card.css,
-│   │   about.css, property-gallery.css, owner.css, planning-guide.css, comparison-guide.css, activity-guide.css,
+│   │   about.css, property-gallery.css, owner.css, planning-guide.css, guide-v4.css, comparison-guide.css, activity-guide.css,
 │   │   trip-sheet.css (phone rules, 700px and narrower), island-locator.css, fact-strip.css, disclosure.css and photo-lightbox.css (pieces no page uses yet)
 │   ├── shell.html               the real shared header + footer markup
 │   ├── cards-and-phone-surfaces.md and every other docs/design rule DESIGN.md links, plus the docs those link (photo-lightbox.md)

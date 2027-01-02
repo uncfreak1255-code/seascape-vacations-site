@@ -7,8 +7,8 @@ bounded measurement action is described in
 `docs/briefs/2026-10-18-seo-measurement-closure.md`; its private owner handoff
 tracks acknowledgement, source/release evidence and evaluation separately.
 
-The current approved work queue is [December 2026 priorities](../plans/2026-12-content-priorities.md),
-approved by Sawyer on December 2 and superseding November's queue. That approval
+The current approved work queue is [January 2027 priorities](../plans/2027-01-content-priorities.md),
+approved by Sawyer on January 1, 2027 and superseding December's queue. That approval
 does not open expansion or alter the measurement receipt, gates or historical
 execution record below.
 

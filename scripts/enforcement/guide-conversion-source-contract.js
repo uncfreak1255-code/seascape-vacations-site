@@ -13,7 +13,7 @@ function assertGuideSourceContract(guide, projectRoot) {
     : source;
   const kitSource = framed ? layoutSource : source;
   assert.equal(kitSource.includes('from "partials/guide-conversion-kit.njk" import guideConversionKit'), true);
-  assert.equal(kitSource.includes(framed ? "guideConversionKit(guideKit)" : "guideConversionKit({"), true);
+  assert.equal(kitSource.includes(framed ? "guideConversionKit(guideKit, guideLook)" : "guideConversionKit({"), true);
   assert.equal(source.includes(framed ? `  guideSlug: ${guide.slug}\n` : `guideSlug: "${guide.slug}"`), true, `${guide.slug} should pass its slug`);
   assert.equal(layoutSource.includes('{% include "partials/analytics-ga4.njk" %}'), true, `${guide.slug} should load analytics`);
   for (const href of guide.requiredLinks) {

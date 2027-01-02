@@ -66,11 +66,19 @@ function offending(text, { lines = false } = {}) {
   return found;
 }
 
+// Guide copy also lives in src/_data/*.js. Neighboring strings on a line are read as one sentence,
+// so a fact such as ['Best for', 'swimming'] is seen whole.
+const DATA = path.join(SRC, "_data");
+function check(name, text) {
+  if (name.endsWith(".js")) return offending(text.replace(/(['"`]),[ \t]*\[?\1/g, " "));
+  return offending(text, { lines: name.endsWith(".json") });
+}
+
 function files(dir) {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
     const p = path.join(dir, e.name);
     if (e.isDirectory()) return files(p);
-    return /\.(html|njk|json|md|txt)$/.test(e.name) ? [p] : [];
+    return /\.(html|njk|json|md|txt)$/.test(e.name) || (e.name.endsWith(".js") && dir.startsWith(DATA)) ? [p] : [];
   });
 }
 
@@ -125,9 +133,45 @@ test("a JSON answer is checked against the question above it", () => {
   assert.equal(offending(json, { lines: true }).length, 1);
 });
 
+// Telling a reader where to park at Bean Point sends them to its water, so the same FAQ answer has to
+// carry the warning. An answer is a "text" or "answer" string, or the paragraph under a question heading.
+const PARKS_THERE = /\bbean point\b[^.!?]*\bpark(ing)?\b|\bpark(ing)?\b[^.!?]*\bbean point\b/i;
+const WARNS = /\bdo not (plan to )?swim at bean point\b/i;
+function parkingWithoutWarning(text) {
+  const plain = text.replace(/\\"/g, '"');
+  const answers = [
+    ...[...plain.matchAll(/"(?:text|answer)":\s*"([^"]*)"/g)].map((m) => m[1]),
+    ...[...plain.matchAll(/<h[2-6]\b[^>]*>[^<]*\?<\/h[2-6]>\s*((?:<p\b[^>]*>[\s\S]*?<\/p>\s*)+)/gi)].map((m) => m[1].replace(/<[^>]+>/g, "")),
+  ];
+  return answers.filter((a) => PARKS_THERE.test(a) && !WARNS.test(a));
+}
+
+test("an FAQ answer about parking at Bean Point carries the swim warning", () => {
+  const bare = "Bean Point has limited street parking.";
+  const warned = `${bare} Do not swim at Bean Point, where the currents are dangerous.`;
+  for (const wrap of [(a) => `<h3>Is there free parking?</h3>\n<p>${a}</p>`, (a) => `{"text": "${a}"}`, (a) => `{\\"text\\": \\"${a}\\"}`, (a) => `"answer": "${a}"`]) {
+    assert.equal(parkingWithoutWarning(wrap(bare)).length, 1, wrap(bare));
+    assert.deepEqual(parkingWithoutWarning(wrap(warned)), []);
+  }
+  // These answers on two other pages predate this rule. Remove each one when its page gets the warning.
+  const known = ["_data/seoPages.json: Our nearest properties are 15", "guides/bradenton-vs-sarasota-beaches/index.html: Bean Point at the northern tip"];
+  const found = files(SRC).flatMap((f) => parkingWithoutWarning(fs.readFileSync(f, "utf8")).map((a) => `${path.relative(SRC, f)}: ${a}`));
+  assert.deepEqual(found.filter((a) => !known.some((k) => a.startsWith(k))), []);
+});
+
+test("guide copy in src/_data is read, and a bad sentence there is caught", () => {
+  const guide = path.join(DATA, "beachDays.js");
+  assert.ok(files(SRC).includes(guide));
+  const copy = fs.readFileSync(guide, "utf8");
+  const swap = (from, to) => { assert.ok(copy.includes(from), from); return check(guide, copy.replace(from, to)); };
+  assert.ok(swap("Come for the light and the shells.", "The water is calm and shallow.").length);
+  assert.ok(swap("Do not swim at Bean Point.", "Bean Point is great for swimming.").length);
+  assert.ok(swap("['Bring', 'Everything. There are", "['Best for', 'swimming'], ['Bring', 'Everything. There are").length);
+});
+
 test("no page invites swimmers into the water at Bean Point", () => {
   const found = files(SRC).flatMap((f) =>
-    offending(fs.readFileSync(f, "utf8"), { lines: f.endsWith(".json") })
+    check(f, fs.readFileSync(f, "utf8"))
       .map((s) => `${path.relative(SRC, f)}: ${s.trim().slice(0, 260)}`));
   assert.deepEqual(found, []);
 });

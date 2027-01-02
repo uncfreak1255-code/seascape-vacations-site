@@ -15,6 +15,9 @@ what the visitor should understand, feel and do. Treat past favorites as
 evidence of taste. Learn why they worked and look beyond them. A specific
 approved implementation brief still binds that build.
 
+For the level to hit, search Seascape's
+[marketing taste library](https://github.com/uncfreak1255-code/seascape-hub/blob/main/docs/agent-rails/marketing-taste-library.md)
+first: examples Sawyer rated, and what he passed on.
 When a reference could improve the idea, look at strong hospitality work,
 another field or Sawyer’s Design & UI bookmarks and component catalog through
 the shared `beui` skill when available. Study how the experience works.

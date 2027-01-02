@@ -26,7 +26,7 @@
     </div>
     <nav class="isl-key" aria-label="{{ label }}">
       {%- for p in places %}
-      {%- set n = ("0" if loop.index < 10 else "") ~ loop.index %}
+      {%- set n = loop.index %}
       <a class="isl-link" href="{{ p.href }}" style="--fx:{{ (p.x / island.width) | round(4) }};--fy:{{ (p.y / island.height) | round(4) }}"><span class="isl-dot" data-n="{{ n }}" aria-hidden="true"></span><span class="isl-txt"><span class="isl-n">{{ n }}</span> <span class="isl-name">{{ p.name }}</span></span></a>
       {%- endfor %}
     </nav>
