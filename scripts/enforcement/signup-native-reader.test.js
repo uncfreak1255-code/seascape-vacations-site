@@ -3,7 +3,7 @@ const assert = require("node:assert/strict");
 
 const url = "https://example.test/.netlify/functions/guest-email-capture-metrics";
 
-test("deployed default handler authenticates before using native strong reads", async t => {
+test("netlify/functions/guest-email-capture-metrics.mjs authenticates before using native strong reads", async t => {
   const credential = "synthetic-reader-test";
   const original = globalThis.netlifyBlobsContext;
   const previous = process.env.GUEST_EMAIL_CAPTURE_METRICS_TOKEN;
@@ -14,6 +14,7 @@ test("deployed default handler authenticates before using native strong reads", 
     else process.env.GUEST_EMAIL_CAPTURE_METRICS_TOKEN = previous;
   });
   process.env.GUEST_EMAIL_CAPTURE_METRICS_TOKEN = credential;
+  assert.equal(typeof (await import("../../netlify/functions/guest-email-capture-metrics.mjs")).default, "function");
   const handler = (await import("../../netlify/functions/guest-email-capture-metrics.mjs")).default;
   const calls = [];
   t.mock.method(console, "warn", () => {});

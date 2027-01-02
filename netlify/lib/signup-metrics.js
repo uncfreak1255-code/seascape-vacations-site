@@ -1,4 +1,3 @@
-const { connectLambda, getStore } = require("@netlify/blobs");
 const {
   GUEST_EMAIL_CAPTURE_STORE_NAME,
   formatGuestEmailCaptureSummary,
@@ -12,11 +11,12 @@ const GUEST_EMAIL_CAPTURE_METRICS_TOKEN =
   process.env.GUEST_EMAIL_CAPTURE_METRICS_TOKEN ||
   process.env.OWNER_LEAD_METRICS_TOKEN;
 
-function resolveReadableStore(event, candidateStore) {
+function resolveReadableStore(event, candidateStore, sdk) {
   if (candidateStore && typeof candidateStore.get === "function") {
     return candidateStore;
   }
 
+  const { connectLambda, getStore } = sdk;
   const explicitConfig = getGuestEmailCaptureBlobsConfig();
   if (explicitConfig) {
     return getStore(explicitConfig);
@@ -28,7 +28,7 @@ function resolveReadableStore(event, candidateStore) {
   return getStore(GUEST_EMAIL_CAPTURE_STORE_NAME);
 }
 
-async function handleGuestEmailCaptureMetricsRequest(event, _context, injectedStore) {
+async function handleGuestEmailCaptureMetricsRequest(event, _context, injectedStore, sdk = require("@netlify/blobs")) {
   if (event.httpMethod !== "GET") {
     return { statusCode: 405, body: "Method Not Allowed" };
   }
@@ -47,7 +47,7 @@ async function handleGuestEmailCaptureMetricsRequest(event, _context, injectedSt
   }
 
   try {
-    const store = resolveReadableStore(event, injectedStore);
+    const store = resolveReadableStore(event, injectedStore, sdk);
     const [metrics, rejections] = await Promise.all([
       readGuestEmailCaptureMetrics(store),
       readGuestCaptureRejections(store)
