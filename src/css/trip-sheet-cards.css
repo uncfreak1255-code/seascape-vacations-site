@@ -1,4 +1,3 @@
-/* Home-card rating line and phone filter chips. The build appends this file to /css/trip-sheet.css (eleventy.config.js), so pages still load one stylesheet. */
 /* Airbnb-style rating (Sawyer, 2026-11-07): "★ 5.0 (44)" at the right of the name row; one "Ratings from Airbnb" label per list */
 .g-card-name{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;column-gap:10px;row-gap:2px}
 .g-card-name h3{min-width:0}
@@ -20,7 +19,6 @@
   html .guest-site .ts-chip:focus-visible,html .guest-site .catalog-page .catalog-filter:focus-visible{outline:none}
   html .guest-site .ts-chip:focus-visible::before,html .guest-site .catalog-page .catalog-filter:focus-visible::before{outline:2px solid var(--g-ink);outline-offset:2px}
 }
-/* 320px phones: two date columns clip the native mm/dd/yyyy placeholder. Stack the fields so each one can show the full hint. */
 @media(max-width:360px){
   .guest-site .ts-dialog .g-trip-form,.guest-site .ts-dialog #catalog-trip-form{grid-template-columns:minmax(0,1fr)}
 }
